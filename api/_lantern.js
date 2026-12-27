@@ -800,6 +800,9 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     emberMatch: h.emberMatch || '',
     // Black over the colour (non-empty: on; never set: as `flame` says, see _lantern_flames.js)
     ...(h.dark === undefined ? {} : { dark: h.dark }),
+    // Starfire over the colour, likewise, and its "match my flame colour" switch
+    ...(h.star === undefined ? {} : { star: h.star }),
+    starMatch: h.starMatch || '',
     // Frames and album covers (api/_lantern_looks.js): the ones worn ('' = plain) and bought
     frame: h.frame || '',
     frames: String(h.frames || '')
@@ -1691,6 +1694,8 @@ export async function stoke({
           'ember',
           'embers',
           'emberMatch',
+          'star',
+          'starMatch',
         ],
         ['GET', k.dropHold],
       ],
@@ -1707,11 +1712,13 @@ export async function stoke({
       rand,
       stickers,
       hearth: hearthAt,
-      // The look they stoke in: their colour, with black over it if that is on
+      // The look they stoke in: their colour, with black or Starfire over it if those are on
       flame: wornFlame({
         flame: mine?.[2],
         flames: String(mine?.[6] || '').split(','),
         dark: mine?.[7],
+        star: mine?.[13],
+        starMatch: mine?.[14],
       }).look,
       ember: wornEmber({ ember: mine?.[10], embers: mine?.[11], emberMatch: mine?.[12] }),
       rewardAt: mine?.[3],

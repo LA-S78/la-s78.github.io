@@ -556,6 +556,13 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    of `/lantern.html` (`/fire`'s theme action is turned off, see above); **Automatic** goes back to the dates.
    Wiping doesn't change it.
 
+**Starfire in a colour ("match my flame colour").** Starfire is a switch over the colour worn.
+To let it take a colour: make that colour's pictures under `images/lantern/flames/<colour>-starfire/`
+and `<colour>-starfire-black/` (the same files as any look; `gold-starfire` for gold), the frames
+and covers under `images/lantern/looks/` with their lines in `_css/portal/77-lantern.css`, then add
+the colour to `STAR_MATCHED` in `api/_lantern_flames.js`. Nothing else lists the looks: the page
+shows the switch once that list is not empty.
+
 The same game is on the page `/lantern.html`: the Lantern tile in the Discord Activity, "Keep
 the Lantern Lit" in the account card on the website (WLO members and Stewards), or "Open the
 journal" under the game's message. The game is at the top; under it, tabs show one part at a

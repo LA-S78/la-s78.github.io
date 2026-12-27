@@ -18,6 +18,16 @@
 // colour, or '<colour>-black' ('gold-black': plain black; new names, so no picture kept by a
 // browser or by Discord under the first black's address is shown for them).
 //
+// Starfire is a switch too (owner, 2026-12-27: "a modifier", as black is), and the two stack:
+// a night sky in the fire's shape, over whatever colour is worn. On its own it keeps its own
+// sky ('starfire', 'starfire-black': the looks it had as a colour, 2026-12-26); with "match my
+// flame colour" on (off unless switched; owner, 2026-12-27) it takes the colour worn:
+// '<colour>-starfire' and '<colour>-starfire-black' ('gold-starfire' over gold), for the colours
+// whose pictures are made (STAR_MATCHED). In the hash: `star` (non-empty: on) and `starMatch`.
+// While it was a colour it was worn in `flame`: 'starfire' there with no `star` reads as gold
+// with Starfire on, and is written the new way with the next choice (no record is rewritten
+// otherwise). It no longer counts as a colour towards the rainbow, as black doesn't.
+//
 // In the player's hash (api/_lantern.js): `flame` (the colour worn; empty: gold), `flames`
 // (those bought, comma-separated, black among them) and `dark` (non-empty: black burns over
 // the colour). Before black was a switch it was worn as a colour: `flame` 'black' with no
@@ -114,7 +124,8 @@ export const FLAMES = [
     ember: ['#fdf4ff', '#e879f9', '#7c3aed'],
   },
   {
-    // Starfire (owner, 2026-12-26): the fire's own moving shape as a window onto a night sky
+    // Starfire (owner, 2026-12-26; a switch over the colour since 2026-12-27, see the top and
+    // STAR below): the fire's own moving shape as a window onto a night sky
     // (Gemini's painting), its stars fixed and twinkling. `painted`: _scripts/lantern_starfire.py
     // makes its braziers, plain and under black (hue and sat are only its light on the scene,
     // frames and covers). 400 coins; Stewards only for now (`steward`, see mayBuyFlame).
@@ -149,13 +160,25 @@ export const FLAMES = [
 export const DARK = 'black';
 /** Gold's own light, for black over it (owner, 2026-12-23: gold + black lit gold, as the others). */
 export const GOLD_LIGHT = { hue: 38, sat: 1, ember: ['#fde68a', '#f59e0b', '#b45309'] };
-/** The colours black burns over (all but itself; gold is ''). */
-export const COLOURS = FLAMES.filter((f) => f.id !== DARK);
+/** Starfire: bought like a colour, switched on over one, with or without black (see the top). */
+export const STAR = 'starfire';
+/**
+ * The colours Starfire can take when "match my flame colour" is on ('gold' for gold): those
+ * whose pictures are made, images/lantern/flames/<colour>-starfire[-black]/ and the frames and
+ * covers beside them. A colour not here keeps Starfire's own sky, and isn't offered the switch.
+ */
+export const STAR_MATCHED = [];
+/** The colours black and Starfire burn over (all but themselves; gold is ''). */
+export const COLOURS = FLAMES.filter((f) => f.id !== DARK && f.id !== STAR);
+/** Starfire as the beacon shows it: its own sky, or the colour's when matched; black over it. */
+export const starLook = (colour, { match = false, dark = false } = {}) =>
+  `${match && STAR_MATCHED.includes(colour || 'gold') ? `${colour || 'gold'}-` : ''}${STAR}${dark ? `-${DARK}` : ''}`;
 /** A colour with black over it, as the beacon shows it ('' : gold, so plain black). */
 export const darkLook = (colour) => `${colour || 'gold'}-${DARK}`;
 /**
  * Every look the beacon can burn in but gold: each colour, plain black and each colour under
- * black, with the light it gives (hue, saturation, embers). The pictures' folders are named
+ * black, then Starfire (its own sky, and in each matched colour; each with black over it too),
+ * with the light it gives (hue, saturation, embers). The pictures' folders are named
  * after them (images/lantern/flames/<look>/).
  */
 export const LOOKS = [
@@ -176,6 +199,28 @@ export const LOOKS = [
       f.id === DARK ? GOLD_LIGHT : f,
     ),
   })),
+  // (Starfire's own sky gives its own light; matched, the colour's)
+  ...['', ...STAR_MATCHED].flatMap((c) => {
+    const l = c === 'gold' ? GOLD_LIGHT : FLAMES.find((f) => f.id === (c || STAR));
+    return [
+      {
+        id: starLook(c, { match: !!c }),
+        hue: l.hue,
+        sat: l.sat,
+        rich: 0,
+        ember: l.ember,
+        painted: true,
+      },
+      {
+        id: starLook(c, { match: !!c, dark: true }),
+        dark: true,
+        painted: true,
+        hue: l.hue,
+        sat: l.sat,
+        ember: [l.ember[0], l.ember[1], '#0b0b0f'],
+      },
+    ];
+  }),
 ];
 export const FLAME_IDS = LOOKS.map((f) => f.id);
 
@@ -185,7 +230,7 @@ export const flameOf = (id) => {
   return FLAME_IDS.includes(look) ? look : '';
 };
 
-/** How many colours a player has bought (black, a modifier, and the free ones don't count). */
+/** How many colours a player has bought (black and Starfire, switches, and the free ones don't count). */
 export const paidColours = (p) => {
   const owned = new Set(p?.flames || []);
   return COLOURS.filter((f) => f.cost > 0 && owned.has(f.id)).length;
@@ -195,16 +240,26 @@ const holds = (f, p) =>
   f.unlock ? paidColours(p) >= f.unlock : new Set(p?.flames || []).has(f.id);
 
 /**
- * What a player's hash says they wear: { colour ('' : gold), dark (black over it), look (as
- * the beacon shows it) }. Only what they own counts.
+ * What a player's hash says they wear: { colour ('' : gold), dark (black over it), star
+ * (Starfire over it), match (Starfire takes the colour: only where its pictures are made),
+ * look (as the beacon shows it) }. Only what they own counts.
  */
 export function wornFlame(p) {
   const owned = new Set(p?.flames || []);
   const was = String(p?.flame || '') === DARK; // black worn as a colour, before it was a switch
-  const id = was ? '' : String(p?.flame || '');
+  const wasStar = String(p?.flame || '') === STAR; // (Starfire too, 2026-12-26 to 27)
+  const id = was || wasStar ? '' : String(p?.flame || '');
   const colour = COLOURS.some((f) => f.id === id && holds(f, p)) ? id : '';
   const dark = owned.has(DARK) && (p?.dark === undefined || p?.dark === null ? was : !!p.dark);
-  return { colour, dark, look: dark ? darkLook(colour) : colour };
+  const star = owned.has(STAR) && (p?.star === undefined || p?.star === null ? wasStar : !!p.star);
+  const match = star && !!p?.starMatch && STAR_MATCHED.includes(colour || 'gold');
+  return {
+    colour,
+    dark,
+    star,
+    match,
+    look: star ? starLook(colour, { match, dark }) : dark ? darkLook(colour) : colour,
+  };
 }
 
 /**
@@ -218,8 +273,10 @@ export const mayBuyFlame = (f, p, steward) =>
 
 /**
  * Every colour for a player (gold first, always theirs) and the one they wear; black apart
- * (`dark`: { owned, on, cost }), and the look the two make. `steward`: the player is one (a
- * colour held back for Stewards is left out for anyone else who hasn't got it).
+ * (`dark`: { owned, on, cost }), Starfire apart (`star`: { owned, on, cost, match (the switch),
+ * matched (the colours it can take), steward? }; null when it is held back from them), and the
+ * look they make. `steward`: the player is one (what is held back for Stewards is left out for
+ * anyone else who hasn't got it).
  */
 export function flameList(p, { steward = false } = {}) {
   const owned = new Set(p?.flames || []);
@@ -235,19 +292,32 @@ export function flameList(p, { steward = false } = {}) {
       ...(f.unlock ? { unlock: f.unlock, have: paidColours(p) } : {}),
     })),
   ];
-  const { colour, dark, look } = wornFlame(p);
+  const { colour, dark, star, look } = wornFlame(p);
+  const sf = FLAMES.find((f) => f.id === STAR);
   return {
     list,
     worn: colour,
     dark: { owned: owned.has(DARK), on: dark, cost: FLAMES.find((f) => f.id === DARK).cost },
+    star: mayBuyFlame(sf, p, steward)
+      ? {
+          owned: owned.has(STAR),
+          on: star,
+          cost: sf.cost,
+          // (the switch as they left it, whether or not the colour worn has a matched look)
+          match: !!p?.starMatch,
+          matched: STAR_MATCHED,
+          ...(sf.steward ? { steward: true } : {}),
+        }
+      : null,
     look,
   };
 }
 
 /**
  * A player chooses a flame ('' = gold), buying it first if they haven't. 'black' switches
- * black on over their colour, or off if it is on (bought first, and then on). Returns {
- * result: 'ok', id, bought, coins?, dark? (black: on or off now) }, 'poor' ({ coins, cost }),
+ * black on over their colour, or off if it is on (bought first, and then on); 'starfire' does
+ * the same for Starfire. Returns { result: 'ok', id, bought, coins?, dark? (black: on or off
+ * now), star? (Starfire: on or off now) }, 'poor' ({ coins, cost }),
  * 'none' (no such colour, or one held back for Stewards and they aren't one), 'locked' (not unlocked yet: { need, have }) or 'new' (never played).
  */
 export async function chooseFlame({ uid, id, player, steward = false, env = process.env }) {
@@ -257,7 +327,13 @@ export async function chooseFlame({ uid, id, player, steward = false, env = proc
   const want = String(id || '');
   const now = wornFlame(player);
   // Black worn the old way (as a colour): written the new way with whatever is chosen
-  const old = String(player.flame || '') === DARK ? [['HSET', key, 'flame', '', 'dark', DARK]] : [];
+  // (Starfire worn as a colour, likewise: gold with Starfire on)
+  const old =
+    String(player.flame || '') === DARK
+      ? [['HSET', key, 'flame', '', 'dark', DARK]]
+      : String(player.flame || '') === STAR && now.star
+        ? [['HSET', key, 'flame', '', 'star', STAR]]
+        : [];
   if (!want) {
     await store([...old, ['HSET', key, 'flame', '']], { env });
     return { result: 'ok', id: '', bought: false };
@@ -275,12 +351,25 @@ export async function chooseFlame({ uid, id, player, steward = false, env = proc
     await store([...old, ['HSET', key, 'dark', '']], { env });
     return { result: 'ok', id: DARK, bought: false, dark: false };
   }
+  if (want === STAR && now.star) {
+    await store([...old, ['HSET', key, 'star', '']], { env });
+    return { result: 'ok', id: STAR, bought: false, star: false };
+  }
   const [done, coins] = (
     await store(
       [
         ...old,
-        // Black is kept in `dark` (on over the colour); a colour in `flame`
-        ['EVAL', BUY_COSMETIC, 1, key, want, f.cost, 'flames', want === DARK ? 'dark' : 'flame'],
+        // Black is kept in `dark` and Starfire in `star` (on over the colour); a colour in `flame`
+        [
+          'EVAL',
+          BUY_COSMETIC,
+          1,
+          key,
+          want,
+          f.cost,
+          'flames',
+          want === DARK ? 'dark' : want === STAR ? 'star' : 'flame',
+        ],
         ['HGET', key, 'coins'],
       ],
       { env },
@@ -293,5 +382,18 @@ export async function chooseFlame({ uid, id, player, steward = false, env = proc
     bought: Number(done) === 1,
     coins: Number(coins) || 0,
     ...(want === DARK ? { dark: true } : {}),
+    ...(want === STAR ? { star: true } : {}),
   };
+}
+
+/**
+ * Starfire's "match my flame colour" switched on or off (free; kept whether or not they own
+ * Starfire yet, and it shows only over a colour in STAR_MATCHED). Returns { result: 'ok',
+ * match } or 'new' (never played).
+ */
+export async function setStarMatch({ uid, on, player, env = process.env }) {
+  if (!player || !(player.xp > 0 || player.stokes > 0 || Object.keys(player.stickers || {}).length))
+    return { result: 'new' };
+  await store([['HSET', `${lanternPrefix(env)}p:${uid}`, 'starMatch', on ? '1' : '']], { env });
+  return { result: 'ok', match: Boolean(on) };
 }

@@ -251,6 +251,11 @@ strings: [lantern]
             <p class="ln-shop-note">{{ "lantern.flames_note" | t }}</p>
             <ul class="ln-flames" id="ln-flames"></ul>
             <div class="ln-pick" id="ln-flame-pick"></div>
+            <!-- Starfire's "match my flame colour" (2026-12-27): shown once a colour's pictures are made -->
+            <button type="button" class="ln-ember-match ln-star-match" id="ln-star-match" role="switch" aria-checked="false" hidden>
+              <span class="ln-ember-match-knob" aria-hidden="true"></span>
+              <span class="ln-ember-match-text"><strong>{{ "lantern.star_match" | t }}</strong><span id="ln-star-match-note"></span></span>
+            </button>
           </div>
           <!-- Ember styles (2026-12-26): what rises from the fire on the page, and "match my flame" -->
           <div class="ln-shop-part ln-embers-part" id="ln-embers-part" hidden>

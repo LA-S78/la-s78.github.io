@@ -44,7 +44,7 @@ import {
   titleList,
   traderTitle,
 } from './_lantern_titles.js';
-import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
+import { FLAMES, chooseFlame, flameList, setStarMatch } from './_lantern_flames.js';
 import { LOOKS, LOOK_KINDS, chooseLook, lookList, wornPicture } from './_lantern_looks.js';
 import {
   KINDLING_COST,
@@ -1935,7 +1935,9 @@ const flameEmoji = (id) => FLAMES.find((f) => f.id === id)?.emoji || '🧡';
 
 /** The shop's flame colours: each with its price, and a menu to stoke in one or buy it. */
 function flamesPart(player, coins, steward = false) {
-  const { list, worn, dark } = flameList(player, { steward });
+  const { list, worn, dark, star } = flameList(player, { steward });
+  // (Starfire can take the colour worn only where that colour's pictures are made)
+  const canMatch = !!star?.on && star.matched.includes(worn || 'gold');
   const lines = [
     say('bot_lantern.shop_flames_help'),
     '',
@@ -1943,6 +1945,15 @@ function flamesPart(player, coins, steward = false) {
       emoji: flameEmoji(worn),
       name: flameName(worn),
     }),
+    ...(star?.on
+      ? [
+          say(
+            canMatch && star.match
+              ? 'bot_lantern.shop_flames_worn_star_match'
+              : 'bot_lantern.shop_flames_worn_star',
+          ),
+        ]
+      : []),
     '',
     ...list.map((f) =>
       f.unlock
@@ -1964,6 +1975,17 @@ function flamesPart(player, coins, steward = false) {
     ),
     // Black isn't a colour: it burns over the one worn, switched on and off
     say('bot_lantern.shop_flame_dark_line', { mark: dark.owned ? '✅' : '▫️', cost: dark.cost }),
+    // Starfire neither: a night sky over the colour worn (left out while held back from them)
+    ...(star
+      ? [
+          say(
+            star.steward
+              ? 'bot_lantern.shop_flame_star_line_steward'
+              : 'bot_lantern.shop_flame_star_line',
+            { mark: star.owned ? '✅' : '▫️', cost: star.cost },
+          ),
+        ]
+      : []),
   ];
   const options = list
     // (one that is unlocked, not bought: offered once it is theirs)
@@ -1988,6 +2010,28 @@ function flamesPart(player, coins, steward = false) {
       ...(dark.owned ? {} : { description: `${dark.cost} 🪙` }),
       value: 'black',
       emoji: { name: flameEmoji('black') },
+    });
+  if (star && (star.owned || star.cost <= coins))
+    options.push({
+      label: say(
+        star.on
+          ? 'bot_lantern.shop_star_off_opt'
+          : star.owned
+            ? 'bot_lantern.shop_star_on_opt'
+            : 'bot_lantern.shop_star_buy_opt',
+      ).slice(0, 100),
+      ...(star.owned ? {} : { description: `${star.cost} 🪙` }),
+      value: 'starfire',
+      emoji: { name: flameEmoji('starfire') },
+    });
+  // "Match my flame colour": Starfire takes the colour worn, or keeps its own sky
+  if (canMatch)
+    options.push({
+      label: say(
+        star.match ? 'bot_lantern.shop_star_match_off_opt' : 'bot_lantern.shop_star_match_on_opt',
+      ).slice(0, 100),
+      value: star.match ? 'starmatch:off' : 'starmatch:on',
+      emoji: { name: flameEmoji('starfire') },
     });
   return { text: lines.join('\n'), options };
 }
@@ -2115,6 +2159,16 @@ async function doFlame(ctx, { uid }) {
   // The same menu holds the frames and covers (`frame:<id>`, `cover:<id>`; '' the plain one)
   const [kind, look] = value.split(':');
   if (kind === 'ach' && look) return doAchShiny(ctx, { uid, id: look });
+  if (kind === 'starmatch' && look) {
+    const on = look === 'on';
+    const done = await setStarMatch({ uid, on, player: await readPlayer(uid) });
+    if (done.result !== 'ok') return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+    return updateShop(
+      ctx,
+      uid,
+      say(on ? 'bot_lantern.shop_star_match_on' : 'bot_lantern.shop_star_match_off'),
+    );
+  }
   if (look !== undefined && LOOK_KINDS.includes(kind)) return doLook(ctx, { uid, kind, id: look });
   const id = value === 'gold' ? '' : value;
   const out = await chooseFlame({
@@ -2148,6 +2202,15 @@ async function doFlame(ctx, { uid }) {
       out.bought
         ? say('bot_lantern.shop_dark_bought', { coins: out.coins })
         : say(out.dark ? 'bot_lantern.shop_dark_on' : 'bot_lantern.shop_dark_off'),
+    );
+  // Starfire, likewise
+  if (out.star !== undefined)
+    return updateShop(
+      ctx,
+      uid,
+      out.bought
+        ? say('bot_lantern.shop_star_bought', { coins: out.coins })
+        : say(out.star ? 'bot_lantern.shop_star_on' : 'bot_lantern.shop_star_off'),
     );
   return updateShop(
     ctx,

@@ -77,15 +77,25 @@ const COLOUR_IDS = [
   'copper',
   'ice',
   'rainbow',
-  'starfire',
   'white',
 ];
 // The rainbow (2026-12-25): its embers are every colour (hsl, in the embers' loop), its swatch a wheel
 const isRainbow = (look) => String(look || '').startsWith('rainbow');
 const FLAME_IDS = [...COLOUR_IDS, ...['gold', ...COLOUR_IDS].map((c) => `${c}-black`)];
+// Starfire burns over a colour too (2026-12-27): 'starfire' with its own sky, '<colour>-starfire'
+// in the colour's (where the server says that colour's pictures are made), each with '-black'
+const STAR_LOOK = new RegExp(`^(?:(gold|${COLOUR_IDS.join('|')})-)?starfire(-black)?$`);
+const isFlame = (look) => FLAME_IDS.includes(look) || STAR_LOOK.test(String(look || ''));
 const isDark = (look) => String(look || '').endsWith('-black');
+/** The look a colour ('' : gold) makes with Starfire and Black switched over it. */
+const lookOf = (id, { dark = false, star = false, match = false } = {}) =>
+  star
+    ? `${match ? `${id || 'gold'}-` : ''}starfire${dark ? '-black' : ''}`
+    : dark
+      ? `${id || 'gold'}-black`
+      : id || '';
 const brazierSrc = (theme, st, flame = '') =>
-  `/images/lantern/${FLAME_IDS.includes(flame) ? `flames/${flame}/` : ''}${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
+  `/images/lantern/${isFlame(flame) ? `flames/${flame}/` : ''}${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
 // The embers' colours (bright, middle, dying) for each flame
 const EMBERS = {
   '': ['#fde68a', '#fb923c', '#b45309'],
@@ -104,12 +114,17 @@ const EMBERS = {
   black: ['#ffffff', '#cbd5e1', '#0b0b0f'],
 };
 // A look's embers: its colour's, or under black the colour's sparks dying to smoke's black
+// (Starfire: its own sky's, or in a colour that colour's)
 const embersOf = (look) => {
-  if (!isDark(look)) return EMBERS[look || ''] || EMBERS[''];
-  const c = EMBERS[look === 'gold-black' ? '' : look.slice(0, -6)];
+  const dark = isDark(look);
+  let key = dark ? look.slice(0, -6) : look || '';
+  if (key.endsWith('-starfire')) key = key.slice(0, -9);
+  if (key === 'gold') key = '';
+  const c = EMBERS[key];
+  if (!dark) return c || EMBERS[''];
   // (the colour's middle and deep shades: its palest is nearly white, and read as white
   // sparks against the black flame)
-  return c && look !== 'white-black' ? [c[1], c[2], EMBERS.black[2]] : EMBERS.black;
+  return c && key !== 'white' ? [c[1], c[2], EMBERS.black[2]] : EMBERS.black;
 };
 const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -1231,7 +1246,7 @@ function drawTrader() {
  * and under it one line for the swatch that's picked (its picture, name and its one button).
  * Picking only looks: nothing is bought or worn until the line's button is pressed.
  */
-const picked = { flame: null, dark: null, look: null, flameLook: '', ember: null };
+const picked = { flame: null, dark: null, star: null, look: null, flameLook: '', ember: null };
 // The ember styles for coins (api/_lantern_embers.js; '' is the fire's own sparks)
 const EMBER_IDS = ['petals', 'stars', 'snow', 'fireflies', 'runes'];
 const swatch = (row, key, { worn, pick, owned, cost, lock = '', cls = '' }, inner) =>
@@ -1249,7 +1264,7 @@ const swatch = (row, key, { worn, pick, owned, cost, lock = '', cls = '' }, inne
 const pickLine = (art, name, note, action) =>
   `${art}<span class="ln-pick-text"><strong>${esc(name)}</strong>${note ? `<span class="ln-title-how">${esc(note)}</span>` : ''}</span>${action}`;
 
-/** The flame colours: a swatch each (Black too, which burns over the colour worn). */
+/** The flame colours: a swatch each (Black and Starfire too, which burn over the colour worn). */
 function drawFlames() {
   const d = state.data;
   const fl = d.flames;
@@ -1262,6 +1277,10 @@ function drawFlames() {
   if (!fl.list.some((f) => f.id === picked.flame)) picked.flame = fl.worn;
   if (!dark) picked.dark = false;
   else if (picked.dark === null) picked.dark = dark.on;
+  // Starfire, likewise (2026-12-27; absent while it is held back from this player)
+  const star = fl.star;
+  if (!star) picked.star = false;
+  else if (picked.star === null) picked.star = star.on;
   const dot = (id) => {
     const [hot, warm, dim] = EMBERS[id] || EMBERS[''];
     return `<span class="ln-flame-dot${isRainbow(id) ? ' is-rainbow' : ''}" style="--hot:${hot};--warm:${warm};--dim:${dim}"></span>`;
@@ -1297,11 +1316,31 @@ function drawFlames() {
           },
           `${dot('black')}<span>${esc(t('flame_black'))}</span>`,
         )
+      : '') +
+    (star
+      ? swatch(
+          'star',
+          'starfire',
+          {
+            worn: star.on,
+            pick: picked.star,
+            owned: star.owned,
+            cost: star.cost,
+            cls: ' ln-flame-dark ln-flame-star',
+          },
+          `${dot('starfire')}<span>${esc(t('flame_starfire'))}</span>`,
+        )
       : '');
   // The line: the brazier burning in the picked colour, under Black if that's switched in.
   // Lazy: not fetched while the Style tab is closed
   const id = picked.flame;
-  const look = picked.dark ? `${id || 'gold'}-black` : id;
+  // (Starfire takes the picked colour when its switch is on and that colour's pictures are made)
+  const canMatch = !!star && star.matched.includes(id || 'gold');
+  const look = lookOf(id, {
+    dark: picked.dark,
+    star: picked.star,
+    match: canMatch && star.match,
+  });
   picked.flameLook = look || '';
   const art = `<img class="ln-pick-art" src="${brazierSrc('classic', 'steady', look)}" alt="" loading="lazy">`;
   const f = fl.list.find((x) => x.id === id);
@@ -1325,27 +1364,63 @@ function drawFlames() {
       `<button type="button" class="btn ln-flame-btn" data-flame="black" aria-pressed="${dark.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`,
     );
   }
+  // Starfire's own button, the same way
+  if (star && picked.star !== star.on) {
+    const label = star.on
+      ? esc(t('flame_star_off'))
+      : star.owned
+        ? esc(t('flame_star_on'))
+        : `${dot('starfire')}${coinsBtn(t('buy', { cost: star.cost }))}`;
+    const ok = (star.owned || coins >= star.cost) && !state.busy;
+    acts.push(
+      `<button type="button" class="btn ln-flame-btn" data-flame="starfire" aria-pressed="${star.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`,
+    );
+  }
   // (one still locked isn't "your flame": its line says what unlocks it, and has no button)
   if (!acts.length && !locked)
     acts.push(`<span class="ln-title-worn">${esc(t('flame_in_use'))}</span>`);
   const name = t(`flame_${id || 'gold'}`);
   $('ln-flame-pick').innerHTML = pickLine(
     art,
-    picked.dark ? `${name} + ${t('flame_black')}` : name,
-    picked.dark
-      ? t('flame_dark_note')
-      : f.unlock
-        ? t(f.owned ? 'flame_unlocked_note' : 'flame_unlock_note', {
-            need: f.unlock,
-            have: Math.min(f.have, f.unlock),
-          })
-        : f.steward
-          ? t('flame_steward_note')
-          : id
-            ? ''
-            : t('flame_gold_note'),
+    [name, picked.star ? t('flame_starfire') : '', picked.dark ? t('flame_black') : '']
+      .filter(Boolean)
+      .join(' + '),
+    picked.star
+      ? `${t('flame_star_note')}${star.steward ? ` ${t('flame_star_steward')}` : ''}`
+      : picked.dark
+        ? t('flame_dark_note')
+        : f.unlock
+          ? t(f.owned ? 'flame_unlocked_note' : 'flame_unlock_note', {
+              need: f.unlock,
+              have: Math.min(f.have, f.unlock),
+            })
+          : f.steward
+            ? t('flame_steward_note')
+            : id
+              ? ''
+              : t('flame_gold_note'),
     `<span class="ln-pick-acts">${acts.join('')}</span>`,
   );
+  // "Match my flame colour" for Starfire: there once any colour's matched pictures are made,
+  // while Starfire is on or being looked at; said plainly when the picked colour has none yet
+  const sw = $('ln-star-match');
+  sw.hidden = !(star && star.matched.length && (star.on || picked.star));
+  if (!sw.hidden) {
+    sw.setAttribute('aria-checked', star.match ? 'true' : 'false');
+    sw.disabled = state.busy;
+    $('ln-star-match-note').textContent = t(
+      !canMatch ? 'star_match_none' : star.match ? 'star_match_on' : 'star_match_off',
+    );
+  }
+}
+
+/** Starfire's "match my flame colour", on or off. */
+async function toggleStarMatch() {
+  const on = !state.data.flames?.star?.match;
+  const out = await shopAction({ action: 'lantern-starmatch', on });
+  if (!out) return;
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  say([t(on ? 'star_match_now_on' : 'star_match_now_off')], 'ok', 'ln-shop-toast');
 }
 
 /**
@@ -1361,7 +1436,7 @@ function drawLooks() {
   // In the player's own flame (not the brazier's, data-ln-flame: the last stoker's)
   // (black over any colour but white: a black ring and book edged in it; over white the black ones)
   const lookFlame = (look) =>
-    !isDark(look) ? look : look !== 'white-black' && FLAME_IDS.includes(look) ? look : 'black';
+    !isDark(look) ? look : look !== 'white-black' && isFlame(look) ? look : 'black';
   app.dataset.lnLookFlame = lookFlame(d.flames?.look || '');
   // The shop's pictures follow the flame picked above (worn or not), so a colour and a book
   // can be seen together before either is bought (owner, 2026-12-23)
@@ -1551,6 +1626,12 @@ async function useFlame(btn) {
   if (out.dark !== undefined)
     return say(
       [t(out.bought ? 'flame_dark_bought' : out.dark ? 'flame_dark_now' : 'flame_dark_gone')],
+      'ok',
+      'ln-shop-toast',
+    );
+  if (out.star !== undefined)
+    return say(
+      [t(out.bought ? 'flame_star_bought' : out.star ? 'flame_star_now' : 'flame_star_gone')],
       'ok',
       'ln-shop-toast',
     );
@@ -2154,9 +2235,7 @@ function drawTheme() {
   const theme = state.data.theme || { id: 'classic', mode: 'auto' };
   const id = THEMES.includes(theme.id) ? theme.id : 'classic';
   const app = $('ln-app');
-  const flame = FLAME_IDS.includes(state.data.beacon?.last?.flame)
-    ? state.data.beacon.last.flame
-    : '';
+  const flame = isFlame(state.data.beacon?.last?.flame) ? state.data.beacon.last.flame : '';
   // The last stoker's ember style and whether it takes their flame's colours (the embers'
   // loop draws by these two; '' : the fire's own sparks)
   const last = state.data.beacon?.last;
@@ -3957,6 +4036,7 @@ function start() {
         return drawEmberStyles();
       }
       if (sw.dataset.pick === 'dark') picked.dark = !picked.dark;
+      else if (sw.dataset.pick === 'star') picked.star = !picked.star;
       else picked[sw.dataset.pick] = sw.dataset.key;
       if (sw.dataset.pick !== 'look') drawFlames();
       return drawLooks();
@@ -3965,6 +4045,8 @@ function start() {
     if (ch && !ch.disabled) return useVillager(ch);
     const eb = e.target.closest('.ln-ember-btn');
     if (eb && !eb.disabled) return useEmber(eb);
+    const sm = e.target.closest('.ln-star-match');
+    if (sm) return sm.disabled ? undefined : toggleStarMatch();
     const em = e.target.closest('.ln-ember-match');
     if (em && !em.disabled) return toggleEmberMatch();
     const lb = e.target.closest('.ln-look-btn');
