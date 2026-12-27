@@ -387,7 +387,7 @@ nominate:
   loading: Загрузка страницы номинаций…
   add_placeholder: 'Добавить игрока: имя или ID'
   add_full: У каждого сундука есть имя
-  paste_list: Вставить список
+  paste_list: Вставить
   paste_add: Добавить их
   already_listed: 'Уже в списке: {name}.'
   not_added_one: '1 не добавлен: не хватает сундуков.'
@@ -408,8 +408,8 @@ nominate:
   id_found: Введено как ID игрока {id}
   id_unknown: В [{tag}] нет участника с ID {id}
   save: Сохранить список
-  sheet_fill: Заполнить из таблицы
-  sheet_link: Добавить таблицу
+  sheet_fill: Из таблицы
+  sheet_link: "+ Таблица"
   sheet_change: Изменить таблицу
   sheet_fill_off: Сначала добавьте таблицу
   test_banner: 'Тестовая ссылка: ничего не сохраняется.'
@@ -832,8 +832,8 @@ kings_scheduler:
   override_title: Запросить замену
   override_help: Разведали опасный сервер? Введите номер сервера противника
   target_week: Неделя KvK
-  week1_option: Пятница, неделя 1 (соперник босса 2)
-  week2_option: Пятница, неделя 2 (соперник босса 3)
+  week1_option: Пт, неделя 1 (босс 2)
+  week2_option: Пт, неделя 2 (босс 3)
   opponent: Разведанный противник (сервер)
   opponent_example: напр. S94, S77
   disclaimer: "*Замена уходит руководству в Discord как предложение сената на проверку."

@@ -387,7 +387,7 @@ nominate:
   loading: Завантаження сторінки номінацій…
   add_placeholder: 'Додати гравця: ім''я або ID'
   add_full: Кожна скриня має ім'я
-  paste_list: Вставити список
+  paste_list: Вставити
   paste_add: Додати їх
   already_listed: 'Вже у списку: {name}.'
   not_added_one: '1 не додано: бракує скринь.'
@@ -408,8 +408,8 @@ nominate:
   id_found: Введено як ID гравця {id}
   id_unknown: Жоден учасник [{tag}] не має ID {id}
   save: Зберегти список
-  sheet_fill: Заповнити з таблиці
-  sheet_link: Додати таблицю
+  sheet_fill: З таблиці
+  sheet_link: "+ Таблиця"
   sheet_change: Редагувати таблицю
   sheet_fill_off: Спочатку додайте таблицю
   test_banner: 'Тестове посилання: нічого не зберігається.'
@@ -832,8 +832,8 @@ kings_scheduler:
   override_title: Запросити заміну
   override_help: Розвідали небезпечний сервер? Введіть номер сервера суперника
   target_week: Тиждень KvK
-  week1_option: П'ятниця, тиждень 1 (суперник боса 2)
-  week2_option: П'ятниця, тиждень 2 (суперник боса 3)
+  week1_option: Пт, тиждень 1 (бос 2)
+  week2_option: Пт, тиждень 2 (бос 3)
   opponent: Розвіданий суперник (сервер)
   opponent_example: напр. S94, S77
   disclaimer: "*Заміна надходить керівництву в Discord як пропозиція сенату на перевірку."

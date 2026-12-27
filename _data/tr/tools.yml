@@ -403,7 +403,7 @@ nominate:
   id_found: 'Oyuncu ID''si olarak girildi: {id}'
   id_unknown: "[{tag}] içinde {id} ID'sine sahip üye yok"
   save: Listeyi Kaydet
-  sheet_fill: Tablodan doldur
+  sheet_fill: Tablodan al
   sheet_link: Tablo ekle
   sheet_change: Tabloyu düzenle
   sheet_fill_off: Önce bir tablo ekleyin
@@ -821,8 +821,8 @@ kings_scheduler:
   override_title: Program değişikliği iste
   override_help: Tehlikeli bir sunucu mu keşfettiniz? Rakip sunucunun numarasını girin
   target_week: KvK haftası
-  week1_option: 1. Hafta Cuma (Boss 2 rakibi)
-  week2_option: 2. Hafta Cuma (Boss 3 rakibi)
+  week1_option: 1. Hafta Cuma (Boss 2)
+  week2_option: 2. Hafta Cuma (Boss 3)
   opponent: Keşfedilen rakip (sunucu)
   opponent_example: ör. S94, S77
   disclaimer: "*Değişiklikler, doğrulanması için Discord'daki liderlere senato teklifi olarak gönderilir."

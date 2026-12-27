@@ -385,7 +385,7 @@ nominate:
   loading: Caricamento della pagina delle nomine…
   add_placeholder: 'Aggiungi un giocatore: nome o ID'
   add_full: Ogni scrigno ha un nome
-  paste_list: Incolla una lista
+  paste_list: Incolla lista
   paste_add: Aggiungi questi
   already_listed: 'Già nella lista: {name}.'
   not_added_one: '1 non aggiunto: non ci sono abbastanza scrigni.'
@@ -403,8 +403,8 @@ nominate:
   id_found: Digitato come ID giocatore {id}
   id_unknown: Nessun membro di [{tag}] ha l'ID {id}
   save: Salva lista
-  sheet_fill: Compila dal foglio
-  sheet_link: Aggiungi foglio
+  sheet_fill: Dal foglio
+  sheet_link: "+ Foglio"
   sheet_change: Modifica foglio
   sheet_fill_off: Aggiungi prima un foglio
   test_banner: 'Link di prova: nulla viene salvato.'
@@ -821,8 +821,8 @@ kings_scheduler:
   override_title: Richiedi una sostituzione
   override_help: Hai scoperto un server pericoloso? Inserisci il numero del server avversario
   target_week: Settimana KvK
-  week1_option: Venerdì, Settimana 1 (avversario del Boss 2)
-  week2_option: Venerdì, Settimana 2 (avversario del Boss 3)
+  week1_option: Ven., Settimana 1 (Boss 2)
+  week2_option: Ven., Settimana 2 (Boss 3)
   opponent: Avversario scoperto (server)
   opponent_example: es. S94, S77
   disclaimer: "*Le sostituzioni vengono inviate come proposta del senato alla leadership su Discord, che le verifica."

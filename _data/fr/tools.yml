@@ -403,8 +403,8 @@ nominate:
   id_found: Saisi comme ID de joueur {id}
   id_unknown: Aucun membre de [{tag}] ne possède l'ID {id}
   save: Enregistrer la liste
-  sheet_fill: Remplir depuis la feuille
-  sheet_link: Ajouter une feuille
+  sheet_fill: De la feuille
+  sheet_link: "+ Feuille"
   sheet_change: Modifier la feuille
   sheet_fill_off: Ajoutez d'abord une feuille
   test_banner: 'Lien de test : rien n''est enregistré.'
@@ -821,8 +821,8 @@ kings_scheduler:
   override_title: Demander une substitution
   override_help: Vous avez repéré un serveur dangereux ? Entrez le numéro du serveur adverse
   target_week: Semaine de KvK
-  week1_option: Vendredi, semaine 1 (adversaire du Boss 2)
-  week2_option: Vendredi, semaine 2 (adversaire du Boss 3)
+  week1_option: Ven., semaine 1 (Boss 2)
+  week2_option: Ven., semaine 2 (Boss 3)
   opponent: Adversaire repéré (serveur)
   opponent_example: 'ex. : S94, S77'
   disclaimer: "*Les substitutions sont envoyées comme proposition du sénat aux dirigeants sur Discord, pour vérification."
