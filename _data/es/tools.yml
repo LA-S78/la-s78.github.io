@@ -2339,8 +2339,8 @@ season_pauses:
   fix_no_weeks: Ninguna próxima semana se puede corregir en este momento.
 lantern:
   page_title: Mantén la linterna encendida
-  support_line: 'Este juego es gratuito. Si quieres ayudar con los costes de funcionamiento:'
-  support_link: Apoya al sitio
+  support_line: 'Este juego es gratuito. Si deseas ayudar con los costos de mantenimiento:'
+  support_link: Apoyar al sitio
   ribbon: "[{tag}] {set} · Nivel de la baliza {level}"
   sign_in_needed: Inicia sesión con Discord para jugar.
   sign_in: Iniciar sesión con Discord
@@ -2348,40 +2348,40 @@ lantern:
   loading: Encendiendo la linterna…
   load_failed: No se pudo alcanzar la baliza. Intentando de nuevo en breve.
   state_roaring: Llama rugiente
-  state_steady: Llama constante
+  state_steady: Llama estable
   state_smoldering: Brasas humeantes
-  state_cold: Ceniza fría
-  drop_pct: "{n}% de probabilidad de caída"
-  oil: "{n}% de aceite"
+  state_cold: Cenizas frías
+  drop_pct: "{n}% de probabilidad de obtención"
+  oil: "{n}% aceite"
   oil_label: Aceite
   burning_for: Ardiendo por {time}
   cold_for: Fría por {time}
   never_lit: Nunca encendida
   stoke_now: Alimentar (+{n}%)
   relight_now: Reencender (+{n}%)
-  stoke_others: El turno de alguien más
+  stoke_others: Es el turno de alguien más
   stoke_wait: Próxima alimentación {when}
-  brazier_label: 'El brasero: {state}, {n}% de aceite. Toca para alimentar.'
-  hint_oil: Una alimentación por minuto, compartida por todos · tus alimentaciones dan recompensas cada {every} · {chance}% de probabilidad de caída ahora · {shiny}% Brillante
-  hint_reward_wait: 'Tu próxima alimentación con recompensa: {when}'
+  brazier_label: 'El brasero: {state}, {n}% aceite. Toca para alimentar.'
+  hint_oil: Una alimentación por minuto, compartida por todos · tus alimentaciones otorgan recompensas cada {every} · {chance}% probabilidad de obtención ahora · {shiny}% Brillante
+  hint_reward_wait: 'Tu próxima alimentación recompensada: {when}'
   fact_next: Siguiente nivel
   fact_next_top: Nivel máximo
   fact_best: Mejor racha
   fact_best_value: Nivel {level}
-  fact_cold: Se enfría
-  fact_last: Última alimentación
+  fact_cold: Se apaga
+  fact_last: Última vez alimentada
   fact_last_value: "{name}, {when}"
-  drop_heading: "¡Pegatina {rarity}!"
-  drop_heading_shiny: "¡Pegatina {rarity} brillante!"
+  drop_heading: "¡Sticker {rarity}!"
+  drop_heading_shiny: "¡Sticker {rarity} Brillante!"
   drop_claim: Toca para reclamar
-  drop_announce: Una pegatina cayó de la baliza. El primero en reclamarla se la queda.
+  drop_announce: Un sticker cayó de la baliza. El primero en reclamarlo se lo queda.
   shiny_word: Brillante
   level_up: "¡Has alcanzado el nivel {level}!"
-  failed: Algo falló. Por favor, inténtalo de nuevo.
+  failed: Algo salió mal. Por favor, intenta de nuevo.
   my_level: Tu nivel
   my_xp: "{into}/{need} XP para el nivel {next}"
   journal_title: "[{tag}] Diario de campo · {set}"
-  collected: Pegatinas recolectadas {have}/{all} · {shiny} Brillantes
+  collected: Stickers coleccionados {have}/{all} · {shiny} Brillantes
   page_one: Página I · Oficiales
   page_two: Página II · Miembros
   sort_label: Ordenar el diario
@@ -2396,7 +2396,7 @@ lantern:
   sort_type: Por rango
   sort_rarity: Por rareza
   dupes_toggle: Duplicados
-  dupes_none: 'Aún no hay copias de sobra: una pegatina aparece aquí cuando tienes dos iguales (dos normales o dos Brillantes).'
+  dupes_none: 'Aún no tienes copias de sobra: un sticker aparecerá aquí cuando tengas dos del mismo tipo (dos normales o dos Brillantes).'
   tabs_label: Partes del juego
   tab_album: Álbum
   tab_me: Perfil
@@ -2405,7 +2405,7 @@ lantern:
   tab_style: Estilo
   tab_fire: Fuego
   page_rarity: Página {n} · {rarities}
-  guests_title: "[{tag}] Pegatinas de invitados"
+  guests_title: "[{tag}] Stickers de invitados"
   guests_count: "{have}/{all}"
   guests_note: 'Amigos de {tag}: caen del mismo fuego y cuentan para tu álbum.'
   guest_of: Invitado de [{tag}]
@@ -2417,124 +2417,138 @@ lantern:
   era_title: Era {n}
   era_note: 'De la Era {n} de Last Asylum: caen del mismo fuego y cuentan para tu álbum.'
   fire_title: Juego de fuego
-  fire_note: 'De este mismo juego: caen del mismo fuego y cuentan para tu álbum.'
+  fire_note: 'Del juego en sí: caen del mismo fuego y cuentan para tu álbum.'
   cats_label: Mostrar
-  cat_all: Todas las pegatinas
+  cat_all: Todos los stickers
   cat_own: Miembros de [{tag}]
   cat_guests: Invitados de [{tag}]
   cat_eras: Ambas eras
   cat_count: "{have}/{all}"
-  owned_toggle: En propiedad
-  filter_none: No hay pegatinas que mostrar aquí. Elige otra parte del álbum o desactiva En propiedad.
-  heroes_note: 'Los propios héroes de Last Asylum: caen del mismo fuego y cuentan para tu álbum.'
+  owned_toggle: En posesión
+  filter_none: No hay stickers para mostrar aquí. Elige otra parte del álbum o desactiva En posesión.
+  heroes_note: 'Héroes propios de Last Asylum: caen del mismo fuego y cuentan para tu álbum.'
   extras_note: 'No son jugadores, solo cosas que vale la pena guardar: caen del mismo fuego y cuentan para tu álbum.'
   achieve_title: Logros
   achieve_level: Nivel {level}
   achieve_need_relights: "{n} reencendidos"
   achieve_need_stokes: "{n} alimentaciones"
-  achieve_need_kinds: "{n} pegatinas"
+  achieve_need_kinds: "{n} stickers"
   achieve_need_shinies: "{n} Brillantes"
   achieve_need_shinyKinds: "{n} tipos de Brillantes"
   achieve_need_given: "{n} donados"
-  achieve_note_titles: 'Ganado, nunca encontrado: uno por cada título que trae tu nivel y algunos obtenidos al jugar. No cuentan para tu álbum.'
+  achieve_note_titles: 'Ganados, nunca encontrados: uno por cada título que trae tu nivel, y por algunos títulos ganados jugando. No cuentan para tu álbum.'
   achieve_locked: aún no ganado
   achieve_new: "🏆 Nuevo logro: {name}!"
-  achieve_shiny_buy: Hazla Brillante · {cost}
+  achieve_shiny_buy: Hacerlo Brillante · {cost}
   achieve_shiny_sure: 'Presiona de nuevo: {cost} monedas'
-  achieve_shiny_done: "🌟 {name} ahora es Brillante! 🪙 {coins} restantes."
+  achieve_shiny_done: "🌟 ¡{name} ahora es Brillante! 🪙 {coins} restantes."
   rarity_range: "{from} – {to}"
   stat_stokes: Alimentaciones
   stat_relights: Reencendidos
-  stat_stickers: Pegatinas
-  stat_shiny: Brillantes
+  stat_stickers: Stickers
+  stat_shiny: Brillante
   stat_of: "{n}/{all}"
-  place: 'Puesto #{place} de {of} en WLO por XP'
+  place: 'Rango #{place} de {of} en WLO por XP'
   place_none: Alimenta la baliza para unirte al ranking de WLO
   missing: "???"
   rarity_common: Común
   rarity_uncommon: Poco común
-  rarity_rare: Rara
-  rarity_epic: Épica
+  rarity_rare: Raro
+  rarity_epic: Épico
   rarity_relic: Reliquia
   owned_count: "×{n}"
   shiny_count: "{n} Brillante"
   inspect_close: Cerrar
   download: Descargar
-  download_shiny: Descargar Brillante (animada)
+  download_shiny: Descargar Brillante (animado)
   download_shiny_still: Descargar Brillante
   download_alt: Descargar arte alternativo
   inspect_have_one: Tienes {n} copia
   inspect_have_other: Tienes {n} copias
   rank_r5: Líder de alianza (R5)
   test_title: Panel de prueba
-  test_note: 'Solo administradores en el sitio de prueba: cambia el juego de prueba para todos los que están en él. Nunca en el sitio en vivo.'
-  test_drop: Soltar una pegatina
-  test_drop_shiny: Soltar una Brillante
-  test_end_cooldown: Terminar el tiempo de espera
+  test_note: 'Solo administradores en el sitio de prueba: cambia el juego de prueba para todos los que estén en él. Nunca en el sitio oficial.'
+  test_drop: Soltar un sticker
+  test_drop_shiny: Soltar un Brillante
+  test_end_cooldown: Finalizar el tiempo de espera
   test_rarity: Calcular rarezas ahora
   test_rarity_done: Rarezas calculadas a partir del poder de {n} jugadores.
-  test_rarity_none: 'El rastreador no respondió: las rarezas permanecen sin cambios.'
+  test_rarity_none: 'El rastreador no respondió: las rarezas no han cambiado.'
   test_rarity_unlinked: 'Aún no encontrado en el juego (¿renombrado o no en estas alianzas?): {names}'
   notice_close: Cerrar
-  info_toggle: Info
-  live_on: 'Actualizaciones en vivo: encendidas.'
+  info_toggle: Información
+  live_on: 'Actualizaciones en vivo: activadas.'
   live_connecting: 'Actualizaciones en vivo: conectando…'
-  live_off: 'Actualizaciones en vivo: apagadas ({why}). La página verifica cada 30 segundos en su lugar.'
+  live_off: 'Actualizaciones en vivo: desactivadas ({why}). La página verifica cada 30 segundos en su lugar.'
   live_channel: canal
-  live_off_plain: 'Actualizaciones en vivo: apagadas. La página verifica cada 30 segundos en su lugar.'
+  live_off_plain: 'Actualizaciones en vivo: desactivadas. La página verifica cada 30 segundos en su lugar.'
   alerts_off: Alertarme
-  alerts_on: Alertas encendidas
-  alerts_said: Recibirás una notificación cuando comience un evento o una ronda de chispas mientras esta pestaña esté en segundo plano (durante 10 minutos después de dejarla).
+  alerts_on: Alertas activadas
+  alerts_said: Recibirás una notificación cuando comience un evento o una ronda de chispas mientras esta pestaña esté en segundo plano (por 10 minutos después de dejarla).
   alerts_blocked: Las notificaciones están bloqueadas para este sitio en la configuración del navegador.
-  alerts_device_said: Se avisará a este dispositivo cuando comience una ronda de chispas o un evento, o el fuego esté casi apagado, incluso con la página cerrada.
-  alerts_drops: También cuando cae una pegatina
-  alerts_drops_help: Las pegatinas a menudo se reclaman en segundos, por lo que muchas de estas llegan demasiado tarde.
-  alerts_ios: En iPhone o iPad, añade este sitio a tu pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrelo desde allí para recibir alertas con la página cerrada.
+  alerts_device_said: Este dispositivo será notificado cuando comience una ronda de chispas o un evento, o cuando el fuego esté casi por apagarse, incluso con la página cerrada.
+  alerts_drops: También cuando cae un sticker
+  alerts_drops_help: Los stickers a menudo se reclaman en segundos, por lo que muchas de estas alertas llegan tarde.
+  alerts_ios: En iPhone o iPad, añade este sitio a tu pantalla de inicio (Compartir → Agregar a la pantalla de inicio) y ábrelo desde allí para recibir alertas con la página cerrada.
   test_oil: Aceite {n}%
   test_level_down: Nivel de baliza −1
   test_level_up: Nivel de baliza +1
   test_reward: Mis recompensas ahora
-  test_gale: Vendaval ahora
-  test_thief: Ladrón de aceite ahora
-  test_event_end: Terminar el evento
-  gale_title: "¡Está soplando un vendaval!"
-  gale_text: El aceite se quema tres veces más rápido hasta que {need} jugadores protejan la llama ({have}/{need} hasta ahora). Pasa {when}.
+  test_gale: Una ráfaga ahora
+  test_thief: Un ladrón de aceite ahora
+  test_event_end: Finalizar el evento
+  gale_title: "¡Está soplando una ráfaga!"
+  gale_text: El aceite se consume tres veces más rápido hasta que {need} jugadores protejan la llama ({have}/{need} hasta ahora). Pasará {when}.
   gale_btn: Proteger la llama
   gale_mine: 'Estás protegiendo la llama. {have}/{need}: ¡se necesitan más manos!'
-  gale_calmed: El vendaval fue repelido por {names}.
-  gale_passed: 'El vendaval se apagó solo: nadie protegió la llama a tiempo.'
+  gale_calmed: La ráfaga fue contenida por {names}.
+  gale_passed: 'La ráfaga se disipó: nadie protegió la llama a tiempo.'
   thief_title: "¡Un ladrón de aceite!"
-  thief_text: Roba {n}% del aceite por minuto, escondiéndose detrás de uno de los barriles. Cada jugador puede buscar uno. Huye {when}.
+  thief_text: Roba {n}% de aceite por minuto, escondiéndose detrás de uno de los barriles. Cada jugador puede buscar en uno. Huirá {when}.
   thief_barrel: Barril {n}
   thief_mine: Has buscado en tu barril. Otros pueden intentar con el resto.
-  thief_caught: "{name} atrapó al ladrón de aceite: {n}% del aceite regresó."
-  thief_escaped: El ladrón de aceite escapó con su aceite.
+  thief_caught: "{name} atrapó al ladrón de aceite: {n}% del aceite fue recuperado."
+  thief_escaped: El ladrón de aceite escapó con su botín.
   caravan_title: "¡Una caravana de suministros!"
-  caravan_text2: Vende un barril de aceite (+{oil}%) por {need} monedas, pagado entre todos ({have}/{need} hasta ahora). Se va {when}; si no se paga para entonces, las monedas de todos regresan.
+  caravan_text2: Vende un barril de aceite (+{oil}%) por {need} monedas, pagado entre todos ({have}/{need} hasta ahora). Se va {when}; si no se paga para entonces, las monedas de todos serán devueltas.
   rescue_title: "¡Una caravana de rescate!"
-  rescue_text: El fuego se apagó en el nivel {level}. Su barril (+{oil}%) devuelve el fuego a ese nivel por {need} monedas, pagado entre todos ({have}/{need} hasta ahora). Se va {when}; si no se paga, se pierde el nivel y las monedas de todos regresan.
-  rescue_skip_btn: Despedirla
-  rescue_bought: 'El barril de la caravana de rescate entró: el fuego vuelve al nivel {level}, pagado por {names}. Si se apaga de nuevo antes de ganar un nivel, el próximo rescate costará más.'
-  rescue_left: 'La caravana de rescate se fue sin pagar: se pierde el nivel del fuego y las monedas regresaron.'
-  rescue_sent: 'La caravana de rescate fue despedida: se pierde el nivel del fuego y las monedas regresaron.'
-  caravan_sent: 'La caravana fue despedida: las monedas regresaron.'
-  caravan_mine: Has aportado {n}.
-  feed_stoke: "{name} alimentó"
+  rescue_text: El fuego se apagó en el nivel {level}. Su barril (+{oil}%) devuelve el fuego a ese nivel por {need} monedas, pagado entre todos ({have}/{need} hasta ahora). Se va {when}; si no se paga, el nivel se pierde y las monedas de todos serán devueltas.
+  rescue_skip_btn: Enviar lejos
+  rescue_bought: 'El barril de la caravana de rescate entró: el fuego ha vuelto al nivel {level}, pagado por {names}. Si se apaga de nuevo antes de ganar un nivel, el próximo rescate costará más.'
+  rescue_left: 'La caravana de rescate se fue sin pago: el nivel del fuego se pierde y las monedas fueron devueltas.'
+  rescue_sent: 'La caravana de rescate fue enviada lejos: el nivel del fuego se pierde y las monedas fueron devueltas.'
+  caravan_sent: 'La caravana fue enviada lejos: las monedas fueron devueltas.'
+  caravan_mine: Has contribuido con {n}.
+  feed_stoke: "{name} alimentó el fuego"
   feed_relight: "{name} reencendió el fuego"
   feed_claim: "{name} reclamó {sticker}"
-  feed_claim_shiny: "{name} reclamó una {sticker} Brillante"
+  feed_claim_shiny: "{name} reclamó un {sticker} Brillante"
   feed_shield: "{name} protegió la llama"
-  feed_calmed: "{name} detuvo el vendaval"
+  feed_calmed: "{name} contuvo la ráfaga"
   feed_search: "{name} buscó en un barril"
   feed_caught: "{name} atrapó al ladrón"
+  feed_torch: "{name} presionó una linterna"
+  feed_torchlit: "{name} encendió la última linterna"
   feed_dry: "{name} ayudó a secar la madera"
+  torches_title: "¡Las linternas de señal están apagadas!"
+  torches_text: 'Cuelgan en círculo: presionar una también enciende la de cada lado (1 y 5 son vecinos). Enciende las cinco para +{oil}% aceite: se puede hacer en {moves} presiones. El tiempo se agota {when}.'
+  torches_text_trial: 'Cuelgan en círculo: presionar una también enciende la de cada lado (1 y 5 son vecinos). Enciende las cinco: se puede hacer en {moves} presiones. El tiempo se agota {when}. Prueba de Administrador: sin recompensas.'
+  torches_tap: Toca una linterna sobre el fuego.
+  torches_left_one: Tienes 1 presión.
+  torches_left_two: Tienes 2 presiones.
+  torches_left_none: 'Has usado tu presión: otros deben encender el resto. Todos obtienen una segunda cuando {again} jugadores hayan presionado.'
+  torch_lit: 'Linterna {n}, encendida: presiona para girarla a ella y a sus vecinos'
+  torch_dark: 'Linterna {n}, apagada: presiona para girarla a ella y a sus vecinos'
+  torches_lit: Todas las linternas de señal arden (+{oil}%), encendidas por {names}.
+  torches_lit_trial: 'Todas las linternas de señal arden, encendidas por {names} (una prueba: sin recompensas).'
+  torches_dark: 'Las linternas de señal permanecieron apagadas: nadie las encendió todas a tiempo.'
   feed_dried: "{name} secó la madera"
   feed_kindling: "{name} compró leña seca"
-  feed_chip: "{name} aportó"
+  feed_chip: "{name} contribuyó"
   feed_bought: "{name} pagó a la caravana"
-  caravan_btn: Aportar {n}
+  caravan_btn: Contribuir con {n}
   caravan_bought: El barril de la caravana entró (+{oil}%), pagado por {names}.
-  caravan_left_xp: 'La caravana se fue sin pagar: las monedas regresaron, al igual que la XP por aportar.'
+  caravan_left_xp: 'La caravana se fue sin pago: las monedas fueron devueltas, así como la XP por contribuir.'
   caravan_left_none: 'La caravana siguió su camino: nadie compró su barril.'
   damp_title: "¡Madera húmeda!"
   damp_text: Una alimentación añade la mitad de su aceite hasta que {need} jugadores sequen la madera ({have}/{need} hasta ahora), o alguien compre leña seca por {cost} monedas. Se seca sola {when}.
@@ -2544,38 +2558,39 @@ lantern:
   damp_dried: La madera fue secada por {names}.
   damp_kindled: "{name} compró leña seca: la madera está seca."
   damp_passed: La madera se secó sola al final.
-  event_gift: "🎁 {name} encontró una pegatina: {sticker} ({rarity})."
-  event_gift_mine: "🎁 Encontraste una pegatina: {sticker} ({rarity})."
-  test_caravan: Caravana ahora
+  event_gift: "🎁 {name} encontró un sticker: {sticker} ({rarity})."
+  event_gift_mine: "🎁 Encontraste un sticker: {sticker} ({rarity})."
+  test_caravan: Una caravana ahora
   test_damp: Madera húmeda ahora
+  test_torches: Linternas de señal ahora
   test_wipe: Limpiar el juego de prueba
   test_wipe_beacon: Limpiar la baliza
   test_wipe_xp: Limpiar niveles y XP
-  test_wipe_stickers: Limpiar pegatinas
-  test_wipe_all_confirm: "¿Limpiar el juego de prueba para todos? Se borrará todo el álbum, nivel y XP en el sitio de prueba, y la baliza volverá al nivel 1."
-  test_wipe_beacon_confirm: "¿Limpiar la baliza de prueba? Vuelve al nivel 1 y se enfría. Los jugadores mantienen sus niveles, XP y pegatinas."
-  test_wipe_xp_confirm: "¿Limpiar el nivel y XP de cada jugador de prueba? Se mantienen sus pegatinas y la baliza."
-  test_wipe_stickers_confirm: "¿Limpiar las pegatinas de cada jugador de prueba? Se mantienen sus niveles, XP y la baliza."
+  test_wipe_stickers: Limpiar stickers
+  test_wipe_all_confirm: "¿Limpiar el juego de prueba para todos? Cada álbum, nivel y XP en el sitio de prueba se borrarán, y la baliza volverá al nivel 1."
+  test_wipe_beacon_confirm: "¿Limpiar la baliza de prueba? Volverá al nivel 1 y estará fría. Los jugadores mantienen sus niveles, XP y stickers."
+  test_wipe_xp_confirm: "¿Limpiar el nivel y la XP de cada jugador de prueba? Sus stickers y la baliza permanecen."
+  test_wipe_stickers_confirm: "¿Limpiar los stickers de cada jugador de prueba? Sus niveles, XP y la baliza permanecen."
   test_done: Cambio de prueba realizado.
-  round_title: "✨ ¡Chispas suben de la baliza!"
-  round_help: Toca una linterna (o presiona 1–5) cuando una chispa llegue a ella. El primero en atrapar una chispa se la queda.
+  round_title: "✨ ¡Están surgiendo chispas de la baliza!"
+  round_help: Toca una linterna (o presiona 1–5) a medida que una chispa la alcanza. El primero en atrapar una chispa se la queda.
   round_lanterns: 'Linternas: atrapa una chispa'
   round_lantern_0: Linterna roja
   round_lantern_1: Linterna naranja
   round_lantern_2: Linterna amarilla
   round_lantern_3: Linterna verde
   round_lantern_4: Linterna azul
-  round_started: 'Comenzó una ronda de chispas: ¡atrapa las chispas mientras llegan a las linternas!'
+  round_started: "¡Ha comenzado una ronda de chispas: atrapa las chispas mientras llegan a las linternas!"
   round_caught: "¡Atrapada! +{xp} XP, +{coins} monedas."
-  round_shiny: "🌟 Encontraste una pegatina brillante entre las brasas: {name} ({rarity}, +{xp} XP)!"
-  round_shiny_other: "🌟 {name} encontró una pegatina Brillante entre las brasas: {sticker} ({rarity})."
+  round_shiny: "🌟 Encontraste un sticker brillante entre las brasas: {name} ({rarity}, +{xp} XP)!"
+  round_shiny_other: "🌟 {name} encontró un sticker Brillante entre las brasas: {sticker} ({rarity})."
   round_taken: Alguien fue más rápido.
-  round_none: 'No hay chispa allí: espera un momento.'
-  round_over_none: Las chispas se han apagado. No atrapaste ninguna esta vez.
-  round_over_some_one: Las chispas se han apagado. Atrapaste {n} chispa (+{xp} XP, +{coins} monedas).
-  round_over_some_other: Las chispas se han apagado. Atrapaste {n} chispas (+{xp} XP, +{coins} monedas).
-  test_sparks: Comenzar una ronda de chispas
-  test_sparks_started: Se inició una ronda de chispas.
+  round_none: 'No hay chispa ahí: espera un momento.'
+  round_over_none: Las chispas se han extinguido. No atrapaste ninguna esta vez.
+  round_over_some_one: Las chispas se han extinguido. Atrapaste {n} chispa (+{xp} XP, +{coins} monedas).
+  round_over_some_other: Las chispas se han extinguido. Atrapaste {n} chispas (+{xp} XP, +{coins} monedas).
+  test_sparks: Iniciar una ronda de chispas
+  test_sparks_started: Una ronda de chispas ha comenzado.
   test_sparks_busy: 'No se inició ninguna ronda: ya hay una en curso.'
   coins_one: "{n} moneda"
   coins_other: "{n} monedas"
@@ -2583,69 +2598,69 @@ lantern:
   boosted: "(XP ×{mult} de tu potenciador.)"
   shop_title: La tienda
   hearth_title: El Hogar
-  hearth_note: 'Mejoras compartidas para la baliza: las monedas de todos las construyen, y toda la alianza gana.'
+  hearth_note: 'Mejoras compartidas para la baliza: las monedas de todos las construyen, y toda la alianza se beneficia.'
   hearth_bellows: Fuelles
   hearth_reserve: Reserva de aceite
   hearth_lucky: Brasas afortunadas
-  hearth_effect_bellows: 'Cada alimentación tiene un {n}% de probabilidad de aumentar: el doble de aceite.'
-  hearth_effect_reserve: El aceite se quema {n}% más lento.
-  hearth_effect_lucky: Una pegatina que cae tiene un {n}% más de probabilidad de ser Brillante.
+  hearth_effect_bellows: 'Cada alimentación tiene un {n}% de probabilidad de encenderse: doble de aceite.'
+  hearth_effect_reserve: El aceite se consume {n}% más lento.
+  hearth_effect_lucky: Un sticker que cae tiene un {n}% más de probabilidad de ser Brillante.
   hearth_from_one: "(desde el nivel 1)"
   hearth_level: Nivel {level}/{max}
   hearth_next: "{into}/{need} para el nivel {next}"
   hearth_top: En el nivel máximo
-  give: Dar {n}
-  gave: Diste {n} monedas a {name}. ¡Gracias!
+  give: Donar {n}
+  gave: Donaste {n} monedas a {name}. ¡Gracias!
   hearth_up: "{name} alcanzó el nivel {level}!"
   hearth_maxed: "{name} ya está en el nivel máximo."
-  no_coins: No tienes monedas para dar. Alimenta la baliza y atrapa chispas para ganar algunas.
-  market_title: El mercado de brasas
-  market_note2: Un potenciador multiplica la XP que obtienes por alimentaciones, reencendidos y pegatinas. Uno a la vez.
-  booster_kindle: Encendido
+  no_coins: No tienes monedas para donar. Alimenta la baliza y atrapa chispas para ganar algunas.
+  market_title: El Mercado de Brasas
+  market_note2: Un potenciador multiplica la XP que obtienes de las alimentaciones, reencendidos y stickers. Uno a la vez.
+  booster_kindle: Encender
   booster_blaze: Llamarada
-  booster_longburn: Larga combustión
+  booster_longburn: Ardor duradero
   booster_line: XP ×{mult} por {time}
   buy: Comprar · {cost}
   booster_on: 'Tu potenciador: XP ×{mult}, termina {when}.'
   bought: "{name} está encendido: XP ×{mult}, termina {when}."
-  boost_active: Tu potenciador sigue ardiendo. Compra otro cuando termine.
+  boost_active: Tu potenciador aún sigue encendido. Compra otro cuando termine.
   too_poor: Eso cuesta {cost} monedas, y tienes {coins}.
   titles_title: Títulos
-  titles_note: Tu título aparece debajo de tu nombre en tu tarjeta de perfil y al lado en las tablas de clasificación. Los niveles y el juego ganan algunos; el resto son por monedas y tuyos para siempre.
+  titles_note: Tu título se muestra debajo de tu nombre en tu tarjeta de perfil y junto a él en los marcadores. Algunos se ganan con niveles y jugando; el resto son por monedas y tuyos para siempre.
   titles_level_group: De tu nivel
-  titles_earned_group: Ganado al jugar
+  titles_earned_group: Ganados jugando
   titles_bought_group: Por monedas
   titles_from_level: Nivel {level}
   titles_progress: "{have}/{need} {what}"
   titles_stat_relights: reencendidos
   titles_stat_stokes: alimentaciones
-  titles_stat_kinds: pegatinas diferentes
-  titles_stat_shinies: pegatinas Brillantes
-  titles_stat_shinyKinds: pegatinas con Brillante
-  titles_stat_given: monedas dadas al Hogar
-  titles_wear: Llevar
-  titles_worn: Llevando
-  titles_level_back: Lleva el de tu nivel
-  titles_now: Ahora llevas {name}.
-  titles_bought: "{name} es tuyo, y lo llevas ahora."
+  titles_stat_kinds: stickers diferentes
+  titles_stat_shinies: stickers Brillantes
+  titles_stat_shinyKinds: stickers con un Brillante
+  titles_stat_given: monedas donadas al Hogar
+  titles_wear: Usar
+  titles_worn: Usando
+  titles_level_back: Usar el de tu nivel
+  titles_now: Ahora usas {name}.
+  titles_bought: "{name} es tuyo, y lo usas ahora."
   titles_locked: Aún no has ganado {name}.
-  titles_from_trader: Del comerciante ambulante
-  trader_title: El comerciante ambulante
+  titles_from_trader: Del Comerciante Errante
+  trader_title: El Comerciante Errante
   trader_note: 'Nuevas mercancías cada lunes (UTC): un título vendido solo esa semana, y un objetivo al que toda la alianza dona monedas.'
   trader_ends: Se va {when}
-  trader_title_note: 'Título de la semana: vendido solo esta semana, y rara vez regresa.'
+  trader_title_note: 'Título de la semana: vendido solo esta semana, y vuelve raramente.'
   trader_owned: Tuyo
   trader_goal_title: El objetivo de la alianza
-  trader_goal_next: Alcáncenlo juntos y la probabilidad de caída de todos sube un {pct}% por {hours} horas.
+  trader_goal_next: Alcáncenlo juntos y la probabilidad de obtención de todos aumenta un {pct}% por {hours} horas.
   trader_goal_note: Monedas de todos esta semana
-  trader_goal_done: El objetivo de esta semana se ha alcanzado. Uno nuevo comienza el lunes.
-  favour_on: "¡Alcanzado! La probabilidad de caída de todos es {pct}% más alta, termina {when}."
-  trader_gave: Diste {n} monedas al objetivo de la alianza. ¡Gracias!
-  trader_reached: "¡El objetivo se alcanzó! La probabilidad de caída de todos es {pct}% más alta por un tiempo."
+  trader_goal_done: El objetivo de esta semana ha sido alcanzado. Uno nuevo comienza el lunes.
+  favour_on: "¡Alcanzado! La probabilidad de obtención de todos es {pct}% mayor, termina {when}."
+  trader_gave: Donaste {n} monedas al objetivo de la alianza. ¡Gracias!
+  trader_reached: "¡El objetivo ha sido alcanzado! La probabilidad de obtención de todos es {pct}% mayor por un tiempo."
   embers_title: Estilos de brasas
-  embers_note: Elige qué sube del fuego en esta página. Al igual que el color de tu llama, se muestra para todos desde tu próxima alimentación hasta que alguien más alimente. Los estilos comprados son tuyos para siempre. No se muestra en la imagen de Discord.
+  embers_note: Elige qué surge del fuego en esta página. Al igual que el color de tu llama, se muestra para todos desde tu próxima alimentación hasta que alguien más alimente. Los estilos comprados son tuyos para siempre. No se muestra en la imagen de Discord.
   ember_sparks: Chispas
-  ember_sparks_note: Propias del fuego. Siempre toman el color de la llama.
+  ember_sparks_note: Del propio fuego. Siempre toman el color de la llama.
   ember_petals: Pétalos
   ember_stars: Estrellas
   ember_snow: Nieve
@@ -2654,20 +2669,20 @@ lantern:
   ember_use: Usarlo
   ember_in_use: En uso
   ember_now: Tus brasas ahora son {name}, a partir de tu próxima alimentación.
-  ember_bought: "{name} es tuyo, y en uso a partir de tu próxima alimentación."
-  ember_match: Coincidir con mi color de llama
-  ember_match_on: 'Encendido: tu estilo de brasa toma los colores de tu llama.'
-  ember_match_off: 'Apagado: tu estilo de brasa mantiene sus propios colores.'
-  ember_match_now_on: Tu estilo de brasa tomará los colores de tu llama, a partir de tu próxima alimentación.
-  ember_match_now_off: Tu estilo de brasa mantendrá sus propios colores, a partir de tu próxima alimentación.
+  ember_bought: "{name} es tuyo, y en uso desde tu próxima alimentación."
+  ember_match: Coincidir con el color de mi llama
+  ember_match_on: 'Activado: tu estilo de brasa toma los colores de tu llama.'
+  ember_match_off: 'Desactivado: tu estilo de brasa mantiene sus propios colores.'
+  ember_match_now_on: Tu estilo de brasa tomará los colores de tu llama, desde tu próxima alimentación.
+  ember_match_now_off: Tu estilo de brasa mantendrá sus propios colores, desde tu próxima alimentación.
   flames_title: Colores de llama
   flame_steward_note: 'Solo administradores por ahora: aún en proceso.'
   flames_note: 'Alimenta con tu propio color: la baliza arde en él, aquí y en la imagen del juego en Discord, hasta que alguien alimente de nuevo. Los colores comprados son tuyos para siempre.'
   char_title: Tu personaje
-  char_note2: Quién está en el fuego por ti después de alimentar o reclamar una pegatina. Libre de cambiar.
+  char_note2: Quién está en el fuego por ti después de alimentar o reclamar un sticker. Cambio gratuito.
   char_animals: Animales
   char_stbernard: San Bernardo
-  char_sheepdog: Pastor ovejero
+  char_sheepdog: Pastor
   char_fox: Zorro
   char_cat: Gato
   char_yours: Tu personaje
@@ -2675,7 +2690,7 @@ lantern:
   char_change: Toca para elegir
   char_auto: Sorpréndeme
   char_n: Personaje {n}
-  char_now: Ese eres tú en el fuego ahora. Los demás lo ven a partir de tu próxima alimentación.
+  char_now: Ese eres tú en el fuego ahora. Los demás lo verán desde tu próxima alimentación.
   char_auto_now: El juego elige por ti de nuevo.
   flame_gold: Oro
   flame_red: Rojo
@@ -2704,63 +2719,63 @@ lantern:
   flame_star_now: El fuego estelar ahora arde sobre tu color.
   flame_star_gone: El fuego estelar está apagado.
   flame_star_bought: 'El fuego estelar es tuyo: arde sobre tu color.'
-  star_match: 'Fuego estelar: coincidir con mi color de llama'
-  star_match_on: 'Encendido: el fuego estelar toma el color de tu llama.'
-  star_match_off: 'Apagado: el fuego estelar mantiene su propio cielo nocturno.'
+  star_match: 'Fuego estelar: coincidir con el color de mi llama'
+  star_match_on: 'Activado: el fuego estelar toma el color de tu llama.'
+  star_match_off: 'Desactivado: el fuego estelar mantiene su propio cielo nocturno.'
   star_match_none: 'Este color aún no tiene su propio fuego estelar: mantiene su propio cielo nocturno.'
-  star_match_now_on: El fuego estelar tomará el color de tu llama, a partir de tu próxima alimentación.
-  star_match_now_off: El fuego estelar mantendrá su propio cielo nocturno, a partir de tu próxima alimentación.
+  star_match_now_on: El fuego estelar tomará el color de tu llama, desde tu próxima alimentación.
+  star_match_now_off: El fuego estelar mantendrá su propio cielo nocturno, desde tu próxima alimentación.
   flame_use: Alimentar con él
-  flame_unlock_note: Gratis una vez que poseas {need} colores comprados · {have} de {need}
+  flame_unlock_note: Gratis cuando tengas {need} colores comprados · {have} de {need}
   flame_unlocked_note: Tuyo por poseer {need} colores comprados
   flame_in_use: Tu llama
   flame_now: Tus alimentaciones ahora arden en {name}.
   flame_bought: "{name} es tuyo: tus alimentaciones arden en él ahora."
-  looks_title: Marcos y cubiertas
-  looks_note: Un marco alrededor de tu foto en tu perfil, y una cubierta para tu álbum. Los demás también los ven. Los comprados son tuyos para siempre.
+  looks_title: Marcos y portadas
+  looks_note: Un marco alrededor de tu imagen en tu perfil, y una portada para tu álbum. Los demás también los ven. Los comprados son tuyos para siempre.
   look_frame_fire: Anillo de fuego
   look_cover_fire: Tomo ardiente
-  look_frame_none: Marco sencillo
-  look_cover_none: Libro sencillo
-  look_use: Mostrar
+  look_frame_none: Marco simple
+  look_cover_none: Libro simple
+  look_use: Mostrarlo
   look_in_use: En exhibición
   look_now: Ahora muestras {name}.
-  look_bought: "{name} es tuyo, y se muestra ahora."
-  reroll_note: 'Cambia una copia de sobra por otra pegatina {rarity}, elegida al azar: tal vez una que no tengas, tal vez otro duplicado. Una copia Brillante se convierte en una Brillante al cambiarla.'
-  reroll_lone: Ninguna otra pegatina tiene esta rareza hoy, así que no se puede cambiar.
+  look_bought: "{name} es tuyo, y en exhibición ahora."
+  reroll_note: 'Cambia una copia de sobra por otro sticker {rarity}, elegido al azar: quizás uno que no tienes, quizás otro duplicado. Una copia Brillante se convierte en otra Brillante.'
+  reroll_lone: Ningún otro sticker tiene esta rareza hoy, por lo que no puede ser cambiado.
   reroll_btn: Cambiar una copia · {cost}
-  reroll_shiny_btn: Cambiar la Brillante · {cost}
-  rerolled: "¡Cambiaste una {old} por {name} ({rarity})! +{xp} XP."
-  reroll_was_dupe: 'Ya tenías esta: cuenta como duplicado.'
-  reroll_gone: Ya no tienes una {name} de sobra.
+  reroll_shiny_btn: Cambiar el Brillante · {cost}
+  rerolled: "¡Cambiaste un {old} por {name} ({rarity})! +{xp} XP."
+  reroll_was_dupe: 'Ya tenías este: cuenta como un duplicado.'
+  reroll_gone: Ya no tienes un {name} de sobra.
   reroll_new: Nuevo
   burn_btn: Quemar una copia · +{coins}
-  burn_shiny_btn: Quemar la Brillante · +{coins}
-  burn_sure: Presiona de nuevo para quemarla · +{coins}
-  spare_keep_last: 'Solo puedes cambiar o quemar una copia de sobra: tu última copia normal y tu última Brillante siempre se guardan. Con dos del mismo tipo puedes intercambiar o quemar una.'
-  spare_keep_last_burn: 'Solo puedes quemar una copia de sobra: tu última copia normal y tu última Brillante siempre se guardan. Con dos del mismo tipo puedes quemar una.'
-  burned: Quemaste una {name} por {coins} monedas.
+  burn_shiny_btn: Quemar el Brillante · +{coins}
+  burn_sure: Presiona de nuevo para quemarlo · +{coins}
+  spare_keep_last: 'Solo puedes cambiar o quemar una copia de sobra: tu última copia regular y tu último Brillante siempre se mantienen. Con dos del mismo tipo puedes cambiar o quemar una.'
+  spare_keep_last_burn: 'Solo puedes quemar una copia de sobra: tu última copia regular y tu último Brillante siempre se mantienen. Con dos del mismo tipo puedes quemar una.'
+  burned: Quemaste un {name} por {coins} monedas.
   merge_btn: Fusionar {need} → {up}
   merge_shiny_btn: Fusionar {need} Brillantes → {up}
-  merge_note: Fusiona {need} copias de sobra {rarity} (esta primero) en una pegatina {up} aleatoria. Tienes {have} copias de sobra {rarity}.
-  merge_short: Con {need} copias de sobra {rarity} puedes fusionarlas en una pegatina {up} aleatoria. Tienes {have}.
-  merge_shiny_note: Fusiona {need} copias de sobra Brillantes {rarity} (esta primero) en una pegatina Brillante {up} aleatoria. Tienes {have} copias de sobra Brillantes {rarity}.
-  merge_shiny_short: Con {need} copias de sobra Brillantes {rarity} puedes fusionarlas en una pegatina Brillante {up} aleatoria. Tienes {have}.
+  merge_note: Fusiona {need} copias de sobra {rarity} (esta primero) en un sticker {up} al azar. Tienes {have} copias de sobra {rarity}.
+  merge_short: Con {need} copias de sobra {rarity} puedes fusionarlas en un sticker {up} al azar. Tienes {have}.
+  merge_shiny_note: Fusiona {need} copias de sobra Brillantes {rarity} (esta primero) en un sticker {up} Brillante al azar. Tienes {have} copias de sobra Brillantes {rarity}.
+  merge_shiny_short: Con {need} copias de sobra Brillantes {rarity} puedes fusionarlas en un sticker {up} Brillante al azar. Tienes {have}.
   merge_sure: Presiona de nuevo para fusionar {need} copias
-  merge_gone: 'Esas copias de sobra ya no están allí: no se fusionó nada.'
-  merged: "¡Fusionado en {name} ({rarity}), nueva en tu álbum! +{xp} XP"
+  merge_gone: 'Esas copias de sobra ya no están: no se fusionó nada.'
+  merged: Fusionado en {name} ({rarity}), ¡nuevo en tu álbum! +{xp} XP
   merged_dupe: Fusionado en {name} ({rarity}), un duplicado. +{xp} XP
-  merged_shiny: "¡Fusionado en una {name} Brillante ({rarity}), nueva en tu álbum! +{xp} XP"
-  merged_shiny_dupe: Fusionado en una {name} Brillante ({rarity}), una copia que ya tenías. +{xp} XP
-  alt_note: 'Arte alternativo: una imagen diferente de esta pegatina para tu álbum. Desbloquéalo una vez con {copies} copias de sobra y {coins} monedas (tu última copia normal y tu última Brillante se guardan), luego cámbialo cuando quieras.'
+  merged_shiny: Fusionado en un {name} Brillante ({rarity}), ¡nuevo en tu álbum! +{xp} XP
+  merged_shiny_dupe: Fusionado en un {name} Brillante ({rarity}), una copia que ya tenías. +{xp} XP
+  alt_note: 'Arte alternativo: una imagen diferente de este sticker para tu álbum. Desbloquéalo una vez con {copies} copias de sobra y {coins} monedas (tu última copia regular y tu último Brillante se mantienen), luego cámbialo cuando quieras.'
   alt_preview: Arte alternativo de {name}
   alt_unlock_btn: Desbloquear arte alternativo · {copies} copias + {coins}
   alt_sure: Presiona de nuevo para desbloquearlo
-  alt_need_copies: Necesitas {copies} copias de sobra de ella (tienes {have}).
+  alt_need_copies: Necesitas {copies} copias de sobra de este (tienes {have}).
   alt_unlocked: 'El arte alternativo de {name} es tuyo: tu álbum lo muestra ahora.'
   alt_on_note: Tu álbum muestra el arte alternativo.
   alt_off_note: Tu álbum muestra la imagen original.
-  alt_show_original: Mostrar la original
+  alt_show_original: Mostrar el original
   alt_show_alt: Mostrar el arte alternativo
 activity:
   page_title: Portal de Discord
