@@ -2541,6 +2541,7 @@ lantern:
   shape_label: Форма огня
   shape_none: Настоящий огонь
   shape_storm: Шторм
+  shape_phoenix: Феникс
   shape_colour: Цвет
   shape_indigo: Индиго
   shape_state: Сила
