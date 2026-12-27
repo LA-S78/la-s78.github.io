@@ -2507,6 +2507,19 @@ lantern:
   inspect_have_one: Hai {n} copia
   inspect_have_other: Hai {n} copie
   rank_r5: Capo alleanza (R5)
+  shape_label: Forma del fuoco
+  shape_none: Il fuoco reale
+  shape_storm: Tempesta
+  shape_colour: Colore
+  shape_indigo: Indaco
+  shape_state: Forza
+  shape_roaring: Ruggente
+  shape_steady: Costante
+  shape_low: Bassa
+  shape_note: Solo per Stewards. Mostra un fuoco non ancora presente nel gioco, solo sul tuo schermo. Nulla viene salvato.
+  shape_loading: Caricamento immagine…
+  shape_ok: Solo sul tuo schermo. L'immagine è stata caricata in {n} secondi.
+  shape_bad: L'immagine non è stata caricata, quindi non è cambiato nulla.
   test_title: Pannello test
   test_note: 'Solo per Stewards sul sito di test: cambia il gioco di test per tutti. Mai sul sito live.'
   test_drop: Rilascia un adesivo
