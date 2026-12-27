@@ -2845,7 +2845,16 @@ function ownEvent(was, ev) {
   const own = {};
   if ('mine' in was) own.mine = was.mine;
   if ('mySearch' in was) own.mySearch = was.mySearch;
-  return { event: { ...ev, ...own, gifts }, ask: false };
+  // How many presses or tries this player has left (the lanterns, the chest): the news says
+  // none, as it's nobody's, which took everyone's buttons until a reload (owner, 2026-12-27).
+  // Kept; and asked afresh when enough players have joined for everyone's second go
+  let again = false;
+  if ('left' in was && 'left' in ev) {
+    own.left = was.left;
+    const n = (e) => (e.names || []).length;
+    again = Boolean(ev.again) && n(was) < ev.again && n(ev) >= ev.again;
+  }
+  return { event: { ...ev, ...own, gifts }, ask: again };
 }
 
 // --- The live feed (owner, 2026-12-20: '"X stoked" with a profile picture shown as a
