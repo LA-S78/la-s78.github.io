@@ -710,8 +710,7 @@
             },
             {
               "name": "🏮 Signal lanterns now: a trial, no rewards (Stewards)",
-              "value": "event-torches",
-              "disabled": true
+              "value": "event-torches"
             },
             {
               "name": "⏹️ End the running event now (Stewards)",
