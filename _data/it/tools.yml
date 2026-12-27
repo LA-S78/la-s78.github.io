@@ -2521,6 +2521,7 @@ lantern:
   shape_label: Forma del fuoco
   shape_none: Il fuoco reale
   shape_storm: Tempesta
+  shape_phoenix: Fenice
   shape_colour: Colore
   shape_indigo: Indaco
   shape_state: Forza

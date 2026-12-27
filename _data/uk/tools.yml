@@ -980,7 +980,7 @@ blacklist_planner:
   what_alliance: альянс
   what_player: гравця
   sent: Пропозицію щодо чорного списку надіслано керівництву в Discord. Вона набуде чинності, коли її схвалить Стюард.
-  id_placeholder: "ID (необов'язково)"
+  id_placeholder: ID (необов'язково)
   id_hint: 'ID гравця в грі. Сайт стежить за ним щодня, тому зміна імені не допоможе сховатися. ID залишається закритим: у Discord видно, хто це, але не номер.'
   id_invalid: ID гравця має від 5 до 15 цифр.
   id_button: ID
@@ -995,7 +995,7 @@ blacklist_planner:
   seen_missing: У грі більше не знайдено
   diff_with_id: з ID гравця
   diff_id: Додати ID гравця {name}
-  aid_placeholder: "ID (необов'язково)"
+  aid_placeholder: ID (необов'язково)
   aid_hint: Номер альянсу в грі. Якщо залишити порожнім, сайт знайде альянс за тегом на нашому сервері. В обох випадках сайт стежить за ним щодня, тому зміна тегу не допоможе сховатися. ID залишається закритим.
   aid_invalid: ID альянсу має від 3 до 10 цифр.
   aid_title: Додати ID альянсу
@@ -2541,6 +2541,7 @@ lantern:
   shape_label: Форма вогню
   shape_none: Справжній вогонь
   shape_storm: Шторм
+  shape_phoenix: Фенікс
   shape_colour: Колір
   shape_indigo: Індиго
   shape_state: Сила
