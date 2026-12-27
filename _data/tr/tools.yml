@@ -2860,6 +2860,23 @@ activity:
     lantern:
       title: Feneri Yanık Tut
       sub: WLO'nun feneri ve çıkartma albümü
+home_tiles:
+  yours: Araçlarınız
+  quick: Hızlı erişim
+  server: Sunucu
+  everyone: Herkes
+  sign_in: İttifakınızın araçlarını burada görmek için giriş yapın
+  sign_in_again: Oturum süreniz doldu. Araçlarınızı görmek için tekrar giriş yapın
+  tools:
+    standings:
+      title: NAP sıralaması
+      sub: İttifak rütbeleri ve NAP içinde kimler var
+    stats:
+      title: Oyuncu istatistikleri
+      sub: Liderlik tabloları, başarılar ve oyuncu arama
+    t10:
+      title: T10 hesaplayıcı
+      sub: T10 birlikleri için hâlâ nelere ihtiyacınız var
 support:
   title: Işıkları açık tut
   intro_costs: LA-S78 ücretsizdir, ancak çalışması ayda biraz maliyetlidir. Yardım etmek isterseniz, bir bahşiş aşağıdaki feneri doldurur. Ay karşılandığında, kavanoz bir sonrakine kadar kapanır.

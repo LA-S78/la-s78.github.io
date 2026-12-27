@@ -215,11 +215,11 @@ nav_anchors:
 status:
   coming_soon: Yakında
 search:
-  guides: Rehberlerde ara...
+  guides: Rehberleri ara...
   placeholder: Ara...
   results_label: Arama sonuçları
-  no_results: "“{query}” için hiçbir şey bulunamadı."
-  unavailable: Arama şu anda kullanılamıyor. Çevrimiçi olduğunda tekrar dene.
+  no_results: "“{query}” için hiçbir sonuç bulunamadı."
+  unavailable: Arama şu anda kullanılamıyor. Çevrimiçi olduğunuzda tekrar deneyin.
 image_viewer:
   close: Kapat
   download: İndir

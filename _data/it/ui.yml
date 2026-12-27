@@ -218,7 +218,7 @@ search:
   guides: Cerca guide...
   placeholder: Cerca...
   results_label: Risultati della ricerca
-  no_results: Nessun risultato trovato per “{query}”.
+  no_results: Nessun risultato per “{query}”.
   unavailable: La ricerca non è disponibile al momento. Riprova quando sei online.
 image_viewer:
   close: Chiudi
