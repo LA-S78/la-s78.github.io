@@ -229,53 +229,53 @@ chart_editor:
   type_progress: Progreso
   type_table: Tabla
   title: Título
-  title_example: p. ej., puntuaciones del Duelo de Alianzas
+  title_example: p. ej. puntos del Duelo de Alianzas
   note: Explicación
-  note_example: p. ej., mínimo de 15M de puntos de Duelo necesarios para el reinicio del viernes
+  note_example: p. ej. mínimo 15M de puntos de Duelo antes del reinicio del viernes
   who_sees: Quién puede verlo
   officers_only: Solo oficiales (R4/R5)
   all_members: Todos los miembros de la alianza
   data: Datos
   data_source: De dónde provienen los datos
   paste: Pegar una tabla
-  link: Enlace de Google Sheet / Doc
+  link: Enlace de hoja de Google / Doc
   paste_help: Copia las celdas de Google Sheets o Excel (primero la fila de encabezado) y pégalas aquí.
   tab_name: Nombre de la pestaña (opcional)
   tab: Pestaña
   order: Orden
-  order_sheet: Como en la hoja
-  order_desc: El más alto primero
-  order_asc: El más bajo primero
-  order_asc_help: El más bajo primero omite las filas sin nada en las columnas mostradas (aquellos que no participaron).
+  order_sheet: De la hoja
+  order_desc: Mayor primero
+  order_asc: Menor primero
+  order_asc_help: "«Menor primero» omite las filas sin datos en las columnas mostradas (quienes no participaron)."
   limit: Mostrar
   limit_all: Todos
-  tabs_on: Mismo rango de varias pestañas (una pestaña por semana, por ejemplo)
+  tabs_on: El mismo rango de varias pestañas (por ejemplo, una por semana)
   tabs_pattern: Nombres de pestañas como
-  tabs_count: Pestañas más recientes a leer
+  tabs_count: Cuántas pestañas recientes leer
   tabs_match: "{n} pestañas coinciden: {names}."
-  tabs_reads: Lee las {n} más recientes, desde {oldest} hasta {newest}.
-  tabs_none: 'Ninguna pestaña coincide. # es cualquier número, * es cualquier cosa: "#/# *" coincide con "06/14 Duel".'
-  tabs_read: Leer {n} pestañas; la más reciente es {newest}.
+  tabs_reads: Se leen las {n} más recientes, de {oldest} a {newest}.
+  tabs_none: 'Ninguna pestaña coincide. # es cualquier número y * es cualquier cosa: «#/# *» coincide con «06/14 Duelo».'
+  tabs_read: Se han leído {n} pestañas; la más reciente es {newest}.
   finding_tabs: Buscando las pestañas de la hoja…
   reading_tabs: Leyendo {n} pestañas de Google… esto puede tardar hasta 20 segundos.
   tabs_skipped: 'No se pudo leer: {names}.'
-  view_start: Los espectadores comienzan en
-  view_help: Los espectadores pueden cambiar entre las vistas sobre el gráfico.
-  compare: 'Permitir a los espectadores comparar: dos nombres, o un nombre con los 5 mejores o peores, o el promedio'
-  compare_pie: Permitir a los espectadores comparar dos nombres (o los 5 mejores o peores, o el promedio) como un gráfico circular propio
-  compare_line: Permitir a los espectadores comparar las líneas de dos nombres (o un nombre con los 5 mejores o peores de cada semana, o su promedio)
-  grid_help: 'Arrastra sobre la tabla para seleccionarla (en un teléfono: toca una esquina, luego la opuesta). La primera fila es el encabezado. Luego toca una letra de columna para convertirla en las etiquetas, o una columna de números.'
+  view_start: Vista al abrir
+  view_help: Quien lo vea puede cambiar de vista encima del gráfico.
+  compare: 'Permitir comparar: dos nombres, o un nombre con los 5 mejores, los 5 últimos o el promedio'
+  compare_pie: Permitir comparar dos nombres (o los 5 mejores, los 5 últimos o el promedio) en un gráfico circular aparte
+  compare_line: Permitir comparar las líneas de dos nombres (o un nombre con los 5 mejores o los 5 últimos de cada semana, o con su promedio)
+  grid_help: 'Arrastra sobre la tabla para seleccionarla (en el móvil: toca una esquina y luego la opuesta). La primera fila es el encabezado. Después toca la letra de una columna para usarla como etiquetas o como números.'
   grid_tap_second: Ahora toca la esquina opuesta de la tabla.
-  grid_mode: Hacer clic en una letra de columna establece
+  grid_mode: Al pulsar la letra de una columna se eligen
   grid_labels: Etiquetas
   grid_numbers: Números
-  grid_more: Aquí solo se muestran las primeras 200 filas y 60 columnas; un rango puede ser mayor.
+  grid_more: Aquí solo se ven las primeras 200 filas y 60 columnas; un rango puede llegar más allá.
   range: Rango, p. ej. A1:D20 (opcional)
   doc_table: Qué tabla en el Doc (1, 2…)
   load: "⤓ Cargar desde Google"
   loading: "⤓ Cargando…"
-  link_help: 'Sheets: Compartir → “Cualquier persona con el enlace puede ver” (o Archivo → Compartir → Publicar en la web). Docs: Archivo → Compartir → Publicar en la web. “Sincronizar ahora” en la tarjeta recupera los números más recientes más tarde.'
-  load_first: Carga la hoja primero (⤓ Cargar desde Google).
+  link_help: 'Hojas de cálculo: Compartir → «Cualquier persona con el enlace» (o Archivo → Compartir → Publicar en la web). Documentos: Archivo → Compartir → Publicar en la web. Más adelante, «Sincronizar ahora» en la tarjeta trae los números más recientes.'
+  load_first: Carga primero la hoja (⤓ Cargar desde Google).
   preview: Vista previa
   preview_empty: Pega una tabla arriba para ver el gráfico.
   size: "{rows} × {columns}"
@@ -285,43 +285,43 @@ chart_editor:
   columns_other: "{n} columnas"
   at_most_500: "(máximo 500)"
   labels: Nombres (etiquetas)
-  numbers_to_show: Números a mostrar
-  labels_swapped: Nombres (una línea o barra cada uno)
-  swap_line: "⇄ Intercambiar filas y columnas: una línea por fila, las columnas a lo largo de la parte inferior"
+  numbers_to_show: Números que se muestran
+  labels_swapped: Nombres (una línea o barra para cada uno)
+  swap_line: "⇄ Intercambiar filas y columnas: una línea por fila, con las columnas abajo"
   swap_bar: "⇄ Intercambiar filas y columnas: las columnas como barras, un color por fila"
-  swap_help: 'Para hojas con una fila por jugador y una columna por semana: activa esto para seguir a los jugadores a lo largo de las semanas.'
-  rows_to_draw: Filas a dibujar (hasta 6)
+  swap_help: 'Para hojas con una fila por jugador y una columna por semana: actívalo para seguir a los jugadores semana a semana.'
+  rows_to_draw: Filas que se dibujan (hasta 6)
   rows_filter: Buscar un nombre…
   rows_count: "{n} de 6 elegidos"
-  columns_along: Columnas a lo largo de la parte inferior (en el orden de la hoja)
+  columns_along: Columnas abajo (en el orden de la hoja)
   numbers: Números
   several_columns: Varias columnas numéricas
   side_by_side: Lado a lado
   stacked_totals: 'Apilado: totales'
-  stacked_percent: 'Apilado: cada barra al 100%'
+  stacked_percent: 'Apilado: cada barra al 100 %'
   vertical: Barras verticales
   vertical_leaderboard: Barras verticales (en lugar de una tabla de clasificación)
   traffic_columns: 'Rojo → amarillo → verde (bajo → alto): primera columna roja, última verde'
   traffic_size: 'Rojo → amarillo → verde (bajo → alto): por rango, el mejor en verde'
   traffic_reverse: 'Invertir: bajo es bueno (verde), alto es malo (rojo)'
-  traffic_target: Rojo → amarillo → verde según qué tan cerca esté cada uno del objetivo
+  traffic_target: Rojo → amarillo → verde según lo cerca que esté cada uno del objetivo
   traffic_target_reverse: 'Invertir: cuanto más por debajo del objetivo, mejor'
-  donut: Rosquilla (anillo)
+  donut: Anillo
   target: Objetivo para todos
-  target_example: p. ej., 15M o 15000000
+  target_example: p. ej. 15M o 15000000
   target_column: "…o una columna de objetivos"
   use_number_above: "(usa el número de arriba)"
   label_kind: Esta columna contiene
-  label_kind_table: IDs de jugador o alianza
+  label_kind_table: ID de jugador o de alianza
   label_kind_text: Nombres
   label_kind_none: "(ninguno)"
-  label_kind_player: IDs de jugador
-  label_kind_alliance: IDs de alianza
-  label_kind_help: 'Los IDs se muestran como nombres con su imagen: el retrato de un jugador en su marco, la insignia de una alianza y el ID al tocarlo. Conocidos: tus miembros, jugadores y alianzas en la NAP. Otros permanecen como números.'
-  id_column: Columna de IDs
+  label_kind_player: ID de jugador
+  label_kind_alliance: ID de alianza
+  label_kind_help: 'Los ID se muestran como nombres con su imagen: el retrato del jugador en su marco, la insignia de la alianza y, al tocar, el ID. Se conocen tus miembros y los jugadores y alianzas del NAP. Los demás se quedan como números.'
+  id_column: Columna de ID
   highlight_where: Resaltar filas donde
   no_highlight: "(sin resaltar)"
-  at_least: sea al menos
+  at_least: es al menos
   at_least_example: p. ej. 300M
 charts:
   column: Columna {n}
@@ -890,14 +890,14 @@ event_presets:
   cheese_trap_title: Trampa de Queso
   cheese_trap_desc: Ayuda a rechazar al Ladrón de Queso
 alliance_planner:
-  roster: 'Lista NAP:'
-  roster_loading: "-- Alianzas"
-  nap_alliances: "{n} Alianzas NAP"
-  planner_mode: Modo Planificador
+  roster: 'Miembros del NAP:'
+  roster_loading: "-- alianzas"
+  nap_alliances: "{n} alianzas NAP"
+  planner_mode: Modo planificador
   submit_plan: Enviar plan
-  tag_placeholder: TAG (ej. WLO)
+  tag_placeholder: TAG (p. ej. WLO)
   name_placeholder: Nombre completo de la alianza
-  add_contender: "+ Añadir contendiente"
+  add_contender: "+ Añadir aspirante"
   loading_standings: Cargando la clasificación…
   standings_failed: No se pudo cargar la clasificación.
   protected_academy: Academia protegida
@@ -921,21 +921,21 @@ alliance_planner:
   revoke_nap: Revocar NAP
   grant_nap: Conceder NAP
   remove_alliance: Eliminar alianza
-  academy_prompt: Elige la alianza a vincular como academia bajo [{tag}].
+  academy_prompt: Elige la alianza que se vinculará a [{tag}] como academia.
   academy_title: Vincular una academia
-  academy_new: Escribe la etiqueta de la nueva academia, exactamente como está escrita en el juego (ej. RâvN o râvn).
+  academy_new: Escribe la etiqueta de la nueva academia tal como aparece en el juego (p. ej. RâvN o râvn).
   academy_other: Una nueva academia…
-  academy_placeholder: Etiqueta, ej. RâvN
+  academy_placeholder: Etiqueta, p. ej. RâvN
   academy_ok: Vincular academia
-  already_exists: La alianza [{tag}] ya existe con esa capitalización exacta.
-  no_changes: No se detectaron modificaciones en la clasificación actual.
-  proposal_title: Enviar clasificación NAP y propuesta de diplomacia
+  already_exists: La alianza [{tag}] ya existe con esas mismas mayúsculas y minúsculas.
+  no_changes: No hay cambios en la clasificación actual.
+  proposal_title: Enviar propuesta de clasificación y diplomacia del NAP
   diff_rank: "{tag}: Rango {from} ➔ {to}"
-  diff_academy: "{tag}: Asignada como Academia de {parent}"
-  diff_nap: "{tag}: Estado NAP {status}"
-  nap_status_protected: Protegido
+  diff_academy: "{tag}: ahora es academia de {parent}"
+  diff_nap: "{tag}: estado NAP: {status}"
+  nap_status_protected: Protegida
   nap_status_revoked: Revocado
-  diff_color: "{tag}: Color actualizado a {color}"
+  diff_color: "{tag}: color cambiado a {color}"
   diff_added: "{added}: Rango #{rank} ({name})"
   added_tag: Añadido [{tag}]
   diff_removed: "{removed} de la clasificación"
@@ -943,84 +943,84 @@ alliance_planner:
   diff_modified: Modificado [{tag}]
   unknown: Desconocido
 blacklist_planner:
-  players_title: Jugadores en Lista Negra
-  alliances_title: Alianzas en Lista Negra
-  player_placeholder: IGN del jugador
-  alliance_placeholder: TAG de la alianza
+  players_title: Jugadores en la lista negra
+  alliances_title: Alianzas en la lista negra
+  player_placeholder: Nombre del jugador
+  alliance_placeholder: Etiqueta de la alianza
   add: "+ Añadir"
-  edit: Editar Lista Negra
+  edit: Editar lista negra
   stop_editing: Dejar de editar
-  submit: Enviar Lista Negra
+  submit: Enviar lista negra
   loading: Cargando…
   failed: No se pudo cargar la lista negra.
-  no_players: No hay comandantes rebeldes en la lista negra.
-  no_alliances: No hay alianzas hostiles en la lista negra.
-  added: "{name} añadido a tu plan. Aún no se ha enviado: pulsa {submit} sobre la lista negra para enviarlo a los líderes para su aprobación."
-  removed: "{name} eliminado de tu plan. Aún no se ha enviado: pulsa {submit} sobre la lista negra para enviarlo a los líderes para su aprobación."
+  no_players: No hay jugadores en la lista negra.
+  no_alliances: No hay alianzas en la lista negra.
+  added: "{name} añadido a tu plan. Aún no se ha enviado: pulsa «{submit}» encima de la lista negra para enviarlo a los líderes para su aprobación."
+  removed: "{name} eliminado de tu plan. Aún no se ha enviado: pulsa «{submit}» encima de la lista negra para enviarlo a los líderes para su aprobación."
   duplicate: "{name} ya está en la lista negra."
-  press_edit: Pulsa {edit} primero.
+  press_edit: Pulsa primero «{edit}».
   add_failed: 'No se pudo añadir {name}: {error}'
-  no_changes: No hay cambios en la lista negra que enviar.
-  proposal_title: Enviar Propuesta de Lista Negra NAP
+  no_changes: No hay cambios de la lista negra que enviar.
+  proposal_title: Enviar propuesta de lista negra del NAP
   diff_add: "{add} {what} {name}"
   diff_remove: "{remove} {what} {name}"
   add_word: Añadir
   remove_word: Eliminar
-  what_alliance: alianza
-  what_player: jugador
-  sent: Propuesta de lista negra enviada a los líderes en Discord. Se aplicará una vez que un Administrador la apruebe.
-  id_placeholder: ID del jugador (opcional)
-  id_hint: 'Su ID de jugador en el juego. El sitio hará un seguimiento diario, por lo que un nombre nuevo no los ocultará. El ID permanece privado: Discord muestra quién es, no el número.'
+  what_alliance: a la alianza
+  what_player: al jugador
+  sent: Propuesta de lista negra enviada a los líderes en Discord. Se aplica cuando un Administrador la apruebe.
+  id_placeholder: ID (opcional)
+  id_hint: 'Su ID de jugador en el juego. El sitio le sigue la pista cada día, así que cambiar de nombre no le sirve para ocultarse. El ID es privado: Discord muestra quién es, no el número.'
   id_invalid: Un ID de jugador tiene de 5 a 15 dígitos.
   id_button: ID
   id_title: Añadir su ID de jugador
   id_change: Cambiar su ID de jugador
-  id_ask: 'El ID de jugador en el juego de {name}. Permanece privado: la propuesta muestra a quién pertenece el ID, no el número.'
+  id_ask: 'El ID de jugador de {name} en el juego. Es privado: la propuesta muestra de quién es el ID, no el número.'
   id_ok: Añadir ID
-  id_added: 'ID de jugador para {name} añadido a tu plan. Aún no se ha enviado: pulsa {submit} sobre la lista negra para enviarlo a los líderes para su aprobación.'
-  id_pending: 'ID añadido: enviado con tu propuesta'
-  seen_now: Ahora {name} en el juego
-  seen_same: Mismo nombre en el juego
-  seen_missing: Ya no se encuentra en el juego
+  id_added: 'ID de jugador de {name} añadido a tu plan. Aún no se ha enviado: pulsa «{submit}» encima de la lista negra para enviarlo a los líderes para su aprobación.'
+  id_pending: 'ID añadido: se enviará con tu propuesta'
+  seen_now: Ahora se llama {name} en el juego
+  seen_same: El mismo nombre en el juego
+  seen_missing: Ya no aparece en el juego
   diff_with_id: con su ID de jugador
   diff_id: Añadir el ID de jugador de {name}
-  aid_placeholder: ID de la alianza (opcional)
-  aid_hint: El número del juego para la alianza. Si se deja vacío, el sitio la encuentra por su etiqueta en nuestro servidor. De cualquier forma se hace seguimiento diario, así que una etiqueta nueva no los ocultará. El ID permanece privado.
+  aid_placeholder: ID (opcional)
+  aid_hint: El número de la alianza en el juego. Si lo dejas vacío, el sitio la busca por su etiqueta en nuestro servidor. En ambos casos se le sigue la pista cada día, así que cambiar de etiqueta no le sirve para ocultarse. El ID es privado.
   aid_invalid: Un ID de alianza tiene de 3 a 10 dígitos.
   aid_title: Añadir su ID de alianza
   aid_change: Cambiar su ID de alianza
-  aid_ask: "¿Cómo debería el sitio encontrar {tag} en el juego? Su ID permanece privado: la propuesta muestra la alianza, no el número."
-  aid_by_tag: Encontrar {tag} por su etiqueta en nuestro servidor
+  aid_ask: "¿Cómo debe encontrar el sitio a {tag} en el juego? Su ID es privado: la propuesta muestra la alianza, no el número."
+  aid_by_tag: Buscar {tag} por su etiqueta en nuestro servidor
   aid_type: Escribe su ID de alianza…
-  aid_added: 'ID de alianza para {name} añadido a tu plan. Aún no se ha enviado: pulsa {submit} sobre la lista negra para enviarlo a los líderes para su aprobación.'
-  aid_by_tag_pending: Se encontrará por su etiqueta al enviar
-  seen_alliance_now: Ahora {tag} en el juego
+  aid_added: 'ID de alianza de {name} añadido a tu plan. Aún no se ha enviado: pulsa «{submit}» encima de la lista negra para enviarlo a los líderes para su aprobación.'
+  aid_by_tag_pending: Se buscará por su etiqueta al enviar
+  seen_alliance_now: Ahora es {tag} en el juego
   seen_alliance_same: "{name} · {members} miembros"
   diff_with_aid: con su ID de alianza
   diff_aid: Añadir el ID de alianza de {name}
-  diff_aid_tag: Encontrar {name} en el juego por su etiqueta
-  st_online: En línea ahora
-  st_last_seen: Visto por última vez {when}
-  st_show: Mostrar {name} en el mapa de Territorio NAP
+  diff_aid_tag: Buscar {name} en el juego por su etiqueta
+  st_online: Conectado ahora
+  st_last_seen: 'Visto por última vez: {when}'
+  st_show: Mostrar {name} en el mapa de territorios del NAP
   st_other_server: 'Servidor {server}: no está en nuestro mapa'
   st_refresh: Actualizar
   st_refreshing: Consultando al juego…
-  st_refresh_left: "{left} de {max} actualizaciones restantes hoy"
+  st_refresh_left: Quedan {left} de {max} actualizaciones hoy
   st_refresh_wait: Próxima actualización en {minutes} min
-  st_note: 'Solo administradores: dónde están y cuándo estuvieron en línea por última vez, desde el juego.'
-  st_refreshed: Consultado al juego sobre {n} jugadores y alianzas.
-  st_nothing: 'Todos fueron leídos en la última hora: nada que actualizar.'
-  st_failed: 'No se pudieron cargar los detalles del administrador: {error}'
+  st_note: 'Solo para Administradores: dónde están y cuándo se conectaron por última vez, según el juego.'
+  st_refreshed: Se ha consultado al juego sobre {n} jugadores y alianzas.
+  st_nothing: 'Todos los datos son de la última hora: no hay nada que actualizar.'
+  st_failed: 'No se pudieron cargar los datos para Administradores: {error}'
 map_planner:
   view: 'Vista:'
   zoom_in: Acercar
   zoom_out: Alejar
   zoom_reset: Mostrar todo el mapa
   members_toggle: Mis miembros
-  members_search: Buscar un miembro (nombre o ID)...
-  members_loading: Cargando tus miembros...
+  members_search: Buscar un miembro (nombre o ID)…
+  members_loading: Cargando tus miembros…
   members_count: "{n} miembros de [{tag}]"
-  members_as_of: posiciones a las {time}
+  members_as_of: 'posiciones: {time}'
   members_failed: 'No se pueden mostrar los miembros: {error}'
   members_none: Ningún miembro coincide
   member_coords: X {x} · Y {y}
@@ -1031,52 +1031,52 @@ map_planner:
   game_alliance: Alianza
   game_sanctuary: Santuario
   nap_toggle: Todos los jugadores NAP
-  nap_search: Buscar un jugador (nombre, ID o [TAG])...
-  nap_loading: Cargando jugadores NAP...
-  nap_refreshing: Solicitando al juego todas las alianzas NAP...
+  nap_search: Buscar un jugador (nombre, ID o [TAG])…
+  nap_loading: Cargando jugadores NAP…
+  nap_refreshing: Consultando al juego todas las alianzas NAP…
   nap_count: "{n} jugadores en {a} alianzas NAP"
   nap_empty: 'Aún no hay posiciones guardadas: actualiza para cargarlas'
-  nap_missing: 'No cargado: {tags}'
+  nap_missing: 'Sin cargar: {tags}'
   nap_refresh: Actualizar
-  nap_refresh_left: "{left} de {max} actualizaciones restantes hoy (una solicitud al tracker por alianza)"
-  nap_refresh_wait: 'Actualizado hace un momento: de nuevo en {minutes} min'
-  server_loading: Cargando el mapa del servidor {server}...
-  server_loading_unknown: Cargando el mapa de su servidor...
+  nap_refresh_left: Quedan {left} de {max} actualizaciones hoy (una petición al tracker por alianza)
+  nap_refresh_wait: 'Actualizado hace un momento: otra vez en {minutes} min'
+  server_loading: Cargando el mapa del servidor {server}…
+  server_loading_unknown: Cargando el mapa de su servidor…
   server_title: Servidor {server}
   server_title_unknown: Su servidor
   server_player: "{name} en X {x} · Y {y}"
   server_members: "{n} miembros de [{tag}] {name}"
   server_alone: 'Solo {name}: su alianza no se muestra'
-  server_as_of: a las {time}
-  server_lookups: "{used} de {max} búsquedas de alianza usadas hoy"
-  server_note_no_alliance: No están en ninguna alianza.
+  server_as_of: datos de {time}
+  server_lookups: "{used} de {max} consultas de alianzas usadas hoy"
+  server_note_no_alliance: No está en ninguna alianza.
   server_note_alliance_not_found: Su alianza no se encontró en ese servidor.
-  server_note_no_tracker: Las alianzas no pueden ser buscadas en este momento.
-  server_note_lookups_used: 'Las búsquedas de alianza de hoy se han agotado: intenta de nuevo mañana.'
+  server_note_no_tracker: Ahora mismo no se pueden consultar alianzas.
+  server_note_lookups_used: 'Las consultas de alianzas de hoy se han agotado: inténtalo de nuevo mañana.'
   server_note_alliance_unavailable: 'El tracker no respondió: su alianza no se muestra.'
-  server_same_map: No se sabe quién tiene qué territorio allí, así que el mapa muestra niveles.
+  server_same_map: No se sabe quién tiene cada territorio allí, así que el mapa muestra los niveles.
   server_back: Volver a nuestro mapa
-  spot_status: "{name} (en lista negra) en {x}, {y}"
+  spot_status: "{name} (en la lista negra) en {x}, {y}"
   spot_hide: Ocultar
-  server_failed: 'El mapa de su servidor no puede mostrarse: {error}'
+  server_failed: 'No se puede mostrar el mapa de su servidor: {error}'
   tag_ambiguous: "[{tag}] podría significar más de una alianza ({options}). Escribe la etiqueta exactamente, con sus mayúsculas."
   levels: Niveles
   alliances: Alianzas
   resources: Recursos
   kinds: Ciudades y fortalezas
-  kinds_show: Qué casillas mostrar
+  kinds_show: Qué casillas se muestran
   kinds_both: Ambas
   kinds_cities: Ciudades
   kinds_strongholds: Fortalezas
-  kinds_note_striped: Las fortalezas están rayadas; las ciudades están lisas.
-  buff_summary: Resumen de Buffs
-  toggle_buff_summary: Alternar Resumen de Buffs
-  close_buff_summary: Cerrar Resumen de Buffs
-  planner_mode: Modo Planificador
+  kinds_note_striped: Las fortalezas van a rayas; las ciudades, de un solo color.
+  buff_summary: Resumen de buffs
+  toggle_buff_summary: Mostrar u ocultar el resumen de buffs
+  close_buff_summary: Cerrar el resumen de buffs
+  planner_mode: Modo planificador
   override_label: 'Cambiar a:'
-  override_placeholder: P. EJ. WLO
-  override_help: Escribe una etiqueta para anular asignaciones. Déjalo en blanco para ciclar.
-  submit_plan: Enviar Plan
+  override_placeholder: p. ej. WLO
+  override_help: Escribe la etiqueta que se pondrá al tocar una casilla. Déjalo en blanco para ir pasando de una alianza a otra.
+  submit_plan: Enviar plan
   compare_label: Comparar el plan con el mapa en vivo
   show_live: En vivo
   show_plan: Mi plan
@@ -1085,102 +1085,102 @@ map_planner:
   discard_confirm: "¿Descartar tus cambios planificados ({n})? Esto no se puede deshacer."
   discard_ok: Descartar plan
   share_plan: Compartir plan
-  share_help: 'Un enlace a este plan: se abre con tus cambios en el Modo Planificador.'
+  share_help: 'Un enlace a este plan: se abre con tus cambios en el Modo planificador.'
   alliance_plan: Plan de alianza
-  alliance_plan_help: 'Plan de tu propia alianza: solo sus R4 y R5 pueden verlo'
-  alliance_plan_none: Nada guardado para {tag} aún.
+  alliance_plan_help: 'El plan de tu alianza: solo sus R4 y R5 pueden verlo'
+  alliance_plan_none: Aún no hay nada guardado para {tag}.
   alliance_plan_saved: Guardado por {name}, {when}.
-  alliance_plan_unsaved: Cambios aún no guardados.
+  alliance_plan_unsaved: Cambios sin guardar.
   alliance_plan_save: Guardar para {tag}
   alliance_plan_save_short: Guardar
   alliance_plan_undo: Deshacer cambios
-  alliance_plan_undo_confirm: "¿Descartar los cambios no guardados y volver al plan guardado de la alianza?"
-  alliance_plan_failed: 'No se pudo realizar: {error}'
+  alliance_plan_undo_confirm: "¿Descartar los cambios sin guardar y volver al plan guardado de la alianza?"
+  alliance_plan_failed: 'No se pudo hacer: {error}'
   alliance_plan_offline: sin conexión
-  alliance_plan_newer: "{name} guardó el plan de {tag} {when}, después de que tú lo abrieras. ¿Guardar sobre él?"
-  alliance_plan_newer_note: "{name} guardó un plan más reciente {when}: Deshaz los cambios para verlo."
-  alliance_plan_save_over: Guardar sobre él
+  alliance_plan_newer: "{name} guardó el plan de {tag} {when}, después de que lo abrieras. ¿Sobrescribirlo?"
+  alliance_plan_newer_note: "{name} guardó un plan más reciente {when}: deshaz los cambios para verlo."
+  alliance_plan_save_over: Sobrescribir
   alliance_plan_done: Guardado para {tag}.
   share_copied: 'Enlace copiado: pégalo en Discord o en un mensaje.'
   share_copy_prompt: Copiar el enlace al plan
-  share_loaded_one: Plan compartido abierto en Modo Planificador ({n} cambio).
-  share_loaded_other: Plan compartido abierto en Modo Planificador ({n} cambios).
-  share_replace: "¿Abrir este plan compartido en lugar del tuyo? Tu propio plan en este dispositivo será reemplazado."
+  share_loaded_one: Plan compartido abierto en el Modo planificador ({n} cambio).
+  share_loaded_other: Plan compartido abierto en el Modo planificador ({n} cambios).
+  share_replace: "¿Abrir este plan compartido en lugar del tuyo? Tu plan en este dispositivo se reemplazará."
   share_replace_ok: Abrir el plan compartido
-  share_nothing: Este enlace de plan no cambia nada en el mapa actual.
-  share_invalid: Este enlace de plan no pudo ser leído.
-  view_locked: Desactiva el Modo Planificador para cambiar la vista
-  plan_saved: Tu plan ha sido guardado ({n} cambios). Activa el Modo Planificador para continuar.
+  share_nothing: Este enlace no cambia nada en el mapa actual.
+  share_invalid: No se pudo leer este enlace de plan.
+  view_locked: Desactiva el Modo planificador para cambiar la vista
+  plan_saved: Tu plan está guardado ({n} cambios). Activa el Modo planificador para continuar.
   fullscreen: Pantalla completa
-  toggle_fullscreen: Alternar Pantalla completa
+  toggle_fullscreen: Activar o desactivar la pantalla completa
   exit: Salir
   grain: Grano
   timber: Madera
   herbs: Hierbas
-  solid_gather: 'Sólido: Recolectar'
-  stripe_output: 'Rayado: Producción'
+  solid_gather: 'Liso: recolección'
+  stripe_output: 'Rayado: producción'
   level_unknown: Nivel --
   level: Nivel {n}
   tap_or_hover: Toca o pasa el cursor sobre un territorio
   owner: 'Propietario:'
-  unclaimed: Sin reclamar
+  unclaimed: Libre
   buff: 'Buff:'
   none: Ninguno
   no_active_buff: Sin buff activo
-  drawer_title: Distribución de Buffs de Alianza
-  drawer_subtitle: Conteo dinámico basado en las asignaciones del mapa/planificador activo
-  no_claims: Ninguna alianza reclama territorio actualmente.
+  drawer_title: Reparto de buffs entre alianzas
+  drawer_subtitle: Recuento al momento, según el mapa actual o tu plan
+  no_claims: Ninguna alianza tiene territorio ahora mismo.
   no_buffs: No hay buffs activos asignados
-  cities_one: "{n} Ciudad"
-  cities_other: "{n} Ciudades"
+  cities_one: "{n} ciudad"
+  cities_other: "{n} ciudades"
   col_alliance: Alianza
-  col_holdings: Propiedades
+  col_holdings: Posesiones
   col_buffs: Buffs activos
-  buff_research_speed: Velocidad de Investigación
-  buff_troop_training_speed: Velocidad de Entrenamiento de Tropas
-  buff_building_speed: Velocidad de Construcción
-  buff_march_speed: Velocidad de Marcha
-  buff_grain_gathering: Recolección de Grano
-  buff_grain_output: Producción de Grano
-  buff_timber_gathering: Recolección de Madera
-  buff_timber_output: Producción de Madera
-  buff_herb_gathering: Recolección de Hierbas
-  buff_herb_output: Producción de Hierbas
-  buff_healing_speed: Velocidad de Curación
-  buff_gathering_speed: Velocidad de Recolección
+  buff_research_speed: Velocidad de investigación
+  buff_troop_training_speed: Velocidad de entrenamiento
+  buff_building_speed: Velocidad de construcción
+  buff_march_speed: Velocidad de marcha
+  buff_grain_gathering: Recolección de grano
+  buff_grain_output: Producción de grano
+  buff_timber_gathering: Recolección de madera
+  buff_timber_output: Producción de madera
+  buff_herb_gathering: Recolección de hierbas
+  buff_herb_output: Producción de hierbas
+  buff_healing_speed: Velocidad de curación
+  buff_gathering_speed: Velocidad de recolección
   all_resources: Todos los recursos
   season_label: 'Mapa:'
   season_1: Temporada 1
   season_2: Temporada 2
   session_region: Planificando juntos
-  board_open_hint: Abrir una pizarra de planificación para este mapa. Los R4, R5 y Stewards la verán hasta que un Steward la cierre.
+  board_open_hint: Abre una pizarra de planificación para este mapa. Los R4, los R5 y los Administradores la ven hasta que un Administrador la cierra.
   board_by: Abierto por {name}
   board_close: Cerrar pizarra
-  board_close_confirm: "¿Cerrar la pizarra de planificación para todos? Se guarda una copia, para que un Steward pueda continuar desde allí más tarde."
-  board_failed: No se puede acceder a la pizarra. Intentando de nuevo…
+  board_close_confirm: "¿Cerrar la pizarra de planificación para todos? Se guarda una copia, para que un Administrador pueda continuar más tarde."
+  board_failed: No se puede acceder a la pizarra. Reintentando…
   board_opened: Se ha abierto una pizarra de planificación.
-  board_closed: La pizarra de planificación ha sido cerrada.
+  board_closed: Se ha cerrado la pizarra de planificación.
   board_open_now: Abrir pizarra
-  board_rules_open_hint: Los R4, R5 y Stewards verán la pizarra de {season} hasta que un Steward la cierre. Las rondas siguen el orden de rango NAP, siempre igual en cada ronda; bajo la orden del Steward, tú eliges de quién es el turno. Un turno cuyo tiempo se agota pasa al siguiente incluso aunque nadie esté mirando.
-  board_from: Comenzar desde
-  board_from_live: El mapa en vivo
+  board_rules_open_hint: Los R4, los R5 y los Administradores ven la pizarra de {season} hasta que un Administrador la cierra. Las rondas siguen el orden de rango del NAP, siempre el mismo; con «Decide el Administrador», tú eliges a quién le toca. Si se acaba el tiempo de un turno, se pasa al siguiente aunque nadie esté mirando.
+  board_from: Empezar desde
+  board_from_live: El mapa actual
   board_from_copy: La última pizarra cerrada
   board_ping: Notificar cada turno en Discord
   board_proposal_note: Desde la pizarra de planificación.
-  board_live_on: 'En vivo: los cambios se muestran al instante.'
+  board_live_on: 'En vivo: los cambios se ven al momento.'
   session_hours: "{n} h"
   session_log_copy: "{by} continuó desde la última pizarra cerrada ({n} casillas)."
   session_start: Planificar juntos
   session_title: Planificando juntos · {season}
   session_paused: Pausado mientras no estabas.
   session_resume: Continuar
-  session_taken: Esa casilla ya está ocupada. Elige una sin reclamar.
+  session_taken: Esa casilla ya está ocupada. Elige una libre.
   session_not_your_turn: Es el turno de {tag}.
   session_mode: Cómo eligen las alianzas
   session_mode_rounds: Rondas
   session_mode_free: Elección libre
-  session_mode_steward: A elección del Steward
-  session_per_turn: Elecciones por turno
+  session_mode_steward: Decide el Administrador
+  session_per_turn: Casillas por turno
   session_max: Máximo de casillas por alianza
   session_no_limit: Sin límite
   session_timer: Temporizador de turno
@@ -1189,68 +1189,68 @@ map_planner:
   session_minutes: "{n} min"
   session_apply: Guardar reglas
   session_cancel: Cancelar
-  session_rules_hint: Las nuevas reglas se aplican desde el siguiente turno. Las casillas ya elegidas se mantienen.
+  session_rules_hint: Las reglas nuevas se aplican desde el próximo turno. Las casillas ya elegidas se mantienen.
   session_rules: Reglas
   session_over: Todas las alianzas han terminado de elegir.
   session_free_line: Los R4 y R5 de cualquier alianza pueden elegir ahora.
-  session_waiting_line: Esperando a que un Steward ceda el turno.
-  session_your_turn: 'Turno de tu alianza: {n} restantes para elegir.'
-  session_turn_round: 'Ronda {round}: turno de {tag}, {n} restantes.'
-  session_turn: Turno de {tag}, {n} restantes.
-  session_order: Orden de turno
+  session_waiting_line: Esperando a que un Administrador dé el turno.
+  session_your_turn: 'Turno de tu alianza: te quedan {n} por elegir.'
+  session_turn_round: 'Ronda {round}: turno de {tag}, quedan {n}.'
+  session_turn: Turno de {tag}, quedan {n}.
+  session_order: Orden de los turnos
   session_give: Dar el turno a {tag}
   session_skip: Saltar turno
   session_undo: Deshacer
-  session_undo_help: Revertir la última elección o cambio (otra vez para la anterior)
+  session_undo_help: Deshacer la última elección o cambio (otra vez para el anterior)
   session_hold: Pausar
-  session_hold_help: Detener las elecciones y el temporizador de turno hasta que reanudes
+  session_hold_help: Detener las elecciones y el temporizador hasta que reanudes
   session_hold_off: Reanudar
-  session_hold_off_help: Las elecciones comienzan de nuevo, con el tiempo que le quedaba al turno
-  session_on_hold_line: Pausado por el Steward.
-  session_on_hold_pick: El Steward ha pausado las elecciones.
-  session_log: Lo que sucedió ({n})
+  session_hold_off_help: Se vuelve a elegir, con el tiempo que le quedaba al turno
+  session_on_hold_line: En pausa por decisión del Administrador.
+  session_on_hold_pick: El Administrador ha puesto en pausa las elecciones.
+  session_log: Qué ha pasado ({n})
   session_log_pick: "{by} eligió {square} para {tag}."
-  session_log_set: "{by} estableció {square} para {tag}."
+  session_log_set: "{by} asignó {square} a {tag}."
   session_log_timeout: "{tag} se quedó sin tiempo."
-  session_log_skip: "{by} saltó el turno de {tag}."
-  session_log_undo: "{by} revirtió {tag} en {square}."
-  session_log_pause: "{by} pausó las elecciones."
+  session_log_skip: "{by} se saltó el turno de {tag}."
+  session_log_undo: "{by} deshizo {tag} en {square}."
+  session_log_pause: "{by} puso en pausa las elecciones."
   session_log_resume: "{by} reanudó las elecciones."
-  session_log_sent: "{by} envió la pizarra a los Stewards como propuesta. Cambios: {n}."
+  session_log_sent: "{by} envió la pizarra a los Administradores como propuesta. Cambios: {n}."
   session_log_give: "{by} dio el turno a {tag}."
   session_log_settings: "{by} cambió las reglas ({mode})."
   session_pick_for: Elegir para {tag}
   session_picked: Elegido para {tag}.
-  session_at_most: "{tag} tiene su máximo de casillas ({n})."
-  session_look_pick: Cambia a Sesión para elegir.
+  session_at_most: "{tag} ya tiene el máximo de casillas ({n})."
+  session_look_pick: Cambia a «Sesión» para elegir.
   session_here_count: "{n} aquí"
-  session_steward: Steward
-  session_month_use: 'Este mes: {n}% del cupo gratuito para planificar juntos usado.'
-  session_month_full: El cupo gratuito de este mes para planificar juntos se ha agotado. Regresará el día 1.
-  no_changes: No se detectaron cambios en tu plan borrador.
-  proposal_title: Enviar Propuesta de Territorio de Mapa
-  proposal_title_s2: Enviar Propuesta de Mapa de Temporada 2
+  session_steward: Administrador
+  session_month_use: 'Este mes: usado el {n} % del cupo gratuito para planificar juntos.'
+  session_month_full: El cupo gratuito de este mes para planificar juntos se ha agotado. Se renueva el día 1.
+  no_changes: No hay cambios en tu borrador del plan.
+  proposal_title: Enviar propuesta de territorios
+  proposal_title_s2: Enviar propuesta para el mapa de la Temporada 2
 proposals:
   title: Enviar propuesta
   close: Cerrar
   summary: Resumen de la propuesta
-  notes: Notas de liderazgo (opcional)
-  notes_placeholder: Explica el contexto o la razón estratégica de esta propuesta...
-  transmit: Transmitir propuesta
+  notes: Nota para los líderes (opcional)
+  notes_placeholder: Explica el contexto o el motivo estratégico de esta propuesta…
+  transmit: Enviar propuesta
   user_avatar: Avatar de usuario
   submitting_as: Enviando como {name}
-  auth_required: Se requiere autenticación de liderazgo
-  auth_reason: Las propuestas requieren liderazgo verificado de Discord o estado de oficial para ser enviadas.
-  log_in: Inicia sesión a través de Discord para enviar
-  oauth_unreachable: El servicio OAuth de Discord no está disponible. Por favor, actualiza e inténtalo de nuevo.
-  transmit_discord: Transmitir a Discord
-  leaders_only_note: Solo los líderes R4 y R5 pueden enviar propuestas. Pide a tu líder de alianza que envíe este plan.
+  auth_required: Hay que iniciar sesión como líder
+  auth_reason: Solo pueden enviar propuestas los líderes u oficiales verificados en Discord.
+  log_in: Iniciar sesión con Discord
+  oauth_unreachable: No se puede contactar con el inicio de sesión de Discord. Recarga la página e inténtalo de nuevo.
+  transmit_discord: Enviar a Discord
+  leaders_only_note: Solo los líderes R4 y R5 pueden enviar propuestas. Pide al líder de tu alianza que envíe este plan.
   leaders_only: Solo líderes
-  login_expired: Tu inicio de sesión ha expirado. Inicia sesión con Discord de nuevo para enviar esta propuesta.
-  transmitted: "¡Propuesta transmitida con éxito al liderazgo NAP en Discord!"
-  transmitting: Transmitiendo...
-  resume: Reanudar propuesta {type}
-  draft_restored: Borrador restaurado de la sesión anterior.
+  login_expired: Tu sesión ha caducado. Vuelve a iniciar sesión con Discord para enviar esta propuesta.
+  transmitted: "¡Propuesta enviada a los líderes del NAP en Discord!"
+  transmitting: Enviando…
+  resume: 'Continuar propuesta: {type}'
+  draft_restored: Borrador recuperado de la sesión anterior.
   pending_shifts: Cambios pendientes
   server_error: El servidor respondió con HTTP {status}
 live_data:
@@ -1295,61 +1295,61 @@ image_review:
 alliance_images:
   title: Imágenes de la alianza
   edit: Editar imágenes
-  done: "✓ Edición terminada"
-  help: Añade una imagen detrás de la tarjeta de Rotación del Capitolio de tu alianza y la fila de Rangos NAP, y un marco para las fotos de tus miembros. Un Administrador revisa cada una antes de que alguien más la vea.
-  rules: 'Usa arte propio de tu alianza o arte del juego: sin marcas de otras alianzas, nada ofensivo, sin información personal.'
-  left_today: "{left} de {max} imágenes restantes hoy para tu alianza."
-  not_ready: Las cargas de imágenes aún no están activadas.
+  done: "✓ Listo"
+  help: Añade una imagen detrás de la tarjeta de tu alianza en la Rotación del Capitolio y de su fila en los Rangos NAP, y un marco para las fotos de tus miembros. Un Administrador revisa cada una antes de que la vea nadie más.
+  rules: 'Usa arte propio de tu alianza o arte del juego: sin logotipos de otras alianzas, nada ofensivo y sin información personal.'
+  left_today: Hoy quedan {left} de {max} imágenes para tu alianza.
+  not_ready: La subida de imágenes aún no está activada.
   card: Tarjeta de Rotación del Capitolio
   wide: Banner de Rangos NAP
   frame: Marco de avatar de la alianza
-  frame_spec: 'Un borde dibujado alrededor de las fotos de tus miembros en este sitio. Haz un PNG cuadrado con fondo transparente, 380×380 píxeles (al menos 190×190): deja el cuadrado central transparente (de 72 a 308 píxeles, como los marcos del juego) y decora alrededor, hasta los bordes. Una pequeña decoración sobre el centro (una guirnalda, por ejemplo) está bien.'
+  frame_spec: 'Un borde alrededor de las fotos de tus miembros en este sitio. Haz un PNG cuadrado con fondo transparente, de 380×380 píxeles (al menos 190×190): deja transparente el cuadrado del centro (del píxel 72 al 308, como los marcos del juego) y decora alrededor, hasta los bordes. Un poco de decoración sobre el centro (una guirnalda, por ejemplo) no molesta.'
   use_frame: Usar para nuestros miembros
   use_frame_on: Se muestra alrededor de las fotos de los miembros en todo el sitio, en lugar del marco simple del juego. Los miembros con un marco especial del juego conservan el suyo.
   use_frame_all: Se muestra alrededor de la foto de cada miembro en todo el sitio, en lugar de cualquier marco del juego, incluso los especiales.
   frame_all: También sobre marcos especiales
-  use_frame_off: 'Apagado: los miembros conservan sus marcos del juego en el sitio.'
+  use_frame_off: 'Desactivado: los miembros conservan en el sitio sus marcos del juego.'
   frame_title: Comprobar el marco del avatar
-  frame_check_ok: 'Se ve bien: el centro es transparente. Así es como se verá alrededor de las fotos de tus miembros.'
+  frame_check_ok: 'Está bien: el centro es transparente. Así se verá alrededor de las fotos de tus miembros.'
   frame_big: Grande
   frame_roster: Lista
   frame_lists: Listas
-  frame_not_square: Un marco debe ser cuadrado; esta imagen es {width}×{height}.
-  frame_too_small: Esta imagen es solo de {width}×{height}. Un marco necesita al menos 190×190 píxeles (380×380 es mejor).
-  frame_covers: 'Este marco cubre alrededor del {percent}% del centro, donde aparecen las fotos de los miembros. Eso está bien si esa es la intención (una guirnalda, por ejemplo): comprueba las vistas previas de abajo antes de enviar.'
-  frame_covers_most: 'Este marco cubre alrededor del {percent}% del centro, por lo que la mayor parte de la foto de cada miembro quedaría oculta. Comprueba las vistas previas de abajo: envíalo solo si eso es lo que deseas.'
+  frame_not_square: Un marco debe ser cuadrado; esta imagen mide {width}×{height}.
+  frame_too_small: Esta imagen mide solo {width}×{height}. Un marco necesita al menos 190×190 píxeles (lo mejor es 380×380).
+  frame_covers: 'Este marco cubre alrededor del {percent} % del centro, donde se ven las fotos de los miembros. Si es a propósito (una guirnalda, por ejemplo), no pasa nada: mira las vistas previas de abajo antes de enviar.'
+  frame_covers_most: Este marco cubre alrededor del {percent} % del centro, así que taparía casi toda la foto de cada miembro. Mira las vistas previas de abajo y envíalo solo si es lo que quieres.
   frame_not_png: Un marco de avatar debe ser un PNG (o WebP) con fondo transparente. Las imágenes JPEG no pueden ser transparentes, por lo que cubrirían las fotos de tus miembros.
-  frame_no_transparency: Esta imagen no tiene partes transparentes, por lo que se mostraría como un cuadrado sólido sobre las fotos de tus miembros. Guárdala como un PNG con fondo transparente.
-  frame_empty: 'Esta imagen es casi totalmente transparente: no hay marco que mostrar.'
-  frame_too_big: Este marco tiene {kb} KB una vez guardado; el máximo es 500 KB. Prueba con menos colores o menos detalle.
-  none: Sin imagen todavía
-  live: En vivo desde {when}
-  pending: Esperando a un Administrador desde {when}
-  rejected: Rechazado {when}
-  rejected_reason: 'Rechazado {when}: “{reason}”'
-  expired: No revisado a tiempo ({when}). Envíalo de nuevo.
-  choose: Elige una imagen
-  replace: Elige una nueva imagen
+  frame_no_transparency: Esta imagen no tiene partes transparentes, así que se vería como un cuadrado opaco sobre las fotos de tus miembros. Guárdala como PNG con fondo transparente.
+  frame_empty: 'Esta imagen es casi toda transparente: no hay ningún marco que mostrar.'
+  frame_too_big: Este marco ocupa {kb} KB al guardarlo; el máximo es 500 KB. Prueba con menos colores o menos detalle fino.
+  none: Aún no hay imagen
+  live: 'Publicada desde: {when}'
+  pending: 'Esperando a un Administrador desde: {when}'
+  rejected: 'Rechazada: {when}'
+  rejected_reason: 'Rechazada ({when}): «{reason}»'
+  expired: No se revisó a tiempo ({when}). Envíala de nuevo.
+  choose: Elegir una imagen
+  replace: Elegir otra imagen
   remove: Quitar
-  confirm_remove: "¿Quitar {slot}? Desaparecerá para todos inmediatamente."
+  confirm_remove: "¿Quitar «{slot}»? Desaparece para todos al momento."
   confirm_remove_ok: Quitarla
-  crop_title: Posiciona {slot}
-  crop_help: Arrastra para mover. Pellizca, desplázate o usa el control deslizante para hacer zoom. Solo se envía lo que está dentro del marco.
+  crop_title: 'Colocar: {slot}'
+  crop_help: Arrastra para mover. Pellizca, usa la rueda o el control deslizante para acercar. Solo se envía lo que queda dentro del marco.
   zoom: Zoom
   preview_title: Cómo se verá
-  preview_phone: Teléfono
-  preview_desktop: Escritorio
-  preview_week: Semana 1 Vie
+  preview_phone: Móvil
+  preview_desktop: Ordenador
+  preview_week: Semana 1 vie.
   preview_loot: 2 Cofres del Rey
-  preview_status: NAP Protegido
-  send: Enviar para revisión
-  save_live: Guardar (en vivo ahora)
+  preview_status: Protegido por NAP
+  send: Enviar a revisión
+  save_live: Guardar (se publica ya)
   sending: Enviando…
   cancel: Cancelar
-  sent: Enviado. Un Administrador lo revisará; aparecerá una vez aprobado.
+  sent: Enviada. Un Administrador la revisará; aparecerá cuando se apruebe.
   not_image: Ese archivo no es una imagen que este navegador pueda abrir. Prueba un JPEG o PNG.
   too_small: Esa imagen es bastante pequeña ({width}×{height}); puede verse borrosa. Aún puedes enviarla.
-  load_failed: La imagen no pudo ser abierta.
+  load_failed: No se pudo abrir la imagen.
 stats:
   title: Estadísticas del NAP
   views_label: Qué mostrar
@@ -1778,53 +1778,53 @@ user_dashboard:
   default_update_failed: No se pudo cambiar el predeterminado del sitio.
 migration:
   title: Migración de servidor
-  intro: Jugadores que solicitan trasladarse a nuestro servidor y jugadores que no son bienvenidos. Cada tabla lee una Hoja de cálculo de Google que mantienes y añade los detalles de juego de cada jugador desde el Last Asylum Tracker. Se actualiza sola una vez al día.
-  usage: 'Consultas de rastreador mediante esta herramienta hoy: {used} de {max}.'
+  intro: Jugadores que piden pasar a nuestro servidor y jugadores que no son bienvenidos. Cada tabla lee una hoja de Google que tú llevas y añade los datos del juego de cada jugador desde el Last Asylum Tracker. Se actualiza sola una vez al día.
+  usage: 'Peticiones al tracker de esta herramienta hoy: {used} de {max}.'
   no_tracker: El Last Asylum Tracker no está configurado aquí, por lo que no se pueden consultar los jugadores.
   loading: Cargando…
   table_applications: Solicitudes
   table_blacklist: Lista negra
   players_one: "{count} jugador"
   players_other: "{count} jugadores"
-  not_linked: sin hoja todavía
-  link_intro: 'Vincula la hoja de la que proviene esta tabla: elige la pestaña y las celdas, la columna de nombres y la columna de IDs de jugador (los jugadores se buscan por ID), luego marca cualquier otra columna para mostrar, como notas o aceptado/rechazado. Hasta {max} jugadores.'
+  not_linked: aún sin hoja
+  link_intro: 'Vincula la hoja de la que sale esta tabla: elige la pestaña y las celdas, la columna de nombres y la de ID de jugador (los jugadores se consultan por su ID). Luego marca las demás columnas que quieras mostrar, como notas o aceptado/rechazado. Hasta {max} jugadores.'
   search: Buscar nombres, IDs, notas…
   refresh: Actualizar
   settings: Hoja y columnas
-  status: Hoja "{tab}" {range} · lectura {sheet} · jugadores consultados {players}
-  refresh_left_one: "{count} actualización restante hoy"
-  refresh_left_other: "{count} actualizaciones restantes hoy"
-  refresh_none_left: sin actualizaciones restantes hoy
-  refresh_at: próxima actualización desde {time}
+  status: 'Hoja «{tab}» {range} · leída: {sheet} · jugadores consultados: {players}'
+  refresh_left_one: queda {count} actualización hoy
+  refresh_left_other: quedan {count} actualizaciones hoy
+  refresh_none_left: no quedan actualizaciones hoy
+  refresh_at: 'próxima actualización a partir de: {time}'
   refresh_running: actualizando…
-  sheet_error: 'La hoja no pudo leerse, por lo que se muestra la última copia: {error}'
-  looking_up: Leyendo la hoja y buscando jugadores…
-  looking_up_left_one: Buscando jugadores… queda {count}.
-  looking_up_left_other: Buscando jugadores… quedan {count}.
-  looking_up_stopped_one: Detenido con {count} jugador no consultado (la cuota diaria del rastreador se agotó, o está ocupado). La actualización diaria los recuperará.
-  looking_up_stopped_other: Detenido con {count} jugadores no consultados (la cuota diaria del rastreador se agotó, o está ocupado). La actualización diaria los recuperará.
+  sheet_error: 'No se pudo leer la hoja, así que ves la última copia: {error}'
+  looking_up: Leyendo la hoja y consultando a los jugadores…
+  looking_up_left_one: Consultando jugadores… queda {count}.
+  looking_up_left_other: Consultando jugadores… quedan {count}.
+  looking_up_stopped_one: Detenido con {count} jugador sin consultar (se agotó la parte diaria del tracker, o está ocupado). La actualización diaria lo recogerá.
+  looking_up_stopped_other: Detenido con {count} jugadores sin consultar (se agotó la parte diaria del tracker, o está ocupado). La actualización diaria los recogerá.
   looked_up: Actualizado.
   player: Jugador
   warn_no_id: Sin ID en la hoja
   warn_not_found: ID no encontrado en el juego
-  not_read: Aún no consultado
+  not_read: Aún sin consultar
   no_alliance: Sin alianza
   online: En línea
   none_match: Ningún jugador coincide.
   no_rows: Aún no hay jugadores en la hoja.
   sheet_title: Hoja
-  sheet_now: '"{tab}", celdas {range} · vinculado por {by}, {when}'
+  sheet_now: "«{tab}», celdas {range} · vinculada por {by}, {when}"
   sheet_change: Cambiar hoja o columnas
   sheet_unlink: Desvincular
-  unlink_confirm: "¿Desvincular la hoja de {table}? La tabla se vacía y deja de compartirse; la hoja en sí no se toca."
+  unlink_confirm: "¿Desvincular la hoja de «{table}»? La tabla se vacía y deja de compartirse; la hoja en sí no se toca."
   columns_title: Columnas
-  columns_help: Ordena las columnas de la tabla. Marcar Oficiales muestra una columna a los oficiales de las alianzas con las que se comparte la tabla; el resto se queda para los Administradores.
+  columns_help: Ordena las columnas de la tabla. Al marcar «Oficiales», los oficiales de las alianzas con las que se comparte la tabla ven esa columna; las demás son solo para los Administradores.
   always_first: siempre primero
   from_sheet: hoja
   officers: Oficiales
   officers_help: Mostrar esta columna a los oficiales cuando se comparte la tabla
-  move_up: Mover arriba
-  move_down: Mover abajo
+  move_up: Subir
+  move_down: Bajar
   remove: Eliminar columna
   add_column: Añadir una columna
   add_pick: Elegir…
@@ -1849,45 +1849,45 @@ migration:
   f_position: Posición
   f_shield: Escudo
   f_language: Idioma
-  shared_none: No compartido con ninguna alianza
-  shared_one: Compartido con los oficiales de {alliance}
-  shared_all: Compartido con los oficiales de todas las alianzas
+  shared_none: No se comparte con ninguna alianza
+  shared_one: Compartida con los oficiales de {alliance}
+  shared_all: Compartida con los oficiales de todas las alianzas
   share_title: Compartir
-  share_help: Los oficiales (R4 y R5) de las alianzas que elijas ven esta tabla en su panel, solo lectura, con solo las columnas marcadas como Oficiales.
-  share_none: Sin alianza
+  share_help: Los oficiales (R4 y R5) de las alianzas que elijas ven esta tabla en su panel, solo para leer y solo con las columnas marcadas como «Oficiales».
+  share_none: Ninguna alianza
   share_one: 'Una alianza:'
   share_all: Todas las alianzas
   share_pick: Elegir una alianza
-  share_save: Guardar uso compartido
-  share_saved: Uso compartido guardado.
+  share_save: Guardar
+  share_saved: Guardado.
   card_title: Migración de servidor
   card_tag: Solo lectura
-  card_read: Compartido por los Administradores, desde su hoja, lectura {when}.
+  card_read: 'Compartida por los Administradores, desde su hoja, leída: {when}.'
   fullscreen: Pantalla completa
   fullscreen_exit: Salir de pantalla completa
-  mark_close: Casi el nombre del juego
-  mark_other: No es el nombre del juego
+  mark_close: Casi el nombre en el juego
+  mark_other: No es el nombre en el juego
   map_open: Mostrar en el mapa de su servidor
   map_title: Mostrar en el mapa
   map_confirm: "¿Abrir el mapa del servidor {server} y mostrar a {name} en {x}, {y}?"
-  map_confirm_unknown: "¿Abrir el mapa del servidor de {name} y mostrarlo en {x}, {y}?"
-  map_confirm_note: Los miembros de su alianza también se muestran. Consultar una alianza usa una de las consultas compartidas del día, a menos que alguien ya lo haya hecho hoy.
+  map_confirm_unknown: "¿Abrir el mapa del servidor de {name} y mostrar su posición, {x}, {y}?"
+  map_confirm_note: También se muestran los miembros de su alianza. Consultar una alianza gasta una de las consultas compartidas del día, salvo que alguien ya lo haya hecho hoy.
   map_ok: Abrir el mapa
 map_seasons:
   title: Mapa de la Temporada 2
   loading: Cargando…
-  help: 'La Temporada 2 llega a los servidores empezando por los más antiguos. Introduce el servidor más nuevo que la tenga: ese servidor y todos los más antiguos (número menor) se mostrarán en el mapa de la Temporada 2, aquí y en el mapa de la herramienta de migración.'
-  now_none: Ningún servidor está en la Temporada 2 todavía.
+  help: 'La Temporada 2 llega primero a los servidores más antiguos. Escribe el servidor más nuevo que ya la tenga: ese servidor y todos los más antiguos (con número menor) se dibujan en el mapa de la Temporada 2, aquí y en el mapa de la herramienta de migración.'
+  now_none: Todavía no hay ningún servidor en la Temporada 2.
   now_one: El servidor 1 está en la Temporada 2.
   now_range: Los servidores 1–{n} están en la Temporada 2.
   ours_s1: 'Nuestro servidor ({server}): mapa de la Temporada 1.'
   ours_s2: 'Nuestro servidor ({server}): mapa de la Temporada 2.'
   set_by: Configurado por {name}, {when}
   newest: Servidor más nuevo en la Temporada 2
-  newest_placeholder: ej. 85
-  newest_help: Déjalo vacío si ningún servidor ha cambiado todavía.
+  newest_placeholder: p. ej. 85
+  newest_help: Déjalo vacío si ningún servidor ha pasado todavía.
   save: Guardar
-  confirm_s2: 'Esto mueve nuestro servidor ({server}) al mapa de la Temporada 2: la página del mapa se abrirá en la Temporada 2 para todos. ¿Guardar?'
+  confirm_s2: 'Esto pasa nuestro servidor ({server}) al mapa de la Temporada 2: la página del mapa se abrirá en la Temporada 2 para todos. ¿Guardar?'
   confirm_s1: Esto devuelve nuestro servidor ({server}) al mapa de la Temporada 1 para todos. ¿Guardar?
 sticker_check:
   title: Arte de las pegatinas
@@ -2216,7 +2216,7 @@ usage_card:
   part_lantern-page: Página de la linterna (sitio web y Actividad)
   part_check: Comprobación de 5 minutos (recordatorios, mensaje de la linterna, tareas diarias)
   part_lantern-check: Comprobación de 1 minuto de la linterna (el color del mensaje de Discord)
-  part_board: Tablero de planificación y mapa
+  part_board: Pizarra de planificación y mapa
   part_discord: Otros comandos y botones de Discord
   part_site: Todo lo demás (páginas, herramientas de Administrador, inicio de sesión)
   days_title: Últimos 7 días
@@ -2270,20 +2270,20 @@ usage_card:
   field_upstash_target: Objetivo mensual en dólares estadounidenses
   costs_note_payg: 'En dólares estadounidenses, antes de impuestos. La parte de Upstash es una estimación. No incluido en este total: {list}.'
 board_pings:
-  title: Notificaciones del tablero de planificación
+  title: Avisos de la pizarra de planificación
   loading: Cargando…
-  help: 'Cuando comienza el turno de una alianza en el tablero de planificación de la Temporada 2, el bot notifica al rol de la etiqueta de la alianza en este canal del servidor NAP de Discord, indicando cuándo termina el turno y con un botón que abre el tablero. Elige un canal que solo los R4s, R5s y Administradores puedan ver: Discord solo notifica a las personas que pueden verlo.'
-  now_none: 'Sin canal: los turnos no se notifican.'
-  now_channel: Los turnos se notifican en {channel}.
-  unknown_channel: Un canal que el bot ya no puede ver
-  set_by: Establecido por {name}, {when}
+  help: 'Cuando empieza el turno de una alianza en la pizarra de planificación de la Temporada 2, el bot menciona al rol de la etiqueta de la alianza en este canal del servidor de Discord del NAP, con la hora a la que acaba el turno y un botón que abre la pizarra. Elige un canal que solo puedan ver los R4, los R5 y los Administradores: Discord solo avisa a quien puede verlo.'
+  now_none: 'Sin canal: no se avisa de los turnos.'
+  now_channel: Los turnos se avisan en {channel}.
+  unknown_channel: un canal que el bot ya no puede ver
+  set_by: Configurado por {name}, {when}
   channel: Canal
-  none: Sin notificaciones
-  channel_help: Guardar publica un breve saludo primero, así que un canal en el que el bot no puede publicar no se guarda. El bot necesita Ver Canal, Enviar Mensajes y Mencionar Todos los Roles allí.
-  no_channels: No se pudieron listar los canales del servidor NAP. Comprueba que el bot esté en ese servidor y luego recarga.
+  none: Sin avisos
+  channel_help: Al guardar, el bot envía primero un breve saludo, así que un canal donde no pueda escribir no se guarda. El bot necesita allí «Ver canal», «Enviar mensajes» y «Mencionar todos los roles».
+  no_channels: No se pudo obtener la lista de canales del servidor del NAP. Comprueba que el bot esté en ese servidor y recarga la página.
   save: Guardar
-  saved: Guardado. El bot saludó en el canal.
-  saved_none: Guardado. Los turnos no se notificarán.
+  saved: Guardado. El bot ha saludado en el canal.
+  saved_none: Guardado. No se avisará de los turnos.
 season_pauses:
   title: Pausas de temporada
   part_ended: Esta parte ha terminado, por lo que ya no se puede cambiar.
