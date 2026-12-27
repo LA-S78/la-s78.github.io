@@ -1,8 +1,8 @@
 // api/_usage_steward.js
 // The Steward usage card's requests (js/usage-card.js), through /api/dashboard: Stewards only.
 //   GET  ?usage=1                                    the figures (api/_usage.js usageReport)
-//   GET  ?usage=calibrate&commands=&upstashDay=&upstashPlan=free|payg
-//        the real figure from Upstash's page to line up with, and its plan (any of them)
+//   GET  ?usage=calibrate&commands=&upstashDay=&upstashPlan=free|payg&upstashTarget=
+//        the real figure from Upstash's page to line up with, its plan, and the target (any of them)
 //        (a GET like the page's other Steward saves: its `ask` helper)
 // Helpers, not an endpoint.
 

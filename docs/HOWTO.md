@@ -903,8 +903,9 @@ it: use past the $20 a month included is charged instead. They stay the figures 
 The **Costs** card on Steward Tools (Site tab) shows what each service costs this month, where
 Upstash's commands are heading, and which part of the site used what today. Type in Upstash's
 real figure now and then to keep its count lined up. If Upstash moves to pay as you go, choose
-that under "Upstash: its plan and real figure": the card then estimates its cost and adds it to
-the total. The next section connects the companies.
+that under "Upstash: its plan and real figure": the card then estimates its cost, adds it to the
+total and warns when the month is heading past a target ($5 until a Steward sets another). The
+target is only a warning: it stops nothing. The next section connects the companies.
 
 Rules:
 

@@ -32,6 +32,8 @@ import { COSTS_KEY, VERCEL_PLAN, readCosts } from './_costs.js';
 export const LIMITS = { commands: 500000 };
 /** Upstash's pay-as-you-go price in US dollars, from the first command (looked up 2026-12-27). */
 export const UPSTASH_PRICE = { per100k: 0.2 };
+/** The month's spending to aim for on pay as you go, until a Steward sets another (dollars). */
+const UPSTASH_TARGET = 5;
 /** The parts of the site, in the card's order. */
 export const PARTS = [
   'lantern-discord',
@@ -254,7 +256,8 @@ function sumDay(raw) {
 
 /**
  * The card's figures: { days: [{ day, commands, cpuMs, calls, parts, sites }] (newest first,
- * Upstash's month and the last 7 days), cal, cycles: { upstash }, limits, prices, costs, plan }.
+ * Upstash's month and the last 7 days), cal, cycles: { upstash }, limits, prices,
+ * targets, costs, plan }.
  * `cal.upstashPlan` is 'payg' once a Steward has said so; anything else is the free plan.
  */
 export async function usageReport({ env = process.env, now = Date.now() } = {}) {
@@ -287,6 +290,7 @@ export async function usageReport({ env = process.env, now = Date.now() } = {}) 
     cycles,
     limits: LIMITS,
     prices: { upstash: UPSTASH_PRICE },
+    targets: { upstash: num(cal.upstashTarget) || UPSTASH_TARGET },
     costs: readCosts(costsRaw),
     plan: VERCEL_PLAN,
   };
@@ -294,8 +298,8 @@ export async function usageReport({ env = process.env, now = Date.now() } = {}) 
 
 /**
  * Lines the card up with Upstash's real figure, typed in by a Steward (blank ones keep the
- * last): the month's commands, the day its month starts, and which plan it's on (which only
- * changes what the card shows). Kept with what the site had
+ * last): the month's commands, the day its month starts, which plan it's on and the
+ * month's target spending (these two only change what the card shows). Kept with what the site had
  * counted by then, so the card can add on from there and say how far apart they were.
  */
 export async function calibrate(body, { env = process.env, now = Date.now() } = {}) {
@@ -311,6 +315,11 @@ export async function calibrate(body, { env = process.env, now = Date.now() } = 
   if (given(body?.upstashPlan)) {
     if (!['free', 'payg'].includes(body.upstashPlan)) throw new Error('bad number');
     cal.upstashPlan = body.upstashPlan;
+  }
+  if (given(body?.upstashTarget)) {
+    const target = Math.round(whole(body.upstashTarget, 10000) * 100) / 100;
+    if (!target) throw new Error('bad number');
+    cal.upstashTarget = target;
   }
   if (given(body?.upstashDay)) cal.upstashDay = Math.max(1, Math.round(whole(body.upstashDay, 28)));
   if (given(body?.commands)) {
