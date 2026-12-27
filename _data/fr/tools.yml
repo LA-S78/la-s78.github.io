@@ -2415,7 +2415,6 @@ lantern:
   theme_courtyard: Cour
   theme_christmas: Noël
   theme_newyear: Nouvel An
-  theme_steward_note: 'Intendants : modifie la page et le message Discord pour tout le monde.'
   theme_saved: 'Thème défini : {theme}.'
   sort_type: Par rang
   sort_rarity: Par rareté

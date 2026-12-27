@@ -1042,7 +1042,48 @@
   overflow-wrap: anywhere;
 }
 
-/* The test panel (Stewards on the test site) */
+/* The Fire tab's Steward parts: what changes the game for everyone (ember, a solid edge), and
+   what is only for testing (quiet, a dashed one) */
+.ln-stew {
+  --stew: #94a3b8;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px dashed color-mix(in srgb, var(--stew) 60%, transparent);
+  border-radius: 12px;
+}
+.ln-stew.is-all {
+  --stew: #f97316;
+  border-style: solid;
+  background: color-mix(in srgb, var(--stew) 8%, transparent);
+}
+.ln-stew[hidden] {
+  display: none;
+}
+.ln-stew-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-main);
+}
+.ln-stew-title .ui-ic {
+  width: 18px;
+  height: 18px;
+  color: var(--stew);
+}
+.ln-stew-note {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  text-align: start;
+  color: var(--text-muted);
+}
+
+.ln-stew.is-all .ln-test {
+  border: 1px solid color-mix(in srgb, var(--stew) 45%, transparent);
+}
+
+/* The test panel (Stewards on the test site; the live site's events and wipes) */
 .ln-test {
   margin-top: 14px;
   padding: 10px 12px;
@@ -1079,6 +1120,10 @@
   flex: 1 1 auto;
   min-height: 36px;
   font-size: 0.82rem;
+}
+/* (.btn sets a display of its own, which showed buttons the live site and the held events hide) */
+.ln-test-row .btn[hidden] {
+  display: none;
 }
 .ln-test-wipe {
   color: #f87171;
@@ -2454,9 +2499,9 @@
   flex: 0 1 15rem;
   min-width: 11rem;
 }
-/* (its label is longer than Theme's: the menu gives way so both stay on one line on a phone) */
-.ln-shape-row > .site-select {
-  min-width: 9rem;
+/* (in the Steward boxes: the menu gives way so it stays on its label's line on a phone) */
+.ln-stew .ln-theme-row > .site-select {
+  min-width: 8rem;
   flex: 0 1 12rem;
 }
 .ln-shape-mix {

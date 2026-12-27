@@ -2415,7 +2415,6 @@ lantern:
   theme_courtyard: Innenhof
   theme_christmas: Weihnachten
   theme_newyear: Neujahr
-  theme_steward_note: 'Stewards: ändert die Seite und die Discord-Nachricht für alle.'
   theme_saved: 'Design eingestellt: {theme}.'
   sort_type: Nach Rang
   sort_rarity: Nach Seltenheit

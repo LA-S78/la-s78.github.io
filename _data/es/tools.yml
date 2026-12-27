@@ -2415,7 +2415,6 @@ lantern:
   theme_courtyard: Patio
   theme_christmas: Navidad
   theme_newyear: Año Nuevo
-  theme_steward_note: 'Administradores: cambia la página y el mensaje de Discord para todos.'
   theme_saved: 'Tema establecido: {theme}.'
   sort_type: Por rango
   sort_rarity: Por rareza
