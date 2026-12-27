@@ -2526,6 +2526,9 @@ lantern:
   shape_roaring: Rugissant
   shape_steady: Stable
   shape_low: Faible
+  shape_live: Mes alimentations réelles
+  shape_here: Uniquement sur votre écran.
+  shape_live_on: Tout le monde le verra dès votre prochaine alimentation.
   shape_loading: Chargement de l'image…
   shape_bad: Cette image n'a pas pu être chargée, donc rien n'a été modifié.
   test_title: Panneau de test

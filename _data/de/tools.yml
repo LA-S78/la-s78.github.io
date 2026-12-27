@@ -2526,6 +2526,9 @@ lantern:
   shape_roaring: Lodernd
   shape_steady: Stetig
   shape_low: Niedrig
+  shape_live: Meine echten Schübe
+  shape_here: Nur auf deinem Bildschirm.
+  shape_live_on: Jeder sieht es ab deinem nächsten Schüren.
   shape_loading: Bild wird geladen…
   shape_bad: Das Bild wurde nicht geladen, daher hat sich nichts geändert.
   test_title: Test-Panel

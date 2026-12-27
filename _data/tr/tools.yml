@@ -2526,6 +2526,9 @@ lantern:
   shape_roaring: Gürleyen
   shape_steady: Sabit
   shape_low: Düşük
+  shape_live: Gerçek körüklemelerim
+  shape_here: Sadece sizin ekranınızda.
+  shape_live_on: Bir sonraki körüklemenizden itibaren herkes tarafından görülür.
   shape_loading: Resim yükleniyor...
   shape_bad: Resim yüklenemedi, bu yüzden hiçbir şey değişmedi.
   test_title: Test paneli
