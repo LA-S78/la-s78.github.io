@@ -466,7 +466,7 @@ bot_lantern:
   chip_poor: "🪙 Du hast keine Münzen zum Beisteuern."
   caravan_btn: "{n} beisteuern ({have}/{need})"
   caravan_bought: "🐪 Das Fass des Wagens wurde eingesetzt (+{oil}%), bezahlt von {names}."
-  caravan_left_xp: "🐪 Der Wagen fuhr unbezahlt ab: Die Münzen wurden zurückgegeben sowie die XP für das Beisteuern."
+  caravan_left_xp: "🐪 Der Wagen fuhr unbezahlt ab: Die Münzen wurden zurückgegeben sowie die XP für das Beisteuern abgezogen."
   caravan_left_none: "🐪 Der Wagen ist weitergezogen: Niemand hat sein Fass gekauft."
   damp_on: "🌧️ **Feuchtes Holz!** Ein Schüren fügt nur die Hälfte Öl hinzu, bis {need} Spieler das Holz trocknen ({have}/{need}), oder jemand trockenes Reisig für 🪙 {cost} kauft. Es trocknet von selbst {when}."
   damp_btn: Holz trocknen ({have}/{need})
