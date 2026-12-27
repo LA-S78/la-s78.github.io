@@ -2,8 +2,8 @@
 # Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
-  move_up: Sposta in alto
-  move_down: Sposta in basso
+  move_up: Su
+  move_down: Giù
   scroll_left: Scorri a sinistra
   scroll_right: Scorri a destra
   disclaimer: 'LA-S78 è un progetto di comunità creato dai fan per il gioco Last Asylum: Plague. Non è un sito web ufficiale di 37Games e non è affiliato con Last Asylum: Plague. I nomi dei giochi e le illustrazioni appartengono ai rispettivi proprietari. Dati di gioco in tempo reale dal {tracker}.'
@@ -12,37 +12,37 @@ common:
   not_saved: 'Non salvato: {error}'
   cancel: Annulla
   save: Salva
-  saving: Salvataggio...
+  saving: Salvataggio…
   edit: Modifica
   delete: Elimina
   remove: Rimuovi
-  undo: Annulla operazione
+  undo: Annulla
   copied: "✓ Copiato"
   optional: "(facoltativo)"
   now: ora
-  duration_days: "{d}g {h}h"
-  duration_hours: "{h}h {m}m"
-  duration_minutes: "{m}m"
+  duration_days: "{d} g {h} h"
+  duration_hours: "{h} h {m} min"
+  duration_minutes: "{m} min"
   game_time: "{time} GT"
-  your_time: "{time} ora locale"
+  your_time: "{time} ora tua"
   off_week: Settimana di pausa
-  kw_week: Settimana di Guerra tra Regni {n}
+  kw_week: Guerra tra Regni, Settimana {n}
   copy: Copia
   ok: OK
   close: Chiudi
-  copy_title: Copia questo
-  copy_hint: 'Copia non consentita qui: seleziona il testo e copialo manualmente.'
+  copy_title: Da copiare
+  copy_hint: 'Qui non è possibile copiare: seleziona il testo e copialo tu.'
   fill_in: Compila questo campo.
-  pick_one: Scegline uno.
+  pick_one: Scegli un'opzione.
   set_one: Encomio del Re
-  set_two: Ricompensa Re della Battaglia
+  set_two: Ricompensa del Re della Battaglia
   chests:
     commanders_will: Volontà del Comandante
-    loyal_servant: Servo leale
-    followers_heart: Cuore del seguace
-    honor_vanguard: Avanguardia d'onore
-    fearless_hero: Eroe senza paura
-    logistics_support: Supporto logistico
+    loyal_servant: Servo Leale
+    followers_heart: Cuore del Seguace
+    honor_vanguard: Avanguardia d'Onore
+    fearless_hero: Eroe Senza Paura
+    logistics_support: Supporto Logistico
 dashboard:
   title: Dashboard Alleanza
   fold_show: Mostra
@@ -92,37 +92,37 @@ dashboard:
   confirm_delete_ok: Elimina grafico
   this_chart: questo grafico
 rewards_card:
-  title: Ricompense Settimanali
+  title: Ricompense settimanali
   officers: Ufficiali
-  open: Aperto
-  closed: Chiuso
-  time_left: "{time} rimanente"
-  opens_in: apre tra {time}
-  closes_at: Chiude {when}
-  opens_at: Apre {when}, dopo l'evento del Campidoglio del venerdì
+  open: Aperte
+  closed: Chiuse
+  time_left: ancora {time}
+  opens_in: aprono tra {time}
+  closes_at: 'Chiudono: {when}'
+  opens_at: 'Aprono: {when}, dopo l''evento del Campidoglio di venerdì'
   off_week: Settimana di pausa
   kw_won: KW vinta
   kw_lost: KW persa
   kw_pending: KW in attesa
   set_one: Encomio del Re
-  set_two: Ricompensa Re della Battaglia
-  set_two_if_won: Ricompensa Re della Battaglia, se la guerra è vinta
-  if_won: se vinta
+  set_two: Ricompensa del Re della Battaglia
+  set_two_if_won: Ricompensa del Re della Battaglia, se la guerra è vinta
+  if_won: se si vince
   no_rank: 'Nessun rango in classifica: niente scrigni'
   list_sent: Lista inviata · {count}
-  sent_at: Inviato {when}
-  empty_slots: "{n} vuoti"
+  sent_at: 'Inviata: {when}'
+  empty_slots: "{n} senza nome"
   list_not_sent: Lista non inviata
-  no_list_closed: Nessuna lista mentre è chiuso
+  no_list_closed: Nessuna lista mentre sono chiuse
   edit_list: Modifica
   send_list: Invia lista
   ask_r5: R5 o /nominate
-  ask_r5_help: Il tuo R5 può aprire la pagina delle nomine da qui o eseguire /nominate su Discord.
-  buyout_bonus: 'Riscatto: {amount} {chest} in ogni set vinto'
-  buyout_bonus_help_defender: 'Finanziato dall''alleanza #1, che ha vinto la settimana'
-  buyout_threat: 'minaccia: {threat}'
-  buyout_cost: 'Riscatto: {amount} {chest} in ogni set'
-  buyout_cost_help: Finanziamento dell'alleanza sfollata questa settimana
+  ask_r5_help: Il tuo R5 può aprire la pagina delle nomine da qui o usare /nominate su Discord.
+  buyout_bonus: 'Riscatto: {amount} {chest} in ogni serie vinta'
+  buyout_bonus_help_defender: Finanziato dall'alleanza n. 1, che ha preso la settimana
+  buyout_threat: 'avversario: {threat}'
+  buyout_cost: 'Riscatto: {amount} {chest} in ogni serie'
+  buyout_cost_help: Va all'alleanza sostituita questa settimana
 roster:
   title: Rosa Alleanza
   summary: "{n} membri · {might} Potenza"
@@ -380,30 +380,30 @@ charts:
   hint_pie: Tocca o passa sopra una fetta
   hint_progress: Tocca o passa sopra una riga
 nominate:
-  page_title: Nomine ai premi
-  name_spelling: Nel gioco è scritto {name}
-  loading: Caricamento pagina nomine...
+  page_title: Nomine per le ricompense
+  name_spelling: Nel gioco si scrive {name}
+  loading: Caricamento della pagina delle nomine…
   add_placeholder: 'Aggiungi un giocatore: nome o ID'
-  add_full: Ogni baule ha un nome
+  add_full: Ogni scrigno ha un nome
   paste_list: Incolla una lista
   paste_add: Aggiungi questi
   already_listed: 'Già nella lista: {name}.'
-  not_added_one: '1 escluso: non abbastanza bauli.'
-  not_added_other: "{n} esclusi: non abbastanza bauli."
-  needs_names_one: 1 altro baule necessita di un nome
-  needs_names_other: "{n} altri bauli necessitano di un nome"
-  handed_out: 'Assegnato dal Re: rimane'
-  beyond_chests: 'Nessun baule rimasto per questo nome: rimuovilo o rimuovi qualcuno sopra.'
+  not_added_one: '1 non aggiunto: non ci sono abbastanza scrigni.'
+  not_added_other: "{n} non aggiunti: non ci sono abbastanza scrigni."
+  needs_names_one: Manca un nome per 1 scrigno
+  needs_names_other: Mancano i nomi per {n} scrigni
+  handed_out: 'Già consegnato dal Re: resta così'
+  beyond_chests: 'Nessuno scrigno rimasto per questo nome: rimuovilo, o rimuovi qualcuno più in alto.'
   use_name: Usa {name}
-  name_unknown_saved: Non presente nella lista membri di [{tag}] (salvato comunque)
+  name_unknown_saved: Non è nella lista membri di [{tag}] (salvato comunque)
   to_check_one: 1 da controllare
   to_check_other: "{n} da controllare"
-  players_label: I tuoi giocatori, prima i migliori
-  players_placeholder: Nomi o ID giocatore, prima i migliori…
+  players_label: I tuoi giocatori, dal migliore
+  players_placeholder: Nomi o ID giocatore, dal migliore…
   id_found: Digitato come ID giocatore {id}
   id_unknown: Nessun membro di [{tag}] ha l'ID {id}
   save: Salva lista
-  sheet_fill: Riempi da foglio
+  sheet_fill: Compila dal foglio
   sheet_link: Aggiungi foglio
   sheet_change: Modifica foglio
   sheet_fill_off: Aggiungi prima un foglio
@@ -411,192 +411,192 @@ nominate:
   test_no_save: 'Link di prova: non salvato'
   sheet_loading: Lettura del foglio…
   sheet_undo: Annulla
-  list_undone: Ripristinata la lista com'era.
+  list_undone: La lista è tornata com'era.
   pasted_one: Aggiunto 1 nome dalla tua lista.
   pasted_other: Aggiunti {n} nomi dalla tua lista.
-  skipped_listed_one: 1 era già presente.
-  skipped_listed_other: "{n} erano già presenti."
+  skipped_listed_one: 1 era già nella lista.
+  skipped_listed_other: "{n} erano già nella lista."
   notice_close: Chiudi
   sheet_filled: Inseriti {n} nomi dal foglio.
   sheet_filled_week: Inseriti {n} nomi dal foglio ({week}).
-  saving: Salvataggio in corso...
-  link_incomplete: Questo link è incompleto. Esegui /nominate su Discord per uno nuovo.
-  load_failed: "{error} Esegui /nominate su Discord per un nuovo link."
-  closed: Le ricompense sono chiuse. La prossima apre {when}.
-  header: Rango {rank} · {week} ricompense · aperto fino al {when}
-  banner_off_week: 'Nessuna Guerra tra Regni questa settimana: solo Commendazione del Re.'
-  banner_won: 'Guerra tra Regni vinta: anche i bauli del Re della Battaglia.'
-  banner_lost: 'Guerra tra Regni persa: solo Commendazione del Re.'
-  banner_pending: Risultato battaglia atteso verso le {when}. Se vinta, verranno aggiunti i bauli del Re della Battaglia.
-  if_won: Se vinta
-  no_chest: Nessun baule
+  saving: Salvataggio…
+  link_incomplete: Questo link è incompleto. Usa /nominate su Discord per averne uno nuovo.
+  load_failed: "{error} Usa /nominate su Discord per avere un nuovo link."
+  closed: 'Le ricompense sono chiuse. Le prossime aprono: {when}.'
+  header: 'Rango {rank} · Ricompense: {week} · aperte fino a: {when}'
+  banner_off_week: 'Nessuna Guerra tra Regni questa settimana: solo l''Encomio del Re.'
+  banner_won: 'Guerra tra Regni vinta: anche gli scrigni del Re della Battaglia.'
+  banner_lost: 'Guerra tra Regni persa: solo l''Encomio del Re.'
+  banner_pending: 'Risultato della battaglia verso: {when}. In caso di vittoria si aggiungono gli scrigni del Re della Battaglia.'
+  if_won: Se si vince
+  no_chest: Nessuno scrigno
   col_now: Ora
-  chests_now: "{n} bauli ora"
-  chests_if_won: "{n} se vinta"
-  named: "{n} nominati"
-  still_need_name: "{n} necessitano ancora di un nome"
+  chests_now: "{n} scrigni ora"
+  chests_if_won: "{n} se si vince"
+  named: "{n} con un nome"
+  still_need_name: "{n} ancora senza nome"
   too_many_one: 1 nome di troppo
   too_many_other: "{n} nomi di troppo"
-  remove_names_one: 'Rimuovi 1 nome: non ci sono abbastanza bauli'
-  remove_names_other: 'Rimuovi {n} nomi: non ci sono abbastanza bauli'
-  chest_view: Quali bauli mostrare
-  view_if_won: Se Guerra tra Regni vinta
-  saved: Salvato. Puoi modificarlo fino al {when}.
+  remove_names_one: 'Rimuovi 1 nome: non ci sono abbastanza scrigni'
+  remove_names_other: 'Rimuovi {n} nomi: non ci sono abbastanza scrigni'
+  chest_view: Quali scrigni mostrare
+  view_if_won: Se si vince la KW
+  saved: 'Salvato. Puoi modificare la lista fino a: {when}.'
   save_failed: 'Impossibile salvare: {error}'
 kings_console:
-  page_title: Console di Distribuzione del Re
-  title: Console di Distribuzione del Re
-  loading: Caricamento nomine...
-  by_chest: Per Scrigno
-  by_alliance: Per Alleanza
-  can_tick: Tocca un giocatore una volta che il suo scrigno è stato consegnato nel gioco. I segni di spunta sono salvati per tutti e uno scrigno spuntato rimane con quel giocatore se le liste vengono riordinate.
-  view_only_signed_out: 'Solo visualizzazione. La lista di controllo del Re può essere spuntata dagli R4/R5 e dagli Steward di {king}: accedi con Discord (in alto a destra).'
-  view_only: 'Solo visualizzazione: la lista di controllo viene spuntata dagli R4/R5 e dagli Steward di {king}.'
+  page_title: Console di distribuzione del Re
+  title: Console di distribuzione del Re
+  loading: Caricamento delle nomine…
+  by_chest: Per scrigno
+  by_alliance: Per alleanza
+  can_tick: Tocca un giocatore quando il suo scrigno è stato consegnato nel gioco. Le spunte sono salvate per tutti, e uno scrigno spuntato resta a quel giocatore anche se le liste vengono riordinate.
+  view_only_signed_out: 'Sola lettura. La lista del Re può essere spuntata dagli R4/R5 ({king}) e dagli Steward: accedi con Discord (in alto a destra).'
+  view_only: 'Sola lettura: la lista viene spuntata dagli R4/R5 ({king}) e dagli Steward.'
   kings_alliance: l'alleanza del Re
-  load_failed: 'Caricamento nomine non riuscito: {error}'
-  closed: Le ricompense sono chiuse. Le liste sottostanti risalgono all'ultima settimana; le prossime ricompense aprono venerdì verso le 20:00 GT.
-  hold_title: 'Trattieni gli scrigni:'
-  hold: "{title} attendi il risultato della battaglia di sabato prima di consegnare. Se la guerra viene vinta, gli scrigni Ricompensa Re della Battaglia si aprono e ogni lista viene riordinata. Le ricompense chiudono {when}."
+  load_failed: 'Impossibile caricare le nomine: {error}'
+  closed: Le ricompense sono chiuse. Le liste qui sotto sono dell'ultima settimana; le prossime ricompense aprono venerdì verso le 20:00 GT.
+  hold_title: 'Non consegnare ancora gli scrigni:'
+  hold: "{title} aspetta il risultato della battaglia di sabato. Se la guerra è vinta, si aprono gli scrigni della Ricompensa del Re della Battaglia e tutte le liste vengono riordinate. Le ricompense chiudono: {when}."
   won_title: 'Guerra tra Regni vinta:'
-  won: "{title} consegna entrambi i set. Le ricompense chiudono {when} (mercoledì 00:00 GT)."
-  week_title: 'Ricompense {week}:'
-  week: "{title} consegna l'Encomio del Re. Le ricompense chiudono {when} (mercoledì 00:00 GT)."
-  buyout_title: 'Restituzione in tempo di guerra attiva:'
-  buyout_one_defender: "{title} {tags} include slot bonus Volontà del Comandante finanziati dalla quota dell'alleanza #1."
-  buyout_other_defender: "{title} {tags} includono slot bonus Volontà del Comandante finanziati dalla quota dell'alleanza #1."
-  no_nominations: Nessuna nomina inviata ancora.
-  no_entries: 0 Voci destinatarie
-  progress: 'Avanzamento: {sent} / {total} Distribuito'
+  won: "{title} consegna entrambe le serie. Le ricompense chiudono: {when} (mercoledì 00:00 GT)."
+  week_title: 'Ricompense ({week}):'
+  week: "{title} consegna l'Encomio del Re. Le ricompense chiudono: {when} (mercoledì 00:00 GT)."
+  buyout_title: 'Riscatto di guerra attivo:'
+  buyout_one_defender: "{title} {tags} riceve posti extra per Volontà del Comandante, presi dalla quota dell'alleanza n. 1."
+  buyout_other_defender: "{title} {tags} ricevono posti extra per Volontà del Comandante, presi dalla quota dell'alleanza n. 1."
+  no_nominations: Nessuna nomina ancora inviata.
+  no_entries: 0 destinatari
+  progress: 'Avanzamento: {sent} / {total} consegnati'
   alliance_heading: "[{tag}] • Rango {rank} ({n})"
-  was_named: elencato come {name}
-  left_alliance: Non più in [{tag}]
+  was_named: in lista come {name}
+  left_alliance: Non è più in [{tag}]
   ticked_by: Consegnato (bloccato) · spuntato da {name} · {when}
   buyout_badge: RISCATTO
   pool_reg: REG
   pool_kw: KW
   copy_prompt: Copia il nome del destinatario
-  not_on_list: "{name} non è più nella lista di [{tag}] (l'alleanza l'ha cambiato)."
+  not_on_list: "{name} non è più nella lista di [{tag}] (l'alleanza l'ha cambiata)."
   now_reserve: "{name} non ha più uno scrigno nella lista di [{tag}]."
-  now_other_chest: "{name} ora ottiene {chest}, non {shown}."
-  stop_warning: 'Stop: non inviare quel {chest}. {why} Le liste sono state aggiornate: copia di nuovo il nome dalla lista sottostante.'
+  now_other_chest: "{name} ora riceve {chest}, non {shown}."
+  stop_warning: 'Stop: non inviare questo scrigno: {chest}. {why} Le liste sono state aggiornate: copia di nuovo il nome dalla lista qui sotto.'
   stop_alert: Non inviarlo!
   lists_refreshed: Le liste sono state aggiornate.
   stop_ok: Non lo invierò
 register:
-  page_title: Registrazione Server Alleanza
-  loading: Caricamento portale di registrazione...
-  subtitle: Portale di Integrazione Server Alleanza
-  step_invite: 1. Invita il Bot nel tuo server
+  page_title: Registra il server Discord dell'alleanza
+  loading: Caricamento della pagina di registrazione…
+  subtitle: Collega il bot al Discord della tua alleanza
+  step_invite: 1. Invita il bot nel tuo server
   invite_help: Devi aggiungere il bot al Discord della tua alleanza prima di completare la registrazione.
-  authorize: Clicca per autorizzare il bot
-  step_credentials: 2. Credenziali Server e Ruolo
-  guild_id: ID Server Discord (ID Gilda)
+  authorize: Autorizza il bot
+  step_credentials: 2. Server e ruoli
+  guild_id: ID server Discord (Guild ID)
   example: es. {id}
-  guild_help: 'Su Discord: Abilita Modalità Sviluppatore → Clicca col destro sull''icona del server → {copy}. Devi essere il proprietario del server o avere i permessi di {admin} o {manage}. I canali e il ruolo sottostanti verranno verificati in base a questo.'
-  copy_server_id: Copia ID Server
-  lookup_waiting: Inserisci l'ID server per selezionare i canali e i ruoli da una lista.
-  lookup_loading: Ricerca dei canali e ruoli del server in corso...
-  lookup_found: "{server}: {channels} canali, {roles} ruoli. Ne hai creato uno nuovo su Discord? Premi Aggiorna."
-  lookup_failed: Impossibile elencare i canali e i ruoli del server ({error}). Puoi comunque digitare gli ID qui sotto.
+  guild_help: 'Su Discord: attiva la Modalità sviluppatore → clic destro sull''icona del tuo server → {copy}. Il server deve essere tuo, oppure devi avere lì il permesso {admin} o {manage}. I canali e il ruolo qui sotto vengono verificati con questo server.'
+  copy_server_id: Copia ID server
+  lookup_waiting: Inserisci l'ID del server per scegliere canali e ruoli da una lista.
+  lookup_loading: Ricerca dei canali e dei ruoli del server…
+  lookup_found: "{server}: {channels} canali, {roles} ruoli. Hai creato qualcosa di nuovo su Discord? Premi Aggiorna."
+  lookup_failed: Impossibile elencare i canali e i ruoli del server ({error}). Puoi comunque scrivere gli ID qui sotto.
   refresh: Aggiorna
-  type_ids: Digita manualmente gli ID
-  search: Cerca...
+  type_ids: Scrivi gli ID a mano
+  search: Cerca…
   search_none: Nessun risultato
-  pick_channel: Scegli un canale...
+  pick_channel: Scegli un canale…
   everyone_default: "@everyone (predefinito)"
   not_in_server: "{id} (non in questo server)"
-  role_missing: "@{role} (ruolo ancora non esistente)"
+  role_missing: "@{role} (questo ruolo non esiste ancora)"
   administrator: Amministratore
-  manage_server: Gestisci Server
-  routing_heading: Operazioni e Instradamento Ticket
-  routing_help: Configura dove il bot pubblica gli avvisi operativi pubblici e instrada i suggerimenti/ticket privati dei membri.
-  alert_channel: ID Canale Avvisi Operativi
-  channel_id_title: Deve essere un ID Canale Discord valido di 17-20 cifre
-  role_id_title: Deve essere un ID Ruolo Discord valido di 17-20 cifre
-  alert_channel_help: Clicca col destro sul tuo canale annunci/avvisi → {copy}.
-  copy_channel_id: Copia ID Canale
-  alert_role: ID Ruolo Avvisi Predefinito
-  optional: "(Opzionale)"
+  manage_server: Gestisci server
+  routing_heading: Avvisi degli eventi e ticket
+  routing_help: Scegli dove il bot pubblica gli avvisi pubblici degli eventi e dove invia i suggerimenti e i ticket privati dei membri.
+  alert_channel: ID del canale per gli avvisi degli eventi
+  channel_id_title: Deve essere un ID canale Discord valido, da 17 a 20 cifre
+  role_id_title: Deve essere un ID ruolo Discord valido, da 17 a 20 cifre
+  alert_channel_help: Clic destro sul tuo canale annunci/avvisi → {copy}.
+  copy_channel_id: Copia ID canale
+  alert_role: ID del ruolo avvisi predefinito
+  optional: "(facoltativo)"
   alert_role_placeholder: Lascia vuoto per usare @everyone
-  alert_role_help: Clicca col destro sul tuo ruolo per le menzioni (es. {example}) → {copy}. Se lasciato vuoto, usa {everyone}.
-  server_alerts: Pubblica qui anche i promemoria eventi dell'intero server
-  server_alerts_help: I promemoria degli eventi NAP stabiliti dai supervisori vengono inviati al Discord NAP; attiva questa opzione per riceverli anche in questo canale avvisi.
-  copy_role_id: Copia ID Ruolo
-  officer_channel: ID Canale Ricezione Ticket Ufficiali
-  officer_channel_help: Clicca col destro sul tuo {channel} → {copy}. Le proposte dei membri e i ticket dell'alleanza da {suggest} verranno instradati qui per la revisione della leadership.
-  private_channel: canale privato ticket R4/R5
+  alert_role_help: Clic destro sul ruolo da menzionare (es. {example}) → {copy}. Se lo lasci vuoto, si usa {everyone}.
+  server_alerts: Pubblica qui anche i promemoria degli eventi di tutto il server
+  server_alerts_help: I promemoria degli eventi di tutto il NAP, creati dagli Steward, vanno al Discord NAP; attiva questa opzione per riceverli anche in questo canale avvisi.
+  copy_role_id: Copia ID ruolo
+  officer_channel: ID del canale ticket per gli ufficiali
+  officer_channel_help: Clic destro sul tuo {channel} → {copy}. Le proposte dei membri e i ticket dell'alleanza inviati con {suggest} arriveranno qui, così la leadership potrà esaminarli.
+  private_channel: canale privato dei ticket R4/R5
   not_in_use: Non ancora in uso
-  officer_channel_off: Non necessario per ora
-  member_role: Ruolo Membro
-  member_role_placeholder: 'Lascia vuoto: solo i membri del Discord NAP effettuano l''accesso'
-  member_role_help: I membri che detengono questo ruolo nel tuo server possono accedere al sito web come membri della tua alleanza, anche se non sono nel Discord NAP. Gli ufficiali tra loro ottengono l'accesso R4, come sul bot.
-  member_role_none: Nessuno (solo i membri del Discord NAP effettuano l'accesso)
-  bad_member_role: Un ID ruolo è un numero di 17-20 cifre e non può essere @everyone. Lascialo vuoto per non impostarne nessuno.
-  r_member_role: 'Ruolo Membro Sito Web:'
+  officer_channel_off: Per ora non serve
+  member_role: Ruolo membro
+  member_role_placeholder: 'Lascia vuoto: accedono solo i membri del Discord NAP'
+  member_role_help: I membri con questo ruolo nel tuo server possono accedere al sito come membri della tua alleanza, anche se non sono nel Discord NAP. Gli ufficiali tra loro ottengono l'accesso R4, come con il bot.
+  member_role_none: Nessuno (accedono solo i membri del Discord NAP)
+  bad_member_role: Un ID ruolo è un numero da 17 a 20 cifre, e non @everyone. Lascia vuoto se non ne vuoi nessuno.
+  r_member_role: 'Ruolo membro per il sito:'
   r_member_none: Nessuno
-  delegated_roles: Ruoli di Leadership Delegati
-  delegated_roles_help: Ruoli che possono gestire i ticket, organizzare eventi e inviare nomine per i forzieri ({r5} è sempre autorizzato).
-  color: Colore Identità Alleanza
+  delegated_roles: Ruoli con compiti di leadership
+  delegated_roles_help: Ruoli che possono occuparsi dei ticket, gestire gli eventi e inviare le nomine per gli scrigni ({r5} può sempre farlo).
+  color: Colore dell'alleanza
   preview: 'Anteprima:'
-  color_help: Applicato al calendario operativo, alle schede dei ticket interni e alle proposte del Consiglio NAP approvate.
-  submit: Registra server e distribuisci comandi
-  submitting: Verifica server e registrazione in corso...
-  bad_token: Token di registrazione non valido o mancante. Esegui /registerbot nel server NAP.
-  malformed_token: Token malformato. Richiedi un nuovo link da Discord.
-  expired: Questo link di registrazione è scaduto (limite di 24 ore). Esegui di nuovo /registerbot.
-  bad_guild: Un ID server deve essere un numero di 17-20 cifre.
-  bad_alert_channel: Un ID canale deve essere un numero di 17-20 cifre.
+  color_help: Usato per il vostro calendario degli eventi, le schede dei ticket interni e le proposte del Consiglio NAP che sostenete.
+  submit: Registra il server e installa i comandi
+  submitting: Verifica e registrazione del server…
+  bad_token: Il codice di registrazione manca o non è valido. Usa /registerbot nel server NAP.
+  malformed_token: Il codice non è corretto. Richiedi un nuovo link su Discord.
+  expired: Questo link di registrazione è scaduto (dura 24 ore). Usa di nuovo /registerbot.
+  bad_guild: Un ID server è un numero da 17 a 20 cifre.
+  bad_alert_channel: Un ID canale è un numero da 17 a 20 cifre.
   pick_alert_channel: Scegli il canale per gli avvisi.
-  bad_alert_role: Un ID ruolo deve essere un numero di 17-20 cifre. Lascialo vuoto per @everyone.
-  bad_officer_channel: Formato ID Canale Ricezione Ticket Ufficiali non valido. Deve essere un numero di 17-20 cifre.
-  failed: Registrazione fallita
+  bad_alert_role: Un ID ruolo è un numero da 17 a 20 cifre. Lascia vuoto per @everyone.
+  bad_officer_channel: L'ID del canale ticket per gli ufficiali non è valido. Deve essere un numero da 17 a 20 cifre.
+  failed: Registrazione non riuscita
   error: 'Non registrato: {error}'
   success: Registrazione completata!
   linked: "{server} è ora collegato a {tag}."
   server_id: ID Server {id}
-  r_alert_channel: 'Canale Avvisi Operativi:'
-  r_target: 'Destinatario Notifica:'
+  r_alert_channel: 'Canale per gli avvisi degli eventi:'
+  r_target: 'Chi viene menzionato:'
   r_role: Ruolo {id}
-  r_default: "(Predefinito)"
-  r_officer_channel: 'Canale Ticket Ufficiali:'
-  r_color: 'Colore Identità:'
-  r_commands: 'Comandi Slash Distribuiti:'
-  r_leaders: 'Leadership Autorizzata:'
+  r_default: "(predefinito)"
+  r_officer_channel: 'Canale ticket per gli ufficiali:'
+  r_color: 'Colore dell''alleanza:'
+  r_commands: 'Comandi installati:'
+  r_leaders: 'Leadership autorizzata:'
 calendar:
-  loading: Caricamento calendario del Regno...
+  loading: Caricamento del calendario del Regno…
   load_failed: 'Impossibile caricare il calendario: {error}'
   phase: Fase
-  schedule_title: Programma Guerra tra Regni
-  loading_cycle: Caricamento dettagli ciclo...
+  schedule_title: Calendario della Guerra tra Regni
+  loading_cycle: Caricamento dei dettagli del ciclo…
   badge_closed: Ricompense chiuse
-  badge_kob_open: Re del Combattimento aperto
-  badge_awaiting: In attesa del risultato della Guerra tra Regni
+  badge_kob_open: Re della Battaglia aperto
+  badge_awaiting: In attesa del risultato KW
   badge_open: Ricompense aperte
-  set2_off_week: Solo Commendazione del Re (nessuna Guerra tra Regni).
-  set2_won: 'Guerra tra Regni vinta: anche la ricompensa Re del Combattimento è aperta.'
-  set2_lost: 'Guerra tra Regni persa: solo Commendazione del Re.'
-  set2_pending: Ricompensa Re del Combattimento se la guerra di sabato è vinta; il Re distribuisce dopo il risultato.
-  rewards_open_until: Ricompense {week} aperte fino a martedì 23:59 GT. {set2}
-  rewards_closed: Le ricompense sono chiuse. Le prossime apriranno venerdì verso le 20:00 GT, dopo l'evento del Campidoglio.
-  capitol_holder: DETENTORE CAMPIDOGLIO
-  current_holder: DETENTORE ATTUALE CAMPIDOGLIO
-  next_holder: PROSSIMO DETENTORE CAMPIDOGLIO
-  rank: 'Grado #{rank}'
-  rank_override: 'Grado #{rank} (Override)'
-  rank_override_schedule: 'Grado #{rank} • Programma Override'
-  captured_friday: Catturato venerdì
-  captures_today: Catture oggi
-  captures_friday: Catture venerdì
+  set2_off_week: Solo l'Encomio del Re (nessuna Guerra tra Regni).
+  set2_won: 'Guerra tra Regni vinta: è aperta anche la Ricompensa del Re della Battaglia.'
+  set2_lost: 'Guerra tra Regni persa: solo l''Encomio del Re.'
+  set2_pending: Anche la Ricompensa del Re della Battaglia, se la guerra di sabato è vinta; il Re distribuisce dopo il risultato.
+  rewards_open_until: Ricompense ({week}) aperte fino a martedì 23:59 GT. {set2}
+  rewards_closed: Le ricompense sono chiuse. Le prossime aprono venerdì verso le 20:00 GT, dopo l'evento del Campidoglio.
+  capitol_holder: DETIENE IL CAMPIDOGLIO
+  current_holder: DETIENE ORA IL CAMPIDOGLIO
+  next_holder: PROSSIMO A DETENERE IL CAMPIDOGLIO
+  rank: 'Rango #{rank}'
+  rank_override: 'Rango #{rank} (sostituzione)'
+  rank_override_schedule: 'Rango #{rank} • calendario modificato'
+  captured_friday: Conquistato venerdì
+  captures_today: Conquista oggi
+  captures_friday: Conquista venerdì
   garrison_title: Guarnigione
   garrison_times_gt: "{from}–{to} GT"
-  garrison_live: Dal vivo
+  garrison_live: In corso
   garrison_starts_in: Inizia tra {time}
-  garrison_now_pct: Ora · ~{pct}% · {time} rimanente
-  garrison_done: Fatto
+  garrison_now_pct: Ora · ~{pct}% · ancora {time}
+  garrison_done: Finito
   garrison_you: Tu
-  garrison_captures: Catture
-  garrison_leave_at: Lascia al {pct}%
-  garrison_to_full: Tieni fino al 100%
+  garrison_captures: Conquista
+  garrison_leave_at: Ritiratevi al {pct}%
+  garrison_to_full: Tenete fino al 100%
   cycle_progress: AVANZAMENTO CICLO
   day_of_28: Giorno {day} di 28 ({week})
   week_n: Settimana {n}
@@ -604,9 +604,9 @@ calendar:
   next_kw: PROSSIMA BATTAGLIA KW
   saturday: Sabato
   today: OGGI
-  none_this_week: Nessuno questa settimana
+  none_this_week: Nessuna questa settimana
   upcoming: Prossimi eventi
-  times_shown: Orari visualizzati in {gt} & il tuo orario locale
+  times_shown: Orari in {gt} e nella tua ora locale
   gt_label: Game Time (UTC-2)
   view_label: Vista calendario
   type_label: Tipo di evento
@@ -626,59 +626,59 @@ calendar:
   next_week_aria: Settimana seguente
   this_cycle: Questo ciclo
   kvk_short: KvK {n}
-  off_short: 'Off'
-  king_unknown: Deciso al reset
+  off_short: Pausa
+  king_unknown: Si decide al reset
   badge_hold: KvK in pausa
   badge_frozen: Campidoglio congelato
-  badge_no_king: Nessun Re ancora
-  pause_sub_kvk_off: "{name}. La Guerra tra Regni torna il {date} con la Off-Week."
+  badge_no_king: Ancora nessun Re
+  pause_sub_kvk_off: "{name}. La Guerra tra Regni torna il {date} con la Settimana di pausa."
   pause_sub_kvk_w1: "{name}. La Guerra tra Regni torna il {date} con la Settimana 1."
   pause_sub_kvk_open: "{name}. La Guerra tra Regni è in pausa fino a nuovo avviso."
   pause_sub_frozen: "{name}. Il Campidoglio è congelato fino al {date}."
   pause_sub_frozen_open: "{name}. Il Campidoglio è congelato fino a nuovo avviso."
-  pause_sub_no_king: Il primo evento del Campidoglio apre il {date}.
+  pause_sub_no_king: Il primo evento del Campidoglio inizia il {date}.
   pause_sub_no_king_open: Nessun Re fino a nuovo avviso.
   king_until: Re fino al {date}
   king_label: Re
   capitol_label: Campidoglio
-  no_capture: Nessuna cattura
-  first_capture: Prima cattura {date}
+  no_capture: Nessuna conquista
+  first_capture: 'Prima conquista: {date}'
   kw_on_hold_until: In pausa fino al {date}
   kw_on_hold: In pausa
   pause_kvk_title: KvK in pausa · {name}
-  pause_kvk_desc: Nessuna battaglia Guerra tra Regni o ricompensa Re del Combattimento. Il Campidoglio cambia mano come al solito.
-  pause_kvk_desc_frozen: Nessuna battaglia Guerra tra Regni o ricompensa Re del Combattimento.
+  pause_kvk_desc: Nessuna battaglia della Guerra tra Regni e nessuna Ricompensa del Re della Battaglia. Il Campidoglio cambia mano come al solito.
+  pause_kvk_desc_frozen: Nessuna battaglia della Guerra tra Regni e nessuna Ricompensa del Re della Battaglia.
   pause_frozen_title: Campidoglio congelato · {who} resta Re
-  pause_frozen_desc: Nessuna cattura o guarnigione. Il Re può comunque distribuire bauli.
-  pause_no_king_desc: Nessuna cattura e nessun baule finché non c'è un Re.
+  pause_frozen_desc: Nessuna conquista né guarnigione. Il Re può comunque consegnare gli scrigni.
+  pause_no_king_desc: Nessuna conquista, e nessuno scrigno finché non c'è un Re.
   pause_until: Fino al {date}
   pause_ongoing: In corso
-  pause_holds: mantiene, nessuna cattura
-  king_corrected: 'Corretto da un Sovrintendente: {reason}'
+  pause_holds: lo mantiene, nessuna conquista
+  king_corrected: 'Corretto da uno Steward: {reason}'
   pause_until_notice: Fino a nuovo avviso
   pause_stays_king: "{who} resta Re"
-  pause_keeps_rotating: il Campidoglio continua a ruotare
+  pause_keeps_rotating: il Campidoglio continua a cambiare mano
   pause_cycle_until: "{name} · fino al {date}"
   pause_cycle_open: "{name} · fino a nuovo avviso"
-  pause_next: Prossimo
+  pause_next: Poi
   on_hold_short: In pausa
   day_today: Oggi
   day_tomorrow: Domani
   day_yesterday: Ieri
   events_count_one: "{n} evento"
   events_count_other: "{n} eventi"
-  nothing_planned: Nulla di pianificato
+  nothing_planned: Niente in programma
   now_line: Ora · {time} GT
-  local_time: "{time} locale"
-  until: fino alle {when} GT
+  local_time: "{time} ora locale"
+  until: fino a {when} GT
   happening_now: In corso · termina tra {time}
-  next_up: Prossimo · tra {time}
+  next_up: Poi · tra {time}
   dur_m: "{m}m"
   dur_h: "{h}h"
   dur_hm: "{h}h {m}m"
   dur_dh: "{d}g {h}h"
-  ev_capture_title_open: Cattura Campidoglio
-  ev_capture_desc_open: I posti di questo ciclo vengono decisi al suo reset.
+  ev_capture_title_open: Conquista del Campidoglio
+  ev_capture_desc_open: I posti di questo ciclo si decidono al suo reset.
   all_day: Tutto il giorno
   every_2_days: Ogni 2 giorni
   weekly: Settimanale
@@ -686,207 +686,207 @@ calendar:
   edit: Modifica
   delete: Elimina
   edit_events: Modifica eventi
-  edit_done: "✓ Fatto"
+  edit_done: "✓ Modifiche finite"
   add_event: Aggiungi un evento
-  ev_capture_title: Cattura Campidoglio — {who}
-  ev_capture_desc: "{who} ({rank}) cattura il Campidoglio venerdì."
-  ev_kw_title: Battaglia Guerra tra Regni
-  ev_kw_desc: Inizia alle 12:00 GT, di solito finisce verso le 14:00 GT. Una vittoria sblocca i bauli della ricompensa Re del Combattimento oltre alla Commendazione del Re.
-  ev_open_title: Ricompense aperte — {week}
-  ev_open_desc_kw: La Commendazione del Re apre dopo l'evento del campidoglio. Segue la ricompensa Re del Combattimento se la Guerra tra Regni di sabato è vinta; il Re distribuisce dopo il risultato.
-  ev_open_desc: La Commendazione del Re apre dopo l'evento del campidoglio (nessuna Guerra tra Regni questa settimana).
-  ev_close_title: Ricompense chiuse — {week}
-  ev_close_desc: 'I bauli scadono mercoledì alle 00:00 GT: distribuisci tutto prima di allora.'
+  ev_capture_title: Conquista del Campidoglio — {who}
+  ev_capture_desc: "{who} ({rank}) conquista il Campidoglio venerdì."
+  ev_kw_title: Battaglia della Guerra tra Regni
+  ev_kw_desc: Inizia alle 12:00 GT e di solito finisce verso le 14:00 GT. Una vittoria apre gli scrigni della Ricompensa del Re della Battaglia, oltre all'Encomio del Re.
+  ev_open_title: Aprono le ricompense — {week}
+  ev_open_desc_kw: L'Encomio del Re apre dopo l'evento del Campidoglio. La Ricompensa del Re della Battaglia segue se la Guerra tra Regni di sabato è vinta; il Re distribuisce dopo il risultato.
+  ev_open_desc: L'Encomio del Re apre dopo l'evento del Campidoglio (questa settimana nessuna Guerra tra Regni).
+  ev_close_title: Chiudono le ricompense — {week}
+  ev_close_desc: 'Gli scrigni scadono mercoledì alle 00:00 GT: distribuisci tutto prima.'
 calendar_events:
-  public_note: 'Gli eventi non sono privati: chiunque apra il calendario della tua alleanza può leggerli. Non inserire password, codici o link privati.'
-  reminder_hint: Pubblicato nel canale di avviso della tua alleanza.
-  reminder_hint_server: Pubblicato nel canale di avviso del Discord NAP e nelle alleanze che hanno aderito.
-  reminder_no_channel: 'La tua alleanza non ha ancora un canale di avviso: esegui /registerbot nel tuo Discord affinché i promemoria possano essere pubblicati.'
-  reminder_no_server_channel: Il canale di avviso NAP non è ancora stato configurato (NAP_ALERT_CHANNEL_ID), quindi i promemoria del server non possono essere pubblicati.
+  public_note: 'Gli eventi non sono privati: chiunque apra il calendario della tua alleanza può leggerli. Non scriverci password, codici o link privati.'
+  reminder_hint: Pubblicato nel canale avvisi della tua alleanza.
+  reminder_hint_server: Pubblicato nel canale avvisi del Discord NAP e nelle alleanze che hanno aderito.
+  reminder_no_channel: 'La tua alleanza non ha ancora un canale avvisi: usa /registerbot nel tuo Discord, così i promemoria potranno essere pubblicati.'
+  reminder_no_server_channel: Il canale avvisi del NAP non è ancora configurato (NAP_ALERT_CHANNEL_ID), quindi i promemoria del server non possono essere pubblicati.
   edit_heading: Modifica evento
-  scope_label: Di chi gestire gli eventi
-  scope_server: Eventi dell'intero server
-  scope_alliance: Eventi [{tag}]
+  scope_label: Di chi sono gli eventi da gestire
+  scope_server: Eventi di tutto il server
+  scope_alliance: Eventi di [{tag}]
   save_changes: Salva modifiche
   manage_mode: MODALITÀ GESTIONE
-  session_active: Sessione autenticata attiva
-  create_operation: Crea operazione
-  kingdom_admin: AMMINISTRAZIONE REGNO
-  kingdom_desc: Gestione eventi server
-  kingdom_heading: Crea operazione Regno ([GLOBAL])
-  leadership: LEADERSHIP [{tag}]
-  leadership_desc: Gestione eventi [{tag}]
-  alliance_heading: Crea operazione [{tag}]
+  session_active: Accesso effettuato
+  create_operation: Crea evento
+  kingdom_admin: AMMINISTRATORE DEL REGNO
+  kingdom_desc: Gestione degli eventi del server
+  kingdom_heading: Crea un evento del Regno ([GLOBAL])
+  leadership: LEADERSHIP DI [{tag}]
+  leadership_desc: Gestione degli eventi di [{tag}]
+  alliance_heading: Crea un evento di [{tag}]
   preset: Tipo di evento
   type_custom: Personalizzato
   type_custom_hint: Modulo vuoto
-  duration_h: "{n}h"
+  duration_h: "{n} h"
   title: Titolo dell'evento
-  title_example: es. Esercitazione difesa alveare o Assalto avamposto
+  title_example: es. Esercitazione di difesa dell'alveare o Assalto all'avamposto
   date: Data di inizio (AAAA-MM-GG)
   time: Game Time (HH:MM UTC-2)
-  time_hint: Game Time del server (si aggancia a incrementi di 5 minuti)
+  time_hint: Game Time del server (a intervalli di 5 minuti)
   duration: Durata (ore)
   frequency: Frequenza
-  once: Evento una tantum (non si ripete)
+  once: Evento singolo (non si ripete)
   every_2_days: Si ripete ogni 2 giorni
-  weekly: Si ripete settimanalmente (stesso giorno e ora)
-  alert_level: Promemoria Discord
+  weekly: Si ripete ogni settimana (stesso giorno e ora)
+  alert_level: Promemoria su Discord
   remind_when: Quando pubblicarlo
   remind_at_start: Quando inizia
   remind_minutes: "{n} minuti prima"
   remind_hour: 1 ora prima
-  remind_when_hint: I promemoria vengono controllati ogni 5 minuti, quindi potrebbero arrivare con qualche minuto di anticipo.
+  remind_when_hint: I promemoria vengono controllati ogni 5 minuti, quindi uno può arrivare qualche minuto prima.
   notify_off: Nessun promemoria
-  notify_role: Notifica il ruolo di avviso dell'alleanza
-  notify_custom: Notifica un ruolo specifico
-  notify_everyone: Notifica @everyone
-  notify_none: Pubblica senza notifica
-  role_id: ID ruolo specifico
-  allow_optin: Consenti alle alleanze di ricevere questo promemoria nel proprio Discord
-  allow_optin_hint: Gli R4/R5 di ogni alleanza scelgono sull'evento se pubblicarlo nel loro canale di avviso e chi notificare.
+  notify_role: Menziona il ruolo avvisi dell'alleanza
+  notify_custom: Menziona un ruolo specifico
+  notify_everyone: Menziona @everyone
+  notify_none: Pubblica senza menzione
+  role_id: ID del ruolo
+  allow_optin: Permetti alle alleanze di ricevere questo promemoria nel proprio Discord
+  allow_optin_hint: Gli R4/R5 di ogni alleanza scelgono, nell'evento, se pubblicarlo nel loro canale avvisi e chi menzionare.
   optin_button_off: Aderisci
-  optin_button_on: Aderito
+  optin_button_on: Adesione attiva
   optin_heading: Promemoria nel Discord di [{tag}]
-  optin_intro: 'Pubblica il promemoria di questo evento nel canale di avviso di [{tag}], notificando:'
-  optin_ping_role: Il nostro ruolo di avviso
+  optin_intro: 'Pubblica il promemoria di questo evento nel canale avvisi di [{tag}], menzionando:'
+  optin_ping_role: Il nostro ruolo avvisi
   optin_ping_custom: Un ruolo specifico
   optin_ping_everyone: "@everyone"
   optin_ping_none: Nessuno (pubblica soltanto)
-  optin_from_register: "[{tag}] riceve i promemoria di ogni evento del server (scelti al momento della registrazione con /registerbot). Modificali qui per questo evento."
-  optin_no_channel: "[{tag}] non ha ancora un canale di avviso: esegui prima /registerbot nel tuo Discord."
+  optin_from_register: "[{tag}] riceve il promemoria di ogni evento del server (scelto alla registrazione con /registerbot). Qui puoi cambiarlo per questo evento."
+  optin_no_channel: "[{tag}] non ha ancora un canale avvisi: usa prima /registerbot nel tuo Discord."
   optin_save_on: Ricevi questo promemoria
   optin_save: Salva
   optin_stop: Ferma questo promemoria
-  optin_failed: Impossibile salvare. Riprova tra un momento.
+  optin_failed: Impossibile salvare. Riprova tra poco.
   kw_every_week: Ogni settimana di Guerra tra Regni
-  kw_locked_note: 'La battaglia di Guerra tra Regni segue la rotazione: giorno, ora e durata sono impostati e non possono essere eliminati. Cambia la descrizione e il promemoria Discord; ogni battaglia di Guerra tra Regni li utilizzerà.'
-  role_pick: Ruolo da notificare
+  kw_locked_note: 'La battaglia della Guerra tra Regni segue la rotazione: giorno, ora e durata sono fissi, e non si può eliminare. Puoi cambiare la descrizione e il promemoria Discord; valgono per la battaglia di ogni settimana di Guerra tra Regni.'
+  role_pick: Ruolo da menzionare
   role_pick_choose: Scegli un ruolo…
-  role_pick_loading: Caricamento ruoli del server…
-  role_pick_unavailable: I ruoli del server non possono essere letti (il bot è presente?). Incolla invece l'ID del ruolo.
-  role_pick_unknown: Un ruolo non più presente nel server ({id})
-  role_pick_needed: Scegli il ruolo da notificare.
-  role_id_hint: "(solo per “Notifica un ruolo specifico”)"
-  role_id_title: Deve essere un ID ruolo Discord valido di 17-20 cifre
+  role_pick_loading: Caricamento dei ruoli del server…
+  role_pick_unavailable: Impossibile leggere i ruoli del server (il bot c'è?). Incolla invece l'ID del ruolo.
+  role_pick_unknown: Un ruolo che non è più nel server ({id})
+  role_pick_needed: Scegli il ruolo da menzionare.
+  role_id_hint: "(solo per “Menziona un ruolo specifico”)"
+  role_id_title: Deve essere un ID ruolo Discord valido, da 17 a 20 cifre
   details: Istruzioni / Punto di ritrovo
   details_example: es. Raduno all'Alveare Alpha. Gli R4 guidano i rally. Chat vocale attiva.
   publish: Pubblica nel calendario
-  publishing: Pubblicazione in corso...
-  bad_time: Il Game Time deve essere impostato con incrementi di 5 minuti (:00, :05, :10, ecc.)
-  bad_role: Inserisci un ID ruolo Discord valido di 17-20 cifre per il destinatario dell'avviso personalizzato.
+  publishing: Pubblicazione…
+  bad_time: Il Game Time va impostato a intervalli di 5 minuti (:00, :05, :10, ecc.)
+  bad_role: Inserisci un ID ruolo Discord valido, da 17 a 20 cifre, per la menzione.
   save_failed: Impossibile salvare l'evento
-  published: Operazione pubblicata con successo!
+  published: Evento pubblicato!
   delete_heading: Eliminare questo evento?
-  delete_repeats: 'Si ripete ({repeat}): ogni ripetizione verrà rimossa, non solo questa.'
-  delete_final: Questa operazione non può essere annullata.
+  delete_repeats: 'Si ripete ({repeat}): verranno rimosse tutte le ripetizioni, non solo questa.'
+  delete_final: Non si può annullare.
   delete_confirm: Elimina
   delete_failed: Impossibile eliminare l'evento
-  removed: Operazione rimossa.
+  removed: Evento rimosso.
 kings_scheduler:
-  title: Rotazione del Capitolo
-  subtitle: Programma automatizzato di difesa e restituzione
-  overrides: 'Override: {n}/2'
-  loading: Caricamento programma in corso...
+  title: Rotazione del Campidoglio
+  subtitle: Calendario automatico di difese e riscatti
+  overrides: 'Sostituzioni: {n}/2'
+  loading: Caricamento del calendario attuale…
   off_week: Settimana di pausa
-  week_fri: Venerdì Settimana {n}
+  week_fri: Venerdì, Settimana {n}
   boss_window: Finestra Boss {n}
   kvk_finale: Finale KvK
   loot_one: "{n} Scrigno del Re"
   loot_other: "{n} Scrigni del Re"
-  loot_border: 2 Scrigni del Re + Bordo
+  loot_border: 2 Scrigni del Re + Cornice
   active: ATTIVO
-  overrides_off: 'Override: spento'
-  loot_no_kob: Nessuna ricompensa Re della Battaglia
-  loot_frozen: Bloccato · nessuna conquista
+  overrides_off: 'Sostituzioni: disattivate'
+  loot_no_kob: Nessuna Ricompensa del Re della Battaglia
+  loot_frozen: Mantiene il Campidoglio · nessuna conquista
   no_king: Nessun Re
-  overrides_held: Gli override sono disabilitati mentre la Guerra tra Regni è in pausa.
-  overrides_held_note: I buyout in tempo di guerra già attivi continuano a pagare.
-  week_held: 'La Guerra tra Regni è in pausa in quella settimana: nessun override.'
-  week_corrected: Uno Steward ha corretto chi detiene la Settimana {n}, e un override cambierebbe quella settimana. Annulla prima la correzione sugli Strumenti dello Steward.
+  overrides_held: Le sostituzioni sono disattivate mentre la Guerra tra Regni è in pausa.
+  overrides_held_note: I riscatti di guerra già in corso continuano a essere pagati.
+  week_held: 'In quella settimana la Guerra tra Regni è in pausa: nessuna sostituzione.'
+  week_corrected: Uno Steward ha corretto a chi spetta la Settimana {n}, e una sostituzione cambierebbe quella settimana. Annulla prima la correzione negli Strumenti Steward.
   corrected_title: 'Corretto da uno Steward: {reason}'
-  buyouts_title: Restituzione attiva Buyout di Guerra
-  buyouts_count: "{n} Attivo"
+  buyouts_title: Riscatti di guerra in corso
+  buyouts_count: "{n} in corso"
   installment: 'Pagamento Settimana {week}:'
   payout: "{reg} & {kw}"
-  reg_gold: "+{n} Oro Reg"
-  kw_gold: "+{n} Oro KW"
+  reg_gold: "+{n} oro (normale)"
+  kw_gold: "+{n} oro (KW)"
   paid: PAGATO
   pending: IN ATTESA
   expired: SCADUTO
   beneficiary: 'Beneficiario:'
-  threat: "(Minaccia: {threat})"
-  red_list: Lista Rossa
-  wartime_buyout: Buyout di Guerra
-  override_title: Dichiara Override di Programmazione
-  override_help: Hai avvistato un server pericoloso? Inserisci l'ID del server avversario
-  target_week: Settimana KvK obiettivo
-  week1_option: Venerdì Settimana 1 (Abbinamento Boss 2)
-  week2_option: Venerdì Settimana 2 (Abbinamento Boss 3)
-  opponent: Avversario avvistato (Server)
+  threat: "(Avversario: {threat})"
+  red_list: Lista rossa
+  wartime_buyout: Riscatto di guerra
+  override_title: Richiedi una sostituzione
+  override_help: Hai scoperto un server pericoloso? Inserisci il numero del server avversario
+  target_week: Settimana KvK
+  week1_option: Venerdì, Settimana 1 (avversario del Boss 2)
+  week2_option: Venerdì, Settimana 2 (avversario del Boss 3)
+  opponent: Avversario scoperto (server)
   opponent_example: es. S94, S77
-  disclaimer: "*Gli override inviano una proposta al senato su Discord per la verifica della leadership."
-  dispatch: Esamina e invia Override
-  already_scheduled: "{who} Nessun override di difesa richiesto."
-  defender_scheduled_who: "{ally} è già programmata per la Settimana {n}."
-  step1: 'Passo 1: Scambio Calendario (Costo 0 Scrigni)'
-  defender_step1_text: "{ally} (l'alleanza #1) prenderà la Settimana {week} per la difesa del regno contro {threat}."
+  disclaimer: "*Le sostituzioni vengono inviate come proposta del senato alla leadership su Discord, che le verifica."
+  dispatch: Controlla e invia la sostituzione
+  already_scheduled: "{who} Nessuna sostituzione necessaria."
+  defender_scheduled_who: "{ally} è già in programma per la Settimana {n}."
+  step1: 'Passo 1: scambio nel calendario (costa 0 scrigni)'
+  defender_step1_text: "{ally} (l'alleanza n. 1) prenderà la {week} per difendere il regno da {threat}."
   week_label: Settimana {n}
   opponent_placeholder: "[Avversario]"
-  week3_finale: 'Finale Settimana 3:'
+  week3_finale: 'Finale della Settimana 3:'
   lose_nothing: "{ally} perde 0 scrigni. {wlo} perde 0 scrigni."
-  step2: 'Passo 2: Buyout di Guerra (Restituzione in 2 rate)'
-  step2_text: 'Questo è il {second} di questo ciclo. La Settimana 3 era già stata scambiata, quindi {ally} resta fuori e riceve un buyout con scrigni:'
-  second_override: secondo override di difesa
-  distribution: 'Distribuzione Settimana {n}:'
-  plus_gold: "+1 Oro Regolare & +1 Oro KW a [{tag}]"
-  buyout_perks: "{ally} perde 2 scrigni del Re, guadagna 4 scrigni d'oro. {wlo} guadagna 2 scrigni del Re, perde 4 scrigni d'oro."
-  proposal_buyout: Dichiara Buyout di Guerra
-  proposal_swap: Dichiara Scambio di Difesa
-  defender_sum_second: "{ally} 2° Override di Difesa"
-  defender_sum_first: "{ally} 1° Override di Difesa"
-  sum_vs: Settimana {n} vs {threat}
-  sum_buyout_issued: "[{tag}] Buyout di Guerra emesso"
+  step2: 'Passo 2: riscatto di guerra (in 2 rate)'
+  step2_text: 'Questa è la {second} di questo ciclo. La Settimana 3 è già stata scambiata, quindi {ally} salta il turno e riceve un riscatto in scrigni:'
+  second_override: seconda sostituzione di difesa
+  distribution: 'Distribuzione, Settimana {n}:'
+  plus_gold: "+1 scrigno d'oro (normale) e +1 scrigno d'oro (KW) a [{tag}]"
+  buyout_perks: "{ally} perde 2 Scrigni del Re e guadagna 4 scrigni d'oro. {wlo} guadagna 2 Scrigni del Re e perde 4 scrigni d'oro."
+  proposal_buyout: Richiedi un riscatto di guerra
+  proposal_swap: Richiedi uno scambio di difesa
+  defender_sum_second: 2ª sostituzione di difesa di {ally}
+  defender_sum_first: 1ª sostituzione di difesa di {ally}
+  sum_vs: Settimana {n} contro {threat}
+  sum_buyout_issued: Riscatto di guerra per [{tag}]
   sum_four_gold: 4 scrigni d'oro in totale
   sum_installment: 'Rata {i} (Sett {week}):'
-  sum_installment_chests: 1 Oro Reg + 1 Oro KW
-  sum_swap: Scambio Calendario
+  sum_installment_chests: 1 scrigno d'oro (normale) + 1 scrigno d'oro (KW)
+  sum_swap: Scambio nel calendario
   defender_sum_swap_text: "{ally} prende il venerdì della Sett {n}"
-  sum_promoted: "[{tag}] Promosso alla Finale della Settimana 3"
-  sum_promoted_text: "(2 Scrigni del Re + Oggetto Buff)"
-  defender_sum_cost: "{ally} Costo Scrigni Alleanza: 0"
+  sum_promoted: "[{tag}] passa alla finale della Settimana 3"
+  sum_promoted_text: "(2 Scrigni del Re + oggetto di potenziamento)"
+  defender_sum_cost: 'Costo in scrigni per {ally}: 0'
 rewards_planner:
-  host_week: Settimana di Hosting Attiva
-  planner_mode: Modalità Pianificatore
+  host_week: Settimana attiva da organizzatore
+  planner_mode: Modalità pianificatore
   submit_plan: Invia piano
-  loading: Caricamento livelli ricompensa…
+  loading: Caricamento dei livelli ricompensa…
   load_failed: Impossibile caricare i livelli ricompensa.
   add_tier: Aggiungi livello ricompensa
-  remove_bracket: Rimuovi fascia
+  remove_bracket: Rimuovi fascia di ranghi
   over_capacity: 'Capacità superata! Oro: {gold}/{gold_max}, Viola: {purple}/{purple_max}, Blu: {blue}/{blue_max}'
   proposal_title: Invia proposta di distribuzione ricompense
   rank_single: Rango {n}
   rank_range: Rango {from}–{to}
 event_presets:
   crystal_cluster_title: Valle di Cristallo
-  crystal_cluster_desc: Evento tutti contro tutti ogni domenica
+  crystal_cluster_desc: Tutti contro tutti, ogni domenica
   elixir_scramble_title: Mischia d'elisir
-  elixir_scramble_desc: Evento di battaglia a squadre ogni venerdì
+  elixir_scramble_desc: Battaglia a squadre, ogni venerdì
   survival_battle_title: Battaglia di Sopravvivenza
   survival_battle_desc: Completa le attività per ottenere ricompense
   kill_event_title: Evento Uccisioni
   kill_event_desc: Arrivano invasori da altri server! Attiva lo scudo
-  kvk_battle_title: Guerra tra Regni
+  kvk_battle_title: Regno contro Regno
   kvk_battle_desc: La battaglia per il Castello Reale ha inizio!
   gear_upgrade_title: Potenziamento Equipaggiamento
   gear_upgrade_desc: Ottieni ricompense potenziando l'equipaggiamento
   hunt_battle_title: Battaglia di Caccia
-  hunt_battle_desc: Caccia i behemoth per ottenere ricompense
+  hunt_battle_desc: Dai la caccia ai behemoth per ottenere ricompense
   undead_siege_title: Assedio dei Non Morti
-  undead_siege_desc: 'I non morti assediano: tieni la posizione'
+  undead_siege_desc: 'I non morti ci assediano: tenete la posizione'
   capitol_capture_title: Conquista del Campidoglio
-  rewards_open_title: Apertura Ricompense
-  rewards_close_title: Chiusura Ricompense
+  rewards_open_title: Aprono le ricompense
+  rewards_close_title: Chiudono le ricompense
   cheese_trap_title: Trappola Cheese
   cheese_trap_desc: Aiuta a respingere il Ladro di Cheese
 alliance_planner:
@@ -1255,20 +1255,20 @@ proposals:
   server_error: Il server ha risposto con HTTP {status}
 live_data:
   failed: Impossibile caricare gli ultimi dati. Controlla la connessione e aggiorna la pagina.
-  offline: 'Offline: visualizzazione dei dati salvati su questo dispositivo ({when}).'
+  offline: 'Offline: dati salvati su questo dispositivo ({when}).'
   updating: Aggiornamento…
 capitol_rotation:
   calendar_link: Vedi la rotazione di questo ciclo sul calendario →
 ascension:
-  title: Gara delle prime 4
-  week_of: Guerra tra Regni Settimana 1, settimana del {date}
-  in_progress: 'In corso: misurato finora in {days}.'
-  finished: 'Finale: le classifiche NAP seguono questi totali una volta confermati da uno Steward; le prime 4 occuperanno i loro posti dal ciclo successivo.'
+  title: Corsa alle prime 4
+  week_of: Guerra tra Regni, Settimana 1, settimana del {date}
+  in_progress: 'In corso: misurato finora: {days}.'
+  finished: 'Finale: i ranghi NAP seguono questi totali dopo la conferma di uno Steward; le prime 4 prendono i loro posti dal prossimo ciclo.'
   col_alliance: Alleanza
   col_day: Giorno {n}
   col_total: Totale
-  missing_day: Giorno mancante
-  source: Potenza dal Last Asylum Tracker, misurata 10 minuti prima del reset.
+  missing_day: Manca un giorno
+  source: Potenza secondo il Last Asylum Tracker, misurata 10 minuti prima del reset.
 image_review:
   page_title: Revisione immagine alleanza
   loading: Caricamento immagine...
@@ -2929,22 +2929,22 @@ activity:
 home_now:
   title: Ora
   holder: Detiene il Campidoglio
-  next: Prossimo
-  left: "{time} rimanenti"
+  next: Poi
+  left: ancora {time}
   in: tra {time}
-  next_event: 'Prossimo: {event}'
-  more: "{n} in più oggi"
+  next_event: 'Poi: {event}'
+  more: altri {n} oggi
 home_tiles:
   yours: I tuoi strumenti
   quick: Accesso rapido
   server: Server
-  everyone: Tutti
-  sign_in: Accedi per vedere gli strumenti della tua alleanza qui
-  sign_in_again: Il tuo login è scaduto. Accedi di nuovo per vedere i tuoi strumenti
+  everyone: Per tutti
+  sign_in: Accedi per vedere qui gli strumenti della tua alleanza
+  sign_in_again: Il tuo accesso è scaduto. Accedi di nuovo per vedere i tuoi strumenti
   tools:
     standings:
-      title: Classifiche NAP
-      sub: Gradi delle alleanze e chi è nel NAP
+      title: Classifica NAP
+      sub: I ranghi delle alleanze e chi è nel NAP
     stats:
       title: Statistiche giocatore
       sub: Classifiche, obiettivi e ricerca giocatori
@@ -2952,34 +2952,34 @@ home_tiles:
       title: Calcolatore T10
       sub: Cosa ti serve ancora per le truppe T10
 support:
-  title: Mantieni le luci accese
-  intro_costs: LA-S78 è gratuito, ma costa un po' ogni mese per funzionare. Se vuoi aiutare, una mancia riempie la lanterna qui sotto. Una volta coperto il mese, il barattolo si chiude fino al prossimo.
-  gift: Le mance sono donazioni volontarie. Nulla viene venduto e donare non sblocca nulla.
+  title: Tieni le luci accese
+  intro_costs: LA-S78 è gratuito, ma tenerlo attivo costa un po' ogni mese. Se vuoi aiutare, una mancia riempie la lanterna qui sotto. Quando il mese è coperto, il barattolo si chiude fino al prossimo.
+  gift: Le mance sono doni volontari. Non si vende nulla, e donare non sblocca nulla.
   loading: Controllo della lanterna…
   failed: Impossibile controllare la lanterna in questo momento. Le mance funzionano comunque.
-  of_goal: dell'obiettivo di {goal} di questo mese
+  of_goal: su {goal} questo mese
   month: "{month} · ricomincia il 1°"
   carried: "{amount} riportati dal mese scorso"
-  surplus: "{amount} sono già riportati nel mese successivo. Grazie!"
+  surplus: "{amount} passano già al mese prossimo. Grazie!"
   tier_bot: Il bot Discord
   tier_bot_for: Tutto ciò che il bot fa su Discord, gioco incluso
   tier_site: Il sito web
   tier_site_for: Hosting, archiviazione immagini e tempo server
   tier_dev: Sviluppo
-  tier_dev_for: Claude, l'IA usata per costruire il sito e il gioco
+  tier_dev_for: Claude, l'IA usata per creare il sito e il gioco
   tier_progress: "{got} di {need}"
   tier_done: Coperto
   tip: Lascia una mancia su Ko-fi ↗
-  tip_soon: Le mance apriranno presto
-  note: Apre Ko-fi in una nuova scheda. Nulla di Ko-fi viene eseguito su questo sito e il sito conserva solo l'importo, mai il tuo nome, email o messaggio.
+  tip_soon: Presto si potranno lasciare mance
+  note: Apre Ko-fi in una nuova scheda. Su questo sito non gira nulla di Ko-fi, e si conserva solo l'importo, mai il tuo nome, la tua email o il tuo messaggio.
   full: "🏮 La lanterna è piena. Grazie!"
   full_note: Questo mese è coperto, quindi il barattolo è chiuso. Riapre il 1°.
   aria: 'Olio della lanterna: {pct}% dell''obiettivo di questo mese'
-  strip_title: "🏮 Mantieni le luci accese"
-  steward_title: "🛠 Anteprima Steward"
-  steward_note: 'Solo gli Steward vedono questo. Cambia questa pagina solo nel tuo browser: nulla viene salvato e tutti gli altri vedono ancora il totale reale.'
+  strip_title: "🏮 Tieni le luci accese"
+  steward_title: "🛠 Anteprima per lo Steward"
+  steward_note: 'Solo gli Steward vedono questo. Cambia questa pagina solo nel tuo browser: non viene salvato nulla, e tutti gli altri vedono ancora il totale reale.'
   steward_empty: Vuoto
   steward_surplus: Oltre l'obiettivo
   steward_real: Questo mese
   steward_now: "{amount} (questo mese)"
-  strip_link: Supporta →
+  strip_link: Sostieni →

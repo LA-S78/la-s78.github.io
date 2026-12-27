@@ -9,10 +9,10 @@ common:
   disclaimer: 'LA-S78 es un proyecto comunitario hecho por fans para el juego Last Asylum: Plague. No es un sitio web oficial de 37Games y no está afiliado a Last Asylum: Plague. Los nombres de los juegos y las ilustraciones pertenecen a sus respectivos dueños. Datos del juego en tiempo real de {tracker}.'
   sign_in_discord: Iniciar sesión con Discord
   sign_in_again: Iniciar sesión de nuevo
-  not_saved: 'No guardado: {error}'
+  not_saved: 'No se guardó: {error}'
   cancel: Cancelar
   save: Guardar
-  saving: Guardando...
+  saving: Guardando…
   edit: Editar
   delete: Eliminar
   remove: Quitar
@@ -20,28 +20,28 @@ common:
   copied: "✓ Copiado"
   optional: "(opcional)"
   now: ahora
-  duration_days: "{d}d {h}h"
-  duration_hours: "{h}h {m}m"
-  duration_minutes: "{m}m"
+  duration_days: "{d} d {h} h"
+  duration_hours: "{h} h {m} min"
+  duration_minutes: "{m} min"
   game_time: "{time} GT"
-  your_time: "{time} hora local"
-  off_week: Semana sin evento
-  kw_week: Semana de Guerra de Reinos {n}
+  your_time: "{time} en tu hora"
+  off_week: Semana de descanso
+  kw_week: Guerra de Reinos, Semana {n}
   copy: Copiar
   ok: OK
   close: Cerrar
   copy_title: Copiar esto
-  copy_hint: 'No se permite copiar aquí: selecciona el texto y cópialo tú mismo.'
-  fill_in: Rellena esto.
+  copy_hint: 'Aquí no se permite copiar: selecciona el texto y cópialo tú.'
+  fill_in: Rellena este campo.
   pick_one: Elige uno.
-  set_one: Encomio del Rey
-  set_two: Recompensa de Rey de la Batalla
+  set_one: Mención del Rey
+  set_two: Recompensa del Rey de la Batalla
   chests:
     commanders_will: Voluntad del Comandante
-    loyal_servant: Siervo Leal
+    loyal_servant: Servidor Leal
     followers_heart: Corazón del Seguidor
     honor_vanguard: Vanguardia de Honor
-    fearless_hero: Héroe Temerario
+    fearless_hero: Héroe Intrépido
     logistics_support: Apoyo Logístico
 dashboard:
   title: Panel de la Alianza
@@ -94,12 +94,12 @@ dashboard:
 rewards_card:
   title: Recompensas semanales
   officers: Oficiales
-  open: Abierto
-  closed: Cerrado
-  time_left: "{time} restantes"
-  opens_in: abre en {time}
-  closes_at: Cierra el {when}
-  opens_at: Abre el {when}, después del evento del capitolio del viernes
+  open: Abiertas
+  closed: Cerradas
+  time_left: quedan {time}
+  opens_in: abren en {time}
+  closes_at: 'Cierra: {when}'
+  opens_at: 'Abre: {when}, después del evento del Capitolio del viernes'
   off_week: Semana de descanso
   kw_won: KW ganada
   kw_lost: KW perdida
@@ -108,21 +108,21 @@ rewards_card:
   set_two: Recompensa del Rey de la Batalla
   set_two_if_won: Recompensa del Rey de la Batalla, si se gana la guerra
   if_won: si se gana
-  no_rank: 'Sin rango en la clasificación: sin cofres'
+  no_rank: 'Sin rango en la clasificación: no hay cofres'
   list_sent: Lista enviada · {count}
-  sent_at: Enviado el {when}
-  empty_slots: "{n} vacío"
+  sent_at: 'Enviada: {when}'
+  empty_slots: "{n} sin nombre"
   list_not_sent: Lista no enviada
-  no_list_closed: No hay lista mientras está cerrado
+  no_list_closed: No hay lista mientras están cerradas
   edit_list: Editar
   send_list: Enviar lista
   ask_r5: R5 o /nominate
-  ask_r5_help: Tu R5 puede abrir la página de nominación desde aquí, o ejecutar /nominate en Discord.
-  buyout_bonus: 'Rescate: {amount} {chest} en cada set ganado'
-  buyout_bonus_help_defender: 'Financiado por la alianza #1, que tomó la semana'
-  buyout_threat: 'amenaza: {threat}'
-  buyout_cost: 'Rescate: {amount} {chest} en cada set'
-  buyout_cost_help: Financiando a la alianza desplazada esta semana
+  ask_r5_help: Tu R5 puede abrir la página de nominaciones desde aquí o usar /nominate en Discord.
+  buyout_bonus: 'Compensación: {amount} {chest} en cada conjunto ganado'
+  buyout_bonus_help_defender: La paga la alianza n.º 1, que se quedó con la semana
+  buyout_threat: 'rival: {threat}'
+  buyout_cost: 'Compensación: {amount} {chest} en cada conjunto'
+  buyout_cost_help: Para la alianza desplazada esta semana
 roster:
   title: Lista de la Alianza
   summary: "{n} miembros · {might} Poder"
@@ -382,231 +382,231 @@ charts:
 nominate:
   page_title: Nominaciones de recompensas
   name_spelling: En el juego se escribe {name}
-  loading: Cargando página de nominaciones...
+  loading: Cargando la página de nominaciones…
   add_placeholder: 'Añadir un jugador: nombre o ID'
-  add_full: Cada cofre tiene un nombre
-  paste_list: Pegar lista
+  add_full: Todos los cofres tienen nombre
+  paste_list: Pegar una lista
   paste_add: Añadir estos
   already_listed: 'Ya está en la lista: {name}.'
-  not_added_one: '1 excluido: no hay suficientes cofres.'
-  not_added_other: "{n} excluidos: no hay suficientes cofres."
-  needs_names_one: 1 cofre más necesita un nombre
-  needs_names_other: "{n} cofres más necesitan un nombre"
-  handed_out: 'Entregado por el Rey: se queda'
-  beyond_chests: 'No quedan cofres para este nombre: elimínalo o quita a alguien de arriba.'
+  not_added_one: '1 sin añadir: no hay suficientes cofres.'
+  not_added_other: "{n} sin añadir: no hay suficientes cofres."
+  needs_names_one: Falta un nombre para 1 cofre
+  needs_names_other: Faltan nombres para {n} cofres
+  handed_out: 'Ya entregado por el Rey: se queda así'
+  beyond_chests: 'No queda ningún cofre para este nombre: quítalo o quita a alguien de más arriba.'
   use_name: Usar {name}
   name_unknown_saved: No está en la lista de miembros de [{tag}] (guardado de todos modos)
-  to_check_one: 1 por verificar
-  to_check_other: "{n} por verificar"
+  to_check_one: 1 por revisar
+  to_check_other: "{n} por revisar"
   players_label: Tus jugadores, los mejores primero
-  players_placeholder: Nombres o IDs de jugador, los mejores primero…
+  players_placeholder: Nombres o ID de jugador, los mejores primero…
   id_found: Escrito como ID de jugador {id}
   id_unknown: Ningún miembro de [{tag}] tiene el ID {id}
   save: Guardar lista
-  sheet_fill: Rellenar desde hoja
+  sheet_fill: Rellenar desde la hoja
   sheet_link: Añadir hoja
   sheet_change: Editar hoja
-  sheet_fill_off: Añade una hoja primero
+  sheet_fill_off: Añade primero una hoja
   test_banner: 'Enlace de prueba: no se guarda nada.'
-  test_no_save: 'Enlace de prueba: no guardado'
+  test_no_save: 'Enlace de prueba: no se guardó'
   sheet_loading: Leyendo la hoja…
   sheet_undo: Deshacer
-  list_undone: Volver a la lista tal como estaba.
+  list_undone: La lista vuelve a estar como antes.
   pasted_one: Se añadió 1 nombre de tu lista.
   pasted_other: Se añadieron {n} nombres de tu lista.
-  skipped_listed_one: 1 ya estaba incluido.
-  skipped_listed_other: "{n} ya estaban incluidos."
+  skipped_listed_one: 1 ya estaba en la lista.
+  skipped_listed_other: "{n} ya estaban en la lista."
   notice_close: Cerrar
-  sheet_filled: Se rellenaron {n} nombres desde la hoja.
-  sheet_filled_week: Se rellenaron {n} nombres desde la hoja ({week}).
-  saving: Guardando...
-  link_incomplete: Este enlace está incompleto. Ejecuta /nominate en Discord para obtener uno nuevo.
-  load_failed: "{error} Ejecuta /nominate en Discord para obtener un nuevo enlace."
-  closed: Las recompensas están cerradas. La próxima abre {when}.
-  header: Rango {rank} · recompensas de {week} · abierto hasta {when}
-  banner_off_week: 'No hay Guerra de Reinos esta semana: solo Recomendación del Rey.'
-  banner_won: 'Guerra de Reinos ganada: también cofres de Rey de Batalla.'
-  banner_lost: 'Guerra de Reinos perdida: solo Recomendación del Rey.'
-  banner_pending: Resultado de la batalla esperado alrededor de {when}. Si se gana, se añadirán cofres de Rey de Batalla.
+  sheet_filled: "{n} nombres añadidos desde la hoja."
+  sheet_filled_week: "{n} nombres añadidos desde la hoja ({week})."
+  saving: Guardando…
+  link_incomplete: Este enlace está incompleto. Usa /nominate en Discord para obtener uno nuevo.
+  load_failed: "{error} Usa /nominate en Discord para obtener un enlace nuevo."
+  closed: 'Las recompensas están cerradas. Las próximas abren: {when}.'
+  header: 'Rango {rank} · Recompensas: {week} · abiertas hasta: {when}'
+  banner_off_week: 'Esta semana no hay Guerra de Reinos: solo la Mención del Rey.'
+  banner_won: 'Guerra de Reinos ganada: también hay cofres del Rey de la Batalla.'
+  banner_lost: 'Guerra de Reinos perdida: solo la Mención del Rey.'
+  banner_pending: 'Resultado de la batalla, aproximadamente: {when}. Si se gana, se añaden los cofres del Rey de la Batalla.'
   if_won: Si se gana
   no_chest: Sin cofre
   col_now: Ahora
   chests_now: "{n} cofres ahora"
   chests_if_won: "{n} si se gana"
-  named: "{n} nombrados"
-  still_need_name: "{n} aún necesitan un nombre"
+  named: "{n} con nombre"
+  still_need_name: faltan {n} nombres
   too_many_one: 1 nombre de sobra
   too_many_other: "{n} nombres de sobra"
-  remove_names_one: 'Eliminar 1 nombre: no hay suficientes cofres'
-  remove_names_other: 'Eliminar {n} nombres: no hay suficientes cofres'
+  remove_names_one: 'Quita 1 nombre: no hay suficientes cofres'
+  remove_names_other: 'Quita {n} nombres: no hay suficientes cofres'
   chest_view: Qué cofres mostrar
-  view_if_won: Si se gana la Guerra de Reinos
-  saved: Guardado. Puedes cambiarlo hasta {when}.
+  view_if_won: Si se gana la KW
+  saved: 'Guardada. Puedes cambiarla hasta: {when}.'
   save_failed: 'No se pudo guardar: {error}'
 kings_console:
-  page_title: Consola de Distribución del Rey
-  title: Consola de Distribución del Rey
-  loading: Cargando nominaciones...
+  page_title: Consola de reparto del Rey
+  title: Consola de reparto del Rey
+  loading: Cargando nominaciones…
   by_chest: Por cofre
   by_alliance: Por alianza
-  can_tick: Toca a un jugador una vez que su cofre sea entregado en el juego. Las marcas se guardan para todos, y un cofre marcado permanece con ese jugador si las listas se reordenan.
-  view_only_signed_out: 'Solo lectura. La lista de verificación del Rey puede ser marcada por R4/R5 y Administradores de {king}: inicia sesión con Discord (arriba a la derecha).'
-  view_only: 'Solo lectura: la lista de verificación es marcada por R4/R5 y Administradores de {king}.'
+  can_tick: Toca a un jugador cuando ya le hayan entregado su cofre en el juego. Las marcas se guardan para todos, y un cofre marcado se queda con ese jugador aunque se reordenen las listas.
+  view_only_signed_out: 'Solo lectura. La lista del Rey la pueden marcar los R4/R5 de {king} y los Administradores: inicia sesión con Discord (arriba a la derecha).'
+  view_only: 'Solo lectura: la lista la marcan los R4/R5 de {king} y los Administradores.'
   kings_alliance: la alianza del Rey
   load_failed: 'Error al cargar las nominaciones: {error}'
-  closed: Las recompensas están cerradas. Las listas de abajo son de la última semana; las próximas recompensas abren el viernes a las 20:00 GT aproximadamente.
-  hold_title: 'Retener los cofres:'
-  hold: "{title} espera el resultado de la batalla del sábado antes de repartir. Si se gana la guerra, los cofres de Recompensa del Rey de la Batalla se abren y todas las listas se reordenan. Las recompensas cierran el {when}."
+  closed: Las recompensas están cerradas. Las listas de abajo son de la última semana; las próximas recompensas abren el viernes sobre las 20:00 GT.
+  hold_title: 'No repartas aún los cofres:'
+  hold: "{title} espera al resultado de la batalla del sábado. Si se gana la guerra, se abren los cofres de la Recompensa del Rey de la Batalla y todas las listas se reordenan. Las recompensas cierran: {when}."
   won_title: 'Guerra de Reinos ganada:'
-  won: "{title} reparte ambos sets. Las recompensas cierran el {when} (miércoles 00:00 GT)."
-  week_title: 'Recompensas de la {week}:'
-  week: "{title} reparte la Mención del Rey. Las recompensas cierran el {when} (miércoles 00:00 GT)."
-  buyout_title: 'Restitución de tiempos de guerra activa:'
-  buyout_one_defender: "{title} {tags} incluye espacios de bonificación de Voluntad del Comandante financiados por la asignación de la alianza #1."
-  buyout_other_defender: "{title} {tags} incluyen espacios de bonificación de Voluntad del Comandante financiados por la asignación de la alianza #1."
-  no_nominations: Aún no hay nominaciones enviadas.
-  no_entries: 0 Entradas de destinatarios
-  progress: 'Progreso: {sent} / {total} distribuidos'
+  won: "{title} reparte los dos conjuntos. Las recompensas cierran: {when} (miércoles 00:00 GT)."
+  week_title: 'Recompensas ({week}):'
+  week: "{title} reparte la Mención del Rey. Las recompensas cierran: {when} (miércoles 00:00 GT)."
+  buyout_title: 'Compensación de guerra activa:'
+  buyout_one_defender: "{title} {tags} recibe cofres extra de Voluntad del Comandante, tomados de la parte de la alianza n.º 1."
+  buyout_other_defender: "{title} {tags} reciben cofres extra de Voluntad del Comandante, tomados de la parte de la alianza n.º 1."
+  no_nominations: Aún no se han enviado nominaciones.
+  no_entries: 0 destinatarios
+  progress: 'Progreso: {sent} / {total} repartidos'
   alliance_heading: "[{tag}] • Rango {rank} ({n})"
-  was_named: listado como {name}
+  was_named: en la lista como {name}
   left_alliance: Ya no está en [{tag}]
   ticked_by: Entregado (bloqueado) · marcado por {name} · {when}
-  buyout_badge: RESCATE
+  buyout_badge: COMPENSACIÓN
   pool_reg: REG
   pool_kw: KW
-  copy_prompt: Copiar el nombre del destinatario
+  copy_prompt: Copia el nombre del destinatario
   not_on_list: "{name} ya no está en la lista de [{tag}] (la alianza la cambió)."
-  now_reserve: "{name} ya no tiene un cofre en la lista de [{tag}]."
+  now_reserve: "{name} ya no tiene cofre en la lista de [{tag}]."
   now_other_chest: "{name} ahora recibe {chest}, no {shown}."
-  stop_warning: 'Alto: no envíes ese {chest}. {why} Las listas han sido actualizadas: vuelve a copiar el nombre de la lista de abajo.'
+  stop_warning: 'Alto: no envíes ese cofre: {chest}. {why} Las listas se han actualizado: vuelve a copiar el nombre de la lista de abajo.'
   stop_alert: "¡No lo envíes!"
-  lists_refreshed: Las listas han sido actualizadas.
+  lists_refreshed: Las listas se han actualizado.
   stop_ok: No lo enviaré
 register:
-  page_title: Registro del Servidor de la Alianza
-  loading: Cargando portal de registro...
-  subtitle: Portal de Integración del Servidor de la Alianza
-  step_invite: 1. Invitar al Bot a tu servidor
+  page_title: Registrar el servidor de Discord de la alianza
+  loading: Cargando la página de registro…
+  subtitle: Conecta el bot al Discord de tu alianza
+  step_invite: 1. Invita al bot a tu servidor
   invite_help: Debes añadir el bot al Discord de tu alianza antes de completar el registro.
-  authorize: Hacer clic para autorizar al Bot
-  step_credentials: 2. Credenciales de Servidor y Rol
+  authorize: Autorizar el bot
+  step_credentials: 2. Servidor y roles
   guild_id: ID del servidor de Discord (Guild ID)
   example: p. ej., {id}
-  guild_help: 'En Discord: Activa el Modo Desarrollador → Haz clic derecho en el icono de tu servidor → {copy}. Debes ser el propietario de ese servidor o tener permisos de {admin} o {manage} en él. Los canales y roles a continuación se verificarán con este.'
+  guild_help: 'En Discord: activa el Modo desarrollador → haz clic derecho en el icono de tu servidor → {copy}. El servidor debe ser tuyo, o debes tener en él el permiso {admin} o {manage}. Los canales y el rol de abajo se comprueban con este servidor.'
   copy_server_id: Copiar ID del servidor
   lookup_waiting: Introduce el ID del servidor para elegir sus canales y roles de una lista.
-  lookup_loading: Buscando los canales y roles del servidor...
-  lookup_found: "{server}: {channels} canales, {roles} roles. ¿Creaste uno nuevo en Discord? Presiona Actualizar."
-  lookup_failed: No se pudieron listar los canales y roles del servidor ({error}). Aún puedes escribir los IDs abajo.
+  lookup_loading: Buscando los canales y roles del servidor…
+  lookup_found: "{server}: {channels} canales, {roles} roles. ¿Has creado algo nuevo en Discord? Pulsa Actualizar."
+  lookup_failed: No se pudieron obtener los canales y roles del servidor ({error}). Aún puedes escribir los ID abajo.
   refresh: Actualizar
-  type_ids: Escribir IDs en su lugar
-  search: Buscar...
+  type_ids: Escribir los ID a mano
+  search: Buscar…
   search_none: No hay coincidencias
-  pick_channel: Elegir un canal...
+  pick_channel: Elige un canal…
   everyone_default: "@everyone (predeterminado)"
   not_in_server: "{id} (no está en este servidor)"
   role_missing: "@{role} (aún no existe ese rol)"
   administrator: Administrador
   manage_server: Gestionar servidor
-  routing_heading: Operaciones y Enrutamiento de Tickets
-  routing_help: Configura dónde publica el bot las alertas públicas de operaciones y dónde enruta las sugerencias/tickets privados de los miembros.
-  alert_channel: ID del canal de Alertas de Operaciones
-  channel_id_title: Debe ser un ID de canal de Discord válido de 17-20 dígitos
-  role_id_title: Debe ser un ID de rol de Discord válido de 17-20 dígitos
+  routing_heading: Avisos de eventos y tickets
+  routing_help: Elige dónde publica el bot los avisos públicos de eventos y adónde envía las sugerencias y tickets privados de los miembros.
+  alert_channel: ID del canal de avisos de eventos
+  channel_id_title: Debe ser un ID de canal de Discord válido, de 17 a 20 dígitos
+  role_id_title: Debe ser un ID de rol de Discord válido, de 17 a 20 dígitos
   alert_channel_help: Haz clic derecho en tu canal de anuncios/alertas → {copy}.
   copy_channel_id: Copiar ID del canal
-  alert_role: ID del rol de Alerta predeterminado
+  alert_role: ID del rol de alertas predeterminado
   optional: "(Opcional)"
-  alert_role_placeholder: Deja en blanco para usar @everyone por defecto
-  alert_role_help: Haz clic derecho en tu rol de mención (p. ej., {example}) → {copy}. Si se deja en blanco, será {everyone}.
-  server_alerts: Publicar también recordatorios de eventos de todo el servidor aquí
-  server_alerts_help: Los recordatorios de eventos NAP establecidos por los Administradores van al Discord NAP; activa esto para recibirlos también en este canal de alertas.
+  alert_role_placeholder: Déjalo en blanco para usar @everyone
+  alert_role_help: Haz clic derecho en el rol que quieres mencionar (p. ej., {example}) → {copy}. Si lo dejas en blanco, se usa {everyone}.
+  server_alerts: Publicar aquí también los recordatorios de eventos de todo el servidor
+  server_alerts_help: Los recordatorios de eventos de todo el NAP que crean los Administradores van al Discord del NAP; activa esto para recibirlos también en este canal de alertas.
   copy_role_id: Copiar ID del rol
-  officer_channel: ID del canal de Recepción de Tickets de Oficiales
-  officer_channel_help: Haz clic derecho en tu {channel} → {copy}. Las propuestas de los miembros y los tickets de alianza de {suggest} se enrutarán aquí para su revisión por el liderazgo.
-  private_channel: canal de tickets privado para R4/R5
+  officer_channel: ID del canal de tickets para oficiales
+  officer_channel_help: Haz clic derecho en tu {channel} → {copy}. Las propuestas de los miembros y los tickets de la alianza enviados con {suggest} llegarán aquí para que los líderes los revisen.
+  private_channel: canal privado de tickets de R4/R5
   not_in_use: Aún no está en uso
-  officer_channel_off: No necesario por ahora
-  member_role: Rol de Miembro
-  member_role_placeholder: 'Deja en blanco: solo inician sesión miembros del Discord NAP'
-  member_role_help: Los miembros que tengan este rol en tu servidor pueden iniciar sesión en el sitio web como miembros de tu alianza, incluso si no están en el Discord NAP. Los oficiales entre ellos obtienen acceso R4, igual que en el bot.
-  member_role_none: Ninguno (solo inician sesión miembros del Discord NAP)
-  bad_member_role: Un ID de rol es un número de 17 a 20 dígitos, y no puede ser @everyone. Déjalo vacío para no asignar ninguno.
+  officer_channel_off: No hace falta por ahora
+  member_role: Rol de miembro
+  member_role_placeholder: 'Déjalo en blanco: solo entran miembros del Discord del NAP'
+  member_role_help: Los miembros que tengan este rol en tu servidor pueden iniciar sesión en el sitio web como miembros de tu alianza, aunque no estén en el Discord del NAP. Los oficiales que haya entre ellos obtienen acceso de R4, igual que en el bot.
+  member_role_none: Ninguno (solo entran miembros del Discord del NAP)
+  bad_member_role: Un ID de rol es un número de 17 a 20 dígitos, y no @everyone. Déjalo vacío si no quieres ninguno.
   r_member_role: 'Rol de miembro del sitio web:'
   r_member_none: Ninguno
-  delegated_roles: Roles de Liderazgo Delegado
-  delegated_roles_help: Roles que pueden clasificar tickets, gestionar eventos y enviar nominaciones de cofres ({r5} siempre está autorizado).
-  color: Color de identidad de la Alianza
+  delegated_roles: Roles con tareas de liderazgo
+  delegated_roles_help: Roles que pueden atender tickets, gestionar eventos y enviar nominaciones de cofres ({r5} siempre puede).
+  color: Color de la alianza
   preview: 'Vista previa:'
-  color_help: Se aplica a tu calendario de operaciones, tarjetas de tickets internos y propuestas del Consejo NAP respaldadas.
-  submit: Registrar servidor y desplegar comandos
-  submitting: Verificando servidor y registrando...
-  bad_token: Token de registro no válido o faltante. Ejecuta /registerbot en el servidor NAP.
-  malformed_token: Token con formato incorrecto. Solicita un nuevo enlace desde Discord.
-  expired: Este enlace de registro ha caducado (límite de 24h). Ejecuta /registerbot de nuevo.
+  color_help: Se usa en vuestro calendario de eventos, en las tarjetas de tickets internos y en las propuestas del Consejo del NAP que apoyéis.
+  submit: Registrar el servidor e instalar los comandos
+  submitting: Verificando y registrando el servidor…
+  bad_token: La clave de registro falta o no es válida. Usa /registerbot en el servidor del NAP.
+  malformed_token: La clave no es correcta. Pide un enlace nuevo en Discord.
+  expired: Este enlace de registro ha caducado (dura 24 horas). Usa /registerbot de nuevo.
   bad_guild: Un ID de servidor es un número de 17 a 20 dígitos.
   bad_alert_channel: Un ID de canal es un número de 17 a 20 dígitos.
-  pick_alert_channel: Elige el canal para las alertas.
+  pick_alert_channel: Elige el canal para los avisos.
   bad_alert_role: Un ID de rol es un número de 17 a 20 dígitos. Déjalo vacío para @everyone.
-  bad_officer_channel: Formato de ID del canal de Recepción de Tickets no válido. Debe ser un número de 17-20 dígitos.
-  failed: Registro fallido
-  error: 'No registrado: {error}'
-  success: "¡Registro exitoso!"
-  linked: "{server} está ahora vinculado a {tag}."
+  bad_officer_channel: El ID del canal de tickets para oficiales no es válido. Debe ser un número de 17 a 20 dígitos.
+  failed: No se pudo registrar
+  error: 'No se registró: {error}'
+  success: "¡Registro completado!"
+  linked: "{server} ya está vinculado a {tag}."
   server_id: ID del servidor {id}
-  r_alert_channel: 'Canal de Alertas de Operaciones:'
-  r_target: 'Destinatario de notificaciones:'
+  r_alert_channel: 'Canal de avisos de eventos:'
+  r_target: 'A quién se menciona:'
   r_role: Rol {id}
   r_default: "(Predeterminado)"
-  r_officer_channel: 'Canal de Tickets de Oficiales:'
-  r_color: 'Color de identidad:'
-  r_commands: 'Comandos de barra desplegados:'
-  r_leaders: 'Liderazgo autorizado:'
+  r_officer_channel: 'Canal de tickets para oficiales:'
+  r_color: 'Color de la alianza:'
+  r_commands: 'Comandos instalados:'
+  r_leaders: 'Líderes autorizados:'
 calendar:
-  loading: Cargando el horario del Reino...
+  loading: Cargando el calendario del Reino…
   load_failed: 'Error al cargar el calendario: {error}'
   phase: Fase
-  schedule_title: Horario de Guerra de Reinos
-  loading_cycle: Cargando detalles del ciclo...
+  schedule_title: Calendario de la Guerra de Reinos
+  loading_cycle: Cargando los detalles del ciclo…
   badge_closed: Recompensas cerradas
-  badge_kob_open: Batalla Real abierta
-  badge_awaiting: Esperando resultado de KW
+  badge_kob_open: Rey de la Batalla abierto
+  badge_awaiting: Esperando el resultado de la KW
   badge_open: Recompensas abiertas
-  set2_off_week: Solo Conmemoración del Rey (sin Guerra de Reinos).
-  set2_won: 'Guerra de Reinos ganada: Recompensa de Batalla Real también abierta.'
-  set2_lost: 'Guerra de Reinos perdida: Solo Conmemoración del Rey.'
-  set2_pending: Recompensa de Batalla Real si se gana la guerra del sábado; el Rey las reparte tras el resultado.
-  rewards_open_until: Recompensas de {week} abiertas hasta el martes 23:59 GT. {set2}
-  rewards_closed: Las recompensas están cerradas. Se abrirán el próximo viernes a las 20:00 GT aproximadamente, después del evento del capitolio.
-  capitol_holder: DUEÑO DEL CAPITOLIO
-  current_holder: DUEÑO ACTUAL DEL CAPITOLIO
-  next_holder: PRÓXIMO DUEÑO DEL CAPITOLIO
+  set2_off_week: Solo la Mención del Rey (sin Guerra de Reinos).
+  set2_won: 'Guerra de Reinos ganada: la Recompensa del Rey de la Batalla también está abierta.'
+  set2_lost: 'Guerra de Reinos perdida: solo la Mención del Rey.'
+  set2_pending: También la Recompensa del Rey de la Batalla si se gana la guerra del sábado; el Rey reparte después del resultado.
+  rewards_open_until: Recompensas ({week}) abiertas hasta el martes a las 23:59 GT. {set2}
+  rewards_closed: Las recompensas están cerradas. Las próximas abren el viernes sobre las 20:00 GT, después del evento del Capitolio.
+  capitol_holder: TIENE EL CAPITOLIO
+  current_holder: TIENE AHORA EL CAPITOLIO
+  next_holder: TENDRÁ DESPUÉS EL CAPITOLIO
   rank: 'Rango #{rank}'
-  rank_override: 'Rango #{rank} (Anulado)'
-  rank_override_schedule: 'Rango #{rank} • Horario anulado'
+  rank_override: 'Rango #{rank} (sustitución)'
+  rank_override_schedule: 'Rango #{rank} • calendario modificado'
   captured_friday: Capturado el viernes
-  captures_today: Capturas hoy
-  captures_friday: Capturas el viernes
+  captures_today: Captura hoy
+  captures_friday: Captura el viernes
   garrison_title: Guarnición
   garrison_times_gt: "{from}–{to} GT"
-  garrison_live: En vivo
-  garrison_starts_in: Comienza en {time}
-  garrison_now_pct: Ahora · ~{pct}% · falta {time}
+  garrison_live: En curso
+  garrison_starts_in: Empieza en {time}
+  garrison_now_pct: Ahora · ~{pct}% · quedan {time}
   garrison_done: Terminado
   garrison_you: Tú
-  garrison_captures: Capturas
-  garrison_leave_at: Salir al {pct}%
-  garrison_to_full: Mantener al 100%
+  garrison_captures: Captura
+  garrison_leave_at: Retiraos al {pct}%
+  garrison_to_full: Aguantad hasta el 100%
   cycle_progress: PROGRESO DEL CICLO
   day_of_28: Día {day} de 28 ({week})
   week_n: Semana {n}
   next_reset: PRÓXIMO REINICIO (00:00 GT)
-  next_kw: PRÓXIMA BATALLA KW
+  next_kw: PRÓXIMA BATALLA DE KW
   saturday: Sábado
   today: HOY
   none_this_week: Ninguno esta semana
   upcoming: Próximos eventos
-  times_shown: Horarios mostrados en {gt} y tu Hora Local
+  times_shown: Horas en {gt} y en tu hora local
   gt_label: Game Time (UTC-2)
   view_label: Vista de calendario
   type_label: Tipo de evento
@@ -626,59 +626,59 @@ calendar:
   next_week_aria: Semana siguiente
   this_cycle: Este ciclo
   kvk_short: KvK {n}
-  off_short: Desactivado
-  king_unknown: Decidido en el reinicio
+  off_short: Libre
+  king_unknown: Se decide en el reinicio
   badge_hold: KvK en pausa
   badge_frozen: Capitolio congelado
   badge_no_king: Aún no hay Rey
-  pause_sub_kvk_off: "{name}. La Guerra de Reinos regresa el {date} con la semana desactivada."
-  pause_sub_kvk_w1: "{name}. La Guerra de Reinos regresa el {date} con la Semana 1."
+  pause_sub_kvk_off: "{name}. La Guerra de Reinos vuelve el {date} con la Semana de descanso."
+  pause_sub_kvk_w1: "{name}. La Guerra de Reinos vuelve el {date} con la Semana 1."
   pause_sub_kvk_open: "{name}. La Guerra de Reinos está en pausa hasta nuevo aviso."
   pause_sub_frozen: "{name}. El Capitolio está congelado hasta el {date}."
   pause_sub_frozen_open: "{name}. El Capitolio está congelado hasta nuevo aviso."
-  pause_sub_no_king: El primer evento del Capitolio se abre el {date}.
+  pause_sub_no_king: El primer evento del Capitolio empieza el {date}.
   pause_sub_no_king_open: No hay Rey hasta nuevo aviso.
-  king_until: Rey hasta {date}
+  king_until: 'Rey hasta: {date}'
   king_label: Rey
   capitol_label: Capitolio
   no_capture: Sin captura
-  first_capture: Primera captura {date}
-  kw_on_hold_until: En pausa hasta {date}
+  first_capture: 'Primera captura: {date}'
+  kw_on_hold_until: En pausa hasta el {date}
   kw_on_hold: En pausa
   pause_kvk_title: KvK en pausa · {name}
-  pause_kvk_desc: No hay batallas de Guerra de Reinos ni recompensa de Batalla Real. El Capitolio cambia de dueño normalmente.
-  pause_kvk_desc_frozen: No hay batallas de Guerra de Reinos ni recompensa de Batalla Real.
-  pause_frozen_title: Capitolio congelado · {who} sigue como Rey
+  pause_kvk_desc: No hay batallas de Guerra de Reinos ni Recompensa del Rey de la Batalla. El Capitolio cambia de manos como siempre.
+  pause_kvk_desc_frozen: No hay batallas de Guerra de Reinos ni Recompensa del Rey de la Batalla.
+  pause_frozen_title: Capitolio congelado · {who} sigue siendo Rey
   pause_frozen_desc: No hay captura ni guarnición. El Rey puede seguir repartiendo cofres.
-  pause_no_king_desc: No hay captura, y no hay cofres hasta que haya un Rey.
-  pause_until: Hasta {date}
+  pause_no_king_desc: No hay captura, y tampoco cofres hasta que haya un Rey.
+  pause_until: Hasta el {date}
   pause_ongoing: En curso
-  pause_holds: mantiene, sin captura
+  pause_holds: lo conserva, sin captura
   king_corrected: 'Corregido por un Administrador: {reason}'
   pause_until_notice: Hasta nuevo aviso
-  pause_stays_king: "{who} sigue como Rey"
-  pause_keeps_rotating: el Capitolio sigue rotando
-  pause_cycle_until: "{name} · hasta {date}"
+  pause_stays_king: "{who} sigue siendo Rey"
+  pause_keeps_rotating: el Capitolio sigue cambiando de manos
+  pause_cycle_until: "{name} · hasta el {date}"
   pause_cycle_open: "{name} · hasta nuevo aviso"
-  pause_next: Siguiente
+  pause_next: Después
   on_hold_short: En pausa
   day_today: Hoy
   day_tomorrow: Mañana
   day_yesterday: Ayer
   events_count_one: "{n} evento"
   events_count_other: "{n} eventos"
-  nothing_planned: Nada planeado
+  nothing_planned: Nada previsto
   now_line: Ahora · {time} GT
-  local_time: "{time} local"
+  local_time: "{time} hora local"
   until: hasta {when} GT
-  happening_now: Ocurriendo ahora · termina en {time}
-  next_up: Siguiente · en {time}
+  happening_now: En curso · termina en {time}
+  next_up: A continuación · en {time}
   dur_m: "{m}m"
   dur_h: "{h}h"
   dur_hm: "{h}h {m}m"
   dur_dh: "{d}d {h}h"
   ev_capture_title_open: Captura del Capitolio
-  ev_capture_desc_open: Los asientos de este ciclo se deciden en su reinicio.
+  ev_capture_desc_open: Los puestos de este ciclo se deciden en su reinicio.
   all_day: Todo el día
   every_2_days: Cada 2 días
   weekly: Semanal
@@ -691,204 +691,204 @@ calendar:
   ev_capture_title: Captura del Capitolio — {who}
   ev_capture_desc: "{who} ({rank}) captura el Capitolio el viernes."
   ev_kw_title: Batalla de Guerra de Reinos
-  ev_kw_desc: Comienza a las 12:00 GT, generalmente termina alrededor de las 14:00 GT. Una victoria abre los cofres de recompensa de Batalla Real además de la Conmemoración del Rey.
-  ev_open_title: Recompensas abiertas — {week}
-  ev_open_desc_kw: La Conmemoración del Rey se abre después del evento del capitolio. La Recompensa de Batalla Real sigue si se gana la Guerra de Reinos del sábado; el Rey las reparte tras el resultado.
-  ev_open_desc: La Conmemoración del Rey se abre después del evento del capitolio (no hay Guerra de Reinos esta semana).
-  ev_close_title: Recompensas cerradas — {week}
-  ev_close_desc: 'Los cofres caducan el miércoles a las 00:00 GT: reparte todo antes de esa hora.'
+  ev_kw_desc: Empieza a las 12:00 GT y suele terminar sobre las 14:00 GT. Si se gana, además de la Mención del Rey se abren los cofres de la Recompensa del Rey de la Batalla.
+  ev_open_title: Se abren las recompensas — {week}
+  ev_open_desc_kw: La Mención del Rey se abre después del evento del Capitolio. La Recompensa del Rey de la Batalla llega si se gana la Guerra de Reinos del sábado; el Rey reparte después del resultado.
+  ev_open_desc: La Mención del Rey se abre después del evento del Capitolio (esta semana no hay Guerra de Reinos).
+  ev_close_title: Se cierran las recompensas — {week}
+  ev_close_desc: 'Los cofres caducan el miércoles a las 00:00 GT: repártelo todo antes.'
 calendar_events:
-  public_note: 'Los eventos no son privados: cualquiera que abra el calendario de tu alianza puede leerlos. No pongas contraseñas, códigos o enlaces privados en ellos.'
-  reminder_hint: Publicado en el canal de alertas de tu alianza.
-  reminder_hint_server: Publicado en el canal de alertas de NAP Discord y en las alianzas que se hayan suscrito.
-  reminder_no_channel: 'Tu alianza aún no tiene un canal de alertas: ejecuta /registerbot en tu Discord para que se puedan publicar los recordatorios.'
-  reminder_no_server_channel: El canal de alertas de NAP aún no está configurado (NAP_ALERT_CHANNEL_ID), por lo que no se pueden publicar los recordatorios del servidor.
+  public_note: 'Los eventos no son privados: cualquiera que abra el calendario de tu alianza puede leerlos. No pongas en ellos contraseñas, códigos ni enlaces privados.'
+  reminder_hint: Se publica en el canal de alertas de tu alianza.
+  reminder_hint_server: Se publica en el canal de alertas del Discord del NAP y en las alianzas que se hayan apuntado.
+  reminder_no_channel: 'Tu alianza aún no tiene canal de alertas: usa /registerbot en tu Discord para que se puedan publicar los recordatorios.'
+  reminder_no_server_channel: El canal de alertas del NAP aún no está configurado (NAP_ALERT_CHANNEL_ID), así que no se pueden publicar los recordatorios del servidor.
   edit_heading: Editar evento
-  scope_label: Eventos a gestionar
+  scope_label: De quién son los eventos que gestionas
   scope_server: Eventos de todo el servidor
   scope_alliance: Eventos de [{tag}]
   save_changes: Guardar cambios
   manage_mode: MODO GESTIÓN
-  session_active: Sesión autenticada activa
-  create_operation: Crear operación
+  session_active: Sesión iniciada
+  create_operation: Crear evento
   kingdom_admin: ADMINISTRADOR DEL REINO
   kingdom_desc: Gestionando eventos del servidor
-  kingdom_heading: Crear operación del reino ([GLOBAL])
-  leadership: LIDERAZGO DE [{tag}]
+  kingdom_heading: Crear evento del Reino ([GLOBAL])
+  leadership: LÍDERES DE [{tag}]
   leadership_desc: Gestionando eventos de [{tag}]
-  alliance_heading: Crear operación de [{tag}]
+  alliance_heading: Crear evento de [{tag}]
   preset: Tipo de evento
   type_custom: Personalizado
   type_custom_hint: Formulario en blanco
-  duration_h: "{n}h"
+  duration_h: "{n} h"
   title: Título del evento
-  title_example: p. ej., Defensa de la colmena o Asalto a puesto avanzado
+  title_example: p. ej., Práctica de defensa de la colmena o Asalto al puesto avanzado
   date: Fecha de inicio (AAAA-MM-DD)
   time: Game Time (HH:MM UTC-2)
-  time_hint: Game Time del servidor (se ajusta a incrementos de 5 minutos)
+  time_hint: Game Time del servidor (se ajusta de 5 en 5 minutos)
   duration: Duración (horas)
   frequency: Frecuencia
   once: Evento único (no se repite)
   every_2_days: Se repite cada 2 días
   weekly: Se repite semanalmente (mismo día y hora)
-  alert_level: Recordatorio de Discord
+  alert_level: Recordatorio en Discord
   remind_when: Cuándo publicarlo
   remind_at_start: Cuando empiece
   remind_minutes: "{n} minutos antes"
   remind_hour: 1 hora antes
-  remind_when_hint: Los recordatorios se revisan cada 5 minutos, por lo que pueden llegar unos minutos antes.
+  remind_when_hint: Los recordatorios se revisan cada 5 minutos, así que uno puede llegar unos minutos antes.
   notify_off: Sin recordatorio
-  notify_role: Mencionar al rol de alerta de la alianza
-  notify_custom: Mencionar a un rol específico
+  notify_role: Mencionar el rol de alertas de la alianza
+  notify_custom: Mencionar un rol concreto
   notify_everyone: Mencionar a @everyone
   notify_none: Publicar sin mención
-  role_id: ID del rol específico
+  role_id: ID del rol
   allow_optin: Permitir que las alianzas reciban este recordatorio en su propio Discord
-  allow_optin_hint: Los R4/R5 de cada alianza eligen en el evento si se publica en su canal de alertas y a quién menciona.
-  optin_button_off: Suscribirse
-  optin_button_on: Suscrito
+  allow_optin_hint: Los R4/R5 de cada alianza eligen en el evento si se publica en su canal de alertas y a quién se menciona.
+  optin_button_off: Apuntarse
+  optin_button_on: Apuntada
   optin_heading: Recordatorio en el Discord de [{tag}]
-  optin_intro: 'Publicar el recordatorio de este evento en el canal de alertas de [{tag}], mencionando a:'
-  optin_ping_role: Nuestro rol de alerta
-  optin_ping_custom: Un rol específico
+  optin_intro: 'Publicar el recordatorio de este evento en el canal de alertas de [{tag}] y mencionar a:'
+  optin_ping_role: Nuestro rol de alertas
+  optin_ping_custom: Un rol concreto
   optin_ping_everyone: "@everyone"
-  optin_ping_none: Nadie (solo publicar)
-  optin_from_register: "[{tag}] recibe el recordatorio de cada evento del servidor (elegido al registrarse con /registerbot). Cámbialo aquí para este evento."
-  optin_no_channel: "[{tag}] aún no tiene un canal de alertas: ejecuta /registerbot en tu Discord primero."
+  optin_ping_none: A nadie (solo publicarlo)
+  optin_from_register: "[{tag}] recibe el recordatorio de todos los eventos del servidor (se eligió al registrarse con /registerbot). Aquí puedes cambiarlo para este evento."
+  optin_no_channel: "[{tag}] aún no tiene canal de alertas: usa primero /registerbot en tu Discord."
   optin_save_on: Recibir este recordatorio
   optin_save: Guardar
   optin_stop: Detener este recordatorio
   optin_failed: No se pudo guardar. Inténtalo de nuevo en un momento.
-  kw_every_week: Cada semana de Guerra de Reinos
-  kw_locked_note: 'La batalla de Guerra de Reinos sigue la rotación: su día, hora y duración están fijados y no se puede eliminar. Cambia su descripción y el recordatorio de Discord; todas las batallas de la semana de Guerra de Reinos los utilizarán.'
-  role_pick: Rol a mencionar
-  role_pick_choose: Elige un rol...
-  role_pick_loading: Cargando los roles del servidor...
-  role_pick_unavailable: No se pudieron leer los roles del servidor (¿está el bot en él?). Pega el ID del rol en su lugar.
+  kw_every_week: Todas las semanas de Guerra de Reinos
+  kw_locked_note: 'La batalla de la Guerra de Reinos sigue la rotación: su día, hora y duración son fijos, y no se puede eliminar. Puedes cambiar su descripción y su recordatorio de Discord; valen para la batalla de todas las semanas de Guerra de Reinos.'
+  role_pick: Rol que se menciona
+  role_pick_choose: Elige un rol…
+  role_pick_loading: Cargando los roles del servidor…
+  role_pick_unavailable: No se pudieron leer los roles del servidor (¿está el bot en él?). Pega el ID del rol.
   role_pick_unknown: Un rol que ya no está en el servidor ({id})
-  role_pick_needed: Elige el rol a mencionar.
-  role_id_hint: "(solo para “Mencionar a un rol específico”)"
-  role_id_title: Debe ser un ID de rol de Discord válido de 17-20 dígitos
+  role_pick_needed: Elige el rol que se menciona.
+  role_id_hint: "(solo para “Mencionar un rol concreto”)"
+  role_id_title: Debe ser un ID de rol de Discord válido, de 17 a 20 dígitos
   details: Instrucciones / Punto de reunión
-  details_example: p. ej., Reunión en Colmena Alfa. Los R4 lideran las reuniones. Comunicaciones por voz activas.
+  details_example: p. ej., Reunión en la Colmena Alfa. Los R4 lideran los rallies. Chat de voz activo.
   publish: Publicar en el calendario
-  publishing: Publicando...
-  bad_time: El Game Time debe establecerse en incrementos de 5 minutos (:00, :05, :10, etc.)
-  bad_role: Introduce un ID de rol de Discord válido de 17-20 dígitos para el objetivo de alerta personalizada.
+  publishing: Publicando…
+  bad_time: El Game Time debe ir de 5 en 5 minutos (:00, :05, :10, etc.)
+  bad_role: Introduce un ID de rol de Discord válido, de 17 a 20 dígitos, para la mención.
   save_failed: No se pudo guardar el evento
-  published: "¡Operación publicada con éxito!"
+  published: "¡Evento publicado!"
   delete_heading: "¿Eliminar este evento?"
   delete_repeats: 'Se repite ({repeat}): se eliminarán todas las repeticiones, no solo esta.'
-  delete_final: Esto no se puede deshacer.
+  delete_final: No se puede deshacer.
   delete_confirm: Eliminar
   delete_failed: No se pudo eliminar el evento
-  removed: Operación eliminada.
+  removed: Evento eliminado.
 kings_scheduler:
   title: Rotación del Capitolio
-  subtitle: Programa automatizado de defensa y restitución de enfrentamientos
-  overrides: 'Anulaciones: {n}/2'
-  loading: Cargando programa en tiempo real...
+  subtitle: Calendario automático de defensas y compensaciones
+  overrides: 'Sustituciones: {n}/2'
+  loading: Cargando el calendario actual…
   off_week: Semana de descanso
-  week_fri: Viernes de Semana {n}
+  week_fri: Viernes, Semana {n}
   boss_window: Ventana del Jefe {n}
-  kvk_finale: Final de KvK
-  loot_one: "{n} Cofre de Rey"
-  loot_other: "{n} Cofres de Rey"
-  loot_border: 2 Cofres de Rey + Borde
+  kvk_finale: Final del KvK
+  loot_one: "{n} Cofre del Rey"
+  loot_other: "{n} Cofres del Rey"
+  loot_border: 2 Cofres del Rey + Marco
   active: ACTIVO
-  overrides_off: 'Anulaciones: desactivadas'
-  loot_no_kob: Sin recompensa de Rey de la Batalla
-  loot_frozen: Retenido · sin captura
+  overrides_off: 'Sustituciones: desactivadas'
+  loot_no_kob: Sin Recompensa del Rey de la Batalla
+  loot_frozen: Conserva el Capitolio · sin captura
   no_king: Sin Rey
-  overrides_held: Las anulaciones están desactivadas mientras la Guerra de Reinos esté en pausa.
-  overrides_held_note: Las compensaciones en tiempo de guerra en curso siguen pagándose.
-  week_held: 'La Guerra de Reinos está en pausa esa semana: sin anulación.'
-  week_corrected: Un administrador ha corregido quién ostenta la Semana {n}, y una anulación cambiaría esa semana. Deshaga primero la corrección en Herramientas de Administrador.
-  corrected_title: 'Corregido por un administrador: {reason}'
-  buyouts_title: Restitución activa de compensación en tiempo de guerra
-  buyouts_count: "{n} Activo"
+  overrides_held: No se pueden hacer sustituciones mientras la Guerra de Reinos esté en pausa.
+  overrides_held_note: Las compensaciones de guerra en curso se siguen pagando.
+  week_held: 'La Guerra de Reinos está en pausa esa semana: no hay sustituciones.'
+  week_corrected: Un Administrador ha corregido a quién le toca la Semana {n}, y una sustitución cambiaría esa semana. Deshaz primero la corrección en Herramientas de Administrador.
+  corrected_title: 'Corregido por un Administrador: {reason}'
+  buyouts_title: Compensaciones de guerra activas
+  buyouts_count: "{n} activas"
   installment: 'Pago de la Semana {week}:'
   payout: "{reg} y {kw}"
-  reg_gold: "+{n} Oro Reg"
-  kw_gold: "+{n} Oro KW"
+  reg_gold: "+{n} de oro (normal)"
+  kw_gold: "+{n} de oro (KW)"
   paid: PAGADO
   pending: PENDIENTE
-  expired: EXPIRADO
+  expired: CADUCADO
   beneficiary: 'Beneficiario:'
-  threat: "(Amenaza: {threat})"
+  threat: "(Rival: {threat})"
   red_list: Lista roja
-  wartime_buyout: Compensación en tiempo de guerra
-  override_title: Declarar anulación de programa
-  override_help: "¿Ha explorado un servidor peligroso? Introduzca el ID del servidor oponente"
-  target_week: Semana de KvK objetivo
-  week1_option: Viernes de Semana 1 (Enfrentamiento Jefe 2)
-  week2_option: Viernes de Semana 2 (Enfrentamiento Jefe 3)
-  opponent: Oponente explorado (Servidor)
+  wartime_buyout: Compensación de guerra
+  override_title: Solicitar una sustitución
+  override_help: "¿Has descubierto un servidor peligroso? Introduce el número del servidor rival"
+  target_week: Semana de KvK
+  week1_option: Viernes, Semana 1 (rival del Jefe 2)
+  week2_option: Viernes, Semana 2 (rival del Jefe 3)
+  opponent: Rival descubierto (servidor)
   opponent_example: ej. S94, S77
-  disclaimer: "*Las anulaciones envían una propuesta del senado al liderazgo de Discord para su verificación."
-  dispatch: Revisar y enviar anulación
-  already_scheduled: "{who} No se requiere anulación de defensa."
-  defender_scheduled_who: "{ally} ya está programado para la Semana {n}."
-  step1: 'Paso 1: Intercambio de calendario (Costo: 0 cofres)'
-  defender_step1_text: "{ally} (la alianza n.º 1) tomará la {week} para la defensa del reino contra {threat}."
+  disclaimer: "*Las sustituciones se envían como propuesta del senado a los líderes en Discord para que las verifiquen."
+  dispatch: Revisar y enviar la sustitución
+  already_scheduled: "{who} No hace falta ninguna sustitución."
+  defender_scheduled_who: "{ally} ya tiene asignada la Semana {n}."
+  step1: 'Paso 1: Intercambio en el calendario (cuesta 0 cofres)'
+  defender_step1_text: "{ally} (la alianza n.º 1) se queda con la {week} para defender el reino contra {threat}."
   week_label: Semana {n}
-  opponent_placeholder: "[Oponente]"
+  opponent_placeholder: "[Rival]"
   week3_finale: 'Final de la Semana 3:'
   lose_nothing: "{ally} pierde 0 cofres. {wlo} pierde 0 cofres."
-  step2: 'Paso 2: Compensación en tiempo de guerra (Restitución en 2 plazos)'
-  step2_text: 'Este es el {second} en este ciclo. La Semana 3 ya se intercambió, por lo que {ally} queda fuera y recibe una compensación con cofres:'
-  second_override: segunda anulación de defensa
-  distribution: 'Distribución de la Semana {n}:'
-  plus_gold: "+1 Oro regular y +1 Oro KW a [{tag}]"
-  buyout_perks: "{ally} pierde 2 cofres de Rey, gana 4 cofres de oro. {wlo} gana 2 cofres de Rey, pierde 4 cofres de oro."
-  proposal_buyout: Declarar compensación en tiempo de guerra
-  proposal_swap: Declarar intercambio de defensa
-  defender_sum_second: 2.ª Anulación de defensa de {ally}
-  defender_sum_first: 1.ª Anulación de defensa de {ally}
-  sum_vs: Semana {n} vs {threat}
-  sum_buyout_issued: Compensación en tiempo de guerra de [{tag}] emitida
+  step2: 'Paso 2: Compensación de guerra (en 2 plazos)'
+  step2_text: 'Esta es la {second} de este ciclo. La Semana 3 ya se intercambió, así que {ally} queda fuera y recibe una compensación en cofres:'
+  second_override: segunda sustitución de defensa
+  distribution: 'Reparto de la Semana {n}:'
+  plus_gold: "+1 cofre de oro (normal) y +1 cofre de oro (KW) para [{tag}]"
+  buyout_perks: "{ally} pierde 2 Cofres del Rey y gana 4 cofres de oro. {wlo} gana 2 Cofres del Rey y pierde 4 cofres de oro."
+  proposal_buyout: Solicitar compensación de guerra
+  proposal_swap: Solicitar intercambio de defensa
+  defender_sum_second: 2.ª sustitución de defensa de {ally}
+  defender_sum_first: 1.ª sustitución de defensa de {ally}
+  sum_vs: Semana {n} contra {threat}
+  sum_buyout_issued: Compensación de guerra para [{tag}]
   sum_four_gold: 4 cofres de oro en total
   sum_installment: 'Plazo {i} (S{week}):'
-  sum_installment_chests: 1 Oro Reg + 1 Oro KW
-  sum_swap: Intercambio de calendario
-  defender_sum_swap_text: "{ally} toma el viernes de la S{n}"
-  sum_promoted: Promovido a la Final de la Semana 3 de [{tag}]
-  sum_promoted_text: "(2 Cofres de Rey + Objeto de mejora)"
-  defender_sum_cost: 'Costo de cofre de alianza de {ally}: 0'
+  sum_installment_chests: 1 cofre de oro (normal) + 1 cofre de oro (KW)
+  sum_swap: Intercambio en el calendario
+  defender_sum_swap_text: "{ally} se queda con el viernes de la S{n}"
+  sum_promoted: "[{tag}] pasa a la final de la Semana 3"
+  sum_promoted_text: "(2 Cofres del Rey + objeto de mejora)"
+  defender_sum_cost: 'Coste en cofres para {ally}: 0'
 rewards_planner:
-  host_week: Semana de Alojamiento Activa
-  planner_mode: Modo Planificador
-  submit_plan: Enviar Plan
+  host_week: Semana como anfitrión activa
+  planner_mode: Modo planificador
+  submit_plan: Enviar plan
   loading: Cargando niveles de recompensa…
   load_failed: No se pudieron cargar los niveles de recompensa.
-  add_tier: Añadir Nivel de Recompensa
-  remove_bracket: Eliminar Grupo
-  over_capacity: "¡Capacidad Excedida! Oro: {gold}/{gold_max}, Morado: {purple}/{purple_max}, Azul: {blue}/{blue_max}"
-  proposal_title: Enviar Propuesta de Distribución de Recompensas
+  add_tier: Añadir nivel de recompensa
+  remove_bracket: Eliminar grupo de rangos
+  over_capacity: "¡Capacidad superada! Oro: {gold}/{gold_max}, Morado: {purple}/{purple_max}, Azul: {blue}/{blue_max}"
+  proposal_title: Enviar propuesta de reparto de recompensas
   rank_single: Rango {n}
   rank_range: Rango {from}–{to}
 event_presets:
   crystal_cluster_title: Valle de Cristal
-  crystal_cluster_desc: Evento todos contra todos cada domingo
-  elixir_scramble_title: Pelea Real
-  elixir_scramble_desc: Evento de batalla por equipos cada viernes
+  crystal_cluster_desc: Evento de todos contra todos, cada domingo
+  elixir_scramble_title: Pelea de Elixir
+  elixir_scramble_desc: Batalla por equipos, cada viernes
   survival_battle_title: Batalla de Supervivencia
   survival_battle_desc: Completa tareas para ganar recompensas
-  kill_event_title: Evento de Caza
+  kill_event_title: Evento de Kills
   kill_event_desc: "¡Llegan invasores de otros servidores! Activa tu escudo"
-  kvk_battle_title: Guerra de Reinos
+  kvk_battle_title: Reino contra Reino
   kvk_battle_desc: "¡La batalla por el Castillo Real comienza!"
   gear_upgrade_title: Mejora de Equipo
   gear_upgrade_desc: Recibe recompensas por mejorar tu equipo
   hunt_battle_title: Batalla de Caza
-  hunt_battle_desc: Caza a los gigantes para obtener recompensas
-  undead_siege_title: Asedio No Muerto
-  undead_siege_desc: 'Los no muertos asedian: mantén la línea'
+  hunt_battle_desc: Caza a los behemoths para conseguir recompensas
+  undead_siege_title: Asedio de los No Muertos
+  undead_siege_desc: 'Los no muertos nos asedian: aguantad la posición'
   capitol_capture_title: Captura del Capitolio
-  rewards_open_title: Recompensas Disponibles
-  rewards_close_title: Cierre de Recompensas
+  rewards_open_title: Se abren las recompensas
+  rewards_close_title: Se cierran las recompensas
   cheese_trap_title: Trampa de Queso
-  cheese_trap_desc: Ayuda a defenderte del Ladrón de Queso
+  cheese_trap_desc: Ayuda a rechazar al Ladrón de Queso
 alliance_planner:
   roster: 'Lista NAP:'
   roster_loading: "-- Alianzas"
@@ -1255,20 +1255,20 @@ proposals:
   server_error: El servidor respondió con HTTP {status}
 live_data:
   failed: No se pudieron cargar los datos más recientes. Comprueba tu conexión y actualiza la página.
-  offline: 'Desconectado: mostrando los datos guardados en este dispositivo ({when}).'
+  offline: 'Sin conexión: se muestran los datos guardados en este dispositivo ({when}).'
   updating: Actualizando…
 capitol_rotation:
   calendar_link: Ver la rotación de este ciclo en el calendario →
 ascension:
-  title: Carrera del Top 4
-  week_of: Guerra de Reinos Semana 1, semana del {date}
-  in_progress: 'En progreso: medido hasta ahora en {days}.'
-  finished: 'Final: los rangos NAP siguen estos totales una vez que un Steward confirma; el Top 4 toma sus puestos a partir del siguiente ciclo.'
+  title: Carrera por el Top 4
+  week_of: Guerra de Reinos, Semana 1, semana del {date}
+  in_progress: 'En curso: medido hasta ahora: {days}.'
+  finished: 'Final: los rangos del NAP siguen estos totales cuando un Administrador los confirme; el Top 4 ocupa sus puestos a partir del próximo ciclo.'
   col_alliance: Alianza
   col_day: Día {n}
   col_total: Total
-  missing_day: Día faltante
-  source: Poder del Last Asylum Tracker, medido 10 minutos antes del reinicio.
+  missing_day: Falta un día
+  source: Poder según el Last Asylum Tracker, medido 10 minutos antes del reinicio.
 image_review:
   page_title: Revisar imagen de la Alianza
   loading: Cargando la imagen…
@@ -2294,7 +2294,7 @@ season_pauses:
   name: Nombre
   name_placeholder: ej. Descanso de temporada 3
   kvk: Guerra de Reinos en pausa
-  kvk_help: Sin batallas, recordatorios, botones de resultado ni recompensa de Rey de la Batalla. Sin cambios de defensor ni nuevos rescates; los rescates ya acordados se siguen pagando.
+  kvk_help: Sin batallas, recordatorios, botones de resultado ni Recompensa del Rey de la Batalla. Sin cambios de defensor ni nuevas compensaciones; las compensaciones ya acordadas se siguen pagando.
   capitol: Capitolio congelado
   capitol_help: 'El Rey conserva el Capitolio: no hay captura ni guarnición. Los cofres de recompensa solo se reparten si hay un Rey.'
   ends: Termina
@@ -2928,19 +2928,19 @@ activity:
       sub: Baliza de WLO y álbum de pegatinas
 home_now:
   title: Ahora
-  holder: Mantiene el Capitolio
+  holder: Tiene el Capitolio
   next: Siguiente
   left: Quedan {time}
   in: en {time}
-  next_event: 'Siguiente: {event}'
+  next_event: 'A continuación: {event}'
   more: "{n} más hoy"
 home_tiles:
   yours: Tus herramientas
   quick: Acceso rápido
   server: Servidor
-  everyone: Todos
-  sign_in: Inicia sesión para ver las herramientas de tu alianza aquí
-  sign_in_again: Tu sesión ha expirado. Inicia sesión de nuevo para ver tus herramientas
+  everyone: Para todos
+  sign_in: Inicia sesión para ver aquí las herramientas de tu alianza
+  sign_in_again: Tu sesión ha caducado. Vuelve a iniciar sesión para ver tus herramientas
   tools:
     standings:
       title: Clasificación NAP
@@ -2953,33 +2953,33 @@ home_tiles:
       sub: Lo que aún necesitas para tropas T10
 support:
   title: Mantén las luces encendidas
-  intro_costs: LA-S78 es gratuito, pero cuesta un poco cada mes mantenerlo. Si deseas ayudar, una propina llena la linterna de abajo. Una vez cubierto el mes, el frasco se cierra hasta el siguiente.
-  gift: Las propinas son regalos voluntarios. No se vende nada, y dar no desbloquea nada.
+  intro_costs: LA-S78 es gratis, pero mantenerlo cuesta un poco cada mes. Si quieres ayudar, tu propina llena la linterna de abajo. Cuando el mes queda cubierto, el bote se cierra hasta el siguiente.
+  gift: Las propinas son regalos voluntarios. No se vende nada, y dar una no desbloquea nada.
   loading: Revisando la linterna…
-  failed: La linterna no pudo revisarse justo ahora. Las propinas siguen funcionando.
+  failed: No se pudo revisar la linterna en este momento. Las propinas siguen funcionando.
   of_goal: de {goal} este mes
-  month: "{month} · comienza de nuevo el día 1"
-  carried: "{amount} acumulado del mes pasado"
-  surplus: "{amount} ya está acumulado para el próximo mes. ¡Gracias!"
+  month: "{month} · empieza de nuevo el día 1"
+  carried: "{amount} vienen del mes pasado"
+  surplus: "{amount} ya pasan al próximo mes. ¡Gracias!"
   tier_bot: El bot de Discord
   tier_bot_for: Todo lo que hace el bot en Discord, incluido el juego
   tier_site: El sitio web
   tier_site_for: Alojamiento, almacenamiento de imágenes y tiempo de servidor
   tier_dev: Desarrollo
-  tier_dev_for: Claude, la IA utilizada para construir el sitio y el juego
+  tier_dev_for: Claude, la IA con la que se hacen el sitio y el juego
   tier_progress: "{got} de {need}"
   tier_done: Cubierto
   tip: Deja una propina en Ko-fi ↗
-  tip_soon: Las propinas se abrirán pronto
-  note: Abre Ko-fi en una nueva pestaña. Nada de Ko-fi se ejecuta en este sitio, y el sitio solo guarda el monto, nunca tu nombre, correo o mensaje.
+  tip_soon: Pronto se podrán dejar propinas
+  note: Abre Ko-fi en una pestaña nueva. En este sitio no se ejecuta nada de Ko-fi, y solo se guarda el importe, nunca tu nombre, correo ni mensaje.
   full: "🏮 La linterna está llena. ¡Gracias!"
-  full_note: Este mes está cubierto, así que el frasco está cerrado. Se abre de nuevo el día 1.
+  full_note: Este mes está cubierto, así que el bote está cerrado. Se abre de nuevo el día 1.
   aria: 'Aceite de la linterna: {pct}% del objetivo de este mes'
   strip_title: "🏮 Mantén las luces encendidas"
-  steward_title: "🛠 Vista previa del administrador"
-  steward_note: 'Solo los administradores ven esto. Cambia esta página solo en tu navegador: nada se guarda, y todos los demás aún ven el total real.'
+  steward_title: "🛠 Vista previa del Administrador"
+  steward_note: 'Solo los Administradores ven esto. Cambia esta página solo en tu navegador: no se guarda nada, y los demás siguen viendo el total real.'
   steward_empty: Vacío
-  steward_surplus: Sobre el objetivo
+  steward_surplus: Por encima del objetivo
   steward_real: Este mes
   steward_now: "{amount} (este mes)"
-  strip_link: Apoyo →
+  strip_link: Apoyar →
