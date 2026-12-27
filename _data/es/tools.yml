@@ -385,7 +385,7 @@ nominate:
   loading: Cargando la página de nominaciones…
   add_placeholder: 'Añadir un jugador: nombre o ID'
   add_full: Todos los cofres tienen nombre
-  paste_list: Pegar una lista
+  paste_list: Pegar lista
   paste_add: Añadir estos
   already_listed: 'Ya está en la lista: {name}.'
   not_added_one: '1 sin añadir: no hay suficientes cofres.'

@@ -405,7 +405,7 @@ nominate:
   save: Liste speichern
   sheet_fill: Aus Tabelle
   sheet_link: "+ Tabelle"
-  sheet_change: Tabelle ändern
+  sheet_change: Tabelle bearb.
   sheet_fill_off: Füge zuerst eine Tabelle hinzu
   test_banner: 'Test-Link: Es wird nichts gespeichert.'
   test_no_save: 'Test-Link: nicht gespeichert'

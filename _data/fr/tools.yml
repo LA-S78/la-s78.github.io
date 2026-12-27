@@ -385,7 +385,7 @@ nominate:
   loading: Chargement de la page des nominations…
   add_placeholder: 'Ajouter un joueur : nom ou ID'
   add_full: Tous les coffres ont un nom
-  paste_list: Coller une liste
+  paste_list: Coller la liste
   paste_add: Ajouter ceux-ci
   already_listed: 'Déjà sur la liste : {name}.'
   not_added_one: '1 non ajouté : pas assez de coffres.'
@@ -405,7 +405,7 @@ nominate:
   save: Enregistrer la liste
   sheet_fill: De la feuille
   sheet_link: "+ Feuille"
-  sheet_change: Modifier la feuille
+  sheet_change: Modifier
   sheet_fill_off: Ajoutez d'abord une feuille
   test_banner: 'Lien de test : rien n''est enregistré.'
   test_no_save: 'Lien de test : non enregistré'

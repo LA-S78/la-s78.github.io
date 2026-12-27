@@ -405,7 +405,7 @@ nominate:
   save: Salva lista
   sheet_fill: Dal foglio
   sheet_link: "+ Foglio"
-  sheet_change: Modifica foglio
+  sheet_change: Modifica
   sheet_fill_off: Aggiungi prima un foglio
   test_banner: 'Link di prova: nulla viene salvato.'
   test_no_save: 'Link di prova: non salvato'

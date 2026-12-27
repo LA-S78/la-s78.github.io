@@ -405,7 +405,7 @@ nominate:
   save: Listeyi Kaydet
   sheet_fill: Tablodan al
   sheet_link: Tablo ekle
-  sheet_change: Tabloyu düzenle
+  sheet_change: Tablo düzenle
   sheet_fill_off: Önce bir tablo ekleyin
   test_banner: 'Test bağlantısı: hiçbir şey kaydedilmiyor.'
   test_no_save: 'Test bağlantısı: kaydedilmedi'

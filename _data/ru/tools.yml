@@ -410,7 +410,7 @@ nominate:
   save: Сохранить список
   sheet_fill: Из таблицы
   sheet_link: "+ Таблица"
-  sheet_change: Изменить таблицу
+  sheet_change: Изменить
   sheet_fill_off: Сначала добавьте таблицу
   test_banner: 'Тестовая ссылка: ничего не сохраняется.'
   test_no_save: 'Тестовая ссылка: не сохранено'
