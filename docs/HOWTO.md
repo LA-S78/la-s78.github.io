@@ -978,7 +978,7 @@ Stewards review each image from the link in the war-room post (the test channel 
 
 ## Set up the picture store (once)
 
-The Lantern's biggest pictures (the storm flames, about 670 MB) are to be kept outside the site,
+The Lantern's biggest pictures (the storm flames, about 840 MB) are to be kept outside the site,
 in Cloudflare R2, at a web address of their own. Only pictures anyone may see go there: never
 alliance pictures waiting for review, player data or anything else private.
 
@@ -1015,8 +1015,10 @@ Discord Developer Portal → the app → **Activities → URL Mappings** → add
 **5. The site**
 
 Tell Claude the address (it isn't a secret), or put it in `picture_host` in `_config.yml`. After
-the next deploy, Stewards see **Try the storm picture** on the Lantern page's **Fire** tab, under the theme. Try it
-on the website and in the Activity, on a phone too.
+the next deploy, Stewards see **Fire shape** on the Lantern page's **Fire** tab, under the
+theme: pick the storm, a colour, its strength, and Black or Starfire over it. It shows on your
+screen only. Try it on the website and in the Activity, on a phone too. (It needs the storm's
+pictures in the store, under `lantern/storm/v1/`; the trial picture was for the first test.)
 
 **6. Uploading from Claude**
 
@@ -1029,6 +1031,14 @@ delete the token in Cloudflare (**R2 → API Tokens → Manage**).
 - Upload a picture before anything asks for it: an address opened too early answers "not found"
   for a few minutes after the picture is there, and up to 4 hours in that person's browser.
 - A changed picture gets a new name. Browsers and Cloudflare keep the old one under the old name.
+
+**7. The coloured flames**
+
+The Lantern page's coloured braziers come from the store (2026-12-27); `images/lantern/flames/` keeps
+the originals, and the page uses the site's copies when the store fails or is slow. After changing any
+picture in that folder: run `node _scripts/store_flames.mjs --upload`, then put the fingerprint it
+prints in `picture_flames` in `_config.yml`. The build stops until they agree. To go back to the
+site's copies, empty `picture_flames`.
 
 ## Test on dev.la-s78.app (test data)
 

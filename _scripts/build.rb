@@ -282,6 +282,11 @@ unless system('node', '_scripts/lantern_prep.mjs', File.join(SITE, 'images/lante
   warn 'Warning: Lantern picture prep failed; the servers will draw these themselves.'
 end
 
+# The page asks the picture store for the coloured flames by their fingerprint: a repaint that
+# was never uploaded would leave the old pictures showing
+step 'Checking the stored flame pictures'
+abort 'The stored flame pictures are out of date.' unless system('node', '_scripts/store_flames.mjs')
+
 step 'Staging serverless functions and Vercel config'
 FileUtils.cp_r('api', SITE)
 Dir['package*.json'].each { |f| FileUtils.cp(f, SITE) }
