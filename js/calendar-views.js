@@ -27,6 +27,9 @@
   const DAY = 86400000;
   const WEEK = 7 * DAY;
   const KINDS = ['server', 'alliance', 'war', 'rotation'];
+  // The buttons that show or hide them: one "Kingdom" for the server-wide events and the
+  // Kingdom War, named by its first kind (owner, 2026-12-27)
+  const CHIPS = [['server', 'war'], ['alliance'], ['rotation']];
   const VIEW_KEY = 'cal-view';
   const store = {
     get(k) {
@@ -170,6 +173,12 @@
       rotation: t('calendar.kind_capitol'),
     };
 
+    /** A kind's mark, on its button and its days: a dot, or the Kingdom War's red swords. */
+    const mark = (k) =>
+      k === 'war'
+        ? `<span class="cal-swords k-war" aria-hidden="true">${ic('swords')}</span>`
+        : `<i class="cal-dot k-${k}" aria-hidden="true"></i>`;
+
     const SPLIT = '<!--ag-split-->'; // where the kept middle part goes, between top and list
     const state = {
       view: store.get(VIEW_KEY) === 'cycle' ? 'cycle' : 'week',
@@ -196,7 +205,9 @@
           if (Number.isInteger(was.weekday)) state.weekday = was.weekday;
           if (Number.isFinite(was.day)) state.day = was.day;
           if (Array.isArray(was.kinds) && was.kinds.length)
-            state.kinds = new Set(was.kinds.filter((k) => KINDS.includes(k)));
+            state.kinds = new Set(
+              CHIPS.filter((chip) => chip.some((k) => was.kinds.includes(k))).flat(),
+            );
           if (typeof was.type === 'string') state.type = was.type;
         }
       } catch (e) {
@@ -214,9 +225,9 @@
         <select class="cal-type-select" data-site-select aria-label="${esc(t('calendar.type_label'))}"></select>
       </div>
       <div class="cal-chips" role="group" aria-label="${esc(t('calendar.show_label'))}">
-        ${KINDS.map(
-          (k) =>
-            `<button type="button" class="cal-chip k-${k}" data-kind="${k}" aria-pressed="true"><i class="cal-dot" aria-hidden="true"></i>${esc(KIND_LABEL[k])}</button>`,
+        ${CHIPS.map(
+          (kinds) =>
+            `<button type="button" class="cal-chip k-${kinds[0]}" data-kind="${kinds[0]}" aria-pressed="true">${kinds.map(mark).join('')}${esc(KIND_LABEL[kinds[0]])}</button>`,
         ).join('')}
       </div>
       <div class="cal-view">
@@ -277,11 +288,15 @@
     );
     container.querySelectorAll('[data-kind]').forEach((btn) =>
       btn.addEventListener('click', () => {
-        const k = btn.dataset.kind;
-        // Turning off the last one would show nothing: it turns all back on instead
-        if (state.kinds.has(k) && state.kinds.size === 1) KINDS.forEach((x) => state.kinds.add(x));
-        else if (state.kinds.has(k)) state.kinds.delete(k);
-        else state.kinds.add(k);
+        const kinds = CHIPS.find((chip) => chip[0] === btn.dataset.kind);
+        const on = state.kinds.has(kinds[0]);
+        // Turning off the last one shown (signed out, there's no Alliance button) would show
+        // nothing: it turns all back on instead
+        const others = [...container.querySelectorAll('[data-kind]')].some(
+          (b) => b !== btn && !b.hidden && state.kinds.has(b.dataset.kind),
+        );
+        if (on && !others) KINDS.forEach((k) => state.kinds.add(k));
+        else kinds.forEach((k) => (on ? state.kinds.delete(k) : state.kinds.add(k)));
         draw();
       }),
     );
@@ -516,7 +531,7 @@
       const dots = (list) =>
         [...new Set(list.map((e) => e.kind))]
           .sort((a, b) => KINDS.indexOf(a) - KINDS.indexOf(b))
-          .map((k) => `<i class="cal-dot k-${k}"></i>`)
+          .map(mark)
           .join('');
 
       const row = (e) => {
