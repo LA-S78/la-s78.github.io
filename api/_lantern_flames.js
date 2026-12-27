@@ -167,7 +167,7 @@ export const STAR = 'starfire';
  * whose pictures are made, images/lantern/flames/<colour>-starfire[-black]/ and the frames and
  * covers beside them. A colour not here keeps Starfire's own sky, and isn't offered the switch.
  */
-export const STAR_MATCHED = ['red', 'blue', 'green'];
+export const STAR_MATCHED = ['red', 'blue', 'green', 'violet', 'pink', 'teal', 'copper'];
 /** The colours black and Starfire burn over (all but themselves; gold is ''). */
 export const COLOURS = FLAMES.filter((f) => f.id !== DARK && f.id !== STAR);
 /** Starfire as the beacon shows it: its own sky, or the colour's when matched; black over it. */

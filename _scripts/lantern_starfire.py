@@ -41,7 +41,7 @@
 # Run by hand (from the root; Pillow, numpy and scipy). One theme takes about ten minutes; with
 # no theme named, Classic is made and then the other two side by side (a theme named alone needs
 # Classic to have been made since the machine started):
-#     python3 -I _scripts/lantern_starfire.py [classic|christmas|newyear] [own|all|<colour> …]
+#     python3 -I _scripts/lantern_starfire.py [classic|christmas|newyear] [own|all|<colour> …] [<strength> …]
 # (`own`, or no colour named: the sky as painted; a colour: Starfire over it; `all`: every one)
 import colorsys, os, shutil, subprocess, sys, tempfile
 import numpy as np
@@ -532,7 +532,7 @@ def main():
     skies = ['', *OVER] if 'all' in named else [('' if a == 'own' else a) for a in named] or ['']
     if not any(a in THEMES for a in sys.argv[1:]):
         # Classic, then the other two side by side, each in its own process
-        run = lambda name: subprocess.Popen([sys.executable, '-I', os.path.abspath(__file__), name, *named])
+        run = lambda name: subprocess.Popen([sys.executable, '-I', os.path.abspath(__file__), name, *named, *[a for a in sys.argv[1:] if a in STATES]])
         if run('classic').wait():
             sys.exit(1)
         sys.exit(max(p.wait() for p in [run(name) for name in THEMES if name != 'classic']))
@@ -543,7 +543,7 @@ def main():
             for key in ('up', 'far', 'heat', 'lift'):
                 keep[f'{st}-{key}'] = np.stack([w[key] for w in ws]).astype(np.float16)
         np.savez_compressed(CACHE, **keep)
-    for st in STATES:
+    for st in [a for a in sys.argv[1:] if a in STATES] or STATES:   # (a strength named: only it)
         for c in skies:
             colour(c)
             for look in (f'{c}-starfire' if c else 'starfire', f'{c}-starfire-black' if c else 'starfire-black'):
