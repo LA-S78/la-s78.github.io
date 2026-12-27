@@ -26,7 +26,8 @@ import { FLAME_IDS, flameOf } from './_lantern_flames.js';
 // v5 (2026-12-23): the white and black-mix flames were remade on 2026-12-22 after v4 was set,
 // so pictures drawn that day kept the old art. Raise it whenever images/lantern/flames changes.
 // v6 (2026-12-25): the rainbow's Christmas and New Year braziers repainted (jewel coals).
-export const VERSION = 'v6';
+// v7 (2026-12-27): the signal lanterns' numbers drawn as strokes (they were empty boxes).
+export const VERSION = 'v7';
 /**
  * The signal lanterns (api/_lantern_events.js, 'torches'): one picture a pattern of the five,
  * e.g. sig10100 (the first and third burn). 32 of them a theme, flame and state, each made
@@ -37,6 +38,20 @@ const SIGNALS = Array.from({ length: 32 }, (_, set) =>
   signalArt(Array.from({ length: 5 }, (_, i) => Boolean(set & (1 << i)))),
 );
 const isSignal = (art) => String(art).startsWith('sig');
+/** The numbers 1 to 5 as pen strokes in a 1 × 1 box. Drawn, not written: the server that makes
+ *  the picture has no fonts, so text came out as empty boxes (owner, 2026-12-27). */
+const DIGITS = {
+  1: 'M.32 .28 L.55 .05 L.55 .95',
+  2: 'M.2 .27 Q.24 .05 .5 .05 Q.8 .05 .8 .3 Q.8 .52 .2 .95 L.82 .95',
+  3: 'M.2 .08 L.76 .08 L.44 .44 Q.8 .44 .8 .7 Q.8 .95 .5 .95 Q.3 .95 .18 .8',
+  4: 'M.66 .95 L.66 .05 L.14 .66 L.88 .66',
+  5: 'M.76 .06 L.3 .06 L.24 .46 Q.38 .38 .52 .38 Q.8 .38 .8 .66 Q.8 .95 .5 .95 Q.3 .95 .18 .8',
+};
+/** A number centred in a badge of radius r at (cx, cy). */
+const digit = (n, cx, cy, r) => {
+  const size = r * 1.05;
+  return `<path d="${DIGITS[n]}" transform="translate(${cx - size / 2} ${cy - size / 2}) scale(${size})" fill="none" stroke="#fff" stroke-width="${0.17}" stroke-linecap="round" stroke-linejoin="round"/>`;
+};
 /** Where they hang (fractions of the beacon's picture): each one's width, the gap at the sides,
  *  how far down the first hangs and how much lower the middle one; on Classic, whose brazier
  *  stands alone, in a band of night added above it. As the page's (.ln-signal, 77-lantern.css). */
@@ -396,7 +411,7 @@ export async function drawEventPicture(
       const cx = x + lw / 2;
       svg += `<line x1="${cx}" y1="0" x2="${cx}" y2="${y + 6}" stroke="#23262b" stroke-width="${Math.max(2, lw * 0.04)}"/>`;
       if (lit) svg += `<circle cx="${cx}" cy="${y + lh * 0.58}" r="${lw * 1.05}" fill="url(#g)"/>`;
-      svg += `<circle cx="${cx}" cy="${y + lh + r + 2}" r="${r}" fill="#0f141c" fill-opacity="0.85" stroke="${lit ? '#f59e0b' : '#8a8f98'}" stroke-width="2"/><text x="${cx}" y="${y + lh + r + 2 + r * 0.38}" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="${r * 1.15}" fill="#fff" text-anchor="middle">${i + 1}</text>`;
+      svg += `<circle cx="${cx}" cy="${y + lh + r + 2}" r="${r}" fill="#0f141c" fill-opacity="0.85" stroke="${lit ? '#f59e0b' : '#8a8f98'}" stroke-width="2"/>${digit(i + 1, cx, y + lh + r + 2, r)}`;
       hung.push({ input: lit ? litPng : darkPng, left: x, top: y });
     });
     svg += `<defs><radialGradient id="g"><stop offset="0" stop-color="#ffb347" stop-opacity="0.5"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs></svg>`;
