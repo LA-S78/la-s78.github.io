@@ -2277,6 +2277,17 @@ usage_card:
   col_vercel: Використання Vercel
   col_upstash: Команди Upstash
   line_upstash_help: Введіть дані, які показує Upstash зараз. Картка додасть свій підрахунок з цієї точки і покаже розбіжність. Якщо місяць Upstash починається не 1-го числа, вкажіть день початку.
+  upstash_form_title: 'Upstash: план та фактичні дані'
+  upstash_plan_help: План та ціль тут змінюють лише те, що відображає ця картка. Сам план змінюється у Vercel.
+  field_upstash_plan: План Upstash
+  payg_plan: Оплата за фактом використання
+  about_cost: Приблизно {cost}
+  upstash_payg: "{pct}% від цілі {target} · очікується {projected} до кінця місяця"
+  upstash_estimate: Розраховано на основі {used} команд за ціною {price} за 100 000. Зберігання оплачується окремо (зазвичай кілька центів).
+  upstash_passes: 'Upstash: за таким темпом за місяць вийде близько {n}, ціль {target} буде перевищено приблизно {when}.'
+  upstash_over: 'Upstash: близько {n} цього місяця, ціль {target} перевищено.'
+  field_upstash_target: Місячна ціль у доларах США
+  costs_note_payg: 'У доларах США, до вирахування податків. Частка Upstash є орієнтовною. Не входить у цю суму: {list}.'
 board_pings:
   title: Сповіщення дошки планування
   loading: Завантаження...

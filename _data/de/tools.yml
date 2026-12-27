@@ -2258,6 +2258,17 @@ usage_card:
   col_vercel: Vercel-Nutzung
   col_upstash: Upstash-Befehle
   line_upstash_help: Gib den aktuellen Wert von Upstash ein. Die Karte berechnet dann von dort an weiter und zeigt die Abweichung an. Falls der Upstash-Monat nicht am 1. beginnt, gib den Starttag an.
+  upstash_form_title: 'Upstash: Plan und tatsächlicher Wert'
+  upstash_plan_help: Der Plan und das Ziel hier ändern nur die Anzeige dieser Karte. Der eigentliche Plan wird in Vercel geändert.
+  field_upstash_plan: Upstash-Plan
+  payg_plan: Pay as you go
+  about_cost: Etwa {cost}
+  upstash_payg: "{pct}% vom {target}-Ziel · {projected} bis zum Monatsende erwartet"
+  upstash_estimate: Geschätzt aus {used} Befehlen zu {price} pro 100.000. Speicherplatz kommt hinzu (meist ein paar Cent).
+  upstash_passes: 'Upstash: Bei diesem Tempo endet der Monat bei etwa {n}, das {target}-Ziel wird um den {when} überschritten.'
+  upstash_over: 'Upstash: etwa {n} diesen Monat, über dem {target}-Ziel.'
+  field_upstash_target: Monatliches Ziel in US-Dollar
+  costs_note_payg: 'In US-Dollar, vor Steuern. Der Upstash-Anteil ist ein Schätzwert. Nicht in dieser Summe enthalten: {list}.'
 board_pings:
   title: Planungsboard-Pings
   loading: Wird geladen…

@@ -3854,8 +3854,18 @@
       "parts_cpu_note": "03b064a9",
       "col_vercel": "7acaf8e2",
       "col_upstash": "d2cf6f79",
-      "line_upstash_title": "55e80a5b",
-      "line_upstash_help": "cd19343a"
+      "line_upstash_help": "cd19343a",
+      "upstash_form_title": "9a44f11b",
+      "upstash_plan_help": "b036e662",
+      "field_upstash_plan": "a085ce4d",
+      "payg_plan": "b520358e",
+      "about_cost": "dfabc36e",
+      "upstash_payg": "3990de69",
+      "upstash_estimate": "1197215b",
+      "upstash_passes": "2a12a7df",
+      "upstash_over": "5bdf21cb",
+      "field_upstash_target": "b0022064",
+      "costs_note_payg": "a2c70eb3"
     },
     "tools/user_dashboard": {
       "text_size": "25a5a67c",
