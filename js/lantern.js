@@ -110,7 +110,41 @@ const lookOf = (id, { dark = false, star = false, match = false } = {}) =>
       ? `${id || 'gold'}-black`
       : id || '';
 const brazierSrc = (theme, st, flame = '') =>
-  `/images/lantern/${isFlame(flame) ? `flames/${flame}/` : ''}${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
+  `${isFlame(flame) ? `${flamesBase()}/${flame}/` : '/images/lantern/'}${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
+
+// The coloured braziers come from the picture store outside the site (owner, 2026-12-27), in a
+// folder named after the pictures (picture_flames, _config.yml; _scripts/store_flames.mjs). The
+// site's own copies stand in when there's no store, or once it has failed in this visit. Gold
+// and the scenes' light are always the site's.
+const SITE_FLAMES = '/images/lantern/flames';
+const STORE_SLOW_MS = 8000;
+let storeFailed = false;
+function flamesBase() {
+  const folder = $('ln-app').dataset.lnStoreFlames;
+  const base = folder && !storeFailed ? storeBase() : '';
+  return base ? `${base}/lantern/flames/${folder}` : SITE_FLAMES;
+}
+/** A stored flame picture's copy on the site, or '' for any other picture. */
+const siteCopy = (src) => {
+  const [, rest] = String(src || '').match(/\/lantern\/flames\/[0-9a-f]{10}\/(.+)$/) || [];
+  return rest ? `${SITE_FLAMES}/${rest}` : '';
+};
+/** The store didn't give a picture: the site's copy, and no more asking the store. */
+function fromSite(img) {
+  const src = siteCopy(img.getAttribute('src'));
+  if (!src) return;
+  storeFailed = true;
+  img.src = src;
+}
+/** Fetches a brazier's picture; one the store hasn't begun to send in time is the site's. */
+function loadLayer(img) {
+  const src = (storeFailed && siteCopy(img.dataset.src)) || img.dataset.src;
+  img.src = src;
+  if (!siteCopy(src)) return;
+  setTimeout(() => {
+    if (img.getAttribute('src') === src && !img.naturalWidth) fromSite(img);
+  }, STORE_SLOW_MS);
+}
 // The embers' colours (bright, middle, dying) for each flame
 const EMBERS = {
   '': ['#fde68a', '#fb923c', '#b45309'],
@@ -268,7 +302,7 @@ function tick() {
   frame.dataset.state = now;
   document.querySelectorAll('.ln-layer').forEach((img) => {
     const on = img.dataset.state === now;
-    if (on && !img.getAttribute('src')) img.src = img.dataset.src;
+    if (on && !img.getAttribute('src')) loadLayer(img);
     img.classList.toggle('is-on', on);
   });
   $('ln-state').textContent = t(`state_${now}`);
@@ -1616,7 +1650,7 @@ function drawFlames() {
     match: canMatch && star.match,
   });
   picked.flameLook = look || '';
-  const art = `<img class="ln-pick-art" src="${brazierSrc('classic', 'steady', look)}" alt="" loading="lazy">`;
+  const art = `<img class="ln-pick-art" src="${brazierSrc('classic', 'steady', look)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
   const f = fl.list.find((x) => x.id === id);
   const acts = [];
   const locked = f.unlock && !f.owned; // (not for coins: no button until it is theirs)
@@ -2587,7 +2621,7 @@ function drawTheme() {
     img.dataset.src = src;
     // The picture on show changes in place (the old one stays until the new one is ready);
     // the others are fetched when the beacon first reaches them
-    if (shown && img.classList.contains('is-on')) img.src = src;
+    if (shown && img.classList.contains('is-on')) loadLayer(img);
     else img.removeAttribute('src');
   });
   // The preview stands in the theme's own brazier
@@ -4528,6 +4562,12 @@ function start() {
   $('ln-alerts').addEventListener('click', toggleAlerts);
   $('ln-alert-drops-box').addEventListener('change', toggleDrops);
   $('ln-stoke').addEventListener('click', () => act('stoke'));
+  // (a picture's error doesn't bubble: caught on the way down)
+  $('ln-app').addEventListener(
+    'error',
+    (e) => e.target.tagName === 'IMG' && fromSite(e.target),
+    true,
+  );
   $('ln-brazier').addEventListener('click', () => act('stoke'));
   $('ln-drop').addEventListener('click', () => act('claim'));
   $('ln-signal').addEventListener('click', (e) => {

@@ -15,7 +15,7 @@ strings: [lantern]
   person's XP and album (the cooldown is shared), through /api/dashboard?lantern (api/_lantern_page.js).
   The script: js/lantern.js; the look: _css/portal/77-lantern.css.
 {% endcomment %}
-<div class="content-pane portal-pane-md ln-app" id="ln-app">
+<div class="content-pane portal-pane-md ln-app" id="ln-app" data-ln-store-flames="{{ site.picture_flames | escape }}">
   <p class="status-banner" id="ln-status" role="status" hidden></p>
 
   <div class="ln-gate" id="ln-signed-out" hidden>
@@ -41,10 +41,10 @@ strings: [lantern]
         <button type="button" class="ln-brazier" id="ln-brazier">
           <span class="ln-aura" aria-hidden="true"></span>
           <!-- Each picture is fetched when the beacon first reaches that state (js/lantern.js) -->
-          <img class="ln-layer" data-state="roaring" data-src="/images/lantern/brazier-roaring.webp" alt="" width="330" height="391" decoding="async">
-          <img class="ln-layer" data-state="steady" data-src="/images/lantern/brazier-steady.webp" alt="" width="330" height="391" decoding="async">
-          <img class="ln-layer" data-state="smoldering" data-src="/images/lantern/brazier-smoldering.webp" alt="" width="330" height="391" decoding="async">
-          <img class="ln-layer" data-state="cold" data-src="/images/lantern/brazier-cold.webp" alt="" width="330" height="391" decoding="async">
+          <img class="ln-layer" data-state="roaring" data-src="/images/lantern/brazier-roaring.webp" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
+          <img class="ln-layer" data-state="steady" data-src="/images/lantern/brazier-steady.webp" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
+          <img class="ln-layer" data-state="smoldering" data-src="/images/lantern/brazier-smoldering.webp" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
+          <img class="ln-layer" data-state="cold" data-src="/images/lantern/brazier-cold.webp" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
           <!-- A Steward's preview of a fire shape (js/lantern.js drawShape): over the fire, on their screen -->
           <img class="ln-far" id="ln-far" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
           <canvas class="ln-embers" id="ln-embers" aria-hidden="true"></canvas>
