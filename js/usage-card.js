@@ -1,10 +1,11 @@
 /**
- * js/usage-card.js - the Steward tools page's "Free-plan usage" card (owner, 2026-12-18).
- * What the site counted of its own use against the free plans' monthly limits: Upstash's
- * store commands, Vercel's Active CPU and function calls (api/_usage.js, through
- * /api/dashboard?usage=1, Stewards only), where it's heading by the end of the month, which
- * parts of the site used it, and a form to line the counts up with Upstash's and Vercel's own
- * pages (?usage=calibrate).
+ * js/usage-card.js - the Steward tools page's "Costs" card (owner, 2026-12-27; "Free-plan
+ * usage" from 2026-12-18 until then). What the site's services cost this month and where the
+ * month is heading: Vercel's and Cloudflare's costs and Ably's use, collected once a day
+ * (api/_costs.js), Upstash's commands as the site counts them (api/_usage.js), and links for
+ * Claude and Gemini. Then the last 7 days, which parts of the site used what today, and a form
+ * to line the count up with Upstash's own page (?usage=calibrate). All through
+ * /api/dashboard?usage=1, Stewards only.
  *
  *   UsageCard.mount(el, { ask })   ask(query) -> fetch Response (the page's own helper)
  *
@@ -26,12 +27,11 @@
     'discord',
     'site',
   ];
-  // Each meter: what it counts, which cycle it follows, and how it's written
-  const METERS = [
-    { key: 'commands', cycle: 'upstash', cal: 'commands', show: (n) => num(n) },
-    { key: 'cpuMs', cycle: 'vercel', cal: 'cpu', show: (n) => duration(n) },
-    { key: 'calls', cycle: 'vercel', cal: 'calls', show: (n) => num(n) },
-  ];
+  const COST_PAGES = {
+    claude: 'https://platform.claude.com/spending/cost',
+    gemini: 'https://aistudio.google.com/usage',
+  };
+  const STALE_MS = 3 * DAY_MS; // the daily job skipping a day is normal, three isn't
 
   /** Milliseconds as "2 h 19 min", "4 min 10 s" or "12 s". */
   function duration(ms) {
@@ -44,42 +44,68 @@
   const shortDay = (ms) =>
     new Date(ms).toLocaleDateString(lang(), { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
+  const money = (n) =>
+    new Intl.NumberFormat(lang(), {
+      style: 'currency',
+      currency: 'USD',
+      currencyDisplay: 'narrowSymbol',
+    }).format(n);
+  const dayTime = (ms) =>
+    new Date(ms).toLocaleString(lang(), {
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  const stateOf = (projected, limit) =>
+    projected > limit ? 'over' : projected > 0.8 * limit ? 'watch' : 'ok';
+
   /**
-   * One meter's figures: used this cycle (lined up with the real figure if one was typed in
-   * this cycle), today's, the daily pace, where the cycle ends up, and its state.
+   * Upstash's figures: used this month (lined up with the real figure if one was typed in
+   * this month), where the month ends up at the last days' pace, and its state.
    */
-  function meter(report, m) {
-    const cycle = report.cycles[m.cycle];
+  function meter(report) {
+    const cycle = report.cycles.upstash;
     const inCycle = new Set(cycle.days);
     const days = report.days; // newest first
     const today = days[0]?.day;
     let counted = 0;
-    for (const d of days) if (inCycle.has(d.day)) counted += Number(d[m.key] || 0);
-    const cal = report.cal?.[m.cal];
+    const sites = { live: 0, dev: 0 };
+    for (const d of days) {
+      if (!inCycle.has(d.day)) continue;
+      counted += Number(d.commands || 0);
+      for (const s of ['live', 'dev']) sites[s] += Number(d.sites?.[s]?.commands || 0);
+    }
+    const cal = report.cal?.commands;
     const lined = cal && cal.at >= dayMs(cycle.start);
     const used = lined ? cal.real + Math.max(0, counted - cal.counted) : counted;
     // The pace: the last 7 whole days that were counted, else today so far
     const whole = days.filter((d) => d.day !== today && d.calls > 0).slice(0, 7);
     const now = report.now;
     const sinceMidnight = Math.max(0.05, (now - dayMs(today)) / DAY_MS);
-    const todayN = Number(days[0]?.[m.key] || 0);
     const pace = whole.length
-      ? whole.reduce((s, d) => s + Number(d[m.key] || 0), 0) / whole.length
-      : todayN / sinceMidnight;
+      ? whole.reduce((s, d) => s + Number(d.commands || 0), 0) / whole.length
+      : Number(days[0]?.commands || 0) / sinceMidnight;
     const left = cycle.length - cycle.days.length + (1 - sinceMidnight);
     const projected = used + pace * Math.max(0, left);
-    const limit = report.limits[m.key];
-    const state =
-      used >= limit || projected > limit ? 'over' : projected > 0.8 * limit ? 'watch' : 'ok';
+    const limit = report.limits.commands;
+    const state = used >= limit ? 'over' : stateOf(projected, limit);
     // When it would pass the limit, at this pace
     let passes = null;
     if (state === 'over' && used < limit && pace > 0)
       passes = now + ((limit - used) / pace) * DAY_MS;
-    const sites = { live: 0, dev: 0 };
-    for (const d of days)
-      if (inCycle.has(d.day))
-        for (const s of ['live', 'dev']) sites[s] += Number(d.sites?.[s]?.[m.key] || 0);
-    return { used, counted, todayN, pace, projected, limit, state, passes, lined, cal, sites };
+    return { used, projected, limit, state, passes, lined, cal, sites };
+  }
+
+  /** Where a service's month (api/_costs.js) ends up, at its last 7 whole days' pace. */
+  function projectCost(s) {
+    const last = dayMs(s.through);
+    const first = s.days.length ? dayMs(s.days[0][0]) : last;
+    const span = Math.min(7, Math.max(1, Math.round((last - first) / DAY_MS) + 1));
+    const from = last - (span - 1) * DAY_MS;
+    const recent = s.days.reduce((n, [d, v]) => n + (dayMs(d) >= from ? v : 0), 0);
+    const left = Math.max(0, Math.round((dayMs(s.end) - last) / DAY_MS) - 1);
+    return s.cost + (recent / span) * left;
   }
 
   function mount(el, { ask }) {
@@ -88,28 +114,74 @@
     let note = '';
     let busy = false;
 
-    function bar(f) {
-      const used = Math.min(100, (f.used / f.limit) * 100);
-      const proj = Math.min(100, (f.projected / f.limit) * 100);
-      return `<div class="us-bar" role="img" aria-label="${esc(L('bar_label', { used: Math.round(used), projected: Math.round(proj) }))}">
-          <div class="us-proj us-${f.state}" style="width:${proj.toFixed(1)}%"></div>
-          <div class="us-used us-${f.state}" style="width:${used.toFixed(1)}%"></div>
+    const badge = (state) =>
+      `<span class="us-badge us-${state}">${esc(L(`state_${state}`))}</span>`;
+
+    function bar({ used, projected, limit, state }) {
+      const u = Math.min(100, (used / limit) * 100);
+      const p = Math.min(100, (projected / limit) * 100);
+      return `<div class="us-bar" role="img" aria-label="${esc(L('bar_label', { used: Math.round(u), projected: Math.round(p) }))}">
+          <div class="us-proj us-${state}" style="width:${p.toFixed(1)}%"></div>
+          <div class="us-used us-${state}" style="width:${u.toFixed(1)}%"></div>
         </div>`;
     }
 
-    function meterHtml(m, f) {
-      const show = m.show;
-      const pct = Math.round((f.used / f.limit) * 100);
-      return `<div class="us-meter">
-        <div class="us-row"><span class="us-name">${esc(L(`meter_${m.key}`))}</span><span class="us-badge us-${f.state}">${esc(L(`state_${f.state}`))}</span></div>
-        ${bar(f)}
-        <div class="us-row us-sub">
-          <span>${esc(L('used', { used: show(f.used), limit: show(f.limit), pct }))} · ${esc(L('projected', { n: show(f.projected) }))}</span>
-          <span>${esc(L('today', { n: show(f.todayN) }))} · ${esc(L('pace', { n: show(f.pace) }))}</span>
-        </div>
-        <div class="us-sub">${esc(L('sites', { live: show(f.sites.live), dev: show(f.sites.dev) }))}${f.lined ? ` · ${esc(L('lined_from', { when: shortDay(f.cal.at) }))}` : ''}</div>
-      </div>`;
+    /** One service: its name, what's on the right (a cost, a plan or a link), and the rest. */
+    const row = (name, right, rest) =>
+      `<li><div class="us-row"><span class="us-name">${name}</span>${right}</div>${rest}</li>`;
+    const cost = (text, state) =>
+      `<span class="us-cost">${state ? badge(state) : ''}${esc(text)}</span>`;
+    const sub = (text) => `<div class="us-sub">${esc(text)}</div>`;
+
+    /** Whether a collected service has figures; if not, `missing` is its row. */
+    const has = (s) => Boolean(s && s.at);
+    function missing(name, s) {
+      if (s?.failed) return row(name, '', sub(L('costs_failed')));
+      if (s?.off) return row(name, cost(L('not_connected')), sub(L('not_connected_help')));
+      return row(name, '', sub(L('costs_never')));
     }
+    const old = (s) => (s.failed ? sub(L('costs_old', { when: dayTime(s.at) })) : '');
+
+    function vercelHtml(v) {
+      return row(
+        'Vercel',
+        cost(money(v.total), v.state),
+        `${bar(v)}${sub(L('vercel_used', { used: money(v.used), included: money(v.limit), projected: money(v.projected) }))}${old(v)}`,
+      );
+    }
+
+    function cloudflareHtml(c) {
+      const free = c.projected < 0.005;
+      return row(
+        'Cloudflare',
+        cost(money(c.cost), free ? 'ok' : 'watch'),
+        `${sub(free ? L('cloudflare_none') : L('cloudflare_charged', { projected: money(c.projected) }))}${old(c)}`,
+      );
+    }
+
+    function upstashHtml(f) {
+      const pct = Math.round((f.used / f.limit) * 100);
+      return row(
+        'Upstash',
+        cost(L('free_plan'), f.state),
+        `${bar(f)}${sub(L('upstash_used', { used: num(f.used), limit: num(f.limit), pct, projected: num(f.projected) }))}
+        ${sub(`${L('sites', { live: num(f.sites.live), dev: num(f.sites.dev) })}${f.lined ? ` · ${L('lined_from', { when: shortDay(f.cal.at) })}` : ''}`)}`,
+      );
+    }
+
+    const ablyHtml = (a) =>
+      row(
+        'Ably',
+        cost(L('free_plan')),
+        `${sub(L('ably_used', { messages: num(a.messages), peak: num(a.peak) }))}${old(a)}`,
+      );
+
+    const linkHtml = (name, url, text) =>
+      row(
+        name,
+        `<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(L(text))}</a>`,
+        sub(L('not_collected')),
+      );
 
     function partsHtml(day) {
       const rows = PARTS.filter((p) => day.parts?.[p]).map((p) => {
@@ -135,89 +207,140 @@
         <tbody>${rows.join('')}</tbody></table></div>`;
     }
 
+    /** The last 7 days: each company's cost once it's in, and Upstash's commands. */
     function daysHtml(report) {
+      const costs = report.costs || {};
+      const at = (s, day) => {
+        if (!has(s) || day > s.through) return '–';
+        return money(s.days.find(([d]) => d === day)?.[1] || 0);
+      };
       const rows = report.days
         .slice(0, 7)
         .map(
           (d, i) =>
-            `<tr><th scope="row">${esc(i === 0 ? L('day_today', { day: d.day }) : d.day)}</th><td class="le-n">${esc(num(d.commands))}</td><td class="le-n">${esc(duration(d.cpuMs))}</td><td class="le-n">${esc(num(d.calls))}</td></tr>`,
+            `<tr><th scope="row">${esc(i === 0 ? L('day_today', { day: shortDay(dayMs(d.day)) }) : shortDay(dayMs(d.day)))}</th><td class="le-n">${esc(at(costs.vercel, d.day))}</td><td class="le-n">${esc(at(costs.cloudflare, d.day))}</td><td class="le-n">${esc(num(d.commands))}</td></tr>`,
         );
       return `<div class="sc-scroll le-scroll"><table class="sc-table le-table">
-        <thead><tr><th scope="col">${esc(L('col_day'))}</th><th scope="col" class="le-n">${esc(L('col_commands'))}</th><th scope="col" class="le-n">${esc(L('col_cpu'))}</th><th scope="col" class="le-n">${esc(L('col_calls'))}</th></tr></thead>
+        <thead><tr><th scope="col">${esc(L('col_day'))}</th><th scope="col" class="le-n">${esc(L('col_vercel'))}</th><th scope="col" class="le-n">Cloudflare</th><th scope="col" class="le-n">${esc(L('col_upstash'))}</th></tr></thead>
         <tbody>${rows.join('')}</tbody></table></div>`;
     }
 
     /** How far apart the site's count and the real figure were when last lined up. */
-    function apart(report, which, label) {
-      const c = report.cal?.[which];
+    function apart(report) {
+      const c = report.cal?.commands;
       if (!c || !c.real) return '';
       const diff = ((c.counted - c.real) / c.real) * 100;
       const first = [...report.days].reverse().find((d) => d.calls > 0)?.day;
-      const cycle = report.cycles[which === 'commands' ? 'upstash' : 'vercel'];
-      const late = first && first > cycle.start;
-      return `<li>${esc(
+      const late = first && first > report.cycles.upstash.start;
+      return `<p class="st-small">${esc(
         L(late ? 'apart_late' : 'apart', {
-          what: L(label),
+          what: L('meter_commands'),
           when: shortDay(c.at),
           pct: Math.abs(diff).toFixed(1),
           dir: L(diff < 0 ? 'fewer' : 'more'),
           since: first ? shortDay(dayMs(first)) : '',
         }),
-      )}</li>`;
+      )}</p>`;
+    }
+
+    /** The month's total, when Vercel's is in; a company not in it is named. */
+    function totalHtml(v, c) {
+      if (!v) return '';
+      const out = [...(c ? [] : ['Cloudflare']), 'Claude', 'Gemini'];
+      const list = new Intl.ListFormat(lang(), { type: 'conjunction' }).format(out);
+      const now = v.total + (c?.cost || 0);
+      const end = v.totalEnd + (c?.projected || 0);
+      return `<div class="us-total">
+          <div><span>${esc(L('month_so_far'))}</span><strong>${esc(money(now))}</strong></div>
+          <div><span>${esc(L('month_expected'))}</span><strong>${esc(money(end))}</strong></div>
+        </div>
+        <p class="st-small">${esc(L('costs_note', { list }))}</p>`;
     }
 
     function render() {
-      const head = `<h3>${ic('bar_chart')}${esc(L('title'))}</h3>`;
+      const head = `<h3>${ic('coins')}${esc(L('costs_title'))}</h3>`;
       if (!data) {
         el.innerHTML = `${head}<p class="st-small">${esc(error || L('loading'))}</p>`;
         return;
       }
-      const f = Object.fromEntries(METERS.map((m) => [m.key, meter(data, m)]));
-      const flags = METERS.filter((m) => f[m.key].state === 'over').map((m) => {
-        const x = f[m.key];
-        return `<div class="us-flag">${esc(
-          x.passes
+      // A redraw keeps the sections open that were
+      const open = new Set([...el.querySelectorAll('details[open]')].map((d) => d.dataset.part));
+      if (!el.querySelector('details')) open.add('days');
+      const more = (part, title, html) =>
+        `<details class="us-more" data-part="${part}"${open.has(part) ? ' open' : ''}><summary>${esc(title)}</summary>${html}</details>`;
+
+      const costs = data.costs || {};
+      const f = meter(data);
+      let v = null;
+      if (has(costs.vercel)) {
+        const { fee, included } = data.plan;
+        const used = costs.vercel.cost;
+        const projected = projectCost(costs.vercel);
+        v = {
+          ...costs.vercel,
+          used,
+          projected,
+          limit: included,
+          state: stateOf(projected, included),
+          total: fee + Math.max(0, used - included),
+          totalEnd: fee + Math.max(0, projected - included),
+        };
+      }
+      const c = has(costs.cloudflare)
+        ? { ...costs.cloudflare, projected: projectCost(costs.cloudflare) }
+        : null;
+
+      const flags = [];
+      if (costs.at && data.now - costs.at > STALE_MS)
+        flags.push(L('costs_stale', { when: dayTime(costs.at) }));
+      if (v?.state === 'over')
+        flags.push(L('vercel_over', { n: money(v.projected), included: money(v.limit) }));
+      if (f.state === 'over')
+        flags.push(
+          f.passes
             ? L('flag_passes', {
-                what: L(`meter_${m.key}`),
-                n: m.show(x.projected),
-                when: shortDay(x.passes),
+                what: L('meter_commands'),
+                n: num(f.projected),
+                when: shortDay(f.passes),
               })
-            : L('flag_over', { what: L(`meter_${m.key}`), n: m.show(x.used) }),
-        )}</div>`;
-      });
+            : L('flag_over', { what: L('meter_commands'), n: num(f.used) }),
+        );
       const cal = data.cal || {};
-      const today = data.days[0];
       el.innerHTML = `${head}
-        <p class="st-small">${esc(L('help'))}</p>
-        <div class="sc-tools">
-          <button type="button" class="btn btn-secondary sc-filter us-reload"${busy ? ' disabled' : ''}>${ic('refresh')}${esc(L('reload'))}</button>
-        </div>
-        ${flags.join('')}
-        ${METERS.map((m) => meterHtml(m, f[m.key])).join('')}
-        <p class="st-small">${esc(L('not_counted'))}</p>
-        <h4 class="le-h">${esc(L('parts_title'))}</h4>
-        ${partsHtml(today)}
-        <p class="st-small">${esc(L('parts_note'))}</p>
-        <h4 class="le-h">${esc(L('days_title'))}</h4>
-        ${daysHtml(data)}
-        <h4 class="le-h">${esc(L('line_title'))}</h4>
-        <p class="st-small">${esc(L('line_help'))}</p>
+        <p class="st-small">${esc(costs.at ? L('costs_updated', { when: dayTime(costs.at) }) : L('costs_never'))}</p>
+        ${totalHtml(v, c)}
+        ${flags.map((text) => `<div class="us-flag">${esc(text)}</div>`).join('')}
+        <ul class="us-list">
+          ${v ? vercelHtml(v) : missing('Vercel', costs.vercel)}
+          ${c ? cloudflareHtml(c) : missing('Cloudflare', costs.cloudflare)}
+          ${upstashHtml(f)}
+          ${has(costs.ably) ? ablyHtml(costs.ably) : missing('Ably', costs.ably)}
+          ${linkHtml('Claude', COST_PAGES.claude, 'open_cost')}
+          ${linkHtml('Gemini', COST_PAGES.gemini, 'open_usage')}
+        </ul>
+        ${more('days', L('days_title'), daysHtml(data))}
+        ${more('parts', L('parts_title'), `${partsHtml(data.days[0])}<p class="st-small">${esc(L('parts_cpu_note'))}</p>`)}
+        ${more(
+          'line',
+          L('line_upstash_title'),
+          `<p class="st-small">${esc(L('line_upstash_help'))}</p>
         <form class="us-form">
-          <label>${esc(L('field_commands'))}<input name="commands" inputmode="numeric" autocomplete="off" placeholder="${esc(num(f.commands.used))}"></label>
-          <label>${esc(L('field_cpu'))}<input name="cpuMin" inputmode="decimal" autocomplete="off" placeholder="${esc(Math.round(f.cpuMs.used / 60000))}"></label>
-          <label>${esc(L('field_calls'))}<input name="calls" inputmode="numeric" autocomplete="off" placeholder="${esc(num(f.calls.used))}"></label>
+          <label>${esc(L('field_commands'))}<input name="commands" inputmode="numeric" autocomplete="off" placeholder="${esc(num(f.used))}"></label>
           <label>${esc(L('field_upstash_day'))}<input name="upstashDay" inputmode="numeric" autocomplete="off" placeholder="${esc(cal.upstashDay || 1)}"></label>
-          <label>${esc(L('field_vercel_day'))}<input name="vercelDay" inputmode="numeric" autocomplete="off" placeholder="${esc(cal.vercelDay || 1)}"></label>
           <button type="submit" class="btn btn-secondary"${busy ? ' disabled' : ''}>${esc(L('save'))}</button>
         </form>
+        ${apart(data)}`,
+        )}
         ${note ? `<p class="st-small" role="status">${esc(note)}</p>` : ''}
-        <ul class="st-small us-apart">${apart(data, 'commands', 'meter_commands')}${apart(data, 'cpu', 'meter_cpuMs')}${apart(data, 'calls', 'meter_calls')}</ul>`;
+        <div class="sc-tools">
+          <button type="button" class="btn btn-secondary sc-filter us-reload"${busy ? ' disabled' : ''}>${ic('refresh')}${esc(L('reload'))}</button>
+        </div>`;
       el.querySelector('.us-reload').addEventListener('click', load);
       el.querySelector('.us-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const q = new URLSearchParams({ usage: 'calibrate' });
-        for (const [k, v] of new FormData(e.target))
-          if (String(v).trim()) q.set(k, String(v).trim());
+        for (const [k, val] of new FormData(e.target))
+          if (String(val).trim()) q.set(k, String(val).trim());
         if ([...q.keys()].length > 1) load(q.toString(), L('saved'));
       });
     }

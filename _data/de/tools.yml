@@ -2193,30 +2193,20 @@ lantern_engage:
   col_players: Spieler
   note: 'Die Spielerzahlen sind Schätzungen: Es werden keine IDs oder Namen gespeichert, nur Anzahlen. Ein Spieler, der zwei Orte nutzt, zählt einmal bei „Spieler“ und einmal an jedem Ort. Automatische Seitenprüfungen werden nicht gezählt, nur Spieleraktivitäten; da Album und Shop auf der Seite immer sichtbar sind, werden sie nur in Discord gezählt.'
 usage_card:
-  title: Nutzung des Gratis-Plans
   loading: Lädt…
   failed: 'Die Nutzungszahlen konnten nicht geladen werden: {error}'
-  help: 'Die Seite zählt ihre eigene Nutzung der Gratis-Pläne: Upstash-Store-Befehle sowie Vercel Active CPU und Funktionsaufrufe. Die Live-Seite und die Test-Seite teilen sich beides, daher wird beides gezählt. Jeder Server speichert seine Zählungen alle paar Minuten, daher laufen die Zahlen ein wenig hinterher und sind leicht zu niedrig; die Seiten von Upstash und Vercel selbst sind maßgebend.'
   reload: Aktualisieren
   meter_commands: Upstash-Store-Befehle
-  meter_cpuMs: Vercel Active CPU
-  meter_calls: Vercel-Funktionsaufrufe
   state_ok: OK
   state_watch: Beobachten
   state_over: Zum Monatsende überschritten
   bar_label: "{used}% genutzt, {projected}% bis zum Monatsende"
-  used: "{used} von {limit} ({pct}%)"
-  projected: prognostiziert {n}
-  today: Heute {n}
-  pace: ca. {n} pro Tag
   sites: Live {live} · Test-Seite {dev}
   lined_from: abgeglichen mit dem echten Wert am {when}
   flag_passes: "{what}: bei diesem Tempo endet der Monat bei ca. {n}, Überschreitung des Gratis-Limits um den {when}."
   flag_over: "{what}: {n} genutzt, Gratis-Limit überschritten."
-  not_counted: 'Nicht hier gezählt: Vercels Funktionsspeicher, Datentransfer und CDN-Anfragen (nur Vercel kann diese sehen).'
   parts_title: Wohin die heutige Nutzung floss
   outside_cpu: 'Außerhalb der Aufrufe: {starts} starten {n} Server (ca. {each} jeweils) · {after} nach dem Antworten (Bilder, Live-Updates, Speichern) und zwischen Aufrufen.'
-  parts_note: Die CPU eines Teils wird pro Aufruf gemessen, daher können gleichzeitig laufende Aufrufe einen Teil davon doppelt zählen; das Messgerät oben zählt die CPU jedes Servers einmal.
   nothing_yet: Heute wurde noch nichts gezählt.
   col_part: Teil der Seite
   col_commands: Store-Befehle
@@ -2235,13 +2225,8 @@ usage_card:
   hours: "{h} Std. {m} Min."
   minutes: "{m} Min. {s} Sek."
   seconds: "{s} Sek."
-  line_title: Mit den echten Werten abgleichen
-  line_help: Gib ein, was Upstash und Vercel jetzt anzeigen (einer von beiden reicht; leere Felder behalten den letzten Wert). Die Karte addiert dann ihre eigenen Zählungen von dort an und gibt an, wie weit sie voneinander abwichen. Wenn der Monat eines Plans nicht am 1. beginnt, gib den Starttag an.
   field_commands: Upstash-Befehle diesen Monat
-  field_cpu: Vercel Active CPU (Minuten)
-  field_calls: Vercel-Funktionsaufrufe
   field_upstash_day: Upstash-Monat beginnt an Tag
-  field_vercel_day: Vercel-Monat beginnt an Tag
   save: Speichern
   saved: Gespeichert.
   fewer: weniger

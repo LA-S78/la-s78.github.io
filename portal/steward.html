@@ -104,7 +104,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
     </div>
     <div class="st-panel" role="tabpanel" id="st-panel-site" aria-labelledby="st-tab-site" hidden>
       <div class="st-grid">
-      <!-- The site's own use of the free plans: Upstash commands, Vercel CPU and calls (js/usage-card.js) -->
+      <!-- What the site's services cost this month (js/usage-card.js) -->
       <section class="st-card st-stickers" id="st-plan-usage"></section>
       <!-- Keys and secrets for Vercel, made in the browser (js/key-maker.js) -->
       <section class="st-card st-stickers" id="st-key-maker"></section>
@@ -804,7 +804,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       if (!engage) engage = window.LanternEngage.mount($('st-engage'), { ask });
       // And the key maker (nothing from the server)
       if (!keyMaker) keyMaker = window.KeyMaker.mount($('st-key-maker'));
-      // And the free-plan usage card
+      // And the costs card
       if (!planUsage) planUsage = window.UsageCard.mount($('st-plan-usage'), { ask });
       // The migration tool loads its own data (its rows can be long)
       if (!migration) {
