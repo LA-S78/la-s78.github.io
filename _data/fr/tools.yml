@@ -2201,24 +2201,24 @@ usage_card:
   state_watch: Surveillance
   state_over: Dépassement prévu à la fin du mois
   bar_label: "{used}% utilisé, {projected}% d'ici la fin du mois"
-  sites: En ligne {live} · site de test {dev}
+  sites: En direct {live} · site de test {dev}
   lined_from: aligné avec le chiffre réel le {when}
-  flag_passes: "{what} : à ce rythme, le mois se terminera à environ {n}, dépassant la limite gratuite vers le {when}."
-  flag_over: "{what} : {n} utilisé, dépassement de la limite gratuite."
-  parts_title: Répartition de l'utilisation d'aujourd'hui
-  outside_cpu: 'En dehors des appels : {starts} démarrage de {n} serveurs (environ {each} chacun) · {after} après réponse (images, mises à jour en direct, sauvegarde) et entre les appels.'
-  nothing_yet: Rien de comptabilisé pour aujourd'hui.
+  flag_passes: "{what} : à ce rythme, le mois se termine à environ {n}, dépassant la limite gratuite vers {when}."
+  flag_over: "{what} : {n} utilisé, dépasse la limite gratuite."
+  parts_title: Répartition de l'utilisation aujourd'hui
+  outside_cpu: 'Hors appels : {starts} lançant {n} serveurs (environ {each} chacun) · {after} après réponse (images, mises à jour en direct, sauvegarde) et entre les appels.'
+  nothing_yet: Rien n'a encore été comptabilisé aujourd'hui.
   col_part: Partie du site
   col_commands: Commandes de stockage
   col_cpu: CPU
   col_calls: Appels
   part_lantern-discord: Lantern dans Discord (boutons, albums, profils, rounds)
   part_lantern-page: Page Lantern (site web et Activité)
-  part_check: Vérification toutes les 5 minutes (rappels, message Lantern, tâches quotidiennes)
-  part_lantern-check: Vérification Lantern d'1 minute (la couleur du message Discord)
+  part_check: Vérification 5 minutes (rappels, message Lantern, tâches quotidiennes)
+  part_lantern-check: Vérification Lantern 1 minute (couleur du message Discord)
   part_board: Tableau de planification et carte
   part_discord: Autres commandes et boutons Discord
-  part_site: Tout le reste (pages, outils d'Intendant, connexion)
+  part_site: Tout le reste (pages, outils Steward, connexion)
   days_title: 7 derniers jours
   col_day: Jour (UTC)
   day_today: "{day} (jusqu'à présent)"
@@ -2231,8 +2231,34 @@ usage_card:
   saved: Enregistré.
   fewer: moins
   more: plus
-  apart: "{what}, aligné le {when} : le site avait compté {pct}% de {dir} que le chiffre réel."
-  apart_late: "{what}, aligné le {when} : le site avait compté {pct}% de {dir} que le chiffre réel (le comptage n'ayant commencé que le {since}, cela inclut ce qui s'est passé avant)."
+  apart: "{what}, aligné le {when} : le site a compté {pct}% de {dir} que le chiffre réel."
+  apart_late: "{what}, aligné le {when} : le site a compté {pct}% de {dir} que le chiffre réel (le comptage n'a commencé que le {since}, donc cela inclut ce qui s'est passé avant)."
+  costs_title: Coûts
+  costs_updated: Mis à jour le {when}. Les coûts sont collectés une fois par jour, ils ont donc environ un jour de retard.
+  costs_never: Les chiffres quotidiens ne sont pas encore arrivés.
+  costs_failed: La collecte a échoué. La tâche "Collect costs" sur GitHub en indique la raison.
+  costs_old: La dernière tentative a échoué, ces chiffres datent donc du {when}.
+  costs_stale: Rien n'est arrivé depuis le {when}. Vérifiez la tâche "Collect costs" sur GitHub.
+  month_so_far: Ce mois-ci jusqu'à présent
+  month_expected: Attendu à la fin du mois
+  costs_note: 'En dollars américains, avant taxes. Non inclus dans ce total : {list}.'
+  not_connected: Pas encore connecté
+  not_connected_help: Sa clé n'a pas été ajoutée sur GitHub.
+  free_plan: Forfait gratuit
+  vercel_used: "{used} utilisé sur les {included} inclus · {projected} attendu à la fin du mois"
+  vercel_over: 'Vercel : à ce rythme, l''utilisation du mois s''élève à environ {n}. Ce qui dépasse les {included} inclus est facturé en supplément.'
+  cloudflare_none: Aucun frais ce mois-ci
+  cloudflare_charged: "{projected} attendu à la fin du mois"
+  upstash_used: "{used} sur {limit} commandes ({pct}%) · {projected} attendu à la fin du mois · comptabilisé par le site"
+  ably_used: "{messages} messages ce mois-ci · connexions simultanées maximales : {peak}"
+  open_cost: Ouvrir la page des coûts
+  open_usage: Ouvrir la page d'utilisation
+  not_collected: Non collecté automatiquement
+  parts_cpu_note: Le CPU d'une partie est mesuré par appel, les appels s'exécutant simultanément peuvent donc compter une partie de celui-ci deux fois.
+  col_vercel: Utilisation Vercel
+  col_upstash: Commandes Upstash
+  line_upstash_title: Aligner Upstash avec son chiffre réel
+  line_upstash_help: Saisissez ce qu'Upstash affiche actuellement. La carte ajoute ensuite son propre compte à partir de là et indique l'écart. Si le mois d'Upstash ne commence pas le 1er, indiquez son jour de début.
 board_pings:
   title: Notifications du tableau de planification
   loading: Chargement...

@@ -2194,28 +2194,28 @@ lantern_engage:
   note: 'Los conteos de jugadores son estimaciones de cuántas personas distintas jugaron: no se guardan identificaciones ni nombres, solo conteos. Un jugador que usa dos lugares cuenta una vez en "Jugadores" y una vez en cada lugar. Las verificaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda en la página siempre están en pantalla, por lo que solo se cuentan en Discord.'
 usage_card:
   loading: Cargando…
-  failed: 'No se pudieron cargar las cifras de uso: {error}'
+  failed: 'Las cifras de uso no se pudieron cargar: {error}'
   reload: Actualizar
-  meter_commands: Comandos de almacenamiento de Upstash
+  meter_commands: Comandos de almacenamiento Upstash
   state_ok: OK
-  state_watch: Vigilancia
+  state_watch: Vigilado
   state_over: Excedido a fin de mes
-  bar_label: "{used}% usado, {projected}% al final del mes"
+  bar_label: "{used}% utilizado, {projected}% a finales de mes"
   sites: En vivo {live} · sitio de prueba {dev}
   lined_from: alineado con la cifra real el {when}
-  flag_passes: "{what}: a este ritmo, el mes termina en cerca de {n}, superando el límite gratuito alrededor del {when}."
-  flag_over: "{what}: {n} usado, superando el límite gratuito."
-  parts_title: Distribución del uso de hoy
-  outside_cpu: 'Fuera de las llamadas: {starts} iniciando {n} servidores (aprox. {each} cada uno) · {after} después de responder (imágenes, actualizaciones en vivo, guardado) y entre llamadas.'
-  nothing_yet: Nada contado hoy todavía.
+  flag_passes: "{what}: a este ritmo el mes termina con unos {n}, superando el límite gratuito alrededor de {when}."
+  flag_over: "{what}: {n} utilizado, superando el límite gratuito."
+  parts_title: A dónde fue el uso de hoy
+  outside_cpu: 'Fuera de las llamadas: {starts} iniciando {n} servidores (alrededor de {each} cada uno) · {after} después de responder (imágenes, actualizaciones en vivo, guardado) y entre llamadas.'
+  nothing_yet: Nada contabilizado hoy todavía.
   col_part: Parte del sitio
   col_commands: Comandos de almacenamiento
   col_cpu: CPU
   col_calls: Llamadas
-  part_lantern-discord: Linterna en Discord (botones, álbumes, perfiles, rondas)
-  part_lantern-page: Página de Linterna (sitio web y Actividad)
-  part_check: Verificación de 5 minutos (recordatorios, mensaje de Linterna, tareas diarias)
-  part_lantern-check: Verificación de 1 minuto de Linterna (el color del mensaje de Discord)
+  part_lantern-discord: Lantern en Discord (botones, álbumes, perfiles, rondas)
+  part_lantern-page: Página de Lantern (sitio web y Actividad)
+  part_check: Verificación de 5 minutos (recordatorios, mensaje de Lantern, tareas diarias)
+  part_lantern-check: Verificación de 1 minuto de Lantern (el color del mensaje de Discord)
   part_board: Tablero de planificación y mapa
   part_discord: Otros comandos y botones de Discord
   part_site: Todo lo demás (páginas, herramientas de Steward, inicio de sesión)
@@ -2231,8 +2231,34 @@ usage_card:
   saved: Guardado.
   fewer: menos
   more: más
-  apart: "{what}, alineado el {when}: el sitio había contado un {pct}% {dir} que la cifra real."
-  apart_late: "{what}, alineado el {when}: el sitio había contado un {pct}% {dir} que la cifra real (solo comenzó a contar el {since}, así que esto incluye lo anterior)."
+  apart: "{what}, alineado el {when}: el sitio había contabilizado un {pct}% {dir} que la cifra real."
+  apart_late: "{what}, alineado el {when}: el sitio había contabilizado un {pct}% {dir} que la cifra real (solo comenzó a contar el {since}, por lo que esto incluye lo anterior)."
+  costs_title: Costos
+  costs_updated: Actualizado el {when}. Los costos se recopilan una vez al día, por lo que tienen un retraso de aproximadamente un día.
+  costs_never: Las cifras diarias aún no han llegado.
+  costs_failed: No se pudo recopilar. El trabajo "Collect costs" en GitHub indica el motivo.
+  costs_old: El último intento falló, por lo que estas cifras son del {when}.
+  costs_stale: No ha llegado nada desde el {when}. Verifica el trabajo "Collect costs" en GitHub.
+  month_so_far: Este mes hasta ahora
+  month_expected: Esperado a fin de mes
+  costs_note: 'En dólares estadounidenses, antes de impuestos. No incluido en este total: {list}.'
+  not_connected: Aún no conectado
+  not_connected_help: Su clave aún no se ha añadido en GitHub.
+  free_plan: Plan gratuito
+  vercel_used: Usado {used} de los {included} incluidos · esperado {projected} a fin de mes
+  vercel_over: 'Vercel: a este ritmo el uso del mes asciende a unos {n}. Lo que supere los {included} incluidos se cobra aparte.'
+  cloudflare_none: Nada cobrado este mes
+  cloudflare_charged: Esperado {projected} a fin de mes
+  upstash_used: "{used} de {limit} comandos ({pct}%) · esperado {projected} a fin de mes · contado por el sitio"
+  ably_used: "{messages} mensajes este mes · máximo de conexiones simultáneas: {peak}"
+  open_cost: Abrir página de costos
+  open_usage: Abrir página de uso
+  not_collected: No recopilado automáticamente
+  parts_cpu_note: La CPU de una parte se mide por llamada, por lo que las llamadas que se ejecutan al mismo tiempo pueden contar parte dos veces.
+  col_vercel: Uso de Vercel
+  col_upstash: Comandos de Upstash
+  line_upstash_title: Alinear Upstash con su cifra real
+  line_upstash_help: Escribe lo que muestra Upstash ahora. La tarjeta sumará su propio conteo a partir de ahí e indicará qué tan alejados estaban. Si el mes de Upstash no comienza el día 1, indica su día de inicio.
 board_pings:
   title: Notificaciones del tablero de planificación
   loading: Cargando…
