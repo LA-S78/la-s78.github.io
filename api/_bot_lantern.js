@@ -59,6 +59,7 @@ import {
   settleEvents,
   shield,
   skipCaravan,
+  wish,
   torch,
   chest,
   chestLeft,
@@ -386,6 +387,7 @@ function eventArt(ev) {
   if (!ev) return null;
   if (ev.kind === 'gale') return ev.on ? 'gale' : null;
   if (ev.kind === 'damp') return ev.on ? 'damp' : null;
+  if (ev.kind === 'star') return ev.on ? 'star' : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
@@ -450,6 +452,12 @@ function eventText(ev) {
     return ev.result === 'solved'
       ? say('bot_lantern.damp_dried', { names: ev.names.map(plain).join(', ') })
       : say('bot_lantern.damp_passed');
+  }
+  if (ev.kind === 'star') {
+    if (ev.on) return say('bot_lantern.star_on', { have: ev.have, when: ts(ev.until) });
+    return ev.have
+      ? say('bot_lantern.star_faded', { have: ev.have })
+      : say('bot_lantern.star_missed');
   }
   if (ev.kind === 'chest') {
     if (ev.on) {
@@ -616,6 +624,20 @@ function eventRow(ev) {
           custom_id: 'lantern:kindling',
           emoji: { name: '🔥' },
           label: say('bot_lantern.kindling_btn', { cost: KINDLING_COST }),
+        },
+      ],
+    };
+  }
+  if (ev.kind === 'star') {
+    return {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 1,
+          custom_id: 'lantern:wish',
+          emoji: { name: '🌠' },
+          label: say('bot_lantern.star_btn'),
         },
       ],
     };
@@ -1348,7 +1370,17 @@ async function doStoke(ctx, { uid, name, site }) {
  * caravan away): a private
  * answer (api/_lantern_notice.js), and the message redrawn when it counted.
  */
-const HELP = { shield, search, dry, kindling, chip: chipIn, skip: skipCaravan, torch, chest };
+const HELP = {
+  shield,
+  search,
+  dry,
+  kindling,
+  chip: chipIn,
+  skip: skipCaravan,
+  torch,
+  chest,
+  wish,
+};
 const HELPED = [
   'shielded',
   'calmed',
@@ -1361,6 +1393,7 @@ const HELPED = [
   'lit',
   'wrong',
   'opened',
+  'wished',
 ];
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];
