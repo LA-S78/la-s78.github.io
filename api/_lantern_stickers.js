@@ -312,4 +312,5 @@ export const STICKERS = [
   { id: 'moose', name: 'Moose', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'samanthathesouplady', name: 'Samantha the Soup Lady', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'dennytheimaginarydestroy', name: 'Denny the Imaginary Destroyer', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'farmerfrancis', name: 'Farmer Francis', fire: true, rarity: 'epic', image: true, tool: true },
 ];
