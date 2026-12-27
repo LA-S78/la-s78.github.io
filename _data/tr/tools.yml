@@ -2367,7 +2367,7 @@ lantern:
   sign_in: Discord ile giriş yap
   wlo_only: Keep the Lantern Lit, WLO'nun oyunudur. Oynamak için WLO üyesi olarak giriş yapın.
   loading: Fener yakılıyor...
-  load_failed: Fener'e ulaşılamadı. Kısa süre içinde tekrar deneniyor.
+  load_failed: Fenere ulaşılamadı. Kısa süre içinde tekrar deneniyor.
   state_roaring: Gürleyen alev
   state_steady: Sabit alev
   state_smoldering: Közlenen ateş
@@ -2415,7 +2415,7 @@ lantern:
   theme_courtyard: Avlu
   theme_christmas: Noel
   theme_newyear: Yeni Yıl
-  theme_steward_note: 'Yöneticiler: sayfayı ve herkes için Discord mesajını değiştirir.'
+  theme_steward_note: 'Yöneticiler: sayfayı ve Discord mesajını herkes için değiştirir.'
   theme_saved: 'Tema ayarlandı: {theme}.'
   sort_type: Rütbeye göre
   sort_rarity: Nadirlik derecesine göre
@@ -2443,7 +2443,7 @@ lantern:
   board_about_stickers: Alınan çıkartmalar ve kıvılcım turlarında yakalanan Parlak olanlar.
   board_about_shiny: Alınan veya kıvılcım turlarında yakalanan Parlak çıkartmalar.
   board_about_stokes: Körüklemeler ve yeniden yakmalar.
-  board_about_stolen: Başka biri bir dakika içinde Al'a bastığında alınan çıkartmalar.
+  board_about_stolen: Alındıktan sonraki bir dakika içinde başka birinin de Al'a bastığı çıkartmalar.
   board_utc: Günler, haftalar (Pazartesi'den itibaren) ve aylar UTC'ye göre takip edilir.
   page_rarity: Sayfa {n} · {rarities}
   guests_title: "[{tag}] Misafir çıkartmaları"
@@ -2508,7 +2508,7 @@ lantern:
   inspect_have_other: "{n} kopyanız var"
   rank_r5: İttifak lideri (R5)
   store_try: Fırtına resmini dene
-  store_note: Sadece Yöneticiler için. Yeni resim mağazasından bir fırtına resmini sadece kendi ekranınızda gösterir.
+  store_note: Sadece Yöneticiler için. Yeni resim deposundan bir fırtına resmini sadece kendi ekranınızda gösterir.
   store_ok: Fırtına resmi {n} saniyede yüklendi.
   store_bad: Fırtına resmi yüklenemedi, bu yüzden normal ateş kalmaya devam ediyor.
   test_title: Test paneli
@@ -2518,7 +2518,7 @@ lantern:
   test_end_cooldown: Bekleme süresini bitir
   test_rarity: Nadirlikleri şimdi hesapla
   test_rarity_done: Nadirlikler {n} oyuncunun gücünden hesaplandı.
-  test_rarity_none: 'Takipçi yanıt vermedi: nadirlikler değişmedi.'
+  test_rarity_none: 'Tracker yanıt vermedi: nadirlikler değişmedi.'
   test_rarity_unlinked: 'Oyunda henüz bulunamadı (adı değişmiş veya bu ittifaklarda değil?): {names}'
   notice_close: Kapat
   info_toggle: Bilgi
@@ -2559,7 +2559,7 @@ lantern:
   rescue_title: Bir kurtarma kervanı!
   rescue_text: Ateş {level} seviyesinde söndü. Fıçısı (+{oil}%) birlikte ödenmek üzere {need} jeton karşılığında ateşi o seviyede geri getiriyor (şimdiye kadar {have}/{need}). {when} ayrılacak; ödenmezse, seviye kaybedilir ve herkesin jetonları geri gelir.
   rescue_skip_btn: Gönder
-  rescue_bought: 'Kurtarma kervanının fıçısı içeri girdi: ateş {names} tarafından ödenerek {level} seviyesine geri döndü. Bir seviye kazanmadan tekrar sönerse, bir sonraki kurtarma daha maliyetli olur.'
+  rescue_bought: 'Kurtarma kervanının fıçısı ateşe eklendi: ateş {level}. seviyeye döndü, ödeyen: {names}. Bir seviye kazanmadan tekrar sönerse, bir sonraki kurtarma daha maliyetli olur.'
   rescue_left: 'Kurtarma kervanı ödenmeden ayrıldı: ateşin seviyesi kaybedildi ve jetonlar geri döndü.'
   rescue_sent: 'Kurtarma kervanı gönderildi: ateşin seviyesi kaybedildi ve jetonlar geri döndü.'
   caravan_sent: 'Kervan gönderildi: jetonlar geri döndü.'
@@ -2613,7 +2613,7 @@ lantern:
   feed_chip: "{name} katkıda bulundu"
   feed_bought: "{name} kervana ödeme yaptı"
   caravan_btn: "{n} katkıda bulun"
-  caravan_bought: "{names} tarafından ödenen kervanın fıçısı içeri girdi (+{oil}%)."
+  caravan_bought: "{names} tarafından ödenen kervan fıçısı ateşe eklendi (+{oil}%)."
   caravan_left_xp: 'Kervan ödenmeden ayrıldı: jetonlar ve katkı için verilen XP geri alındı.'
   caravan_left_none: 'Kervan yoluna devam etti: kimse fıçısını satın almadı.'
   damp_title: Nemli odun!
@@ -2649,8 +2649,8 @@ lantern:
   round_lantern_4: Mavi fener
   round_started: 'Bir kıvılcım turu başladı: fenerlere ulaştıklarında kıvılcımları yakalayın!'
   round_caught: Yakalandı! +{xp} XP, +{coins} jeton.
-  round_shiny: "🌟 Küller arasında parlak bir çıkartma buldunuz: {name} ({rarity}, +{xp} XP)!"
-  round_shiny_other: "🌟 {name} küller arasında Parlak bir çıkartma buldu: {sticker} ({rarity})."
+  round_shiny: "🌟 Közler arasında parlak bir çıkartma buldunuz: {name} ({rarity}, +{xp} XP)!"
+  round_shiny_other: "🌟 {name} közler arasında Parlak bir çıkartma buldu: {sticker} ({rarity})."
   round_taken: Biri daha hızlıydı.
   round_none: 'Orada kıvılcım yok: bir an bekleyin.'
   round_over_none: Kıvılcımlar söndü. Bu sefer bir tane yakalayamadınız.
@@ -2669,7 +2669,7 @@ lantern:
   hearth_bellows: Körükler
   hearth_reserve: Yağ Rezervi
   hearth_lucky: Şanslı Közler
-  hearth_effect_bellows: Her körüklemenin {n}% şansla parlayıp iki kat yağ verme ihtimali vardır.
+  hearth_effect_bellows: 'Her körüklemenin %{n} ihtimalle parlama şansı var: iki kat yağ.'
   hearth_effect_reserve: Yağ {n}% daha yavaş yanar.
   hearth_effect_lucky: Düşen bir çıkartmanın Parlak olma şansı {n}% daha yüksektir.
   hearth_from_one: "(1. seviyeden itibaren)"
@@ -2744,7 +2744,7 @@ lantern:
   ember_match_now_off: Köz stiliniz bir sonraki körüklemenizden itibaren kendi renklerini koruyacak.
   flames_title: Alev renkleri
   flame_steward_note: 'Şimdilik sadece Yöneticiler için: yapım aşamasında.'
-  flames_note: 'Kendi renginizle körükleyin: fener burada ve Discord''daki oyun resminde o renkte yanar. Satın alınan renkler kalıcıdır.'
+  flames_note: 'Kendi renginizle körükleyin: fener burada ve Discord''daki oyun resminde biri tekrar körükleyene kadar o renkte yanar. Satın alınan renkler kalıcıdır.'
   char_title: Karakteriniz
   char_note2: Körükledikten veya bir çıkartma aldıktan sonra ateş başında sizin yerinize kimin duracağı. Değiştirmek ücretsiz.
   char_animals: Hayvanlar
@@ -2772,7 +2772,7 @@ lantern:
   flame_starfire: Yıldız Ateşi
   flame_white: Beyaz
   flame_black: Siyah
-  flame_gold_note: Fenerin kendisi
+  flame_gold_note: Fenerin kendi rengi
   flame_dark_note: Körüklediğiniz rengin üzerinde yanar
   flame_dark_on: Aç
   flame_dark_off: Kapat
@@ -2812,7 +2812,7 @@ lantern:
   reroll_lone: Bugün bu nadirlikte başka çıkartma yok, bu yüzden yeniden çevrilemez.
   reroll_btn: Bir kopya çevir · {cost}
   reroll_shiny_btn: Parlak olanı çevir · {cost}
-  rerolled: Bir {old} karşılığında {name} ({rarity}) ile takas ettiniz! +{xp} XP.
+  rerolled: "{old} verip {name} ({rarity}) aldınız! +{xp} XP."
   reroll_was_dupe: 'Buna zaten sahiptiniz: kopya olarak sayılır.'
   reroll_gone: Artık yedek {name} kopyanız yok.
   reroll_new: Yeni
@@ -2829,16 +2829,16 @@ lantern:
   burned: "{coins} jeton için bir {name} yaktınız."
   merge_btn: Birleştir {need} → {up}
   merge_shiny_btn: Birleştir {need} Parlak → {up}
-  merge_note: "{need} adet yedek {rarity} kopyasını (bunu ilk olarak) rastgele bir {up} çıkartmayla birleştirin. {have} adet yedek {rarity} kopyanız var."
-  merge_short: "{need} adet yedek {rarity} kopyasıyla bunları rastgele bir {up} çıkartmayla birleştirebilirsiniz. {have} adet var."
-  merge_shiny_note: "{need} adet yedek Parlak {rarity} kopyasını (bunu ilk olarak) rastgele bir Parlak {up} çıkartmayla birleştirin. {have} adet yedek Parlak {rarity} kopyanız var."
-  merge_shiny_short: "{need} adet yedek Parlak {rarity} kopyasıyla bunları rastgele bir Parlak {up} çıkartmayla birleştirebilirsiniz. {have} adet var."
+  merge_note: "{need} adet yedek {rarity} kopyasını (bunu ilk olarak) birleştirip rastgele bir {up} çıkartma alın. {have} adet yedek {rarity} kopyanız var."
+  merge_short: "{need} adet yedek {rarity} kopyasını birleştirip rastgele bir {up} çıkartma alabilirsiniz. {have} adet var."
+  merge_shiny_note: "{need} adet yedek Parlak {rarity} kopyasını (bunu ilk olarak) birleştirip rastgele bir Parlak {up} çıkartma alın. {have} adet yedek Parlak {rarity} kopyanız var."
+  merge_shiny_short: "{need} adet yedek Parlak {rarity} kopyasını birleştirip rastgele bir Parlak {up} çıkartma alabilirsiniz. {have} adet var."
   merge_sure: "{need} kopyayı birleştirmek için tekrar basın"
   merge_gone: 'O yedek kopyalar artık orada değil: hiçbir şey birleştirilmedi.'
-  merged: Albümünüzde yeni bir {name} ({rarity}) ile birleştirildi! +{xp} XP
-  merged_dupe: Bir kopya olan {name} ({rarity}) ile birleştirildi. +{xp} XP
-  merged_shiny: Albümünüzde yeni Parlak bir {name} ({rarity}) ile birleştirildi! +{xp} XP
-  merged_shiny_dupe: Zaten sahip olduğunuz bir kopya olan Parlak {name} ({rarity}) ile birleştirildi. +{xp} XP
+  merged: 'Birleştirme sonucu: {name} ({rarity}), albümünüzde yeni! +{xp} XP'
+  merged_dupe: 'Birleştirme sonucu: {name} ({rarity}), bir kopya. +{xp} XP'
+  merged_shiny: 'Birleştirme sonucu: Parlak {name} ({rarity}), albümünüzde yeni! +{xp} XP'
+  merged_shiny_dupe: 'Birleştirme sonucu: Parlak {name} ({rarity}), zaten sahip olduğunuz bir kopya. +{xp} XP'
   alt_note: 'Alt görsel: albümünüz için bu çıkartmanın farklı bir resmi. {copies} yedek kopya ve {coins} jeton ile bir kez kilidini açın (son normal kopyanız ve son Parlak kopyanız saklanır), ardından istediğiniz zaman değiştirin.'
   alt_preview: "{name}'in alt görseli"
   alt_unlock_btn: Alt görseli aç · {copies} kopya + {coins}

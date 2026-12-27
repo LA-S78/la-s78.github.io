@@ -1,5 +1,5 @@
 # Translated automatically from _data/en/server.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
   appearance_save_failed: Ваш внешний вид не удалось сохранить в учетной записи. Попробуйте еще раз через минуту.
@@ -129,7 +129,7 @@ api_lantern:
   theme_denied: Только управляющие могут изменять тему.
   push_title: Keep the Lantern Lit
   push_round: "✨ От маяка исходят искры! Поймайте их сейчас."
-  push_gale: Дул штормовой ветер! Помогите защитить пламя.
+  push_gale: Дует штормовой ветер! Помогите защитить пламя.
   push_thief: Вор масла! Помогите обыскать бочки.
   push_caravan: Караван снабжения! Скиньтесь на бочку с маслом.
   push_rescue: Огонь погас! Караван спасения поможет вернуть его уровень.
@@ -421,7 +421,7 @@ bot_lantern:
   hours_one: "{count} час"
   hours_few: "{count} часа"
   hours_other: "{count} часов"
-  gale_on: "🌬️ **Дул штормовой ветер!** Масло сгорает в три раза быстрее, пока {need} игроков не защитят пламя ({have}/{need}). Ветер стихнет {when}."
+  gale_on: "🌬️ **Дует штормовой ветер!** Масло сгорает в три раза быстрее, пока {need} игроков не защитят пламя ({have}/{need}). Ветер стихнет {when}."
   gale_btn: Защитить пламя ({have}/{need})
   gale_calmed: "🛡️ Штормовой ветер был остановлен игроками {names}."
   gale_passed: "🌬️ Ветер утих сам по себе: никто не успел защитить пламя."
@@ -527,7 +527,7 @@ bot_lantern:
   profile_relights: Перезапуски
   profile_stickers: Наклейки
   profile_shiny: Блестящие
-  profile_place: 'Ранг #{place} из {of} в WLO по XP'
+  profile_place: 'Место #{place} из {of} в WLO по XP'
   profile_unplaced: Подбросьте дров, чтобы попасть в рейтинг WLO
   wlo_only: Игра "Поддерживать Огонь" проводится на Discord-сервере WLO.
   not_ready: Фонарь еще не настроен на этом сайте.
@@ -579,7 +579,7 @@ bot_lantern:
   alt_opt_unlock: Открыть альтернативный арт {name}
   alt_opt_hide: "{name}: показать оригинал"
   alt_opt_show: "{name}: показать альтернативный арт"
-  alt_desc_unlock: "{copies} дубликатов + {coins} 🪙 · посмотрите первым"
+  alt_desc_unlock: "{copies} дубликатов + {coins} 🪙 · сначала можно посмотреть"
   alt_desc_hide: В альбоме теперь альтернативный арт
   alt_desc_show: В альбоме теперь оригинал
   alt_confirm: "🎨 Разблокировать альтернативный арт **{name}** за **{copies} дубликатов** и **{coins} 🪙**? Альбом покажет его сразу, вы сможете переключить обратно в любое время."
@@ -660,20 +660,20 @@ bot_lantern:
   shop_active: Ваш бустер еще горит (XP ×{mult} до {when}). Купите другой, когда закончится.
   shop_poor_buy: "{name} стоит **{cost} 🪙**, а у вас **{coins} 🪙**."
   title_ash_sifter: Просеиватель золы
-  title_incendiary: Поджигатель
+  title_incendiary: Разжигатель
   title_pyromaniac: Пироман
   title_master_of_hearth: Мастер Очага
   title_pyre_keeper: Хранитель костра
   title_sovereign_eternal_fire: Повелитель Вечного Огня
   title_fire_breather: Огнедышащий
-  title_arsonist: Пиротехник
+  title_arsonist: Поджигатель
   title_ember_collector: Собиратель углей
   title_apex_inferno: Вершина Инферно
   title_curator_cinders: Куратор пепла
   title_paragon_flames: Парагон Тысячи Пламен
   title_kindle_kin: Растопочный род
   title_stoker: Кочегар
-  title_firebug: Светлячок
+  title_firebug: Любитель огня
   title_child_of_flame: Дитя пламени
   title_living_ember: Живой уголек
   title_spark_born: Рожденный искрами
@@ -691,7 +691,7 @@ bot_lantern:
   title_tinder_touch: Прикосновение растопки
   title_hearth_hearted: Сердце Очага
   shop_title_titles: "🏷️ Титулы"
-  shop_titles_help: Титул виден под именем в профиле и в таблице лидеров. Можно заработать игрой или купить.
+  shop_titles_help: Ваш титул виден под именем в карточке профиля и рядом с ним в таблицах лидеров. Некоторые даются за уровень и игру; остальные покупаются за монеты и остаются навсегда.
   shop_titles_worn: "**Ваш титул:** {title}"
   shop_titles_level: "**За уровень**"
   shop_titles_earned: "**За достижения**"
@@ -716,7 +716,7 @@ bot_lantern:
   shop_title_trader_line: "✅ {name} · от Странствующего Торговца"
   shop_title_trader: "🧳 Странствующий Торговец"
   trader_help: Новые товары каждый понедельник (UTC); текущие доступны до {when}.
-  trader_title: "**Титул недели:** {name} · {cost} 🪙 (редкий)"
+  trader_title: "**Титул недели:** {name} · {cost} 🪙 (продается только на этой неделе; возвращается редко)"
   trader_title_owned: "**Титул недели:** {name} · ✅ ваш"
   trader_goal: "**Цель альянса:** собираем монеты вместе. При {need} 🪙 шанс выпадения растет на {pct}% на {hours} часов."
   trader_goal_bar: "{bar} {given}/{need} 🪙"
@@ -804,25 +804,25 @@ bot_lantern:
   n_just_now: только что
   n_stoked: "🔥 Подброшено: {fuel}% масла (+{added}%) · +{xp} XP · 🪙 +{coins} ({total})"
   n_relit: "🔥 Зажжено: {fuel}% масла · +{xp} XP · 🪙 +{coins} ({total})"
-  n_stoked_quiet: "🔥 Подброшено: {fuel}% масла (+{added}%) · без наград: ваши будут через {when}"
-  n_relit_quiet: "🔥 Зажжено: {fuel}% масла · без наград: ваши будут через {when}"
+  n_stoked_quiet: "🔥 Подброшено: {fuel}% масла (+{added}%) · без наград: ваши будут {when}"
+  n_relit_quiet: "🔥 Зажжено: {fuel}% масла · без наград: ваши будут {when}"
   n_flared: "🪶 Меха удвоили количество масла."
   n_damp: "🌧️ Сырые дрова: масла вдвое меньше."
-  n_boost: "⚡ XP ×{mult} · до {when}"
+  n_boost: "⚡ XP ×{mult} · закончится {when}"
   n_beacon_up: "🎉 Уровень маяка {level}: шанс Блестящей {pct}%"
   n_dropped: "✨ Наклейка выпала: заберите ее, пока не забрал кто-то другой!"
   n_daily_new: "🎁 Ежедневный бонус: **{name}** ({rarity}), новая в альбоме! +{xp} XP"
   n_daily_dupe: "🎁 Ежедневный бонус: **{name}** ({rarity}), дубликат. +{xp} XP"
   daily_ready: "🎁 Ежедневная наклейка готова: подбросьте дров"
-  daily_wait: "🎁 Ежедневная наклейка: подбросьте через {when}"
-  daily_done: "✅ Ежедневная наклейка забрана · следующая через {when}"
+  daily_wait: "🎁 Ежедневная наклейка: подбросьте {when}"
+  daily_done: "✅ Ежедневная наклейка забрана · следующая {when}"
   n_level: "⭐ Уровень {level} · {into}/{need} XP"
   n_level_up: "⭐ Новый уровень! {level} · {into}/{need} XP"
   n_achievement: "🏆 Новое достижение: **{name}**, в Достижениях вашего альбома"
-  n_next: "⏳ Следующая подкладка через {when} (другого игрока)"
-  n_next_rewards: "⏳ Следующая через {when} (другого игрока) · ваши награды через {again}"
+  n_next: "⏳ Следующая подкладка {when} (другого игрока)"
+  n_next_rewards: "⏳ Следующая подкладка {when} (другого игрока) · ваши награды снова {again}"
   n_wait_twice: "⏳ Вы подкидывали последним: очередь другого игрока."
-  n_wait: "⏳ Следующая подкладка доступна через {when}."
+  n_wait: "⏳ Следующая подкладка доступна {when}."
   n_claimed_new: "{icon} **{name}** ({rarity}): новая в альбоме! +{xp} XP"
   n_claimed_dupe: "{icon} **{name}** ({rarity}): дубликат. +{xp} XP"
   n_torch: "🏮 Вы нажали фонарь: горят {have}/{need} · +{xp} XP · 🪙 +{coins}"
@@ -851,7 +851,7 @@ bot_lantern:
   event_denied: Только Стюарды могут начать или завершить событие.
   event_started: 'Событие началось: в сообщении игры и на странице.'
   event_ended: Событие завершено. Если это был караван, монеты вернутся через 5 минут.
-  event_busy: Событие уже идет.
+  event_busy: 'Событие уже идет: сначала завершите его.'
   event_hold: "⏸️ Событие на паузе."
   event_cold: 'Маяк остыл: к холодному маяку приходит только караван снабжения.'
   event_none: Событий нет.
@@ -876,7 +876,7 @@ bot_lantern:
   wiped_beacon: Маяк сброшен. Прогресс игроков сохранен.
   wiped_xp: Сброшен прогресс {players} игроков. Альбомы и маяк сохранены.
   wiped_stickers: Сброшены альбомы {players} игроков. Прогресс и маяк сохранены.
-  post_failed: Бот не смог отправить сообщение. Проверьте права доступа.
+  post_failed: 'Бот не смог отправить сообщение. Нужны права: просмотр канала, отправка сообщений, встраивание ссылок и чтение истории (и управление сообщениями, чтобы закрепить).'
 bot_caravan:
   server_only: "⚠️ Используйте /caravan на Discord-сервере вашего альянса или на сервере NAP."
   alliance_stewards_only: "⛔ Только Стюарды могут выбирать альянс. Выполните /caravan без параметров для своего."

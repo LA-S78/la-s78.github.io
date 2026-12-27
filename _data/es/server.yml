@@ -1,5 +1,5 @@
 # Translated automatically from _data/en/server.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
   appearance_save_failed: Tu aspecto no pudo guardarse en tu cuenta en este momento. Inténtalo de nuevo en un minuto.
@@ -131,7 +131,7 @@ api_lantern:
   push_round: "✨ ¡Saltan chispas de la baliza! Atrápalas ahora."
   push_gale: "¡Sopla un vendaval! Ayuda a proteger la llama."
   push_thief: "¡Un ladrón de petróleo! Ayuda a registrar los barriles."
-  push_caravan: "¡Una caravana de suministros! Contribuye con su barril de petróleo."
+  push_caravan: "¡Una caravana de suministros! Aporta monedas para su barril de aceite."
   push_rescue: "¡El fuego se apagó! Una caravana de rescate puede recuperar su nivel."
   push_damp: "¡Leña húmeda! Ayuda a secarla."
   push_torches: "¡Las linternas de señales están apagadas! Ayuda a encenderlas todas."
@@ -403,7 +403,7 @@ bot_lantern:
   status_out_now: 'Apagado: cualquiera puede volver a encenderlo'
   state_roaring: Llama rugiente
   state_steady: Llama estable
-  state_smoldering: Brasas ardientes
+  state_smoldering: Brasas humeantes
   state_cold: Ceniza fría
   cold_at: Se enfría {when}
   cold_since: Se enfrió {when}. El siguiente avivado lo vuelve a encender.
@@ -459,14 +459,14 @@ bot_lantern:
   rescue_on: "🐪 **¡Una caravana de rescate!** El fuego se apagó en el nivel {level}. Su barril (+{oil}%) devuelve el fuego a ese nivel por 🪙 {need}, pagado entre todos ({have}/{need} hasta ahora). Se marcha {when}; si no se paga, el nivel se pierde y las monedas de todos regresan. ¿Prefieres empezar de nuevo? {skipNeed} jugadores pueden enviarla lejos ({skip}/{skipNeed})."
   rescue_skip_btn: Enviar lejos ({have}/{need})
   rescue_bought: "🐪 El barril de la caravana de rescate fue introducido: el fuego vuelve al nivel {level}, pagado por {names}. Si se apaga de nuevo antes de ganar un nivel, el próximo rescate costará más."
-  rescue_left: "🐪 La caravana de rescate se fue sin pagar: el nivel del fuego se pierde, y las monedas regresaron."
+  rescue_left: "🐪 La caravana de rescate se fue sin que se completara el pago: el nivel del fuego se pierde, y las monedas regresaron."
   rescue_sent: "🐪 La caravana de rescate fue enviada lejos: el nivel del fuego se pierde, y las monedas regresaron."
-  caravan_sent: "🐪 La caravana fue enviada lejos: las monedas regresaron."
+  caravan_sent: "🐪 La caravana fue despedida: las monedas regresaron."
   rescue_already: Ya has pedido que sea enviada lejos.
   chip_poor: "🪙 No tienes monedas para contribuir."
   caravan_btn: Contribuir con {n} ({have}/{need})
   caravan_bought: "🐪 El barril de la caravana fue introducido (+{oil}%), pagado por {names}."
-  caravan_left_xp: "🐪 La caravana se fue sin pagar: las monedas regresaron, al igual que la EXP por contribuir."
+  caravan_left_xp: "🐪 La caravana se fue sin que se completara el pago: se devolvieron las monedas y se retiró la XP por contribuir."
   caravan_left_none: "🐪 La caravana siguió su camino: nadie compró su barril."
   damp_on: "🌧️ **¡Madera húmeda!** Un avivado añade la mitad de su aceite hasta que {need} jugadores sequen la madera ({have}/{need}), o alguien compre leña seca por 🪙 {cost}. Se seca sola {when}."
   damp_btn: Secar la madera ({have}/{need})
@@ -662,7 +662,7 @@ bot_lantern:
   title_master_of_hearth: Maestro del Hogar
   title_pyre_keeper: Guardián de la Pira
   title_sovereign_eternal_fire: Soberano del Fuego Eterno
-  title_fire_breather: Respirador de fuego
+  title_fire_breather: Escupefuegos
   title_arsonist: Pirómano
   title_ember_collector: Recolector de brasas
   title_apex_inferno: Ápice del Infierno
@@ -688,7 +688,7 @@ bot_lantern:
   title_tinder_touch: Toque de yesca
   title_hearth_hearted: Corazón del Hogar
   shop_title_titles: "🏷️ Títulos"
-  shop_titles_help: Tu título se muestra debajo de tu nombre en tu tarjeta de perfil y junto a él en las tablas de clasificación. Los niveles y el juego ganan algunos; el resto son por monedas y tuyos para siempre.
+  shop_titles_help: Tu título se muestra debajo de tu nombre en tu tarjeta de perfil y junto a él en las tablas de clasificación. Algunos se consiguen con niveles y jugando; el resto se compran con monedas y son tuyos para siempre.
   shop_titles_worn: "**Llevas:** {title}"
   shop_titles_level: "**De tu nivel**"
   shop_titles_earned: "**Ganados por jugar**"
@@ -792,8 +792,8 @@ bot_lantern:
   round_you_sticker: "🎁 Encontraste una pegatina mientras las chispas se apagaban: **{sticker}** ({rarity}), ¡nueva en tu álbum! +{xp} EXP"
   round_you_sticker_dupe: "🎁 Encontraste una pegatina mientras las chispas se apagaban: **{sticker}** ({rarity}), un duplicado. +{xp} EXP"
   round_started: Una ronda de chispas está comenzando en el mensaje del juego.
-  round_busy: Una ronda de chispas ya está corriendo.
-  round_no_post: 'Publica el juego primero: la ronda corre en su mensaje.'
+  round_busy: Una ronda de chispas ya está en curso.
+  round_no_post: 'Publica el juego primero: la ronda se juega en su mensaje.'
   round_denied: Solo los Administradores pueden iniciar una ronda de chispas.
   n_in: en {d}
   n_ago: hace {d}
@@ -848,10 +848,10 @@ bot_lantern:
   event_denied: Solo los Administradores pueden iniciar o terminar un evento.
   event_started: 'El evento ha comenzado: está en el mensaje del juego y en la página.'
   event_ended: El evento ha terminado. Si era una caravana, sus monedas regresan en la siguiente verificación (dentro de 5 minutos).
-  event_busy: 'Un evento ya está corriendo: termínalo primero.'
+  event_busy: 'Un evento ya está en curso: termínalo primero.'
   event_hold: "⏸️ Ese evento está en pausa por ahora: no puede ser iniciado."
   event_cold: 'La baliza está fría: solo una caravana de suministros viene a una baliza fría.'
-  event_none: Ningún evento está corriendo.
+  event_none: Ningún evento está en curso.
   theme_now: El tema de la Linterna es **{theme}**.
   theme_set: 'Tema establecido: **{theme}**. El mensaje del juego cambia en un momento.'
   theme_auto_note2: 'Automático: Navidad y Año Nuevo siguen las fechas de temporada del sitio, Patio el resto del año.'

@@ -1,5 +1,5 @@
 # Translated automatically from _data/en/server.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
   appearance_save_failed: Votre apparence n'a pas pu être enregistrée sur votre compte pour le moment. Réessayez dans une minute.
@@ -390,7 +390,7 @@ bot_map:
 bot_lantern:
   head: "**{state}** · {bar} {n}%"
   level_lit: Niveau {level} · allumé {lit} · record {best}
-  level_cold: Niveau 1 à la rallumage · record {best}
+  level_cold: Niveau 1 au rallumage · record {best}
   last_cold: "**{name}** a alimenté {when} · refroidit {cold}"
   drop_pct: "🎁 {n}% chance de butin"
   title: Gardez la lanterne allumée · [{tag}]
@@ -663,12 +663,12 @@ bot_lantern:
   title_pyre_keeper: Gardien du bûcher
   title_sovereign_eternal_fire: Souverain du feu éternel
   title_fire_breather: Cracheur de feu
-  title_arsonist: Pyrotechnicien
+  title_arsonist: Boutefeu
   title_ember_collector: Collecteur de braises
   title_apex_inferno: Apex de l'Enfer
   title_curator_cinders: Conservateur des cendres
   title_paragon_flames: Parangon des mille flammes
-  title_kindle_kin: Kindle-Kin
+  title_kindle_kin: Famille du feu
   title_stoker: Alimenteur
   title_firebug: Amateur de feu
   title_child_of_flame: Enfant de la flamme
@@ -677,7 +677,7 @@ bot_lantern:
   title_sun_blooded: Sang solaire
   title_warmth_spreader: Propagateur de chaleur
   title_coal_keeper: Gardien de charbon
-  title_scion_of_blaze: Scion du brasier
+  title_scion_of_blaze: Descendant du brasier
   title_keeper_of_flame: Gardien de la flamme
   title_blaze_brotherhood: Fraternité du brasier
   title_unburned: Inbrûlé

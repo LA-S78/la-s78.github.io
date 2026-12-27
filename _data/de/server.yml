@@ -1,5 +1,5 @@
 # Translated automatically from _data/en/server.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
   appearance_save_failed: Dein Aussehen konnte gerade nicht in deinem Konto gespeichert werden. Versuche es in einer Minute noch einmal.
@@ -401,7 +401,7 @@ bot_lantern:
   round_last_none: "🏮 Letzte Funkenrunde: keine Funken gefangen"
   round_shiny_found: "🌟 {name} fand einen glänzenden Sticker in der Glut: **{sticker}** ({rarity})."
   status_out_now: 'Erloschen: jeder kann sie wieder entzünden'
-  state_roaring: Rauschende Flamme
+  state_roaring: Lodernde Flamme
   state_steady: Stabile Flamme
   state_smoldering: Glimmende Glut
   state_cold: Kalte Asche
@@ -641,7 +641,7 @@ bot_lantern:
   shop_title_market: "🏮 Der Funkenmarkt"
   shop_market_help2: Ein Booster vervielfacht die XP, die du durch Schüren, Entzünden und Sticker erhältst. Einer zur Zeit.
   booster_kindle: Anzünden
-  booster_blaze: Lohen
+  booster_blaze: Lodern
   booster_longburn: Langes Brennen
   shop_booster_line: "{emoji} **{name}** · XP ×{mult} für {time} · {cost} 🪙"
   shop_boost_on: "**Dein Booster:** XP ×{mult} bis {when}."
@@ -657,7 +657,7 @@ bot_lantern:
   shop_active: Dein Booster brennt noch (XP ×{mult} bis {when}). Kaufe einen neuen, wenn dieser endet.
   shop_poor_buy: "{name} kostet **{cost} 🪙**, und du hast **{coins} 🪙**."
   title_ash_sifter: Aschesieber
-  title_incendiary: Brandstifter
+  title_incendiary: Zündler
   title_pyromaniac: Pyromane
   title_master_of_hearth: Meister des Herds
   title_pyre_keeper: Feuerhüter
@@ -665,7 +665,7 @@ bot_lantern:
   title_fire_breather: Feuerspucker
   title_arsonist: Brandstifter
   title_ember_collector: Glutsammler
-  title_apex_inferno: Inferno-Spitze
+  title_apex_inferno: Gipfel des Infernos
   title_curator_cinders: Kurator der Asche
   title_paragon_flames: Paragon der tausend Flammen
   title_kindle_kin: Feuerfreund
@@ -762,7 +762,7 @@ bot_lantern:
   shop_star_on_opt: Sternenfeuer über meine Farbe brennen
   shop_star_off_opt: Sternenfeuer ausschalten
   shop_star_buy_opt: Sternenfeuer kaufen und darüber brennen
-  shop_star_match_on_opt: 'Sternenfeuer: meiner Flammenfarbe anpassen'
+  shop_star_match_on_opt: 'Sternenfeuer: an meine Flammenfarbe anpassen'
   shop_star_match_off_opt: 'Sternenfeuer: eigenen Nachthimmel beibehalten'
   shop_star_on: "🌌 Deine Schürvorgänge brennen jetzt **Sternenfeuer** über deiner Farbe."
   shop_star_off: "🌌 Deine Schürvorgänge brennen nicht mehr Sternenfeuer."
