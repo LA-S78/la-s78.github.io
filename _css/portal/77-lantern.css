@@ -4175,3 +4175,102 @@
 .ln-sig[aria-disabled='true'] {
   cursor: default;
 }
+
+/* The sealed chest (an event, 2026-12-27): the tries so far, three dials of four symbols, and
+   the button that tries the setting */
+.ln-chest {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+.ln-chest-tries {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-chest-tries li {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-card) 70%, transparent);
+  border: 1px solid var(--border-color);
+}
+.ln-chest-code {
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+.ln-chest-right {
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+.ln-chest-who {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--text-muted);
+}
+.ln-chest-none {
+  margin: 0;
+  color: var(--text-muted);
+}
+.ln-chest-dials {
+  display: grid;
+  gap: 6px;
+  justify-content: center;
+}
+.ln-chest-dial {
+  display: grid;
+  grid-template-columns: 1.2em repeat(4, 48px);
+  gap: 6px;
+  align-items: center;
+}
+/* (which dial: 1, 2, 3, as the tries read left to right) */
+.ln-chest-dial::before {
+  content: attr(data-n);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+}
+.ln-dial-btn {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--surface-card);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.ln-dial-btn:hover {
+  border-color: var(--accent-color);
+}
+.ln-dial-btn[aria-pressed='true'] {
+  border-color: var(--ln-brass, #b08d57);
+  background: color-mix(in srgb, var(--ln-brass, #b08d57) 28%, var(--surface-card));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ln-brass, #b08d57) 45%, transparent);
+}
+.ln-dial-btn:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.ln-chest > .ln-ev-btn {
+  justify-self: center;
+}
+/* (the symbols' names, for a screen reader: the emoji themselves are hidden from it) */
+.ln-chest-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -230,7 +230,9 @@ export function eventNotice(kind, out, { spot } = {}) {
     const who = { shield: 'gale', dry: 'damp', search: 'thief', skip: 'rescue' }[kind] || 'gale';
     return [say(`bot_lantern.${who}_already`)];
   }
-  if (r === 'spent') return [say('bot_lantern.torches_spent')];
+  if (r === 'spent')
+    return [say(kind === 'chest' ? 'bot_lantern.chest_spent' : 'bot_lantern.torches_spent')];
+  if (r === 'tried') return [say('bot_lantern.chest_tried')];
   if (r === 'searched') return [say('bot_lantern.thief_searched')];
   if (r === 'miss') return [say('bot_lantern.thief_miss', { n: Number(spot) + 1 })];
   const v = {
@@ -239,6 +241,8 @@ export function eventNotice(kind, out, { spot } = {}) {
     total: out.coinsTotal,
     have: out.have ?? out.lit,
     need: out.need,
+    right: out.right,
+    each: out.each,
     n: kind === 'search' ? out.stolen : out.used,
     cost: out.cost,
     fuel: out.fuel,
@@ -249,6 +253,7 @@ export function eventNotice(kind, out, { spot } = {}) {
       shield: r === 'calmed' ? 'n_gale_calmed' : 'n_gale_shield',
       search: 'n_thief_caught',
       torch: `${r === 'lit' ? 'n_torches_lit' : 'n_torch'}${out.trial ? '_trial' : ''}`,
+      chest: `${r === 'opened' ? 'n_chest_opened' : 'n_chest_wrong'}${out.trial ? '_trial' : ''}`,
       dry: r === 'dried' ? 'n_dried' : 'n_dry',
       kindling: 'n_kindling',
       chip:

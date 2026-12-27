@@ -713,6 +713,10 @@
               "value": "event-torches"
             },
             {
+              "name": "🔐 Sealed chest now: a trial, no rewards (Stewards)",
+              "value": "event-chest"
+            },
+            {
               "name": "⏹️ End the running event now (Stewards)",
               "value": "event-end",
               "disabled": true
