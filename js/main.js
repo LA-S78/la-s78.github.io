@@ -856,6 +856,13 @@
         html = `<p class="search-result-none">${esc(results.dataset.unavailable)}</p>`;
       }
       if (ticket !== latest) return; // a newer search has started
+      // No "nothing found" under a tile or card that was found
+      const cards = [...document.querySelectorAll('.searchable-item')];
+      if (html.includes('search-result-none') && cards.some((c) => c.getClientRects().length)) {
+        results.hidden = true;
+        results.innerHTML = '';
+        return;
+      }
       results.innerHTML = html;
       results.hidden = false;
     };

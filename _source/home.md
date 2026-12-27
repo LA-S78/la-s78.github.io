@@ -11,6 +11,8 @@ strings: [support]
 
 {% include home_tiles.html %}
 
+{% include structure/search-results.html %}
+
 {% for section in site.home %}
 <section class="content-pane" id="{{ section.nav_id }}">
   {{ section.content }}

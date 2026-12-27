@@ -18,6 +18,7 @@
   font-size: 1rem;
   animation: nativeAppFadeIn 0.5s cubic-bezier(0.3, 1, 0.3, 1) forwards;
   will-change: transform, opacity;
+  text-overflow: ellipsis; /* a long language's hint on a narrow phone */
 }
 .search-bar:focus {
   background-color: color-mix(in srgb, var(--surface-card) 90%, transparent);
@@ -40,6 +41,10 @@
   border: 1px solid var(--border-color);
   border-radius: 8px;
   overflow: hidden;
+}
+/* The home page's: under the matching tiles */
+.home-tiles + .search-results {
+  margin: 0 auto 1.2rem;
 }
 .search-result-list {
   list-style: none;
