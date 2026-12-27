@@ -1117,7 +1117,7 @@ function drawEvent() {
       ? Array.from(
           { length: ev.spots },
           (_, i) =>
-            `<button type="button" class="btn btn-secondary ln-ev-btn" data-ev="search" data-spot="${i}"${ev.searched.includes(i) ? ' disabled' : ''}><img class="ln-barrel" src="${EVENT_ART}barrel.webp" alt="" width="17" height="24"> ${esc(t('thief_barrel', { n: i + 1 }))}</button>`,
+            `<button type="button" class="btn btn-secondary ln-ev-btn" data-ev="search" data-spot="${i}" aria-label="${esc(t('thief_barrel', { n: i + 1 }))}"${ev.searched.includes(i) ? ' disabled' : ''}><img class="ln-barrel" src="${EVENT_ART}barrel.webp" alt="" width="17" height="24"><span>${i + 1}</span></button>`,
         ).join('')
       : '';
   }
@@ -2717,10 +2717,12 @@ function tell(lines, tone = '', where = 'ln-toast', pics = [], ended = false) {
 const bold = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
 /**
- * A notice as cards (owner, 2026-12-20: "clear separation between different insights"): a
- * card a line, its first part the headline and the parts after " · " small chips (the dots
+ * A notice as one small card (owner, 2026-12-27; a card a line until then), a row a line with a
+ * thin rule between them (owner, 2026-12-20: "clear separation between different insights"):
+ * each row's first part the headline and the parts after " · " small chips beside it (the dots
  * kept in the text, hidden, so it still reads as one line). The stickers' pictures go in the
- * cards that name a sticker (bold, not an achievement), in order; each card has its close button.
+ * rows that name a sticker (bold, not an achievement), in order; those rows and achievements
+ * stand out (is-find). One button closes the card.
  */
 function notice(toast, lines, tone = '', pics = []) {
   const list = lines
@@ -2739,19 +2741,21 @@ function notice(toast, lines, tone = '', pics = []) {
     picFor[Math.max(at, 0)].push(img);
   }
   const close = `<button type="button" class="ln-dismiss" aria-label="${esc(t('notice_close'))}" title="${esc(t('notice_close'))}"></button>`;
-  const cards = list.map((l, i) => {
+  const rows = list.map((l, i) => {
     const [head, ...rest] = l.split(' · ');
     const chips = rest
       .map((x) => `<span class="ln-sep"> · </span><span class="ln-chip">${bold(x)}</span>`)
       .join('');
     const pic = picFor[i].length ? `<span class="ln-card-pics">${picFor[i].join('')}</span>` : '';
-    return `<div class="ln-card${pic ? ' has-pic' : ''}" data-line="${esc(l)}">${pic}<div class="ln-card-body"><span class="ln-card-head">${bold(head)}</span>${chips ? `<span class="ln-chips">${chips}</span>` : ''}</div>${close}</div>`;
+    const find = pic || l.startsWith('🏆') ? ' is-find' : '';
+    return `<div class="ln-card-row${find}" data-line="${esc(l)}">${pic}<div class="ln-card-body"><span class="ln-card-head">${bold(head)}</span>${chips}</div></div>`;
   });
-  toast.innerHTML = `<div class="ln-cards">${cards.join('')}</div>`;
+  toast.innerHTML = `<div class="ln-card"><div class="ln-card-rows">${rows.join('')}</div>${close}</div>`;
 }
 
 /** The lines a notice shows now (for adding to it). */
-const noticeLines = (toast) => [...toast.querySelectorAll('.ln-card')].map((x) => x.dataset.line);
+const noticeLines = (toast) =>
+  [...toast.querySelectorAll('.ln-card-row')].map((x) => x.dataset.line);
 
 /**
  * A sticker's picture in a notice ({ id, shiny }): the player's alt art if they show it, a Shiny
@@ -4187,18 +4191,12 @@ function start() {
   $('ln-sign-in').addEventListener('click', () => window.triggerDiscordLogin?.());
   // A notice's close button (owner, 2026-12-20: notices dismissable)
   $('ln-app').addEventListener('click', (e) => {
-    // Each card closes by itself; the last one clears the notice
     const x = e.target.closest('.ln-dismiss');
     if (!x) return;
     const toast = x.closest('[role="status"]');
-    x.closest('.ln-card').remove();
-    // (a card closed isn't brought back by the next notice joining this one; those still
-    // open stay)
-    if (toast.id === 'ln-toast' && state.toast) {
-      const left = noticeLines(toast);
-      state.toast = left.length ? { ...state.toast, lines: left } : null;
-    }
-    if (!toast.querySelector('.ln-card')) notice(toast, []);
+    // (what's closed isn't brought back by the next notice joining it)
+    if (toast.id === 'ln-toast') state.toast = null;
+    notice(toast, []);
   });
   // The game's rules and odds behind "Info ›" (remembered on this device)
   const info = $('ln-info');

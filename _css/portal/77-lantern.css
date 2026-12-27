@@ -421,6 +421,28 @@
   height: 14px;
   color: #fbbf24;
 }
+/* Narrow phones: the name, and the flame with its drop chance, on one line each, so Stoke stays
+   above the site's bar at the bottom (owner, 2026-12-27) */
+@media (max-width: 420px) {
+  .ln-state-row {
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .ln-badge,
+  .ln-bonus {
+    padding: 3px 8px;
+    font-size: 0.72rem;
+  }
+  .ln-badge {
+    letter-spacing: 0.02em;
+  }
+}
+@media (max-width: 380px) {
+  #ln-app #ln-title {
+    font-size: 1.1rem !important;
+    letter-spacing: 0.05em;
+  }
+}
 .ln-fuel {
   text-align: start;
 }
@@ -476,7 +498,7 @@
   width: 18px;
   height: 18px;
 }
-/* An event (a gale, an oil thief): above the Stoke button, with its own buttons */
+/* An event (a gale, an oil thief): under the Stoke button and its notice, with its own buttons */
 /* The gale over the brazier: the owner's wind picture held still, with snow blowing across it
    one way (owner, 2026-12-18: the swaying wind "is very uncomfortable to look at"). The snow
    is two tiled layers of dots moving left to right and a little down, each by whole tiles per
@@ -702,8 +724,8 @@
   }
 }
 .ln-event {
-  margin: 12px 0 4px;
-  padding: 10px 12px;
+  margin: 8px 0 4px;
+  padding: 8px 12px;
   border: 1px solid color-mix(in srgb, var(--ln-brass) 60%, transparent);
   border-radius: 12px;
   background: color-mix(in srgb, var(--ln-brass) 10%, transparent);
@@ -722,8 +744,9 @@
   color: var(--text-main);
 }
 .ln-event-text {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   font-size: 0.85rem;
+  line-height: 1.4;
   color: var(--text-muted);
 }
 /* The game's own button (owner, 2026-12-23: "some of the game's site page use generic theming
@@ -758,6 +781,18 @@
 .ln-event-acts .btn {
   flex: 1 1 auto;
   min-width: 0;
+}
+/* The thief's barrels: one row, a number under each (owner, 2026-12-27) */
+.ln-event[data-kind='thief'] .ln-event-acts {
+  flex-wrap: nowrap;
+}
+.ln-event[data-kind='thief'] .ln-event-acts .btn {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px;
 }
 .ln-info-btn {
   display: inline-flex;
@@ -827,31 +862,50 @@
 .ln-toast[data-tone='bad'] {
   color: #f87171;
 }
-/* A notice as cards (js/lantern.js notice): a card a line, the headline in the tone's colour,
-   the details after it as small chips; one close button beside them */
+/* The game's own notice, between Stoke and an event: no room taken while it's empty (it stays in
+   the page, so screen readers still hear one come) */
+#ln-toast:empty {
+  min-height: 0;
+  margin: 0;
+}
+/* A notice as one small card (js/lantern.js notice): a row a line, thin rules between them, the
+   first headline in the tone's colour, the details beside it as small chips; one close button */
 .ln-toast:not(:empty),
 .ln-round-toast:not(:empty) {
   text-align: left;
 }
-.ln-cards {
-  display: grid;
-  flex: 1;
-  gap: 6px;
-  min-width: 0;
-}
 .ln-card {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--ln-tone, currentColor) 45%, transparent);
   border-radius: 10px;
   background: color-mix(in srgb, currentColor 7%, transparent);
   color: var(--text-main);
   animation: ln-card-in 0.25s ease-out;
 }
-.ln-card:first-child {
-  border-color: color-mix(in srgb, var(--ln-tone, currentColor) 45%, transparent);
+.ln-card-rows {
+  flex: 1;
+  min-width: 0;
+}
+.ln-card-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  line-height: 1.4;
+}
+.ln-card-row + .ln-card-row {
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+/* A sticker found or an achievement: it stands out from the XP and coins */
+.ln-card-row.is-find {
+  margin: 2px -4px;
+  padding: 4px;
+  border-top: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ln-brass) 18%, transparent);
 }
 [data-tone='ok'] {
   --ln-tone: var(--accent-color);
@@ -859,24 +913,19 @@
 [data-tone='bad'] {
   --ln-tone: #f87171;
 }
-.ln-card:first-child .ln-card-head {
+.ln-card-row:first-child .ln-card-head {
   color: var(--ln-tone, inherit);
 }
 .ln-card-body {
+  display: flex;
   flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
   min-width: 0;
 }
-.ln-card-head {
-  display: block;
-}
-.ln-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 4px;
-}
 .ln-chip {
-  padding: 1px 8px;
+  padding: 0 8px;
   border-radius: 999px;
   background: color-mix(in srgb, currentColor 10%, transparent);
   font-size: 0.8rem;
@@ -887,10 +936,9 @@
 }
 .ln-dismiss {
   flex: none;
-  align-self: flex-start;
   width: 28px;
   height: 28px;
-  margin: -4px -6px 0 0;
+  margin: 1px -5px 0 0;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -923,8 +971,8 @@
 }
 .ln-toast-pic {
   width: auto;
-  height: 78px;
-  max-width: 72px;
+  height: 52px;
+  max-width: 52px;
   object-fit: contain;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
   animation: ln-toast-pic 0.35s ease-out;
