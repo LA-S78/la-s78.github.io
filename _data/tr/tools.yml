@@ -2506,6 +2506,18 @@ lantern:
   inspect_have_one: "{n} kopyanız var"
   inspect_have_other: "{n} kopyanız var"
   rank_r5: İttifak lideri (R5)
+  stew_all: Herkesi etkiler
+  stew_all_note: 'Sadece Görevliler için. Burada yaptığınız değişiklikler gerçektir: hem sayfada hem de Discord''da her oyuncu için oyunu değiştirir.'
+  stew_test: Sadece test için
+  stew_test_note: Sadece Görevliler için. Buradaki hiçbir şey gerçek oyunu değiştirmez.
+  live_title: Etkinlikleri başlat veya sıfırla
+  live_note: Bunlar gerçek oyun üzerinde etkilidir. Turlar ve etkinlikler herkes için anında başlar. Bir sıfırlama işlemi geri alınamaz.
+  live_wipe: Her şeyi sıfırla
+  live_wipe_all_confirm: Feneri Yanık Tut herkes için sıfırlansın mı? Fener 1. seviyeye ve soğuk duruma döner, tüm oyuncuların seviyeleri, XP'leri ve çıkartmaları silinir. Bu gerçek oyundur ve geri alınamaz.
+  live_wipe_beacon_confirm: Fener sıfırlansın mı? Herkes için 1. seviyeye ve soğuk duruma döner. Oyuncular seviyelerini, XP'lerini ve çıkartmalarını korur. Bu gerçek oyundur ve geri alınamaz.
+  live_wipe_xp_confirm: Tüm oyuncuların seviyesi ve XP'si sıfırlansın mı? Herkes 1. seviyeye döner. Çıkartmaları ve fener kalır. Bu gerçek oyundur ve geri alınamaz.
+  live_wipe_stickers_confirm: Tüm oyuncuların çıkartmaları sıfırlansın mı? Her albüm boşaltılır. Seviyeleri, XP ve fener kalır. Bu gerçek oyundur ve geri alınamaz.
+  live_done: Tamamlandı, herkes için.
   shape_label: Ateş şekli
   shape_none: Gerçek ateş
   shape_storm: Fırtına

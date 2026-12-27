@@ -2506,6 +2506,18 @@ lantern:
   inspect_have_one: Du hast {n} Kopie
   inspect_have_other: Du hast {n} Kopien
   rank_r5: Allianz-Anführer (R5)
+  stew_all: Betrifft jeden
+  stew_all_note: 'Nur für Stewards. Was du hier änderst, ist echt: es verändert das Spiel für jeden Spieler, auf der Seite und in Discord.'
+  stew_test: Nur zum Testen
+  stew_test_note: Nur für Stewards. Hier wird nichts am echten Spiel geändert.
+  live_title: Events starten oder zurücksetzen
+  live_note: Diese wirken sich auf das echte Spiel aus. Runden und Events starten sofort für alle. Ein Zurücksetzen kann nicht rückgängig gemacht werden.
+  live_wipe: Alles zurücksetzen
+  live_wipe_all_confirm: "„Lass die Laterne brennen“ für alle zurücksetzen? Das Leuchtfeuer wird auf Stufe 1 und kalt zurückgesetzt, und die Stufe, XP und Sticker jedes Spielers werden gelöscht. Dies ist das echte Spiel und kann nicht rückgängig gemacht werden."
+  live_wipe_beacon_confirm: Leuchtfeuer zurücksetzen? Es wird für alle auf Stufe 1 und kalt zurückgesetzt. Spieler behalten ihre Stufen, XP und Sticker. Dies ist das echte Spiel und kann nicht rückgängig gemacht werden.
+  live_wipe_xp_confirm: Stufe und XP jedes Spielers zurücksetzen? Jeder wird auf Stufe 1 zurückgesetzt. Die Sticker und das Leuchtfeuer bleiben erhalten. Dies ist das echte Spiel und kann nicht rückgängig gemacht werden.
+  live_wipe_stickers_confirm: Die Sticker jedes Spielers zurücksetzen? Jedes Album wird geleert. Ihre Stufen, XP und das Leuchtfeuer bleiben erhalten. Dies ist das echte Spiel und kann nicht rückgängig gemacht werden.
+  live_done: Erledigt, für alle.
   shape_label: Feuerform
   shape_none: Das echte Feuer
   shape_storm: Sturm
