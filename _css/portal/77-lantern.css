@@ -3978,3 +3978,88 @@
     animation: none;
   }
 }
+
+/* The signal lanterns (an event, 2026-12-27): five hung over the fire, each a button, burning
+   or dark. In a scene across its top (as Discord's picture, api/_lantern_eventpic.js); with no
+   scene, in a row above the brazier. */
+.ln-signal {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0 0 4px;
+}
+.ln-signal[hidden],
+.ln-app.is-round .ln-signal {
+  display: none;
+}
+.ln-app.has-scene .ln-signal {
+  position: absolute;
+  top: 0;
+  left: 9%;
+  right: 9%;
+  z-index: 3;
+  margin: 0;
+}
+.ln-sig {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* (hung a little lower towards the middle) */
+.ln-sig:nth-child(2),
+.ln-sig:nth-child(4) {
+  margin-top: 10%;
+}
+.ln-sig:nth-child(3) {
+  margin-top: 14%;
+}
+.ln-sig img {
+  grid-area: 1 / 1;
+  width: min(56%, 62px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+}
+.ln-sig .ln-sig-lit,
+.ln-sig.is-lit .ln-sig-dark {
+  visibility: hidden;
+}
+.ln-sig.is-lit .ln-sig-lit {
+  visibility: visible;
+  filter: drop-shadow(0 0 10px rgba(255, 179, 71, 0.75));
+}
+.ln-sig-n {
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  border: 2px solid #8a8f98;
+  background: rgba(15, 20, 28, 0.85);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.ln-sig.is-lit .ln-sig-n {
+  border-color: #f59e0b;
+}
+.ln-sig:hover:not([aria-disabled='true']) .ln-sig-n {
+  border-color: var(--accent-color);
+}
+.ln-sig:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: -3px;
+}
+.ln-sig[aria-disabled='true'] {
+  cursor: default;
+}

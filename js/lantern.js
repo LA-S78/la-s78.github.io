@@ -40,7 +40,7 @@ const API = '/api/dashboard';
 // anything missed). After 30 minutes with no touch, key or mouse it stops asking until the
 // player is back (owner, 2026-12-17: the free store's monthly commands)
 // The Test panel's buttons on the live site (api/_lantern.js LIVE_TESTS)
-const LIVE_TESTS = ['sparks', 'gale', 'thief', 'caravan', 'damp', 'end', 'wipe'];
+const LIVE_TESTS = ['sparks', 'gale', 'thief', 'caravan', 'damp', 'torches', 'end', 'wipe'];
 const CHECK_MS = 30 * 1000;
 const CHECK_LIVE_MS = 5 * 60 * 1000;
 const IDLE_MS = 30 * 60 * 1000;
@@ -942,8 +942,12 @@ const eventTitle = (ev) =>
   t(
     ev.rescue
       ? 'rescue_title'
-      : { caravan: 'caravan_title', damp: 'damp_title', gale: 'gale_title' }[ev.kind] ||
-          'thief_title',
+      : {
+          caravan: 'caravan_title',
+          damp: 'damp_title',
+          gale: 'gale_title',
+          torches: 'torches_title',
+        }[ev.kind] || 'thief_title',
   );
 
 /**
@@ -1008,6 +1012,26 @@ function drawEvent() {
         'btn-secondary',
         `${icon('kindling', 109, 72)} ${esc(t('kindling_btn', { cost: ev.cost }))}`,
       );
+  } else if (ev.kind === 'torches') {
+    // The signal lanterns hang over the fire (drawSignal): pressed there. Nothing is hidden, so
+    // they show even with no press left (off then), and every press redraws them for everyone
+    $('ln-event-title').textContent = eventTitle(ev);
+    $('ln-event-text').textContent = [
+      t(ev.trial ? 'torches_text_trial' : 'torches_text', {
+        oil: ev.oil,
+        moves: ev.moves,
+        when: until,
+      }),
+      ev.left > 1
+        ? t('torches_left_two')
+        : ev.left === 1
+          ? t('torches_left_one')
+          : t('torches_left_none', { again: ev.again }),
+      ev.left ? t('torches_tap') : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    acts.innerHTML = '';
   } else if (ev.kind === 'gale') {
     $('ln-event-title').textContent = eventTitle(ev);
     $('ln-event-text').textContent = ev.mine
@@ -1052,13 +1076,17 @@ function eventOutcome(ev) {
           : solved
             ? t('damp_dried', { names })
             : t('damp_passed')
-        : ev.kind === 'gale'
+        : ev.kind === 'torches'
           ? solved
-            ? t('gale_calmed', { names })
-            : t('gale_passed')
-          : ev.caught
-            ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-            : t('thief_escaped');
+            ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
+            : t('torches_dark')
+          : ev.kind === 'gale'
+            ? solved
+              ? t('gale_calmed', { names })
+              : t('gale_passed')
+            : ev.caught
+              ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+              : t('thief_escaped');
   const gifts = (ev.gifts || []).map((g) => {
     const s = state.data.stickers.find((x) => x.id === g.sticker);
     return t(g.mine ? 'event_gift_mine' : 'event_gift', {
@@ -1114,10 +1142,37 @@ const icon = (name, w, h) =>
   `<img class="ln-barrel" src="${EVENT_ART}${name}.webp" alt="" width="${Math.round((w * 24) / h)}" height="24">`;
 
 /**
+ * The signal lanterns over the fire (api/_lantern_events.js, 'torches'): five buttons, each the
+ * painted lantern burning or dark (images/lantern/events/lantern-*.webp, as Discord's picture).
+ * Made once and changed in place, so the keyboard's place among them is kept.
+ */
+function drawSignal(ev) {
+  const box = $('ln-signal');
+  const on = Boolean(ev?.on && ev.kind === 'torches');
+  box.hidden = !on;
+  if (!on) return;
+  if (box.children.length !== ev.lit.length) {
+    box.innerHTML = ev.lit
+      .map(
+        (_, i) =>
+          `<button type="button" class="ln-ev-btn ln-sig" data-ev="torch" data-spot="${i}"><img class="ln-sig-lit" src="${EVENT_ART}lantern-lit.webp" alt="" width="160" height="329" draggable="false"><img class="ln-sig-dark" src="${EVENT_ART}lantern-dark.webp" alt="" width="160" height="329" draggable="false"><span class="ln-sig-n" aria-hidden="true">${i + 1}</span></button>`,
+      )
+      .join('');
+  }
+  [...box.children].forEach((btn, i) => {
+    btn.classList.toggle('is-lit', ev.lit[i]);
+    btn.setAttribute('aria-label', t(ev.lit[i] ? 'torch_lit' : 'torch_dark', { n: i + 1 }));
+    // (not `disabled`: a button that goes off under the keyboard loses its place)
+    btn.setAttribute('aria-disabled', ev.left ? 'false' : 'true');
+  });
+}
+
+/**
  * The event's pictures on the stage: the gale's wind sweeping over the brazier while it blows;
  * the oil thief peeking out from behind a barrel while he drinks, caught with his paws up after.
  */
 function drawEventArt(ev) {
+  drawSignal(ev);
   $('ln-gale').hidden = !(ev?.on && ev.kind === 'gale');
   $('ln-damp').hidden = !(ev?.on && ev.kind === 'damp');
   // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
@@ -1141,16 +1196,18 @@ function drawEventArt(ev) {
 
 /** A shield against the gale, a barrel searched, coins for the caravan, the damp wood dried. */
 async function helpEvent(btn) {
-  if (state.busy) return;
+  if (state.busy || btn.getAttribute('aria-disabled') === 'true') return;
   state.busy = true;
-  btn.disabled = true;
+  // (a lantern stays: made once, and a button that goes off loses the keyboard's place)
+  const kept = btn.classList.contains('ln-sig');
+  if (!kept) btn.disabled = true;
   let done = false;
   try {
     const kind = btn.dataset.ev;
     const { ok, json } = await api(
       'POST',
-      kind === 'search'
-        ? { action: 'lantern-search', spot: Number(btn.dataset.spot) }
+      kind === 'search' || kind === 'torch'
+        ? { action: `lantern-${kind}`, spot: Number(btn.dataset.spot) }
         : { action: `lantern-${kind}` },
     );
     if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
@@ -2705,6 +2762,8 @@ const FEED_KINDS = [
   'calmed',
   'search',
   'caught',
+  'torch',
+  'torchlit',
   'dry',
   'dried',
   'kindling',
@@ -3958,6 +4017,10 @@ function start() {
   $('ln-stoke').addEventListener('click', () => act('stoke'));
   $('ln-brazier').addEventListener('click', () => act('stoke'));
   $('ln-drop').addEventListener('click', () => act('claim'));
+  $('ln-signal').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ln-ev-btn');
+    if (btn) helpEvent(btn);
+  });
   $('ln-event-acts').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-ev-btn');
     if (btn && !btn.disabled) helpEvent(btn);

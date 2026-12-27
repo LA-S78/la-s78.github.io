@@ -59,11 +59,12 @@ import {
   settleEvents,
   shield,
   skipCaravan,
+  torch,
   WINNERS,
 } from './_lantern_events.js';
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
-import { eventPicture } from './_lantern_eventpic.js';
+import { eventPicture, signalArt } from './_lantern_eventpic.js';
 import { announceBurn, announceMerge, plain } from './_lantern_announce.js';
 import {
   claimNotice,
@@ -371,6 +372,9 @@ function eventArt(ev) {
   if (ev.kind === 'gale') return ev.on ? 'gale' : null;
   if (ev.kind === 'damp') return ev.on ? 'damp' : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
+  // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
+  if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
+  if (ev.kind !== 'thief') return null;
   if (ev.on) return 'peek';
   return ev.caught ? 'caught' : null;
 }
@@ -431,6 +435,23 @@ function eventText(ev) {
       ? say('bot_lantern.damp_dried', { names: ev.names.map(plain).join(', ') })
       : say('bot_lantern.damp_passed');
   }
+  if (ev.kind === 'torches') {
+    if (ev.on) {
+      return say(ev.trial ? 'bot_lantern.torches_on_trial' : 'bot_lantern.torches_on', {
+        row: torchRow(ev.lit),
+        moves: ev.moves,
+        oil: ev.oil,
+        again: ev.again,
+        when: ts(ev.until),
+      });
+    }
+    return ev.result === 'solved'
+      ? say(ev.trial ? 'bot_lantern.torches_lit_trial' : 'bot_lantern.torches_lit', {
+          oil: ev.oil,
+          names: ev.names.map(plain).join(', '),
+        })
+      : say('bot_lantern.torches_dark');
+  }
   if (ev.on && ev.kind === 'gale') {
     return say('bot_lantern.gale_on', { have: ev.have, need: ev.need, when: ts(ev.until) });
   }
@@ -444,6 +465,9 @@ function eventText(ev) {
     ? say('bot_lantern.thief_caught', { name: plain(ev.caught.name), n: ev.caught.stolen })
     : say('bot_lantern.thief_escaped');
 }
+
+/** The signal lanterns as a line of text: 🏮 burning, ⚫ dark. */
+const torchRow = (lit) => lit.map((on) => (on ? '🏮' : '⚫')).join(' ');
 
 /**
  * The running event's buttons: 🛡️ Shield the flame, the thief's barrels (searched: off), 🪙
@@ -492,6 +516,19 @@ function eventRow(ev) {
           label: say('bot_lantern.kindling_btn', { cost: KINDLING_COST }),
         },
       ],
+    };
+  }
+  if (ev.kind === 'torches') {
+    // One button a torch, in their order: burning ones stand out (pressing one douses it)
+    return {
+      type: 1,
+      components: ev.lit.map((on, i) => ({
+        type: 2,
+        style: on ? 1 : 2,
+        custom_id: `lantern:torch:${i}`,
+        emoji: { name: on ? '🏮' : '⚫' },
+        label: String(i + 1),
+      })),
     };
   }
   if (ev.kind === 'gale') {
@@ -1076,8 +1113,18 @@ async function doStoke(ctx, { uid, name, site }) {
  * caravan away): a private
  * answer (api/_lantern_notice.js), and the message redrawn when it counted.
  */
-const HELP = { shield, search, dry, kindling, chip: chipIn, skip: skipCaravan };
-const HELPED = ['shielded', 'calmed', 'caught', 'miss', 'chipped', 'bought', 'dried'];
+const HELP = { shield, search, dry, kindling, chip: chipIn, skip: skipCaravan, torch };
+const HELPED = [
+  'shielded',
+  'calmed',
+  'caught',
+  'miss',
+  'chipped',
+  'bought',
+  'dried',
+  'pressed',
+  'lit',
+];
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];
 async function doHelp(ctx, kind, { uid, name, site, spot }) {
