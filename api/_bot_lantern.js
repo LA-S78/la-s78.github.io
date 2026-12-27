@@ -1950,7 +1950,7 @@ const multText = (mult) => String(mult);
 
 /** "⚡ XP ×1.5 from your booster, until …" */
 const boostLine = (boost) =>
-  say('bot_lantern.boost_applied', { mult: multText(boost.mult), when: ts(boost.until) });
+  say('bot_lantern.boost_applied', { mult: multText(boost.mult), when: ts(boost.until, 'f') });
 
 const shopButton = () => ({
   type: 2,
@@ -2007,7 +2007,7 @@ async function shopView(uid, { note = '' } = {}) {
       '',
       say('bot_lantern.shop_boost_on', {
         mult: multText(shop.boost.mult),
-        when: ts(shop.boost.until),
+        when: ts(shop.boost.until, 'f'),
       }),
     );
   }
@@ -2560,7 +2560,10 @@ async function doBuy(ctx, { uid }) {
     return updateShop(
       ctx,
       uid,
-      say('bot_lantern.shop_active', { mult: multText(out.boost.mult), when: ts(out.boost.until) }),
+      say('bot_lantern.shop_active', {
+        mult: multText(out.boost.mult),
+        when: ts(out.boost.until, 'f'),
+      }),
     );
   }
   const b = BOOSTERS.find((x) => x.id === id);
@@ -2578,7 +2581,7 @@ async function doBuy(ctx, { uid }) {
       emoji: b.emoji,
       name: boosterName(id),
       mult: multText(b.mult),
-      when: ts(out.until),
+      when: ts(out.until, 'f'),
       coins: out.coins,
     }),
   );

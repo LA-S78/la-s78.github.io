@@ -233,9 +233,11 @@ translated automatically when your change reaches `main`.
    fails, that line shows in English
    (or keeps its earlier translation) and is asked for again on the next push.
 
-To fix one translation by hand, add it to `_data/translation_overrides.yml` (language →
-section → key, keeping the same `{placeholders}`); it's applied on the next push and kept
-through every re-translation. Don't edit `_data/<lang>/tools.yml` directly: it's rewritten.
+To fix one translation by hand, correct its line in `_data/<lang>/tools.yml` (or `ui.yml`,
+`server.yml`), keeping the same `{placeholders}`. It stays until the English line changes; then
+Gemini translates it again, with your wording in front of it. A fix that must outlast even
+that goes in `_data/translation_overrides.yml` (language → section → key): it's laid over the
+translation on every push, so check it whenever its English changes.
 A game term that should always read the same goes in `_data/terminology.json` instead.
 Keep sections to about 25–60 strings. To see what would be sent, run
 `ruby _scripts/translate_sections.rb --check`.

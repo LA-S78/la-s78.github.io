@@ -2508,7 +2508,7 @@ lantern:
   inspect_have_other: Vous avez {n} exemplaires
   rank_r5: Chef d'alliance (R5)
   store_try: Essayer l'image de la tempête
-  store_note: Intendants seulement. Affiche une image de tempête provenant de la nouvelle boutique d'images, uniquement sur votre écran.
+  store_note: Intendants seulement. Affiche une image de tempête provenant du nouveau stockage d'images, uniquement sur votre écran.
   store_ok: L'image de la tempête s'est chargée en {n} secondes.
   store_bad: L'image de la tempête n'a pas pu se charger, le feu ordinaire reste.
   test_title: Panneau de test
@@ -2563,7 +2563,7 @@ lantern:
   rescue_left: 'La caravane de secours est partie sans être payée : le niveau du feu est perdu et les pièces ont été remboursées.'
   rescue_sent: 'La caravane de secours a été renvoyée : le niveau du feu est perdu et les pièces ont été remboursées.'
   caravan_sent: 'La caravane a été renvoyée : toutes les pièces ont été remboursées.'
-  caravan_mine: Vous avez contribué de {n}.
+  caravan_mine: Vous avez contribué à hauteur de {n}.
   feed_stoke: "{name} a alimenté"
   feed_relight: "{name} a rallumé le feu"
   feed_claim: "{name} a réclamé {sticker}"
@@ -2612,7 +2612,7 @@ lantern:
   feed_kindling: "{name} a acheté du petit bois sec"
   feed_chip: "{name} a contribué"
   feed_bought: "{name} a payé la caravane"
-  caravan_btn: Contribuer de {n}
+  caravan_btn: Contribuer à hauteur de {n}
   caravan_bought: Le tonneau de la caravane a été ajouté (+{oil}%), payé par {names}.
   caravan_left_xp: 'La caravane est partie sans être payée : les pièces ont été remboursées, ainsi que l''XP pour la contribution.'
   caravan_left_none: 'La caravane est repartie : personne n''a acheté son tonneau.'
@@ -2693,8 +2693,8 @@ lantern:
   boost_active: Votre booster brûle toujours. Achetez-en un autre quand il se termine.
   too_poor: Cela coûte {cost} pièces, et vous en avez {coins}.
   titles_title: Titres
-  titles_note: Votre titre s'affiche sous votre nom sur votre carte de profil et à côté dans les classements. Les niveaux et le jeu en permettent d'en gagner certains ; les autres sont pour des pièces et à vous pour de bon.
-  titles_level_group: Depuis votre niveau
+  titles_note: Votre titre s'affiche sous votre nom sur votre carte de profil et à côté dans les classements. Les niveaux et le jeu permettent d'en gagner certains ; les autres s'achètent avec des pièces et sont à vous pour toujours.
+  titles_level_group: Grâce à votre niveau
   titles_earned_group: Gagnés par le jeu
   titles_bought_group: Pour des pièces
   titles_from_level: Niveau {level}
@@ -2714,7 +2714,7 @@ lantern:
   titles_from_trader: Du Marchand Itinérant
   trader_title: Le Marchand Itinérant
   trader_note: 'Nouvelles marchandises chaque lundi (UTC) : un titre vendu uniquement cette semaine-là, et un objectif auquel toute l''alliance donne des pièces.'
-  trader_ends: Part dans {when}
+  trader_ends: Part {when}
   trader_title_note: 'Titre de la semaine : vendu uniquement cette semaine, et il revient rarement.'
   trader_owned: Le vôtre
   trader_goal_title: L'objectif de l'alliance
@@ -2746,7 +2746,7 @@ lantern:
   flame_steward_note: 'Intendants seulement pour le moment : encore en cours de création.'
   flames_note: 'Alimentez dans votre propre couleur : la balise brûle ainsi, ici et dans l''image du jeu sur Discord, jusqu''à ce que quelqu''un alimente à nouveau. Les couleurs achetées sont à vous pour de bon.'
   char_title: Votre personnage
-  char_note2: Qui se tient au feu pour vous après que vous ayez alimenté ou réclamé un autocollant. Libre de changer.
+  char_note2: Qui se tient près du feu pour vous après que vous avez alimenté ou réclamé un autocollant. Changement gratuit.
   char_animals: Animaux
   char_stbernard: Saint-Bernard
   char_sheepdog: Chien de berger
@@ -2828,7 +2828,7 @@ lantern:
   spare_keep_last_burn: 'Vous pouvez seulement brûler un doublon : votre dernier exemplaire normal et votre dernier Brillant sont toujours gardés. Avec deux de la même sorte, vous pouvez en brûler un.'
   burned: Vous avez brûlé un {name} pour {coins} pièces.
   merge_btn: Fusionner {need} → {up}
-  merge_shiny_btn: Fusionner {need} Brillant → {up}
+  merge_shiny_btn: Fusionner {need} Brillants → {up}
   merge_note: Fusionnez {need} exemplaires {rarity} en double (celui-ci en premier) en un autocollant {up} aléatoire. Vous avez {have} exemplaires {rarity} en double.
   merge_short: Avec {need} exemplaires {rarity} en double, vous pouvez les fusionner en un autocollant {up} aléatoire. Vous en avez {have}.
   merge_shiny_note: Fusionnez {need} exemplaires {rarity} Brillants en double (celui-ci en premier) en un autocollant {up} Brillant aléatoire. Vous avez {have} exemplaires {rarity} Brillants en double.

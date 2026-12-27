@@ -2368,9 +2368,9 @@ lantern:
   wlo_only: Mantieni accesa la Lanterna è un gioco di WLO. Accedi come membro WLO per giocare.
   loading: Accensione lanterna…
   load_failed: Impossibile raggiungere il faro. Riprovo tra poco.
-  state_roaring: Fiamma scoppiettante
+  state_roaring: Fiamma ruggente
   state_steady: Fiamma costante
-  state_smoldering: Braci ardenti
+  state_smoldering: Braci fumanti
   state_cold: Cenere fredda
   drop_pct: "{n}% probabilità di ottenimento"
   oil: "{n}% olio"
@@ -2508,7 +2508,7 @@ lantern:
   inspect_have_other: Hai {n} copie
   rank_r5: Capo alleanza (R5)
   store_try: Prova l'immagine della tempesta
-  store_note: Solo Stewards. Mostra un'immagine della tempesta dal nuovo negozio di immagini, solo sul tuo schermo.
+  store_note: Solo Stewards. Mostra un'immagine della tempesta dal nuovo archivio di immagini, solo sul tuo schermo.
   store_ok: L'immagine della tempesta è stata caricata in {n} secondi.
   store_bad: L'immagine della tempesta non è stata caricata, rimane il fuoco normale.
   test_title: Pannello test
@@ -2549,7 +2549,7 @@ lantern:
   gale_calmed: La burrasca è stata respinta da {names}.
   gale_passed: 'La burrasca si è esaurita: nessuno ha protetto la fiamma in tempo.'
   thief_title: Un ladro d'olio!
-  thief_text: Ruba il {n}% dell'olio al minuto, nascondendosi dietro uno dei barili. Ogni giocatore può cercarne uno. Scappa {when}.
+  thief_text: Ruba il {n}% dell'olio al minuto, nascondendosi dietro uno dei barili. Ogni giocatore può perquisirne uno. Scappa {when}.
   thief_barrel: Barile {n}
   thief_mine: Hai cercato nel tuo barile. Gli altri possono provare il resto.
   thief_caught: "{name} ha catturato il ladro d'olio: il {n}% dell'olio è tornato."
@@ -2559,7 +2559,7 @@ lantern:
   rescue_title: Una carovana di soccorso!
   rescue_text: Il fuoco si è spento al livello {level}. Il suo barile (+{oil}%) riaccende il fuoco a quel livello per {need} monete, pagate insieme ({have}/{need} finora). Parte {when}; se non pagata, il livello viene perso e le monete di tutti tornano indietro.
   rescue_skip_btn: Mandala via
-  rescue_bought: 'Il barile della carovana di soccorso è entrato: il fuoco è tornato al livello {level}, pagato da {names}. Se si spegne di nuovo prima di salire di livello, il prossimo soccorso costerà di più.'
+  rescue_bought: 'Il barile della carovana di soccorso è stato versato nel fuoco: il fuoco è tornato al livello {level}, pagato da {names}. Se si spegne di nuovo prima di salire di livello, il prossimo soccorso costerà di più.'
   rescue_left: 'La carovana di soccorso è partita senza essere pagata: il livello del fuoco è perso e le monete sono tornate.'
   rescue_sent: 'La carovana di soccorso è stata mandata via: il livello del fuoco è perso e le monete sono tornate.'
   caravan_sent: 'La carovana è stata mandata via: le monete sono tornate.'
@@ -2613,7 +2613,7 @@ lantern:
   feed_chip: "{name} ha contribuito"
   feed_bought: "{name} ha pagato la carovana"
   caravan_btn: Contribuisci con {n}
-  caravan_bought: Il barile della carovana è entrato (+{oil}%), pagato da {names}.
+  caravan_bought: Il barile della carovana è stato versato nel fuoco (+{oil}%), pagato da {names}.
   caravan_left_xp: 'La carovana è partita senza essere pagata: le monete sono tornate indietro, insieme ai PE per il contributo.'
   caravan_left_none: 'La carovana è passata oltre: nessuno ha comprato il barile.'
   damp_title: Legna umida!
@@ -2630,14 +2630,14 @@ lantern:
   test_damp: Legna umida ora
   test_torches: Lanterne di segnalazione ora
   test_chest: Scrigno sigillato ora
-  test_wipe: Ripristina il gioco di test
-  test_wipe_beacon: Ripristina il faro
-  test_wipe_xp: Ripristina livelli e PE
-  test_wipe_stickers: Ripristina adesivi
-  test_wipe_all_confirm: Ripristinare il gioco di test per tutti? Ogni album, livello e PE nel sito di test viene cancellato e il faro torna al livello 1.
-  test_wipe_beacon_confirm: Ripristinare il faro di test? Torna al livello 1 e spento. I giocatori mantengono livelli, PE e adesivi.
-  test_wipe_xp_confirm: Ripristinare livello e PE di ogni giocatore di test? I loro adesivi e il faro rimangono.
-  test_wipe_stickers_confirm: Ripristinare gli adesivi di ogni giocatore di test? I loro livelli, PE e il faro rimangono.
+  test_wipe: Azzera il gioco di test
+  test_wipe_beacon: Azzera il faro
+  test_wipe_xp: Azzera livelli e PE
+  test_wipe_stickers: Cancella adesivi
+  test_wipe_all_confirm: Azzerare il gioco di test per tutti? Ogni album, livello e PE nel sito di test viene cancellato e il faro torna al livello 1.
+  test_wipe_beacon_confirm: Azzerare il faro di test? Torna al livello 1 e spento. I giocatori mantengono livelli, PE e adesivi.
+  test_wipe_xp_confirm: Azzerare livello e PE di ogni giocatore di test? I loro adesivi e il faro rimangono.
+  test_wipe_stickers_confirm: Cancellare gli adesivi di ogni giocatore di test? I loro livelli, PE e il faro rimangono.
   test_done: Modifica di test effettuata.
   round_title: "✨ Scintille stanno salendo dal faro!"
   round_help: Tocca una lanterna (o premi 1–5) quando una scintilla la raggiunge. Il primo a catturare una scintilla la terrà.
@@ -2749,7 +2749,7 @@ lantern:
   char_note2: Chi sta al fuoco per te dopo che hai alimentato o reclamato un adesivo. Gratuito da cambiare.
   char_animals: Animali
   char_stbernard: San Bernardo
-  char_sheepdog: Pastore
+  char_sheepdog: Cane da pastore
   char_fox: Volpe
   char_cat: Gatto
   char_yours: Il tuo personaggio
@@ -2827,8 +2827,8 @@ lantern:
   spare_keep_last: 'Puoi scambiare o bruciare solo un duplicato: l''ultima copia regolare e l''ultima Lucente sono sempre tenute. Con due dello stesso tipo puoi scambiarne o bruciarne una.'
   spare_keep_last_burn: 'Puoi bruciare solo un duplicato: l''ultima copia regolare e l''ultima Lucente sono sempre tenute. Con due dello stesso tipo puoi bruciarne una.'
   burned: Hai bruciato un {name} per {coins} monete.
-  merge_btn: Fondine {need} → {up}
-  merge_shiny_btn: Fondine {need} Lucenti → {up}
+  merge_btn: Fondi {need} → {up}
+  merge_shiny_btn: Fondi {need} Lucenti → {up}
   merge_note: Fondi {need} copie duplicate {rarity} (questa per prima) in un adesivo {up} casuale. Hai {have} copie duplicate {rarity}.
   merge_short: Con {need} copie duplicate {rarity} puoi fonderle in un adesivo {up} casuale. Ne hai {have}.
   merge_shiny_note: Fondi {need} copie duplicate {rarity} Lucenti (questa per prima) in un adesivo {up} Lucente casuale. Hai {have} copie duplicate {rarity} Lucenti.

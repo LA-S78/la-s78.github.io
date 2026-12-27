@@ -2370,13 +2370,13 @@ lantern:
   load_failed: No se pudo alcanzar la baliza. Intentando de nuevo en breve.
   state_roaring: Llama rugiente
   state_steady: Llama constante
-  state_smoldering: Brasas ardientes
+  state_smoldering: Brasas humeantes
   state_cold: Ceniza fría
   drop_pct: "{n}% de probabilidad de aparición"
   oil: "{n}% de aceite"
   oil_label: Aceite
-  burning_for: Ardiendo por {time}
-  cold_for: Frío por {time}
+  burning_for: Lleva {time} encendido
+  cold_for: Lleva {time} apagado
   never_lit: Nunca encendido
   stoke_now: Alimentar (+{n}%)
   relight_now: Reencender (+{n}%)
@@ -2508,7 +2508,7 @@ lantern:
   inspect_have_other: Tienes {n} copias
   rank_r5: Líder de alianza (R5)
   store_try: Probar la imagen de tormenta
-  store_note: Solo para administradores. Muestra una imagen de tormenta de la nueva tienda de imágenes, solo en tu pantalla.
+  store_note: Solo para administradores. Muestra una imagen de tormenta del nuevo almacén de imágenes, solo en tu pantalla.
   store_ok: La imagen de tormenta se cargó en {n} segundos.
   store_bad: La imagen de tormenta no se cargó, así que permanece el fuego normal.
   test_title: Panel de prueba
@@ -2522,11 +2522,11 @@ lantern:
   test_rarity_unlinked: 'Aún no encontrado en el juego (¿renombrado o no en estas alianzas?): {names}'
   notice_close: Cerrar
   info_toggle: Información
-  live_on: 'Actualizaciones en vivo: encendido.'
+  live_on: 'Actualizaciones en vivo: activadas.'
   live_connecting: 'Actualizaciones en vivo: conectando...'
-  live_off: 'Actualizaciones en vivo: apagado ({why}). En su lugar, la página verifica cada 30 segundos.'
+  live_off: 'Actualizaciones en vivo: desactivadas ({why}). En su lugar, la página verifica cada 30 segundos.'
   live_channel: canal
-  live_off_plain: 'Actualizaciones en vivo: apagado. En su lugar, la página verifica cada 30 segundos.'
+  live_off_plain: 'Actualizaciones en vivo: desactivadas. En su lugar, la página verifica cada 30 segundos.'
   alerts_off: Alertarme
   alerts_on: Alertas encendidas
   alerts_said: Recibirás una notificación cuando comience un evento o una ronda de chispas mientras esta pestaña esté en segundo plano (durante 10 minutos después de salir de ella).
@@ -2549,7 +2549,7 @@ lantern:
   gale_calmed: La ráfaga fue contenida por {names}.
   gale_passed: 'La ráfaga se disipó: nadie protegió la llama a tiempo.'
   thief_title: "¡Un ladrón de aceite!"
-  thief_text: Roba el {n}% del aceite por minuto, escondiéndose detrás de uno de los barriles. Cada jugador puede buscar uno. Huye {when}.
+  thief_text: Roba el {n}% del aceite por minuto, escondiéndose detrás de uno de los barriles. Cada jugador puede registrar uno. Huye {when}.
   thief_barrel: Barril {n}
   thief_mine: Has buscado en tu barril. Otros pueden intentar con el resto.
   thief_caught: "{name} atrapó al ladrón de aceite: regresó el {n}% del aceite."
@@ -2559,8 +2559,8 @@ lantern:
   rescue_title: "¡Una caravana de rescate!"
   rescue_text: El fuego se apagó en el nivel {level}. Su barril (+{oil}%) devuelve el fuego a ese nivel por {need} monedas, pagadas en conjunto ({have}/{need} hasta ahora). Se va {when}; si no se paga, el nivel se pierde y las monedas de todos regresan.
   rescue_skip_btn: Despedirla
-  rescue_bought: 'El barril de la caravana de rescate fue ingresado: el fuego vuelve al nivel {level}, pagado por {names}. Si se apaga de nuevo antes de ganar un nivel, el siguiente rescate cuesta más.'
-  rescue_left: 'La caravana de rescate se fue sin pagar: el nivel del fuego se pierde y todas las monedas regresaron.'
+  rescue_bought: 'El barril de la caravana de rescate se añadió al fuego: el fuego vuelve al nivel {level}, pagado por {names}. Si se apaga de nuevo antes de ganar un nivel, el siguiente rescate cuesta más.'
+  rescue_left: 'La caravana de rescate se fue sin que se completara el pago: el nivel del fuego se pierde y todas las monedas regresaron.'
   rescue_sent: 'La caravana de rescate fue despedida: el nivel del fuego se pierde y todas las monedas regresaron.'
   caravan_sent: 'La caravana fue despedida: todas las monedas regresaron.'
   caravan_mine: Has contribuido con {n}.
@@ -2613,8 +2613,8 @@ lantern:
   feed_chip: "{name} contribuyó"
   feed_bought: "{name} pagó la caravana"
   caravan_btn: Contribuir con {n}
-  caravan_bought: El barril de la caravana fue ingresado (+{oil}%), pagado por {names}.
-  caravan_left_xp: 'La caravana se fue sin pagar: las monedas regresaron, junto con la XP por contribuir.'
+  caravan_bought: El barril de la caravana se añadió al fuego (+{oil}%), pagado por {names}.
+  caravan_left_xp: 'La caravana se fue sin que se completara el pago: se devolvieron las monedas y se retiró la XP por contribuir.'
   caravan_left_none: 'La caravana siguió su camino: nadie compró su barril.'
   damp_title: "¡Madera húmeda!"
   damp_text: Una alimentación añade la mitad de su aceite hasta que {need} jugadores sequen la madera ({have}/{need} hasta ahora), o alguien compre leña seca por {cost} monedas. Se seca sola {when}.
@@ -2693,7 +2693,7 @@ lantern:
   boost_active: Tu potenciador aún está ardiendo. Compra otro cuando termine.
   too_poor: Eso cuesta {cost} monedas, y tienes {coins}.
   titles_title: Títulos
-  titles_note: Tu título aparece debajo de tu nombre en tu tarjeta de perfil y al lado en las tablas de clasificación. Los niveles y el juego ganan algunos; el resto son por monedas y tuyos para siempre.
+  titles_note: Tu título aparece debajo de tu nombre en tu tarjeta de perfil y al lado en las tablas de clasificación. Algunos se consiguen con niveles y jugando; el resto se compran con monedas y son tuyos para siempre.
   titles_level_group: De tu nivel
   titles_earned_group: Ganados jugando
   titles_bought_group: Por monedas
@@ -2746,10 +2746,10 @@ lantern:
   flame_steward_note: 'Solo para administradores por ahora: todavía en proceso.'
   flames_note: 'Alimenta en tu propio color: la baliza arde en él, aquí y en la imagen del juego en Discord, hasta que alguien alimente de nuevo. Los colores comprados son tuyos para siempre.'
   char_title: Tu personaje
-  char_note2: Quién está en el fuego por ti después de que alimentas o reclamas un sticker. Libre de cambiar.
+  char_note2: Quién está junto al fuego por ti después de que alimentas o reclamas un sticker. Puedes cambiarlo gratis.
   char_animals: Animales
   char_stbernard: San Bernardo
-  char_sheepdog: Pastor ganadero
+  char_sheepdog: Perro pastor
   char_fox: Zorro
   char_cat: Gato
   char_yours: Tu personaje
@@ -2757,7 +2757,7 @@ lantern:
   char_change: Toca para elegir
   char_auto: Sorpréndeme
   char_n: Personaje {n}
-  char_now: Ese eres tú en el fuego ahora. Los demás lo ven desde tu próxima alimentación.
+  char_now: Ese eres tú junto al fuego ahora. Los demás lo ven desde tu próxima alimentación.
   char_auto_now: El juego elige de nuevo por ti.
   flame_gold: Oro
   flame_red: Rojo
