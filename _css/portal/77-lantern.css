@@ -2210,7 +2210,8 @@
   color: #78350f;
   border-bottom-color: rgba(180, 83, 9, 0.55);
 }
-.ln-guest.is-achieve .ln-slot-btn {
+/* (one not held is a picture; a held one opens in the viewer) */
+.ln-guest.is-achieve div.ln-slot-btn {
   cursor: default;
 }
 .ln-achieve-level {
