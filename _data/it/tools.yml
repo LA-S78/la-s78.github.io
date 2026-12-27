@@ -2400,6 +2400,7 @@ lantern:
   drop_claim: Tocca per reclamare
   drop_announce: Un adesivo è caduto dal faro. Il primo a reclamarlo lo terrà.
   shiny_word: Brillante
+  new_word: Nuovo
   level_up: Hai raggiunto il livello {level}!
   failed: Non ha funzionato. Riprova per favore.
   my_level: Il tuo livello

@@ -2136,6 +2136,7 @@
       "drop_claim": "a14add51",
       "drop_announce": "8d1c20c1",
       "shiny_word": "92f708db",
+      "new_word": "e9f7cceb",
       "level_up": "b722d8b1",
       "failed": "e283e3c0",
       "my_level": "a19456cd",
@@ -4258,5 +4259,9 @@
       "coming_soon": "dea484ab"
     }
   },
-  "pending": {}
+  "pending": {
+    "tr/lantern": [
+      "new_word"
+    ]
+  }
 }

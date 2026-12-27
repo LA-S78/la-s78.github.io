@@ -2400,6 +2400,7 @@ lantern:
   drop_claim: Appuyez pour réclamer
   drop_announce: Un autocollant est tombé de la balise. Le premier à le réclamer le garde.
   shiny_word: Brillant
+  new_word: Nouveau
   level_up: Vous avez atteint le niveau {level} !
   failed: Une erreur est survenue. Veuillez réessayer.
   my_level: Votre niveau

@@ -1864,7 +1864,7 @@
   margin-top: 10px;
   padding-bottom: 12px;
 }
-/* A sticker found in a folded section */
+/* A new sticker in this section, not seen yet */
 .is-fresh > .ln-fold > span:first-child::after {
   content: '';
   display: inline-block;
@@ -1986,7 +1986,8 @@
   }
 }
 .ln-star,
-.ln-count {
+.ln-count,
+.ln-new {
   position: absolute;
   z-index: 2;
   display: inline-flex;
@@ -1995,6 +1996,17 @@
   font-size: 0.68rem;
   font-weight: 800;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+/* A sticker new to this player (js/lantern.js, findUnseen) */
+.ln-new {
+  top: 0;
+  left: 0;
+  padding: 2px 7px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .ln-star {
   top: 0;

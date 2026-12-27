@@ -69,6 +69,7 @@ const RANK_ORDER = { relic: 0, epic: 1, rare: 2, uncommon: 3, common: 4 };
 const TYPE_ORDER = { R5: 0, R4: 1, R3: 2, R2: 3, R1: 4 };
 const SORT_KEY = 'lantern-sort';
 const FOLD_KEY = 'lantern-open';
+const SEEN_KEY = 'lantern-seen'; // { who, ids: { <sticker>: 1, or 2 with its Shiny } }
 const TAB_KEY = 'lantern-tab';
 // The tabs under the game (owner, 2026-12-18), in order; the album first
 const TABS = ['album', 'me', 'ranking', 'shop', 'style', 'fire'];
@@ -211,10 +212,11 @@ const state = {
   // The album narrowed (owner, 2026-12-26; not kept either): one part of it ('' all), owned only
   cat: '',
   owned: false,
-  // The album's sections open on this device (the rest are folded to their heading), and those
-  // with a sticker found since they were last open
+  // The album's sections open on this device (the rest are folded to their heading)
   open: new Set(['one']),
-  fresh: new Set(),
+  // New stickers: not seen yet, and those marked "New" (until the page is left, or opened)
+  unseen: new Set(),
+  marked: new Set(),
   tab: 'album',
   board: { stat: 'stickers', range: 'week' }, // the leaderboard on show
   shop: 'shop', // the Shop tab's side: 'shop' or 'trader'
@@ -551,7 +553,7 @@ function drawFolds() {
     head.disabled = fixed;
     head.setAttribute('aria-expanded', String(open));
     part.classList.toggle('is-folded', !open);
-    part.classList.toggle('is-fresh', !open && state.fresh.has(id));
+    part.classList.toggle('is-fresh', !!part.querySelector('.ln-slot.is-unseen'));
   }
   if (outliner) {
     outliner.disconnect();
@@ -562,7 +564,6 @@ function drawFolds() {
 function toggleFold(id) {
   if (state.open.has(id)) state.open.delete(id);
   else state.open.add(id);
-  state.fresh.delete(id);
   try {
     localStorage.setItem(FOLD_KEY, JSON.stringify([...state.open]));
   } catch {
@@ -571,9 +572,95 @@ function toggleFold(id) {
   drawFolds();
 }
 
+// --- New stickers (owner, 2026-12-27): a first copy, or a first Shiny one, is marked "New" and
+// its section has a dot until the player has seen it: in view for a second, or opened. Each
+// device remembers what was seen on it; the first visit, everything held counts as seen. ---
+
+const SEEN_MS = 1000;
+const kindOf = (got) => (got.shiny ? 2 : 1);
+
+function readSeen() {
+  try {
+    const seen = JSON.parse(stored(SEEN_KEY) || 'null');
+    if (seen?.ids && seen.who === stored('auth-username')) return seen.ids;
+  } catch {
+    // (begun again)
+  }
+  return null;
+}
+function saveSeen(ids) {
+  try {
+    localStorage.setItem(SEEN_KEY, JSON.stringify({ who: stored('auth-username'), ids }));
+  } catch {
+    // (private windows: nothing is remembered)
+  }
+}
+
+/** Which held stickers this device hasn't shown yet (one lost since, by a wipe, is forgotten). */
+function findUnseen(mine) {
+  const held = Object.entries(mine).filter(([, got]) => got?.n > 0);
+  const seen = readSeen();
+  const ids = Object.fromEntries(
+    held
+      .filter(([id]) => !seen || seen[id])
+      .map(([id, got]) => [id, seen ? Math.min(seen[id], kindOf(got)) : kindOf(got)]),
+  );
+  if (!seen || JSON.stringify(ids) !== JSON.stringify(seen)) saveSeen(ids);
+  state.unseen = new Set(
+    held.filter(([id, got]) => (ids[id] || 0) < kindOf(got)).map(([id]) => id),
+  );
+  for (const id of state.unseen) state.marked.add(id);
+}
+
+/** Seen: remembered, and its section's dot goes with the last one. `opened`: its mark too. */
+function markSeen(id, opened = false) {
+  const slot = document
+    .querySelector(`.ln-slot-btn[data-id="${CSS.escape(id)}"]`)
+    ?.closest('.ln-slot');
+  if (opened && state.marked.delete(id)) slot?.querySelector('.ln-new')?.remove();
+  if (!state.unseen.delete(id)) return;
+  const got = state.data.me.stickers?.[id];
+  if (got) saveSeen({ ...readSeen(), [id]: kindOf(got) });
+  slot?.classList.remove('is-unseen');
+  drawFolds();
+}
+
+const looking = new Map(); // a slot in view -> its second's timer
+const looker =
+  'IntersectionObserver' in window
+    ? new IntersectionObserver(
+        (list) => {
+          for (const { target, isIntersecting } of list) {
+            clearTimeout(looking.get(target));
+            looking.delete(target);
+            if (isIntersecting && !document.hidden)
+              looking.set(
+                target,
+                setTimeout(() => {
+                  if (document.hidden) return;
+                  looker.unobserve(target);
+                  markSeen(target.querySelector('.ln-slot-btn').dataset.id);
+                }, SEEN_MS),
+              );
+          }
+        },
+        { threshold: 0.6 },
+      )
+    : null;
+
+/** Watches the unseen stickers on show (after a redraw, or back on the page). */
+function watchUnseen() {
+  for (const timer of looking.values()) clearTimeout(timer);
+  looking.clear();
+  looker?.disconnect();
+  for (const slot of document.querySelectorAll('.ln-journal .ln-slot.is-unseen'))
+    looker?.observe(slot);
+}
+
 function drawAlbum() {
   const d = state.data;
   const mine = d.me.stickers || {};
+  findUnseen(mine);
   const byRarity = (a, b) =>
     RANK_ORDER[a.rarity] - RANK_ORDER[b.rarity] ||
     (TYPE_ORDER[a.rank] ?? 9) - (TYPE_ORDER[b.rank] ?? 9) ||
@@ -641,12 +728,13 @@ function drawAlbum() {
         ? `<img src="${altShown(s, got) ? altSrc(s) : shinyStill(s, got.shiny) ? shinySrc(s) : src}" alt="" loading="lazy" decoding="async">`
         : `${outline(src)}`;
     const name = got ? esc(s.name) : t('missing');
+    const fresh = state.marked.has(s.id) && got;
     const label = got
-      ? `${s.name}, ${rarityName(s.rarity)}${got.shiny ? `, ${t('shiny_word')}` : ''}`
+      ? `${s.name}, ${rarityName(s.rarity)}${got.shiny ? `, ${t('shiny_word')}` : ''}${fresh ? `, ${t('new_word')}` : ''}`
       : `${t('missing')}, ${rarityName(s.rarity)}`;
-    return `<li class="ln-slot${got ? ' is-owned' : ''}${got?.shiny ? ' is-shiny' : ''}">
+    return `<li class="ln-slot${got ? ' is-owned' : ''}${got?.shiny ? ' is-shiny' : ''}${state.unseen.has(s.id) ? ' is-unseen' : ''}">
       <button type="button" class="ln-slot-btn" data-id="${esc(s.id)}" aria-label="${esc(label)}"${got ? '' : ' disabled'}>
-        <span class="ln-art">${pic}${got?.n > 1 ? `<span class="ln-count">${esc(t('owned_count', { n: got.n }))}</span>` : ''}${got?.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}</span>
+        <span class="ln-art">${pic}${got?.n > 1 ? `<span class="ln-count">${esc(t('owned_count', { n: got.n }))}</span>` : ''}${got?.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}${fresh ? `<span class="ln-new">${esc(t('new_word'))}</span>` : ''}</span>
         <span class="ln-crown-row">${s.rank === 'R5' ? crown : ''}</span>
         <span class="ln-name${s.name.length > 12 ? ' is-long' : ''}">${name}</span>
         <span class="ln-rarity ln-r-${esc(s.rarity)}">${esc(rarityName(s.rarity))}</span>
@@ -723,6 +811,7 @@ function drawAlbum() {
   // Nothing at all to show (the spares' own note says so when it's only that)
   const any = pageOne.length || pageTwo.length || tags.length || !$('ln-achieve').hidden;
   $('ln-filter-none').hidden = !narrowed || !!any || !$('ln-dupes-none').hidden;
+  watchUnseen();
 }
 
 // The album's groups off the set's pages, in order after the guest alliances (as the server's)
@@ -3093,6 +3182,7 @@ function inspect(id, { fresh = false } = {}) {
   const got = d.me.stickers?.[id];
   if (!s || !got) return;
   viewing = id;
+  markSeen(id, true);
   const dlg = $('ln-inspect');
   dlg.classList.toggle('is-shiny', Boolean(got.shiny));
   $('ln-inspect-art').innerHTML = s.image ? stickerArt(s, got) : shield;
@@ -3224,11 +3314,6 @@ function toastPic(p) {
 function markNew(id) {
   const slot = document.querySelector(`.ln-slot-btn[data-id="${CSS.escape(id)}"]`);
   slot?.closest('.ln-slot')?.classList.add('is-new');
-  const part = slot?.closest('[data-part].is-folded');
-  if (part) {
-    state.fresh.add(part.dataset.part);
-    drawFolds();
-  }
 }
 function announce(text) {
   $('ln-announce').textContent = '';
@@ -4936,6 +5021,7 @@ function start() {
     }
     clearTimeout(push.away);
     calmAlerts();
+    watchUnseen();
     state.input = Date.now();
     check();
     // A round under way is asked for again (without Ably: its 2-second asking stopped while
