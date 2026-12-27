@@ -2339,15 +2339,15 @@ season_pauses:
   fix_no_weeks: Aktuell kann keine kommende Woche korrigiert werden.
 lantern:
   page_title: Halte die Laterne an
-  support_line: 'Dieses Spiel ist kostenlos. Wenn du bei den laufenden Kosten helfen möchtest:'
+  support_line: 'Dieses Spiel ist kostenlos. Falls du bei den Betriebskosten helfen möchtest:'
   support_link: Unterstütze die Seite
   ribbon: "[{tag}] {set} · Leuchtfeuer-Level {level}"
   sign_in_needed: Melde dich mit Discord an, um zu spielen.
   sign_in: Mit Discord anmelden
-  wlo_only: "„Keep the Lantern Lit“ ist ein Spiel von WLO. Melde dich als WLO-Mitglied an, um zu spielen."
+  wlo_only: "„Halte die Laterne an“ ist das Spiel von WLO. Melde dich als WLO-Mitglied an, um zu spielen."
   loading: Entzünde die Laterne…
-  load_failed: Das Leuchtfeuer konnte nicht erreicht werden. Wir versuchen es in Kürze erneut.
-  state_roaring: Tosende Flamme
+  load_failed: Das Leuchtfeuer konnte nicht erreicht werden. Versuche es in Kürze erneut.
+  state_roaring: Rauschende Flamme
   state_steady: Stetige Flamme
   state_smoldering: Glimmende Glut
   state_cold: Kalte Asche
@@ -2357,47 +2357,47 @@ lantern:
   burning_for: Brennt seit {time}
   cold_for: Kalt seit {time}
   never_lit: Nie entzündet
-  stoke_now: Nachlegen (+{n}%)
+  stoke_now: Anfachen (+{n}%)
   relight_now: Neu entzünden (+{n}%)
   stoke_others: Jemand anderes ist dran
-  stoke_wait: Nächstes Nachlegen {when}
-  brazier_label: 'Das Becken: {state}, {n}% Öl. Tippen zum Nachlegen.'
-  hint_oil: Einmal pro Minute nachlegen, gemeinsam mit allen · dein Nachlegen bringt alle {every} Belohnungen · {chance}% Drop-Chance jetzt · {shiny}% Glänzend
-  hint_reward_wait: 'Dein nächstes Nachlegen mit Belohnung: {when}'
+  stoke_wait: Nächstes Anfachen {when}
+  brazier_label: 'Das Becken: {state}, {n}% Öl. Tippe zum Anfachen.'
+  hint_oil: Einmal Anfachen pro Minute, geteilt durch alle · Dein Anfachen bringt Belohnungen alle {every} · {chance}% Drop-Chance jetzt · {shiny}% Glänzend
+  hint_reward_wait: 'Dein nächstes belohntes Anfachen: {when}'
   fact_next: Nächstes Level
-  fact_next_top: Top-Level
+  fact_next_top: Höchstes Level
   fact_best: Beste Serie
   fact_best_value: Level {level}
   fact_cold: Wird kalt
-  fact_last: Zuletzt nachgelegt
+  fact_last: Zuletzt angefacht
   fact_last_value: "{name}, {when}"
-  drop_heading: "{rarity} Sticker!"
-  drop_heading_shiny: Glänzender {rarity} Sticker!
+  drop_heading: "{rarity} Aufkleber!"
+  drop_heading_shiny: Glänzender {rarity} Aufkleber!
   drop_claim: Zum Beanspruchen tippen
-  drop_announce: Ein Sticker ist vom Leuchtfeuer gefallen. Wer ihn zuerst beansprucht, behält ihn.
+  drop_announce: Ein Aufkleber ist vom Leuchtfeuer gefallen. Wer ihn zuerst beansprucht, darf ihn behalten.
   shiny_word: Glänzend
   level_up: Du hast Level {level} erreicht!
   failed: Das hat nicht funktioniert. Bitte versuche es erneut.
   my_level: Dein Level
   my_xp: "{into}/{need} XP bis Level {next}"
   journal_title: "[{tag}] Feldbuch · {set}"
-  collected: Gesammelt {have}/{all} Sticker · {shiny} Glänzend
+  collected: Gesammelt {have}/{all} Aufkleber · {shiny} Glänzend
   page_one: Seite I · Offiziere
   page_two: Seite II · Mitglieder
   sort_label: Buch sortieren
   theme_label: Thema
-  theme_auto: Automatisch (Seasons der Seite)
+  theme_auto: Automatisch (Saisons der Seite)
   theme_classic: Klassisch
   theme_courtyard: Innenhof
   theme_christmas: Weihnachten
   theme_newyear: Neujahr
   theme_steward_note: 'Stewards: Ändert die Seite und die Discord-Nachricht für alle.'
-  theme_saved: 'Thema gesetzt: {theme}.'
+  theme_saved: 'Thema eingestellt: {theme}.'
   sort_type: Nach Rang
   sort_rarity: Nach Seltenheit
   dupes_toggle: Duplikate
-  dupes_none: 'Noch keine doppelten Exemplare: Ein Sticker erscheint hier, sobald du zwei von einer Art besitzt (zwei normale oder zwei glänzende).'
-  tabs_label: Spielbereiche
+  dupes_none: 'Noch keine Ersatzkopien: Ein Aufkleber wird hier angezeigt, sobald du zwei von einer Sorte besitzt (zwei normale oder zwei glänzende).'
+  tabs_label: Die Teile des Spiels
   tab_album: Album
   tab_me: Profil
   tab_shop: Shop
@@ -2405,12 +2405,12 @@ lantern:
   tab_style: Stil
   tab_fire: Feuer
   page_rarity: Seite {n} · {rarities}
-  guests_title: "[{tag}] Gästesticker"
+  guests_title: "[{tag}] Gast-Aufkleber"
   guests_count: "{have}/{all}"
   guests_note: 'Freunde von {tag}: Sie fallen vom selben Feuer und zählen für dein Album.'
   guest_of: Gast von [{tag}]
   guests_afar_title: Gäste aus der Ferne
-  guests_afar_note: 'Freunde aus der Ferne: Sie fallen vom selben Feuer und zählen für dein Album.'
+  guests_afar_note: 'Freunde von weit her: Sie fallen vom selben Feuer und zählen für dein Album.'
   guest_afar: Gast aus der Ferne
   extras_title: Verschiedenes
   heroes_title: Helden
@@ -2418,38 +2418,38 @@ lantern:
   era_note: 'Aus Ära {n} von Last Asylum: Sie fallen vom selben Feuer und zählen für dein Album.'
   fire_title: Feuerspiel
   fire_note: 'Aus diesem Spiel selbst: Sie fallen vom selben Feuer und zählen für dein Album.'
-  cats_label: Anzeigen
-  cat_all: Alle Sticker
+  cats_label: Zeigen
+  cat_all: Alle Aufkleber
   cat_own: "[{tag}] Mitglieder"
   cat_guests: "[{tag}] Gäste"
   cat_eras: Beide Ären
   cat_count: "{have}/{all}"
   owned_toggle: Besessen
-  filter_none: Keine Sticker zum Anzeigen. Wähle einen anderen Teil des Albums oder deaktiviere „Besessen“.
+  filter_none: Hier gibt es keine Aufkleber zu sehen. Wähle einen anderen Teil des Albums oder deaktiviere „Besessen“.
   heroes_note: 'Die eigenen Helden von Last Asylum: Sie fallen vom selben Feuer und zählen für dein Album.'
-  extras_note: 'Keine Spieler, einfach Dinge, die man aufbewahren sollte: Sie fallen vom selben Feuer und zählen für dein Album.'
-  achieve_title: Erfolge
+  extras_note: 'Keine Spieler, nur Dinge, die man behalten sollte: Sie fallen vom selben Feuer und zählen für dein Album.'
+  achieve_title: Errungenschaften
   achieve_level: Level {level}
-  achieve_need_relights: "{n} Neu-Entzündungen"
-  achieve_need_stokes: "{n} Mal nachgelegt"
-  achieve_need_kinds: "{n} Sticker"
+  achieve_need_relights: "{n} Neuentzündungen"
+  achieve_need_stokes: "{n} Anfachungen"
+  achieve_need_kinds: "{n} Aufkleber"
   achieve_need_shinies: "{n} Glänzende"
-  achieve_need_shinyKinds: "{n} glänzende Arten"
+  achieve_need_shinyKinds: "{n} glänzende Sorten"
   achieve_need_given: "{n} gegeben"
-  achieve_note_titles: 'Verdient, nicht gefunden: Einer für jeden Titel, den dein Level bringt, und für einige Erfolge durch Spielen. Sie zählen nicht für dein Album.'
+  achieve_note_titles: 'Verdient, nie gefunden: Einer für jeden Titel, den dein Level bringt, und einige Titel, die durch das Spielen verdient wurden. Sie zählen nicht für dein Album.'
   achieve_locked: noch nicht verdient
-  achieve_new: "🏆 Neuer Erfolg: {name}!"
-  achieve_shiny_buy: Glänzend machen · {cost}
+  achieve_new: "🏆 Neue Errungenschaft: {name}!"
+  achieve_shiny_buy: Mach es glänzend · {cost}
   achieve_shiny_sure: 'Erneut drücken: {cost} Münzen'
-  achieve_shiny_done: "🌟 {name} ist jetzt glänzend! 🪙 {coins} verbleibend."
+  achieve_shiny_done: "🌟 {name} ist jetzt glänzend! 🪙 {coins} übrig."
   rarity_range: "{from} – {to}"
-  stat_stokes: Nachgelegt
-  stat_relights: Neu entzündet
-  stat_stickers: Sticker
+  stat_stokes: Anfachungen
+  stat_relights: Neuentzündungen
+  stat_stickers: Aufkleber
   stat_shiny: Glänzend
   stat_of: "{n}/{all}"
   place: 'Rang #{place} von {of} in WLO nach XP'
-  place_none: Lege beim Leuchtfeuer nach, um am WLO-Ranking teilzunehmen
+  place_none: Fache das Leuchtfeuer an, um WLOs Ranking beizutreten
   missing: "???"
   rarity_common: Gewöhnlich
   rarity_uncommon: Ungewöhnlich
@@ -2457,24 +2457,24 @@ lantern:
   rarity_epic: Episch
   rarity_relic: Relikt
   owned_count: "×{n}"
-  shiny_count: "{n} Glänzend"
+  shiny_count: "{n} glänzend"
   inspect_close: Schließen
   download: Herunterladen
-  download_shiny: Glänzend herunterladen (animiert)
-  download_shiny_still: Glänzend herunterladen
-  download_alt: Alt-Art herunterladen
+  download_shiny: Glänzendes herunterladen (animiert)
+  download_shiny_still: Glänzendes herunterladen
+  download_alt: Alt-Design herunterladen
   inspect_have_one: Du hast {n} Kopie
   inspect_have_other: Du hast {n} Kopien
-  rank_r5: Allianzführer (R5)
+  rank_r5: Allianz-Anführer (R5)
   test_title: Test-Panel
   test_note: 'Nur für Stewards auf der Testseite: Ändert das Testspiel für alle darauf. Nie auf der Live-Seite.'
-  test_drop: Sticker fallen lassen
-  test_drop_shiny: Glänzenden fallen lassen
+  test_drop: Einen Aufkleber fallen lassen
+  test_drop_shiny: Einen Glänzenden fallen lassen
   test_end_cooldown: Cooldown beenden
   test_rarity: Seltenheiten jetzt berechnen
   test_rarity_done: Seltenheiten aus der Stärke von {n} Spielern berechnet.
   test_rarity_none: 'Der Tracker hat nicht geantwortet: Seltenheiten sind unverändert.'
-  test_rarity_unlinked: 'Noch nicht im Spiel gefunden (umbenannt oder nicht in diesen Allianzen?): {names}'
+  test_rarity_unlinked: 'Im Spiel noch nicht gefunden (umbenannt oder nicht in diesen Allianzen?): {names}'
   notice_close: Schließen
   info_toggle: Info
   live_on: 'Live-Updates: an.'
@@ -2484,12 +2484,12 @@ lantern:
   live_off_plain: 'Live-Updates: aus. Die Seite prüft stattdessen alle 30 Sekunden.'
   alerts_off: Benachrichtige mich
   alerts_on: Benachrichtigungen an
-  alerts_said: Du erhältst eine Benachrichtigung, wenn ein Event oder eine Spark-Runde beginnt, während dieser Tab im Hintergrund ist (für 10 Minuten, nachdem du ihn verlassen hast).
+  alerts_said: Du erhältst eine Benachrichtigung, wenn ein Event oder eine Funkenrunde beginnt, während dieser Tab im Hintergrund ist (für 10 Minuten, nachdem du ihn verlassen hast).
   alerts_blocked: Benachrichtigungen sind in den Browsereinstellungen für diese Seite blockiert.
-  alerts_device_said: Dieses Gerät wird benachrichtigt, wenn eine Spark-Runde oder ein Event beginnt oder das Feuer fast aus ist, selbst wenn die Seite geschlossen ist.
-  alerts_drops: Auch wenn ein Sticker fällt
-  alerts_drops_help: Sticker werden oft innerhalb von Sekunden beansprucht, daher kommen viele dieser Benachrichtigungen zu spät.
-  alerts_ios: Füge auf iPhone oder iPad diese Seite zum Startbildschirm hinzu (Teilen → Zum Home-Bildschirm) und öffne sie von dort, um benachrichtigt zu werden, wenn die Seite geschlossen ist.
+  alerts_device_said: Dieses Gerät wird benachrichtigt, wenn eine Funkenrunde oder ein Event beginnt oder das Feuer fast aus ist, selbst wenn die Seite geschlossen ist.
+  alerts_drops: Auch wenn ein Aufkleber fällt
+  alerts_drops_help: Aufkleber werden oft innerhalb von Sekunden beansprucht, daher kommen viele davon zu spät an.
+  alerts_ios: Füge auf dem iPhone oder iPad diese Seite zum Home-Bildschirm hinzu (Teilen → Zum Home-Bildschirm) und öffne sie von dort, um benachrichtigt zu werden, wenn die Seite geschlossen ist.
   test_oil: Öl {n}%
   test_level_down: Leuchtfeuer-Level −1
   test_level_up: Leuchtfeuer-Level +1
@@ -2497,64 +2497,64 @@ lantern:
   test_gale: Ein Sturm jetzt
   test_thief: Ein Öldieb jetzt
   test_event_end: Event beenden
-  gale_title: Ein Sturm weht!
-  gale_text: Das Öl brennt dreimal so schnell, bis {need} Spieler die Flamme abschirmen ({have}/{need} bisher). Er endet {when}.
-  gale_btn: Flamme abschirmen
-  gale_mine: 'Du schirmst die Flamme ab. {have}/{need}: mehr Hände werden benötigt!'
+  gale_title: Ein Sturm braut sich zusammen!
+  gale_text: Das Öl brennt dreimal so schnell, bis {need} Spieler die Flamme schützen ({have}/{need} bisher). Er endet {when}.
+  gale_btn: Die Flamme schützen
+  gale_mine: 'Du schützt die Flamme. {have}/{need}: mehr Hände werden gebraucht!'
   gale_calmed: Der Sturm wurde von {names} abgehalten.
-  gale_passed: 'Der Sturm ist abgezogen: Niemand hat die Flamme rechtzeitig abgeschirmt.'
+  gale_passed: 'Der Sturm ist abgezogen: Niemand hat die Flamme rechtzeitig geschützt.'
   thief_title: Ein Öldieb!
-  thief_text: Er stiehlt {n}% des Öls pro Minute und versteckt sich hinter einem der Fässer. Jeder Spieler kann eines durchsuchen. Er flieht {when}.
+  thief_text: Er stiehlt {n}% des Öls pro Minute und versteckt sich hinter einem der Fässer. Jeder Spieler darf eines durchsuchen. Er flieht {when}.
   thief_barrel: Fass {n}
   thief_mine: Du hast dein Fass durchsucht. Andere können die restlichen versuchen.
   thief_caught: "{name} hat den Öldieb gefangen: {n}% des Öls kamen zurück."
   thief_escaped: Der Öldieb ist mit dem Öl entkommen.
   caravan_title: Ein Versorgungskarawanen!
-  caravan_text2: Sie verkauft ein Fass Öl (+{oil}%) für {need} Münzen, gemeinsam bezahlt ({have}/{need} bisher). Sie geht {when}; wenn sie bis dahin nicht bezahlt ist, kommen die Münzen aller zurück.
-  rescue_title: Ein Rettungskarawanen!
-  rescue_text: Das Feuer ist auf Level {level} ausgegangen. Ihr Fass (+{oil}%) bringt das Feuer für {need} Münzen auf dieses Level zurück, gemeinsam bezahlt ({have}/{need} bisher). Sie geht {when}; unbezahlt geht der Level verloren und alle Münzen kommen zurück.
+  caravan_text2: Sie verkauft ein Fass Öl (+{oil}%) für {need} Münzen, gemeinsam bezahlt ({have}/{need} bisher). Sie geht {when}; wenn sie bis dahin nicht bezahlt ist, erhalten alle ihre Münzen zurück.
+  rescue_title: Eine Rettungskarawane!
+  rescue_text: Das Feuer ging auf Level {level} aus. Ihr Fass (+{oil}%) bringt das Feuer auf diesem Level für {need} Münzen zurück, gemeinsam bezahlt ({have}/{need} bisher). Sie geht {when}; unbezahlt ist das Level verloren und alle erhalten ihre Münzen zurück.
   rescue_skip_btn: Wegschicken
-  rescue_bought: 'Das Fass der Rettungskarawane wurde eingesetzt: Das Feuer ist auf Level {level} zurück, bezahlt von {names}. Wenn es wieder ausgeht, bevor es einen Level gewinnt, kostet die nächste Rettung mehr.'
-  rescue_left: 'Die Rettungskarawane ging unbezahlt: Das Feuerlevel ist verloren und alle Münzen kamen zurück.'
-  rescue_sent: 'Die Rettungskarawane wurde weggeschickt: Das Feuerlevel ist verloren und alle Münzen kamen zurück.'
-  caravan_sent: 'Die Karawane wurde weggeschickt: Alle Münzen kamen zurück.'
+  rescue_bought: 'Das Fass der Rettungskarawane wurde eingeworfen: Das Feuer ist zurück auf Level {level}, bezahlt von {names}. Wenn es wieder ausgeht, bevor es ein Level gewinnt, kostet die nächste Rettung mehr.'
+  rescue_left: 'Die Rettungskarawane ist unbezahlt gegangen: Das Feuer-Level ist verloren und alle Münzen gingen zurück.'
+  rescue_sent: 'Die Rettungskarawane wurde weggeschickt: Das Feuer-Level ist verloren und alle Münzen gingen zurück.'
+  caravan_sent: 'Die Karawane wurde weggeschickt: Alle Münzen gingen zurück.'
   caravan_mine: Du hast {n} beigesteuert.
-  feed_stoke: "{name} hat nachgelegt"
+  feed_stoke: "{name} hat angefacht"
   feed_relight: "{name} hat das Feuer neu entzündet"
   feed_claim: "{name} hat {sticker} beansprucht"
   feed_claim_shiny: "{name} hat einen glänzenden {sticker} beansprucht"
-  feed_shield: "{name} hat die Flamme abgeschirmt"
+  feed_shield: "{name} hat die Flamme geschützt"
   feed_calmed: "{name} hat den Sturm abgehalten"
   feed_search: "{name} hat ein Fass durchsucht"
   feed_caught: "{name} hat den Dieb gefangen"
-  feed_torch: "{name} hat auf eine Laterne gedrückt"
+  feed_torch: "{name} hat eine Laterne gedrückt"
   feed_torchlit: "{name} hat die letzte Laterne entzündet"
   feed_chest: "{name} hat das Schloss versucht"
   feed_chestopen: "{name} hat die Truhe geöffnet"
-  feed_dry: "{name} hat geholfen, das Holz zu trocknen"
+  feed_dry: "{name} hat beim Trocknen des Holzes geholfen"
   torches_title: Die Signallaternen sind aus!
-  torches_text: 'Sie hängen in einem Ring: Das Drücken einer Laterne schaltet auch die auf jeder Seite um (1 und 5 sind Nachbarn). Entzünde alle fünf für +{oil}% Öl: Es kann in {moves} Zügen geschafft werden. Zeit läuft ab {when}.'
-  torches_text_trial: 'Sie hängen in einem Ring: Das Drücken einer Laterne schaltet auch die auf jeder Seite um (1 und 5 sind Nachbarn). Entzünde alle fünf: Es kann in {moves} Zügen geschafft werden. Zeit läuft ab {when}. Eine Prüfung des Stewards: keine Belohnungen.'
-  torches_tap: Tippe auf eine Laterne über dem Feuer.
+  torches_text: 'Sie hängen in einem Ring: Eine zu drücken, schaltet auch die auf jeder Seite ein (1 und 5 sind Nachbarn). Entzünde alle fünf für +{oil}% Öl: Es kann in {moves} Zügen geschafft werden. Zeit läuft ab {when}.'
+  torches_text_trial: 'Sie hängen in einem Ring: Eine zu drücken, schaltet auch die auf jeder Seite ein (1 und 5 sind Nachbarn). Entzünde alle fünf: Es kann in {moves} Zügen geschafft werden. Zeit läuft ab {when}. Eine Prüfung des Stewards: keine Belohnungen.'
+  torches_tap: Tippe eine Laterne über dem Feuer an.
   torches_left_one: Du hast 1 Zug.
   torches_left_two: Du hast 2 Züge.
-  torches_left_none: 'Du hast deinen Zug verwendet: andere müssen den Rest entzünden. Jeder bekommt einen zweiten, sobald {again} Spieler gedrückt haben.'
-  torch_lit: 'Laterne {n}, brennt: drücken, um sie und ihre Nachbarn umzuschalten'
-  torch_dark: 'Laterne {n}, dunkel: drücken, um sie und ihre Nachbarn umzuschalten'
-  torches_lit: Die Signallaternen brennen alle (+{oil}%), entzündet von {names}.
-  torches_lit_trial: 'Die Signallaternen brennen alle, entzündet von {names} (eine Prüfung: keine Belohnungen).'
+  torches_left_none: 'Du hast deinen Zug verbraucht: andere müssen den Rest entzünden. Jeder erhält einen zweiten, sobald {again} Spieler gedrückt haben.'
+  torch_lit: 'Laterne {n}, brennt: drücken, um sie und ihre Nachbarn zu schalten'
+  torch_dark: 'Laterne {n}, dunkel: drücken, um sie und ihre Nachbarn zu schalten'
+  torches_lit: Alle Signallaternen brennen (+{oil}%), entzündet von {names}.
+  torches_lit_trial: 'Alle Signallaternen brennen, entzündet von {names} (eine Prüfung: keine Belohnungen).'
   torches_dark: 'Die Signallaternen blieben dunkel: niemand hat sie rechtzeitig alle entzündet.'
   chest_title: Eine versiegelte Truhe!
-  chest_text: Ihr Schloss hat drei Wählscheiben. Probiere eine Einstellung, und sie sagt dir, wie viele Scheiben richtig sind, nicht welche. Öffne sie für {coins} Münzen für jeden, der es versucht hat. Zeit läuft ab {when}.
-  chest_text_trial: 'Ihr Schloss hat drei Wählscheiben. Probiere eine Einstellung, und sie sagt dir, wie viele Scheiben richtig sind, nicht welche. Zeit läuft ab {when}. Eine Prüfung des Stewards: keine Belohnungen.'
+  chest_text: Ihr Schloss hat drei Zifferblätter. Versuche eine Einstellung und es sagt dir, wie viele Zifferblätter richtig sind, aber nicht welche. Öffne sie für {coins} Münzen für jeden, der es versucht hat. Zeit läuft ab {when}.
+  chest_text_trial: 'Ihr Schloss hat drei Zifferblätter. Versuche eine Einstellung und es sagt dir, wie viele Zifferblätter richtig sind, aber nicht welche. Zeit läuft ab {when}. Eine Prüfung des Stewards: keine Belohnungen.'
   chest_left_one: Du hast 1 Versuch.
   chest_left_two: Du hast 2 Versuche.
-  chest_left_none: 'Du hast deinen Versuch verwendet: andere müssen den Rest herausfinden. Jeder bekommt einen zweiten, sobald {again} Spieler es versucht haben.'
-  chest_tries: Bisherige Versuche
+  chest_left_none: 'Du hast deinen Versuch verbraucht: andere müssen den Rest herausfinden. Jeder erhält einen zweiten, sobald {again} Spieler versucht haben.'
+  chest_tries: Versuche bisher
   chest_no_tries: Noch keine Versuche.
   chest_right: "{right} von {need} richtig"
-  chest_dial: Wählscheibe {n}
-  chest_dial_opt: 'Wählscheibe {n}: {name}'
+  chest_dial: Zifferblatt {n}
+  chest_dial_opt: 'Zifferblatt {n}: {name}'
   chest_sym_0: Mond
   chest_sym_1: Stern
   chest_sym_2: Flamme
@@ -2567,77 +2567,77 @@ lantern:
   feed_kindling: "{name} hat trockenes Anzündholz gekauft"
   feed_chip: "{name} hat beigesteuert"
   feed_bought: "{name} hat die Karawane bezahlt"
-  caravan_btn: "{n} beisteuern"
-  caravan_bought: Das Fass der Karawane wurde eingesetzt (+{oil}%), bezahlt von {names}.
-  caravan_left_xp: 'Die Karawane ging unbezahlt: die Münzen und die XP für das Beisteuern kamen zurück.'
-  caravan_left_none: 'Die Karawane zog weiter: niemand hat ihr Fass gekauft.'
+  caravan_btn: Steuere {n} bei
+  caravan_bought: Das Fass der Karawane wurde eingeworfen (+{oil}%), bezahlt von {names}.
+  caravan_left_xp: 'Die Karawane ist unbezahlt gegangen: Die Münzen gingen zurück, ebenso die XP für das Beisteuern.'
+  caravan_left_none: 'Die Karawane ist weitergezogen: Niemand hat ihr Fass gekauft.'
   damp_title: Feuchtes Holz!
-  damp_text: Nachlegen bringt nur halb so viel Öl, bis {need} Spieler das Holz trocknen ({have}/{need} bisher) oder jemand trockenes Anzündholz für {cost} Münzen kauft. Es trocknet von selbst {when}.
-  damp_mine: 'Du trocknest das Holz. {have}/{need}: mehr Hände werden benötigt!'
+  damp_text: Ein Anfachen fügt die Hälfte seines Öls hinzu, bis {need} Spieler das Holz trocknen ({have}/{need} bisher), oder jemand trockenes Anzündholz für {cost} Münzen kauft. Es trocknet von selbst {when}.
+  damp_mine: 'Du trocknest das Holz. {have}/{need}: mehr Hände werden gebraucht!'
   damp_btn: Holz trocknen
   kindling_btn: Trockenes Anzündholz ({cost} Münzen)
   damp_dried: Das Holz wurde von {names} getrocknet.
-  damp_kindled: "{name} hat trockenes Anzündholz gekauft: das Holz ist trocken."
+  damp_kindled: "{name} hat trockenes Anzündholz gekauft: Das Holz ist trocken."
   damp_passed: Das Holz ist schließlich von selbst getrocknet.
-  event_gift: "🎁 {name} hat einen Sticker gefunden: {sticker} ({rarity})."
-  event_gift_mine: "🎁 Du hast einen Sticker gefunden: {sticker} ({rarity})."
+  event_gift: "🎁 {name} hat einen Aufkleber gefunden: {sticker} ({rarity})."
+  event_gift_mine: "🎁 Du hast einen Aufkleber gefunden: {sticker} ({rarity})."
   test_caravan: Eine Karawane jetzt
   test_damp: Feuchtes Holz jetzt
   test_torches: Signallaternen jetzt
   test_chest: Versiegelte Truhe jetzt
-  test_wipe: Testspiel zurücksetzen
-  test_wipe_beacon: Leuchtfeuer zurücksetzen
-  test_wipe_xp: Level und XP zurücksetzen
-  test_wipe_stickers: Sticker zurücksetzen
-  test_wipe_all_confirm: Das Testspiel für alle löschen? Jedes Album, Level und XP auf der Testseite werden gelöscht und das Leuchtfeuer geht zurück auf Level 1.
-  test_wipe_beacon_confirm: Das Test-Leuchtfeuer zurücksetzen? Es geht zurück auf Level 1 und ist kalt. Spieler behalten ihre Level, XP und Sticker.
-  test_wipe_xp_confirm: Level und XP aller Testspieler zurücksetzen? Ihre Sticker und das Leuchtfeuer bleiben.
-  test_wipe_stickers_confirm: Alle Sticker der Testspieler zurücksetzen? Ihre Level, XP und das Leuchtfeuer bleiben.
-  test_done: Teständerung durchgeführt.
+  test_wipe: Testspiel löschen
+  test_wipe_beacon: Leuchtfeuer löschen
+  test_wipe_xp: Level und XP löschen
+  test_wipe_stickers: Aufkleber löschen
+  test_wipe_all_confirm: Das Testspiel für alle löschen? Jedes Album, Level und alle XP auf der Testseite werden gelöscht, und das Leuchtfeuer geht zurück auf Level 1.
+  test_wipe_beacon_confirm: Das Test-Leuchtfeuer löschen? Es geht zurück auf Level 1 und kalt. Spieler behalten ihre Level, XP und Aufkleber.
+  test_wipe_xp_confirm: Level und XP jedes Testspielers löschen? Ihre Aufkleber und das Leuchtfeuer bleiben.
+  test_wipe_stickers_confirm: Aufkleber jedes Testspielers löschen? Ihre Level, XP und das Leuchtfeuer bleiben.
+  test_done: Teständerung vorgenommen.
   round_title: "✨ Funken steigen vom Leuchtfeuer auf!"
-  round_help: Tippe auf eine Laterne (oder drücke 1–5), wenn ein Funke sie erreicht. Wer den Funken zuerst fängt, behält ihn.
-  round_lanterns: 'Laternen: Funken fangen'
+  round_help: Tippe eine Laterne an (oder drücke 1–5), wenn ein Funke sie erreicht. Wer zuerst einen Funken fängt, darf ihn behalten.
+  round_lanterns: 'Laternen: einen Funken fangen'
   round_lantern_0: Rote Laterne
   round_lantern_1: Orange Laterne
   round_lantern_2: Gelbe Laterne
   round_lantern_3: Grüne Laterne
   round_lantern_4: Blaue Laterne
-  round_started: 'Eine Spark-Runde hat begonnen: fange die Funken, wenn sie die Laternen erreichen!'
+  round_started: 'Eine Funkenrunde hat begonnen: Fange die Funken, wenn sie die Laternen erreichen!'
   round_caught: Gefangen! +{xp} XP, +{coins} Münzen.
-  round_shiny: "🌟 Du hast einen glänzenden Sticker in der Glut gefunden: {name} ({rarity}, +{xp} XP)!"
-  round_shiny_other: "🌟 {name} hat einen glänzenden Sticker in der Glut gefunden: {sticker} ({rarity})."
+  round_shiny: "🌟 Du hast einen glänzenden Aufkleber in der Glut gefunden: {name} ({rarity}, +{xp} XP)!"
+  round_shiny_other: "🌟 {name} hat einen glänzenden Aufkleber in der Glut gefunden: {sticker} ({rarity})."
   round_taken: Jemand war schneller.
-  round_none: 'Kein Funke da: warte einen Moment.'
-  round_over_none: Die Funken sind verloschen. Du hast diesmal keinen gefangen.
+  round_none: 'Kein Funke dort: warte einen Moment.'
+  round_over_none: Die Funken sind verloschen. Du hast dieses Mal keinen gefangen.
   round_over_some_one: Die Funken sind verloschen. Du hast {n} Funken gefangen (+{xp} XP, +{coins} Münzen).
   round_over_some_other: Die Funken sind verloschen. Du hast {n} Funken gefangen (+{xp} XP, +{coins} Münzen).
-  test_sparks: Spark-Runde starten
-  test_sparks_started: Eine Spark-Runde wurde gestartet.
-  test_sparks_busy: 'Keine Runde gestartet: Eine läuft bereits.'
+  test_sparks: Funkenrunde starten
+  test_sparks_started: Eine Funkenrunde wurde gestartet.
+  test_sparks_busy: 'Keine Runde gestartet: eine läuft bereits.'
   coins_one: "{n} Münze"
   coins_other: "{n} Münzen"
   purse_boost: 'Booster: XP ×{mult}, endet {when}'
   boosted: "(XP ×{mult} durch deinen Booster.)"
   shop_title: Der Shop
-  hearth_title: Der Herd
-  hearth_note: 'Geteilte Upgrades für das Leuchtfeuer: die Münzen aller bauen sie auf und die ganze Allianz profitiert.'
+  hearth_title: Die Feuerstelle
+  hearth_note: 'Geteilte Upgrades für das Leuchtfeuer: Alle Münzen bauen sie auf, und die ganze Allianz profitiert.'
   hearth_bellows: Blasebalg
   hearth_reserve: Ölreserve
   hearth_lucky: Glücksglut
-  hearth_effect_bellows: 'Jedes Nachlegen hat eine Chance von {n}% auf ein Aufflammen: doppeltes Öl.'
+  hearth_effect_bellows: 'Jedes Anfachen hat eine {n}% Chance auf einen Flammenstoß: doppeltes Öl.'
   hearth_effect_reserve: Das Öl brennt {n}% langsamer.
-  hearth_effect_lucky: Ein fallender Sticker hat eine um {n}% höhere Chance, glänzend zu sein.
+  hearth_effect_lucky: Ein fallender Aufkleber hat eine um {n}% höhere Chance, glänzend zu sein.
   hearth_from_one: "(ab Level 1)"
   hearth_level: Level {level}/{max}
   hearth_next: "{into}/{need} bis Level {next}"
-  hearth_top: Auf dem höchsten Level
+  hearth_top: Auf höchstem Level
   give: "{n} geben"
   gave: Du hast {name} {n} Münzen gegeben. Vielen Dank!
   hearth_up: "{name} hat Level {level} erreicht!"
   hearth_maxed: "{name} ist bereits auf dem höchsten Level."
-  no_coins: Du hast keine Münzen zum Geben. Lege beim Leuchtfeuer nach und fange Funken, um welche zu verdienen.
+  no_coins: Du hast keine Münzen zum Geben. Fache das Leuchtfeuer an und fange Funken, um welche zu verdienen.
   market_title: Der Glutmarkt
-  market_note2: Ein Booster multipliziert die XP, die du durch Nachlegen, Neu-Entzünden und Sticker erhältst. Immer nur einer gleichzeitig.
+  market_note2: Ein Booster multipliziert die XP, die du durch Anfachen, Neuentzünden und Aufkleber erhältst. Immer nur einer gleichzeitig.
   booster_kindle: Anzünden
   booster_blaze: Lodern
   booster_longburn: Langes Brennen
@@ -2645,44 +2645,44 @@ lantern:
   buy: Kaufen · {cost}
   booster_on: 'Dein Booster: XP ×{mult}, endet {when}.'
   bought: "{name} brennt: XP ×{mult}, endet {when}."
-  boost_active: Dein Booster brennt noch. Kaufe einen weiteren, wenn er endet.
-  too_poor: Das kostet {cost} Münzen, und du hast {coins}.
+  boost_active: Dein Booster brennt noch. Kaufe einen anderen, wenn er endet.
+  too_poor: Das kostet {cost} Münzen und du hast {coins}.
   titles_title: Titel
-  titles_note: Dein Titel erscheint unter deinem Namen auf deiner Profilkarte und daneben auf den Bestenlisten. Level und Spielen verdienen manche; der Rest ist für Münzen und gehört dir für immer.
-  titles_level_group: Aus deinem Level
+  titles_note: Dein Titel erscheint unter deinem Namen auf deiner Profilkarte und daneben in den Bestenlisten. Level und Spielen verdienen einige; die restlichen sind für Münzen und gehören dir für immer.
+  titles_level_group: Von deinem Level
   titles_earned_group: Durch Spielen verdient
   titles_bought_group: Für Münzen
   titles_from_level: Level {level}
   titles_progress: "{have}/{need} {what}"
-  titles_stat_relights: Neu-Entzündungen
-  titles_stat_stokes: Nachlegen
-  titles_stat_kinds: verschiedene Sticker
-  titles_stat_shinies: Glänzende Sticker
-  titles_stat_shinyKinds: Sticker mit Glanz
-  titles_stat_given: Münzen an den Herd gegeben
+  titles_stat_relights: Neuentzündungen
+  titles_stat_stokes: Anfachungen
+  titles_stat_kinds: verschiedene Aufkleber
+  titles_stat_shinies: Glänzende Aufkleber
+  titles_stat_shinyKinds: Aufkleber mit Glänzendem
+  titles_stat_given: Münzen für die Feuerstelle
   titles_wear: Tragen
-  titles_worn: Trägst du
-  titles_level_back: Trage die deines Levels
+  titles_worn: Wird getragen
+  titles_level_back: Dein Level-Titel tragen
   titles_now: Du trägst jetzt {name}.
   titles_bought: "{name} gehört dir und du trägst ihn jetzt."
   titles_locked: Du hast {name} noch nicht verdient.
   titles_from_trader: Vom wandernden Händler
   trader_title: Der wandernde Händler
-  trader_note: 'Jeden Montag neue Waren (UTC): ein Titel, der nur diese Woche verkauft wird, und ein Ziel, zu dem die ganze Allianz Münzen gibt.'
+  trader_note: 'Jeden Montag (UTC) neue Waren: ein Titel, der nur diese Woche verkauft wird, und ein Ziel, für das die ganze Allianz Münzen spendet.'
   trader_ends: Geht {when}
-  trader_title_note: 'Titel der Woche: nur diese Woche verkauft und kommt selten zurück.'
+  trader_title_note: 'Titel der Woche: nur diese Woche verkauft und kommt selten wieder.'
   trader_owned: Dein
   trader_goal_title: Das Ziel der Allianz
   trader_goal_next: Erreicht es gemeinsam und die Drop-Chance aller steigt um {pct}% für {hours} Stunden.
   trader_goal_note: Münzen von allen diese Woche
   trader_goal_done: Das Ziel dieser Woche ist erreicht. Ein neues beginnt am Montag.
-  favour_on: Erreicht! Die Drop-Chance aller ist {pct}% höher, endet {when}.
-  trader_gave: Du hast {n} Münzen zum Ziel der Allianz beigetragen. Vielen Dank!
+  favour_on: Erreicht! Die Drop-Chance aller ist um {pct}% höher, endet {when}.
+  trader_gave: Du hast {n} Münzen zum Allianz-Ziel beigesteuert. Vielen Dank!
   trader_reached: Das Ziel ist erreicht! Die Drop-Chance aller ist für eine Weile um {pct}% höher.
   embers_title: Glutstile
-  embers_note: Wähle, was von dieser Seite aus dem Feuer aufsteigt. Wie deine Flammenfarbe zeigt sie sich für jeden ab deinem nächsten Nachlegen, bis jemand anderes nachlegt. Gekaufte Stile gehören dir für immer. Nicht im Bild auf Discord gezeigt.
+  embers_note: Wähle aus, was auf dieser Seite vom Feuer aufsteigt. Wie deine Flammenfarbe ist es für alle ab deinem nächsten Anfachen sichtbar, bis jemand anderes anfacht. Gekaufte Stile gehören dir für immer. Nicht im Bild auf Discord sichtbar.
   ember_sparks: Funken
-  ember_sparks_note: Vom Feuer selbst. Sie nehmen immer die Farbe der Flamme an.
+  ember_sparks_note: Die des Feuers selbst. Sie nehmen immer die Farbe der Flamme an.
   ember_petals: Blütenblätter
   ember_stars: Sterne
   ember_snow: Schnee
@@ -2690,18 +2690,18 @@ lantern:
   ember_runes: Runen
   ember_use: Benutzen
   ember_in_use: In Benutzung
-  ember_now: Deine Glut ist jetzt {name}, ab deinem nächsten Nachlegen.
-  ember_bought: "{name} gehört dir und ist ab deinem nächsten Nachlegen in Benutzung."
+  ember_now: Deine Glut ist jetzt {name}, ab deinem nächsten Anfachen.
+  ember_bought: "{name} gehört dir und ist ab deinem nächsten Anfachen in Benutzung."
   ember_match: An meine Flammenfarbe anpassen
   ember_match_on: 'An: Dein Glutstil übernimmt die Farben deiner Flamme.'
   ember_match_off: 'Aus: Dein Glutstil behält seine eigenen Farben.'
-  ember_match_now_on: Dein Glutstil wird ab deinem nächsten Nachlegen die Farben deiner Flamme übernehmen.
-  ember_match_now_off: Dein Glutstil wird ab deinem nächsten Nachlegen seine eigenen Farben behalten.
+  ember_match_now_on: Dein Glutstil wird die Farben deiner Flamme ab deinem nächsten Anfachen übernehmen.
+  ember_match_now_off: Dein Glutstil wird seine eigenen Farben ab deinem nächsten Anfachen behalten.
   flames_title: Flammenfarben
-  flame_steward_note: 'Aktuell nur für Stewards: noch in Arbeit.'
-  flames_note: 'Lege in deiner eigenen Farbe nach: das Leuchtfeuer brennt darin, hier und im Bild des Spiels auf Discord, bis jemand anderes wieder nachlegt. Gekaufte Farben gehören dir für immer.'
+  flame_steward_note: 'Derzeit nur für Stewards: noch in Arbeit.'
+  flames_note: 'Fache in deiner eigenen Farbe an: Das Leuchtfeuer brennt darin, hier und im Bild des Spiels auf Discord, bis jemand anderes anfacht. Gekaufte Farben gehören dir für immer.'
   char_title: Dein Charakter
-  char_note2: Wer für dich am Feuer steht, nachdem du nachgelegt oder einen Sticker beansprucht hast. Kostenlos änderbar.
+  char_note2: Wer steht nach deinem Anfachen oder Beanspruchen eines Aufklebers am Feuer für dich. Kostenlos zu ändern.
   char_animals: Tiere
   char_stbernard: Bernhardiner
   char_sheepdog: Schäferhund
@@ -2709,10 +2709,10 @@ lantern:
   char_cat: Katze
   char_yours: Dein Charakter
   char_auto_on: Für dich gewählt
-  char_change: Tippen zum Auswählen
+  char_change: Tippe zum Wählen
   char_auto: Überrasche mich
   char_n: Charakter {n}
-  char_now: Das bist du jetzt am Feuer. Die anderen sehen es ab deinem nächsten Nachlegen.
+  char_now: Das bist du jetzt am Feuer. Die anderen sehen es ab deinem nächsten Anfachen.
   char_auto_now: Das Spiel wählt wieder für dich.
   flame_gold: Gold
   flame_red: Rot
@@ -2727,16 +2727,16 @@ lantern:
   flame_starfire: Sternenfeuer
   flame_white: Weiß
   flame_black: Schwarz
-  flame_gold_note: Vom Leuchtfeuer selbst
-  flame_dark_note: Brennt über der Farbe, in der du nachlegst
-  flame_dark_on: Einschalten
+  flame_gold_note: Das eigene des Leuchtfeuers
+  flame_dark_note: Brennt über der Farbe, in der du anfachst
+  flame_dark_on: Anschalten
   flame_dark_off: Ausschalten
   flame_dark_now: Schwarz brennt jetzt über deiner Farbe.
   flame_dark_gone: Schwarz ist aus.
   flame_dark_bought: 'Schwarz gehört dir: es brennt über deiner Farbe.'
   flame_star_note: Ein Nachthimmel über deiner Farbe.
-  flame_star_steward: Aktuell nur für Stewards.
-  flame_star_on: Einschalten
+  flame_star_steward: Derzeit nur für Stewards.
+  flame_star_on: Anschalten
   flame_star_off: Ausschalten
   flame_star_now: Sternenfeuer brennt jetzt über deiner Farbe.
   flame_star_gone: Sternenfeuer ist aus.
@@ -2745,63 +2745,65 @@ lantern:
   star_match_on: 'An: Sternenfeuer übernimmt die Farbe deiner Flamme.'
   star_match_off: 'Aus: Sternenfeuer behält seinen eigenen Nachthimmel.'
   star_match_none: 'Diese Farbe hat noch kein eigenes Sternenfeuer: sie behält ihren eigenen Nachthimmel.'
-  star_match_now_on: Sternenfeuer wird ab deinem nächsten Nachlegen die Farbe deiner Flamme übernehmen.
-  star_match_now_off: Sternenfeuer wird ab deinem nächsten Nachlegen seinen eigenen Nachthimmel behalten.
-  flame_use: Darin nachlegen
+  star_match_now_on: Sternenfeuer wird die Farbe deiner Flamme ab deinem nächsten Anfachen übernehmen.
+  star_match_now_off: Sternenfeuer wird seinen eigenen Nachthimmel ab deinem nächsten Anfachen behalten.
+  flame_use: Darin anfachen
   flame_unlock_note: Kostenlos, sobald du {need} gekaufte Farben besitzt · {have} von {need}
   flame_unlocked_note: Dein für den Besitz von {need} gekauften Farben
   flame_in_use: Deine Flamme
-  flame_now: Dein Nachlegen brennt jetzt {name}.
-  flame_bought: "{name} gehört dir: dein Nachlegen brennt jetzt darin."
-  looks_title: Rahmen und Cover
-  looks_note: Ein Rahmen um dein Bild auf deinem Profil und ein Cover für dein Album. Andere sehen sie auch. Gekaufte gehören dir für immer.
+  flame_now: Dein Anfachen brennt jetzt {name}.
+  flame_bought: "{name} gehört dir: dein Anfachen brennt jetzt darin."
+  looks_title: Rahmen und Abdeckungen
+  looks_note: Ein Rahmen um dein Bild in deinem Profil und eine Abdeckung für dein Album. Andere sehen sie auch. Gekaufte gehören dir für immer.
   look_frame_fire: Feuerring
   look_cover_fire: Brennender Foliant
   look_frame_none: Einfacher Rahmen
   look_cover_none: Einfaches Buch
-  look_use: Anzeigen
-  look_in_use: Im Einsatz
+  look_use: Zeigen
+  look_in_use: Wird gezeigt
   look_now: Du zeigst jetzt {name}.
-  look_bought: "{name} gehört dir und wird jetzt angezeigt."
-  reroll_note: 'Tausche eine Kopie gegen einen anderen {rarity} Sticker, zufällig ausgewählt: vielleicht einen, den du noch nicht hast, vielleicht ein weiteres Duplikat. Eine glänzende Kopie wird zu einem glänzenden.'
-  reroll_lone: Kein anderer Sticker hat heute diese Seltenheit, also kann er nicht neu gewürfelt werden.
+  look_bought: "{name} gehört dir und wird jetzt gezeigt."
+  reroll_note: 'Tausche eine Ersatzkopie gegen einen anderen {rarity} Aufkleber, zufällig ausgewählt: vielleicht einen, den du noch nicht hast, vielleicht ein weiteres Duplikat. Eine glänzende Kopie wird zu einer glänzenden.'
+  reroll_lone: Kein anderer Aufkleber hat heute diese Seltenheit, daher kann er nicht neu gewürfelt werden.
   reroll_btn: Eine Kopie neu würfeln · {cost}
-  reroll_shiny_btn: Den Glänzenden neu würfeln · {cost}
-  rerolled: Du hast einen {old} gegen {name} ({rarity}) getauscht! +{xp} XP.
+  reroll_shiny_btn: Das Glänzende neu würfeln · {cost}
+  rerolled: Du hast {old} gegen {name} ({rarity}) getauscht! +{xp} XP.
   reroll_was_dupe: 'Du hattest diesen bereits: er zählt als Duplikat.'
-  reroll_gone: Du hast keinen {name} mehr übrig.
+  reroll_gone: Du hast keinen Ersatz für {name} mehr.
   reroll_new: Neu
   burn_btn: Eine Kopie verbrennen · +{coins}
-  burn_shiny_btn: Den Glänzenden verbrennen · +{coins}
-  burn_sure: Erneut drücken, um ihn zu verbrennen · +{coins}
-  burn_sure_alt: Für Alt-Art behalten. Erneut drücken, um ihn zu verbrennen · +{coins}
-  reroll_sure_alt: Für Alt-Art behalten. Erneut drücken, um neu zu würfeln
-  alt_kept_note: "{n} deiner Kopien werden für die Alt-Art dieses Stickers aufbewahrt (er benötigt {copies}). Zusammenführen nimmt sie nie weg. Verbrennen oder neu würfeln liegt bei dir: es wird vorher nachgefragt."
-  spare_keep_last: 'Du kannst nur eine Kopie neu würfeln oder verbrennen: deine letzte normale Kopie und deine letzte glänzende werden immer behalten. Mit zwei gleichen kannst du eine handeln oder verbrennen.'
-  spare_keep_last_burn: 'Du kannst nur eine Kopie verbrennen: deine letzte normale Kopie und deine letzte glänzende werden immer behalten. Mit zwei gleichen kannst du eine verbrennen.'
-  burned: Du hast einen {name} für {coins} Münzen verbrannt.
-  merge_btn: "{need} → {up} zusammenführen"
+  burn_shiny_btn: Das Glänzende verbrennen · +{coins}
+  burn_sure: Erneut drücken, um es zu verbrennen · +{coins}
+  burn_sure_alt: Für Alt-Design behalten. Erneut drücken, um es zu verbrennen · +{coins}
+  reroll_sure_alt: Für Alt-Design behalten. Erneut drücken, um es neu zu würfeln
+  burn_sure_alt_shiny: Alt-Design würde dann eine glänzende Kopie benötigen. Erneut drücken, um es zu verbrennen · +{coins}
+  reroll_sure_alt_shiny: Alt-Design würde dann eine glänzende Kopie benötigen. Erneut drücken, um es neu zu würfeln
+  alt_kept_note: "{n} deiner Ersatzkopien sind für das Alt-Design dieses Aufklebers reserviert (er benötigt {copies}). Zusammenführen nimmt sie nie. Das Verbrennen oder Neuwürfeln einer davon liegt bei dir: es wird vorher nachgefragt."
+  spare_keep_last: 'Du kannst nur einen Ersatz neu würfeln oder verbrennen: deine letzte normale Kopie und dein letztes Glänzendes werden immer behalten. Mit zwei der gleichen Sorte kannst du eine tauschen oder verbrennen.'
+  spare_keep_last_burn: 'Du kannst nur einen Ersatz verbrennen: deine letzte normale Kopie und dein letztes Glänzendes werden immer behalten. Mit zwei der gleichen Sorte kannst du eine verbrennen.'
+  burned: Du hast {name} für {coins} Münzen verbrannt.
+  merge_btn: "{need} zusammenführen → {up}"
   merge_shiny_btn: "{need} glänzende zusammenführen → {up}"
-  merge_note: Führe {need} {rarity} Kopien (diese zuerst) zu einem zufälligen {up} Sticker zusammen. Du hast {have} {rarity} Kopien.
-  merge_short: Mit {need} {rarity} Kopien kannst du sie zu einem zufälligen {up} Sticker zusammenführen. Du hast {have}.
-  merge_shiny_note: Führe {need} glänzende {rarity} Kopien (diese zuerst) zu einem zufälligen glänzenden {up} Sticker zusammen. Du hast {have} glänzende {rarity} Kopien.
-  merge_shiny_short: Mit {need} glänzenden {rarity} Kopien kannst du sie zu einem zufälligen glänzenden {up} Sticker zusammenführen. Du hast {have}.
+  merge_note: Führe {need} Ersatz-{rarity}-Kopien (diese zuerst) in einen zufälligen {up}-Aufkleber zusammen. Du hast {have} Ersatz-{rarity}-Kopien.
+  merge_short: Mit {need} Ersatz-{rarity}-Kopien kannst du sie zu einem zufälligen {up}-Aufkleber zusammenführen. Du hast {have}.
+  merge_shiny_note: Führe {need} glänzende Ersatz-{rarity}-Kopien (diese zuerst) in einen zufälligen glänzenden {up}-Aufkleber zusammen. Du hast {have} glänzende Ersatz-{rarity}-Kopien.
+  merge_shiny_short: Mit {need} glänzenden Ersatz-{rarity}-Kopien kannst du sie zu einem zufälligen glänzenden {up}-Aufkleber zusammenführen. Du hast {have}.
   merge_sure: Erneut drücken, um {need} Kopien zusammenzuführen
-  merge_gone: 'Diese Kopien sind nicht mehr da: nichts wurde zusammengeführt.'
+  merge_gone: 'Diese Ersatzkopien sind nicht mehr da: nichts wurde zusammengeführt.'
   merged: Zusammengeführt zu {name} ({rarity}), neu in deinem Album! +{xp} XP
-  merged_dupe: Zusammengeführt zu {name} ({rarity}), ein Duplikat. +{xp} XP
+  merged_dupe: Zusammengeführt zu {name} ({rarity}), einem Duplikat. +{xp} XP
   merged_shiny: Zusammengeführt zu einem glänzenden {name} ({rarity}), neu in deinem Album! +{xp} XP
   merged_shiny_dupe: Zusammengeführt zu einem glänzenden {name} ({rarity}), eine Kopie, die du bereits hattest. +{xp} XP
-  alt_note: 'Alt-Art: ein anderes Bild dieses Stickers für dein Album. Schalte es einmal mit {copies} Kopien und {coins} Münzen frei (deine letzte normale Kopie und letzte glänzende werden behalten), dann wechsle, wann immer du möchtest.'
-  alt_preview: "{name}s Alt-Art"
-  alt_unlock_btn: Alt-Art freischalten · {copies} Kopien + {coins}
-  alt_sure: Erneut drücken, um sie freizuschalten
-  alt_need_copies: Du benötigst {copies} Kopien davon (du hast {have}).
-  alt_unlocked: "{name}s Alt-Art gehört dir: dein Album zeigt sie jetzt an."
-  alt_on_note: Dein Album zeigt die Alt-Art.
-  alt_off_note: Dein Album zeigt das Originalbild.
-  alt_show_original: Das Original zeigen
-  alt_show_alt: Die Alt-Art zeigen
+  alt_note: 'Alt-Design: Ein anderes Bild dieses Aufklebers für dein Album. Schalte es einmal mit {copies} Ersatzkopien und {coins} Münzen frei (deine letzte normale Kopie und dein letztes Glänzendes werden behalten), dann wechsle, wann immer du möchtest.'
+  alt_preview: "{name}s Alt-Design"
+  alt_unlock_btn: Alt-Design freischalten · {copies} Kopien + {coins}
+  alt_sure: Erneut drücken, um es freizuschalten
+  alt_need_copies: Du benötigst {copies} Ersatzkopien davon (du hast {have}).
+  alt_unlocked: "{name}s Alt-Design gehört dir: dein Album zeigt es jetzt."
+  alt_on_note: Dein Album zeigt das Alt-Design.
+  alt_off_note: Dein Album zeigt das ursprüngliche Bild.
+  alt_show_original: Das ursprüngliche zeigen
+  alt_show_alt: Das Alt-Design zeigen
 activity:
   page_title: Discord-Portal
   sub_steward: Steward-Portal
