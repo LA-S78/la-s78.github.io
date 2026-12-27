@@ -2,9 +2,10 @@
  * js/usage-card.js - the Steward tools page's "Costs" card (owner, 2026-12-27; "Free-plan
  * usage" from 2026-12-18 until then). What the site's services cost this month and where the
  * month is heading: Vercel's and Cloudflare's costs and Ably's use, collected once a day
- * (api/_costs.js), Upstash's commands as the site counts them (api/_usage.js), and links for
- * Claude and Gemini. Then the last 7 days, which parts of the site used what today, and a form
- * to line the count up with Upstash's own page (?usage=calibrate). All through
+ * (api/_costs.js), Upstash's commands as the site counts them (api/_usage.js), priced if it's
+ * on pay as you go, and links for Claude and Gemini. Then the last 7 days, which parts of the
+ * site used what today, and a form for Upstash's plan and to line the count up with its own
+ * page (?usage=calibrate). All through
  * /api/dashboard?usage=1, Stewards only.
  *
  *   UsageCard.mount(el, { ask })   ask(query) -> fetch Response (the page's own helper)
@@ -94,7 +95,24 @@
     let passes = null;
     if (state === 'over' && used < limit && pace > 0)
       passes = now + ((limit - used) / pace) * DAY_MS;
-    return { used, projected, limit, state, passes, lined, cal, sites };
+    // Pay as you go has no limit to pass, only a price: the whole month's commands, so the month
+    // the plan changed in can read high
+    const price = report.cal?.upstashPlan === 'payg' ? report.prices.upstash.per100k : null;
+    const payg = price && { price, ...towards(report.targets.upstash) };
+    function towards(target) {
+      const cost = (used / 1e5) * price;
+      const projectedCost = (projected / 1e5) * price;
+      const past = cost >= target ? 'over' : stateOf(projectedCost, target);
+      const daily = (pace / 1e5) * price;
+      return {
+        cost,
+        projectedCost,
+        target,
+        state: past,
+        passes: past === 'over' && cost < target ? now + ((target - cost) / daily) * DAY_MS : null,
+      };
+    }
+    return { used, projected, limit, state, passes, lined, cal, sites, payg };
   }
 
   /** Where a service's month (api/_costs.js) ends up, at its last 7 whole days' pace. */
@@ -161,10 +179,21 @@
 
     function upstashHtml(f) {
       const pct = Math.round((f.used / f.limit) * 100);
+      const use = f.payg
+        ? `${bar({ used: f.payg.cost, projected: f.payg.projectedCost, limit: f.payg.target, state: f.payg.state })}${sub(
+            L('upstash_payg', {
+              pct: Math.round((f.payg.cost / f.payg.target) * 100),
+              target: money(f.payg.target),
+              projected: money(f.payg.projectedCost),
+            }),
+          )}${sub(L('upstash_estimate', { used: num(f.used), price: money(f.payg.price) }))}`
+        : `${bar(f)}${sub(L('upstash_used', { used: num(f.used), limit: num(f.limit), pct, projected: num(f.projected) }))}`;
       return row(
         'Upstash',
-        cost(L('free_plan'), f.state),
-        `${bar(f)}${sub(L('upstash_used', { used: num(f.used), limit: num(f.limit), pct, projected: num(f.projected) }))}
+        f.payg
+          ? cost(L('about_cost', { cost: money(f.payg.cost) }), f.payg.state)
+          : cost(L('free_plan'), f.state),
+        `${use}
         ${sub(`${L('sites', { live: num(f.sites.live), dev: num(f.sites.dev) })}${f.lined ? ` · ${L('lined_from', { when: shortDay(f.cal.at) })}` : ''}`)}`,
       );
     }
@@ -244,17 +273,17 @@
     }
 
     /** The month's total, when Vercel's is in; a company not in it is named. */
-    function totalHtml(v, c) {
+    function totalHtml(v, c, payg) {
       if (!v) return '';
       const out = [...(c ? [] : ['Cloudflare']), 'Claude', 'Gemini'];
       const list = new Intl.ListFormat(lang(), { type: 'conjunction' }).format(out);
-      const now = v.total + (c?.cost || 0);
-      const end = v.totalEnd + (c?.projected || 0);
+      const now = v.total + (c?.cost || 0) + (payg?.cost || 0);
+      const end = v.totalEnd + (c?.projected || 0) + (payg?.projectedCost || 0);
       return `<div class="us-total">
           <div><span>${esc(L('month_so_far'))}</span><strong>${esc(money(now))}</strong></div>
           <div><span>${esc(L('month_expected'))}</span><strong>${esc(money(end))}</strong></div>
         </div>
-        <p class="st-small">${esc(L('costs_note', { list }))}</p>`;
+        <p class="st-small">${esc(L(payg ? 'costs_note_payg' : 'costs_note', { list }))}</p>`;
     }
 
     function render() {
@@ -295,7 +324,17 @@
         flags.push(L('costs_stale', { when: dayTime(costs.at) }));
       if (v?.state === 'over')
         flags.push(L('vercel_over', { n: money(v.projected), included: money(v.limit) }));
-      if (f.state === 'over')
+      if (f.payg?.state === 'over')
+        flags.push(
+          f.payg.passes
+            ? L('upstash_passes', {
+                n: money(f.payg.projectedCost),
+                target: money(f.payg.target),
+                when: shortDay(f.payg.passes),
+              })
+            : L('upstash_over', { n: money(f.payg.cost), target: money(f.payg.target) }),
+        );
+      if (f.state === 'over' && !f.payg)
         flags.push(
           f.passes
             ? L('flag_passes', {
@@ -308,7 +347,7 @@
       const cal = data.cal || {};
       el.innerHTML = `${head}
         <p class="st-small">${esc(costs.at ? L('costs_updated', { when: dayTime(costs.at) }) : L('costs_never'))}</p>
-        ${totalHtml(v, c)}
+        ${totalHtml(v, c, f.payg)}
         ${flags.map((text) => `<div class="us-flag">${esc(text)}</div>`).join('')}
         <ul class="us-list">
           ${v ? vercelHtml(v) : missing('Vercel', costs.vercel)}
@@ -322,9 +361,14 @@
         ${more('parts', L('parts_title'), `${partsHtml(data.days[0])}<p class="st-small">${esc(L('parts_cpu_note'))}</p>`)}
         ${more(
           'line',
-          L('line_upstash_title'),
-          `<p class="st-small">${esc(L('line_upstash_help'))}</p>
+          L('upstash_form_title'),
+          `<p class="st-small">${esc(L('line_upstash_help'))} ${esc(L('upstash_plan_help'))}</p>
         <form class="us-form">
+          <label>${esc(L('field_upstash_plan'))}<select name="upstashPlan">
+            <option value="free">${esc(L('free_plan'))}</option>
+            <option value="payg"${f.payg ? ' selected' : ''}>${esc(L('payg_plan'))}</option>
+          </select></label>
+          ${f.payg ? `<label>${esc(L('field_upstash_target'))}<input name="upstashTarget" inputmode="decimal" autocomplete="off" placeholder="${esc(f.payg.target)}"></label>` : ''}
           <label>${esc(L('field_commands'))}<input name="commands" inputmode="numeric" autocomplete="off" placeholder="${esc(num(f.used))}"></label>
           <label>${esc(L('field_upstash_day'))}<input name="upstashDay" inputmode="numeric" autocomplete="off" placeholder="${esc(cal.upstashDay || 1)}"></label>
           <button type="submit" class="btn btn-secondary"${busy ? ' disabled' : ''}>${esc(L('save'))}</button>
@@ -339,8 +383,10 @@
       el.querySelector('.us-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const q = new URLSearchParams({ usage: 'calibrate' });
+        const plan = f.payg ? 'payg' : 'free';
         for (const [k, val] of new FormData(e.target))
-          if (String(val).trim()) q.set(k, String(val).trim());
+          if (String(val).trim() && !(k === 'upstashPlan' && val === plan))
+            q.set(k, String(val).trim());
         if ([...q.keys()].length > 1) load(q.toString(), L('saved'));
       });
     }

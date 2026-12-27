@@ -2257,7 +2257,6 @@ usage_card:
   parts_cpu_note: Bir bölümün işlemci (CPU) kullanımı çağrı başına ölçülür, bu nedenle aynı anda çalışan çağrılar bir kısmını iki kez sayabilir.
   col_vercel: Vercel kullanımı
   col_upstash: Upstash komutları
-  line_upstash_title: Upstash'i gerçek rakamıyla hizala
   line_upstash_help: Upstash'in şu an gösterdiği rakamı girin. Kart, kendi sayımını oradan ekleyerek aralarındaki farkı belirtecektir. Eğer Upstash'in ayı ayın 1'inde başlamıyorsa, başlangıç gününü belirtin.
 board_pings:
   title: Planlama panosu bildirimleri
@@ -2418,6 +2417,23 @@ lantern:
   tab_trader: Tüccar
   tab_style: Stil
   tab_fire: Ateş
+  tab_ranking: Sıralama
+  board_title: Liderlik Tabloları
+  board_stat_label: Sıralama türü
+  board_range_label: Zaman aralığı
+  board_stolen: Kapılanlar
+  board_day: Bugün
+  board_week: Hafta
+  board_month: Ay
+  board_all: Tüm zamanlar
+  board_you: Siz
+  board_empty: Henüz kimse yok.
+  board_failed: Liderlik tablosu yüklenemedi. Tekrar denemek için Sıralama'ya dokunun.
+  board_about_stickers: Alınan çıkartmalar ve kıvılcım turlarında yakalanan Parlak olanlar.
+  board_about_shiny: Alınan veya kıvılcım turlarında yakalanan Parlak çıkartmalar.
+  board_about_stokes: Körüklemeler ve yeniden yakmalar.
+  board_about_stolen: Başka biri bir dakika içinde Al'a bastığında alınan çıkartmalar.
+  board_utc: Günler, haftalar (Pazartesi'den itibaren) ve aylar UTC'ye göre takip edilir.
   page_rarity: Sayfa {n} · {rarities}
   guests_title: "[{tag}] Misafir çıkartmaları"
   guests_count: "{have}/{all}"
