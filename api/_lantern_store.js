@@ -12,7 +12,8 @@ const SITE_FLAMES = '/images/lantern/flames/';
 export const storedFlame = (path, store = STORE) =>
   store && String(path).startsWith(SITE_FLAMES) ? `${store}/${path.slice(SITE_FLAMES.length)}` : '';
 
-/** A coloured flame's bytes from the store, or null (then the caller asks the site). */
+/** A coloured flame's bytes from the store, or null (then the caller asks the site, which has
+ * its own copy or passes the request on to the store). */
 export async function fetchStored(
   path,
   { fetchImpl = fetch, store = STORE, timeoutMs = 4000 } = {},
