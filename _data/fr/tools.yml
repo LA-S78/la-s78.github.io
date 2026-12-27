@@ -2861,6 +2861,23 @@ activity:
     lantern:
       title: Garder la lanterne allumée
       sub: La balise WLO et l'album d'autocollants
+home_tiles:
+  yours: Vos outils
+  quick: Accès rapide
+  server: Serveur
+  everyone: Tout le monde
+  sign_in: Connectez-vous pour voir les outils de votre alliance ici
+  sign_in_again: Votre session a expiré. Connectez-vous à nouveau pour voir vos outils
+  tools:
+    standings:
+      title: Classement NAP
+      sub: Rangs des alliances et membres du NAP
+    stats:
+      title: Stats des joueurs
+      sub: Classements, exploits et recherche de joueurs
+    t10:
+      title: Calculateur T10
+      sub: Ce qu'il vous manque pour les troupes T10
 support:
   title: Gardez les lumières allumées
   intro_costs: LA-S78 est gratuit, mais il coûte un peu chaque mois à faire fonctionner. Si vous souhaitez aider, un pourboire remplit la lanterne ci-dessous. Une fois le mois couvert, le bocal se ferme jusqu'au suivant.
