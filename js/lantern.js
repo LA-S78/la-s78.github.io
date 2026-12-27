@@ -115,9 +115,11 @@ const brazierSrc = (theme, st, flame = '', shape = '') =>
   `${isFlame(flame) ? `${flamesBase()}/${flame}/` : '/images/lantern/'}${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
 
 // The coloured braziers come from the picture store outside the site (owner, 2026-12-27), in a
-// folder named after the pictures (picture_flames, _config.yml; _scripts/store_flames.mjs). The
-// site's own copies stand in when there's no store, or once it has failed in this visit. Gold
-// and the scenes' light are always the site's.
+// folder named after the pictures (picture_flames, _config.yml; _scripts/store_flames.mjs). Once
+// the store has failed in this visit, or when there's none, they're asked for at the site's own
+// address: copies when there's no store, else the store again but through the site
+// (_scripts/build.rb), for a network that blocks the store's address. Should that fail too, the
+// gold brazier stands in. Gold and the scenes' light are always the site's.
 const SITE_FLAMES = '/images/lantern/flames';
 const STORE_SLOW_MS = 8000;
 let storeFailed = false;
@@ -141,18 +143,23 @@ const siteCopy = (src) => {
   const [, rest] = String(src || '').match(/\/lantern\/flames\/[0-9a-f]{10}\/(.+)$/) || [];
   return rest ? `${SITE_FLAMES}/${rest}` : '';
 };
-/** The store didn't give a picture: the site's copy, and no more asking the store. */
+/** The gold brazier for a coloured one at the site's address, or '' for any other picture. */
+const goldFor = (src) => {
+  const [, rest] =
+    String(src || '').match(/^\/images\/lantern\/flames\/[a-z-]+\/(.*brazier-.+)$/) || [];
+  return rest ? `/images/lantern/${rest}` : '';
+};
+/** A picture didn't come: the site's address and no more asking the store, then the gold one. */
 function fromSite(img) {
-  const src = siteCopy(img.getAttribute('src'));
-  if (!src) return;
-  storeFailed = true;
-  img.src = src;
+  const was = img.getAttribute('src');
+  const src = siteCopy(was);
+  if (src) storeFailed = true;
+  if (src || goldFor(was)) loadLayer(img, src || goldFor(was));
 }
-/** Fetches a brazier's picture; one the store hasn't begun to send in time is the site's. */
-function loadLayer(img) {
-  const src = (storeFailed && siteCopy(img.dataset.src)) || img.dataset.src;
+/** Fetches a brazier's picture; one that hasn't begun to arrive in time gives way to the next. */
+function loadLayer(img, src = (storeFailed && siteCopy(img.dataset.src)) || img.dataset.src) {
   img.src = src;
-  if (!siteCopy(src)) return;
+  if (!siteCopy(src) && !goldFor(src)) return;
   setTimeout(() => {
     if (img.getAttribute('src') === src && !img.naturalWidth) fromSite(img);
   }, STORE_SLOW_MS);
