@@ -36,6 +36,8 @@ strings: [lantern]
       <div class="ln-stage">
         <!-- Who's been at the fire lately: townsfolk on a scene's floor (js/lantern.js drawCrowd) -->
         <div class="ln-crowd" id="ln-crowd" aria-hidden="true"></div>
+        <!-- The signal lanterns (an event, js/lantern.js drawSignal): five hung over the fire, pressed there -->
+        <div class="ln-signal" id="ln-signal" role="group" aria-label="{{ 'lantern.torches_title' | t }}" hidden></div>
         <button type="button" class="ln-brazier" id="ln-brazier">
           <span class="ln-aura" aria-hidden="true"></span>
           <!-- Each picture is fetched when the beacon first reaches that state (js/lantern.js) -->

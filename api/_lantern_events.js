@@ -147,6 +147,15 @@ export const giftChance = (share) => Math.min(GIFT_MAX, Math.max(GIFT_MIN, share
 /** How long after an event ended the message and page still say how it went. */
 const TOLD_MS = 30 * MIN;
 export const EVENT_KINDS = ['gale', 'thief', 'caravan', 'damp', 'torches'];
+/**
+ * The kinds the dice may bring. The signal lanterns are not among them yet (owner,
+ * 2026-12-27: "start outside of the event pool, only able to be started by a steward command,
+ * and giving no rewards when ran from the steward command"): a Steward's start is a trial
+ * (event.trial), which gives no oil, XP, coins or stickers, and sends no phone alert.
+ */
+export const EVENT_POOL = ['gale', 'thief', 'caravan', 'damp'];
+const asTrial = (b, kind) =>
+  EVENT_POOL.includes(kind) ? b : { ...b, event: { ...b.event, trial: true } };
 
 /**
  * The torches after one is pressed (pure): it and the one on each side turn. They stand in a
@@ -349,8 +358,7 @@ export function rollEvent(b, { now, rand = Math.random }) {
   // (a caravan sent away: no wait, that's what sending it away is for)
   if (b.event && !b.event.skipped && now - endedAt(b.event) < EVENT_GAP) return null;
   if (!(rand() < EVENT_CHANCE)) return null;
-  const kind =
-    EVENT_KINDS[Math.min(EVENT_KINDS.length - 1, Math.floor(rand() * EVENT_KINDS.length))];
+  const kind = EVENT_POOL[Math.min(EVENT_POOL.length - 1, Math.floor(rand() * EVENT_POOL.length))];
   return { ...b, event: startEvent(b, kind, { now, rand }) };
 }
 
@@ -397,6 +405,16 @@ export function applyTorch(b, { uid, name, spot, now, rand = Math.random, sticke
       result: 'pressed',
       lit: lit.filter(Boolean).length,
       need: lit.length,
+      ...(ev.trial ? { trial: true } : {}),
+    };
+  }
+  // A Steward's trial: they all burn, and that's all
+  if (ev.trial) {
+    return {
+      beacon: { ...b, event: { ...ev, lit, presses, end: now } },
+      result: 'lit',
+      fuel: Math.round(fuelAt(b, now)),
+      trial: true,
     };
   }
   const fuel = Math.min(100, fuelAt(b, now) + TORCH_OIL);
@@ -611,6 +629,7 @@ export function eventView(b, uid, now) {
       left: uid ? torchLeft(ev, uid) : 0,
       again: TORCH_AGAIN,
       oil: TORCH_OIL,
+      trial: Boolean(ev.trial),
     });
   } else if (ev.kind === 'caravan') {
     // Each payer once, in the order they first chipped in
@@ -801,6 +820,7 @@ export async function torch({
   });
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
+  if (rest.trial) return rest; // (a Steward's trial: nothing earned)
   return {
     ...rest,
     ...(await reward(uid, name, REWARD.torch, env)),
@@ -1006,12 +1026,12 @@ export async function testEvent(
       // "ensure events don't collide") nor a caravan's coins still to give back
       if (kind !== 'caravan' && fuelAt(b, now) <= 0) return null;
       if (eventOn(b, now) || unsettled(b, now)) return null;
-      return { beacon: withEvent(b, kind, now, rand) };
+      return { beacon: asTrial(withEvent(b, kind, now, rand), kind) };
     },
     { env, now },
   );
-  // Phone alerts, as for any event (so they can be tried on the test site)
-  if (kind !== 'end' && out?.beacon)
+  // Phone alerts, as for any event (so they can be tried on the test site); none for a trial
+  if (kind !== 'end' && out?.beacon && !out.beacon.event.trial)
     await alertEvent(lanternPrefix(env), out.beacon.event, { env, now });
   return out;
 }
@@ -1036,11 +1056,11 @@ export async function stewardEvent(
       }
       if (eventOn(b, now) || unsettled(b, now)) return (why = 'busy'), null;
       if (kind !== 'caravan' && fuelAt(b, now) <= 0) return (why = 'cold'), null;
-      return { beacon: withEvent(b, kind, now, rand) };
+      return { beacon: asTrial(withEvent(b, kind, now, rand), kind) };
     },
     { env, now },
   );
-  if (kind !== 'end' && out?.beacon)
+  if (kind !== 'end' && out?.beacon && !out.beacon.event.trial)
     await alertEvent(lanternPrefix(env), out.beacon.event, { env, now });
   return { result: out?.beacon ? (kind === 'end' ? 'ended' : 'started') : why };
 }

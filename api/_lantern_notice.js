@@ -248,7 +248,7 @@ export function eventNotice(kind, out, { spot } = {}) {
     {
       shield: r === 'calmed' ? 'n_gale_calmed' : 'n_gale_shield',
       search: 'n_thief_caught',
-      torch: r === 'lit' ? 'n_torches_lit' : 'n_torch',
+      torch: `${r === 'lit' ? 'n_torches_lit' : 'n_torch'}${out.trial ? '_trial' : ''}`,
       dry: r === 'dried' ? 'n_dried' : 'n_dry',
       kindling: 'n_kindling',
       chip:

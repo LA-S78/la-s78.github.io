@@ -27,7 +27,24 @@ import { FLAME_IDS, flameOf } from './_lantern_flames.js';
 // so pictures drawn that day kept the old art. Raise it whenever images/lantern/flames changes.
 // v6 (2026-12-25): the rainbow's Christmas and New Year braziers repainted (jewel coals).
 export const VERSION = 'v6';
-export const ARTS = ['gale', 'peek', 'caught', 'caravan', 'paid', 'damp'];
+/**
+ * The signal lanterns (api/_lantern_events.js, 'torches'): one picture a pattern of the five,
+ * e.g. sig10100 (the first and third burn). 32 of them a theme, flame and state, each made
+ * the first time it is asked for, as any event's picture.
+ */
+export const signalArt = (lit) => `sig${lit.map((on) => (on ? 1 : 0)).join('')}`;
+const SIGNALS = Array.from({ length: 32 }, (_, set) =>
+  signalArt(Array.from({ length: 5 }, (_, i) => Boolean(set & (1 << i)))),
+);
+const isSignal = (art) => String(art).startsWith('sig');
+/** Where they hang (fractions of the beacon's picture): each one's width, the gap at the sides,
+ *  how far down the first hangs and how much lower the middle one; on Classic, whose brazier
+ *  stands alone, in a band of night added above it. As the page's (.ln-signal, 77-lantern.css). */
+const SIGNAL = {
+  scene: { w: 0.11, side: 0.1, top: 0.012, sag: 0.035, band: 0 },
+  classic: { w: 0.15, side: 0.03, top: 0.02, sag: 0.03, band: 0.42 },
+};
+export const ARTS = ['gale', 'peek', 'caught', 'caravan', 'paid', 'damp', ...SIGNALS];
 /** Who stands beside the brazier: their picture, and their width (in a scene; on Classic). */
 const FIGURES = {
   peek: { file: 'thief-peek.webp', scene: 0.26, left: 0.11, classic: 0.58, room: 0.45 },
@@ -294,6 +311,7 @@ export async function drawEventPicture(
   // One loop of the flames (the snow's parts each live part of it, so it needn't be longer);
   // damp wood two, so its steam rises slowly (3 s)
   const damp = art === 'damp';
+  const signal = isSignal(art) ? SIGNAL[classic ? 'classic' : 'scene'] : null;
   const loops = damp ? 2 : 1;
   const count = n * loops;
 
@@ -301,6 +319,9 @@ export async function drawEventPicture(
   const fig = FIGURES[art];
   const room = classic && fig ? Math.round(w * fig.room) : 0;
   const cw = w + room;
+  // (the signal lanterns on Classic: a band of night above the brazier for them to hang in)
+  const up = signal ? Math.round(h * signal.band) : 0;
+  const ch = h + up;
   const thiefW = fig ? Math.round(w * (classic ? fig.classic : fig.scene)) : 0;
   const thiefPng = fig ? await sharp(overlay).resize({ width: thiefW }).png().toBuffer() : null;
   const thiefH = fig ? (await sharp(thiefPng).metadata()).height : 0;
@@ -337,15 +358,43 @@ export async function drawEventPicture(
   const skyPng = wind ? sky(cw, h) : null;
   // The scenes cover their whole picture, so there's no see-through layer to keep; Classic's
   // brazier stands alone, and in a gale on the night's blue (the wind needs a sky to show on)
-  const opaque = !classic || art === 'gale' || damp;
+  const opaque = !classic || art === 'gale' || damp || Boolean(signal);
   const background =
-    classic && (art === 'gale' || damp) ? { r: 20, g: 26, b: 42, alpha: 1 } : CLEAR;
+    classic && (art === 'gale' || damp || signal) ? { r: 20, g: 26, b: 42, alpha: 1 } : CLEAR;
+  // The signal lanterns: each on its chain from the top, burning or dark, its number under it
+  // (they stand still: only the flames below move, so the picture stays small)
+  let hung = null;
+  if (signal) {
+    const lw = Math.round(w * signal.w);
+    const [litPng, darkPng] = await Promise.all(
+      [overlay.lit, overlay.dark].map((x) => sharp(x).resize({ width: lw }).png().toBuffer()),
+    );
+    const lh = (await sharp(litPng).metadata()).height;
+    const on = [...art.slice(3)].map((c) => c === '1');
+    const step = (w - 2 * w * signal.side - lw) / (on.length - 1);
+    const r = Math.max(9, Math.round(lw * 0.17));
+    let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}">`;
+    hung = [];
+    on.forEach((lit, i) => {
+      const x = Math.round(w * signal.side + i * step);
+      const y = Math.round(
+        ch * signal.top + h * signal.sag * Math.sin((Math.PI * i) / (on.length - 1)),
+      );
+      const cx = x + lw / 2;
+      svg += `<line x1="${cx}" y1="0" x2="${cx}" y2="${y + 6}" stroke="#23262b" stroke-width="${Math.max(2, lw * 0.04)}"/>`;
+      if (lit) svg += `<circle cx="${cx}" cy="${y + lh * 0.58}" r="${lw * 1.05}" fill="url(#g)"/>`;
+      svg += `<circle cx="${cx}" cy="${y + lh + r + 2}" r="${r}" fill="#0f141c" fill-opacity="0.85" stroke="${lit ? '#f59e0b' : '#8a8f98'}" stroke-width="2"/><text x="${cx}" y="${y + lh + r + 2 + r * 0.38}" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="${r * 1.15}" fill="#fff" text-anchor="middle">${i + 1}</text>`;
+      hung.push({ input: lit ? litPng : darkPng, left: x, top: y });
+    });
+    svg += `<defs><radialGradient id="g"><stop offset="0" stop-color="#ffb347" stop-opacity="0.5"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs></svg>`;
+    hung.unshift({ input: Buffer.from(svg), left: 0, top: 0 });
+  }
 
   const raws = [];
   for (let i = 0; i < count; i++) {
     const t = i / count; // 0 → 1 over the loop
     const layers = [
-      { input: frameOf(i), raw: { width: w, height: h, channels: 4 }, left: room, top: 0 },
+      { input: frameOf(i), raw: { width: w, height: h, channels: 4 }, left: room, top: up },
     ];
     if (wind) {
       layers.push({ input: skyPng, left: 0, top: 0 });
@@ -366,12 +415,14 @@ export async function drawEventPicture(
         );
       }
       layers.push(logs);
+    } else if (hung) {
+      layers.push(...hung);
     } else {
       // The figure stands still (the page has the thief lean out): moving, every frame would
       // carry it and the flames together, four times the bytes
       layers.push({ input: thiefPng, left: thiefLeft, top: thiefTop });
     }
-    const raw = await sharp({ create: { width: cw, height: h, channels: 4, background } })
+    const raw = await sharp({ create: { width: cw, height: ch, channels: 4, background } })
       .composite(layers)
       .raw()
       .toBuffer();
@@ -390,9 +441,9 @@ export async function drawEventPicture(
   // start, whole); a frame the same as the one before still holds its time
   const frames = [];
   for (let i = 0; i < count; i++) {
-    const box = i ? changed(raws[i - 1], raws[i], cw, h) : { x: 0, y: 0, w: cw, h };
+    const box = i ? changed(raws[i - 1], raws[i], cw, ch) : { x: 0, y: 0, w: cw, h: ch };
     const part = box || { x: 0, y: 0, w: 2, h: 2 };
-    let img = sharp(raws[i], { raw: { width: cw, height: h, channels: 4 } }).extract({
+    let img = sharp(raws[i], { raw: { width: cw, height: ch, channels: 4 } }).extract({
       left: part.x,
       top: part.y,
       width: part.w,
@@ -404,7 +455,7 @@ export async function drawEventPicture(
       webp: await img.webp({ quality, alphaQuality: 80, effort: 2 }).toBuffer(),
     });
   }
-  return mux(frames, { width: cw, height: h, delay, alpha: !opaque });
+  return mux(frames, { width: cw, height: ch, delay, alpha: !opaque });
 }
 
 // --- Serving ---
@@ -466,7 +517,9 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
   const files =
     want.art === 'damp'
       ? ['logs.webp', 'steam.webp']
-      : [want.art === 'gale' ? 'gale.webp' : FIGURES[want.art].file];
+      : isSignal(want.art)
+        ? ['lantern-lit.webp', 'lantern-dark.webp']
+        : [want.art === 'gale' ? 'gale.webp' : FIGURES[want.art].file];
   const [base, front, ...arts] = await Promise.all([
     fetchPicture(site, basePath, fetchImpl),
     !classic && FIGURES[want.art] ? fetchPicture(site, frontPicture(want.theme), fetchImpl) : null,
@@ -475,7 +528,9 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
   const overlay = arts.every(Boolean)
     ? want.art === 'damp'
       ? { logs: arts[0], steam: arts[1] }
-      : arts[0]
+      : isSignal(want.art)
+        ? { lit: arts[0], dark: arts[1] }
+        : arts[0]
     : null;
   if (!base) return { status: 502, json: { error: 'Picture unavailable' } };
   let out;

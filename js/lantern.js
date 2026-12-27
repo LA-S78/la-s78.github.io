@@ -1013,23 +1013,25 @@ function drawEvent() {
         `${icon('kindling', 109, 72)} ${esc(t('kindling_btn', { cost: ev.cost }))}`,
       );
   } else if (ev.kind === 'torches') {
-    // The signal torches: one button each, in their row; nothing is hidden, so they show
-    // even with no press left (off then), and every press redraws the row for everyone
+    // The signal lanterns hang over the fire (drawSignal): pressed there. Nothing is hidden, so
+    // they show even with no press left (off then), and every press redraws them for everyone
     $('ln-event-title').textContent = eventTitle(ev);
     $('ln-event-text').textContent = [
-      t('torches_text', { oil: ev.oil, moves: ev.moves, when: until }),
+      t(ev.trial ? 'torches_text_trial' : 'torches_text', {
+        oil: ev.oil,
+        moves: ev.moves,
+        when: until,
+      }),
       ev.left > 1
         ? t('torches_left_two')
         : ev.left === 1
           ? t('torches_left_one')
           : t('torches_left_none', { again: ev.again }),
-    ].join(' ');
-    acts.innerHTML = `<span class="ln-torches">${ev.lit
-      .map(
-        (on, i) =>
-          `<button type="button" class="ln-ev-btn ln-torch${on ? ' is-lit' : ''}" data-ev="torch" data-spot="${i}" aria-label="${esc(t(on ? 'torch_lit' : 'torch_dark', { n: i + 1 }))}"${ev.left ? '' : ' disabled'}><span class="ln-torch-flame" aria-hidden="true"></span><span class="ln-torch-stem" aria-hidden="true"></span><span class="ln-torch-n" aria-hidden="true">${i + 1}</span></button>`,
-      )
-      .join('')}</span>`;
+      ev.left ? t('torches_tap') : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    acts.innerHTML = '';
   } else if (ev.kind === 'gale') {
     $('ln-event-title').textContent = eventTitle(ev);
     $('ln-event-text').textContent = ev.mine
@@ -1076,7 +1078,7 @@ function eventOutcome(ev) {
             : t('damp_passed')
         : ev.kind === 'torches'
           ? solved
-            ? t('torches_lit', { oil: ev.oil, names })
+            ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
             : t('torches_dark')
           : ev.kind === 'gale'
             ? solved
@@ -1140,10 +1142,37 @@ const icon = (name, w, h) =>
   `<img class="ln-barrel" src="${EVENT_ART}${name}.webp" alt="" width="${Math.round((w * 24) / h)}" height="24">`;
 
 /**
+ * The signal lanterns over the fire (api/_lantern_events.js, 'torches'): five buttons, each the
+ * painted lantern burning or dark (images/lantern/events/lantern-*.webp, as Discord's picture).
+ * Made once and changed in place, so the keyboard's place among them is kept.
+ */
+function drawSignal(ev) {
+  const box = $('ln-signal');
+  const on = Boolean(ev?.on && ev.kind === 'torches');
+  box.hidden = !on;
+  if (!on) return;
+  if (box.children.length !== ev.lit.length) {
+    box.innerHTML = ev.lit
+      .map(
+        (_, i) =>
+          `<button type="button" class="ln-ev-btn ln-sig" data-ev="torch" data-spot="${i}"><img class="ln-sig-lit" src="${EVENT_ART}lantern-lit.webp" alt="" width="160" height="329" draggable="false"><img class="ln-sig-dark" src="${EVENT_ART}lantern-dark.webp" alt="" width="160" height="329" draggable="false"><span class="ln-sig-n" aria-hidden="true">${i + 1}</span></button>`,
+      )
+      .join('');
+  }
+  [...box.children].forEach((btn, i) => {
+    btn.classList.toggle('is-lit', ev.lit[i]);
+    btn.setAttribute('aria-label', t(ev.lit[i] ? 'torch_lit' : 'torch_dark', { n: i + 1 }));
+    // (not `disabled`: a button that goes off under the keyboard loses its place)
+    btn.setAttribute('aria-disabled', ev.left ? 'false' : 'true');
+  });
+}
+
+/**
  * The event's pictures on the stage: the gale's wind sweeping over the brazier while it blows;
  * the oil thief peeking out from behind a barrel while he drinks, caught with his paws up after.
  */
 function drawEventArt(ev) {
+  drawSignal(ev);
   $('ln-gale').hidden = !(ev?.on && ev.kind === 'gale');
   $('ln-damp').hidden = !(ev?.on && ev.kind === 'damp');
   // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
@@ -1167,9 +1196,11 @@ function drawEventArt(ev) {
 
 /** A shield against the gale, a barrel searched, coins for the caravan, the damp wood dried. */
 async function helpEvent(btn) {
-  if (state.busy) return;
+  if (state.busy || btn.getAttribute('aria-disabled') === 'true') return;
   state.busy = true;
-  btn.disabled = true;
+  // (a lantern stays: made once, and a button that goes off loses the keyboard's place)
+  const kept = btn.classList.contains('ln-sig');
+  if (!kept) btn.disabled = true;
   let done = false;
   try {
     const kind = btn.dataset.ev;
@@ -3986,6 +4017,10 @@ function start() {
   $('ln-stoke').addEventListener('click', () => act('stoke'));
   $('ln-brazier').addEventListener('click', () => act('stoke'));
   $('ln-drop').addEventListener('click', () => act('claim'));
+  $('ln-signal').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ln-ev-btn');
+    if (btn) helpEvent(btn);
+  });
   $('ln-event-acts').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-ev-btn');
     if (btn && !btn.disabled) helpEvent(btn);

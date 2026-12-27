@@ -3979,100 +3979,87 @@
   }
 }
 
-/* The signal torches (2026-12-27): a row of five, each a button; burning or dark */
-/* (in a ring, as they stand: the first at the top, the rest clockwise, so neighbours are plain) */
-.ln-torches {
-  position: relative;
-  display: block;
-  width: 230px;
-  height: 236px;
-  margin: 0 auto;
+/* The signal lanterns (an event, 2026-12-27): five hung over the fire, each a button, burning
+   or dark. In a scene across its top (as Discord's picture, api/_lantern_eventpic.js); with no
+   scene, in a row above the brazier. */
+.ln-signal {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0 0 4px;
 }
-.ln-torch {
+.ln-signal[hidden],
+.ln-app.is-round .ln-signal {
+  display: none;
+}
+.ln-app.has-scene .ln-signal {
   position: absolute;
-  left: calc(50% - 28px + var(--tx, 0px));
-  top: calc(50% - 39px + var(--ty, 0px));
+  top: 0;
+  left: 9%;
+  right: 9%;
+  z-index: 3;
+  margin: 0;
+}
+.ln-sig {
+  position: relative;
   display: grid;
   justify-items: center;
-  align-content: end;
   gap: 2px;
-  width: 56px;
-  height: 78px;
-  padding: 5px 4px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0 3px;
+  border: 0;
   border-radius: 10px;
-  border: 2px solid var(--border-color);
-  background: var(--surface-card);
-  color: var(--text-muted);
+  background: none;
+  color: #fff;
   font: inherit;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-.ln-torch:nth-child(1) {
-  --tx: 0px;
-  --ty: -78px;
+/* (hung a little lower towards the middle) */
+.ln-sig:nth-child(2),
+.ln-sig:nth-child(4) {
+  margin-top: 10%;
 }
-.ln-torch:nth-child(2) {
-  --tx: 82px;
-  --ty: -22px;
+.ln-sig:nth-child(3) {
+  margin-top: 14%;
 }
-.ln-torch:nth-child(3) {
-  --tx: 50px;
-  --ty: 76px;
+.ln-sig img {
+  grid-area: 1 / 1;
+  width: min(56%, 62px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
 }
-.ln-torch:nth-child(4) {
-  --tx: -50px;
-  --ty: 76px;
+.ln-sig .ln-sig-lit,
+.ln-sig.is-lit .ln-sig-dark {
+  visibility: hidden;
 }
-.ln-torch:nth-child(5) {
-  --tx: -82px;
-  --ty: -22px;
+.ln-sig.is-lit .ln-sig-lit {
+  visibility: visible;
+  filter: drop-shadow(0 0 10px rgba(255, 179, 71, 0.75));
 }
-.ln-torch:hover:not(:disabled) {
+.ln-sig-n {
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  border: 2px solid #8a8f98;
+  background: rgba(15, 20, 28, 0.85);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.ln-sig.is-lit .ln-sig-n {
+  border-color: #f59e0b;
+}
+.ln-sig:hover:not([aria-disabled='true']) .ln-sig-n {
   border-color: var(--accent-color);
 }
-.ln-torch:focus-visible {
+.ln-sig:focus-visible {
   outline: 3px solid var(--accent-color);
-  outline-offset: 2px;
+  outline-offset: -3px;
 }
-.ln-torch:disabled {
+.ln-sig[aria-disabled='true'] {
   cursor: default;
-  opacity: 0.75;
-}
-.ln-torch-flame {
-  width: 20px;
-  height: 28px;
-  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-  background: color-mix(in srgb, var(--text-muted) 35%, transparent);
-  transform-origin: 50% 100%;
-}
-.ln-torch-stem {
-  width: 8px;
-  height: 22px;
-  border-radius: 2px 2px 4px 4px;
-  background: var(--ln-brass, #b08d57);
-}
-.ln-torch-n {
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-.ln-torch.is-lit {
-  border-color: #f59e0b;
-  color: var(--text-main);
-}
-.ln-torch.is-lit .ln-torch-flame {
-  background: radial-gradient(circle at 50% 72%, #fff7d6 0 18%, #fbbf24 42%, #ea580c 78%);
-  box-shadow: 0 0 12px 3px rgb(251 146 60 / 55%);
-  animation: ln-torch-flicker 1.4s ease-in-out infinite alternate;
-}
-@keyframes ln-torch-flicker {
-  from {
-    transform: scale(1, 1);
-  }
-  to {
-    transform: scale(0.92, 1.08);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ln-torch.is-lit .ln-torch-flame {
-    animation: none;
-  }
 }

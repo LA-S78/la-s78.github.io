@@ -64,7 +64,7 @@ import {
 } from './_lantern_events.js';
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
-import { eventPicture } from './_lantern_eventpic.js';
+import { eventPicture, signalArt } from './_lantern_eventpic.js';
 import { announceBurn, announceMerge, plain } from './_lantern_announce.js';
 import {
   claimNotice,
@@ -372,7 +372,8 @@ function eventArt(ev) {
   if (ev.kind === 'gale') return ev.on ? 'gale' : null;
   if (ev.kind === 'damp') return ev.on ? 'damp' : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
-  // (the signal torches have no picture of their own yet: the plain fire's)
+  // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
+  if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
   if (ev.kind !== 'thief') return null;
   if (ev.on) return 'peek';
   return ev.caught ? 'caught' : null;
@@ -436,7 +437,7 @@ function eventText(ev) {
   }
   if (ev.kind === 'torches') {
     if (ev.on) {
-      return say('bot_lantern.torches_on', {
+      return say(ev.trial ? 'bot_lantern.torches_on_trial' : 'bot_lantern.torches_on', {
         row: torchRow(ev.lit),
         moves: ev.moves,
         oil: ev.oil,
@@ -445,7 +446,10 @@ function eventText(ev) {
       });
     }
     return ev.result === 'solved'
-      ? say('bot_lantern.torches_lit', { oil: ev.oil, names: ev.names.map(plain).join(', ') })
+      ? say(ev.trial ? 'bot_lantern.torches_lit_trial' : 'bot_lantern.torches_lit', {
+          oil: ev.oil,
+          names: ev.names.map(plain).join(', '),
+        })
       : say('bot_lantern.torches_dark');
   }
   if (ev.on && ev.kind === 'gale') {
@@ -462,8 +466,8 @@ function eventText(ev) {
     : say('bot_lantern.thief_escaped');
 }
 
-/** The signal torches as a line of text: 🔥 burning, ⚫ dark. */
-const torchRow = (lit) => lit.map((on) => (on ? '🔥' : '⚫')).join(' ');
+/** The signal lanterns as a line of text: 🏮 burning, ⚫ dark. */
+const torchRow = (lit) => lit.map((on) => (on ? '🏮' : '⚫')).join(' ');
 
 /**
  * The running event's buttons: 🛡️ Shield the flame, the thief's barrels (searched: off), 🪙
@@ -522,7 +526,7 @@ function eventRow(ev) {
         type: 2,
         style: on ? 1 : 2,
         custom_id: `lantern:torch:${i}`,
-        emoji: { name: on ? '🔥' : '⚫' },
+        emoji: { name: on ? '🏮' : '⚫' },
         label: String(i + 1),
       })),
     };
