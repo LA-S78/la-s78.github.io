@@ -293,6 +293,9 @@ Pick 3 to 5 players, ideally in different time zones.
       only you). Both menus redraw it: each stat and each time range. Claim a sticker and have
       someone else press Claim on the same one within a minute: "Most stickers snatched" shows
       you with 1. Stokes show under "Most stokes" for today, the week and the month.
+- [ ] **Monday's recap**: on a Monday, soon after 08:00 UTC, one card in the game's channel with
+      last week's top three for each board, pinging nobody. It matches what `/fire-stats` showed
+      for **This week** late on Sunday.
 - [ ] `/lantern` is gone from Discord's command list; `/fire` does everything it did.
 - [ ] **📖** (My album) and `/fire action:📖 My album` show each player their own stickers,
       as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages
