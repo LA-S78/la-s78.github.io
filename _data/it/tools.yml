@@ -2509,7 +2509,6 @@ lantern:
   stew_all: Influisce su tutti
   stew_all_note: 'Solo per gli Steward. Ciò che modifichi qui è reale: cambia il gioco per ogni giocatore, sulla pagina e su Discord.'
   stew_test: Solo per test
-  stew_test_note: Solo per gli Steward. Nulla qui cambia il gioco reale.
   live_title: Avvia eventi o azzera
   live_note: Questi agiscono sul gioco reale. I round e gli eventi iniziano subito, per tutti. Un azzeramento non può essere annullato.
   live_wipe: Azzera tutto
@@ -2527,9 +2526,7 @@ lantern:
   shape_roaring: Ruggente
   shape_steady: Costante
   shape_low: Bassa
-  shape_note: Solo per Stewards. Mostra un fuoco non ancora presente nel gioco, solo sul tuo schermo. Nulla viene salvato.
   shape_loading: Caricamento immagine…
-  shape_ok: Solo sul tuo schermo. L'immagine è stata caricata in {n} secondi.
   shape_bad: L'immagine non è stata caricata, quindi non è cambiato nulla.
   test_title: Pannello test
   test_note: 'Solo per Stewards sul sito di test: cambia il gioco di test per tutti. Mai sul sito live.'

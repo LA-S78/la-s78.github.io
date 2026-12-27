@@ -2509,7 +2509,6 @@ lantern:
   stew_all: Betrifft jeden
   stew_all_note: 'Nur für Stewards. Was du hier änderst, ist echt: es verändert das Spiel für jeden Spieler, auf der Seite und in Discord.'
   stew_test: Nur zum Testen
-  stew_test_note: Nur für Stewards. Hier wird nichts am echten Spiel geändert.
   live_title: Events starten oder zurücksetzen
   live_note: Diese wirken sich auf das echte Spiel aus. Runden und Events starten sofort für alle. Ein Zurücksetzen kann nicht rückgängig gemacht werden.
   live_wipe: Alles zurücksetzen
@@ -2527,9 +2526,7 @@ lantern:
   shape_roaring: Lodernd
   shape_steady: Stetig
   shape_low: Niedrig
-  shape_note: Nur für Stewards. Zeigt ein Feuer, das noch nicht im Spiel ist, nur auf deinem Bildschirm. Nichts wird gespeichert.
   shape_loading: Bild wird geladen…
-  shape_ok: Nur auf deinem Bildschirm. Das Bild wurde in {n} Sekunden geladen.
   shape_bad: Das Bild wurde nicht geladen, daher hat sich nichts geändert.
   test_title: Test-Panel
   test_note: 'Nur für Stewards auf der Test-Seite: ändert das Test-Spiel für alle darauf. Nie auf der Live-Seite.'
