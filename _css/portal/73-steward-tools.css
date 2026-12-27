@@ -1142,10 +1142,61 @@
   opacity: 0.45;
 }
 
-/* --- Free-plan usage (js/usage-card.js; owner, 2026-12-18): a meter per limit, used and
-   where the month is heading --- */
-.us-meter {
-  margin: 0.9rem 0 1.1rem;
+/* --- Costs (js/usage-card.js; owner, 2026-12-27): the month's total, then a row for each
+   service, with a bar where there's a limit: used, and where the month is heading --- */
+.us-total {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin: 0.7rem 0 0.4rem;
+}
+
+.us-total span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.us-total strong {
+  display: block;
+  font-size: 1.65rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.us-list {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.us-list li {
+  margin: 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.us-list a {
+  font-size: 0.9rem;
+}
+
+.us-cost {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.us-cost .us-badge {
+  margin-right: 8px;
+}
+
+.us-more {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.us-more summary {
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .us-row {
@@ -1233,11 +1284,6 @@
 .us-form button {
   grid-column: 1 / -1;
   justify-self: start;
-}
-
-.us-apart {
-  margin: 0.5rem 0 0;
-  padding-left: 1.2rem;
 }
 
 /* --- New stickers (js/sticker-new.js; owner, 2026-12-18): a raw picture in, a sticker made

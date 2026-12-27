@@ -769,7 +769,7 @@ within one. In cron-job.org, copy the live site's existing job (the one posting
 
 It reads the store once and edits the message only when what it shows has changed; it never
 rolls for stickers or events (those stay on the 5-minute job, so the odds don't change), and
-reads no Gist. Its cost shows on Steward Tools' usage card as "1-minute Lantern check". The
+reads no Gist. Its cost shows on Steward Tools' Costs card as "1-minute Lantern check". The
 dev site needs none (the 5-minute check is enough for testing). To stop it, pause the job.
 
 **Coins:** players earn 🪙 from stokes (3), relights (4) and sparks caught (4), and can spend
@@ -887,7 +887,7 @@ use Ko-fi's button to make a new one and change it in Vercel.
 
 ## Stay within the free limits
 
-The site runs on free plans. Check these before adding anything that polls, counts or draws pictures (usage review, 2026-12-17):
+The site runs mostly on free plans. Check these before adding anything that polls, counts or draws pictures (usage review, 2026-12-17):
 
 | Limit | Free | Where to look | What uses it most |
 |---|---|---|---|
@@ -897,7 +897,12 @@ The site runs on free plans. Check these before adding anything that polls, coun
 | Vercel functions | 12 | the `api/` folder | 10 used: new code goes in `api/_*.js` helpers behind an existing function |
 | CDN requests | 1,000,000 a month | Vercel, Usage | Pages and pictures |
 
-The **Free-plan usage** card on Steward Tools shows the first three as the site counts them, where the month is heading and which part of the site uses most; type in the real figures from Upstash and Vercel now and then to keep it lined up.
+The site moved to **Vercel Pro** on 2026-12-27, so passing Vercel's figures above no longer pauses
+it: use past the $20 a month included is charged instead. They stay the figures to aim for.
+
+The **Costs** card on Steward Tools (Site tab) shows what each service costs this month, where
+Upstash's commands are heading, and which part of the site used what today. Type in Upstash's
+real figure now and then to keep its count lined up. The next section connects the companies.
 
 Rules:
 
@@ -911,6 +916,37 @@ Rules:
 - **Prepare fixed picture parts in the build.** `_scripts/lantern_prep.mjs` writes `/images/lantern/prep/`; a new fixed part (a cover, frame, sticker) is prepared by the next deploy, and the server draws it itself until then.
 - **Pictures are the CPU cost.** Lay ready pictures on with sharp rather than embedding them in an SVG, encode WebP at `effort: 0`, keep drawn ones, and don't draw on a check.
 - If Upstash is close to its limit before the month ends, pay-as-you-go is $0.20 per 100,000 commands (about $5 a month at December 2026's pace).
+
+## Connect the costs card (once)
+
+The **Costs** card on Steward Tools gets its figures once a day from the **Collect costs** job
+on GitHub (`.github/workflows/costs.yml`). The keys stay on GitHub, and only the totals reach
+the site. A company without a key shows "Not connected yet", and the rest work without it.
+
+Every key goes in the same place: GitHub, the repository, **Settings** → **Secrets and variables**
+→ **Actions** → **New repository secret**. Type the name exactly as below. Never paste a key into
+a chat, Discord or a file.
+
+1. **Vercel.** Try step 4 first: the key that publishes the site may already be enough. If the
+   job says `vercel: not collected (HTTP 403)`, make one that can see billing: Vercel → your
+   account (not the team) → **Settings** → **Tokens**, name it "Costs card", choose the team and
+   **All Projects** as its scope, pick an expiry and create it. Save it as `VERCEL_BILLING_TOKEN`.
+   Vercel has no read-only keys, so this one can change the site too: keep it on GitHub only.
+2. **Cloudflare.** In the dashboard, open your profile → **API Tokens** → **Create Token** → a
+   custom token with one permission: **Account**, **Billing**, **Read**. Save it as
+   `CLOUDFLARE_BILLING_TOKEN`. Then copy the **Account ID** (in the dashboard, the menu beside
+   the account's name) and save it as `CLOUDFLARE_ACCOUNT_ID`.
+3. **Ably.** Ably → your account menu → **Access tokens** → **Create new token**, with only
+   **Read Stats** ticked. Choose no expiry, or it stops after 30 days. Save it as `ABLY_STATS_TOKEN`.
+4. **Try it.** GitHub → **Actions** → **Collect costs** → **Run workflow**. Its log says which
+   companies it reached, never any amounts (the log is public). Then reload Steward Tools.
+
+When a key expires, the card keeps the last figures and says when they are from. Make a new key
+and save it under the same name.
+
+For a warning the moment spending climbs, use Vercel's own: **Settings** → **Billing** → **Spend
+Management**, a team budget of a few dollars (it counts only what's past the $20 included).
+Leave **Pause production deployments** off, or reaching it takes the site down.
 
 ## The Last Asylum Tracker key
 

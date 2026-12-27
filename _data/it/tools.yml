@@ -2193,30 +2193,20 @@ lantern_engage:
   col_players: Giocatori
   note: 'Il conteggio dei giocatori è una stima delle persone uniche: non vengono salvati ID o nomi, solo conteggi. Un giocatore che usa due piattaforme conta una volta in "Giocatori" e una volta in ogni singola piattaforma. I controlli automatici della pagina non sono conteggiati, solo le azioni dei giocatori; l''album e il negozio nella pagina sono sempre a schermo, quindi sono conteggiati solo su Discord.'
 usage_card:
-  title: Utilizzo piano gratuito
   loading: Caricamento…
   failed: 'Impossibile caricare i dati di utilizzo: {error}'
-  help: 'Il sito conteggia il proprio utilizzo dei piani gratuiti: i comandi dello store di Upstash, e la CPU attiva e le chiamate di funzione di Vercel. Il sito live e quello di test condividono entrambi, quindi vengono conteggiati entrambi. Ogni server salva i propri conteggi ogni pochi minuti, perciò i dati sono leggermente indietro e leggermente inferiori; le pagine di Upstash e Vercel sono l''ultima parola.'
   reload: Aggiorna
   meter_commands: Comandi store Upstash
-  meter_cpuMs: CPU attiva Vercel
-  meter_calls: Chiamate funzione Vercel
   state_ok: OK
   state_watch: Sotto controllo
   state_over: Sopra il limite a fine mese
   bar_label: "{used}% utilizzato, {projected}% entro la fine del mese"
-  used: "{used} di {limit} ({pct}%)"
-  projected: previsto {n}
-  today: Oggi {n}
-  pace: circa {n} al giorno
   sites: Live {live} · sito test {dev}
   lined_from: allineato con il dato reale il {when}
   flag_passes: "{what}: a questo ritmo il mese finisce a circa {n}, oltre il limite gratuito verso {when}."
   flag_over: "{what}: {n} utilizzato, oltre il limite gratuito."
-  not_counted: 'Non conteggiati qui: archiviazione funzioni, trasferimento dati e richieste CDN di Vercel (solo Vercel può vederli).'
   parts_title: Dove è andato l'utilizzo di oggi
   outside_cpu: 'Fuori dalle chiamate: {starts} avvio di {n} server (circa {each} ciascuno) · {after} dopo la risposta (immagini, aggiornamenti live, salvataggio) e tra le chiamate.'
-  parts_note: La CPU di una parte è misurata per chiamata, quindi le chiamate in esecuzione contemporaneamente possono contare parte di essa due volte; il misuratore sopra conta la CPU di ogni server una volta sola.
   nothing_yet: Niente conteggiato oggi.
   col_part: Parte del sito
   col_commands: Comandi store
@@ -2235,13 +2225,8 @@ usage_card:
   hours: "{h} h {m} min"
   minutes: "{m} min {s} s"
   seconds: "{s} s"
-  line_title: Allinea con i dati reali
-  line_help: Inserisci quello che mostrano ora Upstash e Vercel (uno qualsiasi; quelli vuoti mantengono l'ultimo). La scheda aggiunge quindi i propri conteggi da quel punto e dice quanto distano. Se il mese di un piano non inizia il 1°, inserisci il suo giorno di inizio.
   field_commands: Comandi Upstash questo mese
-  field_cpu: CPU attiva Vercel (minuti)
-  field_calls: Chiamate funzione Vercel
   field_upstash_day: Il mese di Upstash inizia il giorno
-  field_vercel_day: Il mese di Vercel inizia il giorno
   save: Salva
   saved: Salvato.
   fewer: meno

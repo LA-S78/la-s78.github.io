@@ -43,7 +43,7 @@ Each endpoint's own header comment lists what it hosts too.
 | Alliance Dashboard | `/api/dashboard` | `_dashboard.js`, `_dashboard_ids.js`, `_chart_labels.js`, `_google_source.js`, `_sheet_list.js` |
 | Caravan Rotor | `/api/dashboard`, `/api/state?scope=caravan-export`, `/caravan` | `_dashboard.js`, `_caravan_export.js`, `_bot_caravan.js` |
 | Steward tools page | `/api/dashboard?steward=…` | `_steward_tools.js` |
-| Free-plan usage (Steward card) | every `api/` function (`withUsage`), every store command (`store()`), `/api/dashboard?usage` | `_usage.js`, `_usage_steward.js` (browser: `js/usage-card.js`) |
+| Costs (Steward card) | every `api/` function (`withUsage`), every store command (`store()`), `/api/dashboard?usage`; the day's totals: POST `/api/calendar` `save-costs`, from `.github/workflows/costs.yml` (`_scripts/collect_costs.mjs`) | `_usage.js`, `_usage_steward.js`, `_costs.js` (browser: `js/usage-card.js`) |
 | A person's Appearance on every device | `/api/dashboard?me=appearance`, `save-my-appearance` | `_appearance.js` (browser: `js/appearance-sync.js`) |
 | Alliance pictures | `/api/proposal` | `_alliance_images.js`, `_images_ids.js` |
 | Players' frames and portraits | `/api/proposal` (`/game-art/…`) | `_game_art.js`, `_frames.js` |
