@@ -579,7 +579,11 @@ and masks in `_art/lantern-rainbow-flame/`, then `node _scripts/lantern_flames.m
 rainbow-black` (its script's top says how a new video or mask is fitted). Starfire's braziers (both its looks, all three themes, about ten
 minutes) are made by `python3 -I _scripts/lantern_starfire.py` from the sky painting in
 `_art/lantern-starfire/`, then `node _scripts/lantern_flames.mjs starfire starfire-black` and
-`node _scripts/lantern_looks_colours.mjs starfire starfire-black`. The ember styles' graphics
+`node _scripts/lantern_looks_colours.mjs starfire starfire-black`. Starfire in a colour: `python3 -I
+_scripts/lantern_starfire.py red` (any colours; `all` for every one), add the colour to
+`STAR_MATCHED` in `api/_lantern_flames.js` and its frame and cover lines to
+`_css/portal/77-lantern.css` (copy another colour's `-starfire` lines), then the same two `node`
+commands with `red-starfire red-starfire-black`. The ember styles' graphics
 (petals, stars, snow, fireflies, runes) are cut from Gemini's sheets by `python3 -I
 _scripts/lantern_embers.py`; read its note on runes before adding one. In a scene, an event's figure stands behind the crates and gifts
 at the front; for a new or changed scene, have Gemini mark its objects and floor

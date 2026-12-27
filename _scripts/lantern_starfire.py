@@ -41,8 +41,9 @@
 # Run by hand (from the root; Pillow, numpy and scipy). One theme takes about ten minutes; with
 # no theme named, Classic is made and then the other two side by side (a theme named alone needs
 # Classic to have been made since the machine started):
-#     python3 -I _scripts/lantern_starfire.py [classic|christmas|newyear]
-import os, shutil, subprocess, sys, tempfile
+#     python3 -I _scripts/lantern_starfire.py [classic|christmas|newyear] [own|all|<colour> …]
+# (`own`, or no colour named: the sky as painted; a colour: Starfire over it; `all`: every one)
+import colorsys, os, shutil, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -56,7 +57,28 @@ K, W, H, CX, CY, A, B = lr.K, lr.W, lr.H, lr.CX, lr.CY, lr.A, lr.B
 sm, gf, hsv, rgb, over, yy, xx = lr.sm, lr.gf, lr.hsv, lr.rgb, lr.over, lr.yy, lr.xx
 N = 18                                 # frames in the gold fire's loop
 STATES = ('smoldering', 'steady', 'roaring')
-LOOKS = ('starfire', 'starfire-black')
+# Starfire over a colour (owner, 2026-12-27: "make starfire a modifier for other colours ... all
+# colours with black"): the sky turned toward the colour, keeping under half of its own play of
+# hues, and the rim, glow, heart, openings and stone with it; the stars stay gold. The looks
+# `<colour>-starfire` and `<colour>-starfire-black` (`starfire` and `starfire-black` are the sky
+# as painted). Each colour: its hue and strength (as in api/_lantern_flames.js), and where it
+# needs them: `vpow`, `vmul` a darker sky (a pale colour washes the clouds out; gold's stars are
+# gold on gold), `smin` at least this much colour in it, `edge` how much colour black's edge has
+# at the least (white's is silver: with the others' 0.62 it came out blue), `wheel` the rainbow
+# (red at the fire's foot to violet at its tip).
+OVER = {
+    'gold': dict(hue=38, sat=1, vpow=1.25),
+    'red': dict(hue=355, sat=1),
+    'blue': dict(hue=205, sat=1),
+    'green': dict(hue=120, sat=0.9),
+    'violet': dict(hue=280, sat=0.9),
+    'pink': dict(hue=325, sat=0.95),
+    'teal': dict(hue=168, sat=0.95),
+    'copper': dict(hue=14, sat=1),
+    'ice': dict(hue=192, sat=0.45, vpow=1.5, vmul=0.95, smin=0.3, edge=0.3),
+    'rainbow': dict(hue=290, sat=0.85, wheel=True),
+    'white': dict(hue=215, sat=0.12, vpow=1.8, vmul=0.95, smin=0.1, edge=0.0),
+}
 THEMES = {'classic': '', 'christmas': 'christmas/', 'newyear': 'newyear/'}
 NAME = next((a for a in sys.argv[1:] if a in THEMES), 'classic')
 THEME = THEMES[NAME]
@@ -107,11 +129,42 @@ def shimmer(n):
     return rgb(h0 + 0.012 * band, np.clip(s0 * (1 - 0.06 * band), 0, 1), np.clip(v0 * (1 + 0.22 * band), 0, 1))
 
 
-# The colours at the sky's foot, across the bowl, run together: pink and violet in the middle,
-# bluer and a little teal outward. What the fire lights below the rim takes them
-_foot = SKY[CY - 30 * K:CY + 18 * K].mean(0)
-_foot = np.stack([ndimage.gaussian_filter1d(_foot[:, c], 10 * K) for c in range(3)], -1)
-FOOT_H, FOOT_S, _ = hsv(_foot)
+# The painting as it is, and each part's hue from its middle one (weighted by how colourful and
+# bright the part is): what is kept of it when the sky is turned toward a colour
+SKY0 = SKY
+_h0, _s0, _v0 = hsv(SKY0)
+_w = _s0 * _v0
+_mid = (np.arctan2((np.sin(_h0 * 2 * np.pi) * _w).sum(), (np.cos(_h0 * 2 * np.pi) * _w).sum()) / (2 * np.pi)) % 1
+_off = ((_h0 - _mid + 0.5) % 1) - 0.5
+
+
+def colour(c=''):
+    """Set the sky and its accents for Starfire over a colour ('' : the sky as painted)."""
+    global SKY, FOOT_H, FOOT_S, RIM_C, GLOW_C, HEART_C, EDGE_PULL, EDGE_SAT
+    o = OVER.get(c, {})
+    wheel = bool(o.get('wheel'))
+    # the edge of black: how far its hue is drawn to the sky's foot below it (the rainbow's keeps
+    # the hue of where it is), and the least colour it has
+    EDGE_PULL, EDGE_SAT = (0.0 if wheel else 0.6), o.get('edge', 0.62)
+    RIM_C, GLOW_C, HEART_C = np.array([0.45, 0.5, 1.0]), np.array([0.35, 0.3, 0.95]), np.array([0.86, 0.88, 1.0])
+    if not o:
+        SKY = SKY0
+    else:
+        sat, smin = o['sat'], o.get('smin', 0.0)
+        base = np.clip((CY + 10 * K - yy) / (215.0 * K), 0, 1) * 285 / 360 if wheel else o['hue'] / 360
+        SKY = rgb(base + _off * 0.45 * (0.4 if wheel else 1), np.clip(np.maximum(_s0 * sat * (1.1 if sat > 0.5 else 1), smin * (_s0 > 0.02)), 0, 1),
+                  np.clip(_v0 ** o.get('vpow', 1.0) * o.get('vmul', 1.0), 0, 1))
+        if not wheel:
+            tone = lambda s_, v_: np.array(colorsys.hsv_to_rgb(o['hue'] / 360, min(1, s_ * max(sat, smin)), v_))
+            RIM_C, GLOW_C, HEART_C = tone(0.55, 1.0), tone(0.7, 0.95), tone(0.14, 1.0)
+    # The colours at the sky's foot, across the bowl, run together (as painted: pink and violet in
+    # the middle, bluer and a little teal outward). What the fire lights below the rim takes them
+    foot = SKY[CY - 30 * K:CY + 18 * K].mean(0)
+    foot = np.stack([ndimage.gaussian_filter1d(foot[:, j], 10 * K) for j in range(3)], -1)
+    FOOT_H, FOOT_S, _ = hsv(foot)
+
+
+colour()
 
 # The stars: Gemini's painted ones (the stars ember sheet), set once, and specks between them
 SHEET = Image.open(LN + 'embers/stars.webp').convert('RGBA')
@@ -408,16 +461,16 @@ def frame(st, n, black):
         hb, sb, vb = hsv(np.clip(body, 0, 1))
         w = sum(wi * edge(st, n + j - 3) for j, wi in enumerate(SEVEN))
         hc = FOOT_H[None, :] + 0.07 * np.sin(yy / (38.0 * K) + xx / (70.0 * K))
-        col = rgb(hb + (((hc - hb + 0.5) % 1) - 0.5) * 0.6, np.clip(np.maximum(sb * 1.2, 0.62), 0, 1), np.clip(np.maximum(vb * 1.35, 0.8), 0, 1))
+        col = rgb(hb + (((hc - hb + 0.5) % 1) - 0.5) * EDGE_PULL, np.clip(np.maximum(sb * 1.2, EDGE_SAT), 0, 1), np.clip(np.maximum(vb * 1.35, 0.8), 0, 1))
         body = VOID * (1 - w[..., None]) + col * w[..., None]
     body = body + dust[..., None] * np.array([0.9, 0.9, 1.0]) * (1.5 if black else 0.9)
     body = body * (1 - stars[..., 3:]) + stars[..., :3] * stars[..., 3:]
     if not black:
         # a pale blue-white heart (not in a piece that has broken well away)
         core = (sm(0.72, 0.95, o['heat']) * (1 - o['far']))[..., None] * 0.8
-        body = body * (1 - core) + np.array([0.86, 0.88, 1.0]) * core
+        body = body * (1 - core) + HEART_C * core
     rim = np.clip((up > 0.2) * (1 - sm(0.35, 0.8, gf(up, 1.5))), 0, 1)  # a thin bright edge to the window
-    body = np.clip(body + rim[..., None] * np.array([0.45, 0.5, 1.0]) * 0.9, 0, 1)
+    body = np.clip(body + rim[..., None] * RIM_C * 0.9, 0, 1)
     if black:
         v = v * 0.45                   # the light on coals, metal and stone: much dimmer
     out = g.copy()
@@ -437,7 +490,7 @@ def frame(st, n, black):
     b2 = b2 * (1 - stars2[..., 3:]) + stars2[..., :3] * stars2[..., 3:]
     if black:
         w2 = ((1 - sm(0.5, 6.0, ndimage.distance_transform_edt(mm > 0.5) / K)) ** 1.2)[..., None]
-        c2 = rgb(FOOT_H[None, :] + 0.05 * np.sin(xx / (50.0 * K)) + 0 * yy, np.clip(np.maximum(FOOT_S[None, :] * 1.1, 0.62), 0, 1) + 0 * yy, 0.8 + 0 * yy)
+        c2 = rgb(FOOT_H[None, :] + 0.05 * np.sin(xx / (50.0 * K)) + 0 * yy, np.clip(np.maximum(FOOT_S[None, :] * 1.1, EDGE_SAT), 0, 1) + 0 * yy, 0.8 + 0 * yy)
         b2 = b2 * (1 - w2) + c2 * w2
         b2 = b2 * (1 - stars2[..., 3:]) + stars2[..., :3] * stars2[..., 3:]
     out[..., :3] = out[..., :3] * (1 - mm[..., None]) + np.clip(b2, 0, 1) * mm[..., None]
@@ -459,7 +512,7 @@ def frame(st, n, black):
     zc = (body * up[..., None] + zb[..., :3] * (za * (1 - up))[..., None]) / np.maximum(zo, 1e-3)[..., None]
     out[..., :3] = out[..., :3] * (1 - zone[..., None]) + zc * zone[..., None]
     out[..., 3] = out[..., 3] * (1 - zone) + zo * zone
-    glow = np.dstack([np.broadcast_to(np.array([0.35, 0.3, 0.95]), (H, W, 3)), np.clip(gf(up, 11) * 0.55, 0, 1)]).astype(np.float32)
+    glow = np.dstack([np.broadcast_to(GLOW_C, (H, W, 3)), np.clip(gf(up, 11) * 0.55, 0, 1)]).astype(np.float32)
     return over(glow, out)
 
 
@@ -474,9 +527,12 @@ def brazier(st, black):
 
 
 def main():
+    # which skies: the painted one ('own') unless colours are named ('all': it and every colour)
+    named = [a for a in sys.argv[1:] if a in OVER or a in ('own', 'all')]
+    skies = ['', *OVER] if 'all' in named else [('' if a == 'own' else a) for a in named] or ['']
     if not any(a in THEMES for a in sys.argv[1:]):
         # Classic, then the other two side by side, each in its own process
-        run = lambda name: subprocess.Popen([sys.executable, '-I', os.path.abspath(__file__), name])
+        run = lambda name: subprocess.Popen([sys.executable, '-I', os.path.abspath(__file__), name, *named])
         if run('classic').wait():
             sys.exit(1)
         sys.exit(max(p.wait() for p in [run(name) for name in THEMES if name != 'classic']))
@@ -488,15 +544,17 @@ def main():
                 keep[f'{st}-{key}'] = np.stack([w[key] for w in ws]).astype(np.float16)
         np.savez_compressed(CACHE, **keep)
     for st in STATES:
-        for look in LOOKS:
-            fs = brazier(st, look.endswith('-black'))
-            out = f'{LN}flames/{look}/{THEME}'
-            os.makedirs(out, exist_ok=True)
-            # A cold brazier has no flame: the painted one as it is
-            shutil.copyfile(f'{LN}{THEME}brazier-cold.webp', f'{out}brazier-cold.webp')
-            ims = [Image.fromarray((np.clip(f, 0, 1) * 255).round().astype(np.uint8), 'RGBA').resize((W // K, H // K), Image.LANCZOS) for f in fs]
-            ims[0].save(f'{out}brazier-{st}.webp', save_all=True, append_images=ims[1:], duration=DELAY, loop=0, quality=82, method=6)
-            print(look, NAME, st, flush=True)
+        for c in skies:
+            colour(c)
+            for look in (f'{c}-starfire' if c else 'starfire', f'{c}-starfire-black' if c else 'starfire-black'):
+                fs = brazier(st, look.endswith('-black'))
+                out = f'{LN}flames/{look}/{THEME}'
+                os.makedirs(out, exist_ok=True)
+                # A cold brazier has no flame: the painted one as it is
+                shutil.copyfile(f'{LN}{THEME}brazier-cold.webp', f'{out}brazier-cold.webp')
+                ims = [Image.fromarray((np.clip(f, 0, 1) * 255).round().astype(np.uint8), 'RGBA').resize((W // K, H // K), Image.LANCZOS) for f in fs]
+                ims[0].save(f'{out}brazier-{st}.webp', save_all=True, append_images=ims[1:], duration=DELAY, loop=0, quality=82, method=6)
+                print(look, NAME, st, flush=True)
 
 
 DELAY = 67                             # a frame's time, as the gold fire's

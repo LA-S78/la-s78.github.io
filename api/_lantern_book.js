@@ -120,10 +120,12 @@ export const spreadCount = (stickers) => albumSpreads(stickers).length;
 
 // The pictures, as PNG data URLs resvg can read, kept for this server copy (they rarely change)
 const pictures = new Map();
+// (a look's folder has up to three words: Starfire in a colour under black is
+// '<colour>-starfire-black', 2026-12-27)
 /** Whether a path is one of the game's pictures a server may fetch (and so can draw). */
 export const isPicture = (path) => PICTURE.test(String(path));
 const PICTURE =
-  /^\/images\/lantern\/((stickers\/(alt\/|shiny\/)?[a-z0-9-]+|achievements\/[a-z0-9_]+|book|banner|looks\/([a-z]+(-[a-z]+)?\/)?(frame|cover)-[a-z0-9-]+)\.webp|prep\/[a-z]+\/[a-z0-9_-]+\.png)$/;
+  /^\/images\/lantern\/((stickers\/(alt\/|shiny\/)?[a-z0-9-]+|achievements\/[a-z0-9_]+|book|banner|looks\/([a-z]+(-[a-z]+){0,2}\/)?(frame|cover)-[a-z0-9-]+)\.webp|prep\/[a-z]+\/[a-z0-9_-]+\.png)$/;
 
 // --- Parts the build prepares (owner, 2026-12-19: CPU cuts, "offload" the work) ---
 // The build (_scripts/lantern_prep.mjs, in GitHub Actions, whose CPU is free) makes the parts
