@@ -767,10 +767,27 @@
   border-radius: 50%;
   background: var(--k);
 }
+/* The Kingdom War's mark in place of a dot: red crossed swords */
+.cal-swords {
+  display: inline-flex;
+  color: var(--k);
+}
+.cal-swords svg {
+  width: 11px;
+  height: 11px;
+  margin: 0;
+  stroke-width: 2.6;
+}
+.cal-chip .cal-swords svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.2;
+}
 .cal-dots {
   display: flex;
+  align-items: center;
   gap: 3px;
-  min-height: 7px;
+  min-height: 11px; /* the swords' height, so days with and without them line up */
 }
 
 .cal-toolbar {
@@ -949,6 +966,14 @@
 .wk-day.is-today .cal-dot,
 .cy-day.is-today .cal-dot {
   box-shadow: 0 0 0 1.5px var(--nav-bg);
+}
+/* Red on the theme colour is hard to see: today's swords sit on a dark spot */
+.wk-day.is-today .cal-swords,
+.cy-day.is-today .cal-swords {
+  padding: 2px;
+  margin: -2px 0;
+  border-radius: 50%;
+  background: var(--nav-bg);
 }
 .wk-day.is-past:not(.is-today),
 .cy-day.is-past:not(.is-today) {
