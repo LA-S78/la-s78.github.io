@@ -91,11 +91,6 @@
     opacity: 0.8 !important;
     filter: brightness(1) blur(2px) !important;
   }
-  .dir-card {
-    animation: none !important;
-    box-shadow: none !important;
-    filter: brightness(1) !important;
-  }
   .dust-container, .mote {
     display: none !important;
     animation: none !important;

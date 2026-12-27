@@ -38,20 +38,6 @@ guides_page:
 home_page:
   pinned:
     title: "Pagine fissate"
-  directories:
-    title: "Directory"
-    rules:
-      title: "Regole del Server"
-      sub: "Regole, routine e punizioni"
-    guides:
-      title: "Guide di Gioco"
-      sub: "Meccaniche, strategie & build"
-    alliance:
-      title: "Alleanza & Diplomazia"
-      sub: "Gradi, stato diplomatico & accordi territoriali"
-    calendar:
-      title: "Calendario eventi"
-      sub: "Eventi di alleanza e del server, e la rotazione del Campidoglio"
 writers_page:
   usage:
     title: "Utilizzo di Markdown"

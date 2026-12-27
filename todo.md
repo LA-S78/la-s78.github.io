@@ -64,6 +64,7 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
 - [ ] **Undead Siege and Hunt Battle** — how long they last and whether they repeat (both default to 1 hour, no repeat), and whether Hunt Battle gets a guide.
 - [ ] **Pictures still to come (waiting on Gemini image limits)** — guide cards for Survival Battle, Royal Scramble, Canyon Conquest, Thief Hunt, Dwarven Pickaxe, Honor Shop, Campaign Shop, Premium Shop. Survival Battle is also a calendar event, so its picture would show there too.
 - [ ] **Thief Hunt guide** — the "Store" placeholder.
+- [ ] **The Activity's Reward nominations tile** opens `/nominate.html` without the personal link it needs, so it always says "This link is incomplete" (found 2026-12-27). Use the Alliance dashboard's link maker, or drop the tile.
 - [ ] **Home page credits** — what they should say.
 - [x] **Open the tip jar** — Ko-fi page `las78`, webhook and `KOFI_VERIFICATION_TOKEN` set up (2026-12-21). Later: an opt-in thank-you list for tippers.
 
