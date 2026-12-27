@@ -105,6 +105,8 @@ strings: [lantern]
       <!-- Stoke and what came of it, before any event (owner, 2026-12-27): under the event's box they
            were below a phone's screen -->
       <button type="button" class="btn btn-primary ln-stoke" id="ln-stoke">{% include ui-icon.html name="flame" %}<span id="ln-stoke-text"></span></button>
+      <!-- Today's sticker: ready, or when the next one is (js/lantern.js drawDaily) -->
+      <p class="ln-daily" id="ln-daily" hidden></p>
       <div class="ln-toast" id="ln-toast" role="status" aria-live="polite"></div>
 
       <!-- An event (api/_lantern_events.js): a gale, an oil thief, a caravan or damp wood, with its buttons -->

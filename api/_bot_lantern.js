@@ -152,6 +152,7 @@ import {
   stewardToolsOn,
   wipe,
   dailyCopy,
+  dailyState,
 } from './_lantern.js';
 import {
   BELLOWS_STEP,
@@ -2568,6 +2569,12 @@ async function doTraderBuy(ctx, { uid }) {
   );
 }
 
+/** The player's own line about today's sticker (never on a shared album or card). */
+function dailyWord(p, now = Date.now()) {
+  const { state, at } = dailyState(p, now);
+  return say(`bot_lantern.daily_${state}`, { when: ts(at) });
+}
+
 /** The album's heading: level, XP, stickers held and Shiny. */
 function albumEmbed(p, name, have, shiny, { open = false } = {}) {
   return {
@@ -2587,7 +2594,7 @@ function albumEmbed(p, name, have, shiny, { open = false } = {}) {
         shiny,
       }),
       // (a player's coins stay theirs: not on a shared album)
-      ...(open ? [] : [say('bot_lantern.album_coins', { coins: p.coins })]),
+      ...(open ? [] : [say('bot_lantern.album_coins', { coins: p.coins }), dailyWord(p)]),
       ...(have ? [] : ['', say('bot_lantern.album_empty')]),
     ].join('\n'),
   };
@@ -3033,6 +3040,7 @@ async function showProfile(
               place.place
                 ? say('bot_lantern.profile_place', place)
                 : say('bot_lantern.profile_unplaced'),
+              ...(open ? [] : [dailyWord(p)]),
             ].join('\n'),
           },
         ],
@@ -3055,7 +3063,14 @@ async function showProfile(
         filename: 'profile.webp',
         webp: out.webp,
         payload: {
-          embeds: [{ title: heading, color: GOLD, image: { url: 'attachment://profile.webp' } }],
+          embeds: [
+            {
+              title: heading,
+              color: GOLD,
+              ...(open ? {} : { description: dailyWord(p) }),
+              image: { url: 'attachment://profile.webp' },
+            },
+          ],
           components: buttonsRow,
         },
       };

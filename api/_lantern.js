@@ -814,6 +814,8 @@ export async function readPlayer(uid, { env = process.env } = {}) {
       .filter(Boolean),
     // When their stokes earn rewards again (0: now)
     rewardAt: Number(h.rewardAt) || 0,
+    // The UTC day they last had their daily sticker (dailyState)
+    daily: h.daily || '',
     // Earned-title achievements they've been told of (noteAchievements), and those still to tell
     ach: String(h.ach || '')
       .split(',')
@@ -1673,6 +1675,17 @@ local count = redis.call('HINCRBY', KEYS[1], 'c:' .. ARGV[2], 1)
 if ARGV[3] == '1' then redis.call('HINCRBY', KEYS[1], 's:' .. ARGV[2], 1) end
 return count`;
 export const utcDay = (now) => new Date(now).toISOString().slice(0, 10);
+
+/**
+ * Where a player (readPlayer) stands with today's sticker (pure; owner, 2026-12-27): 'ready' (the
+ * next stoke gives it), 'wait' (once their stokes earn rewards again, at `at`) or 'done' (the
+ * next one's day starts at `at`). The page works it out the same way (js/lantern.js drawDaily).
+ */
+export function dailyState(p, now) {
+  if (p.daily === utcDay(now))
+    return { state: 'done', at: Date.parse(`${p.daily}T00:00:00Z`) + 24 * HOUR };
+  return p.rewardAt > now ? { state: 'wait', at: p.rewardAt } : { state: 'ready', at: now };
+}
 
 /** The daily bonus, if today's is still owed: { sticker, rarity, shiny, duplicate, xp } or null. */
 async function dailyBonus({ k, stickers, hearth, level, now, rand, boost, last, env }) {
