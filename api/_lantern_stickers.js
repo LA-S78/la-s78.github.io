@@ -301,4 +301,14 @@ export const STICKERS = [
   { id: 'rascalthebanditraccoon', name: 'Rascal the Bandit Raccoon', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'charlesandcadethecaravan', name: 'Charles and Cade the Caravan Camel', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'delula', name: 'Delula', player: 'Delula333', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true },
+  // Added 2026-12-27 from Steward Tools' New stickers
+  { id: 'voodooballs', name: 'Voodoo Balls', player: 'JollyBalls', alliance: 'CoRe', server: 67, rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'sassy', name: 'Sassy', player: '~Sassy~', alliance: 'PHNX', rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'qotd', name: 'QotD', player: 'QotD', alliance: 'PHNX', rank: 'R4', rarity: 'common', image: true, tool: true },
+  { id: 'goldenfreddy', name: 'Golden Freddy', player: 'GoldenFreddy', alliance: 'PHNX', rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'purrrcifer', name: 'Purrrcifer', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'flarethefirefox', name: 'Flare the Fire Fox', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'bramblethesleepingpuppy', name: 'Bramble the sleeping pup', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'moose', name: 'Moose', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'samanthathesouplady', name: 'Samantha the Soup Lady', fire: true, rarity: 'epic', image: true, tool: true },
 ];
