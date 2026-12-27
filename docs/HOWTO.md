@@ -201,8 +201,7 @@ for pull requests a workflow opens. The workflow's own build check stands in for
    ```liquid
    {{ site.data[site.active_lang].ui.search.events }}
    ```
-3. Merge. GitHub translates the changed section (the whole `search:` block here) into the
-   other 7 languages, as for the tools' text ([Add or change text in a tool](#add-or-change-text-in-a-tool)).
+3. Merge. GitHub translates the new and changed lines into the other 7 languages, as for the tools' text ([Add or change text in a tool](#add-or-change-text-in-a-tool)).
    Until then, other languages show **nothing** for a new key (ui.yml has no English
    fallback), so preview in English. Use `content.yml` instead of `ui.yml` for longer page
    wording.
@@ -229,9 +228,10 @@ translated automatically when your change reaches `main`.
    and plural, use two keys ending in `_one` and `_other`.
 2. Use it: in a page `{{ "caravan.new_week" | t }}`; in a script `t('caravan.new_week')`
    (the page's front matter lists the sections its scripts use: `strings: [caravan]`).
-3. Merge. GitHub sends every changed **section** (the whole `caravan:` block here) to
-   Gemini, saves `_data/<lang>/tools.yml` and builds. Until then, and if a translation
-   fails, that text shows in English.
+3. Merge. GitHub asks Gemini for the new and changed **lines**, showing it the whole section
+   (`caravan:` here) so each line keeps its context, saves `_data/<lang>/tools.yml` and builds. Until then, and if a translation
+   fails, that line shows in English
+   (or keeps its earlier translation) and is asked for again on the next push.
 
 To fix one translation by hand, add it to `_data/translation_overrides.yml` (language →
 section → key, keeping the same `{placeholders}`); it's applied on the next push and kept

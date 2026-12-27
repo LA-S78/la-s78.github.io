@@ -26,7 +26,7 @@ permalink: /architecture.html
     %% ===========================================================
     subgraph Translate [2. Translation: GitHub Actions on push]
         T1[" generate_master.rb<br>(guides and pages into 8 languages) "]
-        T2[" translate_sections.rb<br>(only sections whose English changed) "]
+        T2[" translate_sections.rb<br>(only lines whose English changed) "]
         T5[" guide_text_check.rb<br>(titles and captions left in English) "]
         T3[(" translation_state.json<br>+ translation_overrides.yml ")]
         T4[" Translation commit<br>(saved back to the branch) "]
