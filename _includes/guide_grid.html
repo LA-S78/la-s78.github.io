@@ -1,7 +1,16 @@
 {% assign current_lang = site.active_lang | default: "en" %}
 
+{%- comment -%}
+  Finished guides first, "Coming soon" ones after them (owner, 2026-12-27); within each, the
+  order of _data/guide_directory.yml. A guide moves up by itself when its status is removed.
+{%- endcomment -%}
+{% assign all_guides = site.data.guide_directory[include.category] %}
+{% assign ready_guides = all_guides | where_exp: "item", "item.status != 'unavailable'" %}
+{% assign soon_guides = all_guides | where: "status", "unavailable" %}
+{% assign ordered_guides = ready_guides | concat: soon_guides %}
+
 <div class="guide-grid">
-    {% for item in site.data.guide_directory[include.category] %}
+    {% for item in ordered_guides %}
     
     {% assign localized_url = item.url | replace: "LANG_CODE", current_lang %}
     {% include guide-picture.html item=item %}
