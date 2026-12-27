@@ -135,6 +135,7 @@ strings: [lantern]
     <div class="ln-tabs" role="tablist" aria-label="{{ 'lantern.tabs_label' | t }}">
       <button type="button" class="ln-tab" role="tab" id="ln-tab-album" data-tab="album" aria-controls="ln-panel-album" aria-selected="false" tabindex="-1">{% include ui-icon.html name="image" %}<span>{{ "lantern.tab_album" | t }}</span></button>
       <button type="button" class="ln-tab" role="tab" id="ln-tab-me" data-tab="me" aria-controls="ln-panel-me" aria-selected="false" tabindex="-1">{% include ui-icon.html name="user" %}<span>{{ "lantern.tab_me" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-ranking" data-tab="ranking" aria-controls="ln-panel-ranking" aria-selected="false" tabindex="-1">{% include ui-icon.html name="trophy" %}<span>{{ "lantern.tab_ranking" | t }}</span></button>
       <button type="button" class="ln-tab" role="tab" id="ln-tab-shop" data-tab="shop" aria-controls="ln-panel-shop" aria-selected="false" tabindex="-1">{% include ui-icon.html name="coins" %}<span>{{ "lantern.tab_shop" | t }}</span></button>
       <button type="button" class="ln-tab" role="tab" id="ln-tab-style" data-tab="style" aria-controls="ln-panel-style" aria-selected="false" tabindex="-1">{% include ui-icon.html name="palette" %}<span>{{ "lantern.tab_style" | t }}</span></button>
       <button type="button" class="ln-tab" role="tab" id="ln-tab-fire" data-tab="fire" aria-controls="ln-panel-fire" aria-selected="false" tabindex="-1">{% include ui-icon.html name="flame" %}<span>{{ "lantern.tab_fire" | t }}</span></button>
@@ -206,6 +207,26 @@ strings: [lantern]
           <p class="ln-place" id="ln-place">{% include ui-icon.html name="trophy" %}<span id="ln-place-text"></span></p>
           <!-- Coins (step S3) and a booster, if one is burning -->
           <p class="ln-purse" id="ln-purse">{% include ui-icon.html name="coins" %}<span id="ln-purse-text"></span><span class="ln-purse-boost" id="ln-purse-boost" hidden></span></p>
+        </section>
+      </div>
+      <div class="ln-panel" role="tabpanel" id="ln-panel-ranking" aria-labelledby="ln-tab-ranking" hidden>
+        <!-- The leaderboards (owner, 2026-12-27; as Discord's /fire-stats), loaded when opened -->
+        <section class="ln-shop ln-board" aria-labelledby="ln-board-title">
+          <div class="ln-shop-head"><h2 id="ln-board-title">{% include ui-icon.html name="trophy" %}{{ "lantern.board_title" | t }}</h2></div>
+          <div class="ln-board-pick ln-board-stats" id="ln-board-stats" role="group" aria-label="{{ 'lantern.board_stat_label' | t }}">
+            <button type="button" data-stat="stickers">{% include ui-icon.html name="image" %}{{ "lantern.stat_stickers" | t }}</button>
+            <button type="button" data-stat="shiny">{% include ui-icon.html name="sparkles" %}{{ "lantern.stat_shiny" | t }}</button>
+            <button type="button" data-stat="stokes">{% include ui-icon.html name="flame" %}{{ "lantern.stat_stokes" | t }}</button>
+            <button type="button" data-stat="stolen">{% include ui-icon.html name="swap" %}{{ "lantern.board_stolen" | t }}</button>
+          </div>
+          <div class="ln-board-pick" id="ln-board-ranges" role="group" aria-label="{{ 'lantern.board_range_label' | t }}">
+            <button type="button" data-range="day">{{ "lantern.board_day" | t }}</button>
+            <button type="button" data-range="week">{{ "lantern.board_week" | t }}</button>
+            <button type="button" data-range="month">{{ "lantern.board_month" | t }}</button>
+            <button type="button" data-range="all">{{ "lantern.board_all" | t }}</button>
+          </div>
+          <div id="ln-board" aria-live="polite"></div>
+          <p class="ln-shop-note" id="ln-board-note"></p>
         </section>
       </div>
       <div class="ln-panel" role="tabpanel" id="ln-panel-shop" aria-labelledby="ln-tab-shop" hidden>

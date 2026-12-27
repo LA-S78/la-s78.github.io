@@ -1262,6 +1262,168 @@
     height: 18px;
   }
 }
+/* The leaderboards (the Ranking tab) */
+/* (each as wide as its word needs, as the tabs; a second row rather than a cut word) */
+.ln-board-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+.ln-board-pick button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 30%, var(--border-color));
+  border-radius: 10px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.ln-board-stats {
+  padding: 4px;
+  border-radius: 13px;
+  background: rgba(0, 0, 0, 0.22);
+}
+.ln-board-stats button {
+  border-color: transparent;
+}
+.ln-board-pick button:hover {
+  color: var(--text-main);
+}
+.ln-board-stats button[aria-pressed='true'] {
+  background: var(--ln-brass);
+  color: #1c1208;
+  font-weight: 700;
+}
+#ln-board-ranges button[aria-pressed='true'] {
+  border-color: var(--ln-brass);
+  background: color-mix(in srgb, var(--ln-brass) 18%, transparent);
+  color: var(--text-main);
+  font-weight: 700;
+}
+.ln-board-pick button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+#ln-board {
+  min-height: 120px;
+  margin-top: 10px;
+}
+#ln-board.is-loading {
+  opacity: 0.45;
+}
+.ln-board-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-board-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 6px 10px 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ln-board-row + .ln-board-row {
+  margin-top: 3px;
+}
+/* Their share of the first one's count */
+.ln-board-row::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--share);
+  border-radius: 9px;
+  background: linear-gradient(90deg, rgba(240, 150, 50, 0.2), rgba(240, 150, 50, 0.07));
+}
+.ln-board-row > * {
+  position: relative;
+}
+.ln-board-row.is-me {
+  border-color: #e0a43a;
+}
+.ln-board-place {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.is-p1 > .ln-board-place {
+  background: linear-gradient(#ffe08a, #d79a24);
+  color: #3a2503;
+}
+.is-p2 > .ln-board-place {
+  background: linear-gradient(#eef2f6, #a3afbb);
+  color: #25303a;
+}
+.is-p3 > .ln-board-place {
+  background: linear-gradient(#eeb184, #b8743f);
+  color: #331a09;
+}
+.ln-board-who strong {
+  overflow-wrap: anywhere;
+  color: var(--text-main);
+}
+.ln-board-you {
+  margin-inline-start: 6px;
+  padding: 1px 7px;
+  border-radius: 9px;
+  background: #e0a43a;
+  color: #1c1208;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.ln-board-rank {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+.ln-board-n {
+  font-weight: 700;
+  font-size: 1.08rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+}
+.ln-board-gap {
+  margin: 0;
+  padding: 2px 0 6px;
+  text-align: center;
+  letter-spacing: 4px;
+  color: var(--text-muted);
+}
+.ln-board-none {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+@media (max-width: 560px) {
+  .ln-board-pick button {
+    padding: 4px 2px;
+    font-size: 0.76rem;
+  }
+  .ln-board-stats button {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 52px;
+  }
+}
 /* The Shop's tab: the Shop or the Trader */
 .ln-sides {
   display: grid;

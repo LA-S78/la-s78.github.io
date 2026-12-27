@@ -3564,7 +3564,7 @@ export async function handleStickersCommand(ctx) {
 const MEDALS = ['🥇', '🥈', '🥉'];
 
 /** A leaderboard row's title: the one they chose, or their level's. */
-const boardTitle = (r) => {
+export const boardTitle = (r) => {
   const level = titleList({ level: playerLevel(r.xp).level });
   const chosen = renamedTitle(r.title);
   const id = TITLE_IDS.has(chosen) ? chosen : level.worn;
