@@ -2415,7 +2415,6 @@ lantern:
   theme_courtyard: Cortile
   theme_christmas: Natale
   theme_newyear: Capodanno
-  theme_steward_note: 'Stewards: cambia la pagina e il messaggio Discord per tutti.'
   theme_saved: 'Tema impostato: {theme}.'
   sort_type: Per rango
   sort_rarity: Per rarità
