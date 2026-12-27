@@ -964,9 +964,11 @@ export async function checkLanternPost({
 
 /** Phone alerts: the fire nearly out (api/_lantern_alerts.js); never fails the check. */
 const lowAlert = (beacon, env, now) =>
-  alertIfLow(lanternPrefix(env), coldAt(beacon, now), { env, now }).catch((err) =>
-    console.error('Lantern: the low-fire alert failed:', err.message),
-  );
+  alertIfLow(lanternPrefix(env), coldAt(beacon, now), {
+    oil: fuelAt(beacon, now),
+    env,
+    now,
+  }).catch((err) => console.error('Lantern: the low-fire alert failed:', err.message));
 
 /**
  * The 1-minute check (owner, 2026-12-20: "refreshing the game's stoke timer and state more
