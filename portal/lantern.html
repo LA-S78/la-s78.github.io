@@ -328,34 +328,8 @@ strings: [lantern]
       </div>
       <div class="ln-panel" role="tabpanel" id="ln-panel-fire" aria-labelledby="ln-tab-fire" hidden>
         <section class="ln-shop ln-tab-card ln-fire-card" aria-labelledby="ln-tab-fire">
-          <dl class="ln-facts">
-            <div><dt>{{ "lantern.fact_next" | t }}</dt><dd id="ln-next"></dd></div>
-            <div><dt>{{ "lantern.fact_best" | t }}</dt><dd id="ln-best"></dd></div>
-            <div><dt>{{ "lantern.fact_cold" | t }}</dt><dd id="ln-cold"></dd></div>
-            <div><dt>{{ "lantern.fact_last" | t }}</dt><dd id="ln-last"></dd></div>
-          </dl>
-
-          <!-- Stewards' part one: what changes the game for everyone (owner, 2026-12-27: "clearly
-               separate parts of the fire tab that affect everyone, and those for testing"). On the
-               live site the event and wipe tools (#ln-test) are moved in here (js/lantern.js) -->
-          <section class="ln-stew is-all" id="ln-stew-all" aria-labelledby="ln-stew-all-title" hidden>
-            <h3 class="ln-stew-title" id="ln-stew-all-title">{% include ui-icon.html name="megaphone" %}{{ "lantern.stew_all" | t }}</h3>
-            <p class="ln-stew-note">{{ "lantern.stew_all_note" | t }}</p>
-            <!-- The theme (Classic, Christmas, New Year): by the site's season dates; Stewards may
-                 choose one for everyone (the page and the Discord message) -->
-            <div class="ln-theme-row" id="ln-theme-row" hidden>
-              <label for="ln-theme">{% include ui-icon.html name="palette" %}{{ "lantern.theme_label" | t }}</label>
-              <select id="ln-theme" data-site-select>
-                <option value="auto">{{ "lantern.theme_auto" | t }}</option>
-                <option value="courtyard">{{ "lantern.theme_courtyard" | t }}</option>
-                <option value="classic">{{ "lantern.theme_classic" | t }}</option>
-                <option value="christmas">{{ "lantern.theme_christmas" | t }}</option>
-                <option value="newyear">{{ "lantern.theme_newyear" | t }}</option>
-              </select>
-            </div>
-          </section>
-
-          <!-- Stewards' part two: what no player sees -->
+          <!-- Stewards' part one: what no player sees. The testing tools come first, then what affects
+               everyone, then the fire's numbers (owner, 2026-12-27) -->
           <section class="ln-stew is-test" id="ln-stew-test" aria-labelledby="ln-stew-test-title" hidden>
             <h3 class="ln-stew-title" id="ln-stew-test-title">{% include ui-icon.html name="flask" %}{{ "lantern.stew_test" | t }}</h3>
             <p class="ln-stew-note">{{ "lantern.stew_test_note" | t }}</p>
@@ -423,6 +397,33 @@ strings: [lantern]
               </div>
             </details>
           </section>
+
+          <!-- Stewards' part two: what changes the game for everyone (owner, 2026-12-27: "clearly
+               separate parts of the fire tab that affect everyone, and those for testing"). On the
+               live site the event and wipe tools (#ln-test) are moved in here (js/lantern.js) -->
+          <section class="ln-stew is-all" id="ln-stew-all" aria-labelledby="ln-stew-all-title" hidden>
+            <h3 class="ln-stew-title" id="ln-stew-all-title">{% include ui-icon.html name="megaphone" %}{{ "lantern.stew_all" | t }}</h3>
+            <p class="ln-stew-note">{{ "lantern.stew_all_note" | t }}</p>
+            <!-- The theme (Classic, Christmas, New Year): by the site's season dates; Stewards may
+                 choose one for everyone (the page and the Discord message) -->
+            <div class="ln-theme-row" id="ln-theme-row" hidden>
+              <label for="ln-theme">{% include ui-icon.html name="palette" %}{{ "lantern.theme_label" | t }}</label>
+              <select id="ln-theme" data-site-select>
+                <option value="auto">{{ "lantern.theme_auto" | t }}</option>
+                <option value="courtyard">{{ "lantern.theme_courtyard" | t }}</option>
+                <option value="classic">{{ "lantern.theme_classic" | t }}</option>
+                <option value="christmas">{{ "lantern.theme_christmas" | t }}</option>
+                <option value="newyear">{{ "lantern.theme_newyear" | t }}</option>
+              </select>
+            </div>
+          </section>
+
+          <dl class="ln-facts">
+            <div><dt>{{ "lantern.fact_next" | t }}</dt><dd id="ln-next"></dd></div>
+            <div><dt>{{ "lantern.fact_best" | t }}</dt><dd id="ln-best"></dd></div>
+            <div><dt>{{ "lantern.fact_cold" | t }}</dt><dd id="ln-cold"></dd></div>
+            <div><dt>{{ "lantern.fact_last" | t }}</dt><dd id="ln-last"></dd></div>
+          </dl>
         </section>
       </div>
     </div>

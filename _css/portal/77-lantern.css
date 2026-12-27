@@ -1059,6 +1059,11 @@
 .ln-stew[hidden] {
   display: none;
 }
+/* First in the card: no gap above it (the testing one, or the other where that one is away) */
+.ln-stew:first-child,
+.ln-stew[hidden]:first-child + .ln-stew {
+  margin-top: 0;
+}
 .ln-stew-title {
   display: flex;
   align-items: center;
@@ -1536,6 +1541,10 @@
   padding-top: 0;
   border-top: 0;
   text-align: center;
+}
+/* Under the Stewards' parts, where they are there */
+.ln-fire-card .ln-stew:not([hidden]) ~ .ln-facts {
+  margin-top: 16px;
 }
 
 /* The journal's sort, and the duplicates switch beside it */
