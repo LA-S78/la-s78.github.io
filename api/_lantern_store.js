@@ -26,7 +26,8 @@ export const storedShape = (theme, state, shape, store = STORE) => {
   return `${new URL(store).origin}/lantern/${trial.folder}/${file}`;
 };
 
-/** A coloured flame's bytes from the store, or null (then the caller asks the site). */
+/** A coloured flame's bytes from the store, or null (then the caller asks the site, which has
+ * its own copy or passes the request on to the store). */
 export async function fetchStored(
   path,
   { fetchImpl = fetch, store = STORE, timeoutMs = 4000 } = {},
