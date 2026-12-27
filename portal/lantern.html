@@ -332,22 +332,20 @@ strings: [lantern]
                everyone, then the fire's numbers (owner, 2026-12-27) -->
           <section class="ln-stew is-test" id="ln-stew-test" aria-labelledby="ln-stew-test-title" hidden>
             <h3 class="ln-stew-title" id="ln-stew-test-title">{% include ui-icon.html name="flask" %}{{ "lantern.stew_test" | t }}</h3>
-            <p class="ln-stew-note">{{ "lantern.stew_test_note" | t }}</p>
 
-            <!-- A fire shape that isn't in the game yet, in any colour and mix, on one Steward's own
-                 screen (owner, 2026-12-27; js/lantern.js, FIRE_SHAPES). Its pictures are in the
-                 picture store, so the row is there once _config.yml has the store's address -->
+            <!-- A fire shape that isn't in the game yet, in any colour and mix (owner, 2026-12-27;
+                 js/lantern.js, FIRE_SHAPES): on the Steward's own screen, or with the switch on in
+                 their real stokes. A small copy of the fire is in the box, as on a phone
+                 the fire itself is out of view above it. Its pictures are in the picture store, so it's there once _config.yml has the address -->
             <div class="ln-theme-row ln-shape-row" id="ln-far-row" data-host="{{ site.picture_host | escape }}" hidden>
-              <label for="ln-shape">{% include ui-icon.html name="eye" %}{{ "lantern.shape_label" | t }}</label>
-              <select id="ln-shape" data-site-select>
+              <select id="ln-shape" data-site-select aria-label="{{ "lantern.shape_label" | t | escape }}">
                 <option value="">{{ "lantern.shape_none" | t }}</option>
                 <option value="storm">{{ "lantern.shape_storm" | t }}</option>
               </select>
               <div class="ln-shape-mix" id="ln-shape-mix" hidden>
-                <label for="ln-shape-colour">{{ "lantern.shape_colour" | t }}</label>
-                <select id="ln-shape-colour" data-site-select></select>
-                <label for="ln-shape-state">{{ "lantern.shape_state" | t }}</label>
-                <select id="ln-shape-state" data-site-select>
+                <img class="ln-shape-look" id="ln-shape-look" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
+                <select id="ln-shape-colour" data-site-select aria-label="{{ "lantern.shape_colour" | t | escape }}"></select>
+                <select id="ln-shape-state" data-site-select aria-label="{{ "lantern.shape_state" | t | escape }}">
                   <option value="roaring">{{ "lantern.shape_roaring" | t }}</option>
                   <option value="steady">{{ "lantern.shape_steady" | t }}</option>
                   <option value="smoldering">{{ "lantern.shape_low" | t }}</option>
@@ -355,9 +353,10 @@ strings: [lantern]
                 <div class="ln-shape-over">
                   <label class="site-switch"><input type="checkbox" role="switch" id="ln-shape-dark"> {{ "lantern.flame_black" | t }}</label>
                   <label class="site-switch"><input type="checkbox" role="switch" id="ln-shape-star"> {{ "lantern.flame_starfire" | t }}</label>
+                  <label class="site-switch"><input type="checkbox" role="switch" id="ln-shape-live"> {{ "lantern.shape_live" | t }}</label>
                 </div>
+                <p class="ln-theme-note" id="ln-shape-note" role="status"></p>
               </div>
-              <p class="ln-theme-note" id="ln-shape-note" role="status">{{ "lantern.shape_note" | t }}</p>
             </div>
 
             <!-- The test panel (step L3): the test site's. On the live site, with the Steward tools
