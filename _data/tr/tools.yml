@@ -2400,6 +2400,7 @@ lantern:
   drop_claim: Almak için dokun
   drop_announce: Fenerden bir çıkartma düştü. İlk kapan alır.
   shiny_word: Parlak
+  new_word: Yeni
   level_up: "{level} seviyesine ulaştınız!"
   failed: İşlem başarısız oldu. Lütfen tekrar deneyin.
   my_level: Seviyeniz
