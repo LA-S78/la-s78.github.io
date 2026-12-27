@@ -2954,6 +2954,16 @@ activity:
       title: "Keep the Lantern Lit"
       sub: "WLO's beacon and sticker album"
 
+# The home page's "Now" card (js/home-now.js). {time} is a length of time ("3h 40m")
+home_now:
+  title: "Now"
+  holder: "Holds the Capitol"
+  next: "Next"
+  left: "{time} left"
+  in: "in {time}"
+  next_event: "Next: {event}"
+  more: "{n} more today"
+
 # The home page's tiles (_includes/home_tiles.html, js/home-tiles.js). The other tiles' names
 # are the Activity menu's (activity.tools, above).
 home_tiles:
