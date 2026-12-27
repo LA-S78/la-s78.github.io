@@ -244,23 +244,24 @@ export const flameOf = (id) => {
 
 /**
  * Fire shapes that aren't in the game yet, which a Steward may stoke in (owner, 2026-12-27: "a
- * toggle between affecting your live stokes, or just previewing it locally"), each with the
- * colours its pictures are made in besides the game's. The page has the same list, with where
+ * toggle between affecting your live stokes, or just previewing it locally"), each with its
+ * folder in the picture store and the colours its pictures are made in besides the game's. The page has the same list, with where
  * the pictures are (FIRE_SHAPES, js/lantern.js): change them together. A Steward's choice is
  * `trial` in their hash, '<shape>/<colour>[-starfire][-black]' ('' : off); it counts only while
  * they are a Steward (stoke() in api/_lantern.js), and is told on the beacon as `last.shape`.
  */
-const SHAPES = { storm: ['indigo', 'gold'] };
+const SHAPES = { storm: { dir: 'storm/v1', colours: ['indigo', 'gold'] } };
 /**
- * A trial choice read: { shape (the choice as kept), flame (the game's own look nearest to it,
- * for Discord's pictures and wherever the shape's can't be shown) }, or null for none. Indigo
+ * A trial choice read: { shape (the choice as kept), folder (its pictures', under lantern/ in the
+ * picture store), flame (the game's own look nearest to it,
+ * for Discord's event and spark pictures and wherever the shape's can't be shown) }, or null for none. Indigo
  * isn't one of the game's colours: Starfire's blue-violet is the nearest.
  */
 export function trialOf(value) {
   const [, shape, colour, star, dark] =
     String(value || '').match(/^([a-z]+)\/([a-z]+?)(-starfire)?(-black)?$/) || [];
   if (!Object.hasOwn(SHAPES, shape || '')) return null;
-  if (!SHAPES[shape].includes(colour) && !COLOURS.some((f) => f.id === colour)) return null;
+  if (!SHAPES[shape].colours.includes(colour) && !COLOURS.some((f) => f.id === colour)) return null;
   const own = colour === 'gold' ? '' : colour;
   const flame =
     colour === 'indigo'
@@ -270,7 +271,8 @@ export function trialOf(value) {
         : dark
           ? darkLook(own)
           : own;
-  return { shape: String(value), flame };
+  const look = String(value).slice(shape.length + 1);
+  return { shape: String(value), folder: `${SHAPES[shape].dir}/${look}`, flame };
 }
 /**
  * A Steward's stokes in a fire shape from now on, or '' to go back to their own flame. Nothing
