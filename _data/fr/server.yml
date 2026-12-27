@@ -1,5 +1,5 @@
 # Translated automatically from _data/en/server.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
   appearance_save_failed: Votre apparence n'a pas pu être enregistrée sur votre compte pour le moment. Réessayez dans une minute.
@@ -548,6 +548,10 @@ bot_lantern:
   range_all: Depuis toujours
   stats_empty: Personne pour le moment.
   stats_footer: Les jours, semaines (à partir du lundi) et mois suivent l'UTC.
+  week_title: "🏆 La semaine dernière près du feu"
+  week_more: et {n} autre ex æquo
+  week_total: L'alliance a alimenté le feu {stokes} fois et a trouvé {stickers} autocollants.
+  week_new: Une nouvelle semaine a commencé. Bonne chance !
   post_recent: 'Le jeu vient d''être publié : {link}'
   posted_here: Le message du jeu est maintenant dans ce canal. Tout ancien message a été supprimé.
   wipe_denied: Seuls les Intendants peuvent réinitialiser le jeu.

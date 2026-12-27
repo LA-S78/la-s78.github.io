@@ -200,6 +200,52 @@ export async function leaderboard(
   return { rows: rows.slice(0, top.length), mine: own ? rows.at(-1) : null };
 }
 
+/**
+ * The week that ended last Sunday (UTC), for Monday's recap: { from, to (its Monday and Sunday),
+ * boards: { <stat>: { rows: [{ name, n, place }], more } }, totals: { <stat>: n } }. Each board
+ * has places 1 to 3 (ties share a place, so there can be more than three: `most` at most, and
+ * `more` counts the rest). Null when nothing was counted that week.
+ */
+export async function lastWeek(prefix, { now = Date.now(), most = 5, env = process.env } = {}) {
+  const monday = Date.parse(`${periods(now).week}T00:00:00Z`);
+  const days = Array.from({ length: 7 }, (_, i) => ymd(new Date(monday - (7 - i) * DAY_MS)));
+  const flat = await store(
+    STATS.map((stat) => {
+      const from = days.map((d) => key(prefix, stat, 'day', d));
+      return ['ZUNION', from.length, ...from, 'WITHSCORES'];
+    }),
+    { env },
+  );
+  const boards = {};
+  const totals = {};
+  STATS.forEach((stat, s) => {
+    const all = [];
+    for (let i = 0; i + 1 < (flat[s] || []).length; i += 2)
+      all.push({ uid: flat[s][i], n: Number(flat[s][i + 1]) || 0 });
+    const ranked = all
+      .filter((r) => r.n > 0)
+      .sort((a, b) => b.n - a.n || a.uid.localeCompare(b.uid));
+    totals[stat] = ranked.reduce((sum, r) => sum + r.n, 0);
+    const placed = ranked
+      .map((r) => ({ ...r, place: ranked.findIndex((x) => x.n === r.n) + 1 }))
+      .filter((r) => r.place <= 3);
+    boards[stat] = { rows: placed.slice(0, most), more: Math.max(0, placed.length - most) };
+  });
+  const uids = [...new Set(STATS.flatMap((stat) => boards[stat].rows.map((r) => r.uid)))];
+  if (!uids.length) return null;
+  const found = await store(
+    uids.map((uid) => ['HGET', `${prefix}p:${uid}`, 'name']),
+    { env },
+  );
+  for (const stat of STATS)
+    boards[stat].rows = boards[stat].rows.map(({ uid, n, place }) => ({
+      name: found[uids.indexOf(uid)] || '?',
+      n,
+      place,
+    }));
+  return { from: days[0], to: days[6], boards, totals };
+}
+
 /** The leaderboards' keys (wipes clear them with what they count). */
 export const statKeyPattern = (prefix) => `${prefix}top:`;
 export const statOfKey = (prefix, k) =>
