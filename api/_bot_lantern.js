@@ -71,7 +71,7 @@ import {
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
 import { eventPicture, signalArt } from './_lantern_eventpic.js';
-import { storedFlame } from './_lantern_store.js';
+import { storedFlame, storedShape } from './_lantern_store.js';
 import { announceBurn, announceMerge, plain } from './_lantern_announce.js';
 import {
   claimNotice,
@@ -287,7 +287,8 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
         url:
           eventArt(ev) && madePics.has(eventPicture(theme, state, b.last?.flame, eventArt(ev)))
             ? `${site}${eventPicture(theme, state, b.last?.flame, eventArt(ev))}`
-            : fireUrl(site, postPicture(theme, state, b.last?.flame)),
+            : storedShape(theme, state, b.last?.shape) ||
+              fireUrl(site, postPicture(theme, state, b.last?.flame)),
       },
     },
     {
