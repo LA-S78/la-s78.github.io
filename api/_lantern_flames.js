@@ -128,10 +128,10 @@ export const FLAMES = [
     // STAR below): the fire's own moving shape as a window onto a night sky
     // (Gemini's painting), its stars fixed and twinkling. `painted`: _scripts/lantern_starfire.py
     // makes its braziers, plain and under black (hue and sat are only its light on the scene,
-    // frames and covers). 400 coins; Stewards only for now (`steward`, see mayBuyFlame).
+    // frames and covers). 500 coins, for everyone (owner, 2026-12-27: "Can we unlock starfire
+    // now"; it was 400 and Stewards only while in the making, `steward`, see mayBuyFlame).
     id: 'starfire',
-    cost: 400,
-    steward: true,
+    cost: 500,
     painted: true,
     hue: 258,
     sat: 0.8,
