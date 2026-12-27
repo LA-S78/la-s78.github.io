@@ -934,6 +934,50 @@ Alliance images are kept in a private Vercel Blob store. To switch them on:
 
 Stewards review each image from the link in the war-room post (the test channel on the test site).
 
+## Set up the picture store (once)
+
+The Lantern's biggest pictures (the storm flames, about 670 MB) are to be kept outside the site,
+in Cloudflare R2, at a web address of their own. Only pictures anyone may see go there: never
+alliance pictures waiting for review, player data or anything else private.
+
+**1. The account and the address**
+
+1. Make a free account at https://dash.cloudflare.com/sign-up and confirm your email address.
+   Turn on two-step sign-in (your profile → **Authentication**).
+2. Open **Register domains**, search for a name, press **Purchase**. Choose a name with nothing
+   personal in it. It renews every year by itself unless you turn that off.
+3. Leave la-s78.app where it is. Nothing about it changes.
+
+**2. The store**
+
+1. **Storage & databases → R2 → Overview**: go through the checkout to turn R2 on.
+2. **Create bucket**, named `lantern-pictures`. Leave the other choices as they are.
+3. In the bucket: **Settings → Custom Domains → Add**. Type `pictures.` and your new address
+   (e.g. `pictures.example.com`), then **Continue** and **Connect Domain**. Wait for **Active**.
+   Leave the **r2.dev** address off: it's for testing only and is slowed down.
+4. **Manage Account → Billing → Billable Usage → Create budget alert**: 1 dollar, your email.
+   It warns you; it doesn't stop anything.
+
+**3. The trial picture**
+
+1. In the bucket, **Create folder** `lantern`, and in it `trial`.
+2. In `trial`, **Upload** the file `storm-indigo-roaring.webp`. Keep the name exactly.
+3. Open `https://pictures.<your address>/lantern/trial/storm-indigo-roaring.webp` in a browser:
+   the storm should play.
+
+**4. The Discord Activity**
+
+Discord Developer Portal → the app → **Activities → URL Mappings** → add a mapping: prefix
+`/pictures`, target `pictures.<your address>` (no https://). Leave the others as they are.
+
+**5. The site**
+
+Tell Claude the address (it isn't a secret), or put it in `picture_host` in `_config.yml`. After
+the next deploy, Stewards see **Try the storm picture** on the Lantern page's **Fire** tab, under the theme. Try it
+on the website and in the Activity, on a phone too.
+
+No key is needed for any of this. If a key is ever made, it goes only in Vercel, marked Sensitive.
+
 ## Test on dev.la-s78.app (test data)
 
 Pushing to the `dev` branch publishes it to **dev.la-s78.app**. It uses its own copy of the

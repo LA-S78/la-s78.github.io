@@ -301,6 +301,22 @@
 .ln-layer.is-on {
   opacity: 1;
 }
+/* The picture store's trial: in the fire's place once it has loaded (js/lantern.js tryStore) */
+.ln-far {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  visibility: hidden;
+}
+.ln-brazier.is-far .ln-far {
+  visibility: visible;
+}
+.ln-brazier.is-far .ln-layer.is-on {
+  opacity: 0;
+}
 .ln-brazier.is-flare .ln-layer.is-on {
   filter: brightness(1.22) saturate(1.15) drop-shadow(0 0 18px rgba(var(--ln-glow, 251, 146, 60), 0.55));
 }
