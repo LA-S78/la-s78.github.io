@@ -1156,10 +1156,19 @@ export const altHeld = (sticker, got) => {
   const plain = Math.min(spareCopies(got, false), ALT_COST.copies);
   return { plain, shiny: Math.min(spareCopies(got, true), ALT_COST.copies - plain) };
 };
-/** Whether giving up one spare of that kind would use a copy kept for the alt art. */
+/**
+ * What giving up one spare of that kind (burned or traded) would cost the alt art: '' nothing
+ * (it isn't one of the kept ones), 'kept' the alt art couldn't be unlocked any more, or 'shiny'
+ * it still could, but with a Shiny copy in the regular one's place (owner, 2026-12-27: "using
+ * shinies for alt art is more expensive than using the regular": so that is warned of too, in
+ * its own words, and never as if the alt art were lost).
+ */
 export const altNeeds = (sticker, got, shiny) => {
-  const held = altHeld(sticker, got)[shiny ? 'shiny' : 'plain'];
-  return held > 0 && spareCopies(got, shiny) <= held;
+  const held = altHeld(sticker, got);
+  const mine = held[shiny ? 'shiny' : 'plain'];
+  if (!mine || spareCopies(got, shiny) > mine) return '';
+  const left = spareCopies(got, false) + spareCopies(got, true) - 1;
+  return left >= ALT_COST.copies ? 'shiny' : 'kept';
 };
 /** A player's spare copies of a sticker a merge may take: none of those kept for alt art. */
 const mergeable = (sticker, got, shiny) =>
@@ -1202,17 +1211,27 @@ export function mergeSpares(player, stickers) {
 
 // Takes the planned spare copies, if the player still has every one, and gives the new sticker
 // (KEYS[1] the player; ARGV[1] 1 for Shiny copies, then the new sticker's id and GIVE's four,
-// then pairs of sticker id and copies): GIVE's answer done, -1 a copy no longer spare (nothing
-// taken). A Shiny copy taken lowers both counts (c: is every copy, s: the Shiny ones).
+// then threes of sticker id, copies, and the copies its alt art keeps (0 if it has none)):
+// GIVE's answer done, -1 a copy no longer spare (nothing taken). A Shiny copy taken lowers both
+// counts (c: is every copy, s: the Shiny ones). The alt art's copies are counted here too, as
+// altHeld does (regular spares first; none once a: says it's unlocked): the plan is made from
+// what was read a moment before, and two merges at once, or a burn between, would else have
+// taken them (2026-12-27).
 const MERGE_SCRIPT = `${GIVE_LUA}
 local shiny = ARGV[1] == '1'
-for i = 7, #ARGV, 2 do
+for i = 7, #ARGV, 3 do
   local n = tonumber(redis.call('HGET', KEYS[1], 'c:' .. ARGV[i]) or '0')
   local s = tonumber(redis.call('HGET', KEYS[1], 's:' .. ARGV[i]) or '0')
-  local spare = (shiny and s or n - s) - 1
+  local plain = math.max(0, n - s - 1)
+  local shinies = math.max(0, s - 1)
+  local keep = tonumber(ARGV[i + 2])
+  if keep > 0 and redis.call('HEXISTS', KEYS[1], 'a:' .. ARGV[i]) == 1 then keep = 0 end
+  local keptPlain = math.min(plain, keep)
+  local keptShiny = math.min(shinies, keep - keptPlain)
+  local spare = shiny and (shinies - keptShiny) or (plain - keptPlain)
   if spare < tonumber(ARGV[i + 1]) then return -1 end
 end
-for i = 7, #ARGV, 2 do
+for i = 7, #ARGV, 3 do
   redis.call('HINCRBY', KEYS[1], 'c:' .. ARGV[i], -tonumber(ARGV[i + 1]))
   if shiny then redis.call('HINCRBY', KEYS[1], 's:' .. ARGV[i], -tonumber(ARGV[i + 1])) end
 end
@@ -1254,7 +1273,7 @@ export async function merge({
         shiny ? '1' : '0',
         sticker.id,
         ...giveArgs(up, shiny, name, now),
-        ...plan.flatMap((x) => [x.sticker.id, x.n]),
+        ...plan.flatMap((x) => [x.sticker.id, x.n, x.sticker.alt ? ALT_COST.copies : 0]),
       ],
     ],
     { env },

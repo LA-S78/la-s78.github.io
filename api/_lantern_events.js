@@ -155,6 +155,16 @@ export const EVENT_KINDS = ['gale', 'thief', 'caravan', 'damp', 'torches', 'ches
  * (event.trial), which gives no oil, XP, coins or stickers, and sends no phone alert.
  */
 export const EVENT_POOL = ['gale', 'thief', 'caravan', 'damp'];
+/**
+ * Events on hold (owner, 2026-12-27: "disable them and their Discord commands"): the signal
+ * lanterns and the sealed chest, tried as trials and put away with known faults unfixed (the
+ * list is in todo.md). They can't be started from Discord (/fire's choices are hidden and
+ * answer "on hold") nor by stewardEvent; the dice never brought them (EVENT_POOL). Their code
+ * and pictures stay. To bring one back: fix its faults, take it out of this list, and show its
+ * choice again in .github/discord.json.
+ */
+export const EVENT_HOLD = ['torches', 'chest'];
+
 const asTrial = (b, kind) =>
   EVENT_POOL.includes(kind) ? b : { ...b, event: { ...b.event, trial: true } };
 
@@ -1172,6 +1182,7 @@ export async function stewardEvent(
   { env = process.env, now = Date.now(), rand = Math.random } = {},
 ) {
   if (kind !== 'end' && !EVENT_KINDS.includes(kind)) throw new Error(`Unknown event: ${kind}`);
+  if (EVENT_HOLD.includes(kind)) return { result: 'hold' };
   let why = null;
   const out = await changeBeacon(
     (b) => {
