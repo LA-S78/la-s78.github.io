@@ -60,6 +60,11 @@ import {
   shield,
   skipCaravan,
   torch,
+  chest,
+  chestLeft,
+  EVENT_KINDS,
+  EVENT_POOL,
+  CHEST_DIALS,
   WINNERS,
 } from './_lantern_events.js';
 import { store } from './_map_session.js';
@@ -374,6 +379,7 @@ function eventArt(ev) {
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
+  if (ev.kind === 'chest') return ev.on ? 'chest' : ev.result === 'solved' ? 'chestopen' : null;
   if (ev.kind !== 'thief') return null;
   if (ev.on) return 'peek';
   return ev.caught ? 'caught' : null;
@@ -435,6 +441,38 @@ function eventText(ev) {
       ? say('bot_lantern.damp_dried', { names: ev.names.map(plain).join(', ') })
       : say('bot_lantern.damp_passed');
   }
+  if (ev.kind === 'chest') {
+    if (ev.on) {
+      // The last few tries (the message has room for so much); each: the setting, how many right
+      const tries = ev.tries.slice(-CHEST_SHOWN).map((x) =>
+        say('bot_lantern.chest_try_line', {
+          code: chestCode(x.guess),
+          right: x.right,
+          need: ev.dials,
+          name: plain(x.name),
+        }),
+      );
+      return [
+        say(ev.trial ? 'bot_lantern.chest_on_trial' : 'bot_lantern.chest_on', {
+          again: ev.again,
+          coins: ev.coins,
+          when: ts(ev.until),
+        }),
+        ...(ev.tries.length > CHEST_SHOWN
+          ? [say('bot_lantern.chest_earlier', { n: ev.tries.length - CHEST_SHOWN })]
+          : []),
+        ...(tries.length ? tries : [say('bot_lantern.chest_no_tries')]),
+      ].join('\n');
+    }
+    const code = chestCode(ev.code);
+    if (ev.result !== 'solved') return say('bot_lantern.chest_sealed', { code });
+    return say(ev.trial ? 'bot_lantern.chest_opened_trial' : 'bot_lantern.chest_opened', {
+      code,
+      coins: ev.coins,
+      name: plain(ev.tries.at(-1)?.name || ''),
+      names: ev.names.map(plain).join(', '),
+    });
+  }
   if (ev.kind === 'torches') {
     if (ev.on) {
       return say(ev.trial ? 'bot_lantern.torches_on_trial' : 'bot_lantern.torches_on', {
@@ -464,6 +502,59 @@ function eventText(ev) {
   return ev.result === 'solved'
     ? say('bot_lantern.thief_caught', { name: plain(ev.caught.name), n: ev.caught.stolen })
     : say('bot_lantern.thief_escaped');
+}
+
+/** The sealed chest's symbols, a dial's settings in order; a setting as text. */
+export const CHEST_SYMS = ['🌙', '⭐', '🔥', '🗝️'];
+const chestCode = (dials) => (dials || []).map((d) => CHEST_SYMS[d] || '❔').join(' ');
+const CHEST_SHOWN = 8;
+/**
+ * The chest's dials, shown privately to one player: a menu a dial and the button that tries
+ * the setting. What's picked so far rides in the custom ids ('-' for a dial not set yet), so
+ * nothing is kept between presses.
+ */
+function chestDials(state, note = '') {
+  const picks = [...String(state || '')].slice(0, CHEST_DIALS);
+  while (picks.length < CHEST_DIALS) picks.push('-');
+  const set = picks.every((x) => /^\d$/.test(x));
+  return {
+    content: [note, say('bot_lantern.chest_pick')].filter(Boolean).join('\n'),
+    embeds: [],
+    components: [
+      ...picks.map((cur, i) => ({
+        type: 1,
+        components: [
+          {
+            type: 3,
+            custom_id: `lantern:chestdial:${picks.join('')}:${i}`,
+            placeholder: say('bot_lantern.chest_dial', { n: i + 1 }),
+            options: CHEST_SYMS.map((sym, k) => ({
+              label: say('bot_lantern.chest_dial_opt', {
+                n: i + 1,
+                name: say(`bot_lantern.chest_sym_${k}`),
+              }),
+              value: String(k),
+              emoji: { name: sym },
+              default: cur === String(k),
+            })),
+          },
+        ],
+      })),
+      {
+        type: 1,
+        components: [
+          {
+            type: 2,
+            style: 1,
+            custom_id: `lantern:chest:${set ? picks.join('') : 'x'}`,
+            emoji: { name: '🔐' },
+            label: say('bot_lantern.chest_try_btn'),
+            disabled: !set,
+          },
+        ],
+      },
+    ],
+  };
 }
 
 /** The signal lanterns as a line of text: 🏮 burning, ⚫ dark. */
@@ -514,6 +605,21 @@ function eventRow(ev) {
           custom_id: 'lantern:kindling',
           emoji: { name: '🔥' },
           label: say('bot_lantern.kindling_btn', { cost: KINDLING_COST }),
+        },
+      ],
+    };
+  }
+  if (ev.kind === 'chest') {
+    // One button: the dials open privately (chestDials)
+    return {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 1,
+          custom_id: 'lantern:chestopen',
+          emoji: { name: '🔐' },
+          label: say('bot_lantern.chest_btn'),
         },
       ],
     };
@@ -980,6 +1086,32 @@ export async function handleLanternButton(ctx) {
     if (action === 'traderbuy') return await doTraderBuy(ctx, { uid });
     if (action === 'shopflame') return await doFlame(ctx, { uid });
     if (action === 'catch') return await doCatch(ctx, { uid, name, customId: custom_id });
+    if (action === 'chestopen') {
+      // The dials, privately: only while the chest waits and this player has a try
+      const { beacon } = await readBeacon();
+      const on = eventView(beacon, uid, Date.now());
+      if (!on?.on || on.kind !== 'chest')
+        return sendEphemeralMessage(res, say('bot_lantern.event_over'));
+      if (chestLeft(beacon.event, uid) < 1)
+        return sendEphemeralMessage(res, say('bot_lantern.chest_spent'));
+      return privately(res, chestDials(''));
+    }
+    if (action === 'chestdial') {
+      // A dial set: the same private message, with it marked
+      const [, , state, i] = custom_id.split(':');
+      const picks = [...String(state || '')];
+      const v = String(interaction.data?.values?.[0] ?? '');
+      if (
+        /^\d$/.test(v) &&
+        Number(v) < CHEST_SYMS.length &&
+        /^\d$/.test(String(i)) &&
+        Number(i) < CHEST_DIALS
+      )
+        picks[Number(i)] = v;
+      return res
+        .status(200)
+        .json({ type: InteractionResponseType.UPDATE_MESSAGE, data: chestDials(picks.join('')) });
+    }
     if (HELP[action]) {
       return await doHelp(ctx, action, { uid, name, site, spot: custom_id.split(':')[2] });
     }
@@ -1113,7 +1245,7 @@ async function doStoke(ctx, { uid, name, site }) {
  * caravan away): a private
  * answer (api/_lantern_notice.js), and the message redrawn when it counted.
  */
-const HELP = { shield, search, dry, kindling, chip: chipIn, skip: skipCaravan, torch };
+const HELP = { shield, search, dry, kindling, chip: chipIn, skip: skipCaravan, torch, chest };
 const HELPED = [
   'shielded',
   'calmed',
@@ -1124,6 +1256,8 @@ const HELPED = [
   'dried',
   'pressed',
   'lit',
+  'wrong',
+  'opened',
 ];
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];
@@ -1141,6 +1275,21 @@ async function doHelp(ctx, kind, { uid, name, site, spot }) {
     });
   }
   const text = eventNotice(kind, out, { spot }).join('\n');
+  // The chest's try comes from the private dials: that message becomes the answer (a setting
+  // tried already keeps the dials, to pick another)
+  if (kind === 'chest') {
+    const data =
+      out?.result === 'tried'
+        ? chestDials(spot, text)
+        : out?.gift?.mine
+          ? {
+              content: '',
+              components: [],
+              embeds: [stickerCard({ site, sticker: out.gift.sticker, text })],
+            }
+          : { content: text, components: [], embeds: [] };
+    return ctx.res.status(200).json({ type: InteractionResponseType.UPDATE_MESSAGE, data });
+  }
   // Their own sticker: the card, as a claim's
   if (out?.gift?.mine) {
     return privately(ctx.res, { embeds: [stickerCard({ site, sticker: out.gift.sticker, text })] });
@@ -2983,8 +3132,13 @@ export async function handleLanternCommand(ctx) {
     if (action.startsWith('event-')) {
       // An event now (owner, 2026-12-18), as the spark round: Stewards only, on any site
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.event_denied'));
-      if (!stewardToolsOn()) return sendEphemeralMessage(res, say('bot_lantern.steward_tools_off'));
       const kind = action.slice('event-'.length);
+      // A trial (an event the dice don't bring yet: no rewards, no alert) needs no
+      // LANTERN_STEWARD_TOOLS (owner, 2026-12-27: its choice is shown, so it must work); the
+      // rest, and ending an event, do
+      const trial = EVENT_KINDS.includes(kind) && !EVENT_POOL.includes(kind);
+      if (!trial && !stewardToolsOn())
+        return sendEphemeralMessage(res, say('bot_lantern.steward_tools_off'));
       const { result } = await stewardEvent(kind);
       if (result === 'started') await afterAnswer(() => bumpPost(site));
       else if (result === 'ended') await afterAnswer(() => refreshPost(site));

@@ -40,7 +40,17 @@ const API = '/api/dashboard';
 // anything missed). After 30 minutes with no touch, key or mouse it stops asking until the
 // player is back (owner, 2026-12-17: the free store's monthly commands)
 // The Test panel's buttons on the live site (api/_lantern.js LIVE_TESTS)
-const LIVE_TESTS = ['sparks', 'gale', 'thief', 'caravan', 'damp', 'torches', 'end', 'wipe'];
+const LIVE_TESTS = [
+  'sparks',
+  'gale',
+  'thief',
+  'caravan',
+  'damp',
+  'torches',
+  'chest',
+  'end',
+  'wipe',
+];
 const CHECK_MS = 30 * 1000;
 const CHECK_LIVE_MS = 5 * 60 * 1000;
 const IDLE_MS = 30 * 60 * 1000;
@@ -937,6 +947,16 @@ function drawShop() {
   drawChars();
 }
 
+/** The sealed chest's symbols, a dial's settings in order (as Discord's, api/_bot_lantern.js). */
+const CHEST_SYMS = ['🌙', '⭐', '🔥', '🗝️'];
+let chestPicked = { at: 0, picks: [] };
+/** What this player has set on the chest's dials so far (null: not yet), kept for this event. */
+function chestPicks(ev) {
+  if (chestPicked.at !== ev.at || chestPicked.picks.length !== ev.dials)
+    chestPicked = { at: ev.at, picks: Array.from({ length: ev.dials }, () => null) };
+  return chestPicked.picks;
+}
+
 /** An event's heading: "A gale is blowing!" and so on. */
 const eventTitle = (ev) =>
   t(
@@ -947,6 +967,7 @@ const eventTitle = (ev) =>
           damp: 'damp_title',
           gale: 'gale_title',
           torches: 'torches_title',
+          chest: 'chest_title',
         }[ev.kind] || 'thief_title',
   );
 
@@ -1012,6 +1033,44 @@ function drawEvent() {
         'btn-secondary',
         `${icon('kindling', 109, 72)} ${esc(t('kindling_btn', { cost: ev.cost }))}`,
       );
+  } else if (ev.kind === 'chest') {
+    // The sealed chest: every try and its answer, the three dials, and the button that tries
+    // the setting. What's picked is kept here between redraws (chestPicks), per event
+    const picks = chestPicks(ev);
+    $('ln-event-title').textContent = eventTitle(ev);
+    $('ln-event-text').textContent = [
+      t(ev.trial ? 'chest_text_trial' : 'chest_text', {
+        coins: ev.coins,
+        when: until,
+      }),
+      ev.left > 1
+        ? t('chest_left_two')
+        : ev.left === 1
+          ? t('chest_left_one')
+          : t('chest_left_none', { again: ev.again }),
+    ].join(' ');
+    const tries = ev.tries.length
+      ? `<ol class="ln-chest-tries" aria-label="${esc(t('chest_tries'))}">${ev.tries
+          .map(
+            (x) =>
+              `<li><span class="ln-chest-code" aria-hidden="true">${x.guess.map((d) => CHEST_SYMS[d]).join(' ')}</span><span class="ln-chest-said">${esc(x.guess.map((d) => t(`chest_sym_${d}`)).join(', '))}: </span><span class="ln-chest-right">${esc(t('chest_right', { right: x.right, need: ev.dials }))}</span><span class="ln-chest-who">${esc(x.name)}</span></li>`,
+          )
+          .join('')}</ol>`
+      : `<p class="ln-chest-none">${esc(t('chest_no_tries'))}</p>`;
+    const dials = ev.left
+      ? `<div class="ln-chest-dials">${picks
+          .map(
+            (cur, i) =>
+              `<div class="ln-chest-dial" role="group" data-n="${i + 1}" aria-label="${esc(t('chest_dial', { n: i + 1 }))}">${CHEST_SYMS.map(
+                (sym, k) =>
+                  `<button type="button" class="ln-dial-btn" data-ev="dial" data-spot="${i}-${k}" aria-pressed="${cur === k ? 'true' : 'false'}" aria-label="${esc(t('chest_dial_opt', { n: i + 1, name: t(`chest_sym_${k}`) }))}">${sym}</button>`,
+              ).join('')}</div>`,
+          )
+          .join(
+            '',
+          )}</div><button type="button" class="btn btn-primary ln-ev-btn" data-ev="chest"${picks.every((x) => x !== null) ? '' : ' disabled'}>${icon('lock', 84, 96)} ${esc(t('chest_btn'))}</button>`
+      : '';
+    acts.innerHTML = `<div class="ln-chest">${tries}${dials}</div>`;
   } else if (ev.kind === 'torches') {
     // The signal lanterns hang over the fire (drawSignal): pressed there. Nothing is hidden, so
     // they show even with no press left (off then), and every press redraws them for everyone
@@ -1080,13 +1139,15 @@ function eventOutcome(ev) {
           ? solved
             ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
             : t('torches_dark')
-          : ev.kind === 'gale'
-            ? solved
-              ? t('gale_calmed', { names })
-              : t('gale_passed')
-            : ev.caught
-              ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-              : t('thief_escaped');
+          : ev.kind === 'chest'
+            ? chestOutcome(ev, solved, names)
+            : ev.kind === 'gale'
+              ? solved
+                ? t('gale_calmed', { names })
+                : t('gale_passed')
+              : ev.caught
+                ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+                : t('thief_escaped');
   const gifts = (ev.gifts || []).map((g) => {
     const s = state.data.stickers.find((x) => x.id === g.sticker);
     return t(g.mine ? 'event_gift_mine' : 'event_gift', {
@@ -1141,6 +1202,18 @@ const EVENT_ART = '/images/lantern/events/';
 const icon = (name, w, h) =>
   `<img class="ln-barrel" src="${EVENT_ART}${name}.webp" alt="" width="${Math.round((w * 24) / h)}" height="24">`;
 
+/** How the sealed chest ended: opened (by whom, what each got) or still sealed; its code told. */
+function chestOutcome(ev, solved, names) {
+  const code = (ev.code || []).map((d) => CHEST_SYMS[d]).join(' ');
+  if (!solved) return t('chest_sealed', { code });
+  return t(ev.trial ? 'chest_opened_trial' : 'chest_opened', {
+    code,
+    coins: ev.coins,
+    name: ev.tries.at(-1)?.name || '',
+    names,
+  });
+}
+
 /**
  * The signal lanterns over the fire (api/_lantern_events.js, 'torches'): five buttons, each the
  * painted lantern burning or dark (images/lantern/events/lantern-*.webp, as Discord's picture).
@@ -1185,6 +1258,16 @@ function drawEventArt(ev) {
     caravan.src = `${EVENT_ART}caravan-${stop}.webp`;
     caravan.height = stop === 'wait' ? 447 : 431;
   }
+  // The sealed chest on the floor; thrown open once the code is found
+  const box = $('ln-strongbox');
+  const lid = ev?.kind === 'chest' ? (ev.on ? 'sealed' : ev.result === 'solved' ? 'open' : '') : '';
+  box.hidden = !lid;
+  if (lid && box.dataset.pose !== lid) {
+    box.dataset.pose = lid;
+    box.src = `${EVENT_ART}chest-${lid}.webp`;
+    box.width = lid === 'sealed' ? 420 : 469;
+    box.height = lid === 'sealed' ? 352 : 413;
+  }
   const thief = $('ln-thief');
   const pose = ev?.kind === 'thief' ? (ev.on ? 'peek' : ev.caught ? 'caught' : '') : '';
   thief.hidden = !pose;
@@ -1208,17 +1291,31 @@ async function helpEvent(btn) {
       'POST',
       kind === 'search' || kind === 'torch'
         ? { action: `lantern-${kind}`, spot: Number(btn.dataset.spot) }
-        : { action: `lantern-${kind}` },
+        : kind === 'chest'
+          ? { action: 'lantern-chest', guess: chestPicked.picks.join('') }
+          : { action: `lantern-${kind}` },
     );
     if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
     take(json);
     done = true;
     const r = json.result || {};
     // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
-    if (['calmed', 'caught', 'dried', 'bought'].includes(r.result)) flare();
-    const good = ['shielded', 'calmed', 'caught', 'chipped', 'bought', 'dried', 'skipped'].includes(
-      r.result,
-    );
+    if (['calmed', 'caught', 'dried', 'bought', 'opened'].includes(r.result)) flare();
+    const good = [
+      'shielded',
+      'calmed',
+      'caught',
+      'chipped',
+      'bought',
+      'dried',
+      'skipped',
+      'opened',
+    ].includes(r.result);
+    // (a try made: the dials are cleared for the next; one tried already keeps them)
+    if (kind === 'chest' && r.result !== 'tried') {
+      chestPicked = { at: 0, picks: [] };
+      drawEvent();
+    }
     if (r.gift?.mine) state.toldGift = state.data.beacon.event?.at;
     if (!state.data.beacon.event?.on) toldEnd(state.data.beacon.event?.at);
     // (as the outcome itself when this press ended it: it takes the outcome's place, not a
@@ -2764,6 +2861,8 @@ const FEED_KINDS = [
   'caught',
   'torch',
   'torchlit',
+  'chest',
+  'chestopen',
   'dry',
   'dried',
   'kindling',
@@ -4022,6 +4121,17 @@ function start() {
     if (btn) helpEvent(btn);
   });
   $('ln-event-acts').addEventListener('click', (e) => {
+    // A chest's dial set: marked in place (no redraw, so the keyboard stays where it is)
+    const dial = e.target.closest('.ln-dial-btn');
+    if (dial) {
+      const [i, k] = dial.dataset.spot.split('-').map(Number);
+      chestPicked.picks[i] = k;
+      for (const x of dial.parentElement.children)
+        x.setAttribute('aria-pressed', x === dial ? 'true' : 'false');
+      const go = $('ln-event-acts').querySelector('[data-ev="chest"]');
+      if (go) go.disabled = !chestPicked.picks.every((x) => x !== null && x !== undefined);
+      return;
+    }
     const btn = e.target.closest('.ln-ev-btn');
     if (btn && !btn.disabled) helpEvent(btn);
   });

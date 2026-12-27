@@ -548,7 +548,7 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    round, the events and the wipes; the page does the same). To show one again, delete its
    `"disabled": true` line in `.github/discord.json` (under `wlo` → `fire` → `action`) and
    merge: Discord's menu updates by itself. A shown action still needs `LANTERN_STEWARD_TOOLS`
-   (all but the theme). **Shown now:** the signal lanterns' trial (owner, 2026-12-27).
+   (all but the theme). **Shown now:** the signal lanterns' and the sealed chest's trials (owner, 2026-12-27), which need no `LANTERN_STEWARD_TOOLS`: a trial gives nothing.
 5. **Themes.** The Lantern dresses up for the site's seasons by itself: Christmas from 1
    December to 5 January, New Year on 31 December and 1 January (the same dates as the
    site's own seasons, in `js/theme-init.js`; change them there and the Lantern follows), and
