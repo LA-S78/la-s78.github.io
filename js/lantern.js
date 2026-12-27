@@ -630,6 +630,7 @@ function drawAchievements() {
     return;
   }
   const held = all.filter((a) => a.owned).length;
+  const inDiscord = document.documentElement.classList.contains('in-discord');
   const title = t('achieve_title');
   box.innerHTML = `<section class="ln-guest is-achieve" aria-label="${esc(title)}">
     <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: all.length }))}</span></div>
@@ -651,6 +652,23 @@ function drawAchievements() {
           a.owned && a.shinyFx && !a.shiny
             ? `<button type="button" class="btn ln-ach-shiny" data-ach="${esc(a.id)}" data-cost="${esc(a.cost)}" data-label="${esc(t('achieve_shiny_buy', { cost: a.cost }))}"${state.busy ? ' disabled' : ''}>${coinsBtn(t('achieve_shiny_buy', { cost: a.cost }))}</button>`
             : '';
+        // Held: its picture to keep, as a sticker's (owner, 2026-12-27: "some people seem unable
+        // to download achievement stickers"; the tile opens nothing, so only a browser's own
+        // "save image" could). In Discord's Activity the links open on the site (drawDownload)
+        const fileName = a.name.replace(/[\\/:*?"<>|]+/g, '').trim() || a.id;
+        const dl = (path, name, label, said) =>
+          `<a class="btn btn-secondary ln-dl-btn ln-ach-dl" href="${inDiscord ? `https://la-s78.app${path}` : path}" download="${esc(name)}" aria-label="${esc(`${said}: ${a.name}`)}"${inDiscord ? ' target="_blank" rel="noopener"' : ''}>${ic('download')}${esc(label)}</a>`;
+        const save = a.owned
+          ? dl(src, `${fileName}.webp`, t('download'), t('download')) +
+            (a.shiny
+              ? dl(
+                  `/images/lantern/achievements/shiny/${encodeURIComponent(a.id)}-shiny.webp`,
+                  `${fileName} Shiny.webp`,
+                  t('shiny_word'),
+                  t('download_shiny'),
+                )
+              : '')
+          : '';
         return `<li class="ln-slot${a.owned ? ' is-owned' : ''}${a.shiny ? ' is-shiny' : ''}">
           <div class="ln-slot-btn" role="img" aria-label="${esc(label)}">
             <span class="ln-art">${
@@ -662,7 +680,7 @@ function drawAchievements() {
             <span class="ln-name${a.name.length > 12 ? ' is-long' : ''}">${esc(a.name)}</span>
             <span class="ln-rarity ln-achieve-level">${esc(level)}</span>
           </div>
-          ${buy}
+          ${buy}${save}
         </li>`;
       })
       .join('')}</ul>
