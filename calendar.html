@@ -293,58 +293,64 @@ strings: [calendar, calendar_events, event_presets, kings_scheduler, proposals, 
         </div>
 
         <!-- Threat Assessment & Override Simulator -->
-        <div class="ops-override-box">
-          <div class="ops-section-header">
-            <h3 class="ops-section-title">{% include ui-icon.html name="siren" %}{{ "kings_scheduler.override_title" | t }}</h3>
-            <span class="sub-text">{{ "kings_scheduler.override_help" | t }}</span>
-          </div>
+        <!-- Folded until tapped: only leaders can send it, and it filled most of a phone's screen -->
+        <details class="ops-override-box">
+          <summary class="ops-override-head">
+            <div class="ops-section-header">
+              <h3 class="ops-section-title">{% include ui-icon.html name="siren" %}{{ "kings_scheduler.override_title" | t }}</h3>
+              <span class="sub-text">{{ "kings_scheduler.override_help" | t }}</span>
+            </div>
+            <span class="ops-override-chev" aria-hidden="true">{% include ui-icon.html name="chevron" %}</span>
+          </summary>
 
-          <div class="ops-form-grid">
-            <div class="ops-form-group">
-              <label for="ops-input-target-week" class="control-label">{{ "kings_scheduler.target_week" | t }}</label>
-              <select
-                id="ops-input-target-week"
-                class="ops-select cal-form-select"
-                data-site-select
+          <div class="ops-override-body">
+            <div class="ops-form-grid">
+              <div class="ops-form-group">
+                <label for="ops-input-target-week" class="control-label">{{ "kings_scheduler.target_week" | t }}</label>
+                <select
+                  id="ops-input-target-week"
+                  class="ops-select cal-form-select"
+                  data-site-select
+                >
+                  <option value="1">{{ "kings_scheduler.week1_option" | t }}</option>
+                  <option value="2">{{ "kings_scheduler.week2_option" | t }}</option>
+                </select>
+              </div>
+
+              <div class="ops-form-group">
+                <label for="ops-input-threat" class="control-label">{{ "kings_scheduler.opponent" | t }}</label>
+                <input
+                  type="text"
+                  id="ops-input-threat"
+                  class="ops-input"
+                  placeholder="{{ "kings_scheduler.opponent_example" | t }}"
+                  list="red-list-presets"
+                  autocomplete="off"
+                />
+                <datalist id="red-list-presets">
+                  <option value="S94"></option>
+                  <option value="S77"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <!-- Real-Time Stepped Model Mathematical Preview Banner -->
+            <div class="ops-preview-banner" id="ops-preview-box"></div>
+
+            <!-- Action Bar -->
+            <div class="ops-actions-bar">
+              <div class="ops-disclaimer">{{ "kings_scheduler.disclaimer" | t }}</div>
+              <button
+                type="button"
+                id="btn-submit-override"
+                class="btn btn-primary btn-submit-override"
+                disabled
               >
-                <option value="1">{{ "kings_scheduler.week1_option" | t }}</option>
-                <option value="2">{{ "kings_scheduler.week2_option" | t }}</option>
-              </select>
-            </div>
-
-            <div class="ops-form-group">
-              <label for="ops-input-threat" class="control-label">{{ "kings_scheduler.opponent" | t }}</label>
-              <input
-                type="text"
-                id="ops-input-threat"
-                class="ops-input"
-                placeholder="{{ "kings_scheduler.opponent_example" | t }}"
-                list="red-list-presets"
-                autocomplete="off"
-              />
-              <datalist id="red-list-presets">
-                <option value="S94"></option>
-                <option value="S77"></option>
-              </datalist>
+                {{ "kings_scheduler.dispatch" | t }}
+              </button>
             </div>
           </div>
-
-          <!-- Real-Time Stepped Model Mathematical Preview Banner -->
-          <div class="ops-preview-banner" id="ops-preview-box"></div>
-
-          <!-- Action Bar -->
-          <div class="ops-actions-bar">
-            <div class="ops-disclaimer">{{ "kings_scheduler.disclaimer" | t }}</div>
-            <button
-              type="button"
-              id="btn-submit-override"
-              class="btn btn-primary btn-submit-override"
-              disabled
-            >
-              {{ "kings_scheduler.dispatch" | t }}
-            </button>
-          </div>
-        </div>
+        </details>
       </section>
 
     </div>
