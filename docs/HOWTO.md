@@ -1037,8 +1037,10 @@ delete the token in Cloudflare (**R2 → API Tokens → Manage**).
 
 **7. The coloured flames**
 
-The Lantern page's coloured braziers come from the store (2026-12-27); `images/lantern/flames/` keeps
-the originals, and the page uses the site's copies when the store fails or is slow. After changing any
+The coloured fires on the Lantern page and in Discord's messages come from the store (2026-12-27);
+`images/lantern/flames/` keeps the originals. The page, and the pictures the server draws (events, spark
+rounds), use the site's copies when the store fails. Discord fetches the message's plain fire itself,
+so that one has no stand-in. After changing any
 picture in that folder: run `node _scripts/store_flames.mjs --upload`, then put the fingerprint it
 prints in `picture_flames` in `_config.yml`. The build stops until they agree. To go back to the
 site's copies, empty `picture_flames`.

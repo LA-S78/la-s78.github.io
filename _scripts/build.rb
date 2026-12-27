@@ -246,6 +246,14 @@ abort 'build: no Christmas season found in js/theme-init.js (the Lantern needs i
 File.write('api/_seasons_data.js', "export default #{JSON.generate(seasons)};\n")
 puts "Generated api/_seasons_data.js (#{seasons.map { |x| x['id'] }.join(', ')})"
 
+# Where the server finds the coloured flames' pictures (api/_lantern_store.js): their folder in the
+# picture store, or '' for the site's own copies
+site_config = YAML.load_file('_config.yml')
+store_at = [site_config['picture_host'], site_config['picture_flames']].map(&:to_s)
+flame_store = store_at.any?(&:empty?) ? '' : "https://#{store_at[0]}/lantern/flames/#{store_at[1]}"
+File.write('api/_flame_store_data.js', "export default #{JSON.generate(flame_store)};\n")
+puts "Generated api/_flame_store_data.js (#{flame_store.empty? ? 'no store' : flame_store})"
+
 alliances = YAML.load_file('_data/alliances.yml')
 File.write('api/_alliances_data.js', "export default #{JSON.generate(alliances)};\n")
 puts "Generated api/_alliances_data.js (#{alliances['colors'].size} alliance colours)"

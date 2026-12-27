@@ -2157,7 +2157,8 @@ export const brazierPicture = (theme, state, flame = '') =>
  * Added to the fire's pictures' addresses in Discord (?v=): Discord keeps a picture by its
  * address, so a repainted one under the same name stayed old there (2026-12-23: the black
  * mixes' pool). Raise it whenever the pictures under images/lantern/flames, or the braziers and
- * post-*.webp, are repainted (and VERSION in api/_lantern_eventpic.js with it).
+ * post-*.webp, are repainted (and VERSION in api/_lantern_eventpic.js with it). A coloured flame
+ * from the picture store (api/_lantern_store.js) goes without: its folder's name changes instead.
  */
 // (3, 2026-12-25: the rainbow's Christmas and New Year braziers repainted with jewel coals)
 export const PICTURE_V = 3;
