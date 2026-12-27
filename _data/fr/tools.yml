@@ -2506,6 +2506,18 @@ lantern:
   inspect_have_one: Vous avez {n} exemplaire
   inspect_have_other: Vous avez {n} exemplaires
   rank_r5: Chef d'alliance (R5)
+  stew_all: Affecte tout le monde
+  stew_all_note: 'Intendants seulement. Ce que vous changez ici est réel : cela change le jeu pour chaque joueur, sur la page et dans Discord.'
+  stew_test: Uniquement pour les tests
+  stew_test_note: Intendants seulement. Rien ici ne change le vrai jeu.
+  live_title: Démarrer des événements, ou effacer
+  live_note: Ceci agit sur le vrai jeu. Les rounds et événements commencent immédiatement, pour tout le monde. Un effacement ne peut pas être annulé.
+  live_wipe: Tout effacer
+  live_wipe_all_confirm: Effacer « Maintenir la lanterne allumée » pour tout le monde ? La balise revient au niveau 1 et à l'état froid, et le niveau, l'XP et les autocollants de chaque joueur sont supprimés. C'est le vrai jeu et cela ne peut pas être annulé.
+  live_wipe_beacon_confirm: Effacer la balise ? Elle revient au niveau 1 et à l'état froid pour tout le monde. Les joueurs gardent leurs niveaux, leur XP et leurs autocollants. C'est le vrai jeu et cela ne peut pas être annulé.
+  live_wipe_xp_confirm: Effacer le niveau et l'XP de chaque joueur ? Tout le monde revient au niveau 1. Leurs autocollants et la balise restent. C'est le vrai jeu et cela ne peut pas être annulé.
+  live_wipe_stickers_confirm: Effacer les autocollants de chaque joueur ? Chaque album est vidé. Leurs niveaux, leur XP et la balise restent. C'est le vrai jeu et cela ne peut pas être annulé.
+  live_done: Terminé, pour tout le monde.
   shape_label: Forme du feu
   shape_none: Le vrai feu
   shape_storm: Tempête

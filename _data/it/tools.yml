@@ -2506,6 +2506,18 @@ lantern:
   inspect_have_one: Hai {n} copia
   inspect_have_other: Hai {n} copie
   rank_r5: Capo alleanza (R5)
+  stew_all: Influisce su tutti
+  stew_all_note: 'Solo per Stewards. Ciò che modifichi qui è reale: cambia il gioco per ogni giocatore, sulla pagina e su Discord.'
+  stew_test: Solo per test
+  stew_test_note: Solo per Stewards. Nulla qui cambia il gioco reale.
+  live_title: Avvia eventi o azzera
+  live_note: Questi agiscono sul gioco reale. I round e gli eventi iniziano subito, per tutti. Un azzeramento non può essere annullato.
+  live_wipe: Azzera tutto
+  live_wipe_all_confirm: Azzerare Mantieni accesa la Lanterna per tutti? Il faro torna al livello 1 e spento, e il livello, i PE e gli adesivi di ogni giocatore vengono cancellati. Questo è il gioco reale e non può essere annullato.
+  live_wipe_beacon_confirm: Azzerare il faro? Torna al livello 1 e spento per tutti. I giocatori mantengono i loro livelli, PE e adesivi. Questo è il gioco reale e non può essere annullato.
+  live_wipe_xp_confirm: Azzerare il livello e i PE di ogni giocatore? Tutti tornano al livello 1. I loro adesivi e il faro rimangono. Questo è il gioco reale e non può essere annullato.
+  live_wipe_stickers_confirm: Cancellare gli adesivi di ogni giocatore? Ogni album viene svuotato. I loro livelli, PE e il faro rimangono. Questo è il gioco reale e non può essere annullato.
+  live_done: Fatto, per tutti.
   shape_label: Forma del fuoco
   shape_none: Il fuoco reale
   shape_storm: Tempesta
