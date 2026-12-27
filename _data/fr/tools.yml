@@ -1121,7 +1121,6 @@ map_planner:
   stripe_output: 'Rayé : Production'
   level_unknown: Niveau --
   level: Niveau {n}
-  hover: Survolez un territoire
   owner: 'Propriétaire :'
   unclaimed: Non réclamé
   buff: 'Buff :'

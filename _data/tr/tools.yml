@@ -1121,7 +1121,6 @@ map_planner:
   stripe_output: 'Çizgili: Üretim'
   level_unknown: Seviye --
   level: Seviye {n}
-  hover: Bir bölgenin üzerine gel
   owner: 'Sahibi:'
   unclaimed: Sahipsiz
   buff: 'Takviye:'

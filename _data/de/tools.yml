@@ -1121,7 +1121,6 @@ map_planner:
   stripe_output: 'Streifen: Produktion'
   level_unknown: Level --
   level: Level {n}
-  hover: Fahre mit der Maus über ein Gebiet
   owner: 'Besitzer:'
   unclaimed: Nicht beansprucht
   buff: 'Buff:'
