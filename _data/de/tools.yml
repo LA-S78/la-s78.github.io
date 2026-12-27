@@ -2552,7 +2552,12 @@ lantern:
   alerts_said: Du erhältst eine Benachrichtigung, wenn ein Event oder eine Funkenrunde beginnt, während dieser Tab im Hintergrund ist (für 10 Minuten, nachdem du ihn verlassen hast).
   alerts_blocked: Benachrichtigungen sind für diese Seite in den Browser-Einstellungen blockiert.
   alerts_device_said: Dieses Gerät wird informiert, wenn eine Funkenrunde oder ein Event beginnt, oder das Feuer fast aus ist, auch wenn die Seite geschlossen ist.
+  alerts_device: Benachrichtigungen auf diesem Gerät
   alerts_drops: Auch wenn ein Sticker fällt
+  quiet_label: Ruhezeiten
+  quiet_from: Von
+  quiet_to: Bis
+  quiet_note: Keine Laternen-Benachrichtigungen auf diesem Gerät zwischen diesen Zeiten.
   alerts_drops_help: Sticker werden oft innerhalb von Sekunden gesammelt, daher kommen viele davon zu spät an.
   alerts_ios: Füge auf dem iPhone oder iPad diese Seite zu deinem Home-Bildschirm hinzu (Teilen → Zum Home-Bildschirm) und öffne sie von dort, um bei geschlossener Seite benachrichtigt zu werden.
   test_oil: Öl {n}%
