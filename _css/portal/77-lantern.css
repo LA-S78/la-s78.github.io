@@ -1250,6 +1250,8 @@
 }
 @media (max-width: 560px) {
   .ln-tab {
+    /* A longer word gets a wider tab (some languages' were cut off in equal ones) */
+    flex: 1 1 auto;
     flex-direction: column;
     gap: 2px;
     padding: 6px 2px;
@@ -1259,6 +1261,49 @@
     width: 18px;
     height: 18px;
   }
+}
+/* The Shop's tab: the Shop or the Trader */
+.ln-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 4px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 35%, var(--border-color));
+  background: color-mix(in srgb, var(--surface-card) 85%, transparent);
+}
+.ln-sides[hidden],
+.ln-shop[hidden] {
+  display: none;
+}
+.ln-side-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.ln-side-btn:hover {
+  color: var(--text-main);
+}
+.ln-side-btn[aria-pressed='true'] {
+  border-color: var(--ln-brass);
+  background: color-mix(in srgb, var(--ln-brass) 18%, transparent);
+  color: var(--text-main);
+  font-weight: 700;
+}
+.ln-side-btn:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
 }
 .ln-tabs-toast:empty {
   display: none;

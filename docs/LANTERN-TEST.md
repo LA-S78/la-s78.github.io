@@ -214,14 +214,14 @@ Pick 3 to 5 players, ideally in different time zones.
       rarity; send. It shows in the list as "Waiting for approval" with both pictures. Approve
       it: "Approved: joins with the next update". Send another and reject it (press twice): it
       disappears. After the next update the approved one says "In the game"; clear it.
-- [ ] **Tabs (page, 2026-12-18):** on a phone, the game is at the top and a row of six tabs
-      under it (Album, Profile, Shop, Trader, Style, Fire; Trader only while the trader is
-      there), all in one row with no sideways scrolling. Only one part shows at a time, so the
-      page is much shorter. Each tab works: buying in the Shop, the trader's goal, flame
-      colours and titles in Style (the "bought" message shows just under the tabs), and the
-      fire's numbers in Fire (Stewards: the Theme menu there; on the test site the Test panel
-      too). Reload: the same tab is open. With a keyboard, the arrow keys move between tabs.
-      Also try it in the Discord Activity.
+- [ ] **Tabs (page, 2026-12-18):** on a phone, the game is at the top and a row of five tabs
+      under it (Album, Profile, Shop, Style, Fire), all in one row with no sideways scrolling.
+      Only one part shows at a time, so the page is much shorter. Each tab works: buying in the
+      Shop, its Shop / Trader switch (reload: the same side is open) and the trader's goal,
+      flame colours and titles in Style (the "bought" message shows just under the tabs), and
+      the fire's numbers in Fire (Stewards: the Theme menu there; on the test site the Test
+      panel too). Reload: the same tab is open. With a keyboard, the arrow keys move between
+      tabs. Also try it in the Discord Activity.
 - [ ] **Duplicates (page album):** next to By rank / By rarity, **Duplicates** with how many
       stickers have a spare copy. On: only those stickers show (with either sort, guests
       too); a sticker with one plain and one Shiny copy is not a duplicate (neither can go).
