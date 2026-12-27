@@ -22,6 +22,12 @@
 //     event that comes to a cold beacon.
 //   Either caravan is sent away by CARAVAN_SKIP players (no reward, no sticker): its coins go
 //   back at once, and the next event needn't wait EVENT_GAP.
+//   - 🔥 The signal torches (owner, 2026-12-27: "events with interesting mechanics"): a puzzle,
+//     not a threat. TORCH_N torches in a ring, some dark; lighting or dousing one also turns
+//     the one on each side (the first and the last are neighbours). Each player has one press (a second once TORCH_AGAIN different
+//     players have pressed), every press shows to all, and the start can always be solved in
+//     TORCH_MOVES presses. All lit within TORCH_MS: TORCH_OIL of oil, and stickers shared among
+//     those who pressed. Nothing is lost if they stay dark.
 // Failing costs only the oil lost meanwhile. One event at a time, none for EVENT_GAP after the
 // last, and none on a cold beacon but the caravan.
 //
@@ -107,6 +113,16 @@ export const DAMP_MS = 20 * MIN;
 export const DAMP_NEED = 3;
 export const KINDLING_COST = 20;
 /**
+ * The signal torches: how long they wait, how many there are, the fewest presses the start
+ * takes, how many different players it takes before everyone has a second press, and the oil
+ * (%) all of them lit adds.
+ */
+export const TORCH_MS = 15 * MIN;
+export const TORCH_N = 5;
+export const TORCH_MOVES = 3;
+export const TORCH_AGAIN = 4;
+export const TORCH_OIL = 20;
+/**
  * Rewards: each shield; finding the thief; each chip-in to the caravan (XP only: they pay);
  * drying the wood by hand; buying the kindling. Not limited by the stoke's 10 minutes.
  */
@@ -116,6 +132,7 @@ export const REWARD = {
   chip: { xp: 10, coins: 0 },
   dry: { xp: 10, coins: 4 },
   kindling: { xp: 15, coins: 0 },
+  torch: { xp: 10, coins: 4 },
 };
 /**
  * A solved event's stickers (owner, 2026-12-19): 100% shared among its helpers, each rolling
@@ -129,7 +146,43 @@ export const GIFT_MAX = 0.5;
 export const giftChance = (share) => Math.min(GIFT_MAX, Math.max(GIFT_MIN, share));
 /** How long after an event ended the message and page still say how it went. */
 const TOLD_MS = 30 * MIN;
-export const EVENT_KINDS = ['gale', 'thief', 'caravan', 'damp'];
+export const EVENT_KINDS = ['gale', 'thief', 'caravan', 'damp', 'torches'];
+
+/**
+ * The torches after one is pressed (pure): it and the one on each side turn. They stand in a
+ * ring, so the first and the last are neighbours: five in a ring can be lit from any pattern,
+ * in one way only (in a row, half the patterns can't be, and only three take three presses).
+ */
+export const pressTorch = (lit, i) =>
+  lit.map((on, k) => ([0, 1, lit.length - 1].includes(Math.abs(k - i)) ? !on : on));
+/** The fewest presses that light them all (every set of torches tried: 2^TORCH_N), or Infinity. */
+export function torchMoves(lit) {
+  let best = Infinity;
+  for (let set = 0; set < 1 << lit.length; set++) {
+    let now = lit;
+    let n = 0;
+    for (let i = 0; i < lit.length; i++)
+      if (set & (1 << i)) {
+        now = pressTorch(now, i);
+        n++;
+      }
+    if (n < best && now.every(Boolean)) best = n;
+  }
+  return best;
+}
+/**
+ * The starts an event may have: every pattern that takes exactly TORCH_MOVES presses (ten of
+ * them: any three of the five torches).
+ */
+export const TORCH_STARTS = Array.from({ length: 1 << TORCH_N }, (_, set) =>
+  Array.from({ length: TORCH_N }, (_, i) => Boolean(set & (1 << i))),
+).filter((lit) => torchMoves(lit) === TORCH_MOVES);
+/** How many presses a player has left: one, and a second once enough different players pressed. */
+export function torchLeft(ev, uid) {
+  const presses = ev?.presses || [];
+  const all = new Set(presses.map((x) => x.uid)).size >= TORCH_AGAIN ? 2 : 1;
+  return Math.max(0, all - presses.filter((x) => x.uid === uid).length);
+}
 
 /**
  * Whether the beacon's event is running now (not solved, not run out, the fire still lit: the
@@ -193,9 +246,14 @@ export function relitEvent(ev, b, now) {
   return ev;
 }
 
-/** A new event of this kind on the beacon (pure). `rand`: the thief's barrel. */
+/** A new event of this kind on the beacon (pure). `rand`: the thief's barrel, the torches' start. */
 export function startEvent(b, kind, { now, rand = Math.random }) {
   const base = { kind, at: now };
+  if (kind === 'torches') {
+    const lit =
+      TORCH_STARTS[Math.min(TORCH_STARTS.length - 1, Math.floor(rand() * TORCH_STARTS.length))];
+    return { ...base, until: now + TORCH_MS, lit, presses: [] };
+  }
   if (kind === 'gale') {
     return {
       ...base,
@@ -317,6 +375,40 @@ export function applyShield(
     result: calmed ? 'calmed' : 'shielded',
     have: by.length,
     need: ev.need,
+  };
+}
+
+/**
+ * A torch pressed (pure): { beacon, result: 'pressed', lit (how many burn) } or { beacon,
+ * result: 'lit', fuel } (all of them: TORCH_OIL goes in), or { result: 'none' | 'spent' } (no
+ * event or no such torch; this player has no press left) with no beacon.
+ */
+export function applyTorch(b, { uid, name, spot, now, rand = Math.random, stickers = STICKERS }) {
+  if (!eventOn(b, now) || b.event.kind !== 'torches') return { result: 'none' };
+  const ev = b.event;
+  const n = /^\d+$/.test(String(spot)) && typeof spot !== 'boolean' ? Number(spot) : NaN;
+  if (!Number.isInteger(n) || n < 0 || n >= ev.lit.length) return { result: 'none' };
+  if (torchLeft(ev, uid) < 1) return { result: 'spent' };
+  const lit = pressTorch(ev.lit, n);
+  const presses = [...ev.presses, { uid, name: String(name).slice(0, 60), spot: n }];
+  if (!lit.every(Boolean)) {
+    return {
+      beacon: { ...b, event: { ...ev, lit, presses } },
+      result: 'pressed',
+      lit: lit.filter(Boolean).length,
+      need: lit.length,
+    };
+  }
+  const fuel = Math.min(100, fuelAt(b, now) + TORCH_OIL);
+  return {
+    beacon: {
+      ...b,
+      fuel,
+      at: now,
+      event: { ...ev, lit, presses, end: now, ...giftsOf(presses, { rand, stickers }) },
+    },
+    result: 'lit',
+    fuel: Math.round(fuel),
   };
 }
 
@@ -509,6 +601,17 @@ export function eventView(b, uid, now) {
       cost: KINDLING_COST,
       kindling: ev.kindling?.name || null,
     });
+  } else if (ev.kind === 'torches') {
+    Object.assign(view, {
+      // Nothing is hidden: which burn, how few presses the start took, who has pressed
+      lit: ev.lit,
+      moves: TORCH_MOVES,
+      presses: ev.presses.length,
+      names: [...new Set(ev.presses.map((x) => x.name))],
+      left: uid ? torchLeft(ev, uid) : 0,
+      again: TORCH_AGAIN,
+      oil: TORCH_OIL,
+    });
   } else if (ev.kind === 'caravan') {
     // Each payer once, in the order they first chipped in
     const names = [...new Set(ev.paid.map((x) => x.name))];
@@ -677,6 +780,32 @@ export async function search({
         ...(await giveGifts(beacon.event, uid, env, now)),
       }
     : rest;
+}
+
+/** A player presses a signal torch (applyTorch): rewarded each press, the stickers when all burn. */
+export async function torch({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  spot,
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
+  const stickers = await currentStickers({ env });
+  const out = await changeBeacon((b) => applyTorch(b, { uid, name, spot, now, rand, stickers }), {
+    env,
+    now,
+    act: (o) => actOf(o.result === 'lit' ? 'torchlit' : 'torch', { name, avatar, uid, tab }),
+  });
+  if (!out?.beacon) return out;
+  const { beacon, ...rest } = out;
+  return {
+    ...rest,
+    ...(await reward(uid, name, REWARD.torch, env)),
+    ...(rest.result === 'lit' ? await giveGifts(beacon.event, uid, env, now) : {}),
+  };
 }
 
 /** A player helps dry the damp wood (applyDry), rewarded when it counts. */

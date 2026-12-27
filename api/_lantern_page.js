@@ -22,6 +22,7 @@
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
 //   POST { action: 'lantern-shield' }    🛡️ against a gale (api/_lantern_events.js)
 //   POST { action: 'lantern-search', spot }   a barrel searched for the oil thief (0–4)
+//   POST { action: 'lantern-torch', spot }    a signal torch pressed (0–4)
 //   POST { action: 'lantern-chip' }      🪙 coins chipped in for the supply caravan
 //   POST { action: 'lantern-skip' }      👋 a press to send the caravan away (no reward)
 //   POST { action: 'lantern-dry' }       🪵 the damp wood dried by hand
@@ -65,6 +66,7 @@ import {
   dry,
   kindling,
   search,
+  torch,
   shield,
   skipCaravan,
   stewardEvent,
@@ -544,6 +546,7 @@ export async function lanternPage(req, res, { session, steward }) {
     const helpers = {
       'lantern-shield': () => shield({ uid, name, avatar, tab }),
       'lantern-search': () => search({ uid, name, avatar, tab, spot: req.body?.spot }),
+      'lantern-torch': () => torch({ uid, name, avatar, tab, spot: req.body?.spot }),
       'lantern-chip': () => chipIn({ uid, name, avatar, tab }),
       'lantern-skip': () => skipCaravan({ uid, name }),
       'lantern-dry': () => dry({ uid, name, avatar, tab }),
@@ -559,6 +562,8 @@ export async function lanternPage(req, res, { session, steward }) {
         'chipped',
         'bought',
         'dried',
+        'pressed',
+        'lit',
       ].includes(out?.result);
       // (sending a caravan away: Discord's message redrawn, but not counted as help)
       const skipped = ['skipped', 'sent'].includes(out?.result);
@@ -779,7 +784,7 @@ export async function lanternPage(req, res, { session, steward }) {
         if (round) waitUntil(runRound(round, { restore: () => roundOver(site) }));
         return answer({ result: { test: what, started: Boolean(round) } });
       }
-      const isEvent = ['gale', 'thief', 'caravan', 'damp', 'end'].includes(what);
+      const isEvent = ['gale', 'thief', 'caravan', 'damp', 'torches', 'end'].includes(what);
       if (isEvent && test === 'live') {
         // The live site: as Discord's Steward event (no dice; the message moves down)
         const { result } = await stewardEvent(what);

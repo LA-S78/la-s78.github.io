@@ -40,7 +40,7 @@ const API = '/api/dashboard';
 // anything missed). After 30 minutes with no touch, key or mouse it stops asking until the
 // player is back (owner, 2026-12-17: the free store's monthly commands)
 // The Test panel's buttons on the live site (api/_lantern.js LIVE_TESTS)
-const LIVE_TESTS = ['sparks', 'gale', 'thief', 'caravan', 'damp', 'end', 'wipe'];
+const LIVE_TESTS = ['sparks', 'gale', 'thief', 'caravan', 'damp', 'torches', 'end', 'wipe'];
 const CHECK_MS = 30 * 1000;
 const CHECK_LIVE_MS = 5 * 60 * 1000;
 const IDLE_MS = 30 * 60 * 1000;
@@ -942,8 +942,12 @@ const eventTitle = (ev) =>
   t(
     ev.rescue
       ? 'rescue_title'
-      : { caravan: 'caravan_title', damp: 'damp_title', gale: 'gale_title' }[ev.kind] ||
-          'thief_title',
+      : {
+          caravan: 'caravan_title',
+          damp: 'damp_title',
+          gale: 'gale_title',
+          torches: 'torches_title',
+        }[ev.kind] || 'thief_title',
   );
 
 /**
@@ -1008,6 +1012,24 @@ function drawEvent() {
         'btn-secondary',
         `${icon('kindling', 109, 72)} ${esc(t('kindling_btn', { cost: ev.cost }))}`,
       );
+  } else if (ev.kind === 'torches') {
+    // The signal torches: one button each, in their row; nothing is hidden, so they show
+    // even with no press left (off then), and every press redraws the row for everyone
+    $('ln-event-title').textContent = eventTitle(ev);
+    $('ln-event-text').textContent = [
+      t('torches_text', { oil: ev.oil, moves: ev.moves, when: until }),
+      ev.left > 1
+        ? t('torches_left_two')
+        : ev.left === 1
+          ? t('torches_left_one')
+          : t('torches_left_none', { again: ev.again }),
+    ].join(' ');
+    acts.innerHTML = `<span class="ln-torches">${ev.lit
+      .map(
+        (on, i) =>
+          `<button type="button" class="ln-ev-btn ln-torch${on ? ' is-lit' : ''}" data-ev="torch" data-spot="${i}" aria-label="${esc(t(on ? 'torch_lit' : 'torch_dark', { n: i + 1 }))}"${ev.left ? '' : ' disabled'}><span class="ln-torch-flame" aria-hidden="true"></span><span class="ln-torch-stem" aria-hidden="true"></span><span class="ln-torch-n" aria-hidden="true">${i + 1}</span></button>`,
+      )
+      .join('')}</span>`;
   } else if (ev.kind === 'gale') {
     $('ln-event-title').textContent = eventTitle(ev);
     $('ln-event-text').textContent = ev.mine
@@ -1052,13 +1074,17 @@ function eventOutcome(ev) {
           : solved
             ? t('damp_dried', { names })
             : t('damp_passed')
-        : ev.kind === 'gale'
+        : ev.kind === 'torches'
           ? solved
-            ? t('gale_calmed', { names })
-            : t('gale_passed')
-          : ev.caught
-            ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-            : t('thief_escaped');
+            ? t('torches_lit', { oil: ev.oil, names })
+            : t('torches_dark')
+          : ev.kind === 'gale'
+            ? solved
+              ? t('gale_calmed', { names })
+              : t('gale_passed')
+            : ev.caught
+              ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+              : t('thief_escaped');
   const gifts = (ev.gifts || []).map((g) => {
     const s = state.data.stickers.find((x) => x.id === g.sticker);
     return t(g.mine ? 'event_gift_mine' : 'event_gift', {
@@ -1149,8 +1175,8 @@ async function helpEvent(btn) {
     const kind = btn.dataset.ev;
     const { ok, json } = await api(
       'POST',
-      kind === 'search'
-        ? { action: 'lantern-search', spot: Number(btn.dataset.spot) }
+      kind === 'search' || kind === 'torch'
+        ? { action: `lantern-${kind}`, spot: Number(btn.dataset.spot) }
         : { action: `lantern-${kind}` },
     );
     if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
@@ -2705,6 +2731,8 @@ const FEED_KINDS = [
   'calmed',
   'search',
   'caught',
+  'torch',
+  'torchlit',
   'dry',
   'dried',
   'kindling',

@@ -3978,3 +3978,101 @@
     animation: none;
   }
 }
+
+/* The signal torches (2026-12-27): a row of five, each a button; burning or dark */
+/* (in a ring, as they stand: the first at the top, the rest clockwise, so neighbours are plain) */
+.ln-torches {
+  position: relative;
+  display: block;
+  width: 230px;
+  height: 236px;
+  margin: 0 auto;
+}
+.ln-torch {
+  position: absolute;
+  left: calc(50% - 28px + var(--tx, 0px));
+  top: calc(50% - 39px + var(--ty, 0px));
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 2px;
+  width: 56px;
+  height: 78px;
+  padding: 5px 4px;
+  border-radius: 10px;
+  border: 2px solid var(--border-color);
+  background: var(--surface-card);
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.ln-torch:nth-child(1) {
+  --tx: 0px;
+  --ty: -78px;
+}
+.ln-torch:nth-child(2) {
+  --tx: 82px;
+  --ty: -22px;
+}
+.ln-torch:nth-child(3) {
+  --tx: 50px;
+  --ty: 76px;
+}
+.ln-torch:nth-child(4) {
+  --tx: -50px;
+  --ty: 76px;
+}
+.ln-torch:nth-child(5) {
+  --tx: -82px;
+  --ty: -22px;
+}
+.ln-torch:hover:not(:disabled) {
+  border-color: var(--accent-color);
+}
+.ln-torch:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.ln-torch:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+.ln-torch-flame {
+  width: 20px;
+  height: 28px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: color-mix(in srgb, var(--text-muted) 35%, transparent);
+  transform-origin: 50% 100%;
+}
+.ln-torch-stem {
+  width: 8px;
+  height: 22px;
+  border-radius: 2px 2px 4px 4px;
+  background: var(--ln-brass, #b08d57);
+}
+.ln-torch-n {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.ln-torch.is-lit {
+  border-color: #f59e0b;
+  color: var(--text-main);
+}
+.ln-torch.is-lit .ln-torch-flame {
+  background: radial-gradient(circle at 50% 72%, #fff7d6 0 18%, #fbbf24 42%, #ea580c 78%);
+  box-shadow: 0 0 12px 3px rgb(251 146 60 / 55%);
+  animation: ln-torch-flicker 1.4s ease-in-out infinite alternate;
+}
+@keyframes ln-torch-flicker {
+  from {
+    transform: scale(1, 1);
+  }
+  to {
+    transform: scale(0.92, 1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-torch.is-lit .ln-torch-flame {
+    animation: none;
+  }
+}

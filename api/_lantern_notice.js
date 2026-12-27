@@ -230,13 +230,14 @@ export function eventNotice(kind, out, { spot } = {}) {
     const who = { shield: 'gale', dry: 'damp', search: 'thief', skip: 'rescue' }[kind] || 'gale';
     return [say(`bot_lantern.${who}_already`)];
   }
+  if (r === 'spent') return [say('bot_lantern.torches_spent')];
   if (r === 'searched') return [say('bot_lantern.thief_searched')];
   if (r === 'miss') return [say('bot_lantern.thief_miss', { n: Number(spot) + 1 })];
   const v = {
     xp: out.xp,
     coins: out.coins,
     total: out.coinsTotal,
-    have: out.have,
+    have: out.have ?? out.lit,
     need: out.need,
     n: kind === 'search' ? out.stolen : out.used,
     cost: out.cost,
@@ -247,6 +248,7 @@ export function eventNotice(kind, out, { spot } = {}) {
     {
       shield: r === 'calmed' ? 'n_gale_calmed' : 'n_gale_shield',
       search: 'n_thief_caught',
+      torch: r === 'lit' ? 'n_torches_lit' : 'n_torch',
       dry: r === 'dried' ? 'n_dried' : 'n_dry',
       kindling: 'n_kindling',
       chip:

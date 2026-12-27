@@ -709,6 +709,11 @@
               "disabled": true
             },
             {
+              "name": "🔥 Put the signal torches out now (Stewards)",
+              "value": "event-torches",
+              "disabled": true
+            },
+            {
               "name": "⏹️ End the running event now (Stewards)",
               "value": "event-end",
               "disabled": true
