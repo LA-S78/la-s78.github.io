@@ -123,20 +123,20 @@ api_lantern:
   wlo_only: 'Keep the Lantern Lit, WLO oyunudur: oynamak için WLO üyesi olarak giriş yapın.'
   not_ready: Oyun henüz bu sitede kurulmadı.
   unknown: Bilinmeyen eylem.
-  failed: İşarete ulaşılamadı. Lütfen birazdan tekrar deneyin.
+  failed: Fenere ulaşılamadı. Lütfen birazdan tekrar deneyin.
   test_denied: Test paneli yalnızca test sitesindeki Görevliler içindir.
   steward_tools_off: Oyun test edilirken oyunun Görevli araçları kapatılmıştır (Vercel'de LANTERN_STEWARD_TOOLS).
   theme_denied: Temayı yalnızca Görevliler değiştirebilir.
   push_title: Keep the Lantern Lit
-  push_round: "✨ İşaretten kıvılcımlar yükseliyor! Hemen yakalayın."
+  push_round: "✨ Fenerden kıvılcımlar yükseliyor! Hemen yakalayın."
   push_gale: Fırtına esiyor! Alevi korumaya yardım edin.
   push_thief: Bir yağ hırsızı! Fıçıları aramaya yardım edin.
-  push_caravan: İkmal karavanı! Yağ fıçısı için katkıda bulunun.
-  push_rescue: Ateş söndü! Bir kurtarma karavanı seviyesini geri getirebilir.
+  push_caravan: İkmal kervanı! Yağ fıçısı için katkıda bulunun.
+  push_rescue: Ateş söndü! Bir kurtarma kervanı seviyesini geri getirebilir.
   push_damp: Nemli odun! Kurutulmasına yardım edin.
   push_torches: Sinyal fenerleri sönmüş! Hepsini yakmaya yardım edin.
   push_chest: Mühürlü bir sandık! Kilidini açmaya yardım edin.
-  push_low: "🔥 Ateş neredeyse söndü: yaklaşık {n} dakikalık yağ kaldı. Ateşleyin!"
+  push_low: "🔥 Ateş neredeyse söndü: yaklaşık {n} dakikalık yağ kaldı. Körükleyin!"
   push_drop: Bir çıkartma düştü! Başkası almadan önce siz alın.
   push_bad: Bu cihaz uyarılar için ayarlanamadı.
 api_sheets:
@@ -418,7 +418,7 @@ bot_lantern:
   minutes_other: "{count} dakika"
   hours_one: "{count} saat"
   hours_other: "{count} saat"
-  gale_on: "🌬️ **Fırtına kopuyor!** {need} oyuncu alevi koruyana kadar yağ {have}/{need} kat daha hızlı yanıyor. {when} geçecek."
+  gale_on: "🌬️ **Fırtına kopuyor!** {need} oyuncu alevi koruyana kadar yağ üç kat hızlı yanıyor ({have}/{need}). {when} geçecek."
   gale_btn: Alevi koru ({have}/{need})
   gale_calmed: "🛡️ Fırtına {names} tarafından dindirildi."
   gale_passed: "🌬️ Fırtına dindi: kimse alevi vaktinde korumadı."
@@ -541,7 +541,7 @@ bot_lantern:
   stat_stickers_about: Alınan çıkartmalar ve kıvılcım turlarında yakalanan Parlaklar.
   stat_shiny_about: Alınan veya kıvılcım turlarında yakalanan Parlak çıkartmalar.
   stat_stokes_about: Körüklemeler ve yeniden yakışlar.
-  stat_stolen_about: Başkası 'Al' tuşuna bastıktan sonraki bir dakika içinde alınan çıkartmalar.
+  stat_stolen_about: Aldıktan sonraki bir dakika içinde başka birinin de Al tuşuna bastığı çıkartmalar.
   range_day: Bugün
   range_week: Bu hafta
   range_month: Bu ay
@@ -602,21 +602,21 @@ bot_lantern:
   btn_burn: Yak
   btn_back: Geri
   burn_done: "🔥 Bir **{name}** çıkartmasını **{gained} 🪙** için yaktın. Artık **{coins} 🪙** var."
-  merge_pick: "⚗️ Bir nadirlikteki yedek kopyaları bir üst nadirlikte rastgele bir çıkartmayla birleştir: normal çıkartma için {need} normal kopya, Parlak çıkartma için {shiny} 🌟 Parlak kopya. Her türden son kopya saklanır; yadigârlar birleştirilemez."
+  merge_pick: "⚗️ **Yedek kopyaları birleştir**: aynı nadirlikteki kopyalar, bir üst nadirlikte rastgele bir çıkartmaya dönüşür. Normal çıkartma için {need} normal kopya, Parlak çıkartma için {shiny} 🌟 Parlak kopya. Her türden son kopya saklanır; yadigârlar birleştirilemez."
   merge_placeholder: Birleştirmek için yedek kopya seç
   merge_opt: "{need} adet {rarity} yedeği birleştir"
   merge_opt_shiny: "{need} adet Parlak {rarity} yedeği birleştir"
   merge_opt_desc: Rastgele bir {up} için · {have} yedek var
   merge_opt_desc_shiny: Rastgele bir Parlak {up} için · {have} yedek var
   merge_confirm: |-
-    ⚗️ Bu {need} adet **{rarity}** yedeğini rastgele bir **{up}** ile birleştirmek ister misin? Sonsuza dek yok olacaklar.
+    ⚗️ Bu {need} adet **{rarity}** yedeğini birleştirip rastgele bir **{up}** çıkartma almak ister misin? Sonsuza dek yok olacaklar.
     {list}
-  merge_confirm_shiny: "🌟 Bu {need} adet Parlak **{rarity}** yedeğini rastgele bir Parlak **{up}** ile birleştirmek ister misin? Sonsuza dek yok olacaklar.\n{list}"
+  merge_confirm_shiny: "🌟 Bu {need} adet Parlak **{rarity}** yedeğini birleştirip rastgele bir Parlak **{up}** çıkartma almak ister misin? Sonsuza dek yok olacaklar.\n{list}"
   btn_merge: Birleştir
-  merge_done: "⚗️ {need} adet {rarity} yedeğini **{sticker}** ({up}) ile birleştirdin, albümüne eklendi! +{xp} XP"
-  merge_done_dupe: "⚗️ {need} adet {rarity} yedeğini **{sticker}** ({up}) ile birleştirdin, bu bir kopya. +{xp} XP"
-  merge_done_shiny: "🌟 {need} adet Parlak {rarity} yedeğini Parlak **{sticker}** ({up}) ile birleştirdin, albümüne eklendi! +{xp} XP"
-  merge_done_shiny_dupe: "🌟 {need} adet Parlak {rarity} yedeğini Parlak **{sticker}** ({up}) ile birleştirdin, bu zaten sende vardı. +{xp} XP"
+  merge_done: "⚗️ {need} adet {rarity} yedeğini birleştirdin ve **{sticker}** ({up}) aldın, albümünde yeni! +{xp} XP"
+  merge_done_dupe: "⚗️ {need} adet {rarity} yedeğini birleştirdin ve **{sticker}** ({up}) aldın, bu bir kopya. +{xp} XP"
+  merge_done_shiny: "🌟 {need} adet Parlak {rarity} yedeğini birleştirdin ve Parlak **{sticker}** ({up}) aldın, albümünde yeni! +{xp} XP"
+  merge_done_shiny_dupe: "🌟 {need} adet Parlak {rarity} yedeğini birleştirdin ve Parlak **{sticker}** ({up}) aldın, bu zaten sende vardı. +{xp} XP"
   merge_gone: 'O yedek kopyalar artık yok: hiçbir şey birleştirilmedi.'
   announce_burning: "🔥 **{name}** bir yedek **{sticker}** yakıyor…"
   announce_burning_more: "-# şimdiye kadar {count} yedek çıkartma, {coins} 🪙"
@@ -625,8 +625,8 @@ bot_lantern:
   announce_more: ve {count} daha
   announce_merging: "⚗️ **{name}** {need} adet {rarity} yedek çıkartmayı birleştiriyor…"
   announce_merging_shiny: "🌟 **{name}** {need} adet Parlak {rarity} yedek çıkartmayı birleştiriyor…"
-  announce_merged: "⚗️ **{name}** {need} adet {rarity} yedek çıkartmayı ({list}) **{sticker}** ({up}) ile birleştirdi."
-  announce_merged_shiny: "🌟 **{name}** {need} adet Parlak {rarity} yedek çıkartmayı ({list}) Parlak **{sticker}** ({up}) ile birleştirdi."
+  announce_merged: "⚗️ **{name}** {need} adet {rarity} yedek çıkartmayı ({list}) birleştirdi ve **{sticker}** ({up}) aldı."
+  announce_merged_shiny: "🌟 **{name}** {need} adet Parlak {rarity} yedek çıkartmayı ({list}) birleştirdi ve Parlak **{sticker}** ({up}) aldı."
   hearth_bellows: Körük
   hearth_reserve: Yağ Rezervi
   hearth_lucky: Şanslı Közler
@@ -660,11 +660,11 @@ bot_lantern:
   shop_bought: "{emoji} **{name}** yandı: {when} tarihine kadar XP ×{mult}. {coins} 🪙 kaldı."
   shop_active: Güçlendiricin hala yanıyor ({when} tarihine kadar XP ×{mult}). Bittiğinde tekrar al.
   shop_poor_buy: "{name} **{cost} 🪙** tutar, sende **{coins} 🪙** var."
-  title_ash_sifter: Kül Eleği
+  title_ash_sifter: Kül Eleyici
   title_incendiary: Kışkırtıcı
-  title_pyromaniac: Pyromani
+  title_pyromaniac: Piroman
   title_master_of_hearth: Ocağın Efendisi
-  title_pyre_keeper: Pyre-Muhafızı
+  title_pyre_keeper: Odun Ateşi Muhafızı
   title_sovereign_eternal_fire: Ebedi Ateşin Hükümdarı
   title_fire_breather: Ateş Nefesli
   title_arsonist: Kundakçı
@@ -674,7 +674,7 @@ bot_lantern:
   title_paragon_flames: Bin Alevin Örneği
   title_kindle_kin: Tutuşturucu Akraba
   title_stoker: Körükleyici
-  title_firebug: Ateş Böceği
+  title_firebug: Ateş Tutkunu
   title_child_of_flame: Ateşin Çocuğu
   title_living_ember: Canlı Köz
   title_spark_born: Kıvılcım Doğumlu

@@ -10,7 +10,8 @@
 #   - Every line is checked on its own: it must keep its {placeholders}. Good lines are saved
 #     even if others in the same reply are bad; bad ones are asked for once more, then left for
 #     the next push (the line keeps its current text, or shows in English if it has none).
-#     Russian and Ukrainian may add a `_few` form (2–4) beside each `_one`/`_other` pair.
+#     Russian and Ukrainian add a `_few` form (2–4) beside each `_one`/`_other` pair; a
+#     missing one is asked for like a bad line.
 #   - _scripts/translation_state.json remembers a fingerprint of each English line ("lines")
 #     and what each language still waits for ("pending").
 #   - Text goes to Gemini and back as JSON (no YAML quoting pitfalls, e.g. French "Statut : …").
@@ -252,13 +253,24 @@ def translate_language(lang, waiting, english, current)
           problems[id] = problem
           next
         end
-        problems.delete(id)
+        reworded = current[section][key] != text
         current[section][key] = text
+        if (few = few_key(key, english[section], lang))
+          form = reply["#{section}.#{few}"]
+          if line_problem(text, form)
+            # Asked for again, then on the next push. Until then the page uses `_other`,
+            # never the form of an older wording
+            current[section].delete(few) if reworded
+            unless current[section][few]
+              problems[id] = "needs its form for 2-4 too, as the key #{section}.#{few}"
+              next
+            end
+          else
+            current[section][few] = form
+          end
+        end
+        problems.delete(id)
         left[section].delete(key)
-        next unless (few = few_key(key, english[section], lang))
-        form = reply["#{section}.#{few}"]
-        # Without a good new `_few`, the page uses `_other`, never an outdated form
-        line_problem(text, form) ? current[section].delete(few) : current[section][few] = form
       end
     end
     break if failed || asked_again || problems.empty?
@@ -344,7 +356,7 @@ end
 current = LANGS.to_h { |lang| [lang, english.keys.to_h { |s| [s, flat(files[lang][file_of[s]][s])] }] }
 
 # What each language needs: lines whose English changed, whose translation is missing or lost a
-# {placeholder}, or that were left waiting last time. A new line that already has a good
+# {placeholder} or its `_few` form, or that were left waiting last time. A new line that already has a good
 # translation (written by hand) is kept.
 now = english.transform_values { |lines| lines.transform_values { |text| fingerprint(text)[0, 8] } }
 changed = now.to_h do |section, lines|
@@ -356,7 +368,10 @@ waiting = LANGS.to_h do |lang|
     old = per_section["#{file_of[section]}/#{lang}/#{section}"]
     redo_all = old && old != fingerprint(sources[file_of[section]][section])
     keys = redo_all ? lines.keys : changed[section] | (pending["#{lang}/#{section}"] || [])
-    keys |= lines.keys.select { |key| line_problem(lines[key], current[lang][section][key]) }
+    keys |= lines.keys.select do |key|
+      few = few_key(key, lines, lang)
+      line_problem(lines[key], current[lang][section][key]) || (few && !current[lang][section][few])
+    end
     [section, with_plurals(lines.keys & keys, lines)]
   end
   [lang, sections.reject { |_, keys| keys.empty? }]

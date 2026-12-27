@@ -403,7 +403,7 @@ bot_lantern:
   status_out_now: 'Spenta: chiunque può riaccenderla'
   state_roaring: Fiamma ardente
   state_steady: Fiamma costante
-  state_smoldering: Braci ardenti
+  state_smoldering: Braci fumanti
   state_cold: Cenere fredda
   cold_at: Si spegne {when}
   cold_since: Si è spenta {when}. La prossima alimentazione la riaccenderà.
@@ -423,12 +423,12 @@ bot_lantern:
   gale_calmed: "🛡️ Il vento è stato bloccato da {names}."
   gale_passed: "🌬️ Il vento è cessato: nessuno ha protetto la fiamma in tempo."
   gale_already: "🛡️ Stai già proteggendo la fiamma: altri devono unirsi a te."
-  thief_on: "🦝 **Un ladro d'olio!** Ruba il {n}% dell'olio al minuto, nascondendosi dietro uno dei barili. Ogni giocatore può cercarne uno. Fugge {when}."
+  thief_on: "🦝 **Un ladro d'olio!** Ruba il {n}% dell'olio al minuto, nascondendosi dietro uno dei barili. Ogni giocatore può perquisirne uno. Fugge {when}."
   thief_caught: "🦝 **{name}** ha catturato il ladro d'olio: il {n}% dell'olio è tornato."
   thief_escaped: "🦝 Il ladro d'olio è scappato con il bottino."
   thief_miss: "🛢️ Non è dietro il barile {n}. Altri possono provare con il resto."
-  thief_already: "🛢️ Hai già cercato un barile: altri devono trovare il ladro."
-  thief_searched: "🛢️ Qualcuno ha già cercato quel barile. Provane un altro."
+  thief_already: "🛢️ Hai già perquisito un barile: altri devono trovare il ladro."
+  thief_searched: "🛢️ Qualcuno ha già perquisito quel barile. Provane un altro."
   event_over: 'È finito: non c''è nulla da fare ora.'
   torches_on: "🏮 **Le lanterne di segnalazione sono spente!** {row}\nSono appese in cerchio: premerne una accende anche quella di fianco (1 e 5 sono vicine). Accendile tutte e cinque per +{oil}% olio: si può fare in {moves} pressioni. Una pressione a testa (una seconda una volta che {again} giocatori hanno premuto). Il tempo scade {when}."
   torches_on_trial: "🏮 **Le lanterne di segnalazione sono spente!** {row}\nSono appese in cerchio: premerne una accende anche quella di fianco (1 e 5 sono vicine). Accendile tutte e cinque: si può fare in {moves} pressioni. Una pressione a testa (una seconda una volta che {again} giocatori hanno premuto). Il tempo scade {when}.\n-# Una prova del Custode: niente ricompense."
@@ -458,14 +458,14 @@ bot_lantern:
   caravan_on2: "🐪 **Una carovana di rifornimenti!** Vende un barile d'olio (+{oil}%) per 🪙 {need}, pagato insieme ({have}/{need} finora). Parte {when}; se non pagato entro allora, le monete di tutti tornano indietro. Non serve? {skipNeed} giocatori possono allontanarla ({skip}/{skipNeed})."
   rescue_on: "🐪 **Una carovana di soccorso!** Il fuoco si è spento al livello {level}. Il suo barile (+{oil}%) riporta il fuoco a quel livello per 🪙 {need}, pagato insieme ({have}/{need} finora). Parte {when}; se non pagato, il livello viene perso e le monete di tutti tornano indietro. Preferisci ricominciare? {skipNeed} giocatori possono allontanarla ({skip}/{skipNeed})."
   rescue_skip_btn: Allontana ({have}/{need})
-  rescue_bought: "🐪 Il barile della carovana di soccorso è entrato: il fuoco è tornato al livello {level}, pagato da {names}. Se si spegne di nuovo prima di salire di livello, il prossimo soccorso costerà di più."
+  rescue_bought: "🐪 Il barile della carovana di soccorso è stato versato nel fuoco: il fuoco è tornato al livello {level}, pagato da {names}. Se si spegne di nuovo prima di salire di livello, il prossimo soccorso costerà di più."
   rescue_left: "🐪 La carovana di soccorso è partita senza essere pagata: il livello del fuoco è perso e le monete sono tornate."
   rescue_sent: "🐪 La carovana di soccorso è stata allontanata: il livello del fuoco è perso e le monete sono tornate."
   caravan_sent: "🐪 La carovana è stata allontanata: le monete sono tornate."
   rescue_already: Hai già chiesto di allontanarla.
   chip_poor: "🪙 Non hai monete da contribuire."
   caravan_btn: Contribuisci con {n} ({have}/{need})
-  caravan_bought: "🐪 Il barile della carovana è entrato (+{oil}%), pagato da {names}."
+  caravan_bought: "🐪 Il barile della carovana è stato versato nel fuoco (+{oil}%), pagato da {names}."
   caravan_left_xp: "🐪 La carovana è partita senza essere pagata: le monete sono tornate, così come l'XP per il contributo."
   caravan_left_none: "🐪 La carovana è andata oltre: nessuno ha comprato il barile."
   damp_on: "🌧️ **Legna umida!** Un'alimentazione aggiunge metà dell'olio finché {need} giocatori non asciugano la legna ({have}/{need}), o qualcuno compra legna secca per 🪙 {cost}. Si asciuga da sola {when}."
@@ -662,7 +662,7 @@ bot_lantern:
   shop_poor_buy: "{name} costa **{cost} 🪙**, e tu hai **{coins} 🪙**."
   title_ash_sifter: Setacciatore di ceneri
   title_incendiary: Incendiario
-  title_pyromaniac: Piromane
+  title_pyromaniac: Maniaco del fuoco
   title_master_of_hearth: Maestro del Focolare
   title_pyre_keeper: Custode della Pira
   title_sovereign_eternal_fire: Sovrano del Fuoco Eterno
@@ -671,7 +671,7 @@ bot_lantern:
   title_ember_collector: Collezionista di braci
   title_apex_inferno: Apice dell'Inferno
   title_curator_cinders: Curatore delle ceneri
-  title_paragon_flames: Paragon delle mille fiamme
+  title_paragon_flames: Campione delle mille fiamme
   title_kindle_kin: Affiliato alla vampa
   title_stoker: Alimentatore
   title_firebug: Amante del fuoco
@@ -791,7 +791,7 @@ bot_lantern:
   shop_ach_shiny_bought: "🌟 **{name}** è Brillante ora, negli Obiettivi del tuo album. 🪙 {coins} rimanenti."
   shop_look_bought_now: "{emoji} **{name}** è tuo ed è in mostra ora. 🪙 {coins} rimanenti."
   shop_style_placeholder: Scegli una fiamma, cornice o copertina…
-  round_you_none: "✨ Le scintille si sono placate. Non ne hai catturata una questa volta."
+  round_you_none: "✨ Le scintille si sono placate. Questa volta non ne hai catturata nessuna."
   round_you_shiny: "🌟 Hai trovato un adesivo brillante tra le braci: **{sticker}** ({rarity}, +{xp} XP)!"
   round_you_sticker: "🎁 Hai trovato un adesivo mentre le scintille morivano: **{sticker}** ({rarity}), nuovo nel tuo album! +{xp} XP"
   round_you_sticker_dupe: "🎁 Hai trovato un adesivo mentre le scintille morivano: **{sticker}** ({rarity}), un duplicato. +{xp} XP"
