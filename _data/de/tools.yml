@@ -197,7 +197,7 @@ caravan:
   add_players: Füge unten Spieler hinzu.
   no_players: Noch keine Spieler.
   flexible: flexibel
-  pick: "✓ Ausgewählt"
+  pick: "✓ Auswählen"
   back_to_available: Zurück zu „Verfügbar“
   name: Name
   from: Von (Game Time)
@@ -1678,7 +1678,7 @@ user_dashboard:
   fx_still: Unbewegt
   fx_bubbles: Blasen
   fx_heartbeat: Herzschlag
-  fx_settle: Setzt sich
+  fx_settle: Beruhigt sich
   fx_filament: Glühfaden der Laterne
   fx_arc: Lichtbogen
   fx_waves: Wellen
