@@ -64,7 +64,9 @@ STATES = ('smoldering', 'steady', 'roaring')
 # as painted). Each colour: its hue and strength (as in api/_lantern_flames.js), and where it
 # needs them: `vpow`, `vmul` a darker sky (a pale colour washes the clouds out; gold's stars are
 # gold on gold), `smin` at least this much colour in it, `edge` how much colour black's edge has
-# at the least (white's is silver: with the others' 0.62 it came out blue), `wheel` the rainbow
+# at the least (white's is silver: with the others' 0.62 it came out blue), `lit` how much colour
+# its light on metal, coals and stone keeps (white's rim came out blue: owner, "a bit blue-ish in
+# places, mainly on the metal rim"), `wheel` the rainbow
 # (red at the fire's foot to violet at its tip).
 OVER = {
     'gold': dict(hue=38, sat=1, vpow=1.25),
@@ -77,7 +79,7 @@ OVER = {
     'copper': dict(hue=14, sat=1),
     'ice': dict(hue=192, sat=0.45, vpow=1.5, vmul=0.95, smin=0.3, edge=0.3),
     'rainbow': dict(hue=290, sat=0.85, wheel=True),
-    'white': dict(hue=215, sat=0.12, vpow=1.8, vmul=0.95, smin=0.1, edge=0.0),
+    'white': dict(hue=215, sat=0.12, vpow=1.8, vmul=0.95, smin=0.06, edge=0.0, lit=0.1),
 }
 THEMES = {'classic': '', 'christmas': 'christmas/', 'newyear': 'newyear/'}
 NAME = next((a for a in sys.argv[1:] if a in THEMES), 'classic')
@@ -140,12 +142,14 @@ _off = ((_h0 - _mid + 0.5) % 1) - 0.5
 
 def colour(c=''):
     """Set the sky and its accents for Starfire over a colour ('' : the sky as painted)."""
-    global SKY, FOOT_H, FOOT_S, RIM_C, GLOW_C, HEART_C, EDGE_PULL, EDGE_SAT
+    global SKY, FOOT_H, FOOT_S, RIM_C, GLOW_C, HEART_C, EDGE_PULL, EDGE_SAT, LIT_SAT
     o = OVER.get(c, {})
     wheel = bool(o.get('wheel'))
     # the edge of black: how far its hue is drawn to the sky's foot below it (the rainbow's keeps
     # the hue of where it is), and the least colour it has
     EDGE_PULL, EDGE_SAT = (0.0 if wheel else 0.6), o.get('edge', 0.62)
+    # how much of the gold light's own strength of colour what the fire lights keeps (white: little)
+    LIT_SAT = o.get('lit', 1.0)
     RIM_C, GLOW_C, HEART_C = np.array([0.45, 0.5, 1.0]), np.array([0.35, 0.3, 0.95]), np.array([0.86, 0.88, 1.0])
     if not o:
         SKY = SKY0
@@ -476,7 +480,7 @@ def frame(st, n, black):
     out = g.copy()
     out[..., 3] = np.maximum(g[..., 3], up)
     # Below the rim (coals, the light on metal and stone): the gold turned to the sky's foot
-    low = rgb(FOOT_H[None, :] + (h_ - 0.08) * 0.25, np.clip(np.maximum(s_ * 0.8, FOOT_S[None, :]), 0, 1), np.clip(v * 0.95, 0, 1))
+    low = rgb(FOOT_H[None, :] + (h_ - 0.08) * 0.25, np.clip(np.maximum(s_ * 0.8 * LIT_SAT, FOOT_S[None, :]), 0, 1), np.clip(v * 0.95, 0, 1))
     part = (up / np.maximum(k, 1e-3))[..., None]
     out[..., :3] = g[..., :3] * (1 - k[..., None]) + (low * (1 - part) + body * part) * k[..., None]
     # The bowl's openings: the sky's foot, darker (owner: "deeper night"), the coals' own shapes
@@ -502,7 +506,7 @@ def frame(st, n, black):
     have = np.clip(ws / ws.max() * 4, 0, 1)[None, :]
     swing = ((1 + 0.45 * np.sin(2 * np.pi * (t + _fn * 3)) + 0.2 * np.sin(2 * np.pi * (2 * t + _fn * 5 + 0.3))) * (0.6 + 0.8 * cv / max(1e-3, cv.max())))[None, :]
     fl = np.clip(FLOORK * have * 0.9 * REACH[st] * (0.45 if black else 1), 0, 1)[..., None]
-    tint = rgb(ch[None, :], np.clip(np.maximum(s_ * 0.5, cs[None, :] * 1.15), 0, 1), np.clip(FLOORV * 0.95 * swing, 0, 1))
+    tint = rgb(ch[None, :], np.clip(np.maximum(s_ * 0.5 * LIT_SAT, cs[None, :] * 1.15), 0, 1), np.clip(FLOORV * 0.95 * swing, 0, 1))
     out[..., :3] = out[..., :3] * (1 - fl) + tint * fl
     # Where the loose pieces' window replaces the frame's own: the sky, as much as that window
     # says, over what is left under it (a gold frame's smoke; the low fire: the unlit brazier)
