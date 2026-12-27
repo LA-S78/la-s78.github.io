@@ -1,5 +1,5 @@
 # Translated automatically from _data/en/server.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
   appearance_save_failed: Tu aspecto no pudo guardarse en tu cuenta en este momento. Inténtalo de nuevo en un minuto.
@@ -548,6 +548,10 @@ bot_lantern:
   range_all: De todos los tiempos
   stats_empty: Nadie aún.
   stats_footer: Los días, semanas (desde el lunes) y meses siguen UTC.
+  week_title: "🏆 La semana pasada junto al fuego"
+  week_more: y {n} más empatados
+  week_total: La alianza avivó el fuego {stokes} veces y encontró {stickers} pegatinas.
+  week_new: Ha comenzado una nueva semana. ¡Buena suerte!
   post_recent: 'El juego acaba de ser publicado: {link}'
   posted_here: El mensaje del juego está en este canal ahora. Cualquier otro más antiguo fue eliminado.
   wipe_denied: Solo los Administradores pueden borrar el juego.
