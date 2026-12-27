@@ -136,6 +136,7 @@ api_lantern:
   push_damp: Nemli odun! Kurutulmasına yardım edin.
   push_torches: Sinyal fenerleri sönmüş! Hepsini yakmaya yardım edin.
   push_chest: Mühürlü bir sandık! Kilidini açmaya yardım edin.
+  push_star: Kayan bir yıldız! Sönmeden önce dileğinizi tutun.
   push_low: "🔥 Ateş neredeyse söndü: yaklaşık {n} dakikalık yağ kaldı. Körükleyin!"
   push_drop: Bir çıkartma düştü! Başkası almadan önce siz alın.
   push_bad: Bu cihaz uyarılar için ayarlanamadı.
@@ -475,6 +476,11 @@ bot_lantern:
   damp_kindled: "🔥 **{name}** kuru çıra aldı: odun kuru."
   damp_passed: "🌧️ Odun sonunda kendiliğinden kurudu."
   damp_already: "🪵 Zaten odunu kurutuyorsun: başkalarının katılması gerek."
+  star_on: "🌠 **Kayan bir yıldız!** Herkesin bir dilek hakkı var ve her dilek küçük bir şey getiriyor. {when} kaybolacak. Yapılan dilekler: {have}."
+  star_btn: Dilek tut
+  star_faded: "🌠 Kayan yıldız kayboldu. Yapılan dilekler: {have}."
+  star_missed: "🌠 Kayan yıldız kimse dilek tutmadan kayboldu."
+  star_already: "🌠 Bu yıldızda zaten dilek tuttun."
   event_poor: "🪙 Bu {cost} jeton tutar, sende ise {coins} var."
   shiny_word: ", Parlak"
   too_late: 'Çok geç: **{name}** {when} aldı.'
@@ -840,6 +846,9 @@ bot_lantern:
   n_dry: "🪵 Odunu kurutmaya yardım ediyorsun ({have}/{need}) · +{xp} XP · 🪙 +{coins}"
   n_dried: "🪵 Odunu kurutmaya yardım ediyorsun: kurudu! · +{xp} XP · 🪙 +{coins}"
   n_kindling: "🔥 Kuru çıra alındı (🪙 {cost}): odun kuru! · +{xp} XP · 🪙 {total} kaldı"
+  n_wish_coins: "🌠 Dileğin gerçek oldu: 🪙 +{coins} · +{xp} XP"
+  n_wish_xp: "🌠 Dileğin gerçek oldu: +{xp} XP"
+  n_wish_sticker: "🌠 Dileğin gerçek oldu: bir çıkartma! · +{xp} XP"
   n_chip: "🪙 {n} katkıda bulundun ({have}/{need}) · +{xp} XP · 🪙 {total} kaldı"
   n_caravan_bought: "🐪 {n} katkıda bulundun: varil ödendi, yağ {fuel}%! · +{xp} XP · 🪙 {total} kaldı"
   n_caravan_relit2: "🐪 {n} katkıda bulundun: varil ödendi, fener {fuel}% değerinde yeniden yandı! · +{xp} XP · 🪙 {total} kaldı"
@@ -1078,6 +1087,7 @@ bot_commands:
   lantern_event_thief: "🦝 Şimdi bir yağ hırsızı gönder (Görevliler)"
   lantern_event_caravan: "🐪 Şimdi bir erzak kervanı getir (Görevliler)"
   lantern_event_damp: "🌧️ Odunları şimdi nemlendir (Görevliler)"
+  lantern_event_star: "🌠 Şimdi bir kayan yıldız gönder (Görevliler)"
   lantern_event_torches: "🏮 Sinyal fenerleri şimdi: deneme, ödülsüz (Görevliler)"
   lantern_event_chest: "🔐 Mühürlü sandık şimdi: deneme, ödülsüz (Görevliler)"
   lantern_event_end: "⏹️ Süren etkinliği şimdi bitir (Görevliler)"

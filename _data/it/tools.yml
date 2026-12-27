@@ -2651,10 +2651,18 @@ lantern:
   damp_dried: La legna è stata asciugata da {names}.
   damp_kindled: "{name} ha comprato legna secca: la legna è asciutta."
   damp_passed: La legna si è asciugata da sola alla fine.
+  star_title: Una stella cadente!
+  star_text: 'Ognuno può esprimere un desiderio, e ogni desiderio porta un piccolo dono. Svanisce {when}. Desideri espressi: {have}.'
+  star_mine: 'Hai espresso il tuo desiderio. Svanisce {when}. Desideri espressi: {have}.'
+  star_btn: Esprimi un desiderio
+  star_faded: 'La stella cadente è svanita. Desideri espressi: {have}.'
+  star_missed: La stella cadente è svanita prima che qualcuno esprimesse un desiderio.
+  feed_wish: "{name} ha espresso un desiderio"
   event_gift: "🎁 {name} ha trovato un adesivo: {sticker} ({rarity})."
   event_gift_mine: "🎁 Hai trovato un adesivo: {sticker} ({rarity})."
   test_caravan: Una carovana ora
   test_damp: Legna umida ora
+  test_star: Stella cadente ora
   test_torches: Lanterne di segnalazione ora
   test_chest: Scrigno sigillato ora
   test_wipe: Azzera il gioco di test

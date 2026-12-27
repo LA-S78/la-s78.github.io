@@ -2651,10 +2651,18 @@ lantern:
   damp_dried: La madera fue secada por {names}.
   damp_kindled: "{name} compró leña seca: la madera está seca."
   damp_passed: La madera se secó sola al final.
+  star_title: "¡Una estrella fugaz!"
+  star_text: 'Todos pueden pedir un deseo, y cada deseo trae algo pequeño. Se desvanece {when}. Deseos realizados: {have}.'
+  star_mine: 'Has pedido tu deseo. Se desvanece {when}. Deseos realizados: {have}.'
+  star_btn: Pedir un deseo
+  star_faded: 'La estrella fugaz se ha desvanecido. Deseos realizados: {have}.'
+  star_missed: La estrella fugaz se desvaneció antes de que alguien pudiera pedir un deseo.
+  feed_wish: "{name} pidió un deseo"
   event_gift: "🎁 {name} encontró una pegatina: {sticker} ({rarity})."
   event_gift_mine: "🎁 Encontraste una pegatina: {sticker} ({rarity})."
   test_caravan: Una caravana ahora
   test_damp: Madera húmeda ahora
+  test_star: Estrella fugaz ahora
   test_torches: Linternas de señal ahora
   test_chest: Cofre sellado ahora
   test_wipe: Limpiar el juego de prueba
