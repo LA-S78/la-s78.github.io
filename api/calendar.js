@@ -13,7 +13,7 @@ import { getRoleColors } from './_role_colors.js';
 import { describeRewardPeriod, getRewardPeriod } from './_reward_period.js';
 import { checkReminders } from './_reminders.js';
 import { projectEvents, visibleEvents } from './_calendar_events.js';
-import { kwBattleFields, kwBattleSettings } from './_kw_battle.js';
+import { kwBattleFields, kwBattleSettings, kwBattleStarts } from './_kw_battle.js';
 import { optinAllowed, optinFor } from './_event_optins.js';
 import { checkAscension, latestRace } from './_ascension.js';
 import { checkStatsSnapshot } from './_stats.js';
@@ -184,6 +184,11 @@ async function handler(req, res) {
 
   const now = new Date();
   const currentStatus = getCycleState(now, calConfig);
+  // On the Sunday after a battle, the week's own is past: the next one on the calendar (ms, or
+  // null when none is planned), for "Next KW battle" in the hero card
+  if (currentStatus.isKW && currentStatus.dayOfWeekNumber === 7) {
+    currentStatus.nextKwBattleAt = kwBattleStarts(now.getTime(), calConfig)[0] ?? null;
+  }
   // This week's reward period (api/_reward_period.js): the hero card shows it
   const rewardPeriod = getRewardPeriod(now.getTime(), calConfig);
   currentStatus.rewards = describeRewardPeriod(rewardPeriod, rewardsState);
