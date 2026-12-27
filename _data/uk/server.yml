@@ -1,5 +1,5 @@
 # Translated automatically from _data/en/server.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
   appearance_save_failed: Ваш вигляд не вдалося зберегти в обліковому записі прямо зараз. Спробуйте ще раз через хвилину.
@@ -156,8 +156,8 @@ api_sheets:
   too_large: Ця таблиця занадто велика для зчитування (понад 2 МБ).
   empty: Ця таблиця (або діапазон) порожня.
   no_such_table_one: У цьому Документі {count} таблиця; таблиці {table} не існує.
-  no_such_table_few: У цьому Документі {count} таблиці; таблиці {table} не існує.
   no_such_table_other: У цьому Документі {count} таблиць; таблиці {table} не існує.
+  no_such_table_few: У цьому Документі {count} таблиці; таблиці {table} не існує.
   no_table: У цьому Документі немає жодної таблиці.
   list_range: 'Виберіть клітинки знову: до 26 стовпців, починаючи з рядка заголовків.'
   list_name_needed: Виберіть стовпець, у якому містяться імена гравців.
@@ -416,11 +416,11 @@ bot_lantern:
   rarity_epic: Епічна
   rarity_relic: Реліквія
   minutes_one: "{count} хвилина"
-  minutes_few: "{count} хвилини"
   minutes_other: "{count} хвилин"
+  minutes_few: "{count} хвилини"
   hours_one: "{count} година"
-  hours_few: "{count} години"
   hours_other: "{count} годин"
+  hours_few: "{count} години"
   gale_on: "🌬️ **Бушує буря!** Олія витрачається втричі швидше, поки {need} гравців не захистять вогонь ({have}/{need}). Буря мине {when}."
   gale_btn: Захистити вогонь ({have}/{need})
   gale_calmed: "🛡️ Буря вщухла завдяки {names}."
@@ -551,6 +551,10 @@ bot_lantern:
   range_all: Весь час
   stats_empty: Поки нікого.
   stats_footer: Дні, тижні (з понеділка) та місяці відповідають UTC.
+  week_title: "🏆 Минулий тиждень біля вогню"
+  week_more: та ще {n} з однаковим результатом
+  week_total: Альянс підкинув вогонь {stokes} разів і знайшов {stickers} наклейок.
+  week_new: Почався новий тиждень. Хай щастить!
   post_recent: 'Гру щойно було опубліковано: {link}'
   posted_here: Повідомлення гри тепер у цьому каналі. Старе було видалено.
   wipe_denied: Тільки Стюарди можуть скинути гру.

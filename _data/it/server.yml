@@ -1,5 +1,5 @@
 # Translated automatically from _data/en/server.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
   appearance_save_failed: Il tuo aspetto non può essere salvato sul tuo account in questo momento. Riprova tra un minuto.
@@ -548,6 +548,10 @@ bot_lantern:
   range_all: Dall'inizio
   stats_empty: Ancora nessuno.
   stats_footer: Giorni, settimane (da lunedì) e mesi seguono l'UTC.
+  week_title: "🏆 La scorsa settimana al fuoco"
+  week_more: e altri {n} a pari merito
+  week_total: L'alleanza ha alimentato il fuoco {stokes} volte e ha trovato {stickers} adesivi.
+  week_new: È iniziata una nuova settimana. Buona fortuna!
   post_recent: 'Il gioco è appena stato pubblicato: {link}'
   posted_here: Il messaggio del gioco è in questo canale ora. Quello precedente è stato rimosso.
   wipe_denied: Solo i Custodi possono azzerare il gioco.
