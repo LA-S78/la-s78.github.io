@@ -2526,6 +2526,9 @@ lantern:
   shape_roaring: Ruggente
   shape_steady: Costante
   shape_low: Bassa
+  shape_live: Le mie alimentazioni reali
+  shape_here: Solo sullo schermo.
+  shape_live_on: Tutti lo vedranno dalla tua prossima alimentazione.
   shape_loading: Caricamento immagine…
   shape_bad: L'immagine non è stata caricata, quindi non è cambiato nulla.
   test_title: Pannello test

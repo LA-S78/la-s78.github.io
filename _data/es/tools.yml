@@ -2526,6 +2526,9 @@ lantern:
   shape_roaring: Rugiente
   shape_steady: Constante
   shape_low: Baja
+  shape_live: Mis avivados reales
+  shape_here: Solo en tu pantalla.
+  shape_live_on: Todos lo verán a partir de tu próximo avivado.
   shape_loading: Cargando la imagen…
   shape_bad: Esa imagen no se cargó, por lo que no ha cambiado nada.
   test_title: Panel de prueba
