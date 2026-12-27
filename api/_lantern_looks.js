@@ -14,7 +14,7 @@
 import { store } from './_map_session.js';
 import { lanternPrefix } from './_lantern.js';
 import { BUY_COSMETIC } from './_lantern_shop.js';
-import { flameList, flameOf } from './_lantern_flames.js';
+import { STAR_MATCHED, flameList, flameOf } from './_lantern_flames.js';
 
 /** What's for coins, by kind. */
 export const LOOKS = {
@@ -40,6 +40,8 @@ export const DARK_LOOKS = [
   'ice-black',
   'rainbow-black',
   'starfire-black',
+  // (Starfire in a colour, under black: each has its own, white's too)
+  ...STAR_MATCHED.map((c) => `${c}-starfire-black`),
 ];
 // The frames and covers come in each colour, in black (over white: a silver edge) and in
 // black over every colour but white (owner, 2026-12-22; gold's 2026-12-23)
