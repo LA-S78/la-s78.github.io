@@ -887,8 +887,8 @@ event_presets:
   capitol_capture_title: Conquista del Campidoglio
   rewards_open_title: Aprono le ricompense
   rewards_close_title: Chiudono le ricompense
-  cheese_trap_title: Trappola Cheese
-  cheese_trap_desc: Aiuta a respingere il Ladro di Cheese
+  cheese_trap_title: Trappola di Formaggio
+  cheese_trap_desc: Aiuta a respingere il Ladro di Formaggio
 alliance_planner:
   roster: 'Membri NAP:'
   roster_loading: "-- alleanze"
