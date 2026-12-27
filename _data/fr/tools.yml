@@ -1,5 +1,5 @@
 # Translated automatically from _data/en/tools.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
   move_up: Déplacer vers le haut
@@ -2418,6 +2418,23 @@ lantern:
   tab_trader: Marchand
   tab_style: Style
   tab_fire: Feu
+  tab_ranking: Classement
+  board_title: Classements
+  board_stat_label: Critère de classement
+  board_range_label: Période
+  board_stolen: Volés
+  board_day: Aujourd'hui
+  board_week: Semaine
+  board_month: Mois
+  board_all: Depuis toujours
+  board_you: Vous
+  board_empty: Personne pour l'instant.
+  board_failed: Le classement n'a pas pu être chargé. Appuyez sur Classement pour réessayer.
+  board_about_stickers: Autocollants réclamés, et Brillants attrapés lors des rounds d'étincelles.
+  board_about_shiny: Autocollants Brillants réclamés ou attrapés lors des rounds d'étincelles.
+  board_about_stokes: Alimentations et rallumages.
+  board_about_stolen: Autocollants réclamés alors que quelqu'un d'autre a appuyé sur Réclamer dans la minute qui suit.
+  board_utc: Les jours, semaines (à partir du lundi) et mois suivent l'UTC.
   page_rarity: Page {n} · {rarities}
   guests_title: "[{tag}] Autocollants invités"
   guests_count: "{have}/{all}"

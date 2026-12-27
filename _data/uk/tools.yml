@@ -2437,6 +2437,23 @@ lantern:
   tab_trader: Торговець
   tab_style: Стиль
   tab_fire: Вогонь
+  tab_ranking: Рейтинг
+  board_title: Таблиці лідерів
+  board_stat_label: Що ранжувати
+  board_range_label: Часовий діапазон
+  board_stolen: Вкрадено
+  board_day: Сьогодні
+  board_week: Тиждень
+  board_month: Місяць
+  board_all: Весь час
+  board_you: Ви
+  board_empty: Поки нікого.
+  board_failed: Не вдалося завантажити таблицю лідерів. Торкніться "Рейтинг", щоб спробувати ще раз.
+  board_about_stickers: Наклейки, що забрали, та Блискучі, спіймані під час раундів іскор.
+  board_about_shiny: Блискучі наклейки, що забрали, або спіймали під час раундів іскор.
+  board_about_stokes: Підкидання та повторні запалення.
+  board_about_stolen: Наклейки, забрані, коли хтось інший натиснув "Забрати" протягом наступної хвилини.
+  board_utc: Дні, тижні (з понеділка) та місяці відповідають UTC.
   page_rarity: Сторінка {n} · {rarities}
   guests_title: "[{tag}] Гостьові наклейки"
   guests_count: "{have}/{all}"

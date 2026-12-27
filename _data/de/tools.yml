@@ -1,5 +1,5 @@
 # Translated automatically from _data/en/tools.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
   move_up: Nach oben bewegen
@@ -2418,6 +2418,23 @@ lantern:
   tab_trader: Händler
   tab_style: Stil
   tab_fire: Feuer
+  tab_ranking: Ranking
+  board_title: Bestenlisten
+  board_stat_label: Was wird gerankt
+  board_range_label: Zeitraum
+  board_stolen: Gestohlen
+  board_day: Heute
+  board_week: Woche
+  board_month: Monat
+  board_all: Gesamt
+  board_you: Du
+  board_empty: Noch niemand.
+  board_failed: Die Bestenliste konnte nicht geladen werden. Tippe auf Ranking, um es erneut zu versuchen.
+  board_about_stickers: Gesammelte Sticker und glänzende Sticker, die in Funkenrunden gefangen wurden.
+  board_about_shiny: Gesammelte oder in Funkenrunden gefangene glänzende Sticker.
+  board_about_stokes: Nachlegen und Neuentzündungen.
+  board_about_stolen: Sticker, die gesammelt wurden, nachdem jemand anderes innerhalb der nächsten Minute auf Sammeln gedrückt hat.
+  board_utc: Tage, Wochen (ab Montag) und Monate folgen UTC.
   page_rarity: Seite {n} · {rarities}
   guests_title: "[{tag}] Gast-Sticker"
   guests_count: "{have}/{all}"
