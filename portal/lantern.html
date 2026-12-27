@@ -136,7 +136,6 @@ strings: [lantern]
       <button type="button" class="ln-tab" role="tab" id="ln-tab-album" data-tab="album" aria-controls="ln-panel-album" aria-selected="false" tabindex="-1">{% include ui-icon.html name="image" %}<span>{{ "lantern.tab_album" | t }}</span></button>
       <button type="button" class="ln-tab" role="tab" id="ln-tab-me" data-tab="me" aria-controls="ln-panel-me" aria-selected="false" tabindex="-1">{% include ui-icon.html name="user" %}<span>{{ "lantern.tab_me" | t }}</span></button>
       <button type="button" class="ln-tab" role="tab" id="ln-tab-shop" data-tab="shop" aria-controls="ln-panel-shop" aria-selected="false" tabindex="-1">{% include ui-icon.html name="coins" %}<span>{{ "lantern.tab_shop" | t }}</span></button>
-      <button type="button" class="ln-tab" role="tab" id="ln-tab-trader" data-tab="trader" aria-controls="ln-panel-trader" aria-selected="false" tabindex="-1">{% include ui-icon.html name="caravan" %}<span>{{ "lantern.tab_trader" | t }}</span></button>
       <button type="button" class="ln-tab" role="tab" id="ln-tab-style" data-tab="style" aria-controls="ln-panel-style" aria-selected="false" tabindex="-1">{% include ui-icon.html name="palette" %}<span>{{ "lantern.tab_style" | t }}</span></button>
       <button type="button" class="ln-tab" role="tab" id="ln-tab-fire" data-tab="fire" aria-controls="ln-panel-fire" aria-selected="false" tabindex="-1">{% include ui-icon.html name="flame" %}<span>{{ "lantern.tab_fire" | t }}</span></button>
     </div>
@@ -210,9 +209,14 @@ strings: [lantern]
         </section>
       </div>
       <div class="ln-panel" role="tabpanel" id="ln-panel-shop" aria-labelledby="ln-tab-shop" hidden>
+        <!-- The Shop and the Trader share this tab (owner, 2026-12-27), one shown at a time -->
+        <div class="ln-sides" id="ln-sides" role="group" aria-labelledby="ln-tab-shop" hidden>
+          <button type="button" class="ln-side-btn" data-side="shop" aria-pressed="true">{% include ui-icon.html name="coins" %}{{ "lantern.tab_shop" | t }}</button>
+          <button type="button" class="ln-side-btn" data-side="trader" aria-pressed="false">{% include ui-icon.html name="caravan" %}{{ "lantern.tab_trader" | t }}</button>
+        </div>
         <!-- The shop (steps S3b, S4a; as Discord's 🛒): the Hearth's shared upgrades and the Ember
              Market's boosters, drawn by js/lantern.js from the server's numbers -->
-        <section class="ln-shop" aria-labelledby="ln-shop-title">
+        <section class="ln-shop" id="ln-side-shop" aria-labelledby="ln-shop-title">
           <div class="ln-shop-head">
             <h2 id="ln-shop-title">{% include ui-icon.html name="coins" %}{{ "lantern.shop_title" | t }}</h2>
             <span class="ln-shop-coins" id="ln-shop-coins"></span>
@@ -231,9 +235,7 @@ strings: [lantern]
             </div>
           </div>
         </section>
-      </div>
-      <div class="ln-panel" role="tabpanel" id="ln-panel-trader" aria-labelledby="ln-tab-trader" hidden>
-        <section class="ln-shop ln-tab-card" aria-labelledby="ln-trader-head">
+        <section class="ln-shop ln-tab-card" id="ln-side-trader" aria-labelledby="ln-trader-head" hidden>
           <!-- Each shop-like tab starts the same way: its title, the player's coins beside it -->
           <div class="ln-shop-head">
             <h2 id="ln-trader-head">{% include ui-icon.html name="caravan" %}{{ "lantern.trader_title" | t }}</h2>

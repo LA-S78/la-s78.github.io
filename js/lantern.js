@@ -71,7 +71,9 @@ const SORT_KEY = 'lantern-sort';
 const FOLD_KEY = 'lantern-open';
 const TAB_KEY = 'lantern-tab';
 // The tabs under the game (owner, 2026-12-18), in order; the album first
-const TABS = ['album', 'me', 'shop', 'trader', 'style', 'fire'];
+const TABS = ['album', 'me', 'shop', 'style', 'fire'];
+// The Shop's tab holds the Shop and the Wandering Trader, one at a time (owner, 2026-12-27)
+const SHOP_KEY = 'lantern-shop';
 // Themes (owner, 2026-12-15): each has its own four brazier pictures and, but for Classic, a
 // scene behind the brazier (_css/portal/77-lantern.css). The server says which is on.
 const THEMES = ['classic', 'courtyard', 'christmas', 'newyear'];
@@ -162,6 +164,7 @@ const state = {
   open: new Set(['one']),
   fresh: new Set(),
   tab: 'album',
+  shop: 'shop', // the Shop tab's side: 'shop' or 'trader'
   // The spark round on show: { id, seed, start, steps, caught: Set, scores, list (its sparks),
   // mine: { n, xp, coins, shiny: [] }, blockedUntil, over }; null when none
   round: null,
@@ -2651,12 +2654,11 @@ function setDupes(on) {
 /** The tabs: one shown at a time; a tab with nothing in it (no trader this week) is left out. */
 function drawTabs() {
   const empty = {
-    trader: $('ln-trader').hidden,
     style: $('ln-flames-part').hidden && document.querySelector('.ln-titles-part').hidden,
   };
   for (const id of TABS) $(`ln-tab-${id}`).hidden = !!empty[id];
-  // (not before the game has loaded: the Trader's part starts hidden, so the tab a player
-  // left on Trader was never come back to)
+  // (not before the game has loaded: Style's parts start hidden, so the tab a player left on
+  // Style was never come back to)
   if (empty[state.tab] && state.data) state.tab = 'album';
   for (const id of TABS) {
     const on = id === state.tab;
@@ -2665,6 +2667,26 @@ function drawTabs() {
     tab.tabIndex = on ? 0 : -1;
     $(`ln-panel-${id}`).hidden = !on;
   }
+  // The Shop's two sides; no trader this week: the Shop alone, without the switch
+  const noTrader = $('ln-trader').hidden;
+  $('ln-sides').hidden = noTrader;
+  const side = noTrader ? 'shop' : state.shop;
+  for (const btn of $('ln-sides').querySelectorAll('[data-side]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.side === side));
+  }
+  $('ln-side-shop').hidden = side !== 'shop';
+  $('ln-side-trader').hidden = side !== 'trader';
+}
+
+/** The Shop or the Trader: the choice is kept on this device. */
+function setSide(side) {
+  state.shop = side === 'trader' ? 'trader' : 'shop';
+  try {
+    localStorage.setItem(SHOP_KEY, state.shop);
+  } catch {
+    // (private windows: the choice lasts this visit)
+  }
+  drawTabs();
 }
 
 /** A tab chosen: kept on this device. */
@@ -4406,12 +4428,19 @@ function start() {
     if (btn) test(btn);
   });
   state.sort = stored(SORT_KEY) === 'rarity' ? 'rarity' : 'type';
-  state.tab = TABS.includes(stored(TAB_KEY)) ? stored(TAB_KEY) : 'album';
+  // (a device left on the Trader while it had a tab of its own opens on it still)
+  const onTrader = stored(TAB_KEY) === 'trader';
+  state.tab = onTrader ? 'shop' : TABS.includes(stored(TAB_KEY)) ? stored(TAB_KEY) : 'album';
+  state.shop = (stored(SHOP_KEY) || (onTrader && 'trader')) === 'trader' ? 'trader' : 'shop';
   drawTabs();
   const tabs = document.querySelector('.ln-tabs');
   tabs.addEventListener('click', (e) => {
     const tab = e.target.closest('.ln-tab');
     if (tab) setTab(tab.dataset.tab);
+  });
+  $('ln-sides').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-side]');
+    if (btn) setSide(btn.dataset.side);
   });
   // The arrow keys, Home and End move between the tabs (the tabs pattern)
   tabs.addEventListener('keydown', (e) => {
