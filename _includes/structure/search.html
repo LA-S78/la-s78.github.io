@@ -1,14 +1,19 @@
 <div class="search">
     {% comment %}
       The page's search box (search_type: "home" or "guides"). It filters the cards on its own
-      page; on the home page it also lists, from two letters, matching sections from every
+      page (the home page's tiles and Pinned Pages); on the home page it also lists, from two letters, matching sections from every
       guide and the Rules and Alliance pages (js/main.js initSearchEngine, reading
       /<lang>/search-index.json, built by _scripts/search_index.rb). The guides page only
       filters its guides (owner, 2026-11-16).
     {% endcomment %}
     {% assign search_ui = site.data[site.active_lang].ui.search %}
     {% assign search_en = site.data.en.ui.search %}
-    {% assign placeholder_text = search_ui[include.search_type] %}
+    {% if include.search_type == "home" %}
+        {% comment %} It finds the tiles too: the Activity menu's words {% endcomment %}
+        {% assign placeholder_text = "activity.search" | t %}
+    {% else %}
+        {% assign placeholder_text = search_ui[include.search_type] %}
+    {% endif %}
 
     <input type="search"
            id="searchInput"
