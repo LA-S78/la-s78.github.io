@@ -4062,7 +4062,7 @@ function alertAway(key, text) {
   }, 1000);
   // (not when this device gets phone alerts: the same news comes that way, and a desktop
   // with the tab in the background was told twice)
-  if (alertsOn() && !device.on) notify(text);
+  if (alertsOn() && !device.on && !quietNow()) notify(text);
 }
 
 /** A notification; tapping it brings the page back. Phones need the site's worker for it. */
@@ -4104,11 +4104,74 @@ function calmAlerts() {
     .catch(() => {});
 }
 
-/** The "Alert me" switch under the Stoke button: asks the browser the first time. */
-function drawAlertsBtn() {
+// Quiet hours (owner, 2026-12-27): no alerts on this device between two hours of the player's
+// own day. Kept here and sent with the device, as the server sends the phone's alerts.
+const QUIET_KEY = 'ln-quiet'; // "23-7", or "off:23-7" (the hours kept for next time)
+const QUIET_USUAL = { on: false, from: 23, to: 7 };
+function quietHours() {
+  const m = /^(off:)?(\d{1,2})-(\d{1,2})$/.exec(stored(QUIET_KEY) || '');
+  return m && m[2] < 24 && m[3] < 24 ? { on: !m[1], from: +m[2], to: +m[3] } : QUIET_USUAL;
+}
+function quietNow() {
+  const { on, from, to } = quietHours();
+  const h = new Date().getHours();
+  return on && from !== to && (from < to ? h >= from && h < to : h >= from || h < to);
+}
+/** The quiet hours as the server keeps them, or null. */
+const quietSent = () => {
+  const { on, from, to } = quietHours();
+  return on ? { from, to, tz: Intl.DateTimeFormat().resolvedOptions().timeZone } : null;
+};
+
+function drawQuiet() {
+  const { on, from, to } = quietHours();
+  $('ln-quiet-box').checked = on;
+  $('ln-quiet-times').hidden = $('ln-quiet').hidden || !on;
+  for (const [id, hour, other] of [
+    ['ln-quiet-from', from, to],
+    ['ln-quiet-to', to, from],
+  ]) {
+    const sel = $(id);
+    if (!sel.options.length) {
+      const lang = document.documentElement.lang || 'en';
+      sel.innerHTML = Array.from({ length: 24 }, (_, h) => {
+        const at = new Date(2026, 0, 1, h);
+        const said = at.toLocaleTimeString(lang === 'en' ? 'en-GB' : lang, {
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+        return `<option value="${h}">${esc(said)}</option>`;
+      }).join('');
+    }
+    // (the same hour twice would be no hours at all, or all of them)
+    for (const o of sel.options) o.disabled = Number(o.value) === other;
+    sel.value = String(hour);
+  }
+}
+
+function changeQuiet() {
+  const on = $('ln-quiet-box').checked;
+  try {
+    localStorage.setItem(
+      QUIET_KEY,
+      `${on ? '' : 'off:'}${$('ln-quiet-from').value}-${$('ln-quiet-to').value}`,
+    );
+  } catch {
+    // (not remembered)
+  }
+  drawQuiet();
+  syncDevice();
+}
+
+/** The Alerts menu under the Stoke button: its button, and this device's switches. */
+function drawAlerts() {
   const btn = $('ln-alerts');
   btn.hidden = !canNotify();
   const on = !btn.hidden && alertsOn();
+  $('ln-alerts-menu').hidden = btn.hidden || btn.getAttribute('aria-expanded') !== 'true';
+  $('ln-alerts-box').checked = on;
+  $('ln-quiet').hidden = !on;
+  drawQuiet();
   $('ln-alert-drops').hidden = !(on && device.on);
   $('ln-alert-drops-box').checked = stored(DROPS_KEY) === '1';
   // iPhone and iPad: Web Push only from the Home Screen
@@ -4116,7 +4179,7 @@ function drawAlertsBtn() {
   hint.hidden = !(on && !device.on && isApple() && !standalone());
   hint.textContent = hint.hidden ? '' : t('alerts_ios');
   if (btn.hidden) return;
-  btn.setAttribute('aria-pressed', String(on));
+  btn.classList.toggle('is-on', on);
   $('ln-alerts-text').textContent = t(on ? 'alerts_on' : 'alerts_off');
 }
 
@@ -4199,7 +4262,7 @@ async function syncDevice(told = false) {
   device.synced = true;
   if (!canPush()) {
     device.on = false;
-    drawAlertsBtn();
+    drawAlerts();
     return;
   }
   try {
@@ -4216,6 +4279,7 @@ async function syncDevice(told = false) {
         action: 'lantern-device',
         sub: sub.toJSON(),
         drops: stored(DROPS_KEY) === '1',
+        quiet: quietSent(),
         lang: (document.documentElement.lang || 'en').slice(0, 2),
         path: location.pathname,
       });
@@ -4225,7 +4289,7 @@ async function syncDevice(told = false) {
   } catch {
     device.on = false;
   }
-  drawAlertsBtn();
+  drawAlerts();
 }
 
 function toggleDrops(e) {
@@ -4256,7 +4320,7 @@ async function toggleAlerts() {
       say([t('alerts_said')], 'ok');
     } else say([t('alerts_blocked')], 'bad');
   }
-  drawAlertsBtn();
+  drawAlerts();
   await syncDevice(true);
 }
 
@@ -4667,8 +4731,15 @@ function start() {
     }
   });
   drawLive();
-  drawAlertsBtn();
-  $('ln-alerts').addEventListener('click', toggleAlerts);
+  drawAlerts();
+  $('ln-alerts').addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
+    drawAlerts();
+  });
+  $('ln-alerts-box').addEventListener('change', toggleAlerts);
+  for (const id of ['ln-quiet-box', 'ln-quiet-from', 'ln-quiet-to'])
+    $(id).addEventListener('change', changeQuiet);
   $('ln-alert-drops-box').addEventListener('change', toggleDrops);
   $('ln-stoke').addEventListener('click', () => act('stoke'));
   // (a picture's error doesn't bubble: caught on the way down)

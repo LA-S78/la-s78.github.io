@@ -835,7 +835,7 @@ Vercel, never in GitHub, Discord or a chat).
 3. Redeploy (Deployments → the latest → Redeploy) for each site, so the functions see them.
 4. Check: Steward Tools → **Stickers** → Lantern engagement says "Phone alerts: on, with key
    …" (the last characters of the public key you added).
-5. On a phone: open the game's page, press **🔔 Alert me** and allow notifications. On iPhone
+5. On a phone: open the game's page, press **🔔 Alert me**, turn on **Alerts on this device** and allow notifications. On iPhone
    or iPad, first add the site to the Home Screen (Share → Add to Home Screen) and open it from
    there. Then close the page; on the test site, start a test event (Test panel) to see one.
 

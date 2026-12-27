@@ -9,7 +9,7 @@
 // told old news, and a topic, so a newer one replaces one still waiting.
 //
 // Devices: one hash, <prefix>push:subs, a field per device (a hash of its address) holding
-// { endpoint, p256dh, auth, uid, lang, path, drops, at }. At most MAX_DEVICES a player (the
+// { endpoint, p256dh, auth, uid, lang, path, drops, quiet, at }. At most MAX_DEVICES a player (the
 // oldest goes) and MAX_ALL in all; a device not seen for DEVICE_DAYS days is dropped, and one
 // its push service says has ended (404/410) at once. The page saves its device again on every
 // visit, which keeps it fresh. Off without the VAPID keys (api/_web_push.js).
@@ -53,6 +53,41 @@ function parse(raw) {
   return out;
 }
 
+/** The hour (0 to 23) it is in a time zone, or null for a zone this server doesn't know. */
+function hourIn(tz, now) {
+  try {
+    return Number(
+      new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: tz }).format(
+        now,
+      ),
+    );
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A device's quiet hours as the page sends them, { from, to, tz } (whole hours of the player's
+ * own day; from 23 to 7 goes over midnight), or null for none (or nonsense).
+ */
+export function cleanQuiet(q) {
+  if (!q || typeof q !== 'object') return null;
+  const { from, to } = q;
+  const tz = String(q.tz || '').slice(0, 60);
+  const hour = (h) => Number.isInteger(h) && h >= 0 && h <= 23;
+  if (!hour(from) || !hour(to) || from === to || !tz || hourIn(tz, 0) == null) return null;
+  return { from, to, tz };
+}
+
+/** Whether it's within those quiet hours now. */
+export function isQuiet(quiet, now = Date.now()) {
+  if (!quiet) return false;
+  const h = hourIn(quiet.tz, now);
+  if (h == null) return false;
+  const { from, to } = quiet;
+  return from < to ? h >= from && h < to : h >= from || h < to;
+}
+
 /**
  * Saves (or refreshes) a player's device. Returns { ok: true, drops } or { error } (a bad
  * subscription, or too many devices in all).
@@ -61,7 +96,7 @@ export async function saveDevice(
   prefix,
   uid,
   raw,
-  { drops = false, lang = 'en', path = '', env = process.env, now = Date.now() } = {},
+  { drops = false, quiet = null, lang = 'en', path = '', env = process.env, now = Date.now() } = {},
 ) {
   const sub = cleanSubscription(raw);
   if (!sub || !/^\d{1,25}$/.test(String(uid || ''))) return { error: 'bad' };
@@ -82,6 +117,7 @@ export async function saveDevice(
     lang: LANGUAGES.includes(lang) ? lang : 'en',
     path: PATH.test(path) ? path : '/lantern.html',
     drops: drops === true,
+    quiet: cleanQuiet(quiet),
     at: now,
   };
   await store(
@@ -140,7 +176,10 @@ export async function sendAlert(
       .map(([k]) => k);
     const to = devices.filter(
       ([k, d]) =>
-        !stale.includes(k) && (kind !== 'drop' || d.drops) && d.uid !== String(except || ''),
+        !stale.includes(k) &&
+        (kind !== 'drop' || d.drops) &&
+        !isQuiet(d.quiet, now) &&
+        d.uid !== String(except || ''),
     );
     const results = await Promise.all(
       to.map(([k, d]) => {
