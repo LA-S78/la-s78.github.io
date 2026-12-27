@@ -35,6 +35,7 @@ FILES = %w[tools ui server].freeze # _data/en/<name>.yml files translated this w
 # Sections left alone: in ui.yml, guide titles and their tab anchors come from the guides'
 # own translations (_scripts/sync_ui_data.rb adds them at build time); Gemini mustn't replace them.
 SKIP_SECTIONS = { 'ui' => %w[guides nav_anchors] }.freeze
+LANTERN_SECTIONS = /lantern|\Asticker_|\Abot_commands\z/ # the game's page, Discord and sticker tools
 LANGS = %w[de es fr ru tr uk it].freeze
 LANG_NAMES = { 'de' => 'German', 'es' => 'Spanish', 'fr' => 'French', 'ru' => 'Russian',
                'tr' => 'Turkish', 'uk' => 'Ukrainian', 'it' => 'Italian' }.freeze
@@ -117,8 +118,12 @@ def with_plurals(paths, english)
   end.uniq
 end
 
-def glossary_for(lang)
-  terms = JSON.parse(File.read('_data/terminology.json'))['enforced_terms'] rescue {}
+# The Lantern game's own words ("lantern_terms") go only with its sections: the rest of the site
+# uses some of them for other things (the guides' caravans aren't the game's).
+def glossary_for(lang, sections)
+  lists = JSON.parse(File.read('_data/terminology.json')) rescue {}
+  terms = lists['enforced_terms'] || {}
+  terms = terms.merge(lists['lantern_terms'] || {}) if sections.any? { |s| s.match?(LANTERN_SECTIONS) }
   terms.filter_map { |en, by| "#{en} = #{by[lang]}" if by.is_a?(Hash) && by[lang] }.join('; ')
 end
 
@@ -167,7 +172,7 @@ def prompt_for(todo, context, lang, problems)
     5. Address the reader with #{ADDRESS[lang]}. Buttons and short labels use
        #{VERBS[lang] || 'the infinitive, as apps usually do (e.g. French "Copier", Russian "Скопировать")'},
        and must stay short.
-    6. Use these game terms: #{glossary_for(lang)}
+    6. Use these game terms: #{glossary_for(lang, todo.keys.map { |id| id.split('.').first })}
     7. Reply with one flat JSON object only: the keys of TRANSLATE, each with its translation.
     #{again}
     CONTEXT:

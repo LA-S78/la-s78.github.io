@@ -2359,13 +2359,13 @@ season_pauses:
   fix_by: par {name}
   fix_no_weeks: Aucune semaine à venir ne peut être corrigée pour le moment.
 lantern:
-  page_title: Maintenir la lanterne allumée
+  page_title: Gardez la lanterne allumée
   support_line: 'Ce jeu est gratuit. Si vous souhaitez contribuer à ses frais de fonctionnement :'
   support_link: Soutenir le site
   ribbon: "[{tag}] {set} · Niveau de balise {level}"
   sign_in_needed: Connectez-vous via Discord pour jouer.
   sign_in: Se connecter avec Discord
-  wlo_only: "« Maintenir la lanterne allumée » est le jeu de WLO. Connectez-vous en tant que membre WLO pour jouer."
+  wlo_only: "« Gardez la lanterne allumée » est le jeu de WLO. Connectez-vous en tant que membre WLO pour jouer."
   loading: Allumage de la lanterne…
   load_failed: La balise est injoignable. Nouvelle tentative sous peu.
   state_roaring: Flamme rugissante
@@ -2623,7 +2623,7 @@ lantern:
   feed_bought: "{name} a payé la caravane"
   caravan_btn: Contribuer à hauteur de {n}
   caravan_bought: Le tonneau de la caravane a été ajouté (+{oil}%), payé par {names}.
-  caravan_left_xp: 'La caravane est partie sans être payée : les pièces ont été remboursées, ainsi que l''XP pour la contribution.'
+  caravan_left_xp: 'La caravane est partie sans être payée : les pièces ont été rendues, et l''XP gagnée pour la contribution a été retirée.'
   caravan_left_none: 'La caravane est repartie : personne n''a acheté son tonneau.'
   damp_title: Bois humide !
   damp_text: Une alimentation ajoute la moitié de son huile jusqu'à ce que {need} joueurs sèchent le bois ({have}/{need} jusqu'à présent), ou que quelqu'un achète du petit bois sec pour {cost} pièces. Il sèche tout seul {when}.
@@ -2658,7 +2658,7 @@ lantern:
   round_lantern_4: Lanterne bleue
   round_started: 'Un round d''étincelles a commencé : attrapez les étincelles lorsqu''elles atteignent les lanternes !'
   round_caught: Attrapé ! +{xp} XP, +{coins} pièces.
-  round_shiny: "🌟 Vous avez trouvé un autocollant brillant parmi les braises : {name} ({rarity}, +{xp} XP) !"
+  round_shiny: "🌟 Vous avez trouvé un autocollant Brillant parmi les braises : {name} ({rarity}, +{xp} XP) !"
   round_shiny_other: "🌟 {name} a trouvé un autocollant Brillant parmi les braises : {sticker} ({rarity})."
   round_taken: Quelqu'un a été plus rapide.
   round_none: 'Pas d''étincelle ici : attendez un instant.'
@@ -2817,10 +2817,10 @@ lantern:
   look_in_use: Affiché
   look_now: Vous affichez maintenant {name}.
   look_bought: "{name} est à vous, et affiché maintenant."
-  reroll_note: 'Échangez un exemplaire en double contre un autre autocollant {rarity}, choisi au hasard : peut-être un que vous n''avez pas, peut-être un autre doublon. Un exemplaire Brillant est rééchangé en Brillant.'
-  reroll_lone: Aucun autre autocollant n'a cette rareté aujourd'hui, donc il ne peut pas être rééchangé.
-  reroll_btn: Rééchanger un exemplaire · {cost}
-  reroll_shiny_btn: Rééchanger le Brillant · {cost}
+  reroll_note: 'Échangez un exemplaire en double contre un autre autocollant {rarity}, choisi au hasard : peut-être un que vous n''avez pas, peut-être un autre doublon. Un exemplaire Brillant est relancé en Brillant.'
+  reroll_lone: Aucun autre autocollant n'a cette rareté aujourd'hui, donc il ne peut pas être relancé.
+  reroll_btn: Relancer un exemplaire · {cost}
+  reroll_shiny_btn: Relancer le Brillant · {cost}
   rerolled: Vous avez échangé un {old} contre {name} ({rarity}) ! +{xp} XP.
   reroll_was_dupe: 'Vous aviez déjà celui-ci : il compte comme un doublon.'
   reroll_gone: Vous n'avez plus d'exemplaire en double de {name}.
@@ -2829,11 +2829,11 @@ lantern:
   burn_shiny_btn: Brûler le Brillant · +{coins}
   burn_sure: Appuyez à nouveau pour le brûler · +{coins}
   burn_sure_alt: Gardé pour l'illustration alternative. Appuyez à nouveau pour le brûler · +{coins}
-  reroll_sure_alt: Gardé pour l'illustration alternative. Appuyez à nouveau pour le rééchanger
+  reroll_sure_alt: Gardé pour l'illustration alternative. Appuyez à nouveau pour le relancer
   burn_sure_alt_shiny: L'illustration alternative prendrait alors un exemplaire Brillant. Appuyez à nouveau pour le brûler · +{coins}
-  reroll_sure_alt_shiny: L'illustration alternative prendrait alors un exemplaire Brillant. Appuyez à nouveau pour le rééchanger
-  alt_kept_note: "{n} de vos exemplaires en double sont gardés pour l'illustration alternative de cet autocollant (il en faut {copies}). La fusion ne les prend jamais. Brûler ou rééchanger l'un d'eux dépend de vous : le site demandera confirmation d'abord."
-  spare_keep_last: 'Vous pouvez seulement rééchanger ou brûler un doublon : votre dernier exemplaire normal et votre dernier Brillant sont toujours gardés. Avec deux de la même sorte, vous pouvez en échanger ou en brûler un.'
+  reroll_sure_alt_shiny: L'illustration alternative prendrait alors un exemplaire Brillant. Appuyez à nouveau pour le relancer
+  alt_kept_note: "{n} de vos exemplaires en double sont gardés pour l'illustration alternative de cet autocollant (il en faut {copies}). La fusion ne les prend jamais. Brûler ou relancer l'un d'eux dépend de vous : le site demandera confirmation d'abord."
+  spare_keep_last: 'Vous pouvez seulement relancer ou brûler un doublon : votre dernier exemplaire normal et votre dernier Brillant sont toujours gardés. Avec deux de la même sorte, vous pouvez en échanger ou en brûler un.'
   spare_keep_last_burn: 'Vous pouvez seulement brûler un doublon : votre dernier exemplaire normal et votre dernier Brillant sont toujours gardés. Avec deux de la même sorte, vous pouvez en brûler un.'
   burned: Vous avez brûlé un {name} pour {coins} pièces.
   merge_btn: Fusionner {need} → {up}

@@ -2359,13 +2359,13 @@ season_pauses:
   fix_by: "{name} tarafından"
   fix_no_weeks: Şu an için düzeltilebilecek bir gelecek hafta bulunmuyor.
 lantern:
-  page_title: Feneri Yakmaya Devam Et
+  page_title: Feneri Yanık Tut
   support_line: 'Bu oyun ücretsizdir. Çalışma masraflarına katkıda bulunmak isterseniz:'
   support_link: Siteye destek ol
   ribbon: "[{tag}] {set} · Fener seviyesi {level}"
   sign_in_needed: Oynamak için Discord ile giriş yapın.
   sign_in: Discord ile giriş yap
-  wlo_only: Keep the Lantern Lit, WLO'nun oyunudur. Oynamak için WLO üyesi olarak giriş yapın.
+  wlo_only: Feneri Yanık Tut, WLO'nun oyunudur. Oynamak için WLO üyesi olarak giriş yapın.
   loading: Fener yakılıyor...
   load_failed: Fenere ulaşılamadı. Kısa süre içinde tekrar deneniyor.
   state_roaring: Gürleyen alev
@@ -2415,7 +2415,7 @@ lantern:
   theme_courtyard: Avlu
   theme_christmas: Noel
   theme_newyear: Yeni Yıl
-  theme_steward_note: 'Yöneticiler: sayfayı ve Discord mesajını herkes için değiştirir.'
+  theme_steward_note: 'Görevliler: sayfayı ve Discord mesajını herkes için değiştirir.'
   theme_saved: 'Tema ayarlandı: {theme}.'
   sort_type: Rütbeye göre
   sort_rarity: Nadirlik derecesine göre
@@ -2516,12 +2516,12 @@ lantern:
   shape_roaring: Gürleyen
   shape_steady: Sabit
   shape_low: Düşük
-  shape_note: Sadece Yöneticiler için. Oyunda henüz olmayan bir ateşi sadece sizin ekranınızda gösterir. Hiçbir şey kaydedilmez.
+  shape_note: Sadece Görevliler için. Oyunda henüz olmayan bir ateşi sadece sizin ekranınızda gösterir. Hiçbir şey kaydedilmez.
   shape_loading: Resim yükleniyor...
   shape_ok: Sadece sizin ekranınızda. Resim {n} saniyede yüklendi.
   shape_bad: Resim yüklenemedi, bu yüzden hiçbir şey değişmedi.
   test_title: Test paneli
-  test_note: 'Sadece test sitesindeki Yöneticiler için: test oyununu herkes için değiştirir. Canlı sitede asla geçerli değildir.'
+  test_note: 'Sadece test sitesindeki Görevliler için: test oyununu herkes için değiştirir. Canlı sitede asla geçerli değildir.'
   test_drop: Bir çıkartma düşür
   test_drop_shiny: Bir Parlak düşür
   test_end_cooldown: Bekleme süresini bitir
@@ -2588,7 +2588,7 @@ lantern:
   feed_dry: "{name} odunu kurutmaya yardım etti"
   torches_title: Sinyal fenerleri sönük!
   torches_text: 'Bir halka şeklinde asılılar: birine basmak yanındakini de döndürür (1 ve 5 komşudur). Beşini de yakın, +{oil}% yağ kazanın: {moves} basışta yapılabilir. {when} zaman tükeniyor.'
-  torches_text_trial: 'Bir halka şeklinde asılılar: birine basmak yanındakini de döndürür (1 ve 5 komşudur). Beşini de yakın: {moves} basışta yapılabilir. {when} zaman tükeniyor. Bir Yönetici denemesi: ödül yok.'
+  torches_text_trial: 'Bir halka şeklinde asılılar: birine basmak yanındakini de döndürür (1 ve 5 komşudur). Beşini de yakın: {moves} basışta yapılabilir. {when} zaman tükeniyor. Bir Görevli denemesi: ödül yok.'
   torches_tap: Ateşin üzerindeki bir fenere dokun.
   torches_left_one: 1 basış hakkınız var.
   torches_left_two: 2 basış hakkınız var.
@@ -2600,7 +2600,7 @@ lantern:
   torches_dark: 'Sinyal fenerleri sönük kaldı: kimse hepsini vaktinde yakmadı.'
   chest_title: Mühürlü bir sandık!
   chest_text: Kilidinin üç kadranı var. Bir ayar deneyin, size hangisinin doğru olduğunu söyler, ama hangisi olduğunu değil. Deneyen herkes için {coins} jeton kazanmak için açın. {when} zaman tükeniyor.
-  chest_text_trial: 'Kilidinin üç kadranı var. Bir ayar deneyin, size hangisinin doğru olduğunu söyler, ama hangisi olduğunu değil. {when} zaman tükeniyor. Bir Yönetici denemesi: ödül yok.'
+  chest_text_trial: 'Kilidinin üç kadranı var. Bir ayar deneyin, size hangisinin doğru olduğunu söyler, ama hangisi olduğunu değil. {when} zaman tükeniyor. Bir Görevli denemesi: ödül yok.'
   chest_left_one: 1 deneme hakkınız var.
   chest_left_two: 2 deneme hakkınız var.
   chest_left_none: 'Deneme hakkınızı kullandınız: başkaları gerisini çözmeli. {again} oyuncu denediğinde herkes ikinci bir hak kazanır.'
@@ -2752,7 +2752,7 @@ lantern:
   ember_match_now_on: Köz stiliniz bir sonraki körüklemenizden itibaren alevinizin renklerini alacak.
   ember_match_now_off: Köz stiliniz bir sonraki körüklemenizden itibaren kendi renklerini koruyacak.
   flames_title: Alev renkleri
-  flame_steward_note: 'Şimdilik sadece Yöneticiler için: yapım aşamasında.'
+  flame_steward_note: 'Şimdilik sadece Görevliler için: yapım aşamasında.'
   flames_note: 'Kendi renginizle körükleyin: fener burada ve Discord''daki oyun resminde biri tekrar körükleyene kadar o renkte yanar. Satın alınan renkler kalıcıdır.'
   char_title: Karakteriniz
   char_note2: Körükledikten veya bir çıkartma aldıktan sonra ateş başında sizin yerinize kimin duracağı. Değiştirmek ücretsiz.
@@ -2789,7 +2789,7 @@ lantern:
   flame_dark_gone: Siyah kapalı.
   flame_dark_bought: 'Siyah artık sizin: renginizin üzerinde yanar.'
   flame_star_note: Renginizin üzerinde bir gece gökyüzü.
-  flame_star_steward: Şimdilik sadece Yöneticiler için.
+  flame_star_steward: Şimdilik sadece Görevliler için.
   flame_star_on: Aç
   flame_star_off: Kapat
   flame_star_now: Yıldız Ateşi artık renginizin üzerinde yanıyor.
@@ -2828,11 +2828,11 @@ lantern:
   burn_btn: Bir kopya yak · +{coins}
   burn_shiny_btn: Parlak olanı yak · +{coins}
   burn_sure: Yakmak için tekrar basın · +{coins}
-  burn_sure_alt: Alt görsel için saklandı. Yakmak için tekrar basın · +{coins}
-  reroll_sure_alt: Alt görsel için saklandı. Yeniden çevirmek için tekrar basın
-  burn_sure_alt_shiny: Alt görsel daha sonra Parlak bir kopya alırdı. Yakmak için tekrar basın · +{coins}
-  reroll_sure_alt_shiny: Alt görsel daha sonra Parlak bir kopya alırdı. Yeniden çevirmek için tekrar basın
-  alt_kept_note: 'Yedek kopyalarınızdan {n} tanesi bu çıkartmanın alt görseli için saklanıyor ({copies} gerektirir). Birleştirme asla onları almaz. Yakmak veya yeniden çevirmek sizin kararınız: önce soracaktır.'
+  burn_sure_alt: Alternatif görsel için saklandı. Yakmak için tekrar basın · +{coins}
+  reroll_sure_alt: Alternatif görsel için saklandı. Yeniden çevirmek için tekrar basın
+  burn_sure_alt_shiny: Alternatif görsel daha sonra Parlak bir kopya alırdı. Yakmak için tekrar basın · +{coins}
+  reroll_sure_alt_shiny: Alternatif görsel daha sonra Parlak bir kopya alırdı. Yeniden çevirmek için tekrar basın
+  alt_kept_note: 'Yedek kopyalarınızdan {n} tanesi bu çıkartmanın alternatif görseli için saklanıyor ({copies} gerektirir). Birleştirme asla onları almaz. Yakmak veya yeniden çevirmek sizin kararınız: önce soracaktır.'
   spare_keep_last: 'Sadece bir yedeği yeniden çevirebilir veya yakabilirsiniz: son normal kopyanız ve son Parlak kopyanız her zaman saklanır. Aynı türden iki tane ile birini takas edebilir veya yakabilirsiniz.'
   spare_keep_last_burn: 'Sadece bir yedeği yakabilirsiniz: son normal kopyanız ve son Parlak kopyanız her zaman saklanır. Aynı türden iki tane ile birini yakabilirsiniz.'
   burned: "{coins} jeton için bir {name} yaktınız."
@@ -2848,16 +2848,16 @@ lantern:
   merged_dupe: 'Birleştirme sonucu: {name} ({rarity}), bir kopya. +{xp} XP'
   merged_shiny: 'Birleştirme sonucu: Parlak {name} ({rarity}), albümünüzde yeni! +{xp} XP'
   merged_shiny_dupe: 'Birleştirme sonucu: Parlak {name} ({rarity}), zaten sahip olduğunuz bir kopya. +{xp} XP'
-  alt_note: 'Alt görsel: albümünüz için bu çıkartmanın farklı bir resmi. {copies} yedek kopya ve {coins} jeton ile bir kez kilidini açın (son normal kopyanız ve son Parlak kopyanız saklanır), ardından istediğiniz zaman değiştirin.'
-  alt_preview: "{name}'in alt görseli"
-  alt_unlock_btn: Alt görseli aç · {copies} kopya + {coins}
+  alt_note: 'Alternatif görsel: albümünüz için bu çıkartmanın farklı bir resmi. {copies} yedek kopya ve {coins} jeton ile bir kez kilidini açın (son normal kopyanız ve son Parlak kopyanız saklanır), ardından istediğiniz zaman değiştirin.'
+  alt_preview: "{name}'in alternatif görseli"
+  alt_unlock_btn: Alternatif görseli aç · {copies} kopya + {coins}
   alt_sure: Kilidi açmak için tekrar basın
   alt_need_copies: Bunun {copies} yedek kopyasına ihtiyacınız var ({have} adet var).
-  alt_unlocked: "{name}'in alt görseli artık sizin: albümünüzde görünüyor."
-  alt_on_note: Albümünüz alt görseli gösteriyor.
+  alt_unlocked: "{name}'in alternatif görseli artık sizin: albümünüzde görünüyor."
+  alt_on_note: Albümünüz alternatif görseli gösteriyor.
   alt_off_note: Albümünüz orijinal resmi gösteriyor.
   alt_show_original: Orijinali göster
-  alt_show_alt: Alt görseli göster
+  alt_show_alt: Alternatif görseli göster
 activity:
   page_title: Discord Portalı
   sub_steward: Yönetici Portalı
