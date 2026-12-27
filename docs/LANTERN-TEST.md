@@ -227,6 +227,10 @@ Pick 3 to 5 players, ideally in different time zones.
       too); a sticker with one plain and one Shiny copy is not a duplicate (neither can go).
       Burn or reroll the spare in its view and it drops out. With no spares: a line says so.
       Off again (or reload): the whole album.
+- [ ] **The album folds (page, on a phone):** Officers is open, every other section is one
+      line with how many you hold. Tap a heading: it opens; reload: it's still open. Find a
+      sticker for a folded section: a red dot on its heading until you open it. Duplicates,
+      Owned or a part chosen in Show: everything with a match is open.
 - [ ] **Burn animation (page):** open a sticker with a spare and burn it (press twice): the
       sticker burns away from the bottom up (flames, a scorched edge, embers), the coins pop
       up, the sticker comes back and the toast says what you got. The buttons can't be
