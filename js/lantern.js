@@ -2000,11 +2000,11 @@ function drawReroll(s, got) {
     return;
   }
   const btn = (shiny, label) =>
-    `<button type="button" class="btn ln-reroll-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}"${coins >= cost && others ? '' : ' disabled'}>${coinsBtn(label)}</button>`;
+    `<button type="button" class="btn ln-reroll-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}" data-alt="${altNeeds(s, got, shiny) ? 1 : ''}" data-label="${esc(label)}"${coins >= cost && others ? '' : ' disabled'}>${coinsBtn(label)}</button>`;
   const burnBtn = (shiny) => {
     const gain = value * (shiny ? 2 : 1);
     const label = t(shiny ? 'burn_shiny_btn' : 'burn_btn', { coins: gain });
-    return `<button type="button" class="btn ln-burn-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}" data-coins="${gain}" data-label="${esc(label)}">${ic('flame')}<span>${esc(label)}</span></button>`;
+    return `<button type="button" class="btn ln-burn-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}" data-alt="${altNeeds(s, got, shiny) ? 1 : ''}" data-coins="${gain}" data-label="${esc(label)}">${ic('flame')}<span>${esc(label)}</span></button>`;
   };
   const reroll = cost
     ? `<p class="ln-reroll-note">${esc(others ? t('reroll_note', { rarity: rarityName(s.rarity) }) : t('reroll_lone'))}</p>
@@ -2015,7 +2015,13 @@ function drawReroll(s, got) {
     ? `<div class="ln-reroll-row">${plain ? burnBtn(false) : ''}${shinySpare ? burnBtn(true) : ''}</div>`
     : '';
   const merging = (plain ? mergeRow(s, false) : '') + (shinySpare ? mergeRow(s, true) : '');
-  box.innerHTML = reroll + burning + merging;
+  // Copies kept for its alt art: said, as burning or trading one would use it
+  const held = altHeld(s, got);
+  const kept =
+    held.plain + held.shiny
+      ? `<p class="ln-reroll-note ln-alt-kept">${ic('palette')}${esc(t('alt_kept_note', { n: held.plain + held.shiny, copies: state.data.shop?.altCost?.copies ?? 2 }))}</p>`
+      : '';
+  box.innerHTML = kept + reroll + burning + merging;
 }
 
 /**
@@ -2023,17 +2029,38 @@ function drawReroll(s, got) {
  * into a random sticker of the next rarity up, Shiny from Shiny ones, once there are enough;
  * press twice.
  */
+/** A player's spare copies of a sticker, of one kind (the last of each kind kept). */
+const spareCopies = (got, shiny) =>
+  Math.max(0, (shiny ? got?.shiny || 0 : (got?.n || 0) - (got?.shiny || 0)) - 1);
+/**
+ * The spare copies kept for a sticker's alt art until it's unlocked ({ plain, shiny }; regular
+ * ones first), as the server's (altHeld, api/_lantern.js): a merge never takes them, and
+ * burning or trading one is warned of (owner, 2026-12-27).
+ */
+function altHeld(s, got) {
+  if (!s?.alt || !got || got.alt) return { plain: 0, shiny: 0 };
+  const need = state.data.shop?.altCost?.copies ?? 2;
+  const plain = Math.min(spareCopies(got, false), need);
+  return { plain, shiny: Math.min(spareCopies(got, true), need - plain) };
+}
+/** Whether giving up one spare of that kind would use a copy kept for the alt art. */
+const altNeeds = (s, got, shiny) => {
+  const held = altHeld(s, got)[shiny ? 'shiny' : 'plain'];
+  return held > 0 && spareCopies(got, shiny) <= held;
+};
+
 function mergeRow(s, shiny) {
   const m = state.data.shop?.merge;
   const up = m?.up?.[s.rarity];
   if (!up) return '';
   const need = m.need[shiny ? 'shiny' : 'plain'];
   const mine = state.data.me.stickers || {};
-  const spareOf = (got) =>
-    Math.max(0, (shiny ? got?.shiny || 0 : (got?.n || 0) - (got?.shiny || 0)) - 1);
+  // (the copies kept for alt art not yet unlocked are never merged: altHeld)
+  const spareOf = (x) =>
+    spareCopies(mine[x.id], shiny) - altHeld(x, mine[x.id])[shiny ? 'shiny' : 'plain'];
   const have = state.data.stickers
     .filter((x) => x.rarity === s.rarity)
-    .reduce((n, x) => n + spareOf(mine[x.id]), 0);
+    .reduce((n, x) => n + spareOf(x), 0);
   const v = { need, rarity: rarityName(s.rarity), up: rarityName(up), have };
   const label = t(shiny ? 'merge_shiny_btn' : 'merge_btn', v);
   const note = `merge_${shiny ? 'shiny_' : ''}${have >= need ? 'note' : 'short'}`;
@@ -2175,7 +2202,8 @@ function pressedTwice(btn, asking) {
 
 /** 🔥 A spare copy burned: the first press asks, the second burns it. */
 async function doBurn(btn) {
-  if (!pressedTwice(btn, t('burn_sure', { coins: btn.dataset.coins }))) return;
+  const asking = t(btn.dataset.alt ? 'burn_sure_alt' : 'burn_sure', { coins: btn.dataset.coins });
+  if (!pressedTwice(btn, asking)) return;
   const id = btn.dataset.id;
   const old = state.data.stickers.find((x) => x.id === id);
   const out = await shopAction(
@@ -2351,6 +2379,8 @@ function disarm(btn) {
 }
 
 async function doReroll(btn) {
+  // (a copy kept for alt art: asked first; any other trades at once, as before)
+  if (btn.dataset.alt && !pressedTwice(btn, t('reroll_sure_alt'))) return;
   const id = btn.dataset.id;
   const before = state.data.me;
   const out = await shopAction(

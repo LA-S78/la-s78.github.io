@@ -120,6 +120,7 @@ import {
   MERGE_UP,
   ALT_COST,
   altSpares,
+  altNeeds,
   unlockAlt,
   showAlt,
   reroll,
@@ -1064,7 +1065,7 @@ export async function handleLanternButton(ctx) {
     if (action === 'reroll') return await showReroll(ctx, { uid });
     if (action === 'rerollpick') return await doReroll(ctx, { uid, name, site });
     if (action === 'spares') return await backToSpares(ctx, { uid });
-    if (action === 'burnpick') return await askBurn(ctx);
+    if (action === 'burnpick') return await askBurn(ctx, { uid });
     if (action === 'mergepick') return await askMerge(ctx, { uid });
     if (action === 'mergeok') {
       const [, , rarity, kind] = custom_id.split(':');
@@ -1398,6 +1399,10 @@ function rerollChoice(p, stickers) {
   const label = ({ d, shiny }) =>
     (shiny ? `🌟 ${d.sticker.name} ×${d.shiny}` : `${d.sticker.name} ×${d.plain}`).slice(0, 100);
   const value = ({ d, shiny }) => (shiny ? `${d.sticker.id}:s` : d.sticker.id);
+  // A copy kept for alt art not yet unlocked: said on its line (a merge never takes those)
+  const needed = ({ d, shiny }) => d.alt[shiny ? 'shiny' : 'plain'];
+  const altMark = (c, text) =>
+    (needed(c) ? say('bot_lantern.alt_kept_opt', { text }) : text).slice(0, 100);
   const costs = Object.entries(REROLL_COST)
     .map(([r, c]) => `${rarityName(r)} ${c}`)
     .join(' · ');
@@ -1429,6 +1434,7 @@ function rerollChoice(p, stickers) {
   if (alts.length) {
     text.push(say('bot_lantern.alt_pick', { copies: ALT_COST.copies, coins: ALT_COST.coins }));
   }
+  if (kinds(all).some(needed)) text.push(say('bot_lantern.alt_kept', { copies: ALT_COST.copies }));
   const menu = (id, placeholder, options) => ({
     type: 1,
     components: [{ type: 3, custom_id: id, placeholder, options: options.slice(0, 25) }],
@@ -1445,10 +1451,13 @@ function rerollChoice(p, stickers) {
                 // The copies of that kind held (×2 meant two in all, a Shiny included)
                 label: label(c),
                 value: value(c),
-                description: say(
-                  c.shiny ? 'bot_lantern.reroll_opt_shiny' : 'bot_lantern.reroll_opt',
-                  { rarity: rarityName(c.d.sticker.rarity), cost: c.d.cost },
-                ).slice(0, 100),
+                description: altMark(
+                  c,
+                  say(c.shiny ? 'bot_lantern.reroll_opt_shiny' : 'bot_lantern.reroll_opt', {
+                    rarity: rarityName(c.d.sticker.rarity),
+                    cost: c.d.cost,
+                  }),
+                ),
               })),
             ),
           ]
@@ -1461,10 +1470,13 @@ function rerollChoice(p, stickers) {
               kinds(all).map((c) => ({
                 label: label(c),
                 value: value(c),
-                description: say(c.shiny ? 'bot_lantern.burn_opt_shiny' : 'bot_lantern.burn_opt', {
-                  rarity: rarityName(c.d.sticker.rarity),
-                  coins: c.shiny ? c.d.burn.shiny : c.d.burn.plain,
-                }).slice(0, 100),
+                description: altMark(
+                  c,
+                  say(c.shiny ? 'bot_lantern.burn_opt_shiny' : 'bot_lantern.burn_opt', {
+                    rarity: rarityName(c.d.sticker.rarity),
+                    coins: c.shiny ? c.d.burn.shiny : c.d.burn.plain,
+                  }),
+                ),
                 emoji: { name: '🔥' },
               })),
             ),
@@ -1630,18 +1642,24 @@ async function backToSpares(ctx, { uid }) {
 }
 
 /** A copy chosen to burn: asked once more, in place (it can't be undone). */
-async function askBurn(ctx) {
+async function askBurn(ctx, { uid }) {
   const [id, kind] = String(ctx.interaction?.data?.values?.[0] || '').split(':');
   const stickers = await currentStickers();
   const sticker = stickers.find((s) => s.id === id);
   if (!sticker) return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
   const shiny = kind === 's';
+  // A copy kept for its alt art (owner, 2026-12-27): said before it's burned
+  const got = sticker.alt ? (await readPlayer(uid)).stickers[id] : null;
+  const kept = altNeeds(sticker, got, shiny)
+    ? `\n${say('bot_lantern.alt_kept_burn', { copies: ALT_COST.copies })}`
+    : '';
   return updateWith(ctx, {
-    content: say('bot_lantern.burn_confirm', {
-      name: `${shiny ? '🌟 ' : ''}${sticker.name}`,
-      rarity: rarityName(sticker.rarity) + (shiny ? say('bot_lantern.shiny_word') : ''),
-      coins: burnValue(sticker.rarity, shiny),
-    }),
+    content:
+      say('bot_lantern.burn_confirm', {
+        name: `${shiny ? '🌟 ' : ''}${sticker.name}`,
+        rarity: rarityName(sticker.rarity) + (shiny ? say('bot_lantern.shiny_word') : ''),
+        coins: burnValue(sticker.rarity, shiny),
+      }) + kept,
     embeds: [],
     components: [
       {

@@ -947,6 +947,8 @@ export const spares = (player, stickers = STICKERS) =>
         burn: { plain: burnValue(s.rarity), shiny: burnValue(s.rarity, true) },
         reroll: stickers.some((o) => o.id !== s.id && o.rarity === s.rarity),
         spare: { plain: spare(got, false), shiny: spare(got, true) },
+        // (trading or burning one of that kind would use a copy kept for its alt art)
+        alt: { plain: altNeeds(s, got, false), shiny: altNeeds(s, got, true) },
       };
     });
 
@@ -1127,7 +1129,8 @@ export async function burn({ uid, name, sticker: id, shiny = false, env = proces
  * Merging (owner, 2026-12-19: 5 → random, "better too much scarcity than too little"; Shiny 3 →
  * random Shiny, so the most dedicated finish a Shiny book in about a year): MERGE_NEED[kind]
  * spare copies of one kind (plain or Shiny) and one rarity (today's; any stickers of it, the
- * last plain copy and the last Shiny of each always kept) become one sticker of the next rarity
+ * last plain copy and the last Shiny of each always kept, and the copies kept for alt art not
+ * yet unlocked, altHeld) become one sticker of the next rarity
  * up, at random among that rarity's (it may be one the player has), Shiny from Shiny copies.
  * Relics don't merge. A duplicate's way forward besides burning it for coins.
  */
@@ -1141,6 +1144,28 @@ const spareCopies = (got, shiny) => {
 };
 
 /**
+ * The spare copies kept back for a sticker's alt art until the player unlocks it (owner,
+ * 2026-12-27: "prevent burn/merging pulling cards that could be used for alt art"):
+ * { plain, shiny }, up to ALT_COST.copies in all, regular spares first as the unlock takes
+ * them. None for a sticker without alt art, or once it's unlocked. A merge never takes them
+ * (it picks the copies itself); burning or trading one is the player's own choice of that
+ * sticker, so it is allowed and warned of (altNeeds).
+ */
+export const altHeld = (sticker, got) => {
+  if (!sticker?.alt || !got || got.alt) return { plain: 0, shiny: 0 };
+  const plain = Math.min(spareCopies(got, false), ALT_COST.copies);
+  return { plain, shiny: Math.min(spareCopies(got, true), ALT_COST.copies - plain) };
+};
+/** Whether giving up one spare of that kind would use a copy kept for the alt art. */
+export const altNeeds = (sticker, got, shiny) => {
+  const held = altHeld(sticker, got)[shiny ? 'shiny' : 'plain'];
+  return held > 0 && spareCopies(got, shiny) <= held;
+};
+/** A player's spare copies of a sticker a merge may take: none of those kept for alt art. */
+const mergeable = (sticker, got, shiny) =>
+  spareCopies(got, shiny) - altHeld(sticker, got)[shiny ? 'shiny' : 'plain'];
+
+/**
  * Which spare copies a merge of this rarity and kind would use (pure): [{ sticker, n }] adding
  * up to MERGE_NEED[kind], or null if the player hasn't enough. `first`: a sticker to take from
  * first (the page's open sticker); then the stickers with the most spare copies, in set order.
@@ -1148,7 +1173,7 @@ const spareCopies = (got, shiny) => {
 export function mergePlan(player, stickers, rarity, { shiny = false, first = '' } = {}) {
   if (!MERGE_UP[rarity]) return null;
   const pool = stickers
-    .map((s, i) => ({ s, spare: spareCopies(player.stickers?.[s.id], shiny), i }))
+    .map((s, i) => ({ s, spare: mergeable(s, player.stickers?.[s.id], shiny), i }))
     .filter((x) => x.s.rarity === rarity && x.spare > 0)
     .sort((a, b) => (b.s.id === first) - (a.s.id === first) || b.spare - a.spare || a.i - b.i);
   const plan = [];
@@ -1169,8 +1194,8 @@ export function mergeSpares(player, stickers) {
   for (const s of stickers) {
     if (!MERGE_UP[s.rarity]) continue;
     const got = player.stickers?.[s.id];
-    out.plain[s.rarity] += spareCopies(got, false);
-    out.shiny[s.rarity] += spareCopies(got, true);
+    out.plain[s.rarity] += mergeable(s, got, false);
+    out.shiny[s.rarity] += mergeable(s, got, true);
   }
   return out;
 }
