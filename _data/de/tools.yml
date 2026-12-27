@@ -2521,6 +2521,7 @@ lantern:
   shape_label: Feuerform
   shape_none: Das echte Feuer
   shape_storm: Sturm
+  shape_phoenix: Phönix
   shape_colour: Farbe
   shape_indigo: Indigo
   shape_state: Stärke

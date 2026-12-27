@@ -2799,6 +2799,7 @@ function storeBase() {
 const FIRE_SHAPES = {
   // (indigo is the storm's own colour, not one of the game's)
   storm: { dir: 'storm/v1', colours: ['indigo', 'gold', ...COLOUR_IDS] },
+  phoenix: { dir: 'phoenix/v1', colours: ['gold', ...COLOUR_IDS] },
 };
 /** '<shape>/<look>' ('storm/indigo-black') as its picture's address; '' if there's no such one. */
 function shapeSrc(picked, theme, st) {
