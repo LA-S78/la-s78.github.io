@@ -161,6 +161,179 @@
       "ru": "Королевская схватка",
       "tr": "Kraliyet Mücadelesi",
       "uk": "Королівська сутичка"
+    },
+    "Keep the Lantern Lit": {
+      "de": "Lass die Laterne brennen",
+      "es": "Mantén la linterna encendida",
+      "fr": "Gardez la lanterne allumée",
+      "it": "Mantieni accesa la lanterna",
+      "ru": "Поддерживайте огонь в фонаре",
+      "tr": "Feneri Yanık Tut",
+      "uk": "Підтримуйте вогонь у ліхтарі"
+    }
+  },
+  "lantern_terms": {
+    "sticker": {
+      "de": "Sticker",
+      "es": "pegatina",
+      "fr": "autocollant",
+      "it": "adesivo",
+      "ru": "наклейка",
+      "tr": "çıkartma",
+      "uk": "наклейка"
+    },
+    "Shiny": {
+      "de": "glänzend",
+      "es": "Brillante",
+      "fr": "Brillant",
+      "it": "Brillante",
+      "ru": "Блестящая",
+      "tr": "Parlak",
+      "uk": "Блискуча"
+    },
+    "spare copy, duplicate": {
+      "de": "Duplikat",
+      "es": "copia de repuesto, duplicado",
+      "fr": "exemplaire en double, doublon",
+      "it": "copia duplicata, duplicato",
+      "ru": "дубликат",
+      "tr": "yedek kopya",
+      "uk": "дублікат"
+    },
+    "alt art": {
+      "de": "alternative Grafik",
+      "es": "arte alternativo",
+      "fr": "illustration alternative",
+      "it": "arte alternativa",
+      "ru": "альтернативный арт",
+      "tr": "alternatif görsel",
+      "uk": "альтернативний арт"
+    },
+    "beacon": {
+      "de": "Leuchtfeuer",
+      "es": "baliza",
+      "fr": "balise",
+      "it": "faro",
+      "ru": "маяк",
+      "tr": "fener",
+      "uk": "маяк"
+    },
+    "stoke": {
+      "de": "schüren",
+      "es": "avivar, avivado",
+      "fr": "alimenter, alimentation",
+      "it": "alimentare, alimentazione",
+      "ru": "подпитать, подпитка",
+      "tr": "körüklemek, körükleme",
+      "uk": "підкинути, підкидання"
+    },
+    "relight": {
+      "de": "neu entzünden",
+      "es": "reencender, reencendido",
+      "fr": "rallumer, rallumage",
+      "it": "riaccendere, riaccensione",
+      "ru": "зажечь, зажигание",
+      "tr": "yeniden yakmak",
+      "uk": "запалити, запалення"
+    },
+    "oil": {
+      "de": "Öl",
+      "es": "aceite",
+      "fr": "huile",
+      "it": "olio",
+      "ru": "масло",
+      "tr": "yağ",
+      "uk": "олія"
+    },
+    "coins": {
+      "de": "Münzen",
+      "es": "monedas",
+      "fr": "pièces",
+      "it": "monete",
+      "ru": "монеты",
+      "tr": "jeton",
+      "uk": "монети"
+    },
+    "XP": {
+      "de": "XP",
+      "es": "XP",
+      "fr": "XP",
+      "it": "XP",
+      "ru": "XP",
+      "tr": "XP",
+      "uk": "XP"
+    },
+    "caravan": {
+      "de": "Karawane",
+      "es": "caravana",
+      "fr": "caravane",
+      "it": "carovana",
+      "ru": "караван",
+      "tr": "kervan",
+      "uk": "караван"
+    },
+    "gale": {
+      "de": "Sturm",
+      "es": "vendaval",
+      "fr": "tempête",
+      "it": "burrasca",
+      "ru": "шторм",
+      "tr": "fırtına",
+      "uk": "шторм"
+    },
+    "sealed chest": {
+      "de": "versiegelte Truhe",
+      "es": "cofre sellado",
+      "fr": "coffre scellé",
+      "it": "scrigno sigillato",
+      "ru": "запечатанный сундук",
+      "tr": "mühürlü sandık",
+      "uk": "запечатана скриня"
+    },
+    "spark round": {
+      "de": "Funkenrunde",
+      "es": "ronda de chispas",
+      "fr": "round d'étincelles",
+      "it": "round di scintille",
+      "ru": "раунд искр",
+      "tr": "kıvılcım turu",
+      "uk": "раунд іскор"
+    },
+    "booster": {
+      "de": "Booster",
+      "es": "potenciador",
+      "fr": "booster",
+      "it": "booster",
+      "ru": "бустер",
+      "tr": "güçlendirici",
+      "uk": "підсилювач"
+    },
+    "merge": {
+      "de": "zusammenführen",
+      "es": "fusionar",
+      "fr": "fusionner",
+      "it": "fondere",
+      "ru": "объединить",
+      "tr": "birleştirmek",
+      "uk": "об'єднати"
+    },
+    "reroll": {
+      "de": "neu würfeln",
+      "es": "relanzar",
+      "fr": "relancer",
+      "it": "rilanciare",
+      "ru": "обменять",
+      "tr": "yeniden çevirmek",
+      "uk": "перекинути"
+    },
+    "Steward": {
+      "de": "Steward",
+      "es": "Administrador",
+      "fr": "Intendant",
+      "it": "Steward",
+      "ru": "Стюард",
+      "tr": "Görevli",
+      "uk": "Стюард"
     }
   }
 }
