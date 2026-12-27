@@ -120,10 +120,20 @@ strings: [lantern]
 
       <button type="button" class="ln-info-btn" id="ln-info" aria-expanded="false" aria-controls="ln-hint">{{ "lantern.info_toggle" | t }}<span class="ln-info-arrow" aria-hidden="true">›</span></button>
       <!-- In the background (js/lantern.js, alertAway): a notification when an event or a round starts -->
-      <button type="button" class="ln-info-btn ln-alerts-btn" id="ln-alerts" aria-pressed="false" hidden><span aria-hidden="true">🔔</span><span id="ln-alerts-text"></span></button>
-      <!-- Phone alerts (js/lantern.js, syncDevice): stickers too, if the player asks -->
-      <label class="site-switch ln-alert-drops" id="ln-alert-drops" title="{{ "lantern.alerts_drops_help" | t }}" hidden><input type="checkbox" role="switch" id="ln-alert-drops-box"> {{ "lantern.alerts_drops" | t }}</label>
-      <p class="ln-hint" id="ln-alerts-device" hidden></p>
+      <button type="button" class="ln-info-btn ln-alerts-btn" id="ln-alerts" aria-expanded="false" aria-controls="ln-alerts-menu" hidden><span class="ln-alerts-bell" aria-hidden="true">🔔</span><span id="ln-alerts-text"></span><span class="ln-info-arrow" aria-hidden="true">›</span></button>
+      <div class="ln-alerts-menu" id="ln-alerts-menu" role="group" aria-labelledby="ln-alerts-text" hidden>
+        <label class="site-switch ln-alert-row"><input type="checkbox" role="switch" id="ln-alerts-box"> {{ "lantern.alerts_device" | t }}</label>
+        <!-- Phone alerts (js/lantern.js, syncDevice): stickers too, if the player asks -->
+        <label class="site-switch ln-alert-row" id="ln-alert-drops" title="{{ "lantern.alerts_drops_help" | t }}" hidden><input type="checkbox" role="switch" id="ln-alert-drops-box"> {{ "lantern.alerts_drops" | t }}</label>
+        <!-- No alerts between two hours of the player's day -->
+        <label class="site-switch ln-alert-row" id="ln-quiet" hidden><input type="checkbox" role="switch" id="ln-quiet-box"> {{ "lantern.quiet_label" | t }}</label>
+        <div class="ln-quiet-times" id="ln-quiet-times" hidden>
+          <label>{{ "lantern.quiet_from" | t }} <select id="ln-quiet-from" data-site-select></select></label>
+          <label>{{ "lantern.quiet_to" | t }} <select id="ln-quiet-to" data-site-select></select></label>
+          <p class="ln-hint">{{ "lantern.quiet_note" | t }}</p>
+        </div>
+        <p class="ln-hint" id="ln-alerts-device" hidden></p>
+      </div>
       <p class="ln-hint" id="ln-hint" hidden></p>
       <!-- Whether the live updates (Ably) are connected, and why not (js/lantern.js, drawLive) -->
       <p class="ln-hint ln-live" id="ln-live" hidden></p>
