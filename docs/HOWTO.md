@@ -594,7 +594,7 @@ at the front; for a new or changed scene, have Gemini mark its objects and floor
 (`_art/lantern-scene-masks/`, as DECISIONS says) and run `python3 _scripts/lantern_scene_props.py`. Courtyard's two paintings come from `python3 _scripts/lantern_courtyard.py`; after it, or after changing a scene's `SCENES` numbers in `api/_lantern.js` (and the same two in `_css/portal/77-lantern.css`), `node _scripts/lantern_flames.mjs scene=courtyard` remakes that scene's light and Discord pictures in every flame.
 
 To try it out before players do: dev.la-s78.app/lantern.html has its own game and, for
-Stewards, a **Test panel** in the Fire tab (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes), once `LANTERN_STEWARD_TOOLS` is `on` for Preview in Vercel (see above). The
+Stewards, a **Test panel** in the Fire tab, under **Only for testing** (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes), once `LANTERN_STEWARD_TOOLS` is `on` for Preview in Vercel (see above). The
 full checklist: `docs/LANTERN-TEST.md`. Albums are copied to the Gist once a day
 (`lantern-albums.json`); if the store ever loses them, ask Claude to put them back from there.
 

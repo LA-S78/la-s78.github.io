@@ -2434,7 +2434,6 @@ lantern:
   theme_courtyard: Внутрішній дворик
   theme_christmas: Різдво
   theme_newyear: Новий рік
-  theme_steward_note: 'Стюарди: змінює сторінку та повідомлення Discord для всіх.'
   theme_saved: 'Тему встановлено: {theme}.'
   sort_type: За рангом
   sort_rarity: За рідкістю

@@ -382,6 +382,12 @@ function drawDaily(lit) {
   if (line.textContent !== text) line.textContent = text;
 }
 
+/** The Fire tab's two Steward parts: each there while it has something in it. */
+function drawStewards() {
+  for (const id of ['ln-stew-all', 'ln-stew-test'])
+    $(id).hidden = !$(id).querySelector('.ln-theme-row:not([hidden]), .ln-test:not([hidden])');
+}
+
 /** Everything else, after each answer from the server. */
 function draw() {
   const d = state.data;
@@ -394,11 +400,19 @@ function draw() {
   drawShop();
   drawAlbum();
   $('ln-test').hidden = !d.test;
+  // On the live site its buttons are real: they stand with what affects everyone, and say so
+  const live = d.test === 'live';
+  const home = $(live ? 'ln-stew-all' : 'ln-stew-test');
+  if ($('ln-test').parentElement !== home) home.append($('ln-test'));
+  $('ln-test-title').textContent = t(live ? 'live_title' : 'test_title');
+  $('ln-test-note').textContent = t(live ? 'live_note' : 'test_note');
+  $('ln-test-wipe-all').textContent = t(live ? 'live_wipe' : 'test_wipe');
   // On the live site (Steward tools turned on) only rounds, events and wipes
   for (const b of $('ln-test').querySelectorAll('[data-test]'))
     b.hidden =
       ON_HOLD.includes(b.dataset.test) ||
       (d.test === 'live' && !LIVE_TESTS.includes(b.dataset.test));
+  drawStewards();
   drawTabs();
   drawFire();
   // Opened on the Ranking tab: its board, once the game is in
@@ -2629,6 +2643,7 @@ function drawTheme() {
   $('ln-theme-row').hidden = !theme.canSet;
   $('ln-far-row').hidden = !theme.canSet || !storeBase();
   if (theme.canSet && document.activeElement !== $('ln-theme')) $('ln-theme').value = theme.mode;
+  drawStewards();
 }
 
 /**
@@ -3183,12 +3198,13 @@ async function act(action) {
   }
 }
 
-/** The test panel (Stewards on the test site): a change, then the beacon as it is now. */
+/** The test panel (and, on the live site, its real events and wipes): a change, then the beacon now. */
 async function test(btn) {
   const what = btn.dataset.test;
+  const words = state.data.test === 'live' ? 'live' : 'test';
   if (
     what === 'wipe' &&
-    !(await window.siteDialog.confirm(t(`test_wipe_${btn.dataset.value}_confirm`), {
+    !(await window.siteDialog.confirm(t(`${words}_wipe_${btn.dataset.value}_confirm`), {
       ok: btn.textContent.trim(),
       danger: true,
     }))
@@ -3223,7 +3239,7 @@ async function test(btn) {
       if (r.started && !push.on) setTimeout(() => pollRound(true), 600);
     } else if (what === 'end' && json.beacon.event && !json.beacon.event.on) {
       // (the ending's own notice says how it went)
-    } else say([t('test_done')], 'ok');
+    } else say([t(`${words}_done`)], 'ok');
   } catch {
     say([t('failed')], 'bad');
   } finally {

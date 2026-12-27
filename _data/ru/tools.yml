@@ -2434,7 +2434,6 @@ lantern:
   theme_courtyard: Двор
   theme_christmas: Рождество
   theme_newyear: Новый год
-  theme_steward_note: 'Стюарды: меняет страницу и сообщение в Discord для всех.'
   theme_saved: 'Тема установлена: {theme}.'
   sort_type: По рангу
   sort_rarity: По редкости
