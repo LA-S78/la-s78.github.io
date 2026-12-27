@@ -2552,7 +2552,12 @@ lantern:
   alerts_said: Vous recevrez une notification lorsqu'un événement ou un round d'étincelles commence pendant que cet onglet est en arrière-plan (pendant 10 minutes après l'avoir quitté).
   alerts_blocked: Les notifications sont bloquées pour ce site dans les paramètres du navigateur.
   alerts_device_said: Cet appareil sera informé lorsqu'un round d'étincelles ou un événement commence, ou que le feu est presque éteint, même avec la page fermée.
+  alerts_device: Alertes sur cet appareil
   alerts_drops: Également lorsqu'un autocollant tombe
+  quiet_label: Heures de tranquillité
+  quiet_from: De
+  quiet_to: À
+  quiet_note: Aucune alerte de la Lanterne sur cet appareil entre ces heures.
   alerts_drops_help: Les autocollants sont souvent réclamés en quelques secondes, donc beaucoup de ces notifications arrivent trop tard.
   alerts_ios: Sur iPhone ou iPad, ajoutez ce site à votre écran d'accueil (Partager → Ajouter à l'écran d'accueil) et ouvrez-le depuis celui-ci pour être alerté avec la page fermée.
   test_oil: Huile {n}%

@@ -2552,7 +2552,12 @@ lantern:
   alerts_said: Riceverai una notifica quando un evento o un round di scintille inizia mentre questa scheda è in background (per 10 minuti da quando la lasci).
   alerts_blocked: Le notifiche sono bloccate per questo sito nelle impostazioni del browser.
   alerts_device_said: Questo dispositivo riceverà un avviso quando inizia un round di scintille o un evento, o il fuoco sta per spegnersi, anche con la pagina chiusa.
+  alerts_device: Avvisi su questo dispositivo
   alerts_drops: Anche quando cade un adesivo
+  quiet_label: Ore di silenzio
+  quiet_from: Da
+  quiet_to: Fino a
+  quiet_note: Nessun avviso della Lanterna su questo dispositivo tra questi orari.
   alerts_drops_help: Gli adesivi vengono spesso reclamati in pochi secondi, quindi molti di questi arrivano in ritardo.
   alerts_ios: Su iPhone o iPad, aggiungi questo sito alla schermata Home (Condividi → Aggiungi a schermata Home) e aprilo da lì per ricevere avvisi a pagina chiusa.
   test_oil: Olio {n}%

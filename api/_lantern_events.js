@@ -658,19 +658,21 @@ export function applySkip(b, { uid, name, now }) {
 /**
  * The event as the page and the message show it: names only, never IDs or the thief's barrel.
  * { kind, on, until, need, have, names, mine, searched: [spots], mySearch, result, caught } —
- * or null when there's none, or it ended more than TOLD_MS ago.
+ * or null when there's none, it ended more than TOLD_MS ago, or it waits at a cold fire: a
+ * relight before its time is up carries it on, so it isn't over yet (2026-12-27: it was told as
+ * failed at once, and its real ending never was).
  */
 export function eventView(b, uid, now) {
   const ev = b?.event;
   if (!ev || !EVENT_KINDS.includes(ev.kind)) return null;
   const on = eventOn(b, now);
-  if (!on && now - endedAt(ev) > TOLD_MS) return null;
+  if (!on && (now < endedAt(ev) || now - endedAt(ev) > TOLD_MS)) return null;
   const view = {
     kind: ev.kind,
     on,
     at: ev.at,
     until: ev.until,
-    // How it ended: solved, or it ran its course (or the fire went out meanwhile)
+    // How it ended: solved, or its time ran out
     result: on ? null : ev.end ? 'solved' : 'failed',
     // When it ended (the page tells a fresh ending once, as a notice)
     ended: on ? null : endedAt(ev),

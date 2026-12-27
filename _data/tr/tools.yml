@@ -2552,7 +2552,12 @@ lantern:
   alerts_said: Bu sekme arka planda olduğunda (ayrıldıktan sonra 10 dakika boyunca) bir etkinlik veya kıvılcım turu başladığında bildirim alacaksınız.
   alerts_blocked: Tarayıcı ayarlarında bu site için bildirimler engellenmiş.
   alerts_device_said: Sayfa kapalı olsa bile, bir kıvılcım turu veya etkinlik başladığında ya da ateş sönmek üzereyken bu cihaz bilgilendirilecektir.
+  alerts_device: Bu cihazdaki uyarılar
   alerts_drops: Ayrıca bir çıkartma düştüğünde
+  quiet_label: Sessiz saatler
+  quiet_from: Başlangıç
+  quiet_to: Bitiş
+  quiet_note: Bu saatler arasında bu cihazda Fener uyarısı verilmez.
   alerts_drops_help: Çıkartmalar genellikle saniyeler içinde kapılır, bu yüzden bunların çoğu çok geç ulaşır.
   alerts_ios: iPhone veya iPad'de, bu siteyi Ana Ekranınıza ekleyin (Paylaş → Ana Ekrana Ekle) ve sayfa kapalıyken uyarılmak için oradan açın.
   test_oil: Yağ {n}%
