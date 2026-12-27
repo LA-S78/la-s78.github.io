@@ -28,6 +28,9 @@
 //     players have pressed), every press shows to all, and the start can always be solved in
 //     TORCH_MOVES presses. All lit within TORCH_MS: TORCH_OIL of oil, and stickers shared among
 //     those who pressed. Nothing is lost if they stay dark.
+//   - 🌠 A shooting star (owner, 2026-12-27): for STAR_MS every player has one wish, and each
+//     wish comes true at once: a little XP, and one of WISHES by chance (coins, more XP or a
+//     sticker). No race, nothing to solve, no need of others, and the oil is left alone.
 // Failing costs only the oil lost meanwhile. One event at a time, none for EVENT_GAP after the
 // last, and none on a cold beacon but the caravan.
 //
@@ -109,6 +112,17 @@ export const rescueCost = (level, step = 0) =>
   Math.min(RESCUE_MAX, Math.round(((50 + 5 * level) * 1.5 ** Math.max(0, step)) / 5) * 5);
 /** A press's coins for a price: a twelfth, to the nearest 5 (so about 12 presses, whatever it costs). */
 export const chipFor = (need) => Math.max(5, Math.round(need / 12 / 5) * 5);
+/**
+ * The shooting star (owner, 2026-12-27: "Keep it at 5 minutes"): how long it stays, and what a
+ * wish brings on top of REWARD.wish, each with its chance (they add up to 1).
+ */
+export const STAR_MS = 5 * MIN;
+export const WISHES = [
+  { chance: 0.5, coins: 5 },
+  { chance: 0.25, coins: 12 },
+  { chance: 0.15, xp: 30 },
+  { chance: 0.1, sticker: true },
+];
 export const DAMP_MS = 20 * MIN;
 export const DAMP_NEED = 3;
 export const KINDLING_COST = 20;
@@ -134,6 +148,7 @@ export const REWARD = {
   kindling: { xp: 15, coins: 0 },
   torch: { xp: 10, coins: 4 },
   chest: { xp: 10, coins: 4 },
+  wish: { xp: 10, coins: 0 },
 };
 /**
  * A solved event's stickers (owner, 2026-12-19): 100% shared among its helpers, each rolling
@@ -147,14 +162,14 @@ export const GIFT_MAX = 0.5;
 export const giftChance = (share) => Math.min(GIFT_MAX, Math.max(GIFT_MIN, share));
 /** How long after an event ended the message and page still say how it went. */
 const TOLD_MS = 30 * MIN;
-export const EVENT_KINDS = ['gale', 'thief', 'caravan', 'damp', 'torches', 'chest'];
+export const EVENT_KINDS = ['gale', 'thief', 'caravan', 'damp', 'star', 'torches', 'chest'];
 /**
  * The kinds the dice may bring. The signal lanterns and the sealed chest are not among them yet (owner,
  * 2026-12-27: "start outside of the event pool, only able to be started by a steward command,
  * and giving no rewards when ran from the steward command"): a Steward's start is a trial
  * (event.trial), which gives no oil, XP, coins or stickers, and sends no phone alert.
  */
-export const EVENT_POOL = ['gale', 'thief', 'caravan', 'damp'];
+export const EVENT_POOL = ['gale', 'thief', 'caravan', 'damp', 'star'];
 /**
  * Events on hold (owner, 2026-12-27: "disable them and their Discord commands"): the signal
  * lanterns and the sealed chest, tried as trials and put away with known faults unfixed (the
@@ -259,6 +274,32 @@ export function applyChest(b, { uid, name, guess, now, rand = Math.random, stick
   };
 }
 
+/**
+ * A wish on the shooting star (pure): { beacon, result: 'wished', xp, coins, gift } (gift: the
+ * sticker found, or null; saved with the wish, so the ending can tell it), or { result: 'none' |
+ * 'already' } with no beacon. `rand`: which of WISHES, then the sticker.
+ */
+export function applyWish(b, { uid, name, now, rand = Math.random, stickers = STICKERS }) {
+  if (!eventOn(b, now) || b.event.kind !== 'star') return { result: 'none' };
+  const ev = b.event;
+  if (ev.by.some((x) => x.uid === uid)) return { result: 'already' };
+  const who = { uid, name: String(name).slice(0, 60) };
+  let left = rand();
+  const got = WISHES.find((w) => (left -= w.chance) < 0) || WISHES[0];
+  const s = got.sticker ? rollSticker(rand, stickers) : null;
+  const gift = s ? { ...who, sticker: s.id, rarity: s.rarity } : null;
+  return {
+    beacon: {
+      ...b,
+      event: { ...ev, by: [...ev.by, who], ...(gift ? { gifts: [...giftsIn(ev), gift] } : {}) },
+    },
+    result: 'wished',
+    xp: REWARD.wish.xp + (got.xp || 0),
+    coins: REWARD.wish.coins + (got.coins || 0),
+    gift,
+  };
+}
+
 /** How many presses a player has left: one, and a second once enough different players pressed. */
 export function torchLeft(ev, uid) {
   const presses = ev?.presses || [];
@@ -354,6 +395,7 @@ export function startEvent(b, kind, { now, rand = Math.random }) {
   if (kind === 'caravan') {
     return { ...base, until: now + CARAVAN_MS, need: CARAVAN_COST, paid: [] };
   }
+  if (kind === 'star') return { ...base, until: now + STAR_MS, by: [] };
   if (kind === 'damp') return { ...base, until: now + DAMP_MS, need: DAMP_NEED, by: [] };
   return {
     ...base,
@@ -691,6 +733,16 @@ export function eventView(b, uid, now) {
       names: ev.by.map((x) => x.name),
       mine: Boolean(uid) && ev.by.some((x) => x.uid === uid),
     });
+  } else if (ev.kind === 'star') {
+    const have = ev.by.length;
+    Object.assign(view, {
+      // Nothing to solve: it went well if anyone wished
+      result: on ? null : have ? 'solved' : 'failed',
+      have,
+      mine: Boolean(uid) && ev.by.some((x) => x.uid === uid),
+      // (each finder is told at once; everyone else once it's over)
+      gifts: on ? [] : view.gifts,
+    });
   } else if (ev.kind === 'damp') {
     Object.assign(view, {
       need: ev.need,
@@ -840,6 +892,34 @@ async function giveGifts(ev, uid, env, now) {
 async function payBack(uid, n, env) {
   if (!(n > 0)) return;
   await store([['HINCRBY', playerKey(uid, env), 'coins', n]], { env });
+}
+
+/**
+ * A player's wish on the shooting star (applyWish), theirs at once: { result: 'none' | 'already' }
+ * or { result: 'wished', ...the reward, gift }.
+ */
+export async function wish({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
+  const stickers = await currentStickers({ env });
+  const out = await changeBeacon((b) => applyWish(b, { uid, name, now, rand, stickers }), {
+    env,
+    now,
+    act: actOf('wish', { name, avatar, uid, tab }),
+  });
+  if (!out?.beacon) return out || { result: 'none' };
+  return {
+    result: out.result,
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+    // (theirs only: the event holds everyone's so far)
+    ...(await giveGifts({ gifts: out.gift ? [out.gift] : [] }, uid, env, now)),
+  };
 }
 
 /** A player shields the flame from the gale (applyShield), rewarded when it counts. */

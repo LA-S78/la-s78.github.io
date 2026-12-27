@@ -575,6 +575,41 @@
     radial-gradient(circle, #f5faff 0 2.2px, transparent 3.2px) 90px 140px / 220px 165px;
   animation: ln-snow-near 2.6s linear infinite;
 }
+/* The shooting star (an event, 2026-12-27): its picture flies level, head first to the right,
+   and the box's slant takes it down across the top of the scene; then a pause, unseen. */
+.ln-comet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.ln-comet[hidden],
+.ln-app.is-round .ln-comet {
+  display: none;
+}
+.ln-comet img {
+  position: absolute;
+  top: 3%;
+  left: 0;
+  width: 58%;
+  height: auto;
+  transform: translate(-105%, -40%) rotate(7deg);
+  animation: ln-comet 7s linear infinite;
+}
+@keyframes ln-comet {
+  28%,
+  100% {
+    transform: translate(180%, 60%) rotate(7deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-comet img {
+    animation: none;
+    transform: translate(45%, 0) rotate(7deg);
+  }
+}
 @keyframes ln-snow {
   to {
     background-position:

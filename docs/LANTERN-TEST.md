@@ -87,6 +87,10 @@ There are two places to test:
       caravan waits, rolling the barrel over once it's paid (in Discord too); damp wood: rain,
       wet logs at the brazier's foot and steam rising over the flames (in Discord the rain holds
       still); a coin pouch and a bundle of kindling on their buttons.
+- [ ] **Shooting star:** test panel **Shooting star now**: the star crosses the top of the scene every
+      few seconds, 🌠 Make a wish works once a player and says what it brought (coins, XP or a
+      sticker). The Stoke button works all the while. After 5 minutes (or **End the event**) the
+      outcome says how many wishes were made and who found a sticker, in Discord too.
 - [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
       and **Wipe stickers** each clear only that. **Wipe the test game**: everything.
 

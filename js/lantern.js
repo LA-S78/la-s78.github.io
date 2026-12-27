@@ -48,6 +48,7 @@ const LIVE_TESTS = [
   'thief',
   'caravan',
   'damp',
+  'star',
   'torches',
   'chest',
   'end',
@@ -248,7 +249,7 @@ async function api(method, body, { place = false, what = '1' } = {}) {
     init.headers['Content-Type'] = 'application/json';
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)
-    const shown = /^lantern-(stoke|claim|shield|search|chip|dry|kindling)$/.test(
+    const shown = /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish)$/.test(
       body?.action || '',
     );
     init.body = JSON.stringify({
@@ -1242,6 +1243,7 @@ const eventTitle = (ev) =>
           caravan: 'caravan_title',
           damp: 'damp_title',
           gale: 'gale_title',
+          star: 'star_title',
           torches: 'torches_title',
           chest: 'chest_title',
         }[ev.kind] || 'thief_title',
@@ -1309,6 +1311,15 @@ function drawEvent() {
         'btn-secondary',
         `${icon('kindling', 109, 72)} ${esc(t('kindling_btn', { cost: ev.cost }))}`,
       );
+  } else if (ev.kind === 'star') {
+    $('ln-event-title').textContent = eventTitle(ev);
+    $('ln-event-text').textContent = t(ev.mine ? 'star_mine' : 'star_text', {
+      have: ev.have,
+      when: until,
+    });
+    acts.innerHTML = !ev.mine
+      ? btn('wish', 'btn-primary', `${icon('star-small', 96, 96)} ${esc(t('star_btn'))}`)
+      : '';
   } else if (ev.kind === 'chest') {
     // The sealed chest: every try and its answer, the three dials, and the button that tries
     // the setting. What's picked is kept here between redraws (chestPicks), per event
@@ -1411,27 +1422,34 @@ function eventOutcome(ev) {
           : solved
             ? t('damp_dried', { names })
             : t('damp_passed')
-        : ev.kind === 'torches'
+        : ev.kind === 'star'
           ? solved
-            ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
-            : t('torches_dark')
-          : ev.kind === 'chest'
-            ? chestOutcome(ev, solved, names)
-            : ev.kind === 'gale'
-              ? solved
-                ? t('gale_calmed', { names })
-                : t('gale_passed')
-              : ev.caught
-                ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-                : t('thief_escaped');
-  const gifts = (ev.gifts || []).map((g) => {
-    const s = state.data.stickers.find((x) => x.id === g.sticker);
-    return t(g.mine ? 'event_gift_mine' : 'event_gift', {
-      name: g.name,
-      sticker: s?.name || g.sticker,
-      rarity: rarityName(g.rarity),
+            ? t('star_faded', { have: ev.have })
+            : t('star_missed')
+          : ev.kind === 'torches'
+            ? solved
+              ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
+              : t('torches_dark')
+            : ev.kind === 'chest'
+              ? chestOutcome(ev, solved, names)
+              : ev.kind === 'gale'
+                ? solved
+                  ? t('gale_calmed', { names })
+                  : t('gale_passed')
+                : ev.caught
+                  ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+                  : t('thief_escaped');
+  // (a wish's own sticker was told with the wish: again here, it would read as a second one)
+  const gifts = (ev.gifts || [])
+    .filter((g) => !(ev.kind === 'star' && g.mine))
+    .map((g) => {
+      const s = state.data.stickers.find((x) => x.id === g.sticker);
+      return t(g.mine ? 'event_gift_mine' : 'event_gift', {
+        name: g.name,
+        sticker: s?.name || g.sticker,
+        rarity: rarityName(g.rarity),
+      });
     });
-  });
   return [`📜 ${line}`, ...gifts];
 }
 
@@ -1462,7 +1480,7 @@ function tellEnded(ev) {
   if (!ev || ev.on || state.toldEnd === ev.at || stored(TOLD_END_KEY) === String(ev.at)) return;
   toldEnd(ev.at);
   if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
-  const g = (ev.gifts || []).find((x) => x.mine);
+  const g = ev.kind === 'star' ? null : (ev.gifts || []).find((x) => x.mine);
   if (g && state.toldGift !== ev.at) markNew(g.sticker);
   tell(
     eventOutcome(ev),
@@ -1524,6 +1542,11 @@ function drawEventArt(ev) {
   drawSignal(ev);
   $('ln-gale').hidden = !(ev?.on && ev.kind === 'gale');
   $('ln-damp').hidden = !(ev?.on && ev.kind === 'damp');
+  // The shooting star crossing over the fire (its picture fetched with the first one)
+  const star = $('ln-comet');
+  star.hidden = !(ev?.on && ev.kind === 'star');
+  if (!star.hidden && !star.firstChild.getAttribute('src'))
+    star.firstChild.src = `${EVENT_ART}star.webp`;
   // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
   const caravan = $('ln-caravan');
   const stop =
@@ -1584,6 +1607,7 @@ async function helpEvent(btn) {
       'chipped',
       'bought',
       'dried',
+      'wished',
       'skipped',
       'opened',
     ].includes(r.result);
@@ -3521,6 +3545,7 @@ const FEED_KINDS = [
   'dry',
   'dried',
   'kindling',
+  'wish',
   'chip',
   'bought',
 ];

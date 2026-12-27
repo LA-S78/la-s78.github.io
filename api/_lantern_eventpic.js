@@ -69,6 +69,7 @@ export const ARTS = [
   'damp',
   'chest',
   'chestopen',
+  'star',
   ...SIGNALS,
 ];
 /** Who stands beside the brazier: their picture, and their width (in a scene; on Classic). */
@@ -91,6 +92,12 @@ export const frontPicture = (theme) => `/images/lantern/${theme}/scene-front.web
 const DAMP = {
   scene: { steam: { x: 0.5, bottom: 0.5, w: 0.22 }, logs: { right: 0.06, bottom: 0.05, w: 0.24 } },
   classic: { steam: { x: 0.5, bottom: 0.52, w: 0.32 }, logs: { right: 0, bottom: 0.01, w: 0.34 } },
+};
+/** The shooting star over the brazier: how wide with its tail, how far from the left, how far
+ *  down, and its slant (degrees); on Classic in a band of night above the brazier. */
+const STAR = {
+  scene: { w: 0.7, left: 0.16, top: 0.015, turn: 7, band: 0 },
+  classic: { w: 0.92, left: 0.04, top: 0.02, turn: 7, band: 0.2 },
 };
 const STATES = ['roaring', 'steady', 'smoldering', 'cold'];
 const FIRES = ['fire', ...FLAME_IDS.filter(Boolean)];
@@ -341,6 +348,7 @@ export async function drawEventPicture(
   // damp wood two, so its steam rises slowly (3 s)
   const damp = art === 'damp';
   const signal = isSignal(art) ? SIGNAL[classic ? 'classic' : 'scene'] : null;
+  const shooting = art === 'star' ? STAR[classic ? 'classic' : 'scene'] : null;
   const loops = damp ? 2 : 1;
   const count = n * loops;
 
@@ -348,8 +356,8 @@ export async function drawEventPicture(
   const fig = FIGURES[art];
   const room = classic && fig ? Math.round(w * fig.room) : 0;
   const cw = w + room;
-  // (the signal lanterns on Classic: a band of night above the brazier for them to hang in)
-  const up = signal ? Math.round(h * signal.band) : 0;
+  // (the signal lanterns and the shooting star on Classic: a band of night above the brazier)
+  const up = Math.round(h * ((signal || shooting)?.band || 0));
   const ch = h + up;
   const thiefW = fig ? Math.round(w * (classic ? fig.classic : fig.scene)) : 0;
   const thiefPng = fig ? await sharp(overlay).resize({ width: thiefW }).png().toBuffer() : null;
@@ -387,9 +395,11 @@ export async function drawEventPicture(
   const skyPng = wind ? sky(cw, h) : null;
   // The scenes cover their whole picture, so there's no see-through layer to keep; Classic's
   // brazier stands alone, and in a gale on the night's blue (the wind needs a sky to show on)
-  const opaque = !classic || art === 'gale' || damp || Boolean(signal);
+  const opaque = !classic || art === 'gale' || damp || Boolean(signal || shooting);
   const background =
-    classic && (art === 'gale' || damp || signal) ? { r: 20, g: 26, b: 42, alpha: 1 } : CLEAR;
+    classic && (art === 'gale' || damp || signal || shooting)
+      ? { r: 20, g: 26, b: 42, alpha: 1 }
+      : CLEAR;
   // The signal lanterns: each on its chain from the top, burning or dark, its number under it
   // (they stand still: only the flames below move, so the picture stays small)
   let hung = null;
@@ -419,6 +429,30 @@ export async function drawEventPicture(
     hung.unshift({ input: Buffer.from(svg), left: 0, top: 0 });
   }
 
+  // The shooting star with its tail, still (crossing, every frame would carry it: the page has it
+  // fly), cut to the picture where its slant takes it past the edge
+  let star = null;
+  if (shooting) {
+    const left = Math.round(w * shooting.left);
+    const top = Math.round(ch * shooting.top);
+    const flown = await sharp(overlay)
+      .resize({ width: Math.round(w * shooting.w) })
+      .rotate(shooting.turn, { background: CLEAR })
+      .png()
+      .toBuffer();
+    const size = await sharp(flown).metadata();
+    const input = await sharp(flown)
+      .extract({
+        left: 0,
+        top: 0,
+        width: Math.min(size.width, cw - left),
+        height: Math.min(size.height, ch - top),
+      })
+      .png()
+      .toBuffer();
+    star = { input, left, top };
+  }
+
   const raws = [];
   for (let i = 0; i < count; i++) {
     const t = i / count; // 0 → 1 over the loop
@@ -444,6 +478,8 @@ export async function drawEventPicture(
         );
       }
       layers.push(logs);
+    } else if (star) {
+      layers.push(star);
     } else if (hung) {
       layers.push(...hung);
     } else {
@@ -548,7 +584,13 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
       ? ['logs.webp', 'steam.webp']
       : isSignal(want.art)
         ? ['lantern-lit.webp', 'lantern-dark.webp']
-        : [want.art === 'gale' ? 'gale.webp' : FIGURES[want.art].file];
+        : [
+            want.art === 'gale'
+              ? 'gale.webp'
+              : want.art === 'star'
+                ? 'star.webp'
+                : FIGURES[want.art].file,
+          ];
   const [base, front, ...arts] = await Promise.all([
     // (a coloured flame's from the picture store, else the site's copy)
     fetchStored(basePath, { fetchImpl }).then((b) => b || fetchPicture(site, basePath, fetchImpl)),
