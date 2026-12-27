@@ -2581,7 +2581,50 @@ function drawTheme() {
     });
   }
   $('ln-theme-row').hidden = !theme.canSet;
+  $('ln-far-row').hidden = !theme.canSet || !storeBase();
   if (theme.canSet && document.activeElement !== $('ln-theme')) $('ln-theme').value = theme.mode;
+}
+
+/**
+ * Where the pictures kept outside the site are (picture_host, _config.yml), or '' when there's
+ * no such store. The Discord Activity may only load from its own address, so there it's the
+ * /pictures URL mapping (docs/HOWTO.md, "Set up the picture store").
+ */
+function storeBase() {
+  const host = $('ln-far-row').dataset.host;
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host)) return '';
+  return /\.discordsays\.com$/.test(location.hostname) ? '/pictures' : `https://${host}`;
+}
+
+const STORE_WAIT_MS = 30 * 1000;
+
+/**
+ * The picture store's trial (owner, 2026-12-27): one storm picture over the fire, on this
+ * screen only, and how long it took. The fire stays until the picture is here, so a store that
+ * can't be reached changes nothing. Pressed again: the fire.
+ */
+async function tryStore(btn) {
+  const img = $('ln-far');
+  const stage = $('ln-brazier');
+  const show = (on) => {
+    stage.classList.toggle('is-far', on);
+    btn.setAttribute('aria-pressed', String(on));
+    if (!on) img.removeAttribute('src');
+  };
+  if (stage.classList.contains('is-far')) return show(false);
+  btn.disabled = true;
+  const started = Date.now();
+  const loaded = await new Promise((done) => {
+    img.onload = () => done(true);
+    img.onerror = () => done(false);
+    setTimeout(() => done(false), STORE_WAIT_MS);
+    img.src = `${storeBase()}/lantern/trial/storm-indigo-roaring.webp`;
+  });
+  img.onload = img.onerror = null;
+  btn.disabled = false;
+  show(loaded);
+  if (loaded) say([t('store_ok', { n: Math.round((Date.now() - started) / 100) / 10 })], 'ok');
+  else say([t('store_bad')], 'bad');
 }
 
 /** A Steward picks the theme for everyone. */
@@ -4398,6 +4441,7 @@ function start() {
     if (btn && !btn.disabled) buyAchShiny(btn);
   });
   $('ln-theme').addEventListener('change', (e) => pickTheme(e.target));
+  $('ln-far-btn').addEventListener('click', (e) => tryStore(e.currentTarget));
   document.querySelector('.ln-sort').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-sort-btn');
     if (btn) setSort(btn.dataset.sort);

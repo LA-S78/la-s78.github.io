@@ -45,6 +45,8 @@ strings: [lantern]
           <img class="ln-layer" data-state="steady" data-src="/images/lantern/brazier-steady.webp" alt="" width="330" height="391" decoding="async">
           <img class="ln-layer" data-state="smoldering" data-src="/images/lantern/brazier-smoldering.webp" alt="" width="330" height="391" decoding="async">
           <img class="ln-layer" data-state="cold" data-src="/images/lantern/brazier-cold.webp" alt="" width="330" height="391" decoding="async">
+          <!-- The picture store's trial (js/lantern.js tryStore): over the fire, for one Steward -->
+          <img class="ln-far" id="ln-far" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
           <canvas class="ln-embers" id="ln-embers" aria-hidden="true"></canvas>
         </button>
         <!-- Events (api/_lantern_events.js): the gale's wind over the brazier, the oil thief beside it -->
@@ -322,6 +324,12 @@ strings: [lantern]
               <option value="newyear">{{ "lantern.theme_newyear" | t }}</option>
             </select>
             <p class="ln-theme-note">{{ "lantern.theme_steward_note" | t }}</p>
+          </div>
+
+          <!-- The picture store's trial (owner, 2026-12-27): Stewards, once _config.yml has its address -->
+          <div class="ln-theme-row" id="ln-far-row" data-host="{{ site.picture_host | escape }}" hidden>
+            <button type="button" class="btn" id="ln-far-btn" aria-pressed="false">{{ "lantern.store_try" | t }}</button>
+            <p class="ln-theme-note">{{ "lantern.store_note" | t }}</p>
           </div>
 
           <!-- The test panel (step L3): Stewards on the test site only (the server says so) -->
