@@ -466,7 +466,7 @@ bot_lantern:
   chip_poor: "🪙 No tienes monedas para contribuir."
   caravan_btn: Contribuir con {n} ({have}/{need})
   caravan_bought: "🐪 El barril de la caravana fue introducido (+{oil}%), pagado por {names}."
-  caravan_left_xp: "🐪 La caravana se fue sin que se completara el pago: se devolvieron las monedas y se retiró la XP por contribuir."
+  caravan_left_xp: "🐪 La caravana se fue sin que se completara el pago: se devolvieron las monedas y se retiró la EXP por contribuir."
   caravan_left_none: "🐪 La caravana siguió su camino: nadie compró su barril."
   damp_on: "🌧️ **¡Madera húmeda!** Un avivado añade la mitad de su aceite hasta que {need} jugadores sequen la madera ({have}/{need}), o alguien compre leña seca por 🪙 {cost}. Se seca sola {when}."
   damp_btn: Secar la madera ({have}/{need})

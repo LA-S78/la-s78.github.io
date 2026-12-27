@@ -2614,7 +2614,7 @@ lantern:
   feed_bought: "{name} ha pagato la carovana"
   caravan_btn: Contribuisci con {n}
   caravan_bought: Il barile della carovana è stato versato nel fuoco (+{oil}%), pagato da {names}.
-  caravan_left_xp: 'La carovana è partita senza essere pagata: le monete sono tornate indietro, insieme ai PE per il contributo.'
+  caravan_left_xp: 'La carovana è partita senza essere pagata: le monete sono tornate indietro e i PE per il contributo sono stati ritirati.'
   caravan_left_none: 'La carovana è passata oltre: nessuno ha comprato il barile.'
   damp_title: Legna umida!
   damp_text: Un'alimentazione aggiunge metà del suo olio finché {need} giocatori non asciugano la legna ({have}/{need} finora), o qualcuno compra legna secca per {cost} monete. Si asciuga da sola {when}.

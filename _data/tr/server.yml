@@ -466,7 +466,7 @@ bot_lantern:
   chip_poor: "🪙 Katkıda bulunacak paran yok."
   caravan_btn: "{n} katkıda bulun ({have}/{need})"
   caravan_bought: "🐪 Kervanın varili eklendi (+{oil}%), ödeyen: {names}."
-  caravan_left_xp: "🐪 Kervan ödenmeden ayrıldı: paralar ve katkı XP'si iade edildi."
+  caravan_left_xp: "🐪 Kervan ödenmeden ayrıldı: paralar iade edildi ve katkı için verilen XP geri alındı."
   caravan_left_none: "🐪 Kervan yoluna devam etti: kimse varili almadı."
   damp_on: "🌧️ **Nemli odun!** {need} oyuncu odunu kurutana kadar bir körükleme yağın yarısını ekler ({have}/{need}), veya birisi 🪙 {cost} karşılığında kuru çıra alır. {when} kendiliğinden kurur."
   damp_btn: Odunu kurut ({have}/{need})
