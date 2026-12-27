@@ -1,6 +1,7 @@
 // api/calendar.js
 // GET: the calendar page's data. Also hosts: POST check-reminders, the 5-minute timed job
-// (reminders, Top 4 race, Stats snapshot, Sanctuary skins, renamed alliances, Lantern colour).
+// (reminders, Top 4 race, Stats snapshot, Sanctuary skins, renamed alliances, Lantern colour),
+// check-lantern (every minute) and save-costs (once a day, the costs card).
 // Map of every endpoint: docs/API-MAP.md.
 import { describeRotation, getCycleState, DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { isGistConfigured, readGist, gistJson } from './_gist.js';
@@ -159,6 +160,27 @@ async function handler(req, res) {
     } catch (err) {
       console.error('Lantern check failed:', err);
       return res.status(500).json({ error: err.message || 'Lantern check failed.' });
+    }
+  }
+
+  // The costs card's daily totals (api/_costs.js), from .github/workflows/costs.yml: the live
+  // site only, as the test site reads the same figures and must not change them
+  if (req.method === 'POST' && req.body?.action === 'save-costs') {
+    if (!process.env.REMINDER_SECRET) {
+      return res.status(503).json({ error: 'REMINDER_SECRET is not set on this deployment.' });
+    }
+    if (!fromReminderSchedule(req)) return res.status(401).json({ error: 'Not allowed.' });
+    if (process.env.VERCEL_ENV === 'preview') {
+      return res.status(403).json({ error: 'The live site only.' });
+    }
+    try {
+      const { saveCosts } = await import('./_costs.js');
+      await saveCosts(req.body.costs);
+      return res.status(200).json({ saved: true });
+    } catch (err) {
+      if (err.message === 'bad costs') return res.status(400).json({ error: 'bad costs' });
+      console.error('Costs not saved:', err);
+      return res.status(500).json({ error: 'Costs not saved.' });
     }
   }
 

@@ -2193,30 +2193,20 @@ lantern_engage:
   col_players: Oyuncular
   note: 'Oyuncu sayıları, kaç farklı kişinin oynadığına dair tahminlerdir: Kimlik veya isim tutulmaz, sadece sayı tutulur. İki farklı yerden oynayan bir oyuncu "Oyuncular" kısmında bir kez, her bir yer için de birer kez sayılır. Sayfanın otomatik kontrolleri sayılmaz, sadece oyuncuların yaptıkları sayılır; albüm ve mağaza sayfada her zaman ekranda olduğu için sadece Discord''da sayılırlar.'
 usage_card:
-  title: Ücretsiz plan kullanımı
   loading: Yükleniyor…
   failed: 'Kullanım verileri yüklenemedi: {error}'
-  help: 'Site, kendi ücretsiz plan kullanımını sayar: Upstash depolama komutları ve Vercel Aktif CPU ve fonksiyon çağrıları. Canlı site ve test sitesi her ikisini de paylaştığından, her ikisi de sayılır. Her sunucu sayılarını birkaç dakikada bir kaydeder, bu yüzden rakamlar biraz geriden gelir ve biraz düşüktür; Upstash ve Vercel''in kendi sayfaları kesin bilgiyi verir.'
   reload: Yenile
   meter_commands: Upstash depolama komutları
-  meter_cpuMs: Vercel Aktif CPU
-  meter_calls: Vercel fonksiyon çağrıları
   state_ok: Tamam
   state_watch: İzleniyor
   state_over: Ay sonunda aşıldı
   bar_label: "%{used} kullanıldı, ay sonunda %{projected} olacak"
-  used: "{limit} üzerinden {used} ({pct}%)"
-  projected: tahmini {n}
-  today: Bugün {n}
-  pace: günlük yaklaşık {n}
   sites: Canlı {live} · test sitesi {dev}
   lined_from: "{when} tarihinde gerçek rakamlarla eşleştirildi"
   flag_passes: "{what}: bu hızla ay sonu yaklaşık {n} olacak, {when} civarında ücretsiz limit aşılacak."
   flag_over: "{what}: {n} kullanıldı, ücretsiz limit aşıldı."
-  not_counted: 'Burada sayılmayanlar: Vercel''in fonksiyon depolaması, veri transferi ve CDN istekleri (bunları sadece Vercel görebilir).'
   parts_title: Bugünkü kullanımın dağılımı
   outside_cpu: 'Çağrıların dışında: {starts} başlangıç {n} sunucu ({each} civarında her biri) · {after} yanıtlamadan sonra (resimler, canlı güncellemeler, kaydetme) ve çağrılar arasında.'
-  parts_note: Bir parçanın CPU'su çağrı başına ölçülür, bu yüzden aynı anda çalışan çağrılar bir kısmını iki kez sayabilir; yukarıdaki sayaç her sunucunun CPU'sunu bir kez sayar.
   nothing_yet: Bugün henüz bir şey sayılmadı.
   col_part: Sitenin parçası
   col_commands: Depolama komutları
@@ -2235,13 +2225,8 @@ usage_card:
   hours: "{h} s {m} dk"
   minutes: "{m} dk {s} sn"
   seconds: "{s} sn"
-  line_title: Gerçek rakamlarla eşleştirme
-  line_help: Upstash ve Vercel'in şu anda gösterdiklerini girin (herhangi biri; boş bırakılanlar sonuncuyu korur). Kart oradan itibaren kendi sayılarını ekler ve aradaki farkı belirtir. Bir planın ayı 1'inde başlamıyorsa, başlangıç gününü girin.
   field_commands: Bu ayki Upstash komutları
-  field_cpu: Vercel Aktif CPU (dakika)
-  field_calls: Vercel fonksiyon çağrıları
   field_upstash_day: Upstash ayı şu gün başlar
-  field_vercel_day: Vercel ayı şu gün başlar
   save: Kaydet
   saved: Kaydedildi.
   fewer: daha az
