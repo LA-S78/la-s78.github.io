@@ -2509,7 +2509,6 @@ lantern:
   stew_all: Affecte tout le monde
   stew_all_note: 'Intendants seulement. Ce que vous changez ici est réel : cela change le jeu pour chaque joueur, sur la page et dans Discord.'
   stew_test: Uniquement pour les tests
-  stew_test_note: Intendants seulement. Rien ici ne change le vrai jeu.
   live_title: Démarrer des événements, ou effacer
   live_note: Ceci agit sur le vrai jeu. Les rounds et événements commencent immédiatement, pour tout le monde. Un effacement ne peut pas être annulé.
   live_wipe: Tout effacer
@@ -2527,9 +2526,10 @@ lantern:
   shape_roaring: Rugissant
   shape_steady: Stable
   shape_low: Faible
-  shape_note: Intendants seulement. Affiche un feu qui n'est pas encore dans le jeu, sur votre écran uniquement. Rien n'est enregistré.
+  shape_live: Mes alimentations réelles
+  shape_here: Uniquement sur votre écran.
+  shape_live_on: Tout le monde le verra dès votre prochaine alimentation.
   shape_loading: Chargement de l'image…
-  shape_ok: Sur votre écran uniquement. L'image a été chargée en {n} secondes.
   shape_bad: Cette image n'a pas pu être chargée, donc rien n'a été modifié.
   test_title: Panneau de test
   test_note: 'Intendants sur le site de test uniquement : modifie le jeu de test pour tout le monde. Jamais sur le site en ligne.'

@@ -2509,7 +2509,6 @@ lantern:
   stew_all: Herkesi etkiler
   stew_all_note: 'Sadece Görevliler için. Burada yaptığınız değişiklikler gerçektir: hem sayfada hem de Discord''da her oyuncu için oyunu değiştirir.'
   stew_test: Sadece test için
-  stew_test_note: Sadece Görevliler için. Buradaki hiçbir şey gerçek oyunu değiştirmez.
   live_title: Etkinlikleri başlat veya sıfırla
   live_note: Bunlar gerçek oyun üzerinde etkilidir. Turlar ve etkinlikler herkes için anında başlar. Bir sıfırlama işlemi geri alınamaz.
   live_wipe: Her şeyi sıfırla
@@ -2527,9 +2526,10 @@ lantern:
   shape_roaring: Gürleyen
   shape_steady: Sabit
   shape_low: Düşük
-  shape_note: Sadece Görevliler için. Oyunda henüz olmayan bir ateşi sadece sizin ekranınızda gösterir. Hiçbir şey kaydedilmez.
+  shape_live: Gerçek körüklemelerim
+  shape_here: Sadece sizin ekranınızda.
+  shape_live_on: Bir sonraki körüklemenizden itibaren herkes tarafından görülür.
   shape_loading: Resim yükleniyor...
-  shape_ok: Sadece sizin ekranınızda. Resim {n} saniyede yüklendi.
   shape_bad: Resim yüklenemedi, bu yüzden hiçbir şey değişmedi.
   test_title: Test paneli
   test_note: 'Sadece test sitesindeki Görevliler için: test oyununu herkes için değiştirir. Canlı sitede asla geçerli değildir.'
