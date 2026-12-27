@@ -3507,11 +3507,9 @@
     margin: -30.9% 15.5% -27%;
     column-gap: 0;
   }
-  .ln-app[data-ln-cover='fire'] .ln-page:first-child {
-    padding-right: 8px;
-  }
+  .ln-app[data-ln-cover='fire'] .ln-page:first-child,
   .ln-app[data-ln-cover='fire'] .ln-page + .ln-page {
-    padding-left: 8px;
+    padding-inline: 10px;
   }
 }
 /* The ring and the book in the player's own flame colour (owner, 2026-12-18: "the ring and
