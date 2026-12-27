@@ -25,8 +25,14 @@ export const MAX_ALL = 500;
 export const DEVICE_DAYS = 30;
 const DAY_MS = 24 * 3600 * 1000;
 export const KINDS = ['round', 'event', 'low', 'drop'];
-/** The fire is "nearly out" with this much oil left (and told once each time). */
+/**
+ * The fire is "nearly out" with this long left (and told once each time), but only once it
+ * smolders (under 40% oil, STEADY in api/_lantern.js): from level 27 a full fire lasts less than
+ * 15 minutes, so by time alone it was "nearly out" while full (owner, 2026-12-27). Up to level 20
+ * 15 minutes is under 40% anyway (but in a gale), so nothing changes there.
+ */
 export const LOW_MS = 15 * 60 * 1000;
+export const LOW_OIL = 40;
 
 const subsKey = (prefix) => `${prefix}push:subs`;
 const lowKey = (prefix) => `${prefix}push:low`;
@@ -168,16 +174,20 @@ export async function alertLater(kind, opts) {
 }
 
 /**
- * The fire nearly out (the 1- and 5-minute checks): told once while it lasts. The store's key
- * is set only if missing, and lives until just after the fire would go cold, so the two checks
- * never both tell it, and a later low fire (after more stokes) is told again.
+ * The fire nearly out (the 1- and 5-minute checks; `oil`: % left): told once while it lasts. The
+ * store's key is set only if missing, and lives until just after the fire would go cold, so the
+ * two checks never both tell it, and a later low fire (after more stokes) is told again; never
+ * sooner than 16 minutes, as a high fire smolders again a few minutes after each stoke.
  */
-export async function alertIfLow(prefix, coldAt, { env = process.env, now = Date.now() } = {}) {
-  if (!coldAt || coldAt <= now || coldAt - now > LOW_MS || !vapidConfig(env)) return false;
-  const [set] = await store(
-    [['SET', lowKey(prefix), String(coldAt), 'NX', 'PX', Math.ceil(coldAt - now) + 60000]],
-    { env },
-  );
+export async function alertIfLow(
+  prefix,
+  coldAt,
+  { oil = 0, env = process.env, now = Date.now() } = {},
+) {
+  if (!coldAt || coldAt <= now || coldAt - now > LOW_MS || oil >= LOW_OIL || !vapidConfig(env))
+    return false;
+  const life = Math.max(Math.ceil(coldAt - now), LOW_MS) + 60000;
+  const [set] = await store([['SET', lowKey(prefix), String(coldAt), 'NX', 'PX', life]], { env });
   if (set !== 'OK') return false;
   await alertLater('low', {
     prefix,
