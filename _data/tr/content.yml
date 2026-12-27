@@ -38,20 +38,6 @@ guides_page:
 home_page:
   pinned:
     title: "Sabitlenmiş sayfalar"
-  directories:
-    title: "Dizinler"
-    rules:
-      title: "Sunucu Kuralları"
-      sub: "Kurallar, rutinler ve cezalar"
-    guides:
-      title: "Oyun Rehberleri"
-      sub: "Mekanikler, stratejiler ve dizilimler"
-    alliance:
-      title: "İttifak & Diplomasi"
-      sub: "Dereceler, diplomasi durumu ve bölge anlaşmaları"
-    calendar:
-      title: "Etkinlik takvimi"
-      sub: "İttifak ve sunucu etkinlikleri, Başkent rotasyonu"
 writers_page:
   usage:
     title: "Markdown Kullanımı"

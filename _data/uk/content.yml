@@ -38,20 +38,6 @@ guides_page:
 home_page:
   pinned:
     title: "Закріплені сторінки"
-  directories:
-    title: "Каталоги"
-    rules:
-      title: "Правила сервера"
-      sub: "Правила, порядки та покарання"
-    guides:
-      title: "Гайди по грі"
-      sub: "Механіки, стратегії та білди"
-    alliance:
-      title: "Альянс та Дипломатія"
-      sub: "Ранги, статус дипломатії та територіальні угоди"
-    calendar:
-      title: "Календар подій"
-      sub: "Події альянсу та сервера, ротація Капітолію"
 writers_page:
   usage:
     title: "Використання Markdown"

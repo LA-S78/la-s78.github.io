@@ -385,52 +385,6 @@ dialog.auth-modal[open] {
   margin: 0;
 }
 
-.directories {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-.dir-card {
-  background-color: var(--surface-inset, var(--card-bg));
-  padding: 15px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  text-decoration: none;
-  color: inherit;
-  border: 1px solid var(--border-color);
-  animation: lantern-flicker 6s infinite ease-in-out;
-  margin-bottom: 5px;
-}
-.dir-content {
-  display: flex;
-  flex-direction: column;
-}
-.dir-title {
-  font-weight: bold;
-  font-size: 1rem;
-  margin-bottom: 6px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.dir-title .nav-icon-svg {
-  width: 18px;
-  height: 18px;
-  stroke: var(--accent-color);
-}
-.dir-sub {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-left: 26px;
-}
-.dir-arrow {
-  color: var(--accent-color);
-  font-weight: bold;
-  font-size: 1.2rem;
-}
-
 .content-pane {
   /* raised: the card colour in full; what's inside a pane is inset (js/palette.js) */
   background-color: color-mix(in srgb, var(--surface-raised, var(--surface-card)) 85%, transparent);
