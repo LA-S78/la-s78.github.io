@@ -1272,26 +1272,26 @@ ascension:
 image_review:
   page_title: Revisar imagen de la Alianza
   loading: Cargando la imagen…
-  sign_in_needed: Inicia sesión con Discord para revisar esta imagen. Solo los Stewards pueden verla.
+  sign_in_needed: Inicia sesión con Discord para revisar esta imagen. Solo los Administradores pueden verla.
   sign_in: Iniciar sesión con Discord
-  stewards_only: Solo los Stewards pueden revisar imágenes de la alianza.
+  stewards_only: Solo los Administradores pueden revisar imágenes de la alianza.
   no_id: A este enlace le falta el ID de la imagen. Ábrelo de nuevo desde la publicación en Discord.
   wide: Banner (Rangos NAP)
   card: Tarjeta (Rotación del Capitolio)
   frame: Marco de avatar (alrededor de las fotos de los miembros)
-  sent_by: Enviado por {name}, {when}
+  sent_by: Enviada por {name}, {when}
   replaces: Aprobar reemplaza la imagen actual de la alianza.
   checklist: 'Revisa antes de aprobar: arte propio de la alianza o arte del juego; sin logotipos de otras alianzas; nada ofensivo; sin información personal.'
   reason_label: Motivo (opcional, se muestra en la publicación de Discord si rechazas)
   approve: Aprobar
   reject: Rechazar
   working: Guardando…
-  decided_approved: Ya aprobado.
-  decided_rejected: Ya rechazado.
-  decided_replaced: Reemplazado por una imagen más reciente de la alianza.
-  decided_expired: 'Caducado: no se revisó en un plazo de 7 días.'
-  done_approved: Aprobado. La imagen ya está activa y la publicación de Discord ha sido actualizada.
-  done_rejected: Rechazado. La imagen fue eliminada y la publicación de Discord ha sido actualizada.
+  decided_approved: Ya aprobada.
+  decided_rejected: Ya rechazada.
+  decided_replaced: Reemplazada por una imagen más reciente de la alianza.
+  decided_expired: 'Caducada: no se revisó en un plazo de 7 días.'
+  done_approved: Aprobada. La imagen ya está activa y la publicación de Discord se ha actualizado.
+  done_rejected: Rechazada. La imagen se eliminó y la publicación de Discord se ha actualizado.
 alliance_images:
   title: Imágenes de la alianza
   edit: Editar imágenes
@@ -1419,20 +1419,20 @@ stats:
   credit_before: Números de la
 steward:
   skins_title: Skins del Santuario
-  skins_line: "{players} jugadores NAP · {with_skin} con skin · {never} sin comprobar · {last_day} comprobados en el último día · comprobación más antigua hace {days} días"
+  skins_line: "{players} jugadores NAP · {with_skin} con skin · {never} nunca comprobados · {last_day} comprobados en el último día · comprobación más antigua hace {days} días"
   skins_night: 'Anoche ({day}): {used} de {budget} búsquedas utilizadas.'
   skins_no_night: Aún no se ha ejecutado ninguna recopilación nocturna.
   tidy_title: 'IDs de Alianza: limpieza'
-  tidy_help: 'Todo se almacena ahora por ID de alianza. Los cambios dejaron {gist} archivos de respaldo y {dashboards} archivos de dashboard antiguos en el Gist. Elimínalos cuando estés listo: el Gist guarda sus revisiones anteriores. Los archivos de respaldo de Stats de {stats} se mantienen (el almacenamiento Blob no tiene revisiones).'
+  tidy_help: 'Ahora todo se guarda por ID de alianza. El traslado dejó {gist} archivos de respaldo y {dashboards} archivos antiguos del panel en el Gist. Elimínalos cuando todo esté bien: el Gist guarda sus versiones anteriores. Los {stats} archivos de respaldo de las estadísticas se conservan (el almacenamiento Blob no tiene versiones).'
   tidy_button: Eliminar respaldos
-  tidy_confirm: "¿Eliminar los respaldos de los cambios de ID de alianza?"
-  tidy_done: 'Eliminados: {gist} archivos de respaldo y {dashboards} archivos de dashboard antiguos. Los respaldos de Stats se mantienen.'
+  tidy_confirm: "¿Eliminar los respaldos del traslado a ID de alianza?"
+  tidy_done: 'Eliminados: {gist} archivos de respaldo y {dashboards} archivos antiguos del panel. Los respaldos de las estadísticas se conservan.'
   roster_title: Configuración de la alianza
   roster_pick: Elige una alianza para editar...
   roster_search: Buscar una alianza
   roster_off_map: fuera del mapa
   roster_retired: retirada
-  rename_help: Cambiar el nombre actualiza la etiqueta en todas partes a la vez (su historial, eventos, imágenes, dashboards y Stats permanecen con ella). Las páginas públicas muestran "anteriormente [OLD]" durante 30 días.
+  rename_help: Cambiar el nombre actualiza la etiqueta en todas partes a la vez (conserva su historial, eventos, imágenes, paneles y estadísticas). Las páginas públicas muestran "anteriormente [ANTERIOR]" durante 30 días.
   roster_was: era [{tag}] hasta el {until}
   rename_placeholder: Nueva etiqueta
   tag_label: Etiqueta
@@ -1440,48 +1440,48 @@ steward:
   name_button: Guardar nombre
   name_saved: Nombre guardado.
   images_title: Imágenes
-  images_help: Tus subidas aquí se publican al instante, sin revisión. Las subidas de los líderes aún llegan a ti para su revisión.
+  images_help: Las imágenes que subes aquí se publican al instante, sin mensaje de revisión. Las que suben los líderes te siguen llegando para revisarlas.
   rename_button: Renombrar
   rename_confirm: "¿Renombrar [{from}] a [{to}]? Cada página mostrará la nueva etiqueta al instante."
   rename_one_click: Renombrar [{old}] a [{now}]
   swap_title: 'Intercambiar etiquetas con:'
   swap_button: Intercambiar etiquetas
   swap_confirm: "¿Intercambiar las etiquetas de [{a}] y [{b}]?"
-  off_map_title: 'Eliminado del mapa (en el planificador de Alianza):'
+  off_map_title: 'Eliminadas del mapa (en el planificador de alianzas):'
   retire_button: Retirar
   retire_confirm: "¿Retirar [{tag}]? Se mantiene con su historial (alianzas retiradas, más abajo) y se puede recuperar."
   retired_title: Alianzas retiradas ({n})
   unretire_button: Recuperar
   roster_saved: Guardado.
-  newtag: "{tag} es nueva en el mapa. ¿Es una alianza que el sitio ya conocía, renombrada o de vuelta en el mapa? Hasta que respondas, empieza sin nada de ellos, y a los miembros de la antigua alianza se les pide iniciar sesión de nuevo."
+  newtag: "{tag} es nueva en el mapa. ¿Es una alianza que el sitio ya conocía, renombrada o de vuelta en el mapa? Hasta que respondas, empieza sin sus datos anteriores, y a los miembros de la antigua alianza se les pide iniciar sesión de nuevo."
   newtag_same: 'Misma alianza que:'
   newtag_new: Es una alianza nueva
   newtag_link: Enlazar
-  page_title: Herramientas de Steward
-  tabs_label: Herramientas de Steward
+  page_title: Herramientas de Administrador
+  tabs_label: Herramientas de Administrador
   tab_alliances: Alianzas
   tab_kingdom: Reino
   tab_players: Jugadores
-  tab_stickers: Stickers
+  tab_stickers: Pegatinas
   tab_site: Sitio
-  tab_waiting: "{n} esperando un Steward"
-  intro: 'Herramientas para Stewards del Reino: qué está esperando por ti y una búsqueda de jugadores en vivo.'
+  tab_waiting: "{n} esperando a un Administrador"
+  intro: 'Herramientas para los Administradores del Reino: lo que te espera y una búsqueda de jugadores en vivo.'
   loading: Cargando...
   sign_in: Iniciar sesión con Discord
-  sign_in_needed: Inicia sesión con Discord para abrir las herramientas de Steward.
-  stewards_only: Solo los Stewards del Reino pueden abrir las herramientas de Steward.
+  sign_in_needed: Inicia sesión con Discord para abrir las herramientas de Administrador.
+  stewards_only: Solo los Administradores del Reino pueden abrir las herramientas de Administrador.
   lookup_title: Búsqueda de jugadores
-  lookup_help: 'Cualquier jugador, en vivo desde el juego: su alianza, números, nombres anteriores y alianzas. Escribe un ID de jugador o un nombre para encontrar el ID de un jugador NAP.'
+  lookup_help: 'Cualquier jugador, en vivo desde el juego: su alianza, sus cifras y sus nombres y alianzas anteriores. Escribe un ID de jugador, o un nombre para encontrar el ID de un jugador NAP.'
   lookup_placeholder: ID de jugador o nombre de un jugador NAP
   lookup_go: Buscar
   lookup_id_needed: Escribe un ID de jugador (el número en su perfil) o elige un jugador NAP de los nombres encontrados.
-  lookups_left: "{left} de {max} búsquedas en vivo restantes hoy (compartidas por todos los Stewards)."
+  lookups_left: "{left} de {max} búsquedas en vivo restantes hoy (compartidas por todos los Administradores)."
   looking: Preguntando al juego...
   name_none: No hay ningún jugador NAP con ese nombre. Para cualquier otro, usa su ID de jugador.
   no_alliance: Sin alianza
   server: Servidor {n}
   online: Conectado ahora
-  last_seen: Visto por última vez {when}
+  last_seen: 'Visto por última vez: {when}'
   shielded: Escudo activo
   might: Poder
   kills: Bajas
@@ -1493,15 +1493,15 @@ steward:
   history_title: Nombres y alianzas
   history_none: No se han visto nombres ni alianzas anteriores.
   seen_from: desde {when}
-  first_seen: Visto por primera vez por el tracker {when}.
-  renamed: "{old} es ahora {now} en el juego. Todavía se mide (Stats y la carrera del Top 4) por el número de juego asignado, pero el sitio todavía lo llama {old}."
-  renamed_fix: Renómbralo en el planificador de Alianza
-  test_copy: "🧪 Sitio de prueba: sus datos fueron copiados del sitio en vivo {when} (/devupdate en Discord hace una copia nueva)."
+  first_seen: 'Visto por primera vez por el tracker: {when}.'
+  renamed: "{old} ahora se llama {now} en el juego. Se sigue midiendo (estadísticas y carrera del Top 4) por su número en el juego, pero el sitio todavía la llama {old}."
+  renamed_fix: Renómbrala en el planificador de alianzas
+  test_copy: "🧪 Sitio de prueba: datos copiados del sitio en vivo: {when} (/devupdate en Discord hace una copia nueva)."
   test_copy_none: "🧪 Sitio de prueba: sus datos aún no han sido copiados del sitio en vivo. Ejecuta /devupdate en Discord para obtener una copia nueva."
-  mismatch: "{tag} en el juego responde ahora con una alianza diferente: {got}. El sitio sigue midiendo la alianza que conoce como {tag} ({known}) por el número de juego asignado, y no cuenta la nueva como tal."
-  mismatch_relink: 'Es la misma alianza: reenlazar'
-  mismatch_relink_help: Solo si {got} es realmente la alianza a la que se refiere el sitio (el primer enlace fue incorrecto o el juego la renumeró). Retirar o renombrar conlleva pasos posteriores.
-  unfound: "{tag} no se encontró en el juego, por lo que no se está midiendo (Stats y la carrera del Top 4). Si cambió su etiqueta en el juego, escribe la nueva y el sitio la seguirá."
+  mismatch: "{tag} es ahora otra alianza en el juego: {got}. El sitio sigue midiendo la alianza que conoce como {tag} ({known}) por su número en el juego, y no cuenta la nueva como si fuera ella."
+  mismatch_relink: 'Es la misma alianza: volver a enlazar'
+  mismatch_relink_help: Solo si {got} es realmente la alianza a la que se refiere el sitio (el primer enlace era incorrecto o el juego le cambió el número). Retirar y renombrar llegarán en pasos posteriores.
+  unfound: "{tag} no se encontró en el juego, por lo que no se está midiendo (estadísticas y carrera del Top 4). Si cambió su etiqueta en el juego, escribe la nueva y el sitio la seguirá."
   unfound_now: Su etiqueta en el juego ahora
   unfound_placeholder: ej. Arch
   unfound_link: Enlazar
@@ -1513,28 +1513,28 @@ steward:
   race_title: Carrera del Top 4
   race_none: Aún no se ha medido ninguna carrera.
   race_progress: "{n} de 3 días de Duelo medidos hasta ahora."
-  race_finished: '3 días medidos: los resultados están en el liderazgo NAP.'
-  race_missing: 'No medido: {tags}'
+  race_finished: 'Los 3 días medidos: los resultados están en el canal de Discord del liderazgo NAP.'
+  race_missing: 'No medidas: {tags}'
   race_more: Tabla completa en la página de Reglas
   quota_title: Peticiones al Tracker
-  quota_help: El Last Asylum Tracker permite 1,000 peticiones al día, reiniciándose a las 00:00 UTC. La cifra a continuación es la última que el tracker proporcionó al sitio, así que mostrarla no tiene coste; comprobar ahora cuesta una petición.
+  quota_help: El Last Asylum Tracker permite 1,000 peticiones al día, que se reinician a las 00:00 UTC. La cifra de abajo es la última que el tracker dio al sitio, así que mostrarla no cuesta nada; comprobar ahora cuesta una petición.
   quota_check: Comprobar ahora
-  quota_used: usado hoy
+  quota_used: usadas hoy
   quota_failed: No se pudo contactar con el tracker.
   quota_as_of: A fecha de {when}
   quota_none: El sitio aún no ha pedido nada al tracker hoy.
   quota_resets: Se reinicia en {time}
-  usage_title: Qué los utilizó
+  usage_title: En qué se usaron
   usage_automation: Automatización
-  usage_automation_help: Instantánea diaria de Stats y carrera del Top 4
+  usage_automation_help: Registro diario de estadísticas y carrera del Top 4
   usage_alliance: Herramientas de alianza
-  usage_alliance_help: Dashboards, plantilla, nominaciones
+  usage_alliance_help: Paneles, lista de miembros, nominaciones
   usage_public: Páginas públicas
   usage_public_help: Tarjetas de clasificación en la página de Alianza
-  usage_steward: Herramientas de Steward
+  usage_steward: Herramientas de Administrador
   usage_steward_help: Búsquedas de jugadores, actualizaciones de mapa y comprobaciones de uso
   usage_migration: Herramienta de migración
-  usage_migration_help: Solicitudes y búsquedas en listas negras
+  usage_migration_help: Solicitudes y búsquedas en la lista negra
   usage_other: Otro
   usage_other_help: Cualquier cosa no etiquetada
   usage_unrecorded: No registrado
@@ -1890,53 +1890,53 @@ map_seasons:
   confirm_s2: 'Esto mueve nuestro servidor ({server}) al mapa de la Temporada 2: la página del mapa se abrirá en la Temporada 2 para todos. ¿Guardar?'
   confirm_s1: Esto devuelve nuestro servidor ({server}) al mapa de la Temporada 1 para todos. ¿Guardar?
 sticker_check:
-  title: Arte de stickers
-  loading: Cargando los stickers…
-  failed: 'No se pudieron cargar los stickers: {error}'
-  help_pictures: 'Cada sticker de Keep the Lantern Lit con sus imágenes: raw (la imagen original desde la que se creó el sticker, tal como se envió), regular (la imagen que ven los jugadores), Shiny (la animada) y el arte alternativo, si tiene. Los stickers completos tienen las tres primeras. Toca la imagen raw o Shiny para abrirla. Toca la imagen regular o el arte alternativo para rehacerlo en el editor de Stickers, o la casilla vacía para añadir arte alternativo.'
+  title: Arte de las pegatinas
+  loading: Cargando las pegatinas…
+  failed: 'No se pudieron cargar las pegatinas: {error}'
+  help_pictures: 'Cada pegatina de "Mantén la linterna encendida" con sus imágenes: original (la imagen de la que se hizo la pegatina, tal como se envió), normal (la que ven los jugadores), Brillante (la animada) y arte alternativo, si tiene. Las pegatinas completas tienen las tres primeras. Toca la imagen original o la Brillante para abrirla. Toca la imagen normal o el arte alternativo para rehacerlo en el editor de pegatinas, o la casilla alternativa vacía para añadir arte alternativo.'
   filter: Mostrar
-  filter_all: Todos
-  filter_complete: Completos
-  filter_needs_raw: Necesita el raw
-  filter_needs_shiny: Necesita un Shiny
+  filter_all: Todas
+  filter_complete: Completas
+  filter_needs_raw: Falta la original
+  filter_needs_shiny: Falta la Brillante
   filter_missing: Aún sin imagen
-  filter_tool: Hecho con herramienta
-  tool_badge: Hecho con herramienta
-  tool_hint_editor: 'Hecho con el editor de Stickers, no a mano: merece una revisión'
+  filter_tool: Hecha con la herramienta
+  tool_badge: Hecha con la herramienta
+  tool_hint_editor: 'Hecha con el editor de pegatinas, no a mano: merece una revisión'
   edit: Editar
-  edit_hint: Rehacer este sticker desde su imagen raw en el editor de Stickers
+  edit_hint: Rehacer esta pegatina a partir de su imagen original en el editor de pegatinas
   undo: Deshacer última edición
-  undo_hint: Restaurar la imagen anterior a la última edición (tras la aprobación de un Steward, en la próxima actualización)
+  undo_hint: Restaurar la imagen anterior a la última edición (tras la aprobación de un Administrador, en la próxima actualización)
   alt_add: Arte alternativo
   rarity_now: Calcular rarezas ahora
-  rarity_hint: Lee el poder de los jugadores del tracker y establece la rareza de cada sticker ahora, tal como hace la revisión diaria
+  rarity_hint: Lee el poder de los jugadores del tracker y establece la rareza de cada pegatina ahora, tal como hace la revisión diaria
   rarity_working: Leyendo el tracker…
   rarity_done: Rarezas calculadas a partir del poder de {n} jugadores.
   rarity_none: 'El tracker no respondió: las rarezas permanecen sin cambios.'
-  rarity_unlinked: 'No encontrados aún en el juego (¿renombrados o no están en estas alianzas?): {names}'
-  alt_add_hint: Añadir arte alternativo para este sticker en el editor de Stickers
-  shiny_add: Base Shiny
-  shiny_add_hint: Añadir una imagen propia para las copias Shiny de este sticker en el editor de Stickers
-  shiny_edit: Reemplazar base Shiny
-  shiny_edit_hint: Reemplazar la base Shiny de este sticker con una nueva imagen en el editor de Stickers
+  rarity_unlinked: 'Aún no encontrados en el juego (¿cambiaron de nombre o no están en estas alianzas?): {names}'
+  alt_add_hint: Añadir arte alternativo para esta pegatina en el editor de pegatinas
+  shiny_add: Base Brillante
+  shiny_add_hint: Añadir una imagen propia para las copias Brillantes de esta pegatina en el editor de pegatinas
+  shiny_edit: Reemplazar base Brillante
+  shiny_edit_hint: Reemplazar la base Brillante de esta pegatina por una imagen nueva en el editor de pegatinas
   alt_edit: Editar alternativo
-  alt_edit_hint: Rehacer el arte alternativo de este sticker desde su imagen raw, o reemplazarlo por uno nuevo, en el editor de Stickers
+  alt_edit_hint: Rehacer el arte alternativo de esta pegatina a partir de su imagen original, o reemplazarlo por uno nuevo, en el editor de pegatinas
   undo_sure: Presiona de nuevo para deshacer
-  search: Buscar un sticker
-  none: No hay stickers que coincidan.
-  col_sticker: Sticker
-  col_raw: Raw
-  col_regular: Regular
-  col_shiny: Shiny
+  search: Buscar una pegatina
+  none: Ninguna pegatina coincide.
+  col_sticker: Pegatina
+  col_raw: Original
+  col_regular: Normal
+  col_shiny: Brillante
   col_alt: Alternativo
   no_alt: Sin arte alternativo
   col_state: Estado
   missing_pic: Aún sin crear
-  broken_pic: Listado, pero el archivo no está en el sitio
-  state_complete: Completo
-  state_needs_raw: Necesita el raw
-  state_needs_shiny: Necesita un Shiny
-  state_needs_both: Necesita raw y Shiny
+  broken_pic: En la lista, pero el archivo no está en el sitio
+  state_complete: Completa
+  state_needs_raw: Falta la original
+  state_needs_shiny: Falta la Brillante
+  state_needs_both: Faltan la original y la Brillante
   state_missing: Aún sin imagen
   rarity_common: Común
   rarity_uncommon: Poco común
@@ -1944,26 +1944,26 @@ sticker_check:
   rarity_epic: Épico
   rarity_relic: Reliquia
   view_label: Mostrar las imágenes de
-  view_stickers: Stickers
+  view_stickers: Pegatinas
   view_achievements: Logros
   ach_level: Nivel {level}
   ach_earned: Título obtenido
-  no_shiny_ach: No hay Shiny para este logro
+  no_shiny_ach: Este logro no tiene versión Brillante
 sticker_new:
-  title_editor: Editor de stickers
-  help_editor_pic: Crea un nuevo sticker a partir de la imagen original de un jugador, o toca la imagen de un sticker en el álbum para rehacer uno que ya esté en el juego. Elige la imagen, revisa la vista previa, indica quién es y envíalo. Un Steward lo aprobará y los stickers aprobados se añadirán al juego en la siguiente actualización del sitio. Solo los Stewards pueden ver esto.
+  title_editor: Editor de pegatinas
+  help_editor_pic: Crea una pegatina nueva a partir de la imagen original de un jugador, o toca la imagen de una pegatina en "Arte de las pegatinas" para rehacer una que ya esté en el juego. Elige la imagen, revisa la vista previa, indica quién es y envíala. Un Administrador la aprueba, y las pegatinas aprobadas entran en el juego con la siguiente actualización del sitio. Solo los Administradores ven esto.
   raw: Imagen original (PNG, WebP o JPEG)
   preview_light: En el álbum
-  preview_dark: En modo oscuro
+  preview_dark: Sobre fondo oscuro
   remove_bg: Eliminar el fondo
   tolerance: Qué cantidad de color de fondo eliminar
   outline: Añadir un borde blanco
-  made_size: 'El sticker: {w} × {h} px antes de ajustar a 480.'
-  solid_warning: 'La imagen tiene un fondo sólido: elimínalo o el sticker quedará cuadrado.'
+  made_size: 'La pegatina: {w} × {h} px antes de ajustar a 480.'
+  solid_warning: 'La imagen tiene un fondo sólido: quítalo o la pegatina será un cuadrado.'
   empty: 'No queda nada de la imagen: elimina menos fondo.'
-  bad_type: Ese formato de imagen no es compatible (PNG, WebP o JPEG).
-  name: Nombre en el sticker
-  id: ID del sticker (letras y números; nunca cambia)
+  bad_type: Esa no es una imagen que la herramienta pueda leer (PNG, WebP o JPEG).
+  name: Nombre en la pegatina
+  id: ID de la pegatina (letras y números; nunca cambia)
   kind: Quién es
   kind_member: Un jugador de WLO
   kind_guest: Un invitado de otra alianza
@@ -1971,18 +1971,18 @@ sticker_new:
   kind_hero: Un héroe (personaje de Last Asylum)
   kind_era1: Era 1 (del juego, no es un jugador)
   kind_era2: Era 2 (del juego, no es un jugador)
-  kind_fire: Juego de Fuego (del juego, no es un jugador)
-  kind_fire_note: 'Algo de Keep the Lantern Lit, no es un jugador ni un héroe: en la página del álbum del Juego de Fuego. Su rareza se mantiene como la elegida aquí.'
-  kind_era1_note: 'Algo de la Era 1 del juego, no es un jugador ni un héroe: en la página del álbum de la Era 1. Su rareza se mantiene como la elegida aquí.'
-  kind_era2_note: 'Algo de la Era 2 del juego, no es un jugador ni un héroe: en la página del álbum de la Era 2. Su rareza se mantiene como la elegida aquí.'
+  kind_fire: Juego de fuego (de este juego, no es un jugador)
+  kind_fire_note: 'Algo del propio "Mantén la linterna encendida", no es un jugador ni un héroe: en la página Juego de fuego del álbum. Su rareza se mantiene como la elegida aquí.'
+  kind_era1_note: 'Algo de la Era 1 del juego, no es un jugador ni un héroe: en la página Era 1 del álbum. Su rareza se mantiene como la elegida aquí.'
+  kind_era2_note: 'Algo de la Era 2 del juego, no es un jugador ni un héroe: en la página Era 2 del álbum. Su rareza se mantiene como la elegida aquí.'
   kind_hero_about: 'Uno de los héroes del juego, no es un jugador: en la página de Héroes del álbum. Su rareza sigue el nivel del héroe en el juego (SR Poco común, SSR Raro, UR Épico) y se mantiene como la elegida aquí.'
   hero_by_name: "{hero} es {tier} en el juego: {rarity}."
   hero_by_picture: 'La imagen muestra a {hero} ({tier} en el juego): {rarity}. Cámbialo si es incorrecto.'
   hero_by_tier: 'La imagen está marcada como {tier}: {rarity}.'
-  hero_no_match: 'Ningún héroe coincide con este nombre: Épico a menos que elijas otro.'
-  hero_looking: Ningún héroe coincide con este nombre. Analizando la imagen…
-  hero_not_seen: 'Ningún héroe coincide con este nombre y la imagen no es clara: Épico a menos que elijas otro.'
-  kind_member_note: El rango y la rareza se actualizarán siguiendo al jugador en el juego a partir del día siguiente; esto es solo el inicio.
+  hero_no_match: 'Ningún héroe coincide con este nombre: Épico a menos que elijas otra cosa.'
+  hero_looking: Ningún héroe coincide con este nombre. Mirando la imagen…
+  hero_not_seen: 'Ningún héroe coincide con este nombre y la imagen no lo aclara: Épico a menos que elijas otra cosa.'
+  kind_member_note: El rango y la rareza siguen al jugador en el juego a partir del día siguiente; estos son solo los valores iniciales.
   kind_guest_note: Un invitado tiene sus propias páginas en el álbum. Añade su servidor solo si es de otro servidor.
   kind_extra_note: 'No es un jugador: su rareza se mantiene como la elegida aquí.'
   rank: Rango
@@ -1995,24 +1995,24 @@ sticker_new:
   by_id: Jugador encontrado por su ID
   send: Enviar para aprobación
   sending: Enviando…
-  sent: "{name} fue enviado. Espera la aprobación de un Steward a continuación."
-  too_big: La imagen es demasiado grande. Guárdala con menor tamaño e inténtalo de nuevo.
-  list_title: Stickers enviados
-  download_approved: Descargar aprobados ({n})
+  sent: "{name} se ha enviado. Espera la aprobación de un Administrador más abajo."
+  too_big: La imagen es demasiado grande para enviarla. Guárdala con menor tamaño e inténtalo de nuevo.
+  list_title: Pegatinas enviadas
+  download_approved: Descargar aprobadas ({n})
   downloaded: Guardado como {file}. Envía el archivo a Claude con la próxima actualización.
   loading: Cargando…
   failed: 'No se pudo cargar la lista: {error}'
-  none: No hay stickers en espera.
+  none: No hay pegatinas en espera.
   has_id: ID de jugador guardado
-  sent_by: Enviado por {name}, {date}
-  approved_by: aprobado por {name}
+  sent_by: Enviada por {name}, {date}
+  approved_by: aprobada por {name}
   status_waiting: Esperando aprobación
-  status_approved: 'Aprobado: se añadirá en la próxima actualización'
+  status_approved: 'Aprobada: se añadirá en la próxima actualización'
   status_added: En el juego
   approve: Aprobar
   reject: Rechazar
   withdraw: Retirar
-  clear: Eliminar de la lista
+  clear: Quitar de la lista
   press_again: Presiona de nuevo
   details: Editar detalles
   details_title: Detalles de {name}. El id y las imágenes se mantienen igual.
@@ -2020,25 +2020,25 @@ sticker_new:
   details_cancel: Cancelar
   details_saved: Se guardaron los detalles de {name}.
   changed_by: detalles cambiados por {name}
-  error_name: Dale un nombre al sticker.
+  error_name: Dale un nombre a la pegatina.
   error_id: El id debe tener entre 2 y 24 letras o números.
-  error_taken: Ya existe un sticker con ese id. Cambia el id.
+  error_taken: Ya existe una pegatina con ese id. Cambia el id.
   error_player_or_id: Indica el nombre del jugador en el juego o su ID.
   error_alliance: Indica la etiqueta de alianza del invitado.
   error_server: El servidor debe ser un número.
   error_pid: El ID de jugador solo contiene dígitos.
   error_picture: No se pudieron leer las imágenes. Prueba con otro archivo.
-  error_opaque: El sticker no tiene fondo transparente. Elimina el fondo primero.
-  error_gone: Ese sticker ya no está en la lista.
-  error_stewards_only: Solo los Stewards pueden hacer esto.
+  error_opaque: La pegatina no tiene fondo transparente. Elimina el fondo primero.
+  error_gone: Esa pegatina ya no está en la lista.
+  error_stewards_only: Solo los Administradores pueden hacer esto.
   error_login: Inicia sesión de nuevo e inténtalo otra vez.
   error_failed: Algo salió mal. Inténtalo de nuevo.
-  editing: 'Editando {name}: rehazlo a partir de su imagen original, luego envía la nueva imagen para su aprobación. Su nombre y detalles permanecen igual.'
-  editing_shiny: Este sticker tiene una versión Shiny animada, que conservará la imagen antigua hasta que sea rehecha.
+  editing: 'Editando {name}: rehaz la pegatina a partir de su imagen original y envía la nueva imagen para su aprobación. Su nombre y detalles no cambian.'
+  editing_shiny: Esta pegatina tiene una versión Brillante animada, que conservará la imagen antigua hasta que se rehaga.
   edit_cancel: Cancelar edición
   send_edit: Enviar nueva imagen para aprobación
   check_ai: Verificar con Claude primero
-  checking: Claude está verificando el sticker…
+  checking: Claude está verificando la pegatina…
   check_ok: 'Verificación de Claude: nada que corregir.'
   check_found: 'La verificación de Claude encontró algo que revisar:'
   check_note: Corrígelo y envíalo de nuevo (se verificará otra vez), o presiona Enviar de todos modos.
@@ -2047,52 +2047,52 @@ sticker_new:
   check_error_resting: Se ha agotado el presupuesto mensual de Claude. Presiona Enviar de todos modos o desactiva la verificación.
   check_error_picture: No se pudieron leer las imágenes para la verificación. Presiona Enviar de todos modos o desactiva la verificación.
   check_error_failed: La verificación no funcionó esta vez. Presiona Enviar para intentarlo otra vez o desactiva la verificación.
-  check_kind_leftover_background: Fondo sobrante
+  check_kind_leftover_background: Restos de fondo
   check_kind_missing_part: Parte faltante
-  check_kind_cut_off: Corte en la imagen
+  check_kind_cut_off: Recortada
   check_kind_outline: Borde
   check_kind_specks: Manchas
-  check_kind_text: Texto sobrante
+  check_kind_text: Restos de texto
   check_kind_other: Otro
   edit_loading: Cargando imagen original de {name}…
-  edit_no_raw: "{name} no tiene guardada una imagen original, por lo que se carga la imagen del sticker en su lugar."
+  edit_no_raw: No hay imagen original guardada de {name}, así que se carga la imagen de la pegatina en su lugar.
   edit_failed: No se pudo cargar la imagen de {name}.
-  sent_edit: Se envió la nueva imagen de {name}. Espera la aprobación de un Steward a continuación.
-  undo_sent: Deshacer la última edición de {name} espera la aprobación de un Steward a continuación.
-  mode_edit: Nueva imagen para un sticker en el juego
-  mode_undo: 'Deshacer la última edición: recupera la imagen anterior'
-  mode_alt: Arte alternativo para un sticker en el juego
-  mode_altedit: Nueva imagen para el arte alternativo de un sticker
-  editing_alt: 'Editando el arte alternativo de {name}: rehazlo a partir de su imagen original, o elige una nueva imagen original para reemplazarla, luego envía la nueva imagen para su aprobación.'
-  sent_altedit: Se envió el nuevo arte alternativo para {name}. Espera la aprobación de un Steward a continuación.
-  error_no_alt: Ese sticker no tiene arte alternativo para editar.
-  error_altedit_waiting: Ya hay una nueva imagen esperando para el arte alternativo de ese sticker. Apruébala, recházala o límpiala primero.
-  alt_adding: 'Añadiendo arte alternativo para {name}: elige la imagen original, revisa la vista previa y envíala para aprobación. El nombre y los detalles son los del sticker, por lo que están bloqueados.'
+  sent_edit: Se envió la nueva imagen de {name}. Espera la aprobación de un Administrador más abajo.
+  undo_sent: Deshacer la última edición de {name} espera la aprobación de un Administrador más abajo.
+  mode_edit: Nueva imagen para una pegatina en el juego
+  mode_undo: 'Deshacer su última edición: vuelve la imagen anterior'
+  mode_alt: Arte alternativo para una pegatina en el juego
+  mode_altedit: Nueva imagen para el arte alternativo de una pegatina
+  editing_alt: 'Editando el arte alternativo de {name}: rehazlo a partir de su imagen original, o elige otra imagen original para reemplazarlo, y envía la nueva imagen para su aprobación.'
+  sent_altedit: Se envió el nuevo arte alternativo de {name}. Espera la aprobación de un Administrador más abajo.
+  error_no_alt: Esa pegatina no tiene arte alternativo para editar.
+  error_altedit_waiting: Ya hay una imagen nueva en espera para el arte alternativo de esa pegatina. Apruébala, recházala o quítala primero.
+  alt_adding: 'Añadiendo arte alternativo para {name}: elige la imagen original, revisa la vista previa y envíalo para su aprobación. El nombre y los detalles son los de la pegatina, por lo que están bloqueados.'
   alt_cancel: Cancelar arte alternativo
   send_alt: Enviar arte alternativo para aprobación
-  sent_alt: Se envió el arte alternativo para {name}. Espera la aprobación de un Steward a continuación.
-  error_has_alt: Ese sticker ya tiene arte alternativo.
-  error_alt_waiting: Ya hay arte alternativo esperando para ese sticker. Apruébalo, recházalo o límpialo primero.
-  mode_shiny: Base Shiny para un sticker en el juego
-  shiny_adding: 'Añadiendo una base Shiny para {name}: la imagen que muestran sus copias Shiny. Elige la imagen original, revisa la vista previa y envíala para aprobación. El nombre y los detalles están bloqueados.'
-  shiny_cancel: Cancelar base Shiny
-  send_shiny: Enviar base Shiny para aprobación
-  sent_shiny: Se envió la base Shiny para {name}. Espera la aprobación de un Steward a continuación.
-  error_shiny_waiting: Ya hay una base Shiny esperando para ese sticker. Apruébala, recházala o límpiala primero.
-  error_animated: El Shiny de ese sticker ya está animado. Pídele a Claude que cambie su base.
+  sent_alt: Se envió el arte alternativo de {name}. Espera la aprobación de un Administrador más abajo.
+  error_has_alt: Esa pegatina ya tiene arte alternativo.
+  error_alt_waiting: Ya hay arte alternativo en espera para esa pegatina. Apruébalo, recházalo o quítalo primero.
+  mode_shiny: Base Brillante para una pegatina en el juego
+  shiny_adding: 'Añadiendo una base Brillante para {name}: la imagen que muestran sus copias Brillantes. Elige la imagen original, revisa la vista previa y envíala para su aprobación. El nombre y los detalles son los de la pegatina, por lo que están bloqueados.'
+  shiny_cancel: Cancelar base Brillante
+  send_shiny: Enviar la base Brillante para su aprobación
+  sent_shiny: Se envió la base Brillante de {name}. Espera la aprobación de un Administrador más abajo.
+  error_shiny_waiting: Ya hay una base Brillante en espera para esa pegatina. Apruébala, recházala o quítala primero.
+  error_animated: La versión Brillante de esa pegatina ya está animada. Pídele a Claude que cambie su base.
   pic_new: Nueva imagen
   pic_now: Imagen actual
-  pic_back: Imagen que se recupera
-  error_edit_waiting: Ya hay una edición o acción de deshacer para ese sticker esperando. Apruébala, recházala o límpiala primero.
-  error_pending: No pueden estar esperando a la vez una edición y un deshacer del mismo sticker. Resuelve primero la que está en espera.
-  error_not_edited: Ese sticker no ha sido editado, por lo que no hay nada que deshacer.
+  pic_back: Imagen que vuelve
+  error_edit_waiting: Ya hay una edición o un deshacer en espera para esa pegatina. Apruébalo, recházalo o quítalo primero.
+  error_pending: Una edición y un deshacer de la misma pegatina no pueden esperar a la vez. Resuelve primero lo que está en espera.
+  error_not_edited: Esa pegatina no se ha editado, así que no hay nada que deshacer.
 key_maker:
   title: Generador de claves
   help: 'Crea claves y secretos para la configuración del sitio en Vercel. Se generan aquí en tu navegador y nunca se envían a ninguna parte: cópialos en Vercel, luego abandona la página y se borrarán.'
   kind: Qué generar
-  kind_vapid: Par de claves para alertas telefónicas
+  kind_vapid: Par de claves para alertas del teléfono
   kind_secret: Secreto aleatorio
-  about_vapid: 'Para las alertas telefónicas de Keep the Lantern Lit (VAPID_PUBLIC_KEY y VAPID_PRIVATE_KEY). Un par nuevo reemplaza al anterior: cada dispositivo se registra solo la próxima vez que su jugador abra el juego.'
+  about_vapid: 'Para las alertas del teléfono de "Mantén la linterna encendida" (VAPID_PUBLIC_KEY y VAPID_PRIVATE_KEY). Un par nuevo reemplaza al anterior: cada dispositivo se vuelve a registrar solo la próxima vez que su jugador abra el juego.'
   about_secret: Un valor largo y aleatorio para cualquier configuración tipo contraseña (por ejemplo, REMINDER_SECRET). Pégalo también donde sea que se use esa configuración.
   make: Generar
   value: Valor
@@ -2102,10 +2102,10 @@ key_maker:
   next_vapid: En Vercel → Settings → Environment Variables, agrégalos ambos para Production y Preview (marca VAPID_PRIVATE_KEY como Sensitive), luego vuelve a desplegar. Nunca pegues la clave privada en ningún otro lugar.
   next_secret: Agrégalo en Vercel (marcado como Sensitive) y vuelve a desplegar. Nunca lo pegues en ningún otro lugar.
 lantern_access:
-  title: "¿Quién puede jugar a Mantener la Linterna Encendida?"
+  title: Quién puede jugar a "Mantén la linterna encendida"
   loading: Cargando…
   failed: 'No se pudo cargar quién puede jugar: {error}'
-  help: 'Quién puede jugar al juego en este sitio web y en la actividad de Discord. Los Stewards siempre pueden. El mensaje del juego en Discord no se ve afectado: cualquiera que pueda verlo allí puede jugar.'
+  help: 'Quién puede jugar al juego en este sitio web y en la actividad de Discord. Los Administradores siempre pueden. El mensaje del juego en Discord no se ve afectado: cualquiera que pueda verlo allí puede jugar.'
   everyone: Todos en WLO pueden jugar
   roles_help: 'También cualquiera que tenga uno de estos roles en el servidor de Discord de WLO:'
   roles_failed: No se pudieron listar los roles del servidor de WLO ({error}). Se muestran los roles elegidos anteriormente y, al guardar, solo se mantendrán esos.
@@ -2115,13 +2115,13 @@ lantern_access:
   saved: Guardado. Todos los que hayan iniciado sesión verán el cambio en un minuto.
   save_failed: 'No se guardó: {error}'
   last: Último cambio por {by}, {when}.
-  confirm_none: Sin roles y con "Todos en WLO" desactivado, solo los Stewards pueden jugar en el sitio web. ¿Guardar de todos modos?
+  confirm_none: Sin roles y con "Todos en WLO" desactivado, solo los Administradores pueden jugar en el sitio web. ¿Guardar de todos modos?
   note: Alguien a quien se le asigne uno de estos roles en Discord debe iniciar sesión de nuevo en el sitio web antes de poder jugar. Quitar un rol también surte efecto en su próximo inicio de sesión.
 lantern_engage:
-  title: Participación en el Farol
+  title: Participación en la linterna
   loading: Cargando…
   failed: 'Las cifras de participación no pudieron cargarse: {error}'
-  help: Lo que hacen los jugadores en Mantener el Farol Encendido, en el sitio web, en la Actividad de Discord y en el propio Discord. Contado desde que se añadió este rastreador y conservado durante {days} días.
+  help: Lo que hacen los jugadores en "Mantén la linterna encendida", en el sitio web, en la Actividad de Discord y en el propio Discord. Contado desde que se añadió este registro y conservado durante {days} días.
   range: Periodo
   range_days: Últimos {n} días
   reload: Actualizar
@@ -2129,27 +2129,27 @@ lantern_engage:
   state_off: 'Pausado: no se está contando nada. Lo que se contó antes permanece aquí.'
   pause: Pausar
   resume: Reanudar conteo
-  push_on: 'Actualizaciones en vivo: encendidas. Las páginas ven los stokes y stickers a medida que ocurren.'
-  push_off: 'Actualizaciones en vivo: apagadas. No hay una clave Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo verifican cada 30 segundos y ven los stickers tarde.'
-  device_on: 'Alertas telefónicas: encendidas, con la clave …{key}. {n} dispositivos registrados.'
-  device_off: 'Alertas telefónicas: apagadas. VAPID_PUBLIC_KEY y VAPID_PRIVATE_KEY no están configuradas en Vercel (pestaña Sitio → Creador de claves).'
-  hold_wait_200: 'Tiempo del sticker: encendido. Un sticker aparece en el sitio web unos 0.2 segundos después de que Discord lo tiene, porque Discord tarda un momento en mostrarlo a sus jugadores.'
-  hold_off: 'Tiempo del sticker: apagado. Un sticker aparece en el sitio web tan pronto como cae, un poco antes de que Discord lo tenga.'
-  hold_turn_off: Apagar
-  hold_turn_on: Encender
-  push_key: 'Clave en uso: {name} (su nombre en el panel de Ably, bajo Claves API). Si Ably la rechaza, los registros de Vercel dirán por qué después de "Push (" .'
-  push_key_odd: 'Su secreto contiene comillas o espacios, lo cual una clave de Ably nunca tiene: pégala de nuevo en Vercel.'
+  push_on: 'Actualizaciones en vivo: activadas. Las páginas muestran los avivados y las pegatinas en cuanto ocurren.'
+  push_off: 'Actualizaciones en vivo: desactivadas. No hay una clave de Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo comprueban cada 30 segundos y muestran las pegatinas tarde.'
+  device_on: 'Alertas del teléfono: activadas, con la clave …{key}. {n} dispositivos registrados.'
+  device_off: 'Alertas del teléfono: desactivadas. VAPID_PUBLIC_KEY y VAPID_PRIVATE_KEY no están configuradas en Vercel (pestaña Sitio → Generador de claves).'
+  hold_wait_200: 'Sincronización de pegatinas: activada. Una pegatina aparece en el sitio web unos 0.2 segundos después de que Discord la tenga, porque Discord tarda un momento en mostrarla a sus jugadores.'
+  hold_off: 'Sincronización de pegatinas: desactivada. Una pegatina aparece en el sitio web en cuanto cae, un poco antes de que Discord la tenga.'
+  hold_turn_off: Desactivar
+  hold_turn_on: Activar
+  push_key: 'Clave en uso: {name} (su nombre en el panel de Ably, en API Keys). Si Ably la rechaza, los registros de Vercel dicen por qué después de "Push (".'
+  push_key_odd: 'Su parte secreta contiene comillas o espacios, algo que una clave de Ably nunca tiene: pégala de nuevo en Vercel.'
   players_all: Jugadores distintos, últimos {n} días
   via_web: Sitio web
   via_activity: Actividad
   via_discord: Discord
   actions_title: Lo que hicieron los jugadores
   col_action: Acción
-  event_open: Página abierta
-  event_stoke: Stokes
-  event_claim: Stickers reclamados
-  event_late: Reclamo presionado demasiado tarde
-  event_claim_time: Tiempo promedio de reclamo
+  event_open: Abrieron la página
+  event_stoke: Avivados
+  event_claim: Pegatinas reclamadas
+  event_late: Reclamaron demasiado tarde
+  event_claim_time: Tiempo medio hasta reclamar
   event_catch: Chispas atrapadas
   event_album: Álbum o perfil abierto
   event_reroll: Relanzamientos
@@ -2158,67 +2158,67 @@ lantern_engage:
   event_alt: Arte alternativo
   event_shop: Tienda abierta
   event_give: Regalos al Hogar
-  event_buy: Boosters comprados
+  event_buy: Potenciadores comprados
   event_share: Álbumes o perfiles compartidos
   event_stats: Tablas de clasificación abiertas
   event_refresh: Mensaje actualizado
-  event_event: Eventos ayudados (escudos, búsquedas)
+  event_event: Ayudas en eventos (escudos, búsquedas)
   seconds: "{n} s"
   minutes: "{n} min"
   busiest: 'Horas con más actividad (UTC): {hours}'
   busiest_none: Aún no se ha contado nada.
   days_title: Jugadores cada día
-  drops_title: Registro de tiempo de sticker
-  drops_help: 'Los últimos 50 stickers que cayeron mientras el conteo estaba activo (conservados 7 días), para ajustar el tiempo del sticker: cuánto tardó Discord en mostrar cada uno, cuándo se enteró el sitio web y dónde fue reclamado. Los tiempos son después de que cayó el sticker.'
-  drops_none: Aún no hay stickers registrados. Los stickers solo se registran mientras el conteo está encendido.
-  drops_sum_on_200: 'Tiempo encendido, el sitio web avisó 0.2 s después de Discord: {n} stickers. Reclamados en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
-  drops_sum_on_half: 'Tiempo encendido, el sitio web avisó 0.5 s después de Discord: {n} stickers. Reclamados en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
-  drops_sum_on_1s: 'Tiempo encendido, el sitio web avisó 1 s después de Discord: {n} stickers. Reclamados en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
-  drops_sum_on: 'Tiempo encendido: {n} stickers. Reclamados en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
-  drops_sum_off: 'Tiempo apagado: {n} stickers. Reclamados en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
+  drops_title: Registro de sincronización de pegatinas
+  drops_help: 'Las últimas 50 pegatinas que cayeron con el conteo activo (conservadas 7 días), para ajustar la sincronización: cuánto tardó Discord en mostrar cada una, cuándo se enteró el sitio web y dónde se reclamó. Los tiempos se cuentan desde que cayó la pegatina.'
+  drops_none: Aún no hay pegatinas registradas. Solo se registran mientras el conteo está activo.
+  drops_sum_on_200: 'Sincronización activada, sitio web avisado 0.2 s después de Discord: {n} pegatinas. Reclamadas en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} de media.'
+  drops_sum_on_half: 'Sincronización activada, sitio web avisado 0.5 s después de Discord: {n} pegatinas. Reclamadas en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} de media.'
+  drops_sum_on_1s: 'Sincronización activada, sitio web avisado 1 s después de Discord: {n} pegatinas. Reclamadas en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} de media.'
+  drops_sum_on: 'Sincronización activada: {n} pegatinas. Reclamadas en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} de media.'
+  drops_sum_off: 'Sincronización desactivada: {n} pegatinas. Reclamadas en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} de media.'
   col_fell: Cayó (UTC)
   col_from: Desde
-  col_timing: Tiempo
+  col_timing: Sincronización
   col_edit: Discord actualizado
   col_told: Sitio web avisado
-  col_won: Reclamado en
+  col_won: Reclamada en
   col_late: Demasiado tarde
-  from_wild: Drop salvaje
-  timing_on: Encendido
-  timing_off: Apagado
+  from_wild: Caída espontánea
+  timing_on: Activada
+  timing_off: Desactivada
   edit_failed: Falló
-  won_none: No reclamado
+  won_none: Sin reclamar
   ms: "{n} ms"
   col_day: Día (UTC)
   col_players: Jugadores
-  note: 'Los conteos de jugadores son estimaciones de cuántas personas distintas jugaron: no se guardan identificaciones ni nombres, solo conteos. Un jugador que usa dos lugares cuenta una vez en "Jugadores" y una vez en cada lugar. Las verificaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda en la página siempre están en pantalla, por lo que solo se cuentan en Discord.'
+  note: 'Las cifras de jugadores son estimaciones de cuántas personas distintas jugaron: no se guardan ID ni nombres, solo cantidades. Un jugador que usa dos sitios cuenta una vez en "Jugadores" y una vez en cada sitio. Las comprobaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda siempre están a la vista en la página, por lo que solo se cuentan en Discord.'
 usage_card:
   loading: Cargando…
   failed: 'Las cifras de uso no se pudieron cargar: {error}'
   reload: Actualizar
-  meter_commands: Comandos de almacenamiento Upstash
+  meter_commands: Comandos de la base de datos Upstash
   state_ok: OK
-  state_watch: Vigilado
-  state_over: Excedido a fin de mes
+  state_watch: Atención
+  state_over: Superado a fin de mes
   bar_label: "{used}% utilizado, {projected}% a finales de mes"
   sites: En vivo {live} · sitio de prueba {dev}
-  lined_from: alineado con la cifra real el {when}
+  lined_from: ajustado a la cifra real el {when}
   flag_passes: "{what}: a este ritmo el mes termina con unos {n}, superando el límite gratuito alrededor de {when}."
   flag_over: "{what}: {n} utilizado, superando el límite gratuito."
   parts_title: A dónde fue el uso de hoy
   outside_cpu: 'Fuera de las llamadas: {starts} iniciando {n} servidores (alrededor de {each} cada uno) · {after} después de responder (imágenes, actualizaciones en vivo, guardado) y entre llamadas.'
   nothing_yet: Nada contabilizado hoy todavía.
   col_part: Parte del sitio
-  col_commands: Comandos de almacenamiento
+  col_commands: Comandos de la base de datos
   col_cpu: CPU
   col_calls: Llamadas
-  part_lantern-discord: Lantern en Discord (botones, álbumes, perfiles, rondas)
-  part_lantern-page: Página de Lantern (sitio web y Actividad)
-  part_check: Verificación de 5 minutos (recordatorios, mensaje de Lantern, tareas diarias)
-  part_lantern-check: Verificación de 1 minuto de Lantern (el color del mensaje de Discord)
+  part_lantern-discord: Linterna en Discord (botones, álbumes, perfiles, rondas)
+  part_lantern-page: Página de la linterna (sitio web y Actividad)
+  part_check: Comprobación de 5 minutos (recordatorios, mensaje de la linterna, tareas diarias)
+  part_lantern-check: Comprobación de 1 minuto de la linterna (el color del mensaje de Discord)
   part_board: Tablero de planificación y mapa
   part_discord: Otros comandos y botones de Discord
-  part_site: Todo lo demás (páginas, herramientas de Steward, inicio de sesión)
+  part_site: Todo lo demás (páginas, herramientas de Administrador, inicio de sesión)
   days_title: Últimos 7 días
   col_day: Día (UTC)
   day_today: "{day} (hasta ahora)"
@@ -2231,8 +2231,8 @@ usage_card:
   saved: Guardado.
   fewer: menos
   more: más
-  apart: "{what}, alineado el {when}: el sitio había contabilizado un {pct}% {dir} que la cifra real."
-  apart_late: "{what}, alineado el {when}: el sitio había contabilizado un {pct}% {dir} que la cifra real (solo comenzó a contar el {since}, por lo que esto incluye lo anterior)."
+  apart: "{what}, ajustado el {when}: el sitio había contado un {pct}% {dir} que la cifra real."
+  apart_late: "{what}, ajustado el {when}: el sitio había contado un {pct}% {dir} que la cifra real (solo empezó a contar el {since}, así que esto incluye lo anterior)."
   costs_title: Costos
   costs_updated: Actualizado el {when}. Los costos se recopilan una vez al día, por lo que tienen un retraso de aproximadamente un día.
   costs_never: Las cifras diarias aún no han llegado.
@@ -2257,7 +2257,7 @@ usage_card:
   parts_cpu_note: La CPU de una parte se mide por llamada, por lo que las llamadas que se ejecutan al mismo tiempo pueden contar parte dos veces.
   col_vercel: Uso de Vercel
   col_upstash: Comandos de Upstash
-  line_upstash_help: Escribe lo que muestra Upstash ahora. La tarjeta sumará su propio conteo a partir de ahí e indicará qué tan alejados estaban. Si el mes de Upstash no comienza el día 1, indica su día de inicio.
+  line_upstash_help: Escribe lo que muestra Upstash ahora. La tarjeta sumará su propio conteo a partir de ahí e indicará cuánta diferencia había. Si el mes de Upstash no empieza el día 1, indica su día de inicio.
   upstash_form_title: 'Upstash: su plan y cifra real'
   upstash_plan_help: El plan y el objetivo aquí solo cambian lo que muestra esta tarjeta. El plan en sí se cambia en Vercel.
   field_upstash_plan: Plan de Upstash
@@ -2294,17 +2294,17 @@ season_pauses:
   name: Nombre
   name_placeholder: ej. Descanso de temporada 3
   kvk: Guerra de Reinos en pausa
-  kvk_help: Sin batallas, recordatorios, botones de resultado o recompensa de Rey de la Batalla. Sin cambios de defensa ni nuevas compras; las compras ya acordadas siguen pagándose.
+  kvk_help: Sin batallas, recordatorios, botones de resultado ni recompensa de Rey de la Batalla. Sin cambios de defensor ni nuevos rescates; los rescates ya acordados se siguen pagando.
   capitol: Capitolio congelado
-  capitol_help: 'El Rey mantiene el Capitolio: no hay captura ni guarnición. Los cofres de recompensa solo se reparten si hay un Rey.'
+  capitol_help: 'El Rey conserva el Capitolio: no hay captura ni guarnición. Los cofres de recompensa solo se reparten si hay un Rey.'
   ends: Termina
   ends_monday: Termina (un lunes)
   open: Hasta nuevo aviso
-  resumes: Regresa como
+  resumes: Vuelve como
   resume_off: Semana de descanso
   resume_w1: Semana 1
   king: Rey
-  king_current: "[{tag}] (lo ostenta actualmente)"
+  king_current: "[{tag}] (lo tiene ahora)"
   no_king: Aún no hay Rey
   save: Guardar
   cancel: Cancelar
@@ -2340,7 +2340,7 @@ season_pauses:
   w_skip: "{tag} no obtiene turno en esta ronda: su {week} se pierde."
   no_warnings: Sin duplicados ni turnos perdidos.
   rotation_title: Rotación del Capitolio
-  rotation_help: 'Las próximas semanas tal como las mostrará el sitio. Si una pausa otorga a una alianza dos turnos seguidos o ninguno en una ronda, corrígelo aquí. Una corrección solo cambia quién ostenta el Capitolio esa semana: no cambian los cofres.'
+  rotation_help: 'Las próximas semanas tal como las mostrará el sitio. Si una pausa da a una alianza dos turnos seguidos o ninguno en una ronda, corrígelo aquí. Una corrección solo cambia quién tiene el Capitolio esa semana: ningún cofre cambia de manos.'
   fixes_title: Correcciones
   fix_new: Corregir rotación
   fix_swap: Intercambiar dos semanas

@@ -1272,16 +1272,16 @@ ascension:
 image_review:
   page_title: İttifak Görselini İncele
   loading: Görsel yükleniyor...
-  sign_in_needed: Bu görseli incelemek için Discord ile giriş yapın. Sadece Yetkililer (Stewards) görebilir.
+  sign_in_needed: Bu görseli incelemek için Discord ile giriş yapın. Sadece Görevliler görebilir.
   sign_in: Discord ile Giriş Yap
-  stewards_only: Sadece Yetkililer (Stewards) ittifak görsellerini inceleyebilir.
+  stewards_only: İttifak görsellerini sadece Görevliler inceleyebilir.
   no_id: Bu bağlantıda görsel kimliği eksik. Discord gönderisinden tekrar açın.
-  wide: Afiş (NAP Ranks)
-  card: Kart (Capitol Rotation)
+  wide: Afiş (NAP Rütbeleri)
+  card: Kart (Capitol Rotasyonu)
   frame: Avatar çerçevesi (üyelerin resimlerinin etrafında)
   sent_by: "{name} tarafından gönderildi, {when}"
   replaces: Onaylamak, ittifakın mevcut görselinin yerini alır.
-  checklist: 'Onaylamadan önce kontrol edin: ittifakın kendi tasarımı veya oyun içi görseli; başka bir ittifakın markası yok; saldırgan bir içerik yok; kişisel bilgi yok.'
+  checklist: 'Onaylamadan önce kontrol edin: ittifakın kendi görseli veya oyun içi görsel; başka bir ittifakın logosu yok; saldırgan bir şey yok; kişisel bilgi yok.'
   reason_label: Sebep (isteğe bağlı, reddederseniz Discord gönderisinde gösterilir)
   approve: Onayla
   reject: Reddet
@@ -1419,20 +1419,20 @@ stats:
   credit_before: 'Veriler şuradan:'
 steward:
   skins_title: Sığınak görünümleri
-  skins_line: "{players} NAP oyuncusu · {with_skin} görünüm sahibi · {never} hiç kontrol edilmedi · {last_day} son bir günde kontrol edildi · en eski kontrol {days} gün önce"
-  skins_night: 'Dün gece ({day}): {budget} aramadan {used} tanesi kullanıldı.'
-  skins_no_night: Henüz gece verisi toplanmadı.
+  skins_line: "{players} NAP oyuncusu · {with_skin} görünüm sahibi · {never} hiç kontrol edilmemiş · {last_day} son bir günde kontrol edilmiş · en eski kontrol {days} gün önce"
+  skins_night: 'Dün gece ({day}): {budget} sorgudan {used} tanesi kullanıldı.'
+  skins_no_night: Henüz hiç gece veri toplaması yapılmadı.
   tidy_title: 'İttifak Kimlikleri: düzenleme'
-  tidy_help: 'Her şey artık ittifak kimliğine göre saklanıyor. Taşınma işlemi Gist içinde {gist} yedek dosyası ve {dashboards} eski panel dosyası bıraktı. Memnunsanız bunları silebilirsiniz: Gist önceki revizyonlarını tutar. {stats} İstatistik yedek dosyaları tutulur (Blob deposunda revizyon yoktur).'
+  tidy_help: 'Artık her şey ittifak kimliğine göre saklanıyor. Taşıma işlemi Gist içinde {gist} yedek dosyası ve {dashboards} eski panel dosyası bıraktı. Her şey yolundaysa bunları silin: Gist önceki sürümlerini saklar. {stats} İstatistik yedek dosyası korunur (Blob deposunda sürüm yoktur).'
   tidy_button: Yedekleri sil
-  tidy_confirm: İttifak kimliği taşınma yedekleri silinsin mi?
+  tidy_confirm: İttifak kimliklerine geçişin yedekleri silinsin mi?
   tidy_done: 'Silinenler: {gist} yedek dosyası ve {dashboards} eski panel dosyası. İstatistik yedekleri korundu.'
   roster_title: İttifak ayarları
   roster_pick: Düzenlemek için bir ittifak seçin…
   roster_search: Bir ittifak bulun
   roster_off_map: harita dışı
-  roster_retired: emekli
-  rename_help: Yeniden adlandırma, etiketi her yerde aynı anda değiştirir (geçmişi, etkinlikleri, resimleri, panelleri ve İstatistikleri onunla kalır). Halka açık sayfalarda 30 gün boyunca "eski adıyla [OLD]" ifadesi görünür.
+  roster_retired: arşivde
+  rename_help: Yeniden adlandırma, etiketi her yerde aynı anda değiştirir (geçmişi, etkinlikleri, resimleri, panelleri ve İstatistikleri onunla kalır). Herkese açık sayfalarda 30 gün boyunca "eski adıyla [ESKİ]" yazar.
   roster_was: "{until} tarihine kadar [{tag}] idi"
   rename_placeholder: Yeni etiket
   tag_label: Etiket
@@ -1440,7 +1440,7 @@ steward:
   name_button: İsmi kaydet
   name_saved: İsim kaydedildi.
   images_title: Resimler
-  images_help: Buraya yükledikleriniz inceleme olmaksızın anında yayına girer. Liderlerin kendi yükledikleri ise incelemeniz için size gelir.
+  images_help: Buraya yüklediğiniz resimler inceleme gönderisi olmadan hemen yayına girer. Liderlerin kendi yükledikleri ise yine incelemeniz için size gelir.
   rename_button: Yeniden adlandır
   rename_confirm: "[{from}] etiketi [{to}] olarak değiştirilsin mi? Her sayfa yeni etiketi anında gösterir."
   rename_one_click: "[{old}] etiketini [{now}] olarak değiştir"
@@ -1448,40 +1448,40 @@ steward:
   swap_button: Etiketleri takas et
   swap_confirm: "[{a}] ve [{b}] etiketleri takas edilsin mi?"
   off_map_title: 'Haritadan kaldırılanlar (İttifak planlayıcısında):'
-  retire_button: Emekli et
-  retire_confirm: "[{tag}] emekli edilsin mi? Geçmişiyle (aşağıdaki emekli ittifaklar) korunur ve geri getirilebilir."
-  retired_title: Emekli ittifaklar ({n})
+  retire_button: Arşivle
+  retire_confirm: "[{tag}] arşivlensin mi? İttifak geçmişiyle birlikte saklanır (arşivdeki ittifaklar, aşağıda) ve geri getirilebilir."
+  retired_title: Arşivdeki ittifaklar ({n})
   unretire_button: Geri getir
   roster_saved: Kaydedildi.
-  newtag: "{tag} haritada yeni. Site tarafından zaten bilinen, adı değişen veya haritaya geri dönen bir ittifak mı? Siz cevap verene kadar, eski verilerine sahip olmadan başlar ve eski ittifakın üyelerinden tekrar giriş yapmaları istenir."
+  newtag: "{tag} haritada yeni. Sitenin zaten bildiği, adı değişen veya haritaya geri dönen bir ittifak mı? Siz cevap verene kadar eski verileri olmadan başlar ve eski ittifakın üyelerinden tekrar giriş yapmaları istenir."
   newtag_same: 'Şu ittifakla aynı:'
   newtag_new: Bu yeni bir ittifak
   newtag_link: Bağla
-  page_title: Steward Araçları
-  tabs_label: Steward araçları
+  page_title: Görevli Araçları
+  tabs_label: Görevli araçları
   tab_alliances: İttifaklar
   tab_kingdom: Krallık
   tab_players: Oyuncular
   tab_stickers: Çıkartmalar
   tab_site: Site
-  tab_waiting: Steward bekleyen {n}
-  intro: 'Krallık Steward''ları için araçlar: sizi bekleyenler ve canlı oyuncu araması.'
+  tab_waiting: "{n} öğe bir Görevli bekliyor"
+  intro: 'Krallık Görevlileri için araçlar: sizi bekleyenler ve canlı oyuncu sorgulama.'
   loading: Yükleniyor…
   sign_in: Discord ile giriş yap
-  sign_in_needed: Steward araçlarını açmak için Discord ile giriş yapın.
-  stewards_only: Yalnızca Krallık Steward'ları Steward araçlarını açabilir.
+  sign_in_needed: Görevli araçlarını açmak için Discord ile giriş yapın.
+  stewards_only: Görevli araçlarını yalnızca Krallık Görevlileri açabilir.
   lookup_title: Oyuncu sorgulama
   lookup_help: 'Oyundan canlı olarak herhangi bir oyuncu: ittifakı, sayıları ve önceki isimleri ile ittifakları. Bir oyuncu ID''si yazın veya bir NAP oyuncusunun ID''sini bulmak için ismini yazın.'
   lookup_placeholder: Oyuncu ID veya bir NAP oyuncusunun ismi
   lookup_go: Sorgula
   lookup_id_needed: Bir oyuncu ID'si (profilindeki numara) yazın veya bulunan isimlerden bir NAP oyuncusu seçin.
-  lookups_left: 'Bugün kalan canlı sorgulama sayısı: {left}/{max} (tüm Steward''lar tarafından paylaşılır).'
+  lookups_left: 'Bugün kalan canlı sorgu sayısı: {left}/{max} (tüm Görevliler tarafından paylaşılır).'
   looking: Oyuna soruluyor…
   name_none: Bu isimde bir NAP oyuncusu yok. Diğerleri için lütfen oyuncu ID'sini kullanın.
   no_alliance: İttifak yok
   server: Sunucu {n}
   online: Şu an çevrimiçi
-  last_seen: Son görülme {when}
+  last_seen: 'Son görülme: {when}'
   shielded: Kalkan aktif
   might: Güç
   kills: Öldürme
@@ -1491,16 +1491,16 @@ steward:
   language: Dil
   ranks: 'Krallık sıralaması: #{might} Güç · #{kills} Öldürme · #{heroes} Kahramanlar'
   history_title: İsimler ve ittifaklar
-  history_none: Daha önceki isimler veya ittifaklar görülmedi.
+  history_none: Önceki bir isim veya ittifak görülmedi.
   seen_from: "{when} tarihinden beri"
-  first_seen: Takipçi tarafından ilk görülme {when}.
-  renamed: "{old} artık oyunda {now}. Oyunun onun için atadığı numara ile (İstatistikler ve İlk 4 yarışı) hâlâ ölçülmeye devam ediyor ancak site ona hâlâ {old} diyor."
+  first_seen: 'Takipçinin ilk gördüğü tarih: {when}.'
+  renamed: "{old} oyunda artık {now} adını taşıyor. Oyundaki numarasıyla ölçülmeye devam ediyor (İstatistikler ve İlk 4 yarışı) ancak site ona hâlâ {old} diyor."
   renamed_fix: İttifak planlayıcısında yeniden adlandırın
-  test_copy: "🧪 Test sitesi: verileri {when} tarihinde canlı siteden kopyalandı (Discord'da /devupdate yeni bir kopya oluşturur)."
+  test_copy: "🧪 Test sitesi: verilerin canlı siteden kopyalandığı zaman: {when} (Discord'da /devupdate yeni bir kopya oluşturur)."
   test_copy_none: "🧪 Test sitesi: verileri henüz canlı siteden kopyalanmadı. Yeni bir kopya için Discord'da /devupdate komutunu çalıştırın."
-  mismatch: 'Oyundaki {tag} şu an farklı bir ittifak yanıtı veriyor: {got}. Site, {known} olarak bildiği {tag} ittifakını oyunun numarasıyla ölçmeye devam ediyor ve yenisini o olarak saymıyor.'
+  mismatch: 'Oyunda {tag} artık başka bir ittifak: {got}. Site, {tag} ({known}) olarak bildiği ittifakı oyundaki numarasıyla ölçmeye devam ediyor ve yenisini onun yerine saymıyor.'
   mismatch_relink: 'Bu aynı ittifak: yeniden bağla'
-  mismatch_relink_help: Yalnızca {got} gerçekten sitenin kastettiği ittifak ise (ilk bağlama hatalıysa veya oyun numaralandırmayı değiştirdiyse). Emekli etme veya yeniden adlandırma daha sonraki adımlarla yapılır.
+  mismatch_relink_help: Yalnızca {got} gerçekten sitenin kastettiği ittifaksa (ilk bağlantı yanlıştı veya oyun numarasını değiştirdi). Arşivleme ve yeniden adlandırma sonraki adımlarda gelecek.
   unfound: "{tag} oyunda bulunamadı, bu yüzden ölçülmüyor (İstatistikler ve İlk 4 yarışı). Eğer oyunda etiketini değiştirdiyse, yenisini yazın, site onu takip edecektir."
   unfound_now: Oyundaki güncel etiketi
   unfound_placeholder: örn. Arch
@@ -1512,26 +1512,26 @@ steward:
   sent_by: "{name} tarafından gönderildi, {when}"
   race_title: İlk 4 yarışı
   race_none: Henüz ölçülen bir yarış yok.
-  race_progress: 3 Düello gününden {n} tanesi ölçüldü.
-  race_finished: '3 günün tamamı ölçüldü: sonuçlar NAP liderliğinde.'
+  race_progress: 3 Düello gününden şu ana kadar {n} tanesi ölçüldü.
+  race_finished: '3 günün tamamı ölçüldü: sonuçlar Discord''daki NAP liderlik kanalında.'
   race_missing: 'Ölçülmeyenler: {tags}'
   race_more: Tam tablo Kurallar sayfasında
   quota_title: Takipçi istekleri
-  quota_help: Last Asylum Tracker, 00:00 UTC'de sıfırlanmak üzere günde 1.000 isteğe izin verir. Aşağıdaki rakam takipçinin siteye verdiği son rakamdır, bu yüzden göstermek bir şey eksiltmez; şimdi kontrol etmek bir istek harcar.
+  quota_help: Last Asylum Tracker günde 1.000 isteğe izin verir ve 00:00 UTC'de sıfırlanır. Aşağıdaki rakam takipçinin siteye verdiği son rakamdır, bu yüzden göstermek hiçbir şeye mal olmaz; şimdi kontrol etmek bir istek harcar.
   quota_check: Şimdi kontrol et
   quota_used: bugün kullanıldı
   quota_failed: Takipçiye ulaşılamadı.
-  quota_as_of: "{when} itibarıyla"
+  quota_as_of: 'Son bilgi: {when}'
   quota_none: Site bugün takipçiye henüz bir şey sormadı.
-  quota_resets: "{time} sonra sıfırlanır"
-  usage_title: Neler kullandı
+  quota_resets: 'Sıfırlanmasına kalan süre: {time}'
+  usage_title: Neler için kullanıldı
   usage_automation: Otomasyon
-  usage_automation_help: Günlük İstatistik anlık görüntüsü ve İlk 4 yarışı
+  usage_automation_help: Günlük İstatistik kaydı ve İlk 4 yarışı
   usage_alliance: İttifak araçları
   usage_alliance_help: Paneller, kadro, adaylıklar
   usage_public: Halka açık sayfalar
   usage_public_help: İttifak sayfasındaki puan durumu kartları
-  usage_steward: Steward araçları
+  usage_steward: Görevli araçları
   usage_steward_help: Oyuncu sorgulamaları, harita yenilemeleri ve kullanım kontrolleri
   usage_migration: Göç aracı
   usage_migration_help: Başvurular ve Kara Liste sorgulamaları
@@ -1890,37 +1890,37 @@ map_seasons:
   confirm_s2: 'Bu, sunucumuzu ({server}) 2. Sezon haritasına taşır: harita sayfası herkes için 2. Sezonda açılır. Kaydedilsin mi?'
   confirm_s1: Bu, sunucumuzu ({server}) herkes için tekrar 1. Sezon haritasına alır. Kaydedilsin mi?
 sticker_check:
-  title: Çıkartma sanatı
+  title: Çıkartma görselleri
   loading: Çıkartmalar yükleniyor…
   failed: 'Çıkartmalar yüklenemedi: {error}'
-  help_pictures: 'Her "Keep the Lantern Lit" çıkartması resimleriyle birlikte: ham (çıkartmanın gönderildiği orijinal resim), normal (oyuncuların gördüğü resim), Parlak (animasyonlu olan) ve varsa alternatif sanat. Tamamlanmış çıkartmalar ilk üçüne sahiptir. Açmak için ham veya Parlak resme dokunun. Çıkartma düzenleyicide yeniden yapmak için normal resme veya alternatif sanata, alternatif sanat eklemek için ise boş alternatif kutusuna dokunun.'
+  help_pictures: '"Feneri Yanık Tut" oyunundaki her çıkartma ve resimleri: ham (çıkartmanın yapıldığı, gönderildiği haliyle orijinal resim), normal (oyuncuların gördüğü resim), Parlak (animasyonlu olan) ve varsa alternatif görsel. Tamamlanmış çıkartmalarda ilk üçü vardır. Açmak için ham veya Parlak resme dokunun. Çıkartma düzenleyicide yeniden yapmak için normal resme veya alternatif görsele, alternatif görsel eklemek için boş alternatif kutusuna dokunun.'
   filter: Göster
   filter_all: Hepsi
   filter_complete: Tamamlanmış
-  filter_needs_raw: Ham resim gerekiyor
-  filter_needs_shiny: Parlak resim gerekiyor
+  filter_needs_raw: Ham resim eksik
+  filter_needs_shiny: Parlak eksik
   filter_missing: Henüz resim yok
   filter_tool: Araç ile yapılmış
   tool_badge: Araç ile yapılmış
-  tool_hint_editor: 'Elle değil, Çıkartma düzenleyici ile yapılmış: kontrol edilmeli'
+  tool_hint_editor: 'Elle değil, Çıkartma düzenleyici ile yapılmış: kontrol etmeye değer'
   edit: Düzenle
   edit_hint: Bu çıkartmayı ham resminden Çıkartma düzenleyicide yeniden yapın
   undo: Son düzenlemeyi geri al
   undo_hint: Bir Görevli onayladıktan sonra (bir sonraki güncellemede) resmi düzenlemeden önceki haline döndürün
-  alt_add: Alternatif sanat
+  alt_add: Alternatif görsel
   rarity_now: Nadirliği şimdi hesapla
-  rarity_hint: Günlük kontrolde olduğu gibi, takipçiden oyuncuların güçlerini okur ve her çıkartmanın nadirliğini ayarlar
+  rarity_hint: Oyuncuların gücünü takipçiden okur ve günlük kontrolde olduğu gibi her çıkartmanın nadirliğini şimdi belirler
   rarity_working: Takipçi okunuyor…
-  rarity_done: Nadirler {n} oyuncunun gücünden hesaplandı.
-  rarity_none: 'Takipçi yanıt vermedi: nadirler değiştirilmedi.'
-  rarity_unlinked: 'Oyunda henüz bulunamadı (yeniden adlandırılmış veya bu ittifaklarda değil mi?): {names}'
-  alt_add_hint: Bu çıkartma için Çıkartma düzenleyicide alternatif sanat ekleyin
-  shiny_add: Parlak temel
+  rarity_done: Nadirlikler {n} oyuncunun gücünden hesaplandı.
+  rarity_none: 'Takipçi yanıt vermedi: nadirlikler değişmedi.'
+  rarity_unlinked: 'Oyunda henüz bulunamadı (adı mı değişti, bu ittifaklarda mı değil?): {names}'
+  alt_add_hint: Bu çıkartma için Çıkartma düzenleyicide alternatif görsel ekleyin
+  shiny_add: Parlak taban
   shiny_add_hint: Bu çıkartmanın Parlak kopyaları için Çıkartma düzenleyicide kendine ait bir resim ekleyin
-  shiny_edit: Parlak temeli değiştir
-  shiny_edit_hint: Bu çıkartmanın Parlak temelini Çıkartma düzenleyicide yeni bir resimle değiştirin
+  shiny_edit: Parlak tabanı değiştir
+  shiny_edit_hint: Bu çıkartmanın Parlak tabanını Çıkartma düzenleyicide yeni bir resimle değiştirin
   alt_edit: Alternatifi düzenle
-  alt_edit_hint: Bu çıkartmanın alternatif sanatını ham resminden yeniden yapın veya Çıkartma düzenleyicide yenisiyle değiştirin
+  alt_edit_hint: Bu çıkartmanın alternatif görselini Çıkartma düzenleyicide ham resminden yeniden yapın veya yenisiyle değiştirin
   undo_sure: Geri almak için tekrar basın
   search: Bir çıkartma bul
   none: Hiçbir çıkartma eşleşmiyor.
@@ -1929,17 +1929,17 @@ sticker_check:
   col_regular: Normal
   col_shiny: Parlak
   col_alt: Alt
-  no_alt: Alternatif sanat yok
+  no_alt: Alternatif görsel yok
   col_state: Durum
   missing_pic: Henüz yapılmadı
   broken_pic: Listelenmiş ancak dosya sitede yok
   state_complete: Tamamlanmış
-  state_needs_raw: Ham resim gerekiyor
-  state_needs_shiny: Parlak resim gerekiyor
-  state_needs_both: Ham ve Parlak resim gerekiyor
+  state_needs_raw: Ham resim eksik
+  state_needs_shiny: Parlak eksik
+  state_needs_both: Ham resim ve Parlak eksik
   state_missing: Henüz resim yok
   rarity_common: Yaygın
-  rarity_uncommon: Sıra Dışı
+  rarity_uncommon: Sıradışı
   rarity_rare: Nadir
   rarity_epic: Destansı
   rarity_relic: Yadigâr
@@ -1948,13 +1948,13 @@ sticker_check:
   view_achievements: Başarılar
   ach_level: Seviye {level}
   ach_earned: Kazanılan unvan
-  no_shiny_ach: Bu başarı için Parlak yok
+  no_shiny_ach: Bu başarının Parlak sürümü yok
 sticker_new:
   title_editor: Çıkartma düzenleyici
-  help_editor_pic: Bir oyuncunun ham resminden yeni bir çıkartma yapın veya oyunda zaten var olan bir çıkartmayı yeniden yapmak için Çıkartma sanatındaki resmine dokunun. Resmi seçin, önizlemeyi kontrol edin, kime ait olduğunu söyleyin ve gönderin. Bir Kahya bunu onaylar ve onaylanan çıkartmalar bir sonraki site güncellemesiyle oyuna eklenir. Bunu sadece Kahyalar görür.
+  help_editor_pic: Bir oyuncunun ham resminden yeni bir çıkartma yapın veya oyunda zaten var olan bir çıkartmayı yeniden yapmak için "Çıkartma görselleri" bölümünde resmine dokunun. Resmi seçin, önizlemeyi kontrol edin, kim olduğunu belirtin ve gönderin. Bir Görevli onaylar ve onaylanan çıkartmalar bir sonraki site güncellemesiyle oyuna eklenir. Bunu sadece Görevliler görür.
   raw: Ham resim (PNG, WebP veya JPEG)
   preview_light: Albümde
-  preview_dark: Koyu modda
+  preview_dark: Koyu arka planda
   remove_bg: Arka planı kaldır
   tolerance: Arka plan renginin ne kadarı kaldırılsın
   outline: Beyaz bir dış hat ekle
@@ -1964,25 +1964,25 @@ sticker_new:
   bad_type: Bu, aracın okuyabileceği bir resim türü değil (PNG, WebP veya JPEG).
   name: Çıkartmanın üzerindeki isim
   id: Çıkartma kimliği (harfler ve rakamlar; asla değişmez)
-  kind: Kime ait
+  kind: Kim olduğu
   kind_member: Bir WLO oyuncusu
   kind_guest: Başka bir ittifaktan misafir
-  kind_extra: Çeşitli eşyalar (oyuncu değil)
+  kind_extra: Çeşitli (oyuncu değil)
   kind_hero: Bir kahraman (bir Last Asylum karakteri)
   kind_era1: 1. Çağ (oyundan, oyuncu değil)
   kind_era2: 2. Çağ (oyundan, oyuncu değil)
   kind_fire: Ateş oyunu (bu oyundan, oyuncu değil)
-  kind_fire_note: 'Oyuncu veya kahraman değil, doğrudan Keep the Lantern Lit içeriği: albümün Ateş oyunu sayfasında yer alır. Nadirliği burada seçilen seviyede kalır.'
-  kind_era1_note: 'Oyuncu veya kahraman değil, 1. Çağ içeriği: albümün 1. Çağ sayfasında yer alır. Nadirliği burada seçilen seviyede kalır.'
-  kind_era2_note: 'Oyuncu veya kahraman değil, 2. Çağ içeriği: albümün 2. Çağ sayfasında yer alır. Nadirliği burada seçilen seviyede kalır.'
-  kind_hero_about: 'Oyuncu değil, oyunun kahramanlarından biri: albümün Kahramanlar sayfasında yer alır. Nadirliği oyun içindeki kahraman katmanını (SR Sıradan, SSR Nadir, UR Epik) takip eder ve burada seçilen seviyede kalır.'
+  kind_fire_note: 'Oyuncu veya kahraman değil, doğrudan "Feneri Yanık Tut" oyunundan bir şey: albümün Ateş oyunu sayfasında yer alır. Nadirliği burada seçilen seviyede kalır.'
+  kind_era1_note: 'Oyuncu veya kahraman değil, oyunun 1. Çağından bir şey: albümün 1. Çağ sayfasında yer alır. Nadirliği burada seçilen seviyede kalır.'
+  kind_era2_note: 'Oyuncu veya kahraman değil, oyunun 2. Çağından bir şey: albümün 2. Çağ sayfasında yer alır. Nadirliği burada seçilen seviyede kalır.'
+  kind_hero_about: 'Oyuncu değil, oyunun kahramanlarından biri: albümün Kahramanlar sayfasında yer alır. Nadirliği kahramanın oyundaki seviyesine göredir (SR Sıradışı, SSR Nadir, UR Destansı) ve burada seçilen seviyede kalır.'
   hero_by_name: "{hero} oyun içinde {tier} seviyesindedir: {rarity}."
-  hero_by_picture: 'Resim {hero} ({tier} oyun içinde) karakterini gösteriyor: {rarity}. Yanlışsa değiştirin.'
+  hero_by_picture: 'Resimdeki kahraman {hero} (oyunda {tier}): {rarity}. Yanlışsa değiştirin.'
   hero_by_tier: 'Resim {tier} olarak işaretlenmiş: {rarity}.'
-  hero_no_match: 'Bu isimle eşleşen kahraman yok: Başka bir tane seçmediğiniz sürece Epik olarak belirlenir.'
+  hero_no_match: 'Bu isimle eşleşen kahraman yok: başka bir tane seçmezseniz Destansı olur.'
   hero_looking: Bu isimle eşleşen kahraman yok. Resme bakılıyor…
-  hero_not_seen: 'Bu isimle eşleşen kahraman yok ve resim de durumu netleştirmiyor: Başka bir tane seçmediğiniz sürece Epik olarak belirlenir.'
-  kind_member_note: Rütbe ve nadirlik oyun içindeki oyuncu durumunu ertesi günden itibaren takip eder; bunlar sadece bir başlangıçtır.
+  hero_not_seen: 'Bu isimle eşleşen kahraman yok ve resim de durumu netleştirmiyor: başka bir tane seçmezseniz Destansı olur.'
+  kind_member_note: Rütbe ve nadirlik ertesi günden itibaren oyundaki oyuncuyu takip eder; bunlar sadece başlangıç değerleridir.
   kind_guest_note: Bir misafirin kendi albüm sayfaları olur. Sadece başka bir sunucudaysa sunucusunu ekleyin.
   kind_extra_note: 'Oyuncu değil: nadirliği burada seçilen seviyede kalır.'
   rank: Rütbe
@@ -1995,7 +1995,7 @@ sticker_new:
   by_id: Oyuncu ID ile bulundu
   send: Onay için gönder
   sending: Gönderiliyor…
-  sent: "{name} gönderildi. Aşağıda bir Kahya tarafından onaylanmayı bekliyor."
+  sent: "{name} gönderildi. Aşağıda bir Görevlinin onayını bekliyor."
   too_big: Resim gönderilmek için çok büyük. Daha küçük bir boyutta kaydedip tekrar deneyin.
   list_title: Gönderilen çıkartmalar
   download_approved: Onaylananları indir ({n})
@@ -2011,30 +2011,30 @@ sticker_new:
   status_added: Oyunda
   approve: Onayla
   reject: Reddet
-  withdraw: Geri çek
+  withdraw: Listeden çıkar
   clear: Listeden temizle
   press_again: Tekrar basın
   details: Detayları düzenle
-  details_title: "{name} detayları. ID ve resimler olduğu gibi kalır."
+  details_title: "{name} ayrıntıları. ID ve resimler olduğu gibi kalır."
   details_save: Detayları kaydet
   details_cancel: İptal
-  details_saved: "{name} detayları kaydedildi."
+  details_saved: "{name} ayrıntıları kaydedildi."
   changed_by: detaylar {name} tarafından değiştirildi
   error_name: Çıkartmaya bir isim verin.
   error_id: ID 2–24 harf veya rakamdan oluşmalıdır.
   error_taken: Bu ID'ye sahip bir çıkartma zaten var. ID'yi değiştirin.
-  error_player_or_id: Oyuncunun oyun içi ismini veya ID'sini verin.
-  error_alliance: Misafirin ittifak etiketini verin.
+  error_player_or_id: Oyuncunun oyun içi ismini veya ID'sini girin.
+  error_alliance: Misafirin ittifak etiketini girin.
   error_server: Sunucu bir sayı olmalıdır.
   error_pid: Oyuncu ID sadece rakamlardan oluşur.
   error_picture: Resimler okunamadı. Başka bir dosya deneyin.
   error_opaque: Çıkartmanın şeffaf bir arka planı yok. Önce arka planı kaldırın.
   error_gone: Bu çıkartma artık listede yok.
-  error_stewards_only: Bunu sadece Kahyalar yapabilir.
-  error_login: Tekrar giriş yapın ve tekrar deneyin.
-  error_failed: Bir şeyler yanlış gitti. Tekrar deneyin.
+  error_stewards_only: Bunu sadece Görevliler yapabilir.
+  error_login: Tekrar giriş yapın ve yeniden deneyin.
+  error_failed: Bir şeyler ters gitti. Tekrar deneyin.
   editing: "{name} düzenleniyor: ham resminden yeniden oluşturun ve yeni resmi onay için gönderin. İsim ve detaylar aynı kalacaktır."
-  editing_shiny: Bu çıkartmanın animasyonlu bir Parlak (Shiny) hali var, yeniden yapılana kadar eski resmi tutacaktır.
+  editing_shiny: Bu çıkartmanın animasyonlu bir Parlak sürümü var; yeniden yapılana kadar eski resmi göstermeye devam eder.
   edit_cancel: Düzenlemeyi iptal et
   send_edit: Yeni resmi onay için gönder
   check_ai: Önce Claude ile kontrol et
@@ -2055,45 +2055,45 @@ sticker_new:
   check_kind_text: Metin kalıntısı
   check_kind_other: Diğer
   edit_loading: "{name} ham resmi yükleniyor…"
-  edit_no_raw: "{name} saklı bir ham resme sahip değil, bu yüzden çıkartma resmi yüklenecek."
+  edit_no_raw: "{name} için saklanan bir ham resim yok, bu yüzden onun yerine çıkartma resmi yüklendi."
   edit_failed: "{name} resmi yüklenemedi."
-  sent_edit: "{name} yeni resmi gönderildi. Aşağıda bir Kahya tarafından onaylanmayı bekliyor."
-  undo_sent: "{name} son düzenlemesinin geri alınması aşağıda bir Kahya onayını bekliyor."
-  mode_edit: Oyundaki çıkartma için yeni resim
+  sent_edit: "{name} için yeni resim gönderildi. Aşağıda bir Görevlinin onayını bekliyor."
+  undo_sent: "{name} için son düzenlemenin geri alınması aşağıda bir Görevlinin onayını bekliyor."
+  mode_edit: Oyundaki bir çıkartma için yeni resim
   mode_undo: 'Son düzenlemeyi geri al: önceki resim geri gelir'
-  mode_alt: Oyundaki çıkartma için alternatif sanat
-  mode_altedit: Çıkartmanın alternatif sanatı için yeni resim
-  editing_alt: "{name} alternatif sanatı düzenleniyor: ham resminden yeniden yapın veya değiştirmek için yeni bir ham resim seçin, ardından onay için gönderin."
-  sent_altedit: "{name} yeni alternatif sanatı gönderildi. Aşağıda bir Kahya onayı bekliyor."
-  error_no_alt: Bu çıkartmanın düzenlenecek bir alternatif sanatı yok.
-  error_altedit_waiting: Bu çıkartmanın alternatif sanatı için zaten bekleyen bir resim var. Önce onu onaylayın, reddedin veya temizleyin.
-  alt_adding: "{name} için alternatif sanat ekleniyor: ham resmi seçin, önizlemeyi kontrol edin ve onay için gönderin. İsim ve detaylar çıkartmanın kendisine aittir, bu yüzden kilitlidir."
-  alt_cancel: Alternatif sanatı iptal et
-  send_alt: Alternatif sanatı onay için gönder
-  sent_alt: "{name} alternatif sanatı gönderildi. Aşağıda bir Kahya onayı bekliyor."
-  error_has_alt: Bu çıkartmanın zaten bir alternatif sanatı var.
-  error_alt_waiting: Bu çıkartma için bekleyen bir alternatif sanat zaten var. Önce onaylayın, reddedin veya temizleyin.
-  mode_shiny: Oyundaki çıkartma için Parlak (Shiny) tabanı
+  mode_alt: Oyundaki bir çıkartma için alternatif görsel
+  mode_altedit: Bir çıkartmanın alternatif görseli için yeni resim
+  editing_alt: "{name} alternatif görseli düzenleniyor: ham resminden yeniden yapın veya değiştirmek için yeni bir ham resim seçin, ardından yeni resmi onay için gönderin."
+  sent_altedit: "{name} için yeni alternatif görsel gönderildi. Aşağıda bir Görevlinin onayını bekliyor."
+  error_no_alt: Bu çıkartmanın düzenlenecek bir alternatif görseli yok.
+  error_altedit_waiting: Bu çıkartmanın alternatif görseli için zaten bekleyen yeni bir resim var. Önce onu onaylayın, reddedin veya temizleyin.
+  alt_adding: "{name} için alternatif görsel ekleniyor: ham resmi seçin, önizlemeyi kontrol edin ve onay için gönderin. İsim ve detaylar çıkartmanın kendisine aittir, bu yüzden kilitlidir."
+  alt_cancel: Alternatif görseli iptal et
+  send_alt: Alternatif görseli onay için gönder
+  sent_alt: "{name} için alternatif görsel gönderildi. Aşağıda bir Görevlinin onayını bekliyor."
+  error_has_alt: Bu çıkartmanın zaten bir alternatif görseli var.
+  error_alt_waiting: Bu çıkartma için bekleyen bir alternatif görsel zaten var. Önce onaylayın, reddedin veya temizleyin.
+  mode_shiny: Oyundaki bir çıkartma için Parlak taban
   shiny_adding: "{name} için bir Parlak taban ekleniyor: Parlak kopyalarının gösterdiği resim. Ham resmi seçin, önizlemeyi kontrol edin ve onay için gönderin. İsim ve detaylar çıkartmanın kendisine aittir, bu yüzden kilitlidir."
   shiny_cancel: Parlak tabanı iptal et
   send_shiny: Parlak tabanı onay için gönder
-  sent_shiny: "{name} Parlak tabanı gönderildi. Aşağıda bir Kahya onayı bekliyor."
+  sent_shiny: "{name} için Parlak taban gönderildi. Aşağıda bir Görevlinin onayını bekliyor."
   error_shiny_waiting: Bu çıkartma için bekleyen bir Parlak taban zaten var. Önce onaylayın, reddedin veya temizleyin.
-  error_animated: Bu çıkartmanın Parlak hali zaten animasyonlu. Tabanını değiştirmesi için Claude'a sorun.
+  error_animated: Bu çıkartmanın Parlak sürümü zaten animasyonlu. Tabanını değiştirmesini Claude'dan isteyin.
   pic_new: Yeni resim
   pic_now: Şu anki resim
   pic_back: Geri gelecek resim
-  error_edit_waiting: Bu çıkartmanın bir düzenlemesi veya geri alması zaten bekliyor. Önce onaylayın, reddedin veya temizleyin.
+  error_edit_waiting: Bu çıkartma için bir düzenleme veya geri alma zaten bekliyor. Önce onu onaylayın, reddedin veya temizleyin.
   error_pending: Aynı çıkartmanın düzenlemesi ve geri alması aynı anda bekleyemez. Önce bekleyeni halledin.
   error_not_edited: Bu çıkartma düzenlenmemiş, bu yüzden geri alınacak bir şey yok.
 key_maker:
   title: Anahtar oluşturucu
-  help: 'Vercel''deki site ayarları için anahtarlar ve gizli değerler oluşturur. Bunlar tarayıcınızda oluşturulur ve hiçbir yere gönderilmez: Vercel''e kopyalayın, ardından sayfadan ayrılın ve silinsinler.'
+  help: 'Sitenin Vercel''deki ayarları için anahtarlar ve gizli değerler oluşturur. Bunlar burada, tarayıcınızda oluşturulur ve hiçbir yere gönderilmez: Vercel''e kopyalayın, sonra sayfadan ayrıldığınızda yok olurlar.'
   kind: Ne oluşturulacak
-  kind_vapid: Telefon uyarıları anahtar çifti
+  kind_vapid: Telefon bildirimleri anahtar çifti
   kind_secret: Rastgele gizli değer
-  about_vapid: 'Keep the Lantern Lit telefon uyarıları için (VAPID_PUBLIC_KEY ve VAPID_PRIVATE_KEY). Yeni bir çift eskisiyle yer değiştirir: oyuncu oyunu bir sonraki açışında her cihaz kendini otomatik olarak yeniden kaydettirir.'
-  about_secret: Parola benzeri herhangi bir ayar için uzun bir rastgele değer (örneğin REMINDER_SECRET). Bu ayarın kullanıldığı her yere yapıştırın.
+  about_vapid: '"Feneri Yanık Tut" oyununun telefon bildirimleri için (VAPID_PUBLIC_KEY ve VAPID_PRIVATE_KEY). Yeni çift eskisinin yerini alır: oyuncusu oyunu bir sonraki açışında her cihaz kendiliğinden yeniden kaydolur.'
+  about_secret: Parola benzeri herhangi bir ayar için uzun bir rastgele değer (örneğin REMINDER_SECRET). Bu ayarın kullanıldığı diğer yerlere de yapıştırın.
   make: Oluştur
   value: Değer
   secret: Gizli Değer
@@ -2102,10 +2102,10 @@ key_maker:
   next_vapid: Vercel → Settings → Environment Variables kısmında, hem Production hem de Preview için ekleyin (VAPID_PRIVATE_KEY'i Sensitive olarak işaretleyin), ardından yeniden dağıtın. Özel anahtarı asla başka bir yere yapıştırmayın.
   next_secret: Vercel'e ekleyin (Sensitive olarak işaretleyin) ve yeniden dağıtın. Asla başka bir yere yapıştırmayın.
 lantern_access:
-  title: Feneri Yanık Tut oyununu kimler oynayabilir
+  title: '"Feneri Yanık Tut" oyununu kimler oynayabilir'
   loading: Yükleniyor...
   failed: 'Kimlerin oynayabileceği bilgisi yüklenemedi: {error}'
-  help: 'Bu web sitesinde ve Discord Aktivitesi içerisinde oyunu kimlerin oynayabileceğini belirler. Yönetici (Steward) statüsündekiler her zaman oynayabilir. Discord''un kendi oyun mesajı bundan etkilenmez: orada mesajı gören herkes oyunu oynayabilir.'
+  help: 'Bu web sitesinde ve Discord Etkinliğinde oyunu kimlerin oynayabileceği. Görevliler her zaman oynayabilir. Discord''daki oyun mesajı bundan etkilenmez: mesajı orada görebilen herkes orada oynayabilir.'
   everyone: WLO'daki herkes oynayabilir
   roles_help: 'Ayrıca WLO Discord sunucusunda bu rollerden birine sahip olan herkes:'
   roles_failed: WLO sunucu rolleri listelenemedi ({error}). Daha önce seçilen roller gösterilmektedir ve kaydetme işlemi yalnızca bunları korur.
@@ -2115,13 +2115,13 @@ lantern_access:
   saved: Kaydedildi. Giriş yapmış herkes değişikliği bir dakika içinde görecektir.
   save_failed: 'Kaydedilemedi: {error}'
   last: Son değişiklik {by} tarafından {when} tarihinde yapıldı.
-  confirm_none: Hiçbir rol seçilmediğinde ve "WLO'daki herkes" kapalı olduğunda, web sitesinde yalnızca Yöneticiler oynayabilir. Yine de kaydedilsin mi?
+  confirm_none: Hiçbir rol seçilmediğinde ve "WLO'daki herkes" kapalı olduğunda, web sitesinde yalnızca Görevliler oynayabilir. Yine de kaydedilsin mi?
   note: Discord'da bu rollerden biri verilen bir kişinin, oyunu oynayabilmesi için web sitesinde tekrar giriş yapması gerekir. Bir rolü kaldırmak da bir sonraki girişlerinde geçerli olacaktır.
 lantern_engage:
   title: Fener etkileşimi
   loading: Yükleniyor…
   failed: 'Etkileşim verileri yüklenemedi: {error}'
-  help: Oyuncuların Feneri Yak etkinliğinde, web sitesinde, Discord Etkinliğinde ve bizzat Discord'da yaptıkları işlemler. Bu takip aracı eklendiğinden beri sayılmakta ve {days} gün boyunca saklanmaktadır.
+  help: Oyuncuların "Feneri Yanık Tut" oyununda web sitesinde, Discord Etkinliğinde ve Discord'un kendisinde yaptıkları. Bu sayaç eklendiğinden beri sayılıyor ve {days} gün saklanıyor.
   range: Dönem
   range_days: Son {n} gün
   reload: Yenile
@@ -2129,12 +2129,12 @@ lantern_engage:
   state_off: 'Duraklatıldı: Hiçbir şey sayılmıyor. Daha önce sayılan veriler burada kalmaya devam eder.'
   pause: Duraklat
   resume: Sayımı devam ettir
-  push_on: 'Canlı güncellemeler: açık. Sayfalar, işlemler ve etiketleri anında görür.'
-  push_off: 'Canlı güncellemeler: kapalı. Kullanılabilir Ably anahtarı yok (Vercel''de ABLY_API_KEY), bu yüzden sayfalar sadece 30 saniyede bir kontrol eder ve etiketleri geç görür.'
+  push_on: 'Canlı güncellemeler: açık. Sayfalar körüklemeleri ve çıkartmaları anında gösterir.'
+  push_off: 'Canlı güncellemeler: kapalı. Kullanılabilir Ably anahtarı yok (Vercel''de ABLY_API_KEY), bu yüzden sayfalar sadece 30 saniyede bir kontrol eder ve çıkartmaları geç gösterir.'
   device_on: 'Telefon bildirimleri: açık, anahtar …{key} ile. {n} cihaz kayıtlı.'
-  device_off: 'Telefon bildirimleri: kapalı. VAPID_PUBLIC_KEY ve VAPID_PRIVATE_KEY, Vercel''de ayarlanmamış (Site sekmesi → Key maker).'
-  hold_wait_200: 'Etiket zamanlaması: açık. Discord''un oyunculara göstermesi biraz zaman aldığı için, bir etiket web sitesinde Discord''dan yaklaşık 0,2 saniye sonra görünür.'
-  hold_off: 'Etiket zamanlaması: kapalı. Bir etiket düştüğü anda, Discord''dan hemen önce web sitesinde görünür.'
+  device_off: 'Telefon bildirimleri: kapalı. VAPID_PUBLIC_KEY ve VAPID_PRIVATE_KEY, Vercel''de ayarlanmamış (Site sekmesi → Anahtar oluşturucu).'
+  hold_wait_200: 'Çıkartma zamanlaması: açık. Bir çıkartma web sitesinde Discord''a ulaştıktan yaklaşık 0,2 saniye sonra görünür, çünkü Discord''un onu oyuncularına göstermesi biraz zaman alır.'
+  hold_off: 'Çıkartma zamanlaması: kapalı. Bir çıkartma düştüğü anda, Discord''dan biraz önce web sitesinde görünür.'
   hold_turn_off: Kapat
   hold_turn_on: Aç
   push_key: 'Kullanılan anahtar: {name} (Ably panelindeki, API Keys altındaki adı). Eğer Ably reddederse, Vercel günlükleri "Push (" ifadesinden sonra nedenini belirtir.'
@@ -2146,19 +2146,19 @@ lantern_engage:
   actions_title: Oyuncuların yaptıkları
   col_action: İşlem
   event_open: Sayfayı açtı
-  event_stoke: Közledi
-  event_claim: Etiket toplandı
-  event_late: Topla butonuna geç basıldı
-  event_claim_time: Ortalama toplama süresi
+  event_stoke: Körüklemeler
+  event_claim: Alınan çıkartmalar
+  event_late: Al düğmesine geç basıldı
+  event_claim_time: Ortalama alma süresi
   event_catch: Kıvılcım yakalandı
   event_album: Albüm veya profil açıldı
-  event_reroll: Yeniden atıldı
-  event_burn: Yakıldı
-  event_merge: Birleştirildi
-  event_alt: Alternatif görünüm
+  event_reroll: Yeniden çevirmeler
+  event_burn: Yakmalar
+  event_merge: Birleştirmeler
+  event_alt: Alternatif görsel
   event_shop: Mağaza açıldı
-  event_give: Ocağa hediye edildi
-  event_buy: Güçlendirici satın alındı
+  event_give: Ocağa verilen hediyeler
+  event_buy: Satın alınan güçlendiriciler
   event_share: Albümler veya profiller paylaşıldı
   event_stats: Liderlik tabloları açıldı
   event_refresh: Mesaj yenilendi
@@ -2168,26 +2168,26 @@ lantern_engage:
   busiest: 'En yoğun saatler (UTC): {hours}'
   busiest_none: Henüz bir veri sayılmadı.
   days_title: Günlük oyuncu sayısı
-  drops_title: Etiket zamanlama günlüğü
-  drops_help: 'Etiket zamanlamasını ayarlamak için sayım açıkken düşen son 50 etiket (7 gün saklanır): Discord''un her birini göstermesi ne kadar sürdü, web sitesi ne zaman öğrendi ve nerede toplandı. Süreler etiket düştükten sonrasını gösterir.'
-  drops_none: Henüz kaydedilen etiket yok. Etiketler sadece sayım açıkken kaydedilir.
-  drops_sum_on_200: 'Zamanlama açık, web sitesine Discord''dan 0,2 sn sonra bildirildi: {n} etiket. Web sitesinde {web}, Etkinlikte {activity}, Discord''da {discord} toplandı. Discord ortalama {edit} sürdü.'
-  drops_sum_on_half: 'Zamanlama açık, web sitesine Discord''dan 0,5 sn sonra bildirildi: {n} etiket. Web sitesinde {web}, Etkinlikte {activity}, Discord''da {discord} toplandı. Discord ortalama {edit} sürdü.'
-  drops_sum_on_1s: 'Zamanlama açık, web sitesine Discord''dan 1 sn sonra bildirildi: {n} etiket. Web sitesinde {web}, Etkinlikte {activity}, Discord''da {discord} toplandı. Discord ortalama {edit} sürdü.'
-  drops_sum_on: 'Zamanlama açık: {n} etiket. Web sitesinde {web}, Etkinlikte {activity}, Discord''da {discord} toplandı. Discord ortalama {edit} sürdü.'
-  drops_sum_off: 'Zamanlama kapalı: {n} etiket. Web sitesinde {web}, Etkinlikte {activity}, Discord''da {discord} toplandı. Discord ortalama {edit} sürdü.'
+  drops_title: Çıkartma zamanlama günlüğü
+  drops_help: 'Çıkartma zamanlamasını ayarlamak için sayım açıkken düşen son 50 çıkartma (7 gün saklanır): Discord''un her birini göstermesi ne kadar sürdü, web sitesi ne zaman öğrendi ve nerede alındı. Süreler çıkartmanın düşmesinden itibarendir.'
+  drops_none: Henüz kaydedilen çıkartma yok. Çıkartmalar sadece sayım açıkken kaydedilir.
+  drops_sum_on_200: 'Zamanlama açık, web sitesine Discord''dan 0,2 sn sonra bildirildi: {n} çıkartma. Web sitesinde {web}, Etkinlikte {activity}, Discord''da {discord} alındı. Discord ortalama {edit} sürdü.'
+  drops_sum_on_half: 'Zamanlama açık, web sitesine Discord''dan 0,5 sn sonra bildirildi: {n} çıkartma. Web sitesinde {web}, Etkinlikte {activity}, Discord''da {discord} alındı. Discord ortalama {edit} sürdü.'
+  drops_sum_on_1s: 'Zamanlama açık, web sitesine Discord''dan 1 sn sonra bildirildi: {n} çıkartma. Web sitesinde {web}, Etkinlikte {activity}, Discord''da {discord} alındı. Discord ortalama {edit} sürdü.'
+  drops_sum_on: 'Zamanlama açık: {n} çıkartma. Web sitesinde {web}, Etkinlikte {activity}, Discord''da {discord} alındı. Discord ortalama {edit} sürdü.'
+  drops_sum_off: 'Zamanlama kapalı: {n} çıkartma. Web sitesinde {web}, Etkinlikte {activity}, Discord''da {discord} alındı. Discord ortalama {edit} sürdü.'
   col_fell: Düştü (UTC)
   col_from: Kaynak
   col_timing: Zamanlama
   col_edit: Discord güncellemesi
   col_told: Web sitesi bildirimi
-  col_won: Toplandığı yer
+  col_won: Alındığı yer
   col_late: Çok geç
-  from_wild: Doğal düşüş
+  from_wild: Kendiliğinden düşen
   timing_on: Açık
   timing_off: Kapalı
   edit_failed: Başarısız
-  won_none: Toplanmadı
+  won_none: Alınmadı
   ms: "{n} ms"
   col_day: Gün (UTC)
   col_players: Oyuncular
@@ -2196,29 +2196,29 @@ usage_card:
   loading: Yükleniyor…
   failed: 'Kullanım rakamları yüklenemedi: {error}'
   reload: Yenile
-  meter_commands: Upstash mağaza komutları
+  meter_commands: Upstash veritabanı komutları
   state_ok: Tamam
-  state_watch: İzle
-  state_over: Ay sonu itibarıyla aşıldı
+  state_watch: Dikkat
+  state_over: Ay sonunda aşılacak
   bar_label: "%{used} kullanıldı, ay sonuna kadar %{projected} olması bekleniyor"
   sites: Canlı {live} · test sitesi {dev}
   lined_from: "{when} tarihinde gerçek rakamla hizalandı"
   flag_passes: "{what}: bu hızla ay sonu yaklaşık {n} olacak, {when} civarında ücretsiz limit aşılacak."
   flag_over: "{what}: {n} kullanıldı, ücretsiz limit aşıldı."
   parts_title: Bugünkü kullanımın dağılımı
-  outside_cpu: 'Çağrı dışı: {starts} başlangıç {n} sunucu (her biri yaklaşık {each}) · {after} cevap sonrası (görseller, canlı güncellemeler, kaydetme) ve çağrılar arası.'
+  outside_cpu: 'Çağrılar dışında: {n} sunucuyu başlatmak {starts} (her biri yaklaşık {each}) · cevaptan sonra (görseller, canlı güncellemeler, kaydetme) ve çağrılar arasında {after}.'
   nothing_yet: Bugün henüz hiçbir şey sayılmadı.
   col_part: Site bölümü
-  col_commands: Mağaza komutları
+  col_commands: Veritabanı komutları
   col_cpu: İşlemci (CPU)
   col_calls: Çağrılar
-  part_lantern-discord: Discord'da Lantern (butonlar, albümler, profiller, turlar)
-  part_lantern-page: Lantern sayfası (web sitesi ve Aktivite)
-  part_check: 5 dakikalık kontrol (hatırlatıcılar, Lantern mesajı, günlük işler)
-  part_lantern-check: 1 dakikalık Lantern kontrolü (Discord mesajının rengi)
+  part_lantern-discord: Discord'da Fener (butonlar, albümler, profiller, turlar)
+  part_lantern-page: Fener sayfası (web sitesi ve Etkinlik)
+  part_check: 5 dakikalık kontrol (hatırlatıcılar, Fener mesajı, günlük işler)
+  part_lantern-check: 1 dakikalık Fener kontrolü (Discord mesajının rengi)
   part_board: Planlama panosu ve harita
   part_discord: Diğer Discord komutları ve butonları
-  part_site: Diğer her şey (sayfalar, Steward araçları, giriş)
+  part_site: Diğer her şey (sayfalar, Görevli araçları, giriş)
   days_title: Son 7 gün
   col_day: Gün (UTC)
   day_today: "{day} (şu ana kadar)"
@@ -2236,24 +2236,24 @@ usage_card:
   costs_title: Maliyetler
   costs_updated: "{when} tarihinde güncellendi. Maliyetler günde bir kez toplanır, bu nedenle yaklaşık bir gün geriden gelir."
   costs_never: Günlük rakamlar henüz ulaşmadı.
-  costs_failed: Toplanamadı. GitHub'daki "Maliyetleri topla" işi bunun nedenini belirtiyor.
+  costs_failed: Toplanamadı. GitHub'daki "Collect costs" işi nedenini belirtiyor.
   costs_old: Son deneme başarısız oldu, bu nedenle rakamlar {when} tarihinden kalma.
-  costs_stale: '{when} tarihinden beri hiçbir veri ulaşmadı. GitHub''daki "Maliyetleri topla" işini kontrol edin.'
+  costs_stale: '{when} tarihinden beri hiçbir veri ulaşmadı. GitHub''daki "Collect costs" işini kontrol edin.'
   month_so_far: Bu ay şu ana kadar
   month_expected: Ay sonuna kadar beklenen
   costs_note: 'Vergiler hariç ABD doları cinsinden. Bu toplama dahil olmayanlar: {list}.'
   not_connected: Henüz bağlanmadı
-  not_connected_help: Anahtarı GitHub'a eklenmedi.
+  not_connected_help: Anahtarı henüz GitHub'a eklenmedi.
   free_plan: Ücretsiz plan
   vercel_used: Dahil edilen {included} miktarın {used} kadarı kullanıldı · ay sonuna kadar {projected} bekleniyor
   vercel_over: 'Vercel: bu hızla aylık kullanım yaklaşık {n} olacak. Dahil edilen {included} miktarı aşan kısım ek olarak ücretlendirilir.'
   cloudflare_none: Bu ay ücret yansıtılmadı
   cloudflare_charged: Ay sonuna kadar {projected} bekleniyor
-  upstash_used: "{limit} komutun {used} kadarı ({pct}%) · ay sonuna kadar {projected} bekleniyor · site tarafından sayılmıştır"
+  upstash_used: "{limit} komutun {used} kadarı (%{pct}) · ay sonuna kadar {projected} bekleniyor · site tarafından sayıldı"
   ably_used: 'Bu ay {messages} mesaj · aynı anda en yüksek bağlantı sayısı: {peak}'
   open_cost: Maliyet sayfasını aç
   open_usage: Kullanım sayfasını aç
-  not_collected: Otomatik olarak toplanmadı
+  not_collected: Otomatik olarak toplanmıyor
   parts_cpu_note: Bir bölümün işlemci (CPU) kullanımı çağrı başına ölçülür, bu nedenle aynı anda çalışan çağrılar bir kısmını iki kez sayabilir.
   col_vercel: Vercel kullanımı
   col_upstash: Upstash komutları
@@ -2287,20 +2287,20 @@ board_pings:
 season_pauses:
   title: Sezon araları
   part_ended: Bu bölüm sona erdi, bu yüzden artık değiştirilemez.
-  help: Sezonlar arasında Krallık Savaşı askıya alınabilir ve Kral sabit kalabilir. Buradan planladığınızda takvim, hatırlatıcılar ve Discord buna göre güncellenir.
+  help: Sezonlar arasında Krallık Savaşı askıya alınabilir ve Kral yerinde dondurulabilir. Buradan planlayın; takvim, hatırlatıcılar ve Discord buna uyar.
   none: Planlanmış ara yok.
   new: Ara planla
   starts: Başlangıç
   name: İsim
   name_placeholder: örn. 3. Sezon arası
   kvk: Krallık Savaşı askıda
-  kvk_help: Savaş, hatırlatıcı, sonuç butonları veya Savaş Kralı ödülü yok. Savunma geçersiz kılma veya yeni satın alım yok; üzerinde anlaşılmış satın alımlar ödenmeye devam eder.
+  kvk_help: Savaş, hatırlatıcı, sonuç butonları veya Savaş Kralı ödülü yok. Savunan ittifak değişikliği veya yeni satın alma yok; üzerinde anlaşılmış satın almalar ödenmeye devam eder.
   capitol: Başkent donduruldu
   capitol_help: 'Kral Başkent''i elinde tutar: ele geçirme ve garnizon yok. Ödül sandıkları sadece bir Kral varsa gönderilir.'
   ends: Bitiş
   ends_monday: Bitiş (bir Pazartesi)
   open: İkinci bir duyuruya kadar
-  resumes: Dönüş şekli
+  resumes: Şu haftayla devam eder
   resume_off: Ara Haftası
   resume_w1: 1. Hafta
   king: Kral
@@ -2337,17 +2337,17 @@ season_pauses:
   w_after_freeze: "{tag}, dondurma süresi boyunca elinde tuttuktan hemen sonra ele geçiriyor ({date})."
   w_in_a_row: "{tag}, art arda iki hafta ele geçiriyor ({date})."
   w_twice: "{tag}, bu turda ikinci kez sıra alıyor ({date})."
-  w_skip: "{tag}, bu turda sıra alamıyor: {week} kaybedildi."
-  no_warnings: Çift veya atlama yok.
+  w_skip: "{tag}, bu turda sıra alamıyor: {week} hakkı kayboluyor."
+  no_warnings: Üst üste veya atlanan sıra yok.
   rotation_title: Başkent rotasyonu
-  rotation_help: 'Sitenin göstereceği gelecek haftalar. Eğer bir ara bir ittifaka art arda iki tur verirse veya bir turda hiç sıra vermezse, buradan düzeltin. Düzeltme sadece o hafta Başkent''i kimin tuttuğunu değiştirir: sandık dağılımı değişmez.'
+  rotation_help: 'Sitenin göstereceği şekliyle gelecek haftalar. Bir ara yüzünden bir ittifak art arda iki kez sıra alırsa veya bir turda hiç sıra alamazsa buradan düzeltin. Düzeltme sadece o hafta Başkent''i kimin elinde tuttuğunu değiştirir: sandıklar el değiştirmez.'
   fixes_title: Düzeltmeler
   fix_new: Rotasyonu düzelt
-  fix_swap: İki haftayı değiştir
-  fix_set: Tutucuyu ayarla
+  fix_swap: İki haftayı yer değiştir
+  fix_set: Sahibini belirle
   fix_week: Hafta
-  fix_with: Değiştir
-  fix_holder: Yeni tutucu
+  fix_with: Şununla değiştir
+  fix_holder: Yeni sahibi
   fix_reason: Sebep
   fix_reason_placeholder: örn. BOTS dondurma boyunca elinde tuttu
   fix_before_after: Öncesi → sonrası

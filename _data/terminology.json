@@ -334,6 +334,51 @@
       "ru": "Стюард",
       "tr": "Görevli",
       "uk": "Стюард"
+    },
+    "Sticker art": {
+      "de": "Sticker-Grafiken",
+      "es": "Arte de las pegatinas",
+      "fr": "Illustrations des autocollants",
+      "it": "Arte degli adesivi",
+      "ru": "Арт наклеек",
+      "tr": "Çıkartma görselleri",
+      "uk": "Арт наклейок"
+    },
+    "Sticker editor": {
+      "de": "Sticker-Editor",
+      "es": "Editor de pegatinas",
+      "fr": "Éditeur d'autocollants",
+      "it": "Editor di adesivi",
+      "ru": "Редактор наклеек",
+      "tr": "Çıkartma düzenleyici",
+      "uk": "Редактор наклейок"
+    },
+    "raw picture": {
+      "de": "Rohbild",
+      "es": "imagen original",
+      "fr": "image brute",
+      "it": "immagine originale",
+      "ru": "исходное изображение",
+      "tr": "ham resim",
+      "uk": "оригінальне зображення"
+    },
+    "Shiny base": {
+      "de": "glänzendes Grundbild",
+      "es": "base Brillante",
+      "fr": "base Brillante",
+      "it": "base Brillante",
+      "ru": "основа для Блестящей",
+      "tr": "Parlak taban",
+      "uk": "основа для Блискучої"
+    },
+    "claim (a sticker)": {
+      "de": "sammeln",
+      "es": "reclamar",
+      "fr": "réclamer",
+      "it": "reclamare",
+      "ru": "забрать",
+      "tr": "almak",
+      "uk": "забрати"
     }
   }
 }
