@@ -976,7 +976,17 @@ Tell Claude the address (it isn't a secret), or put it in `picture_host` in `_co
 the next deploy, Stewards see **Try the storm picture** on the Lantern page's **Fire** tab, under the theme. Try it
 on the website and in the Activity, on a phone too.
 
-No key is needed for any of this. If a key is ever made, it goes only in Vercel, marked Sensitive.
+**6. Uploading from Claude**
+
+Claude uploads pictures with a key of its own (2026-12-27): an R2 **Account API token**, **Object
+Read & Write**, limited to the `lantern-pictures` bucket. It's saved as `R2_ACCESS_KEY_ID`,
+`R2_SECRET_ACCESS_KEY` and `R2_ACCOUNT_ID` in the project's cloud environment (Project settings →
+Cloud environment), never in GitHub, Discord or a chat. The website itself needs no key. To stop it,
+delete the token in Cloudflare (**R2 → API Tokens → Manage**).
+
+- Upload a picture before anything asks for it: an address opened too early answers "not found"
+  for a few minutes after the picture is there, and up to 4 hours in that person's browser.
+- A changed picture gets a new name. Browsers and Cloudflare keep the old one under the old name.
 
 ## Test on dev.la-s78.app (test data)
 
