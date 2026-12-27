@@ -2400,6 +2400,7 @@ lantern:
   drop_claim: Zum Sammeln tippen
   drop_announce: Ein Sticker ist vom Leuchtfeuer gefallen. Wer ihn zuerst sammelt, behält ihn.
   shiny_word: Glänzend
+  new_word: Neu
   level_up: Du hast Stufe {level} erreicht!
   failed: Das hat nicht funktioniert. Bitte versuche es erneut.
   my_level: Deine Stufe
