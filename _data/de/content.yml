@@ -38,20 +38,6 @@ guides_page:
 home_page:
   pinned:
     title: "Angeheftete Seiten"
-  directories:
-    title: "Verzeichnisse"
-    rules:
-      title: "Serverregeln"
-      sub: "Regeln, Routinen und Strafen"
-    guides:
-      title: "Spiel-Guides"
-      sub: "Mechaniken, Strategien & Builds"
-    alliance:
-      title: "Allianz & Diplomatie"
-      sub: "Ränge, Diplomatie-Status & Gebietsabkommen"
-    calendar:
-      title: "Ereigniskalender"
-      sub: "Allianz- & Server-Events und die Kapitol-Rotation"
 writers_page:
   usage:
     title: "Markdown-Nutzung"

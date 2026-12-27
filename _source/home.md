@@ -9,6 +9,8 @@ strings: [support]
 
 {% include structure/search.html search_type="home" %}
 
+{% include home_tiles.html %}
+
 {% for section in site.home %}
 <section class="content-pane" id="{{ section.nav_id }}">
   {{ section.content }}
@@ -30,15 +32,3 @@ nav_id: "pinned-pages"
 <h2>{{ p.title }}</h2>
 
 {% include home_pinned.html %}
-
-=== collection--home--02 ===
----
-title: "Directories"
-nav_id: "directories"
----
-
-{% assign p = site.data[site.active_lang].content.home_page.directories %}
-
-<h2>{{ p.title }}</h2>
-
-{% include home_directories.html %}
