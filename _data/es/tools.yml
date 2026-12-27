@@ -2552,7 +2552,12 @@ lantern:
   alerts_said: Recibirás una notificación cuando comience un evento o una ronda de chispas mientras esta pestaña esté en segundo plano (durante 10 minutos después de salir de ella).
   alerts_blocked: Las notificaciones están bloqueadas para este sitio en la configuración del navegador.
   alerts_device_said: Este dispositivo será avisado cuando comience una ronda de chispas o un evento, o cuando el fuego esté casi apagado, incluso con la página cerrada.
+  alerts_device: Alertas en este dispositivo
   alerts_drops: También cuando cae una pegatina
+  quiet_label: Horas silenciosas
+  quiet_from: Desde
+  quiet_to: Hasta
+  quiet_note: No habrá alertas de Mantén la linterna encendida en este dispositivo entre estas horas.
   alerts_drops_help: Las pegatinas a menudo se reclaman en segundos, por lo que muchos de estos avisos llegan demasiado tarde.
   alerts_ios: En iPhone o iPad, agrega este sitio a tu pantalla de inicio (Compartir → Agregar a la pantalla de inicio) y ábrelo desde allí para ser alertado con la página cerrada.
   test_oil: Aceite {n}%
