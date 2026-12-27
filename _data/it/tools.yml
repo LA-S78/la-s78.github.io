@@ -2861,6 +2861,14 @@ activity:
     lantern:
       title: Mantieni accesa la Lanterna
       sub: Faro e album adesivi di WLO
+home_now:
+  title: Ora
+  holder: Detiene il Campidoglio
+  next: Prossimo
+  left: "{time} rimanenti"
+  in: tra {time}
+  next_event: 'Prossimo: {event}'
+  more: "{n} in più oggi"
 home_tiles:
   yours: I tuoi strumenti
   quick: Accesso rapido

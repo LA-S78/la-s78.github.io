@@ -40,6 +40,8 @@
     document.getElementById('home-tiles-who').textContent = live
       ? [member && id.alliance && `[${id.alliance}]`, rank].filter(Boolean).join(' ')
       : '';
+    // The "Now" card (js/home-now.js): the signed-in alliance's events too
+    import('/js/home-now.js').then((m) => m.start()).catch(() => {});
   }
 
   document.addEventListener('click', (e) => {

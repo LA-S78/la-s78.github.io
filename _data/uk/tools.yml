@@ -2841,6 +2841,14 @@ activity:
     lantern:
       title: Підтримуйте світло ліхтаря
       sub: Маяк WLO та альбом з наклейками
+home_now:
+  title: Зараз
+  holder: Тримає Капітолій
+  next: Далі
+  left: Залишилось {time}
+  in: через {time}
+  next_event: 'Наступна подія: {event}'
+  more: "{n} сьогодні"
 home_tiles:
   yours: Ваші інструменти
   quick: Швидкий доступ
