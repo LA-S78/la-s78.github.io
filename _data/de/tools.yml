@@ -50,27 +50,27 @@ dashboard:
   fullscreen: Vollbild
   fullscreen_exit: Vollbild beenden
   new_chart: Neu
-  arrange_mine: Meine Ansicht sortieren
+  arrange_mine: Meine Ansicht anordnen
   arrange_done: Fertig
   arrange_reset: Auf Allianz-Layout zurücksetzen
-  arrange_reset_confirm: Karten wieder in die Reihenfolge deiner Allianz bringen? (Eingeklappte Karten bleiben eingeklappt.)
+  arrange_reset_confirm: Karten wieder in die Reihenfolge deiner Allianz bringen? (Zugeklappte Karten bleiben zugeklappt.)
   arrange_reset_ok: Reihenfolge zurücksetzen
-  arrange_help: Verschiebe Karten mit ▲▼. Gilt nur für dich auf diesem Gerät; Tools bleiben über den Diagrammen, neue Diagramme erscheinen ganz oben.
-  loading: Lade dein Allianz-Dashboard…
+  arrange_help: Verschiebe Karten mit ▲▼. Gilt nur für dich auf diesem Gerät. Tools bleiben über den Diagrammen, ein neues Diagramm erscheint als erstes der Diagramme.
+  loading: Dein Allianz-Dashboard wird geladen…
   view_as: Ansicht als
   page_title: "[{tag}] Allianz-Dashboard"
   subtitle: Allianz-Dashboard · {view}
   subtitle_rank: 'Allianz-Dashboard · Rang #{rank} · {view}'
   not_in_nap: Nicht im NAP
-  view_steward: Verwalter-Ansicht
-  view_leader: Führungs-Ansicht
-  view_member: Mitglieder-Ansicht
+  view_steward: Steward-Ansicht
+  view_leader: Führungsansicht
+  view_member: Mitgliederansicht
   sign_in_title: Melde dich an, um dein Allianz-Dashboard zu sehen.
   sign_in_help: Nutze {sign_in} oben rechts (Discord). Deine Allianz wird über deine NAP-Serverrolle gefunden.
   sign_in_button: Anmelden
   load_failed: Das Dashboard konnte nicht geladen werden. Prüfe deine Verbindung und aktualisiere die Seite. ({error})
   edit_dashboard: Dashboard bearbeiten
-  done_editing: "✓ Bearbeitung beendet"
+  done_editing: "✓ Fertig"
   add_chart: Diagramm oder Tabelle hinzufügen
   editor_label: Diagramm- oder Tabellen-Editor
   charts_label: Allianz-Diagramme und -Tabellen
@@ -79,16 +79,16 @@ dashboard:
   empty_leader: Noch keine Diagramme oder Tabellen. Nutze „Dashboard bearbeiten“, um eines hinzuzufügen.
   visible_members: Alle Mitglieder
   visible_officers: Nur Offiziere
-  google_sheet: Google Tabelle
-  google_doc: Google Dokument
+  google_sheet: Google-Tabelle
+  google_doc: Google-Dokument
   synced: synchronisiert {when}
   updated: Aktualisiert {when}
   sync_now: Jetzt synchronisieren
-  syncing: Synchronisiere…
-  syncing_tabs: Synchronisiere {n} Reiter…
-  tabs_skipped: 'Beim letzten Sync konnten diese Reiter nicht gelesen werden (Google war langsam oder der Reiter war nicht verfügbar); „Jetzt synchronisieren“ versucht es erneut: {names}'
-  sync_help: Die neuesten Zahlen aus der Tabelle abrufen
-  confirm_delete: '"{title}" löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.'
+  syncing: Wird synchronisiert…
+  syncing_tabs: "{n} Tabs werden synchronisiert…"
+  tabs_skipped: 'Bei der letzten Synchronisierung konnten diese Tabs nicht gelesen werden (Google war langsam oder der Tab war nicht verfügbar). „Jetzt synchronisieren“ versucht es erneut: {names}'
+  sync_help: Die neuesten Zahlen aus der Tabelle holen
+  confirm_delete: "„{title}“ löschen? Das kann nicht rückgängig gemacht werden."
   confirm_delete_ok: Diagramm löschen
   this_chart: dieses Diagramm
 rewards_card:
@@ -124,11 +124,11 @@ rewards_card:
   buyout_cost: 'Abfindung: {amount} {chest} in jedem Truhenset'
   buyout_cost_help: Geht diese Woche an die verdrängte Allianz
 roster:
-  title: Allianz-Liste
+  title: Mitglieder der Allianz
   summary: "{n} Mitglieder · {might} Macht"
   show: Mitglieder anzeigen
   hide: Mitglieder ausblenden
-  search: Namen oder IDs suchen...
+  search: Namen oder IDs suchen…
   sort_label: Sortieren nach
   sort_power: Macht
   sort_name: Name
@@ -136,40 +136,40 @@ roster:
   sanctuary_lv: Sanktuarium {n}
   copy_id: Diese Spieler-ID kopieren
   copied: Kopiert
-  unavailable: Die Mitgliederliste kann derzeit nicht geladen werden. Versuche es später erneut.
-  credit_before: Spieldaten von
+  unavailable: Die Mitgliederliste kann gerade nicht geladen werden. Versuche es später erneut.
+  credit_before: Spielerdaten vom
   sort_tech: Forschung
   sort_help: Hilfe
   tech_title: Heute gespendete Allianzforschung
-  help_title: Heute gewährte Hilfe bei Bau und Forschung
-  help_capped: Tägliches Hilfe-Limit erreicht (1.000)
+  help_title: Heute geleistete Hilfe bei Bau und Forschung der Mitglieder
+  help_capped: Tägliches Hilfelimit erreicht (1.000)
   refresh: Aktualisieren
   refresh_left: "{n} übrig"
-  refreshing: Wird aktualisiert...
-  refresh_help: 'Live-Daten aus dem Spiel abrufen. Geteilt von den Anführern deiner Allianz: {n} von {max} heute verfügbar, eine alle 10 Minuten.'
-  refresh_wait: 'Vor kurzem aktualisiert: nächste in {n} Min.'
-  refresh_none: Keine Aktualisierungen mehr übrig für heute. Sie beginnen wieder beim täglichen Reset (00:00 GT).
+  refreshing: Wird aktualisiert…
+  refresh_help: 'Aktuelle Zahlen aus dem Spiel holen. Die Führung deiner Allianz teilt sich die Aktualisierungen: heute noch {n} von {max}, eine alle 10 Minuten.'
+  refresh_wait: 'Gerade erst aktualisiert: wieder möglich in {n} Min.'
+  refresh_none: Heute sind keine Aktualisierungen mehr übrig. Neue gibt es nach dem täglichen Reset (00:00 GT).
   daily_as_of: Forschung und Hilfe seit dem heutigen Reset (00:00 GT), Stand {time}
-  daily_old: 'Forschung und Hilfe von vor dem heutigen Reset: letzter Stand {time}'
-  daily_unknown: 'Forschung und Hilfe: Zeitpunkt der Ablesung unbekannt'
+  daily_old: 'Forschung und Hilfe von vor dem heutigen Reset: zuletzt gelesen {time}'
+  daily_unknown: 'Forschung und Hilfe: Zeitpunkt unbekannt'
 caravan:
   show: Rotor anzeigen
   hide: Rotor ausblenden
   sheet_title: Vorschlag aus der Allianz-Tabelle
-  sheet_help: Wenn deine Allianz-Google-Tabelle berechnet, wer eine Karawane erhalten sollte, lade die Liste hier und wähle aus. Zeige einmal den Ort, an dem die Liste steht (unten); eine „Duel Tools“-Tabelle wird automatisch gefunden.
+  sheet_help: Wenn die Google-Tabelle deiner Allianz berechnet, wer eine Karawane bekommen soll, lade die Liste hier und wähle daraus aus. Zeige der Website einmal, wo die Liste steht (unten). Eine Duel-Tools-Tabelle wird automatisch gefunden.
   sheet_load: Vorschläge laden
   sheet_none: Die Tabelle schlägt diese Woche niemanden vor (niemand hat genug Punkte).
   sheet_points: "{n} Punkte"
   sheet_add: Zum Rotor hinzufügen
   sheet_picked: ausgewählt
-  key_title: Tabellen-Sync-Schlüssel
-  key_help: Erlaubt dem Skript deiner Allianz-Tabelle, die Auswahl des Rotors zu lesen (Duel Tools → Set website sync key). Nur der R5 oder ein Verwalter kann diesen erstellen oder widerrufen.
+  key_title: Sync-Schlüssel der Tabelle
+  key_help: Damit kann das Skript deiner Allianz-Tabelle lesen, wer in diesem Rotor ausgewählt wurde (Duel Tools → Set website sync key). Nur der R5 oder ein Steward kann den Schlüssel erstellen oder widerrufen.
   key_none: 'Noch kein Schlüssel: Die Tabelle kann die Auswahl nicht lesen.'
   key_active: Ein Schlüssel, der auf …{end} endet, ist aktiv (erstellt {when} von {by}).
   key_create: Schlüssel erstellen
   key_replace: Schlüssel ersetzen
   key_revoke: Widerrufen
-  key_once: 'Kopiere diesen Schlüssel jetzt in die Tabelle: Er wird nicht erneut angezeigt.'
+  key_once: 'Kopiere diesen Schlüssel jetzt in die Tabelle: Er wird nicht noch einmal angezeigt.'
   key_create_confirm: Sync-Schlüssel für deine Allianz-Tabelle erstellen?
   key_replace_confirm: Schlüssel ersetzen? Die Tabelle synchronisiert nicht mehr, bis du ihr den neuen Schlüssel gibst.
   key_revoke_confirm: Schlüssel widerrufen? Die Tabelle kann die Auswahl nicht mehr lesen.
@@ -178,27 +178,27 @@ caravan:
   key_revoke_ok: Schlüssel widerrufen
   title: Karawanen-Rotor
   name_ok: In der Mitgliederliste von [{tag}]
-  name_spelling: 'Im Spiel geschrieben als:'
+  name_spelling: 'Schreibweise im Spiel:'
   name_unknown: Nicht in der Mitgliederliste von [{tag}].
   name_did_you_mean: 'Meintest du:'
-  name_flag_spelling: Im Spiel geschrieben als {name}
+  name_flag_spelling: 'Schreibweise im Spiel: {name}'
   picked_count: "{picked}/{total} ausgewählt"
-  members_can_view: Mitglieder können dies sehen
+  members_can_view: Für Mitglieder sichtbar
   copy_status: Status kopieren
   new_week: Neue Woche
-  member_note: Wird von deinen R4s ausgewählt, wenn eine Karawane bereit ist.
-  search: Namen suchen…
-  around_now: Etwa jetzt
-  around_now_help: Nur Spieler, die etwa jetzt verfügbar sind
+  member_note: Eure R4s wählen aus, sobald eine Karawane bereit ist.
+  search: Suchen…
+  around_now: Jetzt verfügbar
+  around_now_help: Nur Spieler, die ungefähr jetzt verfügbar sind
   available: Verfügbar diese Woche ({n})
   picked: Diese Woche ausgewählt ({n})
-  nobody_matches: Niemand gefunden.
-  everyone_picked: Jeder hat diese Woche bereits eine Karawane erhalten.
-  add_players: Spieler unten hinzufügen.
+  nobody_matches: Keine Treffer.
+  everyone_picked: Diese Woche hatten alle schon eine Karawane.
+  add_players: Füge unten Spieler hinzu.
   no_players: Noch keine Spieler.
   flexible: flexibel
-  pick: "✓ Ausgewählt"
-  back_to_available: Zurück zu verfügbar
+  pick: "✓ Auswählen"
+  back_to_available: Zurück zu „Verfügbar“
   name: Name
   from: Von (Game Time)
   to: Bis (Game Time)
@@ -208,16 +208,16 @@ caravan:
   add_from_label: Verfügbar ab (Game Time, optional)
   add_to_label: Verfügbar bis (Game Time, optional)
   add: Hinzufügen
-  times_help: Die Zeiten basieren auf Game Time (UTC-2) und sind optional; lass sie leer für flexible Spieler.
+  times_help: Zeiten in Game Time (UTC-2), Angabe freiwillig. Lass sie bei flexiblen Spielern leer.
   status_title: "🐪 [{tag}] Karawanen-Rotor: {picked}/{total} ausgewählt"
   status_available: 'Verfügbar: {names}'
   status_picked: 'Ausgewählt: {names}'
   nobody: niemand
   nobody_yet: noch niemand
-  copy_prompt: Den Rotor-Status kopieren
+  copy_prompt: Kopiere den Rotor-Status
   confirm_remove: "{name} aus dem Rotor entfernen?"
   this_player: diesen Spieler
-  confirm_new_week: Eine neue Woche starten? Alle kehren zu „Verfügbar“ zurück (Namen und Zeiten bleiben erhalten).
+  confirm_new_week: Neue Woche starten? Alle sind wieder verfügbar (Namen und Zeiten bleiben).
   new_week_ok: Neue Woche starten
 chart_editor:
   edit_title: Diagramm oder Tabelle bearbeiten
@@ -325,60 +325,60 @@ chart_editor:
   at_least_example: z. B. 300M
 charts:
   column: Spalte {n}
-  no_numbers: Keine Zahlen in der gewählten Spalte zum Diagramm hinzufügen.
-  no_numbers_shown: Noch keine Zahlen für die unten gewählte Option. Tippe auf einen Namen, um ihn wieder anzuzeigen, oder auf einen anderen, um ihn hinzuzufügen.
-  line_two_rows: Eine Linie benötigt mindestens zwei Zeilen.
-  line_two_columns: Eine Linie benötigt mindestens zwei Spalten entlang der Unterseite.
-  no_positive: Keine positiven Zahlen in der gewählten Spalte zum Diagramm hinzufügen.
+  no_numbers: Die gewählte Spalte enthält keine Zahlen für ein Diagramm.
+  no_numbers_shown: Noch keine Zahlen für die Auswahl unten. Tippe auf einen Namen, um ihn wieder anzuzeigen, oder auf einen anderen, um ihn hinzuzufügen.
+  line_two_rows: Eine Linie braucht mindestens zwei Zeilen.
+  line_two_columns: Eine Linie braucht mindestens zwei Spalten für die untere Achse.
+  no_positive: Die gewählte Spalte enthält keine positiven Zahlen für ein Diagramm.
   no_targets: Keine Zahlen (oder Ziele) zum Vergleichen.
   no_table: Noch keine Tabelle.
   unknown_type: Unbekannter Diagrammtyp.
   draw_failed: Dieses Diagramm konnte nicht gezeichnet werden ({error}).
   id_value: ID {id}
-  other: Andere
+  other: Sonstige
   value: Wert
   total: Gesamt
   total_value: 'Gesamt: {value}'
-  share_of_all: "{value} · {share} von allen"
+  share_of_all: "{value} · {share} von allem"
   value_of_target: "{value} von {target}"
-  to_go: 'Fehlend: {value}'
+  to_go: 'Noch offen: {value}'
   target_reached: Ziel erreicht ✓
   done: "✓ Erledigt"
   reached_target: "{done} von {total} haben das Ziel erreicht"
-  search: Suche…
+  search: Suchen…
   search_label: Diese Tabelle durchsuchen
   matching: "{n} Treffer"
   show_all: Alle {n} anzeigen
   show_all_rows: Alle {n} Zeilen anzeigen
   show_fewer: Weniger anzeigen
-  first_rows: Zeige die ersten {shown} von {n} Zeilen.
-  hint_bar: Tippe auf einen Balken oder bewege den Mauszeiger darüber
-  hint_bar_key: Tippe auf einen Balken oder bewege den Mauszeiger darüber. Tippe auf einen Namen im Schlüssel, um nur diesen anzuzeigen.
+  first_rows: Die ersten {shown} von {n} Zeilen.
+  hint_bar: Tippe auf einen Balken oder fahre mit der Maus darüber
+  hint_bar_key: Tippe auf einen Balken oder fahre mit der Maus darüber. Tippe in der Legende auf einen Namen, um nur ihn zu sehen.
   views: Ansichten
   view_latest: Neuester Tab
-  view_weeks: Summen pro Tab
-  view_player: Ein Name pro Tab
-  view_pick: Name anzeigen
+  view_weeks: Summen je Tab
+  view_player: Ein Name je Tab
+  view_pick: Angezeigter Name
   view_average: Durchschnitt von {n} Tabs
   view_total: Summe von {n} Tabs
   view_chart: Diagramm
-  view_compare: Vergleichen
+  view_compare: Vergleich
   search_names: Namen eingeben…
-  no_match: Keine Namen passen.
-  view_tab: Tab anzeigen
+  no_match: Kein passender Name.
+  view_tab: Angezeigter Tab
   compare_first: Erster Name
   compare_second: Zweiter Name
   compare_top: Top {n} (Durchschnitt)
-  compare_bottom: Bottom {n} (Durchschnitt)
+  compare_bottom: Letzte {n} (Durchschnitt)
   compare_average: Durchschnitt (alle)
   pair_left: 'Links: {name}'
   share_of_column: "{name}: {share} der Gesamtsumme"
-  pair_right: 'Rechts (verblasst): {name}'
+  pair_right: 'Rechts (blass): {name}'
   flip_to_asc: "⇅ Niedrigste zuerst"
   flip_to_desc: "⇅ Höchste zuerst"
-  hint_line: Tippe auf eine Woche oder bewege den Mauszeiger darüber
-  hint_pie: Tippe auf ein Segment oder bewege den Mauszeiger darüber
-  hint_progress: Tippe auf eine Zeile oder bewege den Mauszeiger darüber
+  hint_line: Tippe auf eine Woche oder fahre mit der Maus darüber
+  hint_pie: Tippe auf ein Segment oder fahre mit der Maus darüber
+  hint_progress: Tippe auf eine Zeile oder fahre mit der Maus darüber
 nominate:
   page_title: Nominierungen für Belohnungen
   name_spelling: 'Im Spiel wird der Name so geschrieben: {name}'
@@ -1352,20 +1352,20 @@ alliance_images:
   load_failed: Das Bild konnte nicht geöffnet werden.
 stats:
   title: NAP-Statistiken
-  views_label: Was anzeigen
+  views_label: Was angezeigt wird
   view_growth: NAP-Wachstum
-  chart_hint: Tippe auf einen Tag oder bewege den Mauszeiger darüber, um ihn zu lesen
+  chart_hint: Tippe auf einen Tag oder fahre mit der Maus darüber, um die Werte zu sehen
   view_players: Top-Spieler
   view_achievements: Erfolge
   view_lookup: Spielersuche
   growth_title: Allianz-Wachstum
   growth_members: "{n} Mitglieder"
-  growth_more: Mehr unter dem
+  growth_more: Mehr im
   growth_link: Statistik-Tab
-  lookup_search: Spielername...
-  lookup_hint: Nur NAP-Spieler, basierend auf dem täglichen Snapshot. Gib mindestens 2 Buchstaben ihres Namens ein.
+  lookup_search: Spielername…
+  lookup_hint: Nur NAP-Spieler, aus der täglichen Momentaufnahme. Gib mindestens 2 Buchstaben des Namens ein.
   lookup_none: Kein NAP-Spieler gefunden.
-  lookup_place: "#{place} von {of} NAP-Spielern nach Macht"
+  lookup_place: Platz {place} von {of} NAP-Spielern nach Macht
   lookup_kills: Kills
   lookup_level: Sanktuarium
   lookup_week: Diese Woche
@@ -1376,9 +1376,9 @@ stats:
   ach_gain_week: Größter Zuwachs diese Woche
   ach_kills: Die meisten Kills
   ach_kills_week: Die meisten Kills diese Woche
-  ach_climb_month: Größter Sanktuarium-Aufstieg diesen Monat
-  ach_away: Abseits des Hives
-  ach_away_help: An den meisten Tagen diesen Monat mehr als 50 Kacheln vom Hive der Allianz entfernt (wo sich die meisten Mitglieder aufhalten).
+  ach_climb_month: Größter Sanktuarium-Aufstieg in diesem Monat
+  ach_away: Fern vom Hive
+  ach_away_help: Die meisten Tage in diesem Monat mehr als 50 Felder vom Hive der eigenen Allianz entfernt (dort, wo die meisten Mitglieder stehen).
   ach_none: Noch nicht genug Tage erfasst.
   value_kills: "{n} Kills"
   value_levels_one: "+1 Level"
@@ -1388,16 +1388,16 @@ stats:
   list_label: Welche Liste
   list_strongest: Stärkste
   list_week: Zuwachs diese Woche
-  list_month: Zuwachs diesen Monat
+  list_month: Zuwachs in diesem Monat
   filter_label: Allianz
   filter_all: Alle NAP-Allianzen
   filter_search: Allianz finden
   filter_none: Keine Allianz gefunden
-  players_none: Noch keine Spieler zum Anzeigen.
-  players_wait_week: Die Zuwächse dieser Woche werden angezeigt, sobald ein Snapshot von vor diesem Montag erfasst wurde.
-  players_wait_month: Zuwächse über einen Monat werden angezeigt, sobald ein ganzer Monat an Daten gesammelt wurde.
-  players_as_of: Stand des Snapshots vor dem Reset am {date}.
-  week_note: Wochen laufen von Montag bis Sonntag (Game Time); die wöchentlichen Rekorde beginnen jeden Montag neu.
+  players_none: Noch keine Spieler vorhanden.
+  players_wait_week: Die Zuwächse dieser Woche erscheinen, sobald es eine Momentaufnahme von vor diesem Montag gibt.
+  players_wait_month: Die Zuwächse über einen Monat erscheinen, sobald Daten für einen ganzen Monat vorliegen.
+  players_as_of: 'Stand: Momentaufnahme vor dem Reset am {date}.'
+  week_note: Wochen gehen von Montag bis Sonntag (Game Time). Die Wochenrekorde beginnen jeden Montag neu.
   col_player: Spieler
   col_gain: Zuwachs
   show_more: Alle {n} anzeigen
@@ -1405,11 +1405,11 @@ stats:
   range_week: 1 Woche
   range_month: 1 Monat
   range_all: Alle
-  loading: Statistiken werden geladen...
-  failed: Statistiken können derzeit nicht geladen werden.
-  collecting: Statistiken werden einmal täglich kurz vor dem täglichen Reset (00:00 GT) gesammelt. Die Diagramme füllen sich Tag für Tag.
-  since: Täglich erfasst seit {date}.
-  one_day: 'Bisher erst ein Tag erfasst: Das Diagramm beginnt, sobald zwei vorliegen.'
+  loading: Statistiken werden geladen…
+  failed: Die Statistiken können gerade nicht geladen werden.
+  collecting: Die Statistiken werden einmal am Tag erfasst, kurz vor dem täglichen Reset (00:00 GT). Die Diagramme füllen sich Tag für Tag.
+  since: Täglich erfasst seit dem {date}.
+  one_day: 'Bisher ist erst ein Tag erfasst: Das Diagramm beginnt ab zwei Tagen.'
   col_alliance: Allianz
   col_might: Macht
   col_week: 7 Tage
@@ -1541,109 +1541,109 @@ steward:
   usage_unrecorded_help: Vom Tracker gezählt, aber hier noch nicht gespeichert (jeder Server speichert alle paar Minuten)
   usage_none: Heute noch keine Anfragen verzeichnet.
 sheet_list:
-  intro: Zeige der Seite, wo die Liste in deinem Google Sheet (freigegeben als "Jeder mit dem Link kann ansehen") liegt. Sie wird für das nächste Mal gespeichert.
-  link_label: Google Sheet-Link
-  open: Sheet öffnen
-  not_sheet: Füge den Link zu einem Google Sheet ein (https://docs.google.com/spreadsheets/…).
-  finding_tabs: Suche die Tabs des Sheets…
-  loading: Lade…
+  intro: Zeige der Website, wo die Liste in der Google-Tabelle deiner Allianz steht (freigegeben als „Jeder mit dem Link kann ansehen“). Das wird für das nächste Mal gespeichert.
+  link_label: Link zur Google-Tabelle
+  open: Tabelle öffnen
+  not_sheet: Füge den Link zu einer Google-Tabelle ein (https://docs.google.com/spreadsheets/…).
+  finding_tabs: Tabs der Tabelle werden gesucht…
+  loading: Wird geladen…
   tab: Tab
-  grid_help: Ziehe über die Liste, inklusive der Kopfzeile. Auf dem Handy tippe auf die erste Zelle, dann auf die letzte.
+  grid_help: Ziehe über die Liste, einschließlich der Zeile mit den Überschriften. Auf dem Handy tippst du auf die erste Zelle, dann auf die letzte.
   tap_second: Tippe jetzt auf die gegenüberliegende Ecke der Liste.
-  grid_more: Nur die ersten 200 Zeilen und 60 Spalten werden hier angezeigt.
-  duel_tools: 'Habe Duell-Tools-Tab "{tab}" gefunden: er ist für dich ausgewählt. Drücke "Diese Liste verwenden", wenn er richtig aussieht.'
+  grid_more: Hier werden nur die ersten 200 Zeilen und 60 Spalten angezeigt.
+  duel_tools: Der Duel-Tools-Tab „{tab}“ wurde gefunden und ist schon ausgewählt. Drücke „Diese Liste verwenden“, wenn er richtig aussieht.
   range: 'Zellen: {range}'
-  to_bottom: Weiter bis zum Ende des Sheets lesen (für eine wachsende Liste)
+  to_bottom: Bis zum Ende der Tabelle weiterlesen (für eine Liste, die wächst)
   role_name: Namen
   role_id: Spieler-IDs
-  role_score: Ergebnisse
+  role_score: Punktestände
   role_points: Punkte
   none: "— keine —"
-  preview: 'Die ersten Spieler darin:'
+  preview: 'Die ersten Spieler der Liste:'
   no_rows: Noch keine Namen unter den Überschriften.
   use: Diese Liste verwenden
-  saving: Prüfe die Liste mit Google…
-  pick_first: Ziehe zuerst über die Liste im Raster.
-  extras: 'Andere anzuzeigende Spalten (bis zu {max}):'
+  saving: Die Liste wird bei Google geprüft…
+  pick_first: Ziehe zuerst im Raster über die Liste.
+  extras: 'Weitere Spalten anzeigen (bis zu {max}):'
   extras_full: Höchstens {max} weitere Spalten.
-  change: Wo die Liste in deinem Sheet ist
+  change: Wo die Liste in deiner Tabelle steht
   linked: "{tab}, Zellen {range}"
 user_dashboard:
   text_size: Textgröße
   text_normal: Normal
   text_large: Groß
-  text_larger: Größer
-  text_size_note: Macht den Text und die Schaltflächen der Seite auf jeder Seite größer. Wird auf diesem Gerät gespeichert.
-  prev_element: Vorheriges Element
+  text_larger: Sehr groß
+  text_size_note: Macht Text und Schaltflächen auf jeder Seite der Website größer. Wird auf diesem Gerät gespeichert.
+  prev_element: Voriges Element
   next_element: Nächstes Element
-  prev_category: Vorherige Kategorie
+  prev_category: Vorige Kategorie
   next_category: Nächste Kategorie
   link_fills: Gleiche Füllung für alle
-  appearance_about: 'Zweiteilig, beides wird auf diesem Gerät gespeichert. Das Seitenthema färbt jede Seite ein und ändert sich sofort. Tasten & Schalter gestaltet die Bedienelemente selbst: ihre Farbe und die bewegliche Füllung, die sie beim Einschalten zeigen; drücke Speichern, um es zu behalten.'
-  appearance_about_account: 'Zweiteilig, beides wird in deinem Account gespeichert, sodass es dir auf deine anderen Geräte und in die Discord Activity folgt. Das Seitenthema färbt jede Seite ein und ändert sich sofort. Tasten & Schalter gestaltet die Bedienelemente selbst: ihre Farbe und die bewegliche Füllung, die sie beim Einschalten zeigen; drücke Speichern, um es zu behalten.'
-  group_theme: Seitenthema
-  group_style: Tasten & Schalter
-  style_note: Wie Schalter, Toggles, Tasten und Reiter aussehen, wenn sie eingeschaltet sind. Die Farbe gilt für alle; schalte die Füllung frei, um jedem eine eigene zu geben.
-  seasonal_short: Dekorationen und Themen für Weihnachten, Halloween und andere Jahreszeiten.
-  season_preview_short: Zeigt eine Jahreszeit nur in diesem Tab. Drücke Stopp, um sie zu beenden.
-  paint_match_theme: Thema anpassen
-  paint_match_note: Verwendet die Farben deines Themas. Schalte dies aus, um eine andere zu wählen.
-  page_title: Nutzer-Dashboard
-  intro: Deine persönlichen Einstellungen für die Seite, auf diesem Gerät gespeichert.
+  appearance_about: 'Zwei Teile, beide auf diesem Gerät gespeichert. Das Design der Website färbt jede Seite und ändert sich sofort. „Schaltflächen & Schalter“ gestaltet die Bedienelemente selbst: ihre Farbe und die bewegte Füllung, die sie eingeschaltet zeigen. Drücke „Speichern“, um das zu behalten.'
+  appearance_about_account: 'Zwei Teile, beide in deinem Konto gespeichert, also auch auf deinen anderen Geräten und in der Discord-Aktivität. Das Design der Website färbt jede Seite und ändert sich sofort. „Schaltflächen & Schalter“ gestaltet die Bedienelemente selbst: ihre Farbe und die bewegte Füllung, die sie eingeschaltet zeigen. Drücke „Speichern“, um das zu behalten.'
+  group_theme: Design der Website
+  group_style: Schaltflächen & Schalter
+  style_note: So sehen Schalter, Umschalter, Schaltflächen und Tabs aus, wenn sie eingeschaltet sind. Die Farbe gilt für alle. Entsperre die Füllung, um jedem eine eigene zu geben.
+  seasonal_short: Dekorationen und Designs für Weihnachten, Halloween und andere Anlässe.
+  season_preview_short: Zeigt eine Saison nur in diesem Tab. Drücke „Stopp“, um sie zu beenden.
+  paint_match_theme: Wie das Design
+  paint_match_note: Verwendet die Farben deines Designs. Schalte es aus, um eine andere zu wählen.
+  page_title: Benutzer-Dashboard
+  intro: Deine eigenen Einstellungen für die Website, auf diesem Gerät gespeichert.
   sign_in_needed: Melde dich mit Discord an, um dein Dashboard zu sehen.
   sign_in: Mit Discord anmelden
   appearance: Erscheinungsbild
   fold_show: Anzeigen
   fold_hide: Ausblenden
-  seasonal_themes: Saisonthemen
-  season_preview: Vorschau einer Jahreszeit
+  seasonal_themes: Saisonale Designs
+  season_preview: Saison-Vorschau
   season_preview_off: Keine
-  season_preview_badge: 'Vorschau Jahreszeit: {season}'
+  season_preview_badge: 'Saison-Vorschau: {season}'
   season_preview_stop: Stopp
   season_christmas: Weihnachten
   season_newyear: Silvester
   season_halloween: Halloween
   season_anniversary: Server-Jubiläum
-  season_lunar: Mond-Neujahr
+  season_lunar: Mondneujahr
   season_easter: Ostern
   try_it: Ausprobieren
   fill: Füllung
   colour: Farbe
-  theme: Thema
-  theme_note: Die Farben der Seite. Ändert sich sofort auf diesem Gerät.
+  theme: Design
+  theme_note: Die Farben der Website. Ändert sich sofort, auf diesem Gerät.
   theme_seasonal: Saisonal
-  theme_seasonal_none: 'Es läuft keine Jahreszeit: Bis zur nächsten wird dein alltägliches Thema verwendet.'
-  theme_custom: Benutzerdefiniert
-  theme_custom_none: 'Du hast noch keine Palette erstellt: Bis du das tust, wird dein alltägliches Thema verwendet.'
+  theme_seasonal_none: 'Gerade läuft keine Saison: Bis zur nächsten wird dein normales Design verwendet.'
+  theme_custom: Eigenes
+  theme_custom_none: 'Du hast noch keine Palette erstellt: Bis dahin wird dein normales Design verwendet.'
   pal_new: Neue Palette
   pal_edit_named: "{name} bearbeiten"
   pal_editor_new: Neue Palette
   pal_editor_edit: Palette bearbeiten
-  pal_preview_note: Die gesamte Seite zeigt deine Palette, während du sie bearbeitest. Behalte bis zu 3.
-  pal_preview_note_paint: Die Schalter, Ausprobieren und die Füllungen zeigen deine Palette, während du sie bearbeitest. Behalte bis zu 3.
-  pal_for_theme: Palette speichern macht sie zu deinem Thema.
-  pal_for_paint: Palette speichern macht sie zur Farbe deiner Schalter; drücke dann unten auf Speichern, um sie zu behalten.
-  pal_for_edit: Palette speichern aktualisiert sie überall, wo du sie verwendest.
+  pal_preview_note: Die ganze Seite zeigt deine Palette, während du sie bearbeitest. Du kannst bis zu 3 behalten.
+  pal_preview_note_paint: Die Schalter, „Ausprobieren“ und die Füllungen zeigen deine Palette, während du sie bearbeitest. Du kannst bis zu 3 behalten.
+  pal_for_theme: "„Palette speichern“ macht sie zu deinem Design."
+  pal_for_paint: "„Palette speichern“ macht sie zur Farbe deiner Schalter. Drücke danach unten „Speichern“, um das zu behalten."
+  pal_for_edit: "„Palette speichern“ ändert sie überall, wo du sie verwendest."
   pal_name: Name
   pal_name_default: Meine Palette {n}
-  pal_start: Starten von
-  pal_start_pick: Wähle ein Thema…
-  pal_main: Haupt
-  pal_main_hint: Tasten, Links und Glüheffekte
+  pal_start: Ausgehend von
+  pal_start_pick: Wähle ein Design…
+  pal_main: Hauptfarbe
+  pal_main_hint: Schaltflächen, Links und Leuchteffekte
   pal_bg: Hintergrund
   pal_bg_hint: Die Seite hinter allem
   pal_card: Karte
-  pal_card_hint: Karten und Panels; Auto folgt dem Hintergrund
+  pal_card_hint: Karten und Bereiche; „Auto“ richtet sich nach dem Hintergrund
   pal_card_auto: Auto
-  pal_card_auto_hint: Dem Hintergrund folgen
-  pal_hi: Highlight
-  pal_hi_hint: Schalter-Highlights und Überschriften, wenn es eine starke Farbe ist
-  pal_trim: Besatz
-  pal_trim_hint: Schalter-Besatz sowie die Linien und Ränder der Seite
-  pal_bg_dark: 'Hintergründe bleiben dunkel, damit der Text gut lesbar bleibt: dieser wird als {hex} angezeigt.'
-  pal_card_dark: 'Karten bleiben ebenfalls dunkel: diese wird als {hex} angezeigt.'
-  pal_tones: Ton-Reihenfolge
-  pal_tones_note: 'Welche Farbe kommt wohin in die Schalterfüllungen. Bei Geschenken: 1 ist die Schachtel, 2 die Schleife, 3 das Band. Der Verlauf verläuft von 2 oben nach 1 unten.'
+  pal_card_auto_hint: Wie der Hintergrund
+  pal_hi: Akzent
+  pal_hi_hint: Glanzpunkte der Schalter, und Überschriften, wenn die Farbe kräftig ist
+  pal_trim: Rand
+  pal_trim_hint: Rand der Schalter sowie Linien und Rahmen der Seite
+  pal_bg_dark: 'Hintergründe bleiben dunkel, damit der Text gut lesbar ist: Dieser wird als {hex} angezeigt.'
+  pal_card_dark: 'Auch Karten bleiben dunkel: Diese wird als {hex} angezeigt.'
+  pal_tones: Reihenfolge der Farbtöne
+  pal_tones_note: Welche Farbe wo in den Füllungen der Schalter erscheint. Bei „Geschenke“ ist 1 die Schachtel, 2 die Schleife, 3 das Band. Der Verlauf geht von 2 oben nach 1 unten.
   pal_slot_1: Schachtel
   pal_slot_2: Schleife
   pal_slot_3: Band
@@ -1668,37 +1668,37 @@ user_dashboard:
   theme_lunar: Rot & Gold
   theme_jade: Jade
   theme_lantern: Laterne
-  theme_easter: Morgendliche Wiese
+  theme_easter: Wiese im Morgenrot
   theme_spring: Frühling
   theme_blossom: Blüte
   default: Standard
   reset: Standard
   saved: Auf diesem Gerät gespeichert.
-  not_saved: Dieser Browser hat das Speichern durch die Seite nicht zugelassen.
-  fx_still: Still
+  not_saved: Dieser Browser hat das Speichern nicht zugelassen.
+  fx_still: Unbewegt
   fx_bubbles: Blasen
   fx_heartbeat: Herzschlag
-  fx_settle: Sich absetzend
-  fx_filament: Laternenfaden
-  fx_arc: Live-Bogen
+  fx_settle: Beruhigt sich
+  fx_filament: Glühfaden der Laterne
+  fx_arc: Lichtbogen
   fx_waves: Wellen
   fx_tide: Gezeiten
   fx_calm: Ruhige Oberfläche
-  fx_ripple: Kräuselndes Licht
+  fx_ripple: Licht auf Wellen
   fx_deep: Tiefes Wasser
-  fx_caustic: Ätzend
-  fx_sweep: Licht-Sweep
+  fx_caustic: Lichtreflexe im Wasser
+  fx_sweep: Lichtstreif
   fx_seasonal: Saisonal
-  fx_flame_flow: Unter Druck stehendes Feuer
-  fx_smoke_flow: Unter Druck stehender Rauch
+  fx_flame_flow: Feuer unter Druck
+  fx_smoke_flow: Rauch unter Druck
   fx_ember_swirl: Wirbelnde Glut
-  fx_flurry: Sanftes Gestöber
-  fx_blizzard: Schneesturm-Böe
+  fx_flurry: Leichter Schneefall
+  fx_blizzard: Schneesturm
   fx_crystal: Frostkristall
-  fx_drift: Pulverschnee-Verwehung
+  fx_drift: Pulverschnee
   fx_radar: Radar-Ping
   fx_spores: Seuchensporen
-  fx_static: Funkstörung
+  fx_static: Funkrauschen
   fx_molten: Geschmolzen
   fx_ashfall: Ascheregen
   group_fire: Feuer & Rauch
@@ -1707,17 +1707,17 @@ user_dashboard:
   group_snow: Schnee & Winter
   group_water: Grundlagen & Wasser
   paint_seasonal: Saisonal
-  paint_custom: Benutzerdefiniert
-  paint_custom_none: 'Du hast noch keine Palette erstellt: Erstelle eine, um die Schalter damit einzufärben.'
-  paint_match: Seite anpassen
+  paint_custom: Eigene
+  paint_custom_none: 'Du hast noch keine Palette erstellt: Erstelle eine, um die Schalter damit zu färben.'
+  paint_match: Wie die Seite
   paint_plague: Plague
   paint_sanctuary: Sanktuarium
   paint_miasma: Miasma
   paint_switch_only: Nur Schalter
-  seasonal_none: Es läuft keine Jahreszeit. Bis zur nächsten zeigt Saisonal das schlichte Aussehen.
+  seasonal_none: Gerade läuft keine Saison. Bis zur nächsten zeigt „Saisonal“ das schlichte Aussehen.
   fx_presents: Geschenke
   fx_xmas_crystal: Frostkristall
-  fx_xmas_flurry: Sanftes Gestöber
+  fx_xmas_flurry: Leichter Schneefall
   fx_fairy_lights: Lichterkette
   fx_snowdrift: Schneewehe
   fx_baubles: Weihnachtskugeln
@@ -1726,20 +1726,20 @@ user_dashboard:
   fx_glitter: Glitzer
   fx_streamers: Luftschlangen
   fx_stars: Sterne
-  fx_candy: Zuckerstreifen
+  fx_candy: Zuckerstangen-Streifen
   fx_fireworks: Feuerwerk
   fx_bats: Fledermäuse
   fx_pumpkins: Kürbisse
   fx_webs: Spinnweben
   fx_lanterns: Laternen
   fx_hanging_lanterns: Hängende Laternen
-  fx_firecrackers: Feuerwerkskörper
+  fx_firecrackers: Knallfrösche
   fx_red_envelopes: Rote Umschläge
   fx_gold_coins: Goldmünzen
   fx_plum_blossom: Pflaumenblüte
   fx_dragon_dance: Drachentanz
   fx_eggs: Eier
-  fx_petals: Blüte
+  fx_petals: Blüten
   paint_season_holly: Stechpalme
   paint_season_candy: Zuckerstange
   paint_season_newyear: Champagner
@@ -1747,14 +1747,14 @@ user_dashboard:
   paint_season_halloween: Kürbisnacht
   paint_season_lunar: Rot & Gold
   paint_season_jade: Jade
-  paint_season_easter: Morgendliche Wiese
+  paint_season_easter: Wiese im Morgenrot
   paint_season_spring: Frühling
   paint_season_blossom: Blüte
   paint_grad: Verlauf
-  paint_light: Themenhell
-  paint_dark: Themendunkel
+  paint_light: Designfarbe, hell
+  paint_dark: Designfarbe, dunkel
   paint_white: Weiß
-  paint_blue: Bogenblau
+  paint_blue: Lichtbogenblau
   paint_blood: Blutrot
   paint_ember: Glutorange
   paint_smoke: Asche & Rauch
@@ -1763,19 +1763,19 @@ user_dashboard:
   paint_toxic: Toxisch
   paint_lantern: Laternengold
   paint_phosphor: Phosphor
-  paint_void: Leeres Violett
+  paint_void: Violett der Leere
   element_label: Element
   el_switch: Schalter
-  el_toggle: Toolbar-Toggles
-  el_primary: Primäre Tasten
+  el_toggle: Umschalter der Werkzeugleiste
+  el_primary: Hauptschaltflächen
   el_nav: Untere Navigation
-  el_pill: Account-Pille
+  el_pill: Konto-Schaltfläche
   save: Speichern
   unsaved: Nicht gespeicherte Änderungen
-  update_default: Standard aktualisieren
+  update_default: Standard ändern
   updating_default: Standard wird aktualisiert…
-  default_updated: Seitenstandard aktualisiert.
-  default_update_failed: Der Seitenstandard konnte nicht aktualisiert werden.
+  default_updated: Standard der Website geändert.
+  default_update_failed: Der Standard der Website konnte nicht geändert werden.
 migration:
   title: Servermigration
   intro: Spieler, die sich für unseren Server bewerben, und Spieler, die nicht willkommen sind. Jede Tabelle liest ein Google Sheet von dir und ergänzt jedes Spielerdetail vom Last Asylum Tracker. Es aktualisiert sich täglich von selbst.
@@ -2880,23 +2880,23 @@ activity:
   sub_steward: Steward-Portal
   sub_officer: Offiziers-Portal
   sub_player: Spieler-Portal
-  connecting: Verbindung zu Discord wird hergestellt…
+  connecting: Verbindung zu Discord…
   no_answer: Discord hat nicht geantwortet. Schließe die Aktivität und öffne sie erneut.
   signing_in: Anmeldung bei Discord…
   sign_in_failed: Die Discord-Anmeldung hat nicht funktioniert. Schließe die Aktivität und öffne sie erneut.
-  outside_discord: Dies ist das Menü für die LA-S78-Aktivität in Discord. Öffne es über Discord; hier siehst du, was deine aktuelle Anmeldung anzeigen würde.
+  outside_discord: Das ist das Menü der LA-S78-Aktivität in Discord. Öffne es in Discord. Hier siehst du, was mit deiner aktuellen Anmeldung angezeigt würde.
   sec_steward: Steward
   sec_steward_note: Server-Führung
   sec_officer: Offizier
   sec_officer_note: R4 und R5
   sec_player: Spieler
-  sec_player_note: Jeder
+  sec_player_note: Alle
   back: Portal
-  search: Tools, Guides und Regeln suchen
+  search: Tools, Guides und Regeln durchsuchen
   found_reading: Guides und Regeln
-  cap_show_current: Tippe, um zu sehen, wer das Kapitol derzeit hält
+  cap_show_current: Tippe, um zu sehen, wer das Kapitol gerade hält
   cap_show_next: Tippe, um zu sehen, wer als Nächstes das Kapitol einnimmt
-  open_site: Benötigst du die vollständige Seite?
+  open_site: Brauchst du die ganze Seite?
   open_site_link: la-s78.app öffnen
   tools:
     steward_tools:
@@ -2930,7 +2930,7 @@ activity:
       title: Meine Einstellungen
       sub: Erscheinungsbild und dein Konto
     lantern:
-      title: Halte die Laterne an
+      title: Lass die Laterne brennen
       sub: WLOs Leuchtfeuer und Sticker-Album
 home_now:
   title: Jetzt
