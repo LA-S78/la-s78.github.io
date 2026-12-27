@@ -333,8 +333,9 @@ strings: [lantern]
               <button type="button" class="btn" data-test="thief">{{ "lantern.test_thief" | t }}</button>
               <button type="button" class="btn" data-test="caravan">{{ "lantern.test_caravan" | t }}</button>
               <button type="button" class="btn" data-test="damp">{{ "lantern.test_damp" | t }}</button>
-              <button type="button" class="btn" data-test="torches">{{ "lantern.test_torches" | t }}</button>
-              <button type="button" class="btn" data-test="chest">{{ "lantern.test_chest" | t }}</button>
+              {% comment %} On hold (owner, 2026-12-27; EVENT_HOLD, api/_lantern_events.js): not offered {% endcomment %}
+              <button type="button" class="btn" data-test="torches" hidden>{{ "lantern.test_torches" | t }}</button>
+              <button type="button" class="btn" data-test="chest" hidden>{{ "lantern.test_chest" | t }}</button>
               <button type="button" class="btn" data-test="end">{{ "lantern.test_event_end" | t }}</button>
             </div>
             <div class="ln-test-row">

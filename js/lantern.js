@@ -40,6 +40,8 @@ const API = '/api/dashboard';
 // anything missed). After 30 minutes with no touch, key or mouse it stops asking until the
 // player is back (owner, 2026-12-17: the free store's monthly commands)
 // The Test panel's buttons on the live site (api/_lantern.js LIVE_TESTS)
+// Events on hold (owner, 2026-12-27; EVENT_HOLD, api/_lantern_events.js): not offered to test
+const ON_HOLD = ['torches', 'chest'];
 const LIVE_TESTS = [
   'sparks',
   'gale',
@@ -325,7 +327,9 @@ function draw() {
   $('ln-test').hidden = !d.test;
   // On the live site (Steward tools turned on) only rounds, events and wipes
   for (const b of $('ln-test').querySelectorAll('[data-test]'))
-    b.hidden = d.test === 'live' && !LIVE_TESTS.includes(b.dataset.test);
+    b.hidden =
+      ON_HOLD.includes(b.dataset.test) ||
+      (d.test === 'live' && !LIVE_TESTS.includes(b.dataset.test));
   drawTabs();
   drawFire();
 }
@@ -2000,11 +2004,11 @@ function drawReroll(s, got) {
     return;
   }
   const btn = (shiny, label) =>
-    `<button type="button" class="btn ln-reroll-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}" data-alt="${altNeeds(s, got, shiny) ? 1 : ''}" data-label="${esc(label)}"${coins >= cost && others ? '' : ' disabled'}>${coinsBtn(label)}</button>`;
+    `<button type="button" class="btn ln-reroll-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}" data-alt="${altNeeds(s, got, shiny)}" data-label="${esc(label)}"${coins >= cost && others ? '' : ' disabled'}>${coinsBtn(label)}</button>`;
   const burnBtn = (shiny) => {
     const gain = value * (shiny ? 2 : 1);
     const label = t(shiny ? 'burn_shiny_btn' : 'burn_btn', { coins: gain });
-    return `<button type="button" class="btn ln-burn-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}" data-alt="${altNeeds(s, got, shiny) ? 1 : ''}" data-coins="${gain}" data-label="${esc(label)}">${ic('flame')}<span>${esc(label)}</span></button>`;
+    return `<button type="button" class="btn ln-burn-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}" data-alt="${altNeeds(s, got, shiny)}" data-coins="${gain}" data-label="${esc(label)}">${ic('flame')}<span>${esc(label)}</span></button>`;
   };
   const reroll = cost
     ? `<p class="ln-reroll-note">${esc(others ? t('reroll_note', { rarity: rarityName(s.rarity) }) : t('reroll_lone'))}</p>
@@ -2043,10 +2047,17 @@ function altHeld(s, got) {
   const plain = Math.min(spareCopies(got, false), need);
   return { plain, shiny: Math.min(spareCopies(got, true), need - plain) };
 }
-/** Whether giving up one spare of that kind would use a copy kept for the alt art. */
+/**
+ * What giving up one spare of that kind would cost the alt art, as the server's (altNeeds):
+ * '' nothing, 'kept' it couldn't be unlocked any more, 'shiny' it still could, with a Shiny
+ * copy in the regular one's place.
+ */
 const altNeeds = (s, got, shiny) => {
-  const held = altHeld(s, got)[shiny ? 'shiny' : 'plain'];
-  return held > 0 && spareCopies(got, shiny) <= held;
+  const held = altHeld(s, got);
+  const mine = held[shiny ? 'shiny' : 'plain'];
+  if (!mine || spareCopies(got, shiny) > mine) return '';
+  const need = state.data.shop?.altCost?.copies ?? 2;
+  return spareCopies(got, false) + spareCopies(got, true) - 1 >= need ? 'shiny' : 'kept';
 };
 
 function mergeRow(s, shiny) {
@@ -2068,6 +2079,17 @@ function mergeRow(s, shiny) {
     <div class="ln-reroll-row"><button type="button" class="btn ln-merge-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-rarity="${esc(s.rarity)}" data-shiny="${shiny ? 1 : ''}" data-need="${need}" data-label="${esc(label)}"${have >= need ? '' : ' disabled'}>${ic('sparkles')}<span>${esc(label)}</span></button></div>`;
 }
 
+/**
+ * What the viewer shows now (a sticker's id, or `ach:` and an achievement's), and whether it
+ * still shows this one. A burn, merge or trade answers after a wait (and an animation): by then
+ * the player may have closed the viewer or opened another sticker, and the answer redrew the
+ * first one over it, or reopened a viewer they'd closed (2026-12-27). So the viewer is redrawn
+ * only if it still shows that sticker; the answer is told on the page if not.
+ */
+let viewing = '';
+const viewingIt = (id) => $('ln-inspect').open && viewing === id;
+const toastFor = (id) => (viewingIt(id) ? 'ln-inspect-toast' : 'ln-toast');
+
 /** ⚗️ A merge: the first press asks, the second merges; the new sticker shown with its picture. */
 async function doMerge(btn) {
   if (!btn.classList.contains('is-sure')) preloadMerge(btn);
@@ -2079,12 +2101,12 @@ async function doMerge(btn) {
     'ln-inspect-toast',
   );
   if (!out) return;
-  if (!$('ln-inspect').open) return;
-  if (out.result !== 'ok') inspect(id); // the copies as they are now
-  if (out.result !== 'ok') return say([t('merge_gone')], 'bad', 'ln-inspect-toast');
-  await mergeFx(out);
-  if (!$('ln-inspect').open) return;
-  inspect(id);
+  if (out.result !== 'ok') {
+    if (viewingIt(id)) inspect(id); // the copies as they are now
+    return say([t('merge_gone')], 'bad', toastFor(id));
+  }
+  if (viewingIt(id)) await mergeFx(out);
+  if (viewingIt(id)) inspect(id);
   const s = state.data.stickers.find((x) => x.id === out.sticker);
   const key = `merged${out.shiny ? '_shiny' : ''}${out.duplicate ? '_dupe' : ''}`;
   tell(
@@ -2093,7 +2115,7 @@ async function doMerge(btn) {
       ...achievedLines(out),
     ],
     'ok',
-    'ln-inspect-toast',
+    toastFor(id),
     [{ id: out.sticker, shiny: out.shiny }],
   );
   markNew(out.sticker);
@@ -2202,7 +2224,8 @@ function pressedTwice(btn, asking) {
 
 /** 🔥 A spare copy burned: the first press asks, the second burns it. */
 async function doBurn(btn) {
-  const asking = t(btn.dataset.alt ? 'burn_sure_alt' : 'burn_sure', { coins: btn.dataset.coins });
+  const sure = { kept: 'burn_sure_alt', shiny: 'burn_sure_alt_shiny' }[btn.dataset.alt];
+  const asking = t(sure || 'burn_sure', { coins: btn.dataset.coins });
   if (!pressedTwice(btn, asking)) return;
   const id = btn.dataset.id;
   const old = state.data.stickers.find((x) => x.id === id);
@@ -2212,17 +2235,18 @@ async function doBurn(btn) {
   );
   if (!out) return;
   if (out.result !== 'ok') {
-    inspect(id); // the copies as they are now
-    return say([t('reroll_gone', { name: old?.name || id })], 'bad', 'ln-inspect-toast');
+    if (viewingIt(id)) inspect(id); // the copies as they are now
+    return say([t('reroll_gone', { name: old?.name || id })], 'bad', toastFor(id));
   }
-  await burnFx(out.gained);
-  if (!$('ln-inspect').open) return;
-  inspect(id);
-  const art = $('ln-inspect-art');
-  art.classList.add('is-back');
-  setTimeout(() => art.classList.remove('is-back'), 700);
+  if (viewingIt(id)) await burnFx(out.gained);
+  if (viewingIt(id)) {
+    inspect(id);
+    const art = $('ln-inspect-art');
+    art.classList.add('is-back');
+    setTimeout(() => art.classList.remove('is-back'), 700);
+  }
   const name = `${old?.name || id}${out.shiny ? ` (${t('shiny_word')})` : ''}`;
-  say([t('burned', { name, coins: out.gained })], 'ok', 'ln-inspect-toast');
+  say([t('burned', { name, coins: out.gained })], 'ok', toastFor(id));
 }
 
 /**
@@ -2354,11 +2378,11 @@ async function doUnlockAlt(btn) {
   const s = state.data.stickers.find((x) => x.id === id);
   const out = await shopAction({ action: 'lantern-alt', sticker: id }, 'ln-inspect-toast');
   if (!out) return;
-  inspect(id);
+  if (viewingIt(id)) inspect(id);
   if (out.result === 'poor')
-    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-inspect-toast');
-  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-inspect-toast');
-  say([t('alt_unlocked', { name: s?.name || id })], 'ok', 'ln-inspect-toast');
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', toastFor(id));
+  if (out.result !== 'ok') return say([t('failed')], 'bad', toastFor(id));
+  say([t('alt_unlocked', { name: s?.name || id })], 'ok', toastFor(id));
 }
 
 async function doShowAlt(btn) {
@@ -2368,8 +2392,8 @@ async function doShowAlt(btn) {
     'ln-inspect-toast',
   );
   if (!out) return;
-  inspect(id);
-  if (out.result !== 'ok') say([t('failed')], 'bad', 'ln-inspect-toast');
+  if (viewingIt(id)) inspect(id);
+  if (out.result !== 'ok') say([t('failed')], 'bad', toastFor(id));
 }
 
 function disarm(btn) {
@@ -2380,7 +2404,8 @@ function disarm(btn) {
 
 async function doReroll(btn) {
   // (a copy kept for alt art: asked first; any other trades at once, as before)
-  if (btn.dataset.alt && !pressedTwice(btn, t('reroll_sure_alt'))) return;
+  const sure = { kept: 'reroll_sure_alt', shiny: 'reroll_sure_alt_shiny' }[btn.dataset.alt];
+  if (sure && !pressedTwice(btn, t(sure))) return;
   const id = btn.dataset.id;
   const before = state.data.me;
   const out = await shopAction(
@@ -2390,10 +2415,10 @@ async function doReroll(btn) {
   if (!out) return;
   const old = state.data.stickers.find((x) => x.id === id);
   if (out.result === 'poor')
-    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-inspect-toast');
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', toastFor(id));
   if (out.result !== 'ok') {
-    inspect(id); // the copies as they are now
-    return say([t('reroll_gone', { name: old?.name || id })], 'bad', 'ln-inspect-toast');
+    if (viewingIt(id)) inspect(id); // the copies as they are now
+    return say([t('reroll_gone', { name: old?.name || id })], 'bad', toastFor(id));
   }
   const s = state.data.stickers.find((x) => x.id === out.sticker);
   const rarity = `${rarityName(out.rarity)}${out.shiny ? `, ${t('shiny_word')}` : ''}`;
@@ -2406,10 +2431,10 @@ async function doReroll(btn) {
       ...achievedLines(out),
     ],
     'ok',
-    'ln-inspect-toast',
+    toastFor(id),
   );
-  // The new sticker, in the same view
-  inspect(out.sticker, { fresh: true });
+  // The new sticker, in the same view (if it still shows the one traded)
+  if (viewingIt(id)) inspect(out.sticker, { fresh: true });
   document
     .querySelector(`.ln-slot-btn[data-id="${CSS.escape(out.sticker)}"]`)
     ?.closest('.ln-slot')
@@ -2586,6 +2611,7 @@ function drawDownload(s, got) {
 function inspectAch(id) {
   const a = (state.data.achievements || []).find((x) => x.id === id);
   if (!a?.owned) return;
+  viewing = `ach:${a.id}`;
   const dlg = $('ln-inspect');
   const aid = encodeURIComponent(a.id);
   const src = `/images/lantern/achievements/${aid}.webp`;
@@ -2623,6 +2649,7 @@ function inspect(id, { fresh = false } = {}) {
   const s = d.stickers.find((x) => x.id === id);
   const got = d.me.stickers?.[id];
   if (!s || !got) return;
+  viewing = id;
   const dlg = $('ln-inspect');
   dlg.classList.toggle('is-shiny', Boolean(got.shiny));
   $('ln-inspect-art').innerHTML = s.image ? stickerArt(s, got) : shield;
@@ -4272,6 +4299,7 @@ function start() {
     if (btn && !btn.disabled && btn.dataset.id) inspect(btn.dataset.id);
     else if (btn?.dataset.ach) inspectAch(btn.dataset.ach);
   });
+  $('ln-inspect').addEventListener('close', () => (viewing = ''));
   $('ln-inspect').addEventListener('click', (e) => {
     if (e.target === e.currentTarget) return e.currentTarget.close();
     const btn = e.target.closest('.ln-reroll-btn');

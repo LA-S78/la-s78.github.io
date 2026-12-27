@@ -64,6 +64,7 @@ import {
   chestLeft,
   EVENT_KINDS,
   EVENT_POOL,
+  EVENT_HOLD,
   CHEST_DIALS,
   WINNERS,
 } from './_lantern_events.js';
@@ -1402,7 +1403,10 @@ function rerollChoice(p, stickers) {
   // A copy kept for alt art not yet unlocked: said on its line (a merge never takes those)
   const needed = ({ d, shiny }) => d.alt[shiny ? 'shiny' : 'plain'];
   const altMark = (c, text) =>
-    (needed(c) ? say('bot_lantern.alt_kept_opt', { text }) : text).slice(0, 100);
+    (needed(c)
+      ? say(`bot_lantern.alt_kept_opt${needed(c) === 'shiny' ? '_shiny' : ''}`, { text })
+      : text
+    ).slice(0, 100);
   const costs = Object.entries(REROLL_COST)
     .map(([r, c]) => `${rarityName(r)} ${c}`)
     .join(' · ');
@@ -1650,8 +1654,9 @@ async function askBurn(ctx, { uid }) {
   const shiny = kind === 's';
   // A copy kept for its alt art (owner, 2026-12-27): said before it's burned
   const got = sticker.alt ? (await readPlayer(uid)).stickers[id] : null;
-  const kept = altNeeds(sticker, got, shiny)
-    ? `\n${say('bot_lantern.alt_kept_burn', { copies: ALT_COST.copies })}`
+  const needs = altNeeds(sticker, got, shiny);
+  const kept = needs
+    ? `\n${say(`bot_lantern.alt_kept_burn${needs === 'shiny' ? '_shiny' : ''}`, { copies: ALT_COST.copies })}`
     : '';
   return updateWith(ctx, {
     content:
@@ -3155,6 +3160,9 @@ export async function handleLanternCommand(ctx) {
       // A trial (an event the dice don't bring yet: no rewards, no alert) needs no
       // LANTERN_STEWARD_TOOLS (owner, 2026-12-27: its choice is shown, so it must work); the
       // rest, and ending an event, do
+      // On hold (owner, 2026-12-27): not started from here, tools on or off
+      if (EVENT_HOLD.includes(kind))
+        return sendEphemeralMessage(res, say('bot_lantern.event_hold'));
       const trial = EVENT_KINDS.includes(kind) && !EVENT_POOL.includes(kind);
       if (!trial && !stewardToolsOn())
         return sendEphemeralMessage(res, say('bot_lantern.steward_tools_off'));
