@@ -16,7 +16,7 @@
 //                                        days; set: resume or pause it (paused by default)
 //                                        (api/_lantern_engage.js; the page sends `via`:
 //                                        activity in Discord's Activity, else the website)
-//   POST { action: 'lantern-device', sub, drops, lang, path | off }   phone alerts: this device
+//   POST { action: 'lantern-device', sub, drops, quiet, lang, path | off }   phone alerts: this device
 //                                        saved or forgotten (api/_lantern_alerts.js)
 //   POST { action: 'lantern-catch', round, col }   a lantern pressed in a spark round
 //   POST { action: 'lantern-stoke' }     a stoke, as Discord's Stoke button
@@ -476,7 +476,8 @@ export async function lanternPage(req, res, { session, steward }) {
     }
     if (req.method === 'POST' && req.body?.action === 'lantern-device') {
       // Phone alerts: this device's subscription saved (refreshed on every visit), or
-      // forgotten (off); `drops`: stickers too (api/_lantern_alerts.js)
+      // forgotten (off); `drops`: stickers too; `quiet`: its quiet hours
+      // (api/_lantern_alerts.js)
       const b = req.body || {};
       if (b.off) {
         await forgetDevice(lanternPrefix(), uid, b.sub?.endpoint);
@@ -484,6 +485,7 @@ export async function lanternPage(req, res, { session, steward }) {
       }
       const out = await saveDevice(lanternPrefix(), uid, b.sub, {
         drops: b.drops === true,
+        quiet: b.quiet,
         lang: String(b.lang || ''),
         path: String(b.path || ''),
       });
