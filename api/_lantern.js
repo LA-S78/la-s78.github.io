@@ -71,7 +71,7 @@
 
 import SEASONS from './_seasons_data.js';
 import { STICKERS } from './_lantern_stickers.js';
-import { memoOn, store } from './_map_session.js';
+import { forgetMemo, memoOn, store } from './_map_session.js';
 import { countCmds, countSnatch, statOfKey } from './_lantern_stats.js';
 import { getWaitUntil } from './_after_response.js';
 import { logDrop } from './_lantern_engage.js';
@@ -2221,8 +2221,13 @@ export async function forgetRecap(tag, { env = process.env } = {}) {
   await store([['DEL', `${lanternPrefix(env)}recap:${tag}`]], { env });
 }
 
-/** Where the game's message is in Discord ({ channel, message }), or null. */
-export async function readPost({ env = process.env } = {}) {
+/**
+ * Where the game's message is in Discord ({ channel, message }), or null. Answered from this
+ * server's memory for up to a minute (api/_map_session.js MEMO); `fresh` asks the store, for
+ * when another server may just have moved it.
+ */
+export async function readPost({ env = process.env, fresh = false } = {}) {
+  if (fresh) forgetMemo(keys(env).post);
   const [raw] = await store([['GET', keys(env).post]], { env });
   return parse(raw);
 }
