@@ -253,12 +253,12 @@ Das Allianz-Duell läuft von **Montag bis Samstag**, und jeder Tag hat sein eige
 
 #### Sonntag: Vorbereitung
 
-* **Vor dem Reset:** Schließe deine Falken-Quests ab, aber **löse sie nicht ein**.
-* Sende deine Truppen zum Sammeln aus, damit sie die Ressourcen an Tag 1 zurückbringen.
-* **Für die Woche sparen:** Beschleuniger, Rekrutierungen, Covert-Ops- und Karawanen-Tickets, Rabentruhen, Antitoxine und Heldenseelensteine.
+* **Vor dem Reset:** Schließe deine Falken-Quests ab, aber hole die Belohnungen **noch nicht** ab.
+* Schicke deine Trupps zum Sammeln los, damit sie die Ressourcen an Tag 1 zurückbringen.
+* **Für die Woche sparen:** Beschleuniger, Rekrutierungen, Geheimoperations- und Karawanen-Tickets, Rabentruhen, Antitoxine und Heldensplitter.
 
 > #### ⚠️ Die Falken-Quest-Regel
-> Falken-Quests zählen nur an **Tag 1, 3 und 5**. Schließe sie am Vortag ab und löse sie dann am entsprechenden Tag ein. Löse sie niemals an Tag 2, 4 oder 6 ein: Das ist die häufigste Ursache für verlorene Punkte im Allianz-Duell.
+> Falken-Quests zählen nur an **Tag 1, 3 und 5**. Schließe sie am Vortag ab und hole die Belohnungen dann am richtigen Tag ab. Hole sie nie an Tag 2, 4 oder 6 ab: Das ist die häufigste Ursache für verlorene Punkte im Allianz-Duell.
 
 === pane--de--events--duel--02--day1 ===
 ---
@@ -275,12 +275,12 @@ order: 2
 
 **Montag: Raben-Verbesserung**
 
-* <img src="/images/guides/duel-d1-falcon.webp" alt="" class="task-item-img" width="38" height="38" loading="lazy"> **Löse deine Falken-Quests ein** (am Vortag abgeschlossen).
-* <img src="/images/guides/duel-d1-fruit.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Verbrauche Rabenfrüchte und Essenz.
+* <img src="/images/guides/duel-d1-falcon.webp" alt="" class="task-item-img" width="38" height="38" loading="lazy"> **Hole die Belohnungen deiner Falken-Quests ab** (am Vortag abgeschlossen).
+* <img src="/images/guides/duel-d1-fruit.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Verbrauche Rabenfrüchte und Rabenessenz.
 * <img src="/images/guides/duel-d1-stamina.webp" alt="" class="task-item-img" width="41" height="40" loading="lazy"> Verbrauche Ausdauer.
 * Verwende bei Bedarf Antitoxine.
 * <img src="/images/guides/duel-d1-heroxp.webp" alt="" class="task-item-img" width="38" height="37" loading="lazy"> Verbrauche Helden-EP.
-* <img src="/images/guides/duel-d1-gather.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Ressourcen sammeln:** Sende deine Sammler am Vortag aus. Holz und Getreide bringen die meisten Punkte.
+* <img src="/images/guides/duel-d1-gather.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Ressourcen sammeln:** Schicke deine Sammler am Vortag los. Holz und Getreide bringen die meisten Punkte.
 * <img src="/images/guides/duel-d1-epigraph.webp" alt="" class="task-item-img" width="38" height="40" loading="lazy"> Öffne Epigraph-Truhen.
 
 === pane--de--events--duel--03--day2 ===
@@ -298,14 +298,14 @@ order: 3
 
 **Dienstag: Gebiets-Verbesserung**
 
-* <img src="/images/guides/duel-d2-caravan.webp" alt="" class="task-item-img" width="68" height="40" loading="lazy"> Verwende UR-Karawanen und UR-Covert-Ops.
+* <img src="/images/guides/duel-d2-caravan.webp" alt="" class="task-item-img" width="68" height="40" loading="lazy"> Verwende UR-Karawanen und UR-Geheimoperationen.
 * <img src="/images/guides/duel-d2-survivors.webp" alt="" class="task-item-img" width="84" height="40" loading="lazy"> Rekrutiere Überlebende.
-* <img src="/images/guides/duel-d2-weaponshards.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> Verbrauche Waffenseelensteine.
+* <img src="/images/guides/duel-d2-weaponshards.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> Verbrauche Waffensplitter.
 * <img src="/images/guides/duel-d2-construction.webp" alt="" class="task-item-img" width="56" height="31" loading="lazy"> Verwende Bau-Beschleuniger.
-* <img src="/images/guides/duel-d2-buildmight.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Erhöhe deine Bau-Stärke.
+* <img src="/images/guides/duel-d2-buildmight.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Erhöhe deine Gebäude-Macht.
 
-> #### ⚠️ Heute keine Falken-Quests einlösen
-> Schließe sie heute ab, aber löse sie erst morgen ein.
+> #### ⚠️ Heute keine Falken-Quests abholen
+> Schließe sie heute ab, aber hole die Belohnungen erst morgen ab.
 
 === pane--de--events--duel--04--day3 ===
 ---
@@ -322,11 +322,11 @@ order: 4
 
 **Mittwoch: Tech-Forschung**
 
-* <img src="/images/guides/duel-d3-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Löse deine Falken-Quests ein** (am Vortag abgeschlossen).
+* <img src="/images/guides/duel-d3-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Hole die Belohnungen deiner Falken-Quests ab** (am Vortag abgeschlossen).
 * <img src="/images/guides/duel-d3-scrolls.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Verwende Studienrollen.
 * <img src="/images/guides/duel-d3-gearchests.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Öffne Rabenausrüstungs-Truhen.
 * <img src="/images/guides/duel-d3-research.webp" alt="" class="task-item-img" width="36" height="40" loading="lazy"> Verwende Forschungs-Beschleuniger.
-* <img src="/images/guides/duel-d3-techmight.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Erhöhe deine Tech-Stärke.
+* <img src="/images/guides/duel-d3-techmight.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Erhöhe deine Tech-Macht.
 
 === pane--de--events--duel--05--day4 ===
 ---
@@ -343,14 +343,14 @@ order: 5
 
 **Donnerstag: Helden-Verbesserung**
 
-* <img src="/images/guides/duel-d4-awakening.webp" alt="" class="task-item-img" width="36" height="40" loading="lazy"> Verbrauche Erweckungs-Seelensteine.
-* <img src="/images/guides/duel-d4-skillbadges.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Verbrauche Skill-Abzeichen.
-* <img src="/images/guides/duel-d4-heroshards.webp" alt="" class="task-item-img" width="37" height="40" loading="lazy"> Verbrauche Helden-Seelensteine.
+* <img src="/images/guides/duel-d4-awakening.webp" alt="" class="task-item-img" width="36" height="40" loading="lazy"> Verbrauche Erweckungssplitter.
+* <img src="/images/guides/duel-d4-skillbadges.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Verbrauche Fähigkeitsabzeichen.
+* <img src="/images/guides/duel-d4-heroshards.webp" alt="" class="task-item-img" width="37" height="40" loading="lazy"> Verbrauche Heldensplitter.
 * <img src="/images/guides/duel-d4-heroxp.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Verbrauche Helden-EP.
 * <img src="/images/guides/duel-d4-recruit.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Rekrutiere Helden mit deinen Rekrutierungstickets.
 
-> #### ⚠️ Heute keine Falken-Quests einlösen
-> Schließe sie heute ab, aber löse sie erst morgen ein.
+> #### ⚠️ Heute keine Falken-Quests abholen
+> Schließe sie heute ab, aber hole die Belohnungen erst morgen ab.
 
 === pane--de--events--duel--06--day5 ===
 ---
@@ -369,9 +369,9 @@ order: 6
 
 #### Hohe Priorität
 
-* <img src="/images/guides/duel-d5-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Löse deine Falken-Quests ein** (am Vortag abgeschlossen).
-* <img src="/images/guides/duel-d5-train.webp" alt="" class="task-item-img" width="28" height="40" loading="lazy"> **Truppen trainieren:** Befördere sie kaskadierend, 6 → 7 → 8 → 9, passend zu deinen Truppenstufen.
-* <img src="/images/guides/duel-d5-trainspeed.webp" alt="" class="task-item-img" width="48" height="40" loading="lazy"> Verbrauche Trainings-Beschleuniger.
+* <img src="/images/guides/duel-d5-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Hole die Belohnungen deiner Falken-Quests ab** (am Vortag abgeschlossen).
+* <img src="/images/guides/duel-d5-train.webp" alt="" class="task-item-img" width="28" height="40" loading="lazy"> **Truppen ausbilden:** Befördere sie stufenweise, 6 → 7 → 8 → 9, passend zu deinen Truppenstufen.
+* <img src="/images/guides/duel-d5-trainspeed.webp" alt="" class="task-item-img" width="48" height="40" loading="lazy"> Verbrauche Ausbildungs-Beschleuniger.
 
 #### Niedrige Priorität
 
@@ -393,15 +393,15 @@ order: 7
 
 **Samstag: Invasionstag.** Töte alles!
 
-* <img src="/images/guides/duel-d6-caravan.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> Verwende UR-Karawanen und Covert-Ops.
+* <img src="/images/guides/duel-d6-caravan.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> Verwende UR-Karawanen und Geheimoperationen.
 * <img src="/images/guides/duel-d6-kill.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Töte Feinde.** Der [Kill-Event-Guide](kill_event.html) zeigt, wie du den Server deines Gegners erreichst und wen du angreifen solltest.
 * <img src="/images/guides/duel-d6-healing.webp" alt="" class="task-item-img" width="38" height="29" loading="lazy"> Verbrauche Heilungs-Beschleuniger.
-* <img src="/images/guides/duel-d6-training.webp" alt="" class="task-item-img" width="41" height="34" loading="lazy"> Verbrauche Trainings-Beschleuniger.
+* <img src="/images/guides/duel-d6-training.webp" alt="" class="task-item-img" width="41" height="34" loading="lazy"> Verbrauche Ausbildungs-Beschleuniger.
 * <img src="/images/guides/duel-d6-construction.webp" alt="" class="task-item-img" width="50" height="35" loading="lazy"> Verbrauche Bau-Beschleuniger.
 * <img src="/images/guides/duel-d6-research.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> Verbrauche Forschungs-Beschleuniger.
 
 > #### ⚠️ Verlust von Soldaten
-> Der Verlust von Soldaten bringt dir ebenfalls Punkte, aber verschwende deine Truppen nicht absichtlich: Dein Gegner erhält mehr Punkte für das Töten deiner Truppen, als du für deren Verlust bekommst – ein Tausch, bei dem du verlierst.
+> Auch verlorene Soldaten bringen dir Punkte, aber opfere deine Truppen nicht absichtlich: Dein Gegner bekommt mehr Punkte dafür, sie zu töten, als du für ihren Verlust. Bei diesem Tausch verlierst du.
 
 === guide--es--events--duel ===
 ---
@@ -446,21 +446,21 @@ order: 1
 
 El Duelo de Alianzas se desarrolla de **lunes a sábado** y cada día tiene su propia temática. Solo las tareas de ese día otorgan puntos, así que guarda tus objetos y aceleradores para el día que los premie.
 
-* **Día 1 (Lunes):** Mejora de Cuervo
-* **Día 2 (Martes):** Mejora de Territorio
-* **Día 3 (Miércoles):** Investigación Tecnológica
-* **Día 4 (Jueves):** Mejora de Héroes
-* **Día 5 (Viernes):** Preparativos de Guerra
-* **Día 6 (Sábado):** Día de Invasión
+* **Día 1 (lunes):** Mejora de Cuervo
+* **Día 2 (martes):** Mejora de Territorio
+* **Día 3 (miércoles):** Investigación Tecnológica
+* **Día 4 (jueves):** Mejora de Héroes
+* **Día 5 (viernes):** Preparativos de Guerra
+* **Día 6 (sábado):** Día de Invasión
 
 #### Domingo: prepárate
 
-* **Antes del reinicio:** completa tus Misiones de Halcón, pero **no las recojas**.
-* Envía a tus formaciones a recolectar para que traigan recursos de vuelta el Día 1.
+* **Antes del reinicio:** completa tus Misiones de Halcón, pero **no** recojas las recompensas.
+* Envía tus formaciones a recolectar para que traigan los recursos el Día 1.
 * **Ahorra para la semana:** aceleradores, reclutamiento, boletos de Operaciones Encubiertas y Caravana, cofres de Cuervo, antitoxinas y fragmentos de héroe.
 
 > #### ⚠️ La regla de las Misiones de Halcón
-> Las Misiones de Halcón cuentan **solo los días 1, 3 y 5**. Complétalas el día anterior y recógelas en el día correspondiente. Nunca las recojas los días 2, 4 o 6: esa es la mayor causa de pérdida de puntos en el Duelo de Alianzas.
+> Las Misiones de Halcón solo cuentan los **días 1, 3 y 5**. Complétalas el día anterior y recoge las recompensas el día que toca. Nunca las recojas los días 2, 4 o 6: esa es la mayor causa de pérdida de puntos en el Duelo de Alianzas.
 
 === pane--es--events--duel--02--day1 ===
 ---
@@ -478,7 +478,7 @@ order: 2
 **Lunes: Mejora de Cuervo**
 
 * <img src="/images/guides/duel-d1-falcon.webp" alt="" class="task-item-img" width="38" height="38" loading="lazy"> **Recoge tus Misiones de Halcón** (completadas el día anterior).
-* <img src="/images/guides/duel-d1-fruit.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Consume Fruta y Esencia de Cuervo.
+* <img src="/images/guides/duel-d1-fruit.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Consume Frutas y Esencia de Cuervo.
 * <img src="/images/guides/duel-d1-stamina.webp" alt="" class="task-item-img" width="41" height="40" loading="lazy"> Consume Energía.
 * Usa Antitoxinas si es necesario.
 * <img src="/images/guides/duel-d1-heroxp.webp" alt="" class="task-item-img" width="38" height="37" loading="lazy"> Consume EXP de Héroe.
@@ -504,9 +504,9 @@ order: 3
 * <img src="/images/guides/duel-d2-survivors.webp" alt="" class="task-item-img" width="84" height="40" loading="lazy"> Recluta supervivientes.
 * <img src="/images/guides/duel-d2-weaponshards.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> Consume Fragmentos de Arma.
 * <img src="/images/guides/duel-d2-construction.webp" alt="" class="task-item-img" width="56" height="31" loading="lazy"> Usa aceleradores de construcción.
-* <img src="/images/guides/duel-d2-buildmight.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Aumenta tu Poder de Construcción.
+* <img src="/images/guides/duel-d2-buildmight.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Aumenta tu Poder de edificios.
 
-> #### ⚠️ No hay Misiones de Halcón hoy
+> #### ⚠️ Hoy no recojas Misiones de Halcón
 > Complétalas hoy, pero recógelas mañana.
 
 === pane--es--events--duel--04--day3 ===
@@ -528,7 +528,7 @@ order: 4
 * <img src="/images/guides/duel-d3-scrolls.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Usa Pergaminos de Estudio.
 * <img src="/images/guides/duel-d3-gearchests.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Abre cofres de Equipo de Cuervo.
 * <img src="/images/guides/duel-d3-research.webp" alt="" class="task-item-img" width="36" height="40" loading="lazy"> Usa aceleradores de investigación.
-* <img src="/images/guides/duel-d3-techmight.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Aumenta tu Poder Tecnológico.
+* <img src="/images/guides/duel-d3-techmight.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Aumenta tu Poder tecnológico.
 
 === pane--es--events--duel--05--day4 ===
 ---
@@ -551,7 +551,7 @@ order: 5
 * <img src="/images/guides/duel-d4-heroxp.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Consume EXP de Héroe.
 * <img src="/images/guides/duel-d4-recruit.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Recluta héroes con tus boletos de reclutamiento.
 
-> #### ⚠️ No hay Misiones de Halcón hoy
+> #### ⚠️ Hoy no recojas Misiones de Halcón
 > Complétalas hoy, pero recógelas mañana.
 
 === pane--es--events--duel--06--day5 ===
@@ -572,7 +572,7 @@ order: 6
 #### Prioridad alta
 
 * <img src="/images/guides/duel-d5-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Recoge tus Misiones de Halcón** (completadas el día anterior).
-* <img src="/images/guides/duel-d5-train.webp" alt="" class="task-item-img" width="28" height="40" loading="lazy"> **Entrena tropas:** promuévelas en cascada, 6 → 7 → 8 → 9, según tus niveles de tropa.
+* <img src="/images/guides/duel-d5-train.webp" alt="" class="task-item-img" width="28" height="40" loading="lazy"> **Entrena tropas:** asciéndelas en cascada, 6 → 7 → 8 → 9, según tus niveles de tropa.
 * <img src="/images/guides/duel-d5-trainspeed.webp" alt="" class="task-item-img" width="48" height="40" loading="lazy"> Consume aceleradores de entrenamiento.
 
 #### Prioridad baja
@@ -596,7 +596,7 @@ order: 7
 **Sábado: Día de Invasión.** ¡Acaba con todo!
 
 * <img src="/images/guides/duel-d6-caravan.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> Usa Caravanas UR y Operaciones Encubiertas.
-* <img src="/images/guides/duel-d6-kill.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Mata enemigos.** La [guía del Evento de Matanza](kill_event.html) muestra cómo llegar al servidor de tu oponente y a quién atacar.
+* <img src="/images/guides/duel-d6-kill.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Mata enemigos.** La [guía del Evento de Kills](kill_event.html) muestra cómo llegar al servidor de tu oponente y a quién atacar.
 * <img src="/images/guides/duel-d6-healing.webp" alt="" class="task-item-img" width="38" height="29" loading="lazy"> Consume aceleradores de curación.
 * <img src="/images/guides/duel-d6-training.webp" alt="" class="task-item-img" width="41" height="34" loading="lazy"> Consume aceleradores de entrenamiento.
 * <img src="/images/guides/duel-d6-construction.webp" alt="" class="task-item-img" width="50" height="35" loading="lazy"> Consume aceleradores de construcción.
@@ -646,23 +646,23 @@ lang: "fr"
 order: 1
 ---
 
-Le Duel d'Alliances se déroule du **lundi au samedi**, chaque jour ayant son propre thème. Seules les tâches du jour permettent de gagner des points ; gardez donc vos objets et vos accélérations pour le jour qui les récompense.
+Le Duel d'Alliances se déroule du **lundi au samedi**, et chaque jour a son propre thème. Seules les tâches du jour rapportent des points ; gardez donc vos objets et vos accélérateurs pour le jour qui les récompense.
 
-* **Jour 1 (Lundi) :** Amélioration du Corbeau
-* **Jour 2 (Mardi) :** Amélioration du Territoire
-* **Jour 3 (Mercredi) :** Recherche technologique
-* **Jour 4 (Jeudi) :** Amélioration des Héros
-* **Jour 5 (Vendredi) :** Préparatifs de Guerre
-* **Jour 6 (Samedi) :** Journée d'Invasion
+* **Jour 1 (lundi) :** Amélioration du Corbeau
+* **Jour 2 (mardi) :** Amélioration du Territoire
+* **Jour 3 (mercredi) :** Recherche technologique
+* **Jour 4 (jeudi) :** Amélioration des Héros
+* **Jour 5 (vendredi) :** Préparatifs de Guerre
+* **Jour 6 (samedi) :** Journée d'Invasion
 
 #### Dimanche : préparez-vous
 
-* **Avant la réinitialisation :** accomplissez vos Quêtes de Faucon, mais **ne les validez pas**.
-* Envoyez vos lignes de troupes collecter des ressources pour qu'elles rentrent le Jour 1.
-* **Économisez pour la semaine :** accélérations, recrutement, billets d'Opérations Secrètes et de Caravanes, coffres du Corbeau, antitoxines et fragments de héros.
+* **Avant la réinitialisation :** accomplissez vos Quêtes de Faucon, mais **ne récupérez pas** les récompenses.
+* Envoyez vos formations récolter des ressources pour qu'elles les rapportent le Jour 1.
+* **Économisez pour la semaine :** accélérateurs, recrutement, billets d'Opérations Secrètes et de Caravanes, coffres du Corbeau, antitoxines et fragments de héros.
 
 > #### ⚠️ La règle des Quêtes de Faucon
-> Les Quêtes de Faucon comptent uniquement les **Jours 1, 3 et 5**. Accomplissez-les la veille, puis validez-les le jour même. Ne les validez jamais les Jours 2, 4 ou 6 : c'est la cause numéro un de perte de points dans le Duel d'Alliances.
+> Les Quêtes de Faucon comptent uniquement les **Jours 1, 3 et 5**. Accomplissez-les la veille, puis récupérez les récompenses le jour même. Ne les récupérez jamais les Jours 2, 4 ou 6 : c'est la première cause de perte de points dans le Duel d'Alliances.
 
 === pane--fr--events--duel--02--day1 ===
 ---
@@ -674,17 +674,17 @@ order: 2
 ---
 
 <div class="guide-shots">
-<img src="/images/guides/duel-day1.webp" alt="Un corbeau bleu marqué d'une rune sur une branche" class="blueprint-img" width="176" height="182" loading="lazy">
+<img src="/images/guides/duel-day1.webp" alt="Un corbeau bleu marqué de runes sur une branche" class="blueprint-img" width="176" height="182" loading="lazy">
 </div>
 
 **Lundi : Amélioration du Corbeau**
 
-* <img src="/images/guides/duel-d1-falcon.webp" alt="" class="task-item-img" width="38" height="38" loading="lazy"> **Validez vos Quêtes de Faucon** (accomplies la veille).
-* <img src="/images/guides/duel-d1-fruit.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Consommez du Fruit et de l'Essence de Corbeau.
+* <img src="/images/guides/duel-d1-falcon.webp" alt="" class="task-item-img" width="38" height="38" loading="lazy"> **Récupérez les récompenses de vos Quêtes de Faucon** (accomplies la veille).
+* <img src="/images/guides/duel-d1-fruit.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Consommez des Fruits et de l'Essence de Corbeau.
 * <img src="/images/guides/duel-d1-stamina.webp" alt="" class="task-item-img" width="41" height="40" loading="lazy"> Consommez de l'Endurance.
 * Utilisez des Antitoxines si nécessaire.
 * <img src="/images/guides/duel-d1-heroxp.webp" alt="" class="task-item-img" width="38" height="37" loading="lazy"> Consommez de l'XP de Héros.
-* <img src="/images/guides/duel-d1-gather.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Collectez des ressources :** envoyez vos collecteurs la veille. Le bois et le grain rapportent le plus de points.
+* <img src="/images/guides/duel-d1-gather.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Récoltez des ressources :** envoyez vos récolteurs la veille. Le bois et le grain rapportent le plus de points.
 * <img src="/images/guides/duel-d1-epigraph.webp" alt="" class="task-item-img" width="38" height="40" loading="lazy"> Ouvrez les Coffres d'Épigraphe.
 
 === pane--fr--events--duel--03--day2 ===
@@ -705,11 +705,11 @@ order: 3
 * <img src="/images/guides/duel-d2-caravan.webp" alt="" class="task-item-img" width="68" height="40" loading="lazy"> Utilisez les Caravanes UR et les Opérations Secrètes UR.
 * <img src="/images/guides/duel-d2-survivors.webp" alt="" class="task-item-img" width="84" height="40" loading="lazy"> Recrutez des Survivants.
 * <img src="/images/guides/duel-d2-weaponshards.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> Consommez des Fragments d'Arme.
-* <img src="/images/guides/duel-d2-construction.webp" alt="" class="task-item-img" width="56" height="31" loading="lazy"> Utilisez des accélérations de Construction.
-* <img src="/images/guides/duel-d2-buildmight.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Augmentez votre Puissance de Bâtiment.
+* <img src="/images/guides/duel-d2-construction.webp" alt="" class="task-item-img" width="56" height="31" loading="lazy"> Utilisez des accélérateurs de construction.
+* <img src="/images/guides/duel-d2-buildmight.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Augmentez votre Puissance des bâtiments.
 
-> #### ⚠️ Pas de Quêtes de Faucon aujourd'hui
-> Accomplissez-les aujourd'hui, mais validez-les demain.
+> #### ⚠️ Ne récupérez pas les Quêtes de Faucon aujourd'hui
+> Accomplissez-les aujourd'hui, mais récupérez les récompenses demain.
 
 === pane--fr--events--duel--04--day3 ===
 ---
@@ -726,10 +726,10 @@ order: 4
 
 **Mercredi : Recherche technologique**
 
-* <img src="/images/guides/duel-d3-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Validez vos Quêtes de Faucon** (accomplies la veille).
+* <img src="/images/guides/duel-d3-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Récupérez les récompenses de vos Quêtes de Faucon** (accomplies la veille).
 * <img src="/images/guides/duel-d3-scrolls.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Utilisez des Parchemins d'Étude.
 * <img src="/images/guides/duel-d3-gearchests.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Ouvrez les Coffres d'Équipement du Corbeau.
-* <img src="/images/guides/duel-d3-research.webp" alt="" class="task-item-img" width="36" height="40" loading="lazy"> Utilisez des accélérations de Recherche.
+* <img src="/images/guides/duel-d3-research.webp" alt="" class="task-item-img" width="36" height="40" loading="lazy"> Utilisez des accélérateurs de recherche.
 * <img src="/images/guides/duel-d3-techmight.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Augmentez votre Puissance technologique.
 
 === pane--fr--events--duel--05--day4 ===
@@ -748,13 +748,13 @@ order: 5
 **Jeudi : Amélioration des Héros**
 
 * <img src="/images/guides/duel-d4-awakening.webp" alt="" class="task-item-img" width="36" height="40" loading="lazy"> Consommez des Fragments d'Éveil.
-* <img src="/images/guides/duel-d4-skillbadges.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Consommez des Badges de Compétence.
+* <img src="/images/guides/duel-d4-skillbadges.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Consommez des Insignes de compétence.
 * <img src="/images/guides/duel-d4-heroshards.webp" alt="" class="task-item-img" width="37" height="40" loading="lazy"> Consommez des Fragments de Héros.
 * <img src="/images/guides/duel-d4-heroxp.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Consommez de l'XP de Héros.
 * <img src="/images/guides/duel-d4-recruit.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Recrutez des Héros avec vos tickets de recrutement.
 
-> #### ⚠️ Pas de Quêtes de Faucon aujourd'hui
-> Accomplissez-les aujourd'hui, mais validez-les demain.
+> #### ⚠️ Ne récupérez pas les Quêtes de Faucon aujourd'hui
+> Accomplissez-les aujourd'hui, mais récupérez les récompenses demain.
 
 === pane--fr--events--duel--06--day5 ===
 ---
@@ -773,14 +773,14 @@ order: 6
 
 #### Priorité haute
 
-* <img src="/images/guides/duel-d5-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Validez vos Quêtes de Faucon** (accomplies la veille).
+* <img src="/images/guides/duel-d5-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Récupérez les récompenses de vos Quêtes de Faucon** (accomplies la veille).
 * <img src="/images/guides/duel-d5-train.webp" alt="" class="task-item-img" width="28" height="40" loading="lazy"> **Entraînez des troupes :** promouvez-les en cascade, 6 → 7 → 8 → 9, en fonction de vos niveaux de troupes.
-* <img src="/images/guides/duel-d5-trainspeed.webp" alt="" class="task-item-img" width="48" height="40" loading="lazy"> Consommez des accélérations d'Entraînement.
+* <img src="/images/guides/duel-d5-trainspeed.webp" alt="" class="task-item-img" width="48" height="40" loading="lazy"> Consommez des accélérateurs d'entraînement.
 
 #### Priorité basse
 
-* <img src="/images/guides/duel-d5-researchspeed.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Consommez des accélérations de Recherche.
-* <img src="/images/guides/duel-d5-constructspeed.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Consommez des accélérations de Construction.
+* <img src="/images/guides/duel-d5-researchspeed.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Consommez des accélérateurs de recherche.
+* <img src="/images/guides/duel-d5-constructspeed.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Consommez des accélérateurs de construction.
 
 === pane--fr--events--duel--07--day6 ===
 ---
@@ -798,11 +798,11 @@ order: 7
 **Samedi : Journée d'Invasion.** Tuez tout !
 
 * <img src="/images/guides/duel-d6-caravan.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> Utilisez les Caravanes UR et les Opérations Secrètes.
-* <img src="/images/guides/duel-d6-kill.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Tuez des ennemis.** Le [Guide de l'événement de mort](kill_event.html) montre comment atteindre le serveur de votre adversaire et qui attaquer.
-* <img src="/images/guides/duel-d6-healing.webp" alt="" class="task-item-img" width="38" height="29" loading="lazy"> Consommez des accélérations de Soin.
-* <img src="/images/guides/duel-d6-training.webp" alt="" class="task-item-img" width="41" height="34" loading="lazy"> Consommez des accélérations d'Entraînement.
-* <img src="/images/guides/duel-d6-construction.webp" alt="" class="task-item-img" width="50" height="35" loading="lazy"> Consommez des accélérations de Construction.
-* <img src="/images/guides/duel-d6-research.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> Consommez des accélérations de Recherche.
+* <img src="/images/guides/duel-d6-kill.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Tuez des ennemis.** Le [guide de l'Événement de Kills](kill_event.html) montre comment atteindre le serveur de votre adversaire et qui attaquer.
+* <img src="/images/guides/duel-d6-healing.webp" alt="" class="task-item-img" width="38" height="29" loading="lazy"> Consommez des accélérateurs de soin.
+* <img src="/images/guides/duel-d6-training.webp" alt="" class="task-item-img" width="41" height="34" loading="lazy"> Consommez des accélérateurs d'entraînement.
+* <img src="/images/guides/duel-d6-construction.webp" alt="" class="task-item-img" width="50" height="35" loading="lazy"> Consommez des accélérateurs de construction.
+* <img src="/images/guides/duel-d6-research.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> Consommez des accélérateurs de recherche.
 
 > #### ⚠️ Perte de soldats
 > Perdre des soldats vous rapporte également des points, mais ne sacrifiez pas vos troupes volontairement : votre adversaire marque plus de points en les tuant que vous n'en gagnez en les perdant ; c'est donc un échange perdant.
@@ -848,27 +848,27 @@ lang: "ru"
 order: 1
 ---
 
-Дуэль Альянсов проходит с **понедельника по субботу**, и у каждого дня есть своя тема. Очки начисляются только за задания конкретного дня, поэтому приберегите свои предметы и ускорения для того дня, в который они приносят награды.
+Дуэль Альянсов проходит с **понедельника по субботу**, и у каждого дня своя тема. Очки дают только задания текущего дня, поэтому берегите предметы и ускорения для того дня, когда за них начисляют очки.
 
-* **День 1 (Понедельник):** Усиление Воронов
-* **День 2 (Вторник):** Развитие территории
-* **День 3 (Среда):** Исследования технологий
-* **День 4 (Четверг):** Усиление героев
-* **День 5 (Пятница):** Подготовка к войне
-* **День 6 (Суббота):** День вторжения
+* **День 1 (понедельник):** Усиление Ворона
+* **День 2 (вторник):** Развитие территории
+* **День 3 (среда):** Исследования технологий
+* **День 4 (четверг):** Усиление героев
+* **День 5 (пятница):** Подготовка к войне
+* **День 6 (суббота):** День вторжения
 
 #### Воскресенье: подготовка
 
 * **Перед сбросом:** выполните задания Сокола, но **не забирайте** награды.
 * Отправьте свои отряды на сбор ресурсов, чтобы они вернулись в 1-й день.
-* **Копите на неделю:** ускорения, найм, билеты тайных операций и караванов, сундуки Воронов, антитоксины и осколки героев.
+* **Копите на неделю:** ускорения, билеты найма, тайных операций и караванов, сундуки Ворона, антитоксины и осколки героев.
 
 > #### ⚠️ Правило заданий Сокола
 > Задания Сокола засчитываются **только в дни 1, 3 и 5**. Выполняйте их накануне, а затем забирайте награды в нужный день. Никогда не забирайте их в дни 2, 4 или 6: это самая распространенная причина потери очков в Дуэли Альянсов.
 
 === pane--ru--events--duel--02--day1 ===
 ---
-title: "День 1: Вороны"
+title: "День 1: Ворон"
 nav_id: "day1"
 parent_guide: "duel"
 lang: "ru"
@@ -876,17 +876,17 @@ order: 2
 ---
 
 <div class="guide-shots">
-<img src="/images/guides/duel-day1.webp" alt="Синий ворон с меткой руны на ветке" class="blueprint-img" width="176" height="182" loading="lazy">
+<img src="/images/guides/duel-day1.webp" alt="Синий ворон с рунами на ветке" class="blueprint-img" width="176" height="182" loading="lazy">
 </div>
 
-**Понедельник: Усиление Воронов**
+**Понедельник: Усиление Ворона**
 
 * <img src="/images/guides/duel-d1-falcon.webp" alt="" class="task-item-img" width="38" height="38" loading="lazy"> **Заберите награды за задания Сокола** (выполненные накануне).
-* <img src="/images/guides/duel-d1-fruit.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Тратьте Плоды и Эссенцию Воронов.
-* <img src="/images/guides/duel-d1-stamina.webp" alt="" class="task-item-img" width="41" height="40" loading="lazy"> Тратьте энергию.
+* <img src="/images/guides/duel-d1-fruit.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Тратьте Плоды и Эссенцию Ворона.
+* <img src="/images/guides/duel-d1-stamina.webp" alt="" class="task-item-img" width="41" height="40" loading="lazy"> Тратьте выносливость.
 * Используйте антитоксины, если необходимо.
 * <img src="/images/guides/duel-d1-heroxp.webp" alt="" class="task-item-img" width="38" height="37" loading="lazy"> Тратьте опыт героев.
-* <img src="/images/guides/duel-d1-gather.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Сбор ресурсов:** отправляйте собирателей накануне. Дерево и зерно дают больше всего очков.
+* <img src="/images/guides/duel-d1-gather.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Собирайте ресурсы:** отправляйте сборщиков накануне. Дерево и зерно дают больше всего очков.
 * <img src="/images/guides/duel-d1-epigraph.webp" alt="" class="task-item-img" width="38" height="40" loading="lazy"> Открывайте сундуки эпиграфов.
 
 === pane--ru--events--duel--03--day2 ===
@@ -910,8 +910,8 @@ order: 3
 * <img src="/images/guides/duel-d2-construction.webp" alt="" class="task-item-img" width="56" height="31" loading="lazy"> Используйте ускорения строительства.
 * <img src="/images/guides/duel-d2-buildmight.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Увеличивайте мощь зданий.
 
-> #### ⚠️ Сегодня заданий Сокола нет
-> Выполняйте их сегодня, но забирайте завтра.
+> #### ⚠️ Сегодня не забирайте награды Сокола
+> Выполните задания сегодня, а награды заберите завтра.
 
 === pane--ru--events--duel--04--day3 ===
 ---
@@ -930,7 +930,7 @@ order: 4
 
 * <img src="/images/guides/duel-d3-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Заберите награды за задания Сокола** (выполненные накануне).
 * <img src="/images/guides/duel-d3-scrolls.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Используйте свитки изучения.
-* <img src="/images/guides/duel-d3-gearchests.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Открывайте сундуки снаряжения Воронов.
+* <img src="/images/guides/duel-d3-gearchests.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Открывайте сундуки снаряжения Ворона.
 * <img src="/images/guides/duel-d3-research.webp" alt="" class="task-item-img" width="36" height="40" loading="lazy"> Используйте ускорения исследований.
 * <img src="/images/guides/duel-d3-techmight.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Увеличивайте мощь технологий.
 
@@ -955,8 +955,8 @@ order: 5
 * <img src="/images/guides/duel-d4-heroxp.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Тратьте опыт героев.
 * <img src="/images/guides/duel-d4-recruit.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Нанимайте героев с помощью билетов найма.
 
-> #### ⚠️ Сегодня заданий Сокола нет
-> Выполняйте их сегодня, но забирайте завтра.
+> #### ⚠️ Сегодня не забирайте награды Сокола
+> Выполните задания сегодня, а награды заберите завтра.
 
 === pane--ru--events--duel--06--day5 ===
 ---
@@ -976,7 +976,7 @@ order: 6
 #### Высокий приоритет
 
 * <img src="/images/guides/duel-d5-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Заберите награды за задания Сокола** (выполненные накануне).
-* <img src="/images/guides/duel-d5-train.webp" alt="" class="task-item-img" width="28" height="40" loading="lazy"> **Тренируйте войска:** улучшайте их каскадом, 6 → 7 → 8 → 9, в соответствии с вашими уровнями войск.
+* <img src="/images/guides/duel-d5-train.webp" alt="" class="task-item-img" width="28" height="40" loading="lazy"> **Тренируйте войска:** повышайте их по цепочке, 6 → 7 → 8 → 9, в соответствии с уровнями ваших войск.
 * <img src="/images/guides/duel-d5-trainspeed.webp" alt="" class="task-item-img" width="48" height="40" loading="lazy"> Тратьте ускорения тренировки.
 
 #### Низкий приоритет
@@ -997,10 +997,10 @@ order: 7
 <img src="/images/guides/duel-day6.webp" alt="Синяя армия атакует красную армию на горящем поле битвы" class="blueprint-img" width="1176" height="164" loading="lazy">
 </div>
 
-**Суббота: День вторжения.** Убейте всех!
+**Суббота: День вторжения.** Уничтожайте всё!
 
 * <img src="/images/guides/duel-d6-caravan.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> Используйте UR-караваны и тайные операции.
-* <img src="/images/guides/duel-d6-kill.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Убивайте врагов.** В [гайде по Событию Убийств](kill_event.html) показано, как попасть на сервер противника и кого атаковать.
+* <img src="/images/guides/duel-d6-kill.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Убивайте врагов.** В [гайде по Событию убийств](kill_event.html) показано, как попасть на сервер противника и кого атаковать.
 * <img src="/images/guides/duel-d6-healing.webp" alt="" class="task-item-img" width="38" height="29" loading="lazy"> Тратьте ускорения лечения.
 * <img src="/images/guides/duel-d6-training.webp" alt="" class="task-item-img" width="41" height="34" loading="lazy"> Тратьте ускорения тренировки.
 * <img src="/images/guides/duel-d6-construction.webp" alt="" class="task-item-img" width="50" height="35" loading="lazy"> Тратьте ускорения строительства.
@@ -1050,23 +1050,23 @@ lang: "tr"
 order: 1
 ---
 
-İttifak Düellosu **Pazartesi'den Cumartesi'ye** kadar sürer ve her günün kendine has bir teması vardır. Sadece o günün görevleri puan kazandırır, bu yüzden eşyalarınızı ve hızlandırmalarınızı onları ödüllendiren güne saklayın.
+İttifak Düellosu **pazartesiden cumartesiye** kadar sürer ve her günün kendi teması vardır. Yalnızca o günün görevleri puan kazandırır, bu yüzden eşyalarınızı ve hızlandırmalarınızı onlara puan verilen güne saklayın.
 
 * **1. Gün (Pazartesi):** Kuzgun Geliştirme
 * **2. Gün (Salı):** Bölge Geliştirme
 * **3. Gün (Çarşamba):** Teknoloji Araştırması
 * **4. Gün (Perşembe):** Kahraman Geliştirme
 * **5. Gün (Cuma):** Savaş Hazırlıkları
-* **6. Gün (Cumartesi):** İstilâ Günü
+* **6. Gün (Cumartesi):** İstila Günü
 
 #### Pazar: Hazırlık
 
-* **Sıfırlamadan önce:** Şahin Görevlerinizi tamamlayın ancak **toplamayın**.
-* Birliklerinizi toplamaya gönderin, böylece 1. Gün kaynakları geri getirirler.
-* **Hafta için biriktirin:** hızlandırmalar, asker alımı, Gizli Operasyon ve Kervan biletleri, Kuzgun sandıkları, antitoksinler ve kahraman parçaları.
+* **Sıfırlamadan önce:** Şahin Görevlerinizi tamamlayın ama ödüllerini **toplamayın**.
+* Dizilişlerinizi toplamaya gönderin, böylece kaynakları 1. Gün geri getirirler.
+* **Hafta için biriktirin:** hızlandırmalar, kahraman alımı, Gizli Operasyon ve Kervan biletleri, Kuzgun sandıkları, antitoksinler ve kahraman parçaları.
 
 > #### ⚠️ Şahin Görevi kuralı
-> Şahin Görevleri sadece **1, 3 ve 5. Günlerde** puan kazandırır. Bunları bir önceki gün tamamlayın, ardından ilgili günde toplayın. Bunları asla 2, 4 veya 6. Günlerde toplamayın: bu, İttifak Düellosu'nda en büyük puan kaybı nedenidir.
+> Şahin Görevleri yalnızca **1, 3 ve 5. Günlerde** puan kazandırır. Onları bir önceki gün tamamlayın, ödüllerini o gün toplayın. Ödülleri asla 2, 4 veya 6. Günlerde toplamayın: İttifak Düellosu'ndaki puan kayıplarının en büyük nedeni budur.
 
 === pane--tr--events--duel--02--day1 ===
 ---
@@ -1078,17 +1078,17 @@ order: 2
 ---
 
 <div class="guide-shots">
-<img src="/images/guides/duel-day1.webp" alt="Dalda duran mavi rün işaretli bir kuzgun" class="blueprint-img" width="176" height="182" loading="lazy">
+<img src="/images/guides/duel-day1.webp" alt="Bir dalda duran, rün işaretli mavi bir kuzgun" class="blueprint-img" width="176" height="182" loading="lazy">
 </div>
 
 **Pazartesi: Kuzgun Geliştirme**
 
-* <img src="/images/guides/duel-d1-falcon.webp" alt="" class="task-item-img" width="38" height="38" loading="lazy"> **Şahin Görevlerinizi toplayın** (bir önceki gün tamamladıklarınız).
+* <img src="/images/guides/duel-d1-falcon.webp" alt="" class="task-item-img" width="38" height="38" loading="lazy"> **Şahin Görevlerinizin ödüllerini toplayın** (bir önceki gün tamamladıklarınız).
 * <img src="/images/guides/duel-d1-fruit.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Kuzgun Meyvesi ve Özü tüketin.
 * <img src="/images/guides/duel-d1-stamina.webp" alt="" class="task-item-img" width="41" height="40" loading="lazy"> Dayanıklılık harcayın.
 * Gerekirse Antitoksin kullanın.
 * <img src="/images/guides/duel-d1-heroxp.webp" alt="" class="task-item-img" width="38" height="37" loading="lazy"> Kahraman TP tüketin.
-* <img src="/images/guides/duel-d1-gather.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Kaynak toplayın:** toplayıcılarınızı bir önceki günden gönderin. Odun ve tahıl en çok puanı verir.
+* <img src="/images/guides/duel-d1-gather.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Kaynak toplayın:** toplayıcılarınızı bir önceki gün gönderin. En çok puanı odun ve tahıl verir.
 * <img src="/images/guides/duel-d1-epigraph.webp" alt="" class="task-item-img" width="38" height="40" loading="lazy"> Epigraf Sandıkları açın.
 
 === pane--tr--events--duel--03--day2 ===
@@ -1107,13 +1107,13 @@ order: 3
 **Salı: Bölge Geliştirme**
 
 * <img src="/images/guides/duel-d2-caravan.webp" alt="" class="task-item-img" width="68" height="40" loading="lazy"> UR Kervanları ve UR Gizli Operasyonları kullanın.
-* <img src="/images/guides/duel-d2-survivors.webp" alt="" class="task-item-img" width="84" height="40" loading="lazy"> Kurtulanları askere alın.
+* <img src="/images/guides/duel-d2-survivors.webp" alt="" class="task-item-img" width="84" height="40" loading="lazy"> Hayatta kalanları işe alın.
 * <img src="/images/guides/duel-d2-weaponshards.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> Silah Parçaları tüketin.
 * <img src="/images/guides/duel-d2-construction.webp" alt="" class="task-item-img" width="56" height="31" loading="lazy"> İnşaat Hızlandırmaları kullanın.
 * <img src="/images/guides/duel-d2-buildmight.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Bina Gücünüzü artırın.
 
-> #### ⚠️ Bugün Şahin Görevi yok
-> Bunları bugün tamamlayın, ancak yarın toplayın.
+> #### ⚠️ Bugün Şahin Görevi ödülü toplamayın
+> Görevleri bugün tamamlayın, ödülleri yarın toplayın.
 
 === pane--tr--events--duel--04--day3 ===
 ---
@@ -1130,7 +1130,7 @@ order: 4
 
 **Çarşamba: Teknoloji Araştırması**
 
-* <img src="/images/guides/duel-d3-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Şahin Görevlerinizi toplayın** (bir önceki gün tamamladıklarınız).
+* <img src="/images/guides/duel-d3-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Şahin Görevlerinizin ödüllerini toplayın** (bir önceki gün tamamladıklarınız).
 * <img src="/images/guides/duel-d3-scrolls.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Çalışma Parşömenleri kullanın.
 * <img src="/images/guides/duel-d3-gearchests.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Kuzgun Ekipman Sandıkları açın.
 * <img src="/images/guides/duel-d3-research.webp" alt="" class="task-item-img" width="36" height="40" loading="lazy"> Araştırma Hızlandırmaları kullanın.
@@ -1152,13 +1152,13 @@ order: 5
 **Perşembe: Kahraman Geliştirme**
 
 * <img src="/images/guides/duel-d4-awakening.webp" alt="" class="task-item-img" width="36" height="40" loading="lazy"> Uyanış Parçaları tüketin.
-* <img src="/images/guides/duel-d4-skillbadges.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Beceri Rozetleri tüketin.
+* <img src="/images/guides/duel-d4-skillbadges.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Yetenek Rozetleri tüketin.
 * <img src="/images/guides/duel-d4-heroshards.webp" alt="" class="task-item-img" width="37" height="40" loading="lazy"> Kahraman Parçaları tüketin.
 * <img src="/images/guides/duel-d4-heroxp.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Kahraman TP tüketin.
-* <img src="/images/guides/duel-d4-recruit.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Asker alım biletlerinizle Kahramanlar alın.
+* <img src="/images/guides/duel-d4-recruit.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Alım biletlerinizle kahraman alın.
 
-> #### ⚠️ Bugün Şahin Görevi yok
-> Bunları bugün tamamlayın, ancak yarın toplayın.
+> #### ⚠️ Bugün Şahin Görevi ödülü toplamayın
+> Görevleri bugün tamamlayın, ödülleri yarın toplayın.
 
 === pane--tr--events--duel--06--day5 ===
 ---
@@ -1177,8 +1177,8 @@ order: 6
 
 #### Yüksek öncelik
 
-* <img src="/images/guides/duel-d5-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Şahin Görevlerinizi toplayın** (bir önceki gün tamamladıklarınız).
-* <img src="/images/guides/duel-d5-train.webp" alt="" class="task-item-img" width="28" height="40" loading="lazy"> **Asker eğitin:** asker seviyelerinize uygun şekilde 6 → 7 → 8 → 9 basamaklı bir şekilde terfi ettirin.
+* <img src="/images/guides/duel-d5-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Şahin Görevlerinizin ödüllerini toplayın** (bir önceki gün tamamladıklarınız).
+* <img src="/images/guides/duel-d5-train.webp" alt="" class="task-item-img" width="28" height="40" loading="lazy"> **Asker eğitin:** asker seviyelerinize göre 6 → 7 → 8 → 9 şeklinde kademe kademe terfi ettirin.
 * <img src="/images/guides/duel-d5-trainspeed.webp" alt="" class="task-item-img" width="48" height="40" loading="lazy"> Eğitim Hızlandırmaları tüketin.
 
 #### Düşük öncelik
@@ -1188,7 +1188,7 @@ order: 6
 
 === pane--tr--events--duel--07--day6 ===
 ---
-title: "6. Gün: İstilâ"
+title: "6. Gün: İstila"
 nav_id: "day6"
 parent_guide: "duel"
 lang: "tr"
@@ -1199,17 +1199,17 @@ order: 7
 <img src="/images/guides/duel-day6.webp" alt="Yanan bir savaş alanında kırmızı bir orduya saldıran mavi bir ordu" class="blueprint-img" width="1176" height="164" loading="lazy">
 </div>
 
-**Cumartesi: İstilâ Günü.** Her şeyi yok et!
+**Cumartesi: İstila Günü.** Her şeyi yok edin!
 
 * <img src="/images/guides/duel-d6-caravan.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> UR Kervanları ve Gizli Operasyonlar kullanın.
-* <img src="/images/guides/duel-d6-kill.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Düşmanları öldürün.** [Öldürme Etkinliği rehberi](kill_event.html), rakibinizin sunucusuna nasıl ulaşacağınızı ve kime vuracağınızı gösterir.
+* <img src="/images/guides/duel-d6-kill.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Düşmanları öldürün.** [Öldürme Etkinliği rehberi](kill_event.html), rakibinizin sunucusuna nasıl ulaşacağınızı ve kime saldıracağınızı gösterir.
 * <img src="/images/guides/duel-d6-healing.webp" alt="" class="task-item-img" width="38" height="29" loading="lazy"> İyileştirme Hızlandırmaları tüketin.
 * <img src="/images/guides/duel-d6-training.webp" alt="" class="task-item-img" width="41" height="34" loading="lazy"> Eğitim Hızlandırmaları tüketin.
 * <img src="/images/guides/duel-d6-construction.webp" alt="" class="task-item-img" width="50" height="35" loading="lazy"> İnşaat Hızlandırmaları tüketin.
 * <img src="/images/guides/duel-d6-research.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> Araştırma Hızlandırmaları tüketin.
 
 > #### ⚠️ Asker kaybetmek
-> Asker kaybetmek de size puan kazandırır, ancak birliklerinizi kasten harcamayın: rakibiniz onları öldürdüğü için siz kaybettiklerinizden daha fazla puan alır, yani bu kaybettiğiniz bir takas olur.
+> Asker kaybetmek de puan kazandırır ama birliklerinizi bilerek harcamayın: rakibiniz onları öldürerek sizin kaybederek aldığınızdan daha fazla puan alır, yani bu takasta siz zararlı çıkarsınız.
 
 === guide--uk--events--duel ===
 ---
@@ -1252,7 +1252,7 @@ lang: "uk"
 order: 1
 ---
 
-Дуель Альянсів триває з **понеділка по суботу**, і кожен день має свою тему. Бали нараховуються лише за завдання поточного дня, тому зберігайте предмети та прискорювачі для дня, коли вони приносять винагороду.
+Дуель Альянсів триває з **понеділка по суботу**, і кожен день має свою тему. Очки дають лише завдання поточного дня, тому бережіть предмети та прискорювачі для дня, коли за них нараховують очки.
 
 * **День 1 (понеділок):** Посилення Ворона
 * **День 2 (вівторок):** Посилення території
@@ -1263,12 +1263,12 @@ order: 1
 
 #### Неділя: підготовка
 
-* **Перед скиданням:** виконайте квести Сокола, але **не забирайте** їх.
+* **Перед скиданням:** виконайте квести Сокола, але **не забирайте** нагороди.
 * Відправте загони на збір ресурсів, щоб вони повернулися в День 1.
-* **Зберігайте на тиждень:** прискорювачі, набори найму, квитки на таємні операції та каравани, скрині Ворона, антидоти та уламки героїв.
+* **Зберігайте на тиждень:** прискорювачі, квитки найму, таємних операцій і караванів, скрині Ворона, антитоксини та уламки героїв.
 
 > #### ⚠️ Правило квестів Сокола
-> Квести Сокола враховуються лише в **Дні 1, 3 та 5**. Виконуйте їх за день до цього, а забирайте винагороду в потрібний день. Ніколи не забирайте їх у Дні 2, 4 або 6: це головна причина втрати балів у Дуелі Альянсів.
+> Квести Сокола зараховуються лише в **Дні 1, 3 та 5**. Виконуйте їх напередодні, а нагороди забирайте в потрібний день. Ніколи не забирайте їх у Дні 2, 4 або 6: це головна причина втрати очок у Дуелі Альянсів.
 
 === pane--uk--events--duel--02--day1 ===
 ---
@@ -1280,17 +1280,17 @@ order: 2
 ---
 
 <div class="guide-shots">
-<img src="/images/guides/duel-day1.webp" alt="Синій ворон із руною на гілці" class="blueprint-img" width="176" height="182" loading="lazy">
+<img src="/images/guides/duel-day1.webp" alt="Синій ворон із рунами на гілці" class="blueprint-img" width="176" height="182" loading="lazy">
 </div>
 
 **Понеділок: Посилення Ворона**
 
 * <img src="/images/guides/duel-d1-falcon.webp" alt="" class="task-item-img" width="38" height="38" loading="lazy"> **Заберіть нагороди за квести Сокола** (виконані попереднього дня).
-* <img src="/images/guides/duel-d1-fruit.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Використовуйте фрукти та есенцію Ворона.
+* <img src="/images/guides/duel-d1-fruit.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Використовуйте Плоди та Есенцію Ворона.
 * <img src="/images/guides/duel-d1-stamina.webp" alt="" class="task-item-img" width="41" height="40" loading="lazy"> Витрачайте витривалість.
-* За потреби використовуйте антидоти.
+* За потреби використовуйте антитоксини.
 * <img src="/images/guides/duel-d1-heroxp.webp" alt="" class="task-item-img" width="38" height="37" loading="lazy"> Витрачайте досвід героїв.
-* <img src="/images/guides/duel-d1-gather.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Збір ресурсів:** відправте збирачів за день до цього. Деревина та зерно дають найбільше балів.
+* <img src="/images/guides/duel-d1-gather.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Збирайте ресурси:** відправляйте збирачів напередодні. Деревина та зерно дають найбільше очок.
 * <img src="/images/guides/duel-d1-epigraph.webp" alt="" class="task-item-img" width="38" height="40" loading="lazy"> Відкривайте скрині з епіграфами.
 
 === pane--uk--events--duel--03--day2 ===
@@ -1312,10 +1312,10 @@ order: 3
 * <img src="/images/guides/duel-d2-survivors.webp" alt="" class="task-item-img" width="84" height="40" loading="lazy"> Наймайте вцілілих.
 * <img src="/images/guides/duel-d2-weaponshards.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> Витрачайте уламки зброї.
 * <img src="/images/guides/duel-d2-construction.webp" alt="" class="task-item-img" width="56" height="31" loading="lazy"> Використовуйте прискорювачі будівництва.
-* <img src="/images/guides/duel-d2-buildmight.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Збільшуйте міць будівництва.
+* <img src="/images/guides/duel-d2-buildmight.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Збільшуйте могутність споруд.
 
-> #### ⚠️ У ці дні немає квестів Сокола
-> Виконуйте їх сьогодні, але забирайте нагороди завтра.
+> #### ⚠️ Сьогодні не забирайте нагороди Сокола
+> Виконайте квести сьогодні, а нагороди заберіть завтра.
 
 === pane--uk--events--duel--04--day3 ===
 ---
@@ -1336,7 +1336,7 @@ order: 4
 * <img src="/images/guides/duel-d3-scrolls.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Використовуйте сувої навчання.
 * <img src="/images/guides/duel-d3-gearchests.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Відкривайте скрині спорядження Ворона.
 * <img src="/images/guides/duel-d3-research.webp" alt="" class="task-item-img" width="36" height="40" loading="lazy"> Використовуйте прискорювачі досліджень.
-* <img src="/images/guides/duel-d3-techmight.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Збільшуйте міць технологій.
+* <img src="/images/guides/duel-d3-techmight.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Збільшуйте могутність технологій.
 
 === pane--uk--events--duel--05--day4 ===
 ---
@@ -1359,8 +1359,8 @@ order: 5
 * <img src="/images/guides/duel-d4-heroxp.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Витрачайте досвід героїв.
 * <img src="/images/guides/duel-d4-recruit.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Наймайте героїв за допомогою квитків найму.
 
-> #### ⚠️ У ці дні немає квестів Сокола
-> Виконуйте їх сьогодні, але забирайте нагороди завтра.
+> #### ⚠️ Сьогодні не забирайте нагороди Сокола
+> Виконайте квести сьогодні, а нагороди заберіть завтра.
 
 === pane--uk--events--duel--06--day5 ===
 ---
@@ -1380,7 +1380,7 @@ order: 6
 #### Високий пріоритет
 
 * <img src="/images/guides/duel-d5-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Заберіть нагороди за квести Сокола** (виконані попереднього дня).
-* <img src="/images/guides/duel-d5-train.webp" alt="" class="task-item-img" width="28" height="40" loading="lazy"> **Тренуйте війська:** просувайте їх ланцюжком, 6 → 7 → 8 → 9, відповідно до рівнів ваших військ.
+* <img src="/images/guides/duel-d5-train.webp" alt="" class="task-item-img" width="28" height="40" loading="lazy"> **Тренуйте війська:** підвищуйте їх ланцюжком, 6 → 7 → 8 → 9, відповідно до рівнів ваших військ.
 * <img src="/images/guides/duel-d5-trainspeed.webp" alt="" class="task-item-img" width="48" height="40" loading="lazy"> Використовуйте прискорювачі тренувань.
 
 #### Низький пріоритет
@@ -1401,17 +1401,17 @@ order: 7
 <img src="/images/guides/duel-day6.webp" alt="Синя армія атакує червону на палаючому полі бою" class="blueprint-img" width="1176" height="164" loading="lazy">
 </div>
 
-**Субота: День вторгнення.** Знищуйте всіх!
+**Субота: День вторгнення.** Знищуйте все!
 
 * <img src="/images/guides/duel-d6-caravan.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> Використовуйте UR-каравани та таємні операції.
-* <img src="/images/guides/duel-d6-kill.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Знищуйте ворогів.** [Гайд щодо події знищення](kill_event.html) показує, як дістатися до сервера противника і кого атакувати.
+* <img src="/images/guides/duel-d6-kill.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Знищуйте ворогів.** [Гайд з Події вбивств](kill_event.html) показує, як дістатися до сервера суперника і кого атакувати.
 * <img src="/images/guides/duel-d6-healing.webp" alt="" class="task-item-img" width="38" height="29" loading="lazy"> Використовуйте прискорювачі лікування.
 * <img src="/images/guides/duel-d6-training.webp" alt="" class="task-item-img" width="41" height="34" loading="lazy"> Використовуйте прискорювачі тренувань.
 * <img src="/images/guides/duel-d6-construction.webp" alt="" class="task-item-img" width="50" height="35" loading="lazy"> Використовуйте прискорювачі будівництва.
 * <img src="/images/guides/duel-d6-research.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> Використовуйте прискорювачі досліджень.
 
 > #### ⚠️ Втрата солдатів
-> Втрата солдатів також приносить бали, але не жертвуйте військами навмисно: противник отримує більше балів за їх знищення, ніж ви за саму втрату, тому це невигідний обмін.
+> Втрата солдатів теж приносить очки, але не жертвуйте військами навмисно: суперник отримує за їх знищення більше очок, ніж ви за втрату, тож це невигідний обмін.
 
 === guide--it--events--duel ===
 ---
@@ -1454,7 +1454,7 @@ lang: "it"
 order: 1
 ---
 
-Il Duello tra Alleanze si svolge dal **lunedì al sabato** e ogni giorno ha il suo tema. Solo le attività del giorno assegnato fanno guadagnare punti, quindi conserva i tuoi oggetti e le accelerazioni per il giorno in cui vengono premiati.
+Il Duello tra Alleanze si svolge dal **lunedì al sabato** e ogni giorno ha il suo tema. Solo le attività di quel giorno danno punti, quindi conserva oggetti e acceleratori per il giorno che li premia.
 
 * **Giorno 1 (lunedì):** Potenziamento Corvo
 * **Giorno 2 (martedì):** Potenziamento Territorio
@@ -1465,9 +1465,9 @@ Il Duello tra Alleanze si svolge dal **lunedì al sabato** e ogni giorno ha il s
 
 #### Domenica: preparati
 
-* **Prima del reset:** completa le tue Missioni Falco, ma **non** riscuoterle.
-* Invia le tue formazioni a raccogliere risorse, in modo che rientrino il Giorno 1.
-* **Risparmia per la settimana:** accelerazioni, reclutamento, biglietti per Operazioni Segrete e Carovane, forzieri Corvo, antitossine e frammenti di eroe.
+* **Prima del reset:** completa le tue Missioni Falco, ma **non** riscuotere le ricompense.
+* Invia le tue formazioni a raccogliere, così riporteranno le risorse il Giorno 1.
+* **Risparmia per la settimana:** acceleratori, reclutamento, biglietti per Operazioni Segrete e Carovane, forzieri Corvo, antitossine e frammenti di eroe.
 
 > #### ⚠️ La regola della Missione Falco
 > Le Missioni Falco contano solo nei **Giorni 1, 3 e 5**. Completale il giorno precedente, poi riscuotile nel giorno corretto. Non riscuoterle mai nei Giorni 2, 4 o 6: è la causa principale di perdita di punti nel Duello tra Alleanze.
@@ -1482,18 +1482,18 @@ order: 2
 ---
 
 <div class="guide-shots">
-<img src="/images/guides/duel-day1.webp" alt="Un corvo blu contrassegnato da una runa su un ramo" class="blueprint-img" width="176" height="182" loading="lazy">
+<img src="/images/guides/duel-day1.webp" alt="Un corvo blu segnato da rune su un ramo" class="blueprint-img" width="176" height="182" loading="lazy">
 </div>
 
 **Lunedì: Potenziamento Corvo**
 
 * <img src="/images/guides/duel-d1-falcon.webp" alt="" class="task-item-img" width="38" height="38" loading="lazy"> **Riscuoti le tue Missioni Falco** (completate il giorno precedente).
 * <img src="/images/guides/duel-d1-fruit.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Consuma Frutti ed Essenza del Corvo.
-* <img src="/images/guides/duel-d1-stamina.webp" alt="" class="task-item-img" width="41" height="40" loading="lazy"> Consuma Vigore.
+* <img src="/images/guides/duel-d1-stamina.webp" alt="" class="task-item-img" width="41" height="40" loading="lazy"> Consuma Energia.
 * Usa le antitossine se necessario.
 * <img src="/images/guides/duel-d1-heroxp.webp" alt="" class="task-item-img" width="38" height="37" loading="lazy"> Consuma XP Eroe.
 * <img src="/images/guides/duel-d1-gather.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Raccogli risorse:** invia i tuoi raccoglitori il giorno prima. Legno e grano danno più punti.
-* <img src="/images/guides/duel-d1-epigraph.webp" alt="" class="task-item-img" width="38" height="40" loading="lazy"> Apri i Forzieri Epigrafici.
+* <img src="/images/guides/duel-d1-epigraph.webp" alt="" class="task-item-img" width="38" height="40" loading="lazy"> Apri i Forzieri Epigrafe.
 
 === pane--it--events--duel--03--day2 ===
 ---
@@ -1513,10 +1513,10 @@ order: 3
 * <img src="/images/guides/duel-d2-caravan.webp" alt="" class="task-item-img" width="68" height="40" loading="lazy"> Usa Carovane UR e Operazioni Segrete UR.
 * <img src="/images/guides/duel-d2-survivors.webp" alt="" class="task-item-img" width="84" height="40" loading="lazy"> Recluta Sopravvissuti.
 * <img src="/images/guides/duel-d2-weaponshards.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> Consuma Frammenti di Arma.
-* <img src="/images/guides/duel-d2-construction.webp" alt="" class="task-item-img" width="56" height="31" loading="lazy"> Usa accelerazioni di costruzione.
-* <img src="/images/guides/duel-d2-buildmight.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Aumenta la tua Potenza di Edificio.
+* <img src="/images/guides/duel-d2-construction.webp" alt="" class="task-item-img" width="56" height="31" loading="lazy"> Usa acceleratori di costruzione.
+* <img src="/images/guides/duel-d2-buildmight.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Aumenta la tua Potenza degli edifici.
 
-> #### ⚠️ Nessuna Missione Falco oggi
+> #### ⚠️ Oggi non riscuotere le Missioni Falco
 > Completale oggi, ma riscuotile domani.
 
 === pane--it--events--duel--04--day3 ===
@@ -1537,7 +1537,7 @@ order: 4
 * <img src="/images/guides/duel-d3-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Riscuoti le tue Missioni Falco** (completate il giorno precedente).
 * <img src="/images/guides/duel-d3-scrolls.webp" alt="" class="task-item-img" width="43" height="40" loading="lazy"> Usa Pergamene di Studio.
 * <img src="/images/guides/duel-d3-gearchests.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> Apri i Forzieri Equipaggiamento Corvo.
-* <img src="/images/guides/duel-d3-research.webp" alt="" class="task-item-img" width="36" height="40" loading="lazy"> Usa accelerazioni di ricerca.
+* <img src="/images/guides/duel-d3-research.webp" alt="" class="task-item-img" width="36" height="40" loading="lazy"> Usa acceleratori di ricerca.
 * <img src="/images/guides/duel-d3-techmight.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Aumenta la tua Potenza Tech.
 
 === pane--it--events--duel--05--day4 ===
@@ -1550,7 +1550,7 @@ order: 5
 ---
 
 <div class="guide-shots">
-<img src="/images/guides/duel-day4.webp" alt="Tre eroi: un cavaliere con un grande spadone, un arciere e un mago" class="blueprint-img" width="362" height="256" loading="lazy">
+<img src="/images/guides/duel-day4.webp" alt="Tre eroi: un cavaliere con uno spadone, un arciere e un mago" class="blueprint-img" width="362" height="256" loading="lazy">
 </div>
 
 **Giovedì: Potenziamento Eroi**
@@ -1561,7 +1561,7 @@ order: 5
 * <img src="/images/guides/duel-d4-heroxp.webp" alt="" class="task-item-img" width="44" height="40" loading="lazy"> Consuma XP Eroe.
 * <img src="/images/guides/duel-d4-recruit.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Recluta Eroi con i tuoi biglietti di reclutamento.
 
-> #### ⚠️ Nessuna Missione Falco oggi
+> #### ⚠️ Oggi non riscuotere le Missioni Falco
 > Completale oggi, ma riscuotile domani.
 
 === pane--it--events--duel--06--day5 ===
@@ -1583,12 +1583,12 @@ order: 6
 
 * <img src="/images/guides/duel-d5-falcon.webp" alt="" class="task-item-img" width="40" height="40" loading="lazy"> **Riscuoti le tue Missioni Falco** (completate il giorno precedente).
 * <img src="/images/guides/duel-d5-train.webp" alt="" class="task-item-img" width="28" height="40" loading="lazy"> **Addestra truppe:** promuovile a cascata, 6 → 7 → 8 → 9, in base ai livelli delle tue truppe.
-* <img src="/images/guides/duel-d5-trainspeed.webp" alt="" class="task-item-img" width="48" height="40" loading="lazy"> Consuma accelerazioni di addestramento.
+* <img src="/images/guides/duel-d5-trainspeed.webp" alt="" class="task-item-img" width="48" height="40" loading="lazy"> Consuma acceleratori di addestramento.
 
 #### Bassa priorità
 
-* <img src="/images/guides/duel-d5-researchspeed.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Consuma accelerazioni di ricerca.
-* <img src="/images/guides/duel-d5-constructspeed.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Consuma accelerazioni di costruzione.
+* <img src="/images/guides/duel-d5-researchspeed.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Consuma acceleratori di ricerca.
+* <img src="/images/guides/duel-d5-constructspeed.webp" alt="" class="task-item-img" width="46" height="40" loading="lazy"> Consuma acceleratori di costruzione.
 
 === pane--it--events--duel--07--day6 ===
 ---
@@ -1603,14 +1603,14 @@ order: 7
 <img src="/images/guides/duel-day6.webp" alt="Un esercito blu che carica un esercito rosso attraverso un campo di battaglia in fiamme" class="blueprint-img" width="1176" height="164" loading="lazy">
 </div>
 
-**Sabato: Giorno dell'Invasione.** Uccidi tutti!
+**Sabato: Giorno dell'Invasione.** Uccidi tutto quello che trovi!
 
 * <img src="/images/guides/duel-d6-caravan.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> Usa Carovane UR e Operazioni Segrete.
-* <img src="/images/guides/duel-d6-kill.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Uccidi i nemici.** La [guida all'Evento di Uccisione](kill_event.html) mostra come raggiungere il server del tuo avversario e chi attaccare.
-* <img src="/images/guides/duel-d6-healing.webp" alt="" class="task-item-img" width="38" height="29" loading="lazy"> Consuma accelerazioni di guarigione.
-* <img src="/images/guides/duel-d6-training.webp" alt="" class="task-item-img" width="41" height="34" loading="lazy"> Consuma accelerazioni di addestramento.
-* <img src="/images/guides/duel-d6-construction.webp" alt="" class="task-item-img" width="50" height="35" loading="lazy"> Consuma accelerazioni di costruzione.
-* <img src="/images/guides/duel-d6-research.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> Consuma accelerazioni di ricerca.
+* <img src="/images/guides/duel-d6-kill.webp" alt="" class="task-item-img" width="42" height="40" loading="lazy"> **Uccidi i nemici.** La [guida all'Evento Uccisioni](kill_event.html) mostra come raggiungere il server del tuo avversario e chi attaccare.
+* <img src="/images/guides/duel-d6-healing.webp" alt="" class="task-item-img" width="38" height="29" loading="lazy"> Consuma acceleratori di guarigione.
+* <img src="/images/guides/duel-d6-training.webp" alt="" class="task-item-img" width="41" height="34" loading="lazy"> Consuma acceleratori di addestramento.
+* <img src="/images/guides/duel-d6-construction.webp" alt="" class="task-item-img" width="50" height="35" loading="lazy"> Consuma acceleratori di costruzione.
+* <img src="/images/guides/duel-d6-research.webp" alt="" class="task-item-img" width="56" height="40" loading="lazy"> Consuma acceleratori di ricerca.
 
 > #### ⚠️ Perdere soldati
 > Anche perdere soldati ti fa guadagnare punti, ma non sacrificare truppe di proposito: il tuo avversario ottiene più punti uccidendole di quanti ne ottieni tu perdendole, quindi è uno scambio in cui perdi.
