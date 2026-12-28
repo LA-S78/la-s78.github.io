@@ -214,6 +214,7 @@ import {
   flameList,
   setStarMatch,
   setTrial,
+  shapesToCome,
   shapeList,
   shapeOffer,
 } from './_lantern_flames.js';
@@ -342,7 +343,7 @@ async function view(
     beacon: beaconView(beacon, uid, now),
     // The theme (Classic, Christmas, New Year): by the site's season dates unless a Steward
     // chose one; Stewards get the picker
-    theme: { ...theme, ...(steward ? { canSet: true } : {}) },
+    theme: { ...theme, ...(steward ? { canSet: true, tries: shapesToCome() } : {}) },
     // The profile card (step R3): their name, the title their level earns, and their numbers
     // (and since 2026-12-18 the title they wear, chosen or their level's, named in their
     // language, and every title with what it takes: the shop's Titles)

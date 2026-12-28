@@ -2873,12 +2873,12 @@ function storeBase() {
   return /\.discordsays\.com$/.test(location.hostname) ? '/pictures' : `https://${host}`;
 }
 
-// Fire shapes (as SHAPES, api/_lantern_flames.js): the trader's, one a week (`sold`; owner,
-// 2026-12-28), and any not in the game yet. Stewards may look at every one in the testing box
+// Fire shapes (as SHAPES, api/_lantern_flames.js): the trader's, one a week (owner,
+// 2026-12-28), and any not out yet. Stewards may look at every one in the testing box
 // ("picking any unreleased fire shape with any colours + mixes", 2026-12-27), but stoke for free
-// only in one that isn't sold. `own`: a colour that comes with the shape. Each one's pictures are in the picture
-// store, under lantern/<dir>/<look>/[<theme>/]brazier-<state>.webp, for every colour here,
-// plain, under black, under Starfire and under both. Browsers keep them for a year, so changed
+// only in one the trader hasn't had yet (`theme.tries`, from the server). `own`: a colour that
+// comes with the shape. Each one's pictures are in the picture store, under
+// lantern/<dir>/<look>/[<theme>/]brazier-<state>.webp, for every colour here, plain, under black, under Starfire and under both. Browsers keep them for a year, so changed
 // pictures go in a new folder (storm/v2), before the page asks for them. A new shape: its
 // pictures there, a line here, an option in portal/lantern.html (#ln-shape).
 const FIRE_SHAPES = {
@@ -2887,10 +2887,9 @@ const FIRE_SHAPES = {
     dir: 'storm/v1',
     colours: ['indigo', 'gold', ...COLOUR_IDS],
     own: 'indigo',
-    sold: true,
   },
-  phoenix: { dir: 'phoenix/v1', colours: ['gold', ...COLOUR_IDS], sold: true },
-  frostfire: { dir: 'frostfire/v1', colours: ['gold', ...COLOUR_IDS], sold: true },
+  phoenix: { dir: 'phoenix/v1', colours: ['gold', ...COLOUR_IDS] },
+  frostfire: { dir: 'frostfire/v1', colours: ['gold', ...COLOUR_IDS] },
 };
 /** '<shape>/<look>' ('storm/indigo-black') as its picture's address; '' if there's no such one. */
 function shapeSrc(picked, theme, st) {
@@ -2984,6 +2983,7 @@ function readTrial() {
   $('ln-shape-dark').checked = look.endsWith('-black');
   $('ln-shape-star').checked = /-starfire(-black)?$/.test(look);
   $('ln-shape-live').checked = true;
+  $('ln-shape-live-row').hidden = false; // (the server keeps a trial only while it's allowed)
   $('ln-shape-mix').hidden = false;
   shapeOff();
 }
@@ -3046,10 +3046,10 @@ function pickShape() {
   fillColours();
   const live = $('ln-shape-live');
   const was = live.checked;
-  // (one the trader sells isn't stoked in for free)
-  const sold = !!FIRE_SHAPES[$('ln-shape').value]?.sold;
-  $('ln-shape-live-row').hidden = sold;
-  if (sold) live.checked = false;
+  // (one the trader has had isn't stoked in for free)
+  const free = !!state.data?.theme?.tries?.includes($('ln-shape').value);
+  $('ln-shape-live-row').hidden = !free;
+  if (!free) live.checked = false;
   if (!$('ln-shape').value) live.checked = false; // (back to the real fire: their stokes too)
   drawShape();
   if (was) saveTrial();
