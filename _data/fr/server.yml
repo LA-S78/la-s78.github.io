@@ -515,6 +515,7 @@ bot_lantern:
   album_fire: "🔥 **Jeu du feu**"
   album_achievements: "🏆 **Réalisations**"
   album_achieve_locked: "🔒 Niveau {level}"
+  book_jump: Aller à…
   book_spread: Page {n} sur {total}
   btn_book_prev: Retour
   btn_book_next: Suivant

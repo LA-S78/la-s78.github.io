@@ -2874,6 +2874,8 @@ lantern:
   look_cover_phoenix: Tome Phénix
   look_frame_frostfire: Anneau Frostfire
   look_cover_frostfire: Tome Frostfire
+  look_frame_storm: Anneau Tempête
+  look_cover_storm: Tome Tempête
   look_frame_none: Cadre simple
   look_cover_none: Livre simple
   look_use: L'afficher

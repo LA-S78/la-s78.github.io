@@ -566,9 +566,7 @@
       "level_up": "e54b616b",
       "album_title": "465ed9d3",
       "album_summary": "2757c05b",
-      "album_missing": "5915a9d4",
       "album_empty": "7853a963",
-      "book_heading": "adca58a3",
       "book_subheading": "5021854a",
       "book_guests": "8d08016a",
       "album_guests": "15e4122e",
@@ -592,6 +590,7 @@
       "album_fire": "0835568c",
       "album_achievements": "c9909780",
       "album_achieve_locked": "060fd1bc",
+      "book_jump": "d1e0c2ba",
       "book_spread": "e7a95564",
       "btn_book_prev": "7ceade8f",
       "btn_book_next": "9a8bb238",
@@ -4345,6 +4344,7 @@
   },
   "pending": {
     "de/bot_lantern": [
+      "book_jump",
       "trader_frame",
       "trader_frame_owned",
       "trader_cover",
@@ -4357,7 +4357,6 @@
       "look_cover_storm"
     ],
     "de/lantern": [
-      "look_frame_phoenix",
       "look_cover_phoenix",
       "look_frame_frostfire",
       "look_cover_frostfire",
@@ -4365,6 +4364,7 @@
       "look_cover_storm"
     ],
     "es/bot_lantern": [
+      "book_jump",
       "trader_frame",
       "trader_frame_owned",
       "trader_cover",
@@ -4395,11 +4395,8 @@
       "look_frame_storm",
       "look_cover_storm"
     ],
-    "fr/lantern": [
-      "look_frame_storm",
-      "look_cover_storm"
-    ],
     "it/bot_lantern": [
+      "book_jump",
       "trader_frame",
       "trader_frame_owned",
       "trader_cover",
@@ -4417,6 +4414,7 @@
       "look_cover_storm"
     ],
     "ru/bot_lantern": [
+      "book_jump",
       "trader_frame",
       "trader_frame_owned",
       "trader_cover",
@@ -4440,6 +4438,7 @@
       "look_cover_storm"
     ],
     "tr/bot_lantern": [
+      "book_jump",
       "trader_frame",
       "trader_frame_owned",
       "trader_cover",
@@ -4463,6 +4462,7 @@
       "look_cover_storm"
     ],
     "uk/bot_lantern": [
+      "book_jump",
       "trader_frame",
       "trader_frame_owned",
       "trader_cover",
