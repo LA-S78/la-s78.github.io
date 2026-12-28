@@ -325,7 +325,7 @@ export function wornShape(p) {
     return { id: '', own: '', look: '' };
   const own = String(p?.shapeOwn ?? '') === '0' ? '' : SHAPES[id].own;
   const { colour, star, dark } = wornFlame(p);
-  const look = `${id}/${own || colour || 'gold'}${star ? `-${STAR}` : ''}${dark ? `-${DARK}` : ''}`;
+  const look = `${id}/${mixOf(own || colour, { star, dark })}`;
   return { id, own, look };
 }
 
@@ -401,6 +401,10 @@ export async function setTrial({ uid, value, player, now = Date.now(), env = pro
   await store([['HSET', `${lanternPrefix(env)}p:${uid}`, 'trial', want]], { env });
   return { result: 'ok', trial: want };
 }
+
+/** A shape's look: '<colour>[-starfire][-black]' ('' : gold). Starfire always takes the colour. */
+export const mixOf = (colour, { star = false, dark = false } = {}) =>
+  `${colour || 'gold'}${star ? `-${STAR}` : ''}${dark ? `-${DARK}` : ''}`;
 
 /** How many colours a player has bought (black and Starfire, switches, and the free ones don't count). */
 export const paidColours = (p) => {

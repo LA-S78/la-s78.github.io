@@ -1048,6 +1048,18 @@ After changing any picture in that folder: run `node _scripts/store_flames.mjs -
 fingerprint it prints in `picture_flames` in `_config.yml`. The build stops until they agree. To put
 the pictures back in the site and stop using the store for them, empty `picture_flames`.
 
+**8. The fire shapes' frames and album books**
+
+Each shape's frame and book (2026-12-28) are only in the store: `lantern/looks/<shape>/v1/<look>/`, where
+the look is `<colour>[-starfire][-black]` (`gold` for gold; the storm has `indigo` too). In each folder:
+`frame.webp` (512 px), `book.webp` (1200 x 777, Discord's album), `book-small.webp` (the shop's
+picture), `top`, `mid` and `bot.webp` (the page's book in three, the middle repeating) and the same three
+as `page-….webp` (the one-page book on a phone). For a new shape: put its pictures there first, then add it
+to `LOOKS` in `api/_lantern_looks.js`, `SHAPE_LOOKS` in `js/lantern.js`, `SHAPE_FACES` in
+`api/_lantern_profile.js`, `COVER_PAGES` in `api/_lantern_book.js`, the sizes in
+`_css/portal/77-lantern.css` and its `look_frame_…` and `look_cover_…` names in `tools.yml` and
+`server.yml`. The trader sells them by himself in that shape's weeks. Changed pictures go in `v2`.
+
 ## Test on dev.la-s78.app (test data)
 
 Pushing to the `dev` branch publishes it to **dev.la-s78.app**. It uses its own copy of the
