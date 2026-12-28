@@ -67,6 +67,7 @@ import { DEFAULT_CALENDAR_CONFIG, getCycleState } from './_cycle_clock.js';
 import { roundFor } from './_rotation_schedule.js';
 import { testSteward } from './_test_steward.js';
 import { readFolds, saveFolds } from './_steward_folds.js';
+import { settingsSet } from './_settings_check.js';
 import { SEASONS_FILE, saveNewest, seasonsView } from './_map_seasons.js';
 import {
   currentFixes,
@@ -402,6 +403,9 @@ export async function stewardTools(req, res, { gist, session }) {
       testCopy: isTestDeployment() ? gistJson(gist, TEST_COPY_FILE, null)?.copiedAt || '' : null,
     });
   }
+
+  // Which settings this deployment has: names, never values (api/_settings_check.js)
+  if (what === 'settings') return res.status(200).json({ settings: settingsSet() });
 
   // The cards this Steward folded or opened: ?steward=folds-save&data={"<card>":true|false}
   if (what === 'folds-save') {
