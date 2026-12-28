@@ -754,7 +754,7 @@ bot_lantern:
   flame_black: Nero
   flame_indigo: Indaco
   shape_plain: Fuoco del braciere
-  shape_storm: Burrasca
+  shape_storm: Tempesta
   shape_phoenix: Fenice
   shape_frostfire: Fuoco gelido
   shop_flames_worn_shape: "**A forma di:** {emoji} {name}"
@@ -803,8 +803,8 @@ bot_lantern:
   look_cover_phoenix: Tomo della Fenice
   look_frame_frostfire: Anello del Fuoco gelido
   look_cover_frostfire: Tomo del Fuoco gelido
-  look_frame_storm: Anello della Burrasca
-  look_cover_storm: Tomo della Burrasca
+  look_frame_storm: Anello della Tempesta
+  look_cover_storm: Tomo della Tempesta
   look_frame_none: Cornice semplice
   look_cover_none: Libro semplice
   shop_title_looks: "🖼️ Cornici e copertine"

@@ -749,7 +749,7 @@ bot_lantern:
   flame_copper: Bakır
   flame_ice: Buz
   flame_rainbow: Gökkuşağı
-  flame_starfire: Yıldız ateşi
+  flame_starfire: Yıldız Ateşi
   flame_white: Beyaz
   flame_black: Siyah
   flame_indigo: Çivit Mavisi
@@ -782,22 +782,22 @@ bot_lantern:
   shop_dark_on: "🖤 Körüklemelerin artık renginin üzerinde **Siyah** yanıyor."
   shop_dark_off: "🖤 Körüklemelerin artık Siyah yanmıyor."
   shop_dark_bought: "🖤 **Siyah** senin: körüklemelerin artık renginin üzerinde yanıyor. {coins} 🪙 kaldı."
-  shop_flames_worn_star: "🌌 Yıldız ateşi üzerinde yanıyor, kendi gece gökyüzüyle"
-  shop_flames_worn_star_match: "🌌 Yıldız ateşi üzerinde yanıyor, senin alev renginle"
-  shop_flame_star_line: "{mark} 🌌 Yıldız ateşi · {cost} 🪙 · körüklediğin rengin üzerinde bir gece gökyüzü"
-  shop_flame_star_line_steward: "{mark} 🌌 Yıldız ateşi · {cost} 🪙 · körüklediğin rengin üzerinde bir gece gökyüzü · şimdilik sadece Görevliler için"
-  shop_star_on_opt: Renginin üzerine Yıldız ateşi yak
-  shop_star_off_opt: Yıldız ateşi yakmayı bırak
-  shop_star_buy_opt: Yıldız ateşi al ve renginin üzerine yak
-  shop_star_match_on_opt: 'Yıldız ateşi: alev rengimle uyumlu olsun'
-  shop_star_match_off_opt: 'Yıldız ateşi: kendi gece gökyüzünü korusun'
-  shop_star_on: "🌌 Körüklemelerin artık renginin üzerinde **Yıldız ateşi** yanıyor."
-  shop_star_off: "🌌 Körüklemelerin artık Yıldız ateşi yanmıyor."
-  shop_star_bought: "🌌 **Yıldız ateşi** senin: körüklemelerin artık renginin üzerinde yanıyor. {coins} 🪙 kaldı."
-  shop_star_match_on: "🌌 Yıldız ateşi bir sonraki körüklemeden itibaren alev rengini alacak."
-  shop_star_match_off: "🌌 Yıldız ateşi bir sonraki körüklemeden itibaren kendi gece gökyüzünü koruyacak."
+  shop_flames_worn_star: "🌌 Yıldız Ateşi üzerinde yanıyor, kendi gece gökyüzüyle"
+  shop_flames_worn_star_match: "🌌 Yıldız Ateşi üzerinde yanıyor, senin alev renginle"
+  shop_flame_star_line: "{mark} 🌌 Yıldız Ateşi · {cost} 🪙 · körüklediğin rengin üzerinde bir gece gökyüzü"
+  shop_flame_star_line_steward: "{mark} 🌌 Yıldız Ateşi · {cost} 🪙 · körüklediğin rengin üzerinde bir gece gökyüzü · şimdilik sadece Görevliler için"
+  shop_star_on_opt: Renginin üzerine Yıldız Ateşi yak
+  shop_star_off_opt: Yıldız Ateşi yakmayı bırak
+  shop_star_buy_opt: Yıldız Ateşi al ve renginin üzerine yak
+  shop_star_match_on_opt: 'Yıldız Ateşi: alev rengimle uyumlu olsun'
+  shop_star_match_off_opt: 'Yıldız Ateşi: kendi gece gökyüzünü korusun'
+  shop_star_on: "🌌 Körüklemelerin artık renginin üzerinde **Yıldız Ateşi** yanıyor."
+  shop_star_off: "🌌 Körüklemelerin artık Yıldız Ateşi yanmıyor."
+  shop_star_bought: "🌌 **Yıldız Ateşi** senin: körüklemelerin artık renginin üzerinde yanıyor. {coins} 🪙 kaldı."
+  shop_star_match_on: "🌌 Yıldız Ateşi bir sonraki körüklemeden itibaren alev rengini alacak."
+  shop_star_match_off: "🌌 Yıldız Ateşi bir sonraki körüklemeden itibaren kendi gece gökyüzünü koruyacak."
   shop_flame_bought_now: "{emoji} **{name}** senin: körüklemelerin artık bu renkte yanıyor. {coins} 🪙 kaldı."
-  look_frame_fire: Alev Çemberi
+  look_frame_fire: Ateş Çemberi
   look_cover_fire: Yanan Kitap
   look_frame_phoenix: Anka Kuşu Çemberi
   look_cover_phoenix: Anka Kuşu Kitabı
@@ -805,8 +805,8 @@ bot_lantern:
   look_cover_frostfire: Don Ateşi Kitabı
   look_frame_storm: Fırtına Çemberi
   look_cover_storm: Fırtına Kitabı
-  look_frame_none: Sade çerçeve
-  look_cover_none: Sade kitap
+  look_frame_none: Düz çerçeve
+  look_cover_none: Düz kitap
   shop_title_looks: "🖼️ Çerçeveler ve kapaklar"
   shop_looks_help: Profil kartındaki resminin etrafındaki çerçeve ve albümünün kapağı. Başkaları da görür. Alınanlar kalıcıdır.
   shop_looks_worn: "**Görünen:** {frame} · {cover}"
