@@ -112,43 +112,39 @@ const lookOf = (id, { dark = false, star = false, match = false } = {}) =>
       ? `${id || 'gold'}-black`
       : id || '';
 const brazierSrc = (theme, st, flame = '', shape = '') =>
-  (st !== 'cold' && !storeFailed && shapeSrc(shape, theme, st)) ||
+  (st !== 'cold' && shapeSrc(shape, theme, st)) ||
   `${isFlame(flame) ? `${flamesBase()}/${flame}/` : '/images/lantern/'}${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
 
 // The coloured braziers come from the picture store outside the site (owner, 2026-12-27), in a
-// folder named after the pictures (picture_flames, _config.yml; _scripts/store_flames.mjs). Once
-// the store has failed in this visit, or when there's none, they're asked for at the site's own
-// address: copies when there's no store, else the store again but through the site
-// (_scripts/build.rb), for a network that blocks the store's address. Should that fail too, the
-// gold brazier stands in. Gold and the scenes' light are always the site's.
+// folder named after the pictures (picture_flames, _config.yml; _scripts/store_flames.mjs), and
+// the fire shapes from theirs. A picture that fails, or hasn't begun to arrive in time, is asked
+// for through the site (/lantern-fire/<name>, api/_lantern_store.js), for a network that blocks
+// the store's address; should that fail too, the gold brazier stands in. The real one still
+// takes its place whenever it arrives. With no store, the site's own copies are used. Gold and
+// the scenes' light are always the site's.
 const SITE_FLAMES = '/images/lantern/flames';
 const STORE_SLOW_MS = 8000;
 let storeFailed = false;
 function flamesBase() {
   const folder = $('ln-app').dataset.lnStoreFlames;
-  const base = folder && !storeFailed ? storeBase() : '';
+  const base = folder ? storeBase() : '';
   return base ? `${base}/lantern/flames/${folder}` : SITE_FLAMES;
 }
-/**
- * A stored flame picture's copy on the site, or '' for any other picture. A fire shape
- * has none: the look nearest to it stands in.
- */
+/** A stored picture's address through the site, or '' for any other picture. */
 const siteCopy = (src) => {
-  const [, dir, look, file] =
-    String(src || '').match(/\/lantern\/([a-z]+\/v\d+)\/([a-z-]+)\/(.+)$/) || [];
-  const shape = Object.keys(FIRE_SHAPES).find((s) => FIRE_SHAPES[s].dir === dir);
-  if (shape) {
-    const light = shapeLight(look);
-    return `${light ? `${SITE_FLAMES}/${light}` : '/images/lantern'}/${file}`;
-  }
-  const [, rest] = String(src || '').match(/\/lantern\/flames\/[0-9a-f]{10}\/(.+)$/) || [];
-  return rest ? `${SITE_FLAMES}/${rest}` : '';
+  const [, file] =
+    String(src || '').match(/\/lantern\/((?:flames\/[0-9a-f]{10}|[a-z]+\/v\d+)\/.+)$/) || [];
+  return file ? `/lantern-fire/${file.replaceAll('/', '.')}` : '';
 };
+/** Where to ask for a picture now: through the site once the store has failed in this visit. */
+const reach = (src) => (storeFailed && siteCopy(src)) || src;
 /** The gold brazier for a coloured one at the site's address, or '' for any other picture. */
 const goldFor = (src) => {
-  const [, rest] =
-    String(src || '').match(/^\/images\/lantern\/flames\/[a-z-]+\/(.*brazier-.+)$/) || [];
-  return rest ? `/images/lantern/${rest}` : '';
+  const [, theme = '', file] =
+    String(src || '').match(
+      /^\/(?:lantern-fire\/[a-z]+\.\w+\.|images\/lantern\/flames\/)[a-z-]+[./](?:([a-z]+)[./])?(brazier-[a-z]+\.webp)$/,
+    ) || [];
+  return file ? `/images/lantern/${theme ? `${theme}/` : ''}${file}` : '';
 };
 /** A picture didn't come: the site's address and no more asking the store, then the gold one. */
 function fromSite(img) {
@@ -158,12 +154,36 @@ function fromSite(img) {
   if (src || goldFor(was)) loadLayer(img, src || goldFor(was));
 }
 /** Fetches a brazier's picture; one that hasn't begun to arrive in time gives way to the next. */
-function loadLayer(img, src = (storeFailed && siteCopy(img.dataset.src)) || img.dataset.src) {
+function loadLayer(img, src = reach(img.dataset.src)) {
+  if (!siteCopy(src) && !goldFor(src)) return void (img.src = src);
+  const coming = whenItComes(img, src);
   img.src = src;
-  if (!siteCopy(src) && !goldFor(src)) return;
   setTimeout(() => {
-    if (img.getAttribute('src') === src && !img.naturalWidth) fromSite(img);
+    if (img.getAttribute('src') === src && !coming.naturalWidth) fromSite(img);
   }, STORE_SLOW_MS);
+}
+/**
+ * The same picture, asked for beside the brazier's own (one download): the brazier's still has
+ * the size of the fire before it, so only this one tells whether it has begun to arrive. Should
+ * it come after another has stood in for it, it goes on the brazier if that's still its fire.
+ */
+function whenItComes(img, src) {
+  const want = img.dataset.src;
+  const coming = new Image();
+  coming.referrerPolicy = img.referrerPolicy;
+  coming.onload = () => {
+    if (src === want) storeFailed = false;
+    const now = img.getAttribute('src');
+    if (img.dataset.src === want && now && now !== src && now !== want) img.src = src;
+  };
+  coming.src = src;
+  return coming;
+}
+/** Back on the page or online: the fire on show is asked of the store again if it had failed. */
+function retryStore() {
+  const img = document.querySelector('.ln-layer.is-on');
+  if (storeFailed && !document.hidden && siteCopy(img?.dataset.src))
+    whenItComes(img, img.dataset.src);
 }
 // The embers' colours (bright, middle, dying) for each flame
 const EMBERS = {
@@ -1668,7 +1688,7 @@ function drawTraderShape(x, coins) {
   // (the picture stays as it is between checks, so it isn't started again)
   if (box.dataset.shape !== x.id) {
     box.dataset.shape = x.id;
-    const src = shapeSrc(`${x.id}/${x.own || 'gold'}`, 'classic', 'roaring');
+    const src = reach(shapeSrc(`${x.id}/${x.own || 'gold'}`, 'classic', 'roaring'));
     box.innerHTML = `${src ? `<img src="${src}" alt="" width="330" height="391" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}<div><span class="ln-shape-week">${esc(t('trader_shape'))}</span><strong>${esc(t(`shape_${x.id}`))}</strong><span class="ln-title-how">${esc(t(`shape_${x.id}_about`))}</span><span id="ln-trader-shape-act"></span></div>`;
   }
   $('ln-trader-shape-act').innerHTML = x.owned
@@ -1793,7 +1813,7 @@ function drawFlames() {
     return `<span class="ln-flame-dot${isRainbow(id) ? ' is-rainbow' : ''}" style="--hot:${hot};--warm:${warm};--dim:${dim}"></span>`;
   };
   const shapeLook = (shape, look = '') =>
-    shape && shapeSrc(`${shape}/${look || 'gold'}`, 'classic', 'steady');
+    shape && reach(shapeSrc(`${shape}/${look || 'gold'}`, 'classic', 'steady'));
   $('ln-shapes-part').hidden = shapes.list.length < 2;
   // (drawn again only when something in it changes, so its pictures don't start over)
   const row = shapes.list
@@ -1867,7 +1887,7 @@ function drawFlames() {
   picked.flameLook = id === own && own ? fl.look : look || '';
   // (over a shape Starfire always takes the colour)
   const mix = `${id || 'gold'}${picked.star ? '-starfire' : ''}${picked.dark ? '-black' : ''}`;
-  const pic = shapeLook(picked.shape, mix) || brazierSrc('classic', 'steady', look);
+  const pic = shapeLook(picked.shape, mix) || reach(brazierSrc('classic', 'steady', look));
   const art = `<img class="ln-pick-art" src="${pic}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
   const f = colours.find((x) => x.id === id);
   const acts = [];
@@ -5215,6 +5235,8 @@ function start() {
       catchAt(col);
     }
   });
+  document.addEventListener('visibilitychange', retryStore);
+  window.addEventListener('online', retryStore);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       clearTimeout(state.roundTimer);
