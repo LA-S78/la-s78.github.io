@@ -1,10 +1,10 @@
 rules_page:
   server_rules:
     title: "Serverregeln"
-    text: "Die folgenden Richtlinien sind obligatorisch, um Fairplay und Serverstabilität zu gewährleisten."
+    text: "Die folgenden Richtlinien sind verbindlich, damit es auf dem Server fair und stabil zugeht."
   rotation:
     title: "Kapitol-Rotation"
-    text: "Die NAP-Ränge werden nach Macht bestimmt: Jede NAP-Allianz, Akademien eingeschlossen, wird nach der Summe ihrer Macht an den Allianz-Duell-Tagen 3, 4 und 5 der Königreichskrieg-Woche 1 gereiht. Die vier höchsten erhalten ab dem nächsten Zyklus die Top-4-Plätze. Die neuen Ränge gelten, sobald ein Steward bestätigt."
+    text: "Die NAP-Ränge werden nach Macht bestimmt: Jede NAP-Allianz, Akademien eingeschlossen, wird nach der Summe ihrer Macht an den Allianz-Duell-Tagen 3, 4 und 5 der Königreichskrieg-Woche 1 eingestuft. Die vier stärksten erhalten ab dem nächsten Zyklus die Top-4-Plätze. Die neuen Ränge gelten, sobald ein Steward sie bestätigt."
     note: "*Hinweis: Die Macht wird an jedem der drei Tage automatisch 10 Minuten vor dem Reset (23:50 GT) gemessen.*"
   rewards:
     title: "Kapitol-Belohnungen"
@@ -21,13 +21,15 @@ alliance_page:
     title: "NAP-Gebiet"
   blacklist:
     title: "Blacklist"
-    text: "Die folgenden Spieler sind von NAP-Allianzen verbannt und dürfen angegriffen werden:"
-    text2: "Die folgenden Allianzen dürfen angegriffen werden:"
+    text: "Die folgenden Spieler sind aus NAP-Allianzen verbannt und werden bei Sichtung angegriffen:"
+    text2: "Die folgenden Allianzen werden bei Sichtung angegriffen:"
 guides_page:
+  schedule:
+    time: "Uhrzeit"
   strategy:
     title: "Spielstrategie"
   events:
-    title: "Spielereignisse"
+    title: "Spiel-Events"
   shops:
     title: "Wirtschaft & Shops"
   writers:
@@ -51,7 +53,7 @@ writers_page:
     title: "Markdown-Beispiel"
   submissions:
     title: "Guide-Einreichungen"
-    text: "Guides können als Klartext oder in Markdown geschrieben und an @JJosh im S78 Discord gesendet werden."
+    text: "Guides können als einfacher Text oder in Markdown geschrieben und an @JJosh im S78-Discord gesendet werden."
   splitview:
     title_source: "Markdown-Quelle"
     title_rendered: "Gerendertes Ergebnis"

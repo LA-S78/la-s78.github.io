@@ -1568,6 +1568,22 @@ sheet_list:
   extras_full: Como máximo, {max} columnas más.
   change: Dónde está la lista en tu hoja
   linked: "{tab}, celdas {range}"
+phone_widgets:
+  page_title: Conectar tus Widgets
+  intro: Para la aplicación de Widgets de LA-S78 en teléfonos Android.
+  sign_in_needed: Inicia sesión con Discord para mostrar los eventos de tu alianza en tus widgets.
+  sign_in: Iniciar sesión con Discord
+  connect_as: Iniciado sesión como {name}, [{alliance}].
+  about: La aplicación podrá leer el calendario con los eventos de tu alianza. No puede cambiar nada ni actuar en tu nombre.
+  connect: Conectar este teléfono
+  connected: Listo. Tu teléfono debería volver a la aplicación ahora.
+  open_app: Abrir la aplicación
+  no_alliance: No se encontró ninguna alianza para tu cuenta de Discord, por lo que no hay eventos de alianza que mostrar. La aplicación funciona sin ellos.
+  from_app: Para conectar un teléfono, pulsa Iniciar sesión en la aplicación de Widgets de LA-S78. Te traerá de vuelta aquí.
+  disconnect: Desconectar todos mis teléfonos
+  disconnect_note: Para un teléfono perdido o vendido. En un día, ningún teléfono mostrará los eventos de tu alianza hasta que vuelvas a conectarlo.
+  disconnected: Todos tus teléfonos están desconectados.
+  failed: No ha funcionado. Revisa tu conexión e inténtalo de nuevo.
 user_dashboard:
   text_size: Tamaño del texto
   text_normal: Normal

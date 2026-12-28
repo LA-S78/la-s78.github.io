@@ -66,7 +66,7 @@ order: 3
 layout: guides
 title: "Königreichskrieg"
 subtitle: "Königreichskrieg"
-description: "Ein umfassender Leitfaden zur Punktevergabe und Mechanik der Königreichskriege."
+description: "Ein umfassender Guide zur Punktevergabe und Mechanik des Königreichskriegs."
 active_nav: guides
 guide_id: "kingdom"
 nav_links:
@@ -88,16 +88,16 @@ nav_links:
 
 === pane--de--events--kingdom--01--explanation ===
 ---
-title: "Event-Erklärung"
+title: "Das Event erklärt"
 nav_id: "explanation"
 parent_guide: "kingdom"
 lang: "de"
 order: 1
 ---
 
-Der Königreichskrieg ist ein dreiwöchiges Event zwischen den Servern in einem Cluster. Während dieser Wochen werdet ihr mit einem anderen Server zusammengebracht und tretet um Punkte für die Woche an.
+Der Königreichskrieg ist ein dreiwöchiges Event zwischen den Servern eines Clusters. In diesen Wochen tritt euer Server jeweils gegen einen anderen Server an und kämpft um die Punkte der Woche.
 
-Der Gewinner dieser Woche erhält das Invasionsrecht gegen den Server des Gegners, um zu versuchen, dessen Burg während des Events am Samstag einzunehmen. Der Kampf beginnt um **12:00 Uhr Serverzeit** und dauert an, bis eine Seite 100% Besatzung erreicht.
+Der Sieger der Woche erhält das Recht, beim Event am Samstag auf dem Server des Gegners einzufallen und dessen Burg zu erobern. Der Kampf beginnt um **12:00 Uhr Serverzeit** und dauert, bis eine Seite 100 % Besetzung erreicht.
 
 === pane--de--events--kingdom--02--scoring ===
 ---
@@ -120,16 +120,16 @@ order: 3
 ---
 
 > #### ⚠️ Wichtige Ziele
-> * Es ist entscheidend, dass ihr **alle 10 Chancen**, die ihr jeden Tag gegen den Dämonenkönig habt, nutzt.
-> * **Greift nur Karawanen** von dem Server an, gegen den ihr in der jeweiligen Woche antretet.
-> * Hebt eure Gegenstände für die richtigen Duell-Tage auf, die im Allianz-Duell-Leitfaden aufgeführt sind, und stimmt so viele dieser Tage wie möglich mit euren Überlebenskämpfen ab.
+> * Es ist entscheidend, dass du jeden Tag **alle 10 Versuche** gegen den Dämonenkönig nutzt.
+> * **Greife nur Karawanen** des Servers an, gegen den ihr in dieser Woche antretet.
+> * Hebe deine Gegenstände für die passenden Duell-Tage auf, die im Guide zum Allianz-Duell stehen, und lege sie so oft wie möglich mit deinen Überlebenskämpfen zusammen.
 
 === guide--es--events--kingdom ===
 ---
 layout: guides
 title: "Guerra de Reinos"
 subtitle: "Guerra de Reinos"
-description: "Una guía completa sobre la puntuación y mecánica de las Guerras de Reinos."
+description: "Una guía completa sobre la puntuación y la mecánica de la Guerra de Reinos."
 active_nav: guides
 guide_id: "kingdom"
 nav_links:
@@ -158,9 +158,9 @@ lang: "es"
 order: 1
 ---
 
-La Guerra de Reinos es un evento de tres semanas entre los servidores de un grupo. Durante estas semanas, seréis emparejados contra otro servidor y competiréis por los puntos de la semana.
+La Guerra de Reinos es un evento de tres semanas entre los servidores de un grupo. Cada semana se os empareja contra otro servidor y competís por los puntos de esa semana.
 
-El ganador de esa semana obtendrá derechos de invasión sobre el servidor de su oponente para intentar tomar su castillo durante el evento del sábado. La batalla comienza a las **12:00 PM hora del servidor**, y continúa hasta que uno de los bandos alcanza el 100% de ocupación.
+El ganador de esa semana obtiene el derecho de invadir el servidor rival para intentar tomar su castillo durante el evento del sábado. La batalla comienza a las **12:00 (mediodía), hora del servidor**, y continúa hasta que uno de los bandos alcanza el 100 % de ocupación.
 
 === pane--es--events--kingdom--02--scoring ===
 ---
@@ -183,9 +183,9 @@ order: 3
 ---
 
 > #### ⚠️ Objetivos Importantes
-> * Es fundamental que uses **las 10 oportunidades** que tienes contra el Rey Demonio cada día.
-> * **Solo ataca caravanas** del servidor contra el que compites esa semana específica.
-> * Guarda tus objetos para los días de duelo correctos indicados en la guía del Duelo de Alianzas, y sincroniza la mayor cantidad posible de esos días con tus Batallas de Supervivencia.
+> * Es fundamental que uses cada día **los 10 intentos** que tienes contra el Rey Demonio.
+> * **Ataca solo caravanas** del servidor contra el que competís esa semana.
+> * Guarda tus objetos para los días de duelo indicados en la guía del Duelo de Alianzas y haz coincidir todos los que puedas con tus Batallas de Supervivencia.
 
 === guide--fr--events--kingdom ===
 ---
@@ -221,9 +221,9 @@ lang: "fr"
 order: 1
 ---
 
-La Guerre des Royaumes est un événement de trois semaines entre les serveurs d'un même cluster. Pendant ces semaines, vous serez associés contre un autre serveur et concourrez pour les points de la semaine.
+La Guerre des Royaumes est un événement de trois semaines entre les serveurs d'un même groupe. Chaque semaine, vous affrontez un autre serveur et vous vous disputez les points de la semaine.
 
-Le gagnant de cette semaine obtiendra les droits d'invasion sur le serveur de son adversaire pour tenter de prendre son château lors de l'événement du samedi. Le combat commence à **12h00 (heure du serveur)**, et continue jusqu'à ce que l'un des camps atteigne 100% d'occupation.
+Le gagnant de la semaine obtient le droit d'envahir le serveur adverse pour tenter de prendre son château lors de l'événement du samedi. Le combat commence à **12h00 (heure du serveur)** et continue jusqu'à ce que l'un des camps atteigne 100 % d'occupation.
 
 === pane--fr--events--kingdom--02--scoring ===
 ---
@@ -238,7 +238,7 @@ order: 2
 
 === pane--fr--events--kingdom--03--strategy ===
 ---
-title: "Focus Stratégique"
+title: "Priorités stratégiques"
 nav_id: "objectives"
 parent_guide: "kingdom"
 lang: "fr"
@@ -246,16 +246,16 @@ order: 3
 ---
 
 > #### ⚠️ Objectifs Importants
-> * Il est crucial d'utiliser **vos 10 chances** quotidiennes contre le Roi Démon.
-> * **Ne ciblez que les caravanes** du serveur contre lequel vous vous battez pour cette semaine spécifique.
-> * Gardez vos objets pour les bons jours de duel listés dans le guide du Duel d'Alliance, et synchronisez autant que possible ces jours avec vos Batailles de Survie.
+> * Il est crucial d'utiliser chaque jour **vos 10 tentatives** contre le Roi Démon.
+> * **Ne ciblez que les caravanes** du serveur que vous affrontez cette semaine-là.
+> * Gardez vos objets pour les bons jours de duel, indiqués dans le guide du Duel d'Alliances, et faites-les coïncider autant que possible avec vos Batailles de Survie.
 
 === guide--it--events--kingdom ===
 ---
 layout: guides
-title: "Guerra dei Regni"
-subtitle: "Guerra dei Regni"
-description: "Una guida completa al punteggio e alle meccaniche della Guerra dei Regni."
+title: "Guerra tra Regni"
+subtitle: "Guerra tra Regni"
+description: "Una guida completa al punteggio e alle meccaniche della Guerra tra Regni."
 active_nav: guides
 guide_id: "kingdom"
 nav_links:
@@ -284,9 +284,9 @@ lang: "it"
 order: 1
 ---
 
-La Guerra dei Regni è un evento di tre settimane tra i server di un cluster. Durante queste settimane, verrete abbinati a un altro server e gareggerete per i punti della settimana.
+La Guerra tra Regni è un evento di tre settimane tra i server di un gruppo. In queste settimane verrai abbinato a un altro server e gareggerai per i punti della settimana.
 
-Il vincitore di quella settimana otterrà i diritti di invasione contro il server avversario per tentare di conquistare il suo castello durante l'evento di sabato. La battaglia inizia alle **12:00 (ora del server)** e continua finché una delle due fazioni non raggiunge il 100% di occupazione.
+Chi vince la settimana ottiene il diritto di invadere il server avversario per tentare di conquistarne il castello durante l'evento di sabato. La battaglia inizia alle **12:00 (ora del server)** e continua finché una delle due parti non raggiunge il 100% di occupazione.
 
 === pane--it--events--kingdom--02--scoring ===
 ---
@@ -301,7 +301,7 @@ order: 2
 
 === pane--it--events--kingdom--03--strategy ===
 ---
-title: "Focus Strategico"
+title: "Priorità strategiche"
 nav_id: "objectives"
 parent_guide: "kingdom"
 lang: "it"
@@ -309,9 +309,9 @@ order: 3
 ---
 
 > #### ⚠️ Obiettivi Importanti
-> * È fondamentale utilizzare **tutte e 10 le possibilità** a disposizione contro il Re Demone ogni giorno.
-> * **Attaccate solo le carovane** del server contro cui gareggiate in quella settimana specifica.
-> * Conservate i vostri oggetti per i giorni di duello corretti elencati nella guida del Duello dell'Alleanza e sincronizzate il maggior numero possibile di quei giorni con le vostre Battaglie di Sopravvivenza.
+> * È fondamentale usare ogni giorno **tutti e 10 i tentativi** contro il Re Demone.
+> * **Attacca solo le carovane** del server contro cui gareggiate quella settimana.
+> * Conserva gli oggetti per i giorni giusti del duello, elencati nella guida al Duello tra Alleanze, e fai coincidere il più possibile quei giorni con le tue Battaglie di Sopravvivenza.
 
 === guide--ru--events--kingdom ===
 ---
@@ -347,9 +347,9 @@ lang: "ru"
 order: 1
 ---
 
-Война Королевств — это трехнедельное событие между серверами в кластере. В течение этих недель вы будете в паре с другим сервером и будете соревноваться за очки недели.
+Война Королевств — это трехнедельное событие между серверами одного кластера. Каждую неделю вашему серверу назначают противника, и вы соревнуетесь за очки этой недели.
 
-Победитель этой недели получит право на вторжение на сервер противника, чтобы попытаться захватить его замок во время события в субботу. Бой начинается в **12:00 по времени сервера** и продолжается до тех пор, пока одна из сторон не достигнет 100% оккупации.
+Победитель недели получает право вторгнуться на сервер противника и попытаться захватить его замок во время события в субботу. Бой начинается в **12:00 по времени сервера** и продолжается, пока одна из сторон не достигнет 100% захвата.
 
 === pane--ru--events--kingdom--02--scoring ===
 ---
@@ -364,7 +364,7 @@ order: 2
 
 === pane--ru--events--kingdom--03--strategy ===
 ---
-title: "Стратегический Фокус"
+title: "Стратегические цели"
 nav_id: "objectives"
 parent_guide: "kingdom"
 lang: "ru"
@@ -373,8 +373,8 @@ order: 3
 
 > #### ⚠️ Важные Цели
 > * Крайне важно использовать **все 10 попыток** против Короля Демонов каждый день.
-> * **Атакуйте только караваны** того сервера, против которого вы сражаетесь в данную конкретную неделю.
-> * Сохраните свои предметы для нужных дней дуэлей, указанных в руководстве "Дуэль Альянсов", и постарайтесь максимально совместить эти дни с вашими Битвами за Выживание.
+> * **Атакуйте только караваны** того сервера, против которого вы сражаетесь на этой неделе.
+> * Берегите предметы для нужных дней дуэли, указанных в гайде «Дуэль Альянсов», и по возможности совмещайте эти дни с Битвами за выживание.
 
 === guide--tr--events--kingdom ===
 ---
@@ -410,9 +410,9 @@ lang: "tr"
 order: 1
 ---
 
-Krallık Savaşları, bir kümedeki sunucular arasında geçen üç haftalık bir etkinliktir. Bu haftalar boyunca başka bir sunucuyla eşleştirilecek ve haftanın puanları için rekabet edeceksiniz.
+Krallık Savaşı, aynı kümedeki sunucular arasında üç hafta süren bir etkinliktir. Bu haftalarda başka bir sunucuyla eşleşir ve haftanın puanları için yarışırsınız.
 
-O haftanın kazananı, cumartesi günkü etkinlik sırasında rakiplerinin kalesini ele geçirmeye çalışmak için karşı sunucuya işgal hakları kazanacaktır. Savaş, **sunucu saatiyle 12:00'de** başlar ve iki taraftan biri %100 işgale ulaşana kadar devam eder.
+O haftanın kazananı, cumartesi günkü etkinlikte rakip sunucuyu istila edip kalesini ele geçirmeye çalışma hakkı kazanır. Savaş **sunucu saatiyle 12:00'de** başlar ve taraflardan biri %100 işgale ulaşana kadar sürer.
 
 === pane--tr--events--kingdom--02--scoring ===
 ---
@@ -435,9 +435,9 @@ order: 3
 ---
 
 > #### ⚠️ Önemli Hedefler
-> * Her gün İblis Kral'a karşı sahip olduğunuz **10 şansın tamamını** kullanmanız çok önemlidir.
-> * **Sadece** o hafta için karşı karşıya olduğunuz sunucunun **kervanlarını hedef alın**.
-> * Eşyalarınızı İttifak Düellosu rehberinde listelenen doğru düello günleri için saklayın ve bu günlerin olabildiğince çoğunu Hayatta Kalma Savaşlarınızla eşzamanlı hale getirin.
+> * Her gün İblis Kral'a karşı **10 deneme hakkınızın tamamını** kullanmanız çok önemlidir.
+> * **Yalnızca** o hafta karşılaştığınız sunucunun kervanlarını hedef alın.
+> * Eşyalarınızı İttifak Düellosu rehberinde yazan doğru düello günlerine saklayın ve bu günleri olabildiğince Hayatta Kalma Savaşlarınızla denk getirin.
 
 === guide--uk--events--kingdom ===
 ---
@@ -473,9 +473,9 @@ lang: "uk"
 order: 1
 ---
 
-Війна Королівств — це тритижнева подія між серверами у кластері. Протягом цих тижнів ви будете в парі з іншим сервером і змагатиметеся за очки тижня.
+Війна Королівств — це тритижнева подія між серверами одного кластера. Щотижня вашому серверу призначають суперника, і ви змагаєтеся за очки цього тижня.
 
-Переможець цього тижня отримає право на вторгнення на сервер супротивника, щоб спробувати захопити його замок під час події в суботу. Бій починається о **12:00 за часом сервера** і триває доти, доки одна зі сторін не досягне 100% окупації.
+Переможець тижня отримує право вторгнутися на сервер суперника й спробувати захопити його замок під час події в суботу. Бій починається о **12:00 за часом сервера** і триває, доки одна зі сторін не досягне 100% захоплення.
 
 === pane--uk--events--kingdom--02--scoring ===
 ---
@@ -490,7 +490,7 @@ order: 2
 
 === pane--uk--events--kingdom--03--strategy ===
 ---
-title: "Стратегічний Фокус"
+title: "Стратегічні цілі"
 nav_id: "objectives"
 parent_guide: "kingdom"
 lang: "uk"
@@ -499,5 +499,5 @@ order: 3
 
 > #### ⚠️ Важливі Цілі
 > * Вкрай важливо використовувати **всі 10 спроб** проти Короля Демонів кожного дня.
-> * **Атакуйте лише каравани** того сервера, проти якого ви боретеся в цей конкретний тиждень.
-> * Збережіть свої предмети для потрібних днів дуелей, зазначених у посібнику "Дуель Альянсів", і постарайтеся максимально поєднати ці дні з вашими Битвами за Виживання.
+> * **Атакуйте лише каравани** того сервера, проти якого ви б'єтеся цього тижня.
+> * Бережіть предмети для потрібних днів дуелі, зазначених у гайді «Дуель Альянсів», і за можливості поєднуйте ці дні з Битвами за виживання.

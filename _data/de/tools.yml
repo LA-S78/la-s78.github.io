@@ -1568,6 +1568,22 @@ sheet_list:
   extras_full: Höchstens {max} weitere Spalten.
   change: Wo die Liste in deiner Tabelle steht
   linked: "{tab}, Zellen {range}"
+phone_widgets:
+  page_title: Widgets verbinden
+  intro: Für die LA-S78 Widgets-App auf Android-Handys.
+  sign_in_needed: Melde dich mit Discord an, um die Events deiner Allianz in deinen Widgets anzuzeigen.
+  sign_in: Mit Discord anmelden
+  connect_as: Angemeldet als {name}, [{alliance}].
+  about: Die App kann den Kalender mit den Events deiner Allianz lesen. Sie kann nichts ändern oder in deinem Namen handeln.
+  connect: Dieses Handy verbinden
+  connected: Erledigt. Dein Handy sollte jetzt zur App zurückkehren.
+  open_app: App öffnen
+  no_alliance: Für dein Discord-Konto wurde keine Allianz gefunden, daher gibt es keine Allianz-Events zum Anzeigen. Die App funktioniert auch ohne diese.
+  from_app: Um ein Handy zu verbinden, drücke in der LA-S78 Widgets-App auf Anmelden. Dann landest du wieder hier.
+  disconnect: Alle meine Handys trennen
+  disconnect_note: Für ein verlorenes oder verkauftes Handy. Innerhalb eines Tages zeigt kein Handy deine Allianz-Events mehr an, bis du es erneut verbindest.
+  disconnected: Alle deine Handys wurden getrennt.
+  failed: Das hat nicht funktioniert. Überprüfe deine Verbindung und versuche es erneut.
 user_dashboard:
   text_size: Textgröße
   text_normal: Normal

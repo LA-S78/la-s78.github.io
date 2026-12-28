@@ -1644,6 +1644,23 @@ sheet_list:
   change: "Where the list is in your sheet"
   linked: "{tab}, cells {range}"
 
+phone_widgets:
+  page_title: "Connect Your Widgets"
+  intro: "For the LA-S78 Widgets app on Android phones."
+  sign_in_needed: "Sign in with Discord to show your alliance's own events in your widgets."
+  sign_in: "Sign In With Discord"
+  connect_as: "Signed in as {name}, [{alliance}]."
+  about: "The app will be able to read the calendar with your alliance's events. It can't change anything or act as you."
+  connect: "Connect This Phone"
+  connected: "Done. Your phone should go back to the app now."
+  open_app: "Open the App"
+  no_alliance: "No alliance was found for your Discord account, so there are no alliance events to show. The app works without them."
+  from_app: "To connect a phone, press Sign In in the LA-S78 Widgets app. It brings you back here."
+  disconnect: "Disconnect All My Phones"
+  disconnect_note: "For a lost or sold phone. Within a day, no phone shows your alliance's events until you connect it again."
+  disconnected: "All your phones are disconnected."
+  failed: "That didn't work. Check your connection and try again."
+
 user_dashboard:
   text_size: "Text size"
   text_normal: "Normal"

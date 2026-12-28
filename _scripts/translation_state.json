@@ -3129,6 +3129,23 @@
       "saved": "1f45aee9",
       "save_failed": "066e8f0a"
     },
+    "tools/phone_widgets": {
+      "page_title": "5a828cfb",
+      "intro": "3599443c",
+      "sign_in_needed": "a6713e34",
+      "sign_in": "3c53e104",
+      "connect_as": "c38f16fc",
+      "about": "f1e5e265",
+      "connect": "8661aba0",
+      "connected": "dfd27106",
+      "open_app": "fb1c1f88",
+      "no_alliance": "cf895115",
+      "from_app": "f6d6755f",
+      "disconnect": "b90a1ba7",
+      "disconnect_note": "6385a8db",
+      "disconnected": "82138d88",
+      "failed": "2f2899e1"
+    },
     "tools/proposals": {
       "title": "bbb43ed3",
       "close": "d7cf5045",

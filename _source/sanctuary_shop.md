@@ -121,8 +121,8 @@ Do not forget to claim tips from the chest to the right of the reception desk, a
 === guide--de--shops--sanctuary_shop ===
 ---
 layout: guides
-title: "Zuflucht-Shop"
-subtitle: "Zuflucht-Shop"
+title: "Sanktuarium-Shop"
+subtitle: "Sanktuarium-Shop"
 active_nav: guides
 guide_id: "sanctuary_shop"
 nav_links:
@@ -154,7 +154,7 @@ order: 1
 ---
 <div class="img-grid">
 <div>
-Durch das Bauen kannst du deine Zuflucht aufleveln, wodurch Raum-Upgrades im Inneren freigeschaltet werden. Kupfermünzen werden passiv generiert und sollten alle 8 Stunden eingesammelt werden. Sie können im Zuflucht-Shop ausgegeben werden.
+Durch Bauen kannst du dein Sanktuarium aufleveln und damit Upgrades für die Räume im Inneren freischalten. Kupfermünzen kommen von selbst zusammen und sollten alle 8 Stunden eingesammelt werden. Du kannst sie im Sanktuarium-Shop ausgeben.
 </div>
 <div>
 <img src="/images/guides/sanctuary-shop2.png" alt="Sanktuarium-Kupfermünzen" class="blueprint-img">
@@ -163,7 +163,7 @@ Durch das Bauen kannst du deine Zuflucht aufleveln, wodurch Raum-Upgrades im Inn
 
 === pane--de--shops--sanctuary_shop--02--priority ===
 ---
-title: "Priorität beim Kauf"
+title: "Was du zuerst kaufst"
 nav_id: "priority"
 parent_guide: "sanctuary_shop"
 lang: "de"
@@ -172,22 +172,22 @@ order: 2
 <div class="img-grid">
 <div>
 <div markdown="1">
-Hier sind die berechneten Prioritäten für den Kauf von Gegenständen, um den Shop effizient zu leeren und deinen Fortschritt zu maximieren.
-> #### ⚠️ Strategischer Kauf
-> Konzentriere deine Münzen zuerst auf stark begrenzte Evolutionsmaterialien, bevor du Standard-Rekrutierungstickets kaufst.
+Hier siehst du, in welcher Reihenfolge du die Gegenstände kaufen solltest, um den Shop effizient zu leeren und möglichst schnell voranzukommen.
+> #### ⚠️ Klug einkaufen
+> Gib deine Münzen zuerst für die sehr knappen Evolutionsmaterialien aus und erst danach für normale Rekrutierungstickets.
 </div>
 <table>
   <thead>
     <tr>
       <th>#</th>
       <th>Gegenstand</th>
-      <th>Verwendung</th>
+      <th>Wann nutzen</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>1</td>
-      <td>Raven-Essenz</td>
+      <td>Rabenessenz</td>
       <td>Montag / Tag 1</td>
     </tr>
     <tr>
@@ -202,8 +202,8 @@ Hier sind die berechneten Prioritäten für den Kauf von Gegenständen, um den S
     </tr>
     <tr>
       <td>4</td>
-      <td>Zahnradstein (Gearstone)</td>
-      <td>N/A</td>
+      <td>Ausrüstungsstein (Gearstone)</td>
+      <td>–</td>
     </tr>
     <tr>
       <td>5</td>
@@ -236,7 +236,7 @@ Vergiss nicht, das Trinkgeld aus der Kiste rechts vom Empfangstisch und die Übe
 
 >#### ⚠️ Hinweis
 >
-> Das Umhergehen in der Zuflucht scheint kleine Mengen an Trainingsbeschleunigern, Raven-Früchten und Zahnradsteinen zu gewähren.
+> Wenn du im Sanktuarium umherläufst, bekommst du anscheinend kleine Mengen an Trainingsbeschleunigern, Rabenfrüchten und Ausrüstungssteinen (Gearstone).
 
 === guide--es--shops--sanctuary_shop ===
 ---
@@ -274,7 +274,7 @@ order: 1
 ---
 <div class="img-grid">
 <div>
-A través de la construcción puedes subir de nivel tu Santuario, lo que desbloquea mejoras de habitaciones en su interior. Las monedas de cobre se ganan de forma pasiva y deben recogerse cada 8 horas. Se pueden usar en la Tienda del Santuario.
+Construyendo puedes subir de nivel tu Santuario, lo que desbloquea mejoras de las salas del interior. Las Monedas de Cobre se ganan de forma pasiva y conviene recogerlas cada 8 horas. Se usan en la Tienda del Santuario.
 </div>
 <div>
 <img src="/images/guides/sanctuary-shop2.png" alt="Monedas de Cobre del Santuario" class="blueprint-img">
@@ -283,7 +283,7 @@ A través de la construcción puedes subir de nivel tu Santuario, lo que desbloq
 
 === pane--es--shops--sanctuary_shop--02--priority ===
 ---
-title: "Prioridad de Compra"
+title: "Compras prioritarias"
 nav_id: "priority"
 parent_guide: "sanctuary_shop"
 lang: "es"
@@ -293,21 +293,21 @@ order: 2
 <div>
 <div markdown="1">
 Aquí están las prioridades de compra calculadas para vaciar la tienda de manera eficiente y maximizar tu progresión.
-> #### ⚠️ Compra Estratégica
-> Enfoca tus monedas primero en materiales de evolución altamente escasos antes de adquirir tickets de reclutamiento estándar.
+> #### ⚠️ Compra estratégica
+> Gasta tus monedas primero en los materiales de evolución más escasos y después en los tickets de reclutamiento normales.
 </div>
 <table>
   <thead>
     <tr>
       <th>#</th>
       <th>Artículo</th>
-      <th>Uso</th>
+      <th>Cuándo usarlo</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>1</td>
-      <td>Esencia de Raven</td>
+      <td>Esencia de Cuervo</td>
       <td>Lunes / Día 1</td>
     </tr>
     <tr>
@@ -322,8 +322,8 @@ Aquí están las prioridades de compra calculadas para vaciar la tienda de maner
     </tr>
     <tr>
       <td>4</td>
-      <td>Piedra de engranaje (Gearstone)</td>
-      <td>N/A</td>
+      <td>Piedra de equipo (Gearstone)</td>
+      <td>–</td>
     </tr>
     <tr>
       <td>5</td>
@@ -352,11 +352,11 @@ lang: "es"
 order: 3
 ---
 
-No olvides reclamar las propinas del cofre a la derecha de la mesa de recepción, y a los supervivientes del puesto a la izquierda de la mesa de recepción.
+No olvides recoger las propinas del cofre a la derecha del mostrador de recepción y a los supervivientes del puesto a la izquierda.
 
 >#### ⚠️ Nota
 >
-> Caminar por el santuario parece otorgar pequeñas cantidades de aceleradores de entrenamiento, Fruta de Raven y Piedras de engranaje (Gearstone).
+> Caminar por el Santuario parece dar pequeñas cantidades de aceleradores de entrenamiento, Frutas de Cuervo y Piedras de equipo (Gearstone).
 
 === guide--fr--shops--sanctuary_shop ===
 ---
@@ -394,7 +394,7 @@ order: 1
 ---
 <div class="img-grid">
 <div>
-Grâce à la construction, vous pouvez améliorer votre Sanctuaire, ce qui débloque des améliorations de pièces à l'intérieur. Les pièces de cuivre sont générées passivement et doivent être récupérées toutes les 8 heures. Elles peuvent être utilisées dans la Boutique du Sanctuaire.
+En construisant, vous pouvez améliorer votre Sanctuaire, ce qui débloque l'amélioration des pièces à l'intérieur. Les Pièces de cuivre s'accumulent toutes seules et doivent être récupérées toutes les 8 heures. Elles s'utilisent dans la Boutique du Sanctuaire.
 </div>
 <div>
 <img src="/images/guides/sanctuary-shop2.png" alt="Pièces de cuivre du Sanctuaire" class="blueprint-img">
@@ -403,7 +403,7 @@ Grâce à la construction, vous pouvez améliorer votre Sanctuaire, ce qui débl
 
 === pane--fr--shops--sanctuary_shop--02--priority ===
 ---
-title: "Priorités d'Achat"
+title: "Achats prioritaires"
 nav_id: "priority"
 parent_guide: "sanctuary_shop"
 lang: "fr"
@@ -414,20 +414,20 @@ order: 2
 <div markdown="1">
 Voici les priorités d'achat calculées pour vider efficacement la boutique afin de maximiser votre progression.
 > #### ⚠️ Achat Stratégique
-> Concentrez vos pièces en priorité sur les matériaux d'évolution très limités avant de prendre des tickets de recrutement standard.
+> Dépensez d'abord vos pièces pour les matériaux d'évolution les plus rares, puis pour les tickets de recrutement standard.
 </div>
 <table>
   <thead>
     <tr>
       <th>#</th>
       <th>Objet</th>
-      <th>Utilisation</th>
+      <th>Quand l'utiliser</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>1</td>
-      <td>Essence de Raven</td>
+      <td>Essence de Corbeau</td>
       <td>Lundi / Jour 1</td>
     </tr>
     <tr>
@@ -442,8 +442,8 @@ Voici les priorités d'achat calculées pour vider efficacement la boutique afin
     </tr>
     <tr>
       <td>4</td>
-      <td>Pierre d'engrenage (Gearstone)</td>
-      <td>N/A</td>
+      <td>Pierre d'équipement (Gearstone)</td>
+      <td>–</td>
     </tr>
     <tr>
       <td>5</td>
@@ -472,11 +472,11 @@ lang: "fr"
 order: 3
 ---
 
-N'oubliez pas de récupérer les pourboires dans le coffre à droite du bureau de réception, et les survivants sur le présentoir à gauche du bureau de réception.
+N'oubliez pas de récupérer les pourboires dans le coffre à droite de la réception, et les survivants au stand à gauche de la réception.
 
 >#### ⚠️ Note
 >
-> Se promener dans le sanctuaire semble fournir de petites quantités d'accélérations d'entraînement, de Fruits de Raven et de Pierres d'engrenage (Gearstone).
+> Se promener dans le Sanctuaire semble donner de petites quantités d'accélérateurs d'entraînement, de Fruits de Corbeau et de Pierres d'équipement (Gearstone).
 
 === guide--ru--shops--sanctuary_shop ===
 ---
@@ -523,7 +523,7 @@ order: 1
 
 === pane--ru--shops--sanctuary_shop--02--priority ===
 ---
-title: "Приоритеты Покупок"
+title: "Приоритеты покупок"
 nav_id: "priority"
 parent_guide: "sanctuary_shop"
 lang: "ru"
@@ -532,22 +532,22 @@ order: 2
 <div class="img-grid">
 <div>
 <div markdown="1">
-Ниже приведены рассчитанные приоритеты покупки предметов, позволяющие эффективно опустошать магазин для максимального ускорения вашего прогресса.
+Ниже — рассчитанный порядок покупок, который поможет выкупить все в магазине и развиваться как можно быстрее.
 > #### ⚠️ Стратегическая покупка
-> Тратьте свои монеты в первую очередь на дефицитные материалы для эволюции, прежде чем приобретать стандартные билеты найма.
+> Сначала тратьте монеты на самые дефицитные материалы для эволюции и только потом на обычные билеты найма.
 </div>
 <table>
   <thead>
     <tr>
       <th>#</th>
       <th>Предмет</th>
-      <th>Применение</th>
+      <th>Когда тратить</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>1</td>
-      <td>Эссенция Рейвена</td>
+      <td>Эссенция Ворона</td>
       <td>Понедельник / День 1</td>
     </tr>
     <tr>
@@ -562,8 +562,8 @@ order: 2
     </tr>
     <tr>
       <td>4</td>
-      <td>Шестеренчатый камень (Gearstone)</td>
-      <td>Н/A</td>
+      <td>Камень снаряжения (Gearstone)</td>
+      <td>–</td>
     </tr>
     <tr>
       <td>5</td>
@@ -585,18 +585,18 @@ order: 2
 
 === pane--ru--shops--sanctuary_shop--03--extra ===
 ---
-title: "Дополнительные Бонусы"
+title: "Дополнительные бонусы"
 nav_id: "extra"
 parent_guide: "sanctuary_shop"
 lang: "ru"
 order: 3
 ---
 
-Не забудьте забрать чаевые из сундука справа от стойки регистрации и выживших со стенда слева от стойки регистрации.
+Не забудьте забрать чаевые из сундука справа от стойки регистрации и выживших у стенда слева от нее.
 
 >#### ⚠️ Примечание
 >
-> Прогулки по убежищу, похоже, приносят небольшое количество ускорений тренировки, плодов Рейвена и шестеренчатых камней (Gearstone).
+> Если ходить по Убежищу, можно, похоже, получить немного ускорений тренировки, Плодов Ворона и камней снаряжения (Gearstone).
 
 === guide--tr--shops--sanctuary_shop ===
 ---
@@ -634,16 +634,16 @@ order: 1
 ---
 <div class="img-grid">
 <div>
-İnşaat yaparak Sığınak seviyenizi yükseltebilir ve içerideki oda geliştirmelerinin kilidini açabilirsiniz. Bakır Sikkeler pasif olarak kazanılır ve her 8 saatte bir toplanmalıdır. Sığınak Mağazasında kullanılabilirler.
+İnşaat yaparak Sığınağınızın seviyesini yükseltebilir, böylece içerideki oda yükseltmelerinin kilidini açabilirsiniz. Bakır Sikkeler kendiliğinden birikir ve 8 saatte bir toplanmalıdır. Sığınak Mağazası'nda kullanılabilirler.
 </div>
 <div>
-<img src="/images/guides/sanctuary-shop2.png" alt="Sığınak Bakır Paraları" class="blueprint-img">
+<img src="/images/guides/sanctuary-shop2.png" alt="Sığınak Bakır Sikkeleri" class="blueprint-img">
 </div>
 </div>
 
 === pane--tr--shops--sanctuary_shop--02--priority ===
 ---
-title: "Satın Alma Önceliği"
+title: "Öncelikli Alımlar"
 nav_id: "priority"
 parent_guide: "sanctuary_shop"
 lang: "tr"
@@ -652,22 +652,22 @@ order: 2
 <div class="img-grid">
 <div>
 <div markdown="1">
-Gelişiminizi en üst düzeye çıkarmak amacıyla mağazayı verimli bir şekilde temizlemek için hesaplanan öğe satın alma öncelikleri aşağıdadır.
+Mağazayı verimli şekilde boşaltmak ve en hızlı şekilde ilerlemek için hesaplanmış satın alma öncelikleri aşağıdadır.
 > #### ⚠️ Stratejik Satın Alma
-> Standart arama biletlerini almadan önce sikkelerinizi ilk olarak son derece kısıtlı olan evrim materyallerine odaklayın.
+> Sikkelerinizi önce en kısıtlı evrim malzemelerine, ardından standart alım biletlerine harcayın.
 </div>
 <table>
   <thead>
     <tr>
       <th>#</th>
       <th>Öğe</th>
-      <th>Kullanım</th>
+      <th>Ne zaman</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>1</td>
-      <td>Raven Esansı</td>
+      <td>Kuzgun Özü</td>
       <td>Pazartesi / 1. Gün</td>
     </tr>
     <tr>
@@ -682,12 +682,12 @@ Gelişiminizi en üst düzeye çıkarmak amacıyla mağazayı verimli bir şekil
     </tr>
     <tr>
       <td>4</td>
-      <td>Dişli Taşı (Gearstone)</td>
-      <td>N/A</td>
+      <td>Ekipman Taşı (Gearstone)</td>
+      <td>–</td>
     </tr>
     <tr>
       <td>5</td>
-      <td>Hayatta Kalan Arama Bileti</td>
+      <td>Hayatta Kalan Alım Bileti</td>
       <td>Salı / 2. Gün</td>
     </tr>
     <tr>
@@ -716,7 +716,7 @@ Resepsiyon masasının sağındaki sandıktan bahşişleri ve resepsiyon masası
 
 >#### ⚠️ Not
 >
-> Sığınakta dolaşmak küçük miktarlarda eğitim hızlandırması, Raven Meyvesi ve Dişli Taşı (Gearstone) sağlıyor gibi görünüyor.
+> Sığınakta dolaşmak az miktarda eğitim hızlandırması, Kuzgun Meyvesi ve Ekipman Taşı (Gearstone) veriyor gibi görünüyor.
 
 === guide--uk--shops--sanctuary_shop ===
 ---
@@ -763,7 +763,7 @@ order: 1
 
 === pane--uk--shops--sanctuary_shop--02--priority ===
 ---
-title: "Пріоритет Покупок"
+title: "Пріоритети покупок"
 nav_id: "priority"
 parent_guide: "sanctuary_shop"
 lang: "uk"
@@ -772,22 +772,22 @@ order: 2
 <div class="img-grid">
 <div>
 <div markdown="1">
-Ось розраховані пріоритети купівлі предметів, які допоможуть ефективно очистити магазин для максимального прискорення вашого прогресу.
+Нижче — розрахований порядок покупок, який допоможе викупити все в магазині й розвиватися якнайшвидше.
 > #### ⚠️ Стратегічна Покупка
-> Спрямовуйте свої монети в першу чергу на сильно дефіцитні матеріали для еволюції, перш ніж купувати стандартні квитки найму.
+> Спершу витрачайте монети на найдефіцитніші матеріали для еволюції й лише потім на звичайні квитки найму.
 </div>
 <table>
   <thead>
     <tr>
       <th>#</th>
       <th>Предмет</th>
-      <th>Використання</th>
+      <th>Коли витрачати</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>1</td>
-      <td>Есенція Рейвена</td>
+      <td>Есенція Ворона</td>
       <td>Понеділок / День 1</td>
     </tr>
     <tr>
@@ -803,11 +803,11 @@ order: 2
     <tr>
       <td>4</td>
       <td>Камінь спорядження (Gearstone)</td>
-      <td>Н/A</td>
+      <td>–</td>
     </tr>
     <tr>
       <td>5</td>
-      <td>Квиток найму вижилого</td>
+      <td>Квиток найму вцілілого</td>
       <td>Вівторок / День 2</td>
     </tr>
     <tr>
@@ -825,24 +825,24 @@ order: 2
 
 === pane--uk--shops--sanctuary_shop--03--extra ===
 ---
-title: "Додаткові Бонуси"
+title: "Додаткові бонуси"
 nav_id: "extra"
 parent_guide: "sanctuary_shop"
 lang: "uk"
 order: 3
 ---
 
-Не забудьте забрати чайові зі скрині праворуч від стійки реєстрації та вижилих зі стенду ліворуч від стійки реєстрації.
+Не забудьте забрати чайові зі скрині праворуч від стійки реєстрації та вцілілих біля стенда ліворуч від неї.
 
 >#### ⚠️ Примітка
 >
-> Прогулянки сховищем, схоже, дають невелику кількість прискорювачів тренування, плодів Рейвена та каменів спорядження (Gearstone).
+> Якщо ходити Сховищем, можна, схоже, отримати трохи прискорювачів тренування, Плодів Ворона та каменів спорядження (Gearstone).
 
 === guide--it--shops--sanctuary_shop ===
 ---
 layout: guides
-title: "Negozio del Santuario"
-subtitle: "Negozio del Santuario"
+title: "Negozio Santuario"
+subtitle: "Negozio Santuario"
 active_nav: guides
 guide_id: "sanctuary_shop"
 nav_links:
@@ -874,7 +874,7 @@ order: 1
 ---
 <div class="img-grid">
 <div>
-Attraverso la costruzione puoi far salire di livello il tuo Santuario, sbloccando i potenziamenti delle stanze al suo interno. Le monete di rame si guadagnano passivamente e dovrebbero essere raccolte ogni 8 ore. Possono essere utilizzate nel Negozio del Santuario.
+Costruendo puoi far salire di livello il tuo Santuario, sbloccando i potenziamenti delle stanze interne. Le Monete di Rame si accumulano da sole e vanno raccolte ogni 8 ore. Si usano nel Negozio Santuario.
 </div>
 <div>
 <img src="/images/guides/sanctuary-shop2.png" alt="Monete di Rame del Santuario" class="blueprint-img">
@@ -883,7 +883,7 @@ Attraverso la costruzione puoi far salire di livello il tuo Santuario, sbloccand
 
 === pane--it--shops--sanctuary_shop--02--priority ===
 ---
-title: "Priorità di Acquisto"
+title: "Acquisti prioritari"
 nav_id: "priority"
 parent_guide: "sanctuary_shop"
 lang: "it"
@@ -894,20 +894,20 @@ order: 2
 <div markdown="1">
 Di seguito sono elencate le priorità di acquisto calcolate per svuotare il negozio in modo efficiente e massimizzare la tua progressione.
 > #### ⚠️ Acquisto Strategico
-> Concentra le tue monete prima sui materiali di evoluzione altamente limitati prima di raccogliere i biglietti di reclutamento standard.
+> Spendi le monete prima per i materiali di evoluzione più scarsi e solo dopo per i normali biglietti di reclutamento.
 </div>
 <table>
   <thead>
     <tr>
       <th>#</th>
       <th>Articolo</th>
-      <th>Utilizzo</th>
+      <th>Quando usarlo</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>1</td>
-      <td>Essenza di Raven</td>
+      <td>Essenza del Corvo</td>
       <td>Lunedì / Giorno 1</td>
     </tr>
     <tr>
@@ -922,8 +922,8 @@ Di seguito sono elencate le priorità di acquisto calcolate per svuotare il nego
     </tr>
     <tr>
       <td>4</td>
-      <td>Pietra ingranaggio (Gearstone)</td>
-      <td>N/A</td>
+      <td>Pietra dell'equipaggiamento (Gearstone)</td>
+      <td>–</td>
     </tr>
     <tr>
       <td>5</td>
@@ -952,8 +952,8 @@ lang: "it"
 order: 3
 ---
 
-Non dimenticare di riscuotere le mance dalla cassa a destra del banco della reception e i superstiti dal chiosco a sinistra del banco della reception.
+Non dimenticare di ritirare le mance dal forziere a destra del banco della reception e i superstiti dallo stand a sinistra.
 
 >#### ⚠️ Nota
 >
-> Camminare per il santuario sembra fornire piccole quantità di acceleratori di addestramento, Frutti di Raven e Pietre ingranaggio (Gearstone).
+> Camminare per il Santuario sembra dare piccole quantità di acceleratori di addestramento, Frutti del Corvo e Pietre dell'equipaggiamento (Gearstone).

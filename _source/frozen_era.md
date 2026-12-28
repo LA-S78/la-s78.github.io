@@ -170,7 +170,7 @@ order: 7
 === guide--de--strategy--frozen_era ===
 ---
 layout: guides
-title: "Gefrorene Ära"
+title: "Frost-Ära"
 subtitle: "Überlebens-Guide für Saison 2"
 active_nav: guides
 guide_id: "frozen_era"
@@ -204,12 +204,12 @@ order: 1
 <img src="/images/guides/frozen-era-temperature.webp" alt="Ein Thermometer zwischen Eis und Feuer" class="blueprint-img" width="148" height="194" loading="lazy">
 </div>
 
-Die Temperatur deines Territoriums verändert deine Werte. Halte sie hoch, um Bonuswerte zu erhalten.
+Die Temperatur deines Gebiets verändert deine Werte. Halte sie hoch, um Bonuswerte zu erhalten.
 
-* **−20 °C: Einfrier-Countdown.** Wenn die Temperatur nicht rechtzeitig erhöht wird, friert das Territorium ein: **Erweiterte Umsiedlung** und **Versammlung** sind deaktiviert.
-* **40 °C: Verbrennungs-Countdown.** Das Territorium fängt Feuer und verliert **Haltbarkeit**. Lösche es selbst oder rufe deine Verbündeten zu Hilfe.
-* **Eisbrechen:** Gib **Ausdauer** aus, um eine Truppe auszusenden, die das Eis auf einem gefrorenen Ziel bricht.
-* **Heizen:** Sende einen **Spähtrupp** zum Territorium eines Verbündeten und gib **Holzkohle** aus, um es aufzuwärmen.
+* **−20 °C: Einfrier-Countdown.** Wenn die Temperatur nicht rechtzeitig erhöht wird, friert das Gebiet ein: **Erweiterte Umsiedlung** und **Rally** sind dann deaktiviert.
+* **40 °C: Brand-Countdown.** Das Gebiet fängt Feuer und verliert **Haltbarkeit**. Lösche es selbst oder rufe deine Verbündeten zu Hilfe.
+* **Eisbrechen:** Gib **Ausdauer** aus, um einen Trupp loszuschicken, der das Eis auf einem gefrorenen Ziel bricht.
+* **Heizen:** Sende einen **Spähtrupp** zum Gebiet eines Verbündeten und gib **Holzkohle** aus, um es aufzuwärmen.
 * **Schneestürme** ziehen gelegentlich auf und senken die Temperatur einer ganzen Region.
 
 === pane--de--strategy--frozen_era--02--resources ===
@@ -222,16 +222,16 @@ order: 2
 ---
 
 <div class="guide-shots">
-<img src="/images/guides/frozen-era-resources.webp" alt="Ein roter Feuerkristall über Klumpen aus Holzkohle und Barren aus Eisenerz" class="blueprint-img" width="147" height="202" loading="lazy">
+<img src="/images/guides/frozen-era-resources.webp" alt="Ein roter Feuerkristall über Holzkohlestücken und Barren aus Eisenerz" class="blueprint-img" width="147" height="202" loading="lazy">
 </div>
 
-* **Feuerkristall:** Die seltene Ressource. Er heizt dein Territorium auf, und die endgültigen Ranglisten der Allianzen und Fraktionen werden durch die gehaltenen Feuerkristalle bestimmt. Du erhältst sie von Städten, Festungen, Brennenden Öfen und dem Fraktionskampf.
-* **Holzkohle:** Baut die **Eisenerz-Werkstatt** und steigert den Eisenerzertrag.
-* **Eisenerz:** Baut den **Brennenden Ofen** (Temperatur und RES).
+* **Feuerkristall:** die seltene Ressource. Er heizt dein Gebiet auf, und die Endplatzierungen der Allianzen und Fraktionen hängen davon ab, wie viele Feuerkristalle sie besitzen. Du bekommst sie aus Städten, Festungen, Brennenden Öfen und dem Fraktionskampf.
+* **Holzkohle:** für den Bau der **Eisenminen-Werkstatt** und eine höhere Eisenproduktion.
+* **Eisenerz:** für den Bau des **Brennenden Ofens** (Temperatur und RES).
 * Die Jagd auf **Monster im Schneereich** liefert große Mengen an Ära-Ressourcen.
 
 > #### 💡 Gib sie trotzdem aus
-> Unbenutzte Holzkohle und Eisenerz werden nach Ende der Ära in **EP für Lord-Spezialisierungen** umgewandelt, also ist nichts verschwendet.
+> Ungenutzte Holzkohle und ungenutztes Eisenerz werden am Ende der Ära in **EP für Lord-Spezialisierungen** umgewandelt, es geht also nichts verloren.
 
 === pane--de--strategy--frozen_era--03--buildings ===
 ---
@@ -243,13 +243,13 @@ order: 3
 ---
 
 <div class="guide-shots">
-<img src="/images/guides/frozen-era-furnace.webp" alt="Ein Ofenturm, der im Feuer leuchtet" class="blueprint-img" width="158" height="154" loading="lazy">
+<img src="/images/guides/frozen-era-furnace.webp" alt="Ein Ofenturm, in dem Feuer glüht" class="blueprint-img" width="158" height="154" loading="lazy">
 </div>
 
 * **Brennender Ofen:** Erhöht Temperatur und RES.
-* **Eisenerz-Werkstatt:** Steigert den Eisenerzertrag.
+* **Eisenminen-Werkstatt:** Steigert die Eisenproduktion.
 * **Fraktionssäule:** Ein Bonus für die Helden deiner Fraktion.
-* **Allianzofen:** Heizt die Zonen um ihn herum auf. Überlaste ihn für mehr Hitze gegen zusätzliche Holzkohlekosten.
+* **Allianzofen:** Heizt die Zonen um ihn herum auf. Überlaste ihn für mehr Hitze, das kostet zusätzliche Holzkohle.
 
 **RES** schützt dich vor Seuchenmonstern. Angriffe mit niedriger RES führen zu hohen Verlusten.
 
@@ -270,9 +270,9 @@ order: 4
 </div>
 
 * Wenn die Ära beginnt, siedeln Allianzen gemeinsam um. Die alten Städte werden geräumt und die Hauptquartiere der Allianzen ziehen in die äußeren Zonen um.
-* **Festungen** werden von mutierten Behemoths gehalten. Erobere sie zurück, um die Holzkohleproduktion wiederherzustellen.
+* **Festungen** werden von mutierten Ungetümen gehalten. Besiege sie, um die Holzkohleproduktion wiederherzustellen.
 * **Städte** heizen die Zone um sie herum auf. Erobere sie von Monsterüberfällen zurück.
-* Die **Königsstadt** ist von Eis versiegelt: Erobere zuerst eine **Stufe-6-Stadt**. Der König bleibt eingesperrt, bis das erste **Königsstadt-Gerangel** stattfindet, und er bestimmt die Fraktion des Königreichs.
+* Die **Königsstadt** ist von Eis versiegelt: Erobere zuerst eine **Stufe-6-Stadt**. Bis zum ersten **Königsstadt-Gerangel** steht der König fest, und er bestimmt die Fraktion des Königreichs.
 
 === pane--de--strategy--frozen_era--05--factions ===
 ---
@@ -287,14 +287,14 @@ order: 5
 <img src="/images/guides/frozen-era-factions.webp" alt="Das blaue Banner der Ordnung mit Waagschalen gegenüber dem roten Banner des Nirvana mit einer Flamme" class="blueprint-img" width="178" height="120" loading="lazy">
 </div>
 
-* **Allianz der Ordnung:** Stellt die alte Herrschaft der Königsstadt wieder her.
-* **Allianz des Nirvana:** Brennt die alte Ära nieder und baut eine neue Welt auf.
+* **Allianz der Ordnung:** die alte Herrschaft der Königsstadt wiederherstellen.
+* **Allianz des Nirvana:** die alte Ära niederbrennen und eine neue Welt aufbauen.
 
 #### Fraktionskampf
 
 * Von **Montag bis Samstag** sammeln beide Fraktionen Punkte, und der Gewinner greift an.
 * Die Schlacht findet in der **Königsstadt** der Verteidiger statt, und alle acht Server können teilnehmen.
-* Sie dauert bis zu **4 Stunden** und endet vorzeitig bei **100 % Besatzung**.
+* Sie dauert bis zu **4 Stunden** und endet vorzeitig bei **100 % Besetzung**.
 
 === pane--de--strategy--frozen_era--06--war ===
 ---
@@ -309,7 +309,7 @@ order: 6
 <img src="/images/guides/frozen-era-fire-crystal-war.webp" alt="Zwei gekreuzte Schwerter vor einem Feuerkristall" class="blueprint-img" width="160" height="122" loading="lazy">
 </div>
 
-* **Dienstag und Freitag:** Erkläre einer Allianz mit ähnlichem Feuerkristall-Rang den Krieg. Verteidiger können Verbündete aus derselben Fraktion mit ähnlichem Rang einladen.
+* **Dienstag und Freitag:** Erkläre einer Allianz mit ähnlicher Platzierung in der Feuerkristall-Rangliste den Krieg. Verteidiger können Verbündete derselben Fraktion mit ähnlicher Platzierung einladen.
 * **Mittwoch und Samstag:** Die Schlachten. Die Gewinner plündern Feuerkristalle aus dem Ofen der Verteidiger.
 
 === pane--de--strategy--frozen_era--07--heroes ===
@@ -328,7 +328,7 @@ order: 7
 * **Erwecken:** Arthur, Shadow, Joker
 * **Exklusive Waffe:** Red Lady, Billy, Zoya
 * **Befördern:** Ash
-* **Tritt der Taverne bei:** Zoya, Louis, Ulfrid
+* **Neu in der Taverne:** Zoya, Louis, Ulfrid
 * **Ära-Schadensbonus gegen Monster:** Zoya, Red Lady, Joker, Ash
 * **Ära-Schadensreduzierung gegen Monster:** Arthur, Shadow, Billy
 * **Phantom-Stadt-Skin:** Zusätzliche RES
@@ -374,11 +374,11 @@ order: 1
 
 La temperatura de tu territorio altera tus estadísticas. Mantenla alta para obtener bonificaciones.
 
-* **−20°C: Cuenta regresiva de congelación.** Si la temperatura no aumenta a tiempo, el territorio se congela: **Reubicación avanzada** y **Reunión** quedan deshabilitadas.
-* **40°C: Cuenta regresiva de incendio.** El territorio se incendia y pierde **Durabilidad**. Apágalo tú mismo o pide ayuda a tus aliados.
+* **−20°C: cuenta atrás de congelación.** Si la temperatura no sube a tiempo, el territorio se congela: la **Reubicación avanzada** y el **Rally** quedan desactivados.
+* **40°C: cuenta atrás de incendio.** El territorio se incendia y pierde **Durabilidad**. Apágalo tú mismo o pide ayuda a tus aliados.
 * **Romper el hielo:** gasta **Energía** para enviar un escuadrón a romper el hielo en un objetivo congelado.
 * **Calefacción:** envía un **Escuadrón de exploración** al territorio de un aliado y gasta **Carbón** para calentarlo.
-* **Las tormentas de nieve** ocurren periódicamente y reducen la temperatura de toda una región.
+* Las **tormentas de nieve** azotan de vez en cuando y bajan la temperatura de toda una región.
 
 === pane--es--strategy--frozen_era--02--resources ===
 ---
@@ -393,9 +393,9 @@ order: 2
 <img src="/images/guides/frozen-era-resources.webp" alt="Un Cristal de fuego rojo sobre trozos de Carbón y barras de Mineral de hierro" class="blueprint-img" width="147" height="202" loading="lazy">
 </div>
 
-* **Cristal de fuego:** el más raro. Calienta tu territorio, y las clasificaciones finales de alianza y facción se deciden según los Cristales de fuego obtenidos. Consíguelos en ciudades, fortalezas, Hornos ardientes y el Conflicto de facciones.
-* **Carbón:** construye el **Taller de mina de hierro** y aumenta la producción de hierro.
-* **Mineral de hierro:** construye el **Horno ardiente** (Temperatura y RES).
+* **Cristal de fuego:** el más raro. Calienta tu territorio, y las clasificaciones finales de alianzas y facciones se deciden por los Cristales de fuego que tenga cada una. Consíguelos en ciudades, fortalezas, Hornos ardientes y el Conflicto de facciones.
+* **Carbón:** sirve para construir el **Taller de mina de hierro** y aumenta la producción de hierro.
+* **Mineral de hierro:** sirve para construir el **Horno ardiente** (Temperatura y RES).
 * Cazar **monstruos del Reino de nieve** otorga grandes cantidades de recursos de la era.
 
 > #### 💡 Gástalos de todos modos
@@ -426,7 +426,7 @@ La **RES** te protege de los monstruos de la plaga. Atacar con poca RES signific
 
 === pane--es--strategy--frozen_era--04--realm ===
 ---
-title: "El Reino de nieve"
+title: "El Reino de Nieve"
 nav_id: "realm"
 parent_guide: "frozen_era"
 lang: "es"
@@ -437,10 +437,10 @@ order: 4
 <img src="/images/guides/frozen-era-snow-realm.webp" alt="Una ciudad cubierta de hielo en un acantilado nevado" class="blueprint-img" width="162" height="154" loading="lazy">
 </div>
 
-* Cuando comienza la era, las alianzas se reubican juntas. Las ciudades antiguas se limpian y las bases de las alianzas se mueven a las zonas exteriores.
-* Las **Fortalezas** están en manos de monstruos mutados. Límpialas para restaurar la producción de Carbón.
-* Las **Ciudades** calientan la zona a su alrededor. Recupéralas de las incursiones de monstruos.
-* La **Ciudad real** está sellada por hielo: captura primero una **ciudad de Nivel 6**. El Rey permanece bloqueado hasta la primera **Lucha por la Ciudad real**, y el Rey elige la facción del reino.
+* Cuando comienza la era, las alianzas se reubican juntas. Las ciudades antiguas se vacían y las bases de las alianzas pasan a las zonas exteriores.
+* Las **Fortalezas** están en manos de bestias mutadas. Derrótalas para restaurar la producción de Carbón.
+* Las **Ciudades** calientan la zona a su alrededor. Recupéralas de los monstruos que las asaltan.
+* La **Ciudad real** está sellada por el hielo: captura primero una **ciudad de nivel 6**. El Rey no cambia hasta la primera **Pelea por la Ciudad real**, y es quien elige la facción del reino.
 
 === pane--es--strategy--frozen_era--05--factions ===
 ---
@@ -452,11 +452,11 @@ order: 5
 ---
 
 <div class="guide-shots">
-<img src="/images/guides/frozen-era-factions.webp" alt="El estandarte azul de Orden con balanzas frente al estandarte rojo de Nirvana con una llama" class="blueprint-img" width="178" height="120" loading="lazy">
+<img src="/images/guides/frozen-era-factions.webp" alt="El estandarte azul del Orden con balanzas frente al estandarte rojo de Nirvana con una llama" class="blueprint-img" width="178" height="120" loading="lazy">
 </div>
 
-* **Alianza Orden:** restaura el antiguo gobierno de la Ciudad real.
-* **Alianza Nirvana:** quema la vieja era y construye un nuevo mundo.
+* **Alianza del Orden:** restaurar el antiguo gobierno de la Ciudad real.
+* **Alianza Nirvana:** quemar la vieja era y construir un mundo nuevo.
 
 #### Conflicto de facciones
 
@@ -466,7 +466,7 @@ order: 5
 
 === pane--es--strategy--frozen_era--06--war ===
 ---
-title: "Guerra de Cristales de fuego"
+title: "Guerra de Cristales de Fuego"
 nav_id: "war"
 parent_guide: "frozen_era"
 lang: "es"
@@ -477,7 +477,7 @@ order: 6
 <img src="/images/guides/frozen-era-fire-crystal-war.webp" alt="Dos espadas cruzadas frente a un Cristal de fuego" class="blueprint-img" width="160" height="122" loading="lazy">
 </div>
 
-* **Martes y viernes:** declara la guerra a una alianza con clasificaciones de Cristales de fuego similares. Los defensores pueden invitar a aliados de la misma facción con clasificaciones similares.
+* **Martes y viernes:** declara la guerra a una alianza con un puesto similar en la clasificación de Cristales de fuego. Los defensores pueden invitar a aliados de la misma facción con un puesto similar.
 * **Miércoles y sábado:** las batallas. Los ganadores saquean Cristales de fuego del horno del defensor.
 
 === pane--es--strategy--frozen_era--07--heroes ===
@@ -499,14 +499,14 @@ order: 7
 * **Se unen a la Taberna:** Zoya, Louis, Ulfrid
 * **Bonificación de daño de era contra monstruos:** Zoya, Red Lady, Joker, Ash
 * **Reducción de daño de era contra monstruos:** Arthur, Shadow, Billy
-* **Skin de ciudad fantasma:** RES adicional
+* **Skin de ciudad Fantasma:** RES adicional
 
-> #### 🔥 Mantén el fuego. Mantén la línea.
+> #### 🔥 Mantén vivo el fuego. Defiende la posición.
 
 === guide--fr--strategy--frozen_era ===
 ---
 layout: guides
-title: "Ère Glaciale"
+title: "Ère Glaciaire"
 subtitle: "Guide de survie de la saison 2"
 active_nav: guides
 guide_id: "frozen_era"
@@ -542,8 +542,8 @@ order: 1
 
 La température de votre territoire modifie vos statistiques. Maintenez-la élevée pour obtenir des bonus de statistiques.
 
-* **−20°C : Décompte de gel.** Si la température n'est pas augmentée à temps, le territoire gèle : le **Téléport avancé** et le **Ralliement** sont désactivés.
-* **40°C : Décompte de brûlure.** Le territoire prend feu et perd de la **Durabilité**. Éteignez-le vous-même ou appelez vos alliés.
+* **−20°C : compte à rebours du gel.** Si la température n'est pas augmentée à temps, le territoire gèle : le **Téléport avancé** et le **Ralliement** sont désactivés.
+* **40°C : compte à rebours de l'incendie.** Le territoire prend feu et perd de la **Durabilité**. Éteignez-le vous-même ou appelez vos alliés.
 * **Brise-glace :** dépensez de l'**Endurance** pour envoyer une escouade briser la glace sur une cible gelée.
 * **Chauffage :** envoyez une **Escouade d'éclaireurs** sur le territoire d'un allié et dépensez du **Charbon** pour le réchauffer.
 * Les **Blizzards** frappent de temps en temps et font baisser la température d'une région entière.
@@ -562,8 +562,8 @@ order: 2
 </div>
 
 * **Cristal de feu :** le plus rare. Il chauffe votre territoire, et les classements finaux des alliances et factions sont déterminés par les Cristaux de feu possédés. Obtenez-les dans les villes, les bastions, les Fourneaux ardents et lors du Clash des factions.
-* **Charbon :** construit l'**Atelier de mine de fer** et augmente la production de fer.
-* **Minerai de fer :** construit le **Fourneau ardent** (Température et RÉS).
+* **Charbon :** sert à construire l'**Atelier de mine de fer** et augmente la production de fer.
+* **Minerai de fer :** sert à construire le **Fourneau ardent** (Température et RÉS).
 * La chasse aux **monstres du Royaume des neiges** permet d'obtenir de grandes quantités de ressources d'ère.
 
 > #### 💡 Dépensez-les de toute façon
@@ -605,10 +605,10 @@ order: 4
 <img src="/images/guides/frozen-era-snow-realm.webp" alt="Une ville couverte de glace sur une falaise enneigée" class="blueprint-img" width="162" height="154" loading="lazy">
 </div>
 
-* Au début de l'ère, les alliances se déplacent ensemble. Les anciennes villes sont libérées et les bases des alliances se déplacent vers les zones extérieures.
-* Les **Bastions** sont tenus par des monstres mutés. Nettoyez-les pour restaurer la production de Charbon.
-* Les **Villes** chauffent la zone autour d'elles. Reprenez-les lors des raids de monstres.
-* La **Cité royale** est scellée par la glace : capturez d'abord une **ville niv. 6**. Le Roi est enfermé jusqu'à la première **Mêlée de la Cité royale**, et le Roi choisit la faction du royaume.
+* Au début de l'ère, les alliances se déplacent ensemble. Les anciennes villes sont vidées et les bases des alliances passent dans les zones extérieures.
+* Les **Bastions** sont tenus par des monstres mutants. Éliminez-les pour rétablir la production de Charbon.
+* Les **Villes** chauffent la zone autour d'elles. Reprenez-les aux monstres qui les attaquent.
+* La **Cité royale** est scellée par la glace : capturez d'abord une **ville niv. 6**. Le Roi reste en place jusqu'à la première **Mêlée de la Cité royale**, et c'est lui qui choisit la faction du royaume.
 
 === pane--fr--strategy--frozen_era--05--factions ===
 ---
@@ -623,8 +623,8 @@ order: 5
 <img src="/images/guides/frozen-era-factions.webp" alt="La bannière bleue de l'Ordre avec des balances contre la bannière rouge du Nirvana avec une flamme" class="blueprint-img" width="178" height="120" loading="lazy">
 </div>
 
-* **Alliance de l'Ordre :** rétablissez l'ancien règne de la Cité royale.
-* **Alliance du Nirvana :** brûlez l'ancienne ère et construisez un nouveau monde.
+* **Alliance de l'Ordre :** rétablir l'ancien règne de la Cité royale.
+* **Alliance du Nirvana :** brûler l'ancienne ère et bâtir un nouveau monde.
 
 #### Clash des factions
 
@@ -664,18 +664,18 @@ order: 7
 * **Éveil :** Arthur, Shadow, Joker
 * **Arme exclusive :** Red Lady, Billy, Zoya
 * **Promotion :** Ash
-* **Rejoint la taverne :** Zoya, Louis, Ulfrid
+* **Rejoignent la taverne :** Zoya, Louis, Ulfrid
 * **Buff de dégâts d'ère contre les monstres :** Zoya, Red Lady, Joker, Ash
 * **Réduction de dégâts d'ère contre les monstres :** Arthur, Shadow, Billy
 * **Apparence de ville Fantôme :** RÉS supplémentaire
 
-> #### 🔥 Gardez le feu. Tenez la ligne.
+> #### 🔥 Entretenez le feu. Tenez la ligne.
 
 === guide--ru--strategy--frozen_era ===
 ---
 layout: guides
-title: "Ледниковая эра"
-subtitle: "Руководство по выживанию в сезоне 2"
+title: "Ледяная эра"
+subtitle: "Гайд по выживанию во 2-м сезоне"
 active_nav: guides
 guide_id: "frozen_era"
 nav_links:
@@ -708,13 +708,13 @@ order: 1
 <img src="/images/guides/frozen-era-temperature.webp" alt="Термометр между льдом и пламенем" class="blueprint-img" width="148" height="194" loading="lazy">
 </div>
 
-Температура вашей территории влияет на ваши характеристики. Поддерживайте её на высоком уровне для получения бонусов.
+Температура вашей территории влияет на ваши характеристики. Поддерживайте ее на высоком уровне, чтобы получать бонусы.
 
-* **−20°C: Обратный отсчет до замерзания.** Если не успеть повысить температуру, территория замерзнет: **Продвинутая телепортация** и **Сборы** будут отключены.
+* **−20°C: обратный отсчет до замерзания.** Если вовремя не повысить температуру, территория замерзнет: **Продвинутая телепортация** и **Ралли** будут отключены.
 * **40°C: Обратный отсчет до возгорания.** Территория загорится и начнет терять **Прочность**. Потушите огонь самостоятельно или попросите союзников помочь.
 * **Раскалывание льда:** тратьте **Выносливость**, чтобы отправить отряд для раскалывания льда на замороженной цели.
-* **Обогрев:** отправьте **Разведывательный отряд** на территорию союзника и потратьте **Древесный уголь**, чтобы согреть их.
-* **Метели** периодически обрушиваются на регион, понижая температуру по всей области.
+* **Обогрев:** отправьте **Разведывательный отряд** на территорию союзника и потратьте **Древесный уголь**, чтобы согреть ее.
+* **Метели** налетают время от времени и понижают температуру целого региона.
 
 === pane--ru--strategy--frozen_era--02--resources ===
 ---
@@ -730,11 +730,11 @@ order: 2
 </div>
 
 * **Огненный кристалл:** редкий ресурс. Он нагревает вашу территорию, а итоговые рейтинги альянсов и фракций зависят от количества накопленных Огненных кристаллов. Получайте их в городах, крепостях, Пылающих печах и в Битве фракций.
-* **Древесный уголь:** используется для постройки **Мастерской железной руды** и увеличивает добычу железа.
+* **Древесный уголь:** используется для постройки **Мастерской железного рудника** и увеличивает добычу железа.
 * **Железная руда:** используется для постройки **Пылающей печи** (Температура и СОП).
 * Охота на **монстров Снежного царства** дает большое количество ресурсов эры.
 
-> #### 💡 Тратьте без сомнений
+> #### 💡 Тратьте их в любом случае
 > Неиспользованные Древесный уголь и Железная руда превращаются в **Опыт специальности Лорда** по окончании эры, так что ничего не пропадет зря.
 
 === pane--ru--strategy--frozen_era--03--buildings ===
@@ -751,9 +751,9 @@ order: 3
 </div>
 
 * **Пылающая печь:** повышает Температуру и СОП.
-* **Мастерская железной руды:** увеличивает добычу железа.
+* **Мастерская железного рудника:** увеличивает добычу железа.
 * **Столп фракции:** дает бонус героям вашей фракции.
-* **Печь альянса:** обогревает зоны вокруг себя. Перегрузите её для усиления обогрева за дополнительную стоимость Древесного угля.
+* **Печь альянса:** обогревает зоны вокруг себя. Перегрузите ее, чтобы получить больше тепла за дополнительный Древесный уголь.
 
 **СОП** защищает вас от чумных монстров. Атака с низким уровнем СОП приведет к тяжелым потерям.
 
@@ -774,9 +774,9 @@ order: 4
 </div>
 
 * В начале эры альянсы перемещаются вместе. Старые города очищаются, а основные базы альянсов переносятся во внешние зоны.
-* **Крепости** удерживаются мутировавшими бегемотами. Очистите их, чтобы восстановить производство Древесного угля.
-* **Города** обогревают зону вокруг себя. Отбейте их у рейдеров-монстров.
-* **Королевский город** скован льдом: сначала захватите **город 6-го ур.** Король заперт до начала первой **Схватки за Королевский город**, именно он выбирает фракцию королевства.
+* **Крепости** удерживают мутировавшие чудовища. Победите их, чтобы восстановить производство Древесного угля.
+* **Города** обогревают зону вокруг себя. Отбейте их у напавших монстров.
+* **Королевский город** скован льдом: сначала захватите **город 6-го ур.** Король не меняется до первой **Схватки за Королевский город**, и именно он выбирает фракцию королевства.
 
 === pane--ru--strategy--frozen_era--05--factions ===
 ---
@@ -791,18 +791,18 @@ order: 5
 <img src="/images/guides/frozen-era-factions.webp" alt="Синее знамя Порядка с весами против красного знамени Нирваны с пламенем" class="blueprint-img" width="178" height="120" loading="lazy">
 </div>
 
-* **Альянс Порядка:** восстановить старые законы Королевского города.
+* **Альянс Порядка:** восстановить прежнюю власть Королевского города.
 * **Альянс Нирваны:** сжечь старую эру и построить новый мир.
 
 #### Битва фракций
 
-* С **понедельника по субботу** обе фракции зарабатывают очки, а победитель переходит в наступление.
+* С **понедельника по субботу** обе фракции зарабатывают очки, а победитель атакует.
 * Битва проходит в **Королевском городе** защитников, участвовать могут все восемь серверов.
-* Она длится до **4 часов** и завершается досрочно при **100% оккупации**.
+* Она длится до **4 часов** и завершается досрочно при **100% захвате**.
 
 === pane--ru--strategy--frozen_era--06--war ===
 ---
-title: "Война Огненных кристаллов"
+title: "Война огненных кристаллов"
 nav_id: "war"
 parent_guide: "frozen_era"
 lang: "ru"
@@ -813,8 +813,8 @@ order: 6
 <img src="/images/guides/frozen-era-fire-crystal-war.webp" alt="Два скрещенных меча перед Огненным кристаллом" class="blueprint-img" width="160" height="122" loading="lazy">
 </div>
 
-* **Вторник и пятница:** объявляйте войну альянсу с похожим рейтингом Огненных кристаллов. Защитники могут пригласить союзников из той же фракции с похожим рейтингом.
-* **Среда и суббота:** дни битв. Победители грабят Огненные кристаллы из печи защитников.
+* **Вторник и пятница:** объявляйте войну альянсу с близким местом в рейтинге Огненных кристаллов. Защитники могут пригласить союзников из той же фракции с близким местом.
+* **Среда и суббота:** битвы. Победители забирают Огненные кристаллы из печи защитников.
 
 === pane--ru--strategy--frozen_era--07--heroes ===
 ---
@@ -832,10 +832,10 @@ order: 7
 * **Пробуждение:** Артур, Тень, Джокер
 * **Эксклюзивное оружие:** Красная леди, Билли, Зоя
 * **Повышение ранга:** Эш
-* **Добавлены в таверну:** Зоя, Луис, Ульфрид
+* **Появляются в таверне:** Зоя, Луис, Ульфрид
 * **Бонус урона эры против монстров:** Зоя, Красная леди, Джокер, Эш
 * **Снижение урона эры от монстров:** Артур, Тень, Билли
-* **Скин города «Призрак»:** дополнительное СОП
+* **Скин города «Призрак»:** дополнительная СОП
 
 > #### 🔥 Поддерживайте огонь. Удерживайте позиции.
 
@@ -876,13 +876,13 @@ order: 1
 <img src="/images/guides/frozen-era-temperature.webp" alt="Buz ve ateş arasında bir termometre" class="blueprint-img" width="148" height="194" loading="lazy">
 </div>
 
-Bölgenizin sıcaklığı istatistiklerinizi değiştirir. Bonus istatistikler için sıcak tutun.
+Bölgenizin sıcaklığı istatistiklerinizi değiştirir. Bonus istatistikler için sıcaklığı yüksek tutun.
 
-* **−20°C: Donma geri sayımı.** Sıcaklık zamanında yükseltilmezse, bölge donar: **Gelişmiş Işınlanma** ve **Toplanma** devre dışı kalır.
+* **−20°C: Donma geri sayımı.** Sıcaklık zamanında yükseltilmezse bölge donar: **Gelişmiş Işınlanma** ve **Ralli** devre dışı kalır.
 * **40°C: Yanma geri sayımı.** Bölge alev alır ve **Dayanıklılık** kaybeder. Kendiniz söndürün veya müttefiklerinizi çağırın.
 * **Buz Kırma:** Donmuş bir hedefteki buzu kırmak için bir birlik göndermek üzere **Dayanıklılık** harcayın.
 * **Isıtma:** Bir müttefikin bölgesine **Keşif Birliği** gönderin ve onları ısıtmak için **Kömür** harcayın.
-* **Kar Fırtınaları** zaman zaman vurur ve tüm bölgenin sıcaklığını düşürür.
+* **Kar Fırtınaları** zaman zaman vurur ve bütün bir bölgenin sıcaklığını düşürür.
 
 === pane--tr--strategy--frozen_era--02--resources ===
 ---
@@ -898,9 +898,9 @@ order: 2
 </div>
 
 * **Ateş Kristali:** Nadir olanıdır. Bölgenizi ısıtır; nihai ittifak ve fraksiyon sıralamaları, sahip olunan Ateş Kristalleri ile belirlenir. Bunları şehirlerden, kalelerden, Alevli Ocaklardan ve Fraksiyon Çatışmasından elde edin.
-* **Kömür:** **Demir Madeni Atölyesi** inşa eder ve Demir üretimini artırır.
-* **Demir Cevheri:** **Alevli Ocak** (Sıcaklık ve DİRENÇ) inşa eder.
-* **Kar Diyarı canavarlarını** avlamak, büyük miktarlarda çağ kaynağı düşürür.
+* **Kömür:** **Demir Madeni Atölyesi** inşa etmek için kullanılır ve Demir üretimini artırır.
+* **Demir Cevheri:** **Alevli Ocak** (Sıcaklık ve DİRENÇ) inşa etmek için kullanılır.
+* **Kar Diyarı canavarlarını** avlamak bol miktarda çağ kaynağı kazandırır.
 
 > #### 💡 Yine de harcayın
 > Kullanılmayan Kömür ve Demir Cevheri, çağ sona erdiğinde **Lord Uzmanlık EXP**'sine dönüşür, bu yüzden hiçbir şey boşa gitmez.
@@ -921,7 +921,7 @@ order: 3
 * **Alevli Ocak:** Sıcaklığı ve DİRENÇ'i yükseltir.
 * **Demir Madeni Atölyesi:** Demir üretimini artırır.
 * **Fraksiyon Sütunu:** Fraksiyonunuzun kahramanları için bir bonus.
-* **İttifak Ocağı:** Etrafındaki bölgeleri ısıtır. Ekstra Kömür maliyetiyle daha fazla ısı için aşırı yükleyin.
+* **İttifak Ocağı:** Etrafındaki bölgeleri ısıtır. Daha fazla ısı için aşırı yükleyin, bu ekstra Kömür harcar.
 
 **DİRENÇ**, sizi veba canavarlarından korur. Düşük DİRENÇ ile saldırmak ağır kayıplar demektir.
 
@@ -942,9 +942,9 @@ order: 4
 </div>
 
 * Çağ başladığında, ittifaklar birlikte yer değiştirir. Eski şehirler temizlenir ve ittifak merkezleri dış bölgelere taşınır.
-* **Kaleler**, mutasyona uğramış devler tarafından tutulur. Kömür üretimini geri kazanmak için onları temizleyin.
-* **Şehirler**, çevrelerindeki bölgeyi ısıtır. Canavar baskınlarından onları geri alın.
-* **Kraliyet Şehri** buzla mühürlenmiştir: önce **6. Seviye bir şehir** ele geçirin. Kral, ilk **Kraliyet Şehri Mücadelesi**'ne kadar kilitlidir ve krallığın fraksiyonunu Kral seçer.
+* **Kaleler** mutasyona uğramış devlerin elindedir. Kömür üretimini geri kazanmak için onları yenin.
+* **Şehirler**, çevrelerindeki bölgeyi ısıtır. Onları baskın yapan canavarlardan geri alın.
+* **Kraliyet Şehri** buzla mühürlenmiştir: önce **6. seviye bir şehir** ele geçirin. İlk **Kraliyet Şehri Mücadelesi**'ne kadar Kral değişmez ve krallığın fraksiyonunu o seçer.
 
 === pane--tr--strategy--frozen_era--05--factions ===
 ---
@@ -959,12 +959,12 @@ order: 5
 <img src="/images/guides/frozen-era-factions.webp" alt="Terazili mavi Düzen sancağı ve alevli kırmızı Nirvana sancağı" class="blueprint-img" width="178" height="120" loading="lazy">
 </div>
 
-* **Düzen İttifakı:** Kraliyet Şehri'nin eski düzenini yeniden tesis edin.
-* **Nirvana İttifakı:** Eski çağı yakıp yıkın ve yeni bir dünya inşa edin.
+* **Düzen İttifakı:** Kraliyet Şehri'nin eski yönetimini geri getirmek.
+* **Nirvana İttifakı:** eski çağı yakıp yıkmak ve yeni bir dünya kurmak.
 
 #### Fraksiyon Çatışması
 
-* **Pazartesiden Cumartesiye** kadar her iki fraksiyon puan kazanır ve kazanan taraf saldırır.
+* **Pazartesiden cumartesiye** kadar her iki fraksiyon puan kazanır ve kazanan taraf saldırır.
 * Savaş, savunucuların **Kraliyet Şehri**'nde gerçekleşir ve sekiz sunucunun tamamı katılabilir.
 * **4 saate** kadar sürer ve **%100 işgal** durumunda erken sona erer.
 
@@ -981,8 +981,8 @@ order: 6
 <img src="/images/guides/frozen-era-fire-crystal-war.webp" alt="Bir Ateş Kristali önünde iki çapraz kılıç" class="blueprint-img" width="160" height="122" loading="lazy">
 </div>
 
-* **Salı ve Cuma:** Benzer Ateş Kristali sıralamalarına sahip bir ittifaka savaş ilan edin. Savunucular, aynı fraksiyondan benzer sıralamaya sahip müttefikleri davet edebilir.
-* **Çarşamba ve Cumartesi:** Savaş günleri. Kazananlar, savunucunun ocağından Ateş Kristallerini yağmalar.
+* **Salı ve cuma:** Ateş Kristali sıralamasında size yakın bir ittifaka savaş ilan edin. Savunanlar, aynı fraksiyondan sıralaması yakın müttefikleri davet edebilir.
+* **Çarşamba ve cumartesi:** savaşlar. Kazananlar, savunanın ocağındaki Ateş Kristallerini yağmalar.
 
 === pane--tr--strategy--frozen_era--07--heroes ===
 ---
@@ -997,21 +997,21 @@ order: 7
 <img src="/images/guides/frozen-era-heroes.webp" alt="Arthur, Shadow, Joker, Red Lady, Billy, Zoya ve Ash kahramanları" class="blueprint-img" width="666" height="146" loading="lazy">
 </div>
 
-* **Uyandır:** Arthur, Shadow, Joker
+* **Uyanış:** Arthur, Shadow, Joker
 * **Özel Silah:** Red Lady, Billy, Zoya
-* **Terfi Ettir:** Ash
-* **Han'a Katılanlar:** Zoya, Louis, Ulfrid
+* **Terfi:** Ash
+* **Tavernaya Katılanlar:** Zoya, Louis, Ulfrid
 * **Canavarlara karşı çağ hasar bonusu:** Zoya, Red Lady, Joker, Ash
 * **Canavarlara karşı çağ hasar azaltma:** Arthur, Shadow, Billy
 * **Hayalet şehir görünümü:** ekstra DİRENÇ
 
-> #### 🔥 Ateşi koru. Hattı tut.
+> #### 🔥 Ateşi koruyun. Hattı tutun.
 
 === guide--uk--strategy--frozen_era ===
 ---
 layout: guides
-title: "Заморожена ера"
-subtitle: "Посібник із виживання в сезоні 2"
+title: "Крижана ера"
+subtitle: "Гайд з виживання у 2-му сезоні"
 active_nav: guides
 guide_id: "frozen_era"
 nav_links:
@@ -1046,11 +1046,11 @@ order: 1
 
 Температура вашої території впливає на ваші характеристики. Підтримуйте її високою, щоб отримувати бонуси.
 
-* **−20°C: Відлік до замерзання.** Якщо температуру не підвищити вчасно, територія замерзне: **Розширене переміщення** та **Збір** будуть вимкнені.
+* **−20°C: відлік до замерзання.** Якщо вчасно не підвищити температуру, територія замерзне: **Розширене переміщення** та **Ралі** будуть вимкнені.
 * **40°C: Відлік до займання.** Територія загоряється і втрачає **Міцність**. Загасіть її самостійно або покличте союзників.
 * **Злам льоду:** витрачайте **Витривалість**, щоб відправити загін для зламу льоду на замерзлій цілі.
-* **Обігрів:** відправте **Загін розвідників** на територію союзника і витратьте **Деревне вугілля**, щоб зігріти їх.
-* **Завірюхи** час від часу вражають регіон і знижують температуру на всій його території.
+* **Обігрів:** відправте **Загін розвідників** на територію союзника і витратьте **Деревне вугілля**, щоб зігріти її.
+* **Завірюхи** налітають час від часу і знижують температуру цілого регіону.
 
 === pane--uk--strategy--frozen_era--02--resources ===
 ---
@@ -1065,12 +1065,12 @@ order: 2
 <img src="/images/guides/frozen-era-resources.webp" alt="Червоний Кристал вогню над купою Деревного вугілля та злитками Залізної руди" class="blueprint-img" width="147" height="202" loading="lazy">
 </div>
 
-* **Кристал вогню:** рідкісний ресурс. Він нагріває вашу територію, а фінальні рейтинги альянсів і фракцій визначаються за кількістю накопичених Кристалів вогню. Отримуйте їх із міст, опорних пунктів, Палаючих печей та в Битві фракцій.
+* **Кристал вогню:** рідкісний ресурс. Він нагріває вашу територію, а фінальні рейтинги альянсів і фракцій визначаються за кількістю накопичених Кристалів вогню. Отримуйте їх із міст, фортець, Палаючих печей та в Битві фракцій.
 * **Деревне вугілля:** використовується для будівництва **Майстерні залізної шахти** та збільшення видобутку заліза.
 * **Залізна руда:** використовується для будівництва **Палаючої печі** (Температура та ОПІР).
 * Полювання на **монстрів Снігового царства** дає велику кількість ресурсів ери.
 
-> #### 💡 Витрачайте їх без вагань
+> #### 💡 Витрачайте їх у будь-якому разі
 > Невикористане Деревне вугілля та Залізна руда перетворюються на **Досвід спеціалізації Лорда** після закінчення ери, тому нічого не пропаде даремно.
 
 === pane--uk--strategy--frozen_era--03--buildings ===
@@ -1089,7 +1089,7 @@ order: 3
 * **Палаюча піч:** підвищує Температуру та ОПІР.
 * **Майстерня залізної шахти:** підвищує видобуток заліза.
 * **Стовп фракції:** бонус для героїв вашої фракції.
-* **Піч альянсу:** нагріває зони навколо себе. Перевантажте її для більшого тепла за додаткову вартість Деревного вугілля.
+* **Піч альянсу:** нагріває зони навколо себе. Перевантажте її, щоб отримати більше тепла за додаткове Деревне вугілля.
 
 **ОПІР** захищає вас від чумних монстрів. Атака з низьким рівнем ОПОРУ призведе до великих втрат.
 
@@ -1110,9 +1110,9 @@ order: 4
 </div>
 
 * Коли ера починається, альянси переміщуються разом. Старі міста очищаються, а головні бази альянсів переносяться в зовнішні зони.
-* **Опорні пункти** утримуються мутованими бегемотами. Зачистіть їх, щоб відновити видобуток Деревного вугілля.
-* **Міста** нагрівають зону навколо себе. Відвойовуйте їх під час набігів монстрів.
-* **Королівське місто** запечатане льодом: спочатку захопіть **місто 6 рівня**. Король залишається заблокованим до першої **Королівської сутички**, і саме Король обирає фракцію королівства.
+* **Фортеці** утримують мутовані чудовиська. Здолайте їх, щоб відновити видобуток Деревного вугілля.
+* **Міста** нагрівають зону навколо себе. Відбийте їх у монстрів, що нападають.
+* **Королівське місто** скуте льодом: спочатку захопіть **місто 6-го рівня**. Король не змінюється до першої **Сутички за Королівське місто**, і саме він обирає фракцію королівства.
 
 === pane--uk--strategy--frozen_era--05--factions ===
 ---
@@ -1124,21 +1124,21 @@ order: 5
 ---
 
 <div class="guide-shots">
-<img src="/images/guides/frozen-era-factions.webp" alt="Синій прапор Ордену з терезами проти червоного прапора Нірвани з полум'ям" class="blueprint-img" width="178" height="120" loading="lazy">
+<img src="/images/guides/frozen-era-factions.webp" alt="Синій прапор Порядку з терезами проти червоного прапора Нірвани з полум'ям" class="blueprint-img" width="178" height="120" loading="lazy">
 </div>
 
-* **Альянс Ордену:** відновити старі правила Королівського міста.
+* **Альянс Порядку:** відновити колишню владу Королівського міста.
 * **Альянс Нірвани:** спалити стару еру і побудувати новий світ.
 
 #### Битва фракцій
 
-* З **понеділка по суботу** обидві фракції набирають очки, а переможець отримує право на атаку.
+* З **понеділка по суботу** обидві фракції набирають очки, а переможець атакує.
 * Битва відбувається в **Королівському місті** захисників, до неї можуть приєднатися всі вісім серверів.
-* Вона триває до **4 годин** і закінчується раніше при **100% окупації**.
+* Вона триває до **4 годин** і завершується достроково при **100% захопленні**.
 
 === pane--uk--strategy--frozen_era--06--war ===
 ---
-title: "Війна за Кристали вогню"
+title: "Війна за кристали вогню"
 nav_id: "war"
 parent_guide: "frozen_era"
 lang: "uk"
@@ -1149,8 +1149,8 @@ order: 6
 <img src="/images/guides/frozen-era-fire-crystal-war.webp" alt="Два схрещені мечі перед Кристалом вогню" class="blueprint-img" width="160" height="122" loading="lazy">
 </div>
 
-* **Вівторок та п'ятниця:** оголошення війни альянсу зі схожим рейтингом Кристалів вогню. Захисники можуть запросити союзників з тієї ж фракції зі схожим рейтингом.
-* **Середа та субота:** битви. Переможці грабують Кристали вогню з печі захисників.
+* **Вівторок та п'ятниця:** оголошуйте війну альянсу з близьким місцем у рейтингу Кристалів вогню. Захисники можуть запросити союзників із тієї ж фракції з близьким місцем.
+* **Середа та субота:** битви. Переможці забирають Кристали вогню з печі захисників.
 
 === pane--uk--strategy--frozen_era--07--heroes ===
 ---
@@ -1162,14 +1162,14 @@ order: 7
 ---
 
 <div class="guide-shots">
-<img src="/images/guides/frozen-era-heroes.webp" alt="Герої Артур, Тінь, Джокер, Руда леді, Біллі, Зоя та Еш" class="blueprint-img" width="666" height="146" loading="lazy">
+<img src="/images/guides/frozen-era-heroes.webp" alt="Герої Артур, Тінь, Джокер, Червона леді, Біллі, Зоя та Еш" class="blueprint-img" width="666" height="146" loading="lazy">
 </div>
 
 * **Пробудження:** Артур, Тінь, Джокер
-* **Ексклюзивна зброя:** Руда леді, Біллі, Зоя
-* **Просування:** Еш
-* **Приєднуються до Таверни:** Зоя, Луї, Ульфрід
-* **Бонус до шкоди по монстрах під час ери:** Зоя, Руда леді, Джокер, Еш
+* **Ексклюзивна зброя:** Червона леді, Біллі, Зоя
+* **Підвищення рангу:** Еш
+* **З'являються в таверні:** Зоя, Луїс, Ульфрід
+* **Бонус до шкоди по монстрах під час ери:** Зоя, Червона леді, Джокер, Еш
 * **Зменшення шкоди від монстрів під час ери:** Артур, Тінь, Біллі
 * **Скін міста «Привид»:** додатковий ОПІР
 
@@ -1214,9 +1214,9 @@ order: 1
 
 La temperatura del tuo territorio modifica le tue statistiche. Mantienila alta per ottenere statistiche bonus.
 
-* **−20°C: Conto alla rovescia congelamento.** Se la temperatura non viene alzata in tempo, il territorio gela: **Trasferimento Avanzato** e **Radunata** vengono disabilitati.
-* **40°C: Conto alla rovescia incendio.** Il territorio prende fuoco e perde **Durabilità**. Spegnilo tu stesso o chiama i tuoi alleati.
-* **Rottura del ghiaccio:** spendi **Stamina** per inviare una squadra a rompere il ghiaccio su un bersaglio congelato.
+* **−20°C: conto alla rovescia del congelamento.** Se la temperatura non viene alzata in tempo, il territorio si congela: **Trasferimento Avanzato** e **Rally** vengono disabilitati.
+* **40°C: conto alla rovescia dell'incendio.** Il territorio prende fuoco e perde **Durabilità**. Spegnilo tu stesso o chiama i tuoi alleati.
+* **Rottura del ghiaccio:** spendi **Energia** per inviare una squadra a rompere il ghiaccio su un bersaglio congelato.
 * **Riscaldamento:** invia una **Squadra di Ricognizione** verso il territorio di un alleato e spendi **Carbone** per riscaldarlo.
 * Le **Bufere** colpiscono di tanto in tanto e abbassano la temperatura di un'intera regione.
 
@@ -1233,10 +1233,10 @@ order: 2
 <img src="/images/guides/frozen-era-resources.webp" alt="Un Cristallo di Fuoco rosso sopra mucchi di Carbone e lingotti di Minerale di Ferro" class="blueprint-img" width="147" height="202" loading="lazy">
 </div>
 
-* **Cristallo di Fuoco:** quello raro. Riscalda il tuo territorio e le classifiche finali di alleanza e fazione sono decise dai Cristalli di Fuoco posseduti. Ottienili da città, fortezze, Fornaci Ardenti e nello Scontro tra Fazioni.
-* **Carbone:** costruisce l'**Officina Miniera di Ferro** e aumenta la produzione di Ferro.
-* **Minerale di Ferro:** costruisce la **Fornace Ardente** (Temperatura e RES).
-* La caccia ai **mostri del Regno della Neve** fa cadere grandi quantità di risorse dell'era.
+* **Cristallo di Fuoco:** quello raro. Riscalda il tuo territorio e le classifiche finali di alleanza e fazione sono decise dai Cristalli di Fuoco posseduti. Ottienili da città, roccaforti, Fornaci Ardenti e nello Scontro tra Fazioni.
+* **Carbone:** serve a costruire l'**Officina Miniera di Ferro** e aumenta la produzione di Ferro.
+* **Minerale di Ferro:** serve a costruire la **Fornace Ardente** (Temperatura e RES).
+* La caccia ai **mostri del Regno della Neve** frutta grandi quantità di risorse dell'era.
 
 > #### 💡 Spendile comunque
 > Il Carbone e il Minerale di Ferro inutilizzati si trasformano in **PE Specialità del Lord** quando l'era termina, quindi nulla va sprecato.
@@ -1277,10 +1277,10 @@ order: 4
 <img src="/images/guides/frozen-era-snow-realm.webp" alt="Una città coperta di ghiaccio su una scogliera innevata" class="blueprint-img" width="162" height="154" loading="lazy">
 </div>
 
-* Quando l'era inizia, le alleanze si trasferiscono insieme. Le vecchie città vengono ripulite e le basi delle alleanze si spostano nelle zone esterne.
-* Le **Fortezze** sono tenute da mostri mutati. Ripuliscile per ripristinare la produzione di Carbone.
-* Le **Città** riscaldano la zona circostante. Riconquistale dai raid dei mostri.
-* La **Città Reale** è sigillata dal ghiaccio: conquista prima una **città Lv. 6**. Il Re rimane bloccato fino alla prima **Mischia per la Città Reale**, e il Re sceglie la fazione del regno.
+* Quando l'era inizia, le alleanze si trasferiscono insieme. Le vecchie città vengono svuotate e le basi delle alleanze si spostano nelle zone esterne.
+* Le **Roccaforti** sono occupate da mostri mutati. Eliminali per ripristinare la produzione di Carbone.
+* Le **Città** riscaldano la zona circostante. Riconquistale dai mostri che le assaltano.
+* La **Città Reale** è sigillata dal ghiaccio: conquista prima una **città Lv. 6**. Il Re non cambia fino alla prima **Mischia per la Città Reale**, ed è lui a scegliere la fazione del regno.
 
 === pane--it--strategy--frozen_era--05--factions ===
 ---
@@ -1295,12 +1295,12 @@ order: 5
 <img src="/images/guides/frozen-era-factions.webp" alt="Lo stendardo blu dell'Ordine con la bilancia contro lo stendardo rosso del Nirvana con una fiamma" class="blueprint-img" width="178" height="120" loading="lazy">
 </div>
 
-* **Alleanza Ordine:** ripristina il vecchio dominio della Città Reale.
-* **Alleanza Nirvana:** brucia la vecchia era e costruisci un nuovo mondo.
+* **Alleanza dell'Ordine:** ripristinare l'antico dominio della Città Reale.
+* **Alleanza del Nirvana:** bruciare la vecchia era e costruire un mondo nuovo.
 
 #### Scontro tra Fazioni
 
-* Da **Lunedì a Sabato**, entrambe le fazioni ottengono punti e il vincitore attacca.
+* Da **lunedì a sabato**, entrambe le fazioni ottengono punti e il vincitore attacca.
 * La battaglia si svolge alla **Città Reale** dei difensori e tutti gli otto server possono partecipare.
 * Dura fino a **4 ore** e termina in anticipo al **100% di occupazione**.
 
@@ -1317,8 +1317,8 @@ order: 6
 <img src="/images/guides/frozen-era-fire-crystal-war.webp" alt="Due spade incrociate davanti a un Cristallo di Fuoco" class="blueprint-img" width="160" height="122" loading="lazy">
 </div>
 
-* **Martedì e Venerdì:** dichiara guerra a un'alleanza con posizioni simili nella classifica dei Cristalli di Fuoco. I difensori possono invitare alleati della stessa fazione con posizioni simili.
-* **Mercoledì e Sabato:** le battaglie. I vincitori saccheggiano i Cristalli di Fuoco dalla fornace del difensore.
+* **Martedì e venerdì:** dichiara guerra a un'alleanza con posizioni simili nella classifica dei Cristalli di Fuoco. I difensori possono invitare alleati della stessa fazione con posizioni simili.
+* **Mercoledì e sabato:** le battaglie. I vincitori saccheggiano i Cristalli di Fuoco dalla fornace del difensore.
 
 === pane--it--strategy--frozen_era--07--heroes ===
 ---
@@ -1336,9 +1336,9 @@ order: 7
 * **Risveglio:** Arthur, Shadow, Joker
 * **Arma Esclusiva:** Red Lady, Billy, Zoya
 * **Promozione:** Ash
-* **Si unisce alla Taverna:** Zoya, Louis, Ulfrid
+* **Si uniscono alla Taverna:** Zoya, Louis, Ulfrid
 * **Buff danno dell'era contro i mostri:** Zoya, Red Lady, Joker, Ash
 * **Riduzione danno dell'era contro i mostri:** Arthur, Shadow, Billy
-* **Skin città fantasma:** RES extra
+* **Skin città Fantasma:** RES extra
 
-> #### 🔥 Mantieni il fuoco. Tieni la posizione.
+> #### 🔥 Tieni vivo il fuoco. Mantieni la posizione.

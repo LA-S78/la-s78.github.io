@@ -17,12 +17,12 @@ chests:
 </data>
 <data lang="de" name="rewards">
 ui:
-  title: "Allianz-Belohnungsverteilung"
+  title: "Verteilung der Allianz-Belohnungen"
   subtitle: "Wöchentliche Zuteilung"
   rank: "Rang"
-  total_diamonds: "Gesamtdiamanten"
-  total_tickets: "Gesamttickets"
-  notice: "Hinweis: Die obigen Summen decken die gesamte Rotation ab, einschließlich der Schatztruhen des Königs."
+  total_diamonds: "Diamanten gesamt"
+  total_tickets: "Tickets gesamt"
+  notice: "Hinweis: Die obigen Summen decken die gesamte Rotation ab, einschließlich der Truhen des Königs."
 
 chests:
   commanders_will: "Wille des Kommandanten"
@@ -68,7 +68,7 @@ chests:
 </data>
 <data lang="ru" name="rewards">
 ui:
-  title: "Распределение наград Альянса"
+  title: "Распределение наград альянса"
   subtitle: "Еженедельное распределение"
   rank: "Ранг"
   total_diamonds: "Всего алмазов"
@@ -87,10 +87,10 @@ chests:
 ui:
   title: "İttifak Ödül Dağıtımı"
   subtitle: "Haftalık Tahsisat"
-  rank: "Sıralama"
+  rank: "Sıra"
   total_diamonds: "Toplam Elmas"
   total_tickets: "Toplam Bilet"
-  notice: "Not: Yukarıdaki toplamlar, Kral'ın Sandıkları dahil olmak üzere tüm rotasyonu kapsar."
+  notice: "Not: Yukarıdaki toplamlar, Kralın Sandıkları dahil olmak üzere tüm rotasyonu kapsar."
 
 chests:
   commanders_will: "Komutanın İradesi"
@@ -102,7 +102,7 @@ chests:
 </data>
 <data lang="uk" name="rewards">
 ui:
-  title: "Розподіл нагород Альянсу"
+  title: "Розподіл нагород альянсу"
   subtitle: "Щотижневий розподіл"
   rank: "Ранг"
   total_diamonds: "Всього діамантів"
@@ -111,7 +111,7 @@ ui:
 
 chests:
   commanders_will: "Воля командира"
-  gold: "Золото"
+  gold: "Золотий"
   loyal_servant: "Вірний слуга"
   purple: "Фіолетовий"
   followers_heart: "Серце послідовника"
@@ -121,10 +121,10 @@ chests:
 ui:
   title: "Distribuzione Ricompense Alleanza"
   subtitle: "Assegnazione Settimanale"
-  rank: "Grado"
+  rank: "Rango"
   total_diamonds: "Diamanti Totali"
   total_tickets: "Biglietti Totali"
-  notice: "Nota: I totali sopra indicati coprono l'intera rotazione, inclusi i Forzieri del Re."
+  notice: "Nota: I totali sopra indicati coprono l'intera rotazione, inclusi i Scrigni del Re."
 
 chests:
   commanders_will: "Volontà del Comandante"
