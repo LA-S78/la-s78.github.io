@@ -740,7 +740,7 @@ bot_lantern:
   trader_gave: "🧳 Вы внесли **{n} 🪙** в цель альянса. Спасибо!"
   trader_reached: "🎉 Цель достигнута! Шанс выпадения выше на {pct}% до {when}."
   favour_on: "🎁 Милость торговца: шанс +{pct}% до {when}."
-  flame_gold: Золото
+  flame_gold: Золотой
   flame_red: Красный
   flame_blue: Синий
   flame_green: Зеленый
@@ -748,21 +748,21 @@ bot_lantern:
   flame_pink: Розовый
   flame_teal: Бирюзовый
   flame_copper: Медный
-  flame_ice: Лед
-  flame_rainbow: Радуга
+  flame_ice: Ледяной
+  flame_rainbow: Радужный
   flame_starfire: Звездный огонь
   flame_white: Белый
   flame_black: Черный
   flame_indigo: Индиго
-  shape_plain: Обычное пламя жаровни
+  shape_plain: Огонь жаровни
   shape_storm: Шторм
   shape_phoenix: Феникс
   shape_frostfire: Морозный огонь
   shop_flames_worn_shape: "**В форме:** {emoji} {name}"
   shop_shape_wear_opt: 'Форма пламени: {name}'
-  shop_shape_plain_opt: 'Форма пламени: вернуть обычное пламя жаровни'
+  shop_shape_plain_opt: 'Форма пламени: вернуть огонь жаровни'
   shop_shape_now: "{emoji} Теперь ваши подпитки проходят в этой форме: **{name}**."
-  shop_shape_plain_now: "🔥 Ваши подпитки снова проходят с обычным пламенем жаровни."
+  shop_shape_plain_now: "🔥 Ваши подпитки снова проходят с огнем жаровни."
   shop_shape_bought_now: "{emoji} **{name}** ваш: теперь вы горите в этой форме. Осталось 🪙 {coins}."
   shop_shape_away: "{emoji} **{name}** ушел вместе с торговцем. Он вернется через неделю."
   shop_title_flames: "🔥 Цвета пламени"
@@ -807,7 +807,7 @@ bot_lantern:
   look_frame_storm: Кольцо Шторма
   look_cover_storm: Книга Шторма
   look_frame_none: Обычная рамка
-  look_cover_none: Обычная обложка
+  look_cover_none: Обычная книга
   shop_title_looks: "🖼️ Рамки и обложки"
   shop_looks_help: Рамка профиля и обложка альбома, которые видят другие. Купленное навсегда ваше.
   shop_looks_worn: "**Ваш вид:** {frame} · {cover}"

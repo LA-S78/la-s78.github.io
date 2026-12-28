@@ -2538,7 +2538,7 @@ lantern:
   shape_none: Le vrai feu
   shape_storm: Tempête
   shape_phoenix: Phénix
-  shape_frostfire: Frostfire
+  shape_frostfire: Feu de givre
   shape_colour: Couleur
   shape_indigo: Indigo
   shape_state: Intensité
@@ -2870,12 +2870,12 @@ lantern:
   looks_note: Un cadre autour de votre image sur votre profil, et une couverture pour votre album. Les autres les voient aussi. Ceux achetés sont à vous pour de bon.
   look_frame_fire: Anneau de feu
   look_cover_fire: Tome brûlant
-  look_frame_phoenix: Anneau Phénix
-  look_cover_phoenix: Tome Phénix
-  look_frame_frostfire: Anneau Frostfire
-  look_cover_frostfire: Tome Frostfire
-  look_frame_storm: Anneau Tempête
-  look_cover_storm: Tome Tempête
+  look_frame_phoenix: Anneau du Phénix
+  look_cover_phoenix: Tome du Phénix
+  look_frame_frostfire: Anneau de Feu de givre
+  look_cover_frostfire: Tome de Feu de givre
+  look_frame_storm: Anneau de la Tempête
+  look_cover_storm: Tome de la Tempête
   look_frame_none: Cadre simple
   look_cover_none: Livre simple
   look_use: L'afficher
