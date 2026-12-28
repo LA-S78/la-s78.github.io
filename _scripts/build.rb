@@ -257,6 +257,16 @@ flame_store = store_at.any?(&:empty?) ? '' : "https://#{store_at[0]}/lantern/fla
 File.write('api/_flame_store_data.js', "export default #{JSON.generate(flame_store)};\n")
 puts "Generated api/_flame_store_data.js (#{flame_store.empty? ? 'no store' : flame_store})"
 
+# Which build this is, so the test site notices an update and fills the test player's data again
+# (api/_test_player.js), unless the update's message has "[keep test data]" in it. (On GitHub
+# the message is the pushed commit's: the translator may have added its own on top since.)
+event = JSON.parse(File.read(ENV['GITHUB_EVENT_PATH'], encoding: 'UTF-8')) rescue {}
+message = event.dig('head_commit', 'message') || `git log -1 --format=%B 2>/dev/null`.to_s
+build_id = ENV['GITHUB_RUN_ID'] ? "#{ENV['GITHUB_RUN_ID']}-#{ENV['GITHUB_RUN_ATTEMPT']}" : "local-#{Time.now.to_i}"
+build_stamp = { 'id' => build_id, 'keep' => message.include?('[keep test data]') }
+File.write('api/_build_stamp.js', "export default #{JSON.generate(build_stamp)};\n")
+puts "Generated api/_build_stamp.js (#{build_id}#{build_stamp['keep'] ? ', test data kept' : ''})"
+
 alliances = YAML.load_file('_data/alliances.yml')
 File.write('api/_alliances_data.js', "export default #{JSON.generate(alliances)};\n")
 puts "Generated api/_alliances_data.js (#{alliances['colors'].size} alliance colours)"

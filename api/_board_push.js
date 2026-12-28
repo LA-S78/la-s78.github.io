@@ -17,6 +17,7 @@
 // keeps its boards apart (the channel names start with the deployment too). Not set: no push,
 // and the pages keep checking (api/_map_session.js).
 
+import { inSandbox } from './_sandbox.js';
 import { createHmac } from 'node:crypto';
 
 /** Ably's address (its default endpoint); the Activity reaches it through a URL mapping. */
@@ -55,8 +56,9 @@ async function ablyError(res) {
 
 /** The board's channel: the deployment (live, dev, local) and the board (s1, s2). */
 export function boardChannel(env, id) {
-  const where =
+  const site =
     env.VERCEL_ENV === 'production' ? 'live' : env.VERCEL_ENV === 'preview' ? 'dev' : 'local';
+  const where = inSandbox(env) ? 'play' : site; // the test player's own game (api/_sandbox.js)
   return `board:${where}:${id}`;
 }
 

@@ -1086,6 +1086,26 @@ site). Discord commands themselves always use live data.
 
 ---
 
+## Give Claude a test player on dev (once)
+
+The test player (`api/_test_player.js`) has invented data of its own on dev.la-s78.app. Never
+paste any of these keys into a chat.
+
+1. **Make its Gist:** at gist.github.com, a **secret** gist with one file named
+   `map-state.json` containing `{}`, on the same GitHub account as the others.
+2. **Vercel** (project → Settings → Environment Variables), both for **Preview only**:
+   - `SANDBOX_GIST_ID`: that Gist's ID, the last part of its address.
+   - `TEST_PLAYER_KEY`: a new random password, 32 or more letters and numbers, **Sensitive**.
+3. **Claude's cloud environment** → Network secrets, both for the site `dev.la-s78.app`:
+   - the same password, sent as the header `X-Test-Player-Key`;
+   - dev's bypass secret (Vercel → Settings → Deployment Protection → Protection Bypass for
+     Automation), sent as the header `x-vercel-protection-bypass`.
+
+The data refills itself after every update of dev. To keep it as it is for one update, put
+`[keep test data]` in that update's commit message.
+
+---
+
 ## Let Claude look at the live game (once)
 
 The view-only player (`api/_live_viewer.js`) opens Keep the Lantern Lit on the live site

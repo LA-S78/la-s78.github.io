@@ -69,6 +69,7 @@
 // one before it), by the first 5-minute check (api/calendar.js) of the day, so players'
 // collections survive the store.
 
+import { SANDBOX_PREFIX, inSandbox } from './_sandbox.js';
 import SEASONS from './_seasons_data.js';
 import { STICKERS } from './_lantern_stickers.js';
 import { memoOn, store } from './_map_session.js';
@@ -511,6 +512,8 @@ export function applyClaim(b0, { now, name, uid = null, fig = 0 }) {
 
 /** The start of every key: the deployment, so the test site never touches live's game. */
 export function lanternPrefix(env = process.env) {
+  // The test player's own game (api/_sandbox.js; the test site only)
+  if (inSandbox(env)) return SANDBOX_PREFIX;
   if (env.VERCEL_ENV === 'production') return 'ln:live:';
   if (env.VERCEL_ENV === 'preview') return 'ln:dev:';
   return 'ln:local:';

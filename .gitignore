@@ -44,6 +44,7 @@ repomix-output.xml
 /js/alliance-defaults.js
 /js/ui-icons.js
 /api/_font_data.js
+/api/_build_stamp.js
 /api/_card_fonts.js
 # Root pages generated from _source/ "page--" blocks
 /index.md

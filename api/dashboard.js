@@ -44,6 +44,7 @@ import { isMapSessionRequest, mapSession } from './_map_session.js';
 import { freshSession } from './_session_fresh.js';
 import { isLanternRequest, lanternPage, lanternViewerPage } from './_lantern_page.js';
 import { liveViewer } from './_live_viewer.js';
+import { isTestPlayer, testPlayerPage } from './_test_player.js';
 import { settingsSet } from './_settings_check.js';
 import { readPlayerIndex, readSkinMap } from './_stats.js';
 import { readAllianceIds } from './_alliance_ids.js';
@@ -111,6 +112,8 @@ async function respond(req, res) {
     }
     return stewardTools(req, res, { gist, session: testSteward(req) });
   }
+  // The test player (api/_test_player.js): the test site only, in its own sandbox
+  if (!session && isTestPlayer(req)) return testPlayerPage(req, res);
   // The view-only player (api/_live_viewer.js): the live site only, three read-only answers
   const viewer = session ? null : liveViewer(req);
   if (viewer) {
