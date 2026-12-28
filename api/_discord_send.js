@@ -8,11 +8,13 @@
 //   - anything else that changes Discord (installing commands in a server) isn't done.
 
 import { isTestDeployment } from './_gist.js';
+import { inSandbox } from './_sandbox.js';
 
 const API = 'https://discord.com/api/v10';
 
 /** The channel a message really goes to: the test channel on the test site. */
 export function outgoingChannel(channelId) {
+  if (inSandbox()) throw new Error('The test player posts nothing to Discord.');
   if (!isTestDeployment()) return channelId;
   const test = process.env.TEST_CHANNEL_ID;
   if (!test) throw new Error('The test site posts only to TEST_CHANNEL_ID, which is not set.');

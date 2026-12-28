@@ -18,6 +18,7 @@ api/_cities_data.js
 api/_alliances_data.js
 js/alliance-defaults.js
 api/_font_data.js
+api/_build_stamp.js
 _site/
 guides/
 collections/
