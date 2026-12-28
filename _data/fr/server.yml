@@ -725,6 +725,8 @@ bot_lantern:
   trader_help: Nouveaux articles chaque lundi (UTC) ; ceux de cette semaine restent jusqu'au {when}.
   trader_title: "**Titre de la semaine :** {name} · {cost} 🪙 (vendu seulement cette semaine ; il revient rarement)"
   trader_title_owned: "**Titre de la semaine :** {name} · ✅ à vous"
+  trader_shape: "**Forme de flamme de la semaine :** {emoji} {name} · {cost} 🪙 (une forme par semaine ; à vous pour toujours une fois achetée)"
+  trader_shape_owned: "**Forme de flamme de la semaine :** {emoji} {name} · ✅ à vous"
   trader_goal: "**L'objectif de l'alliance :** donner des pièces ensemble. À {need} 🪙, la chance de butin de tout le monde augmente de {pct}% pendant {hours} heures."
   trader_goal_bar: "{bar} {given}/{need} 🪙"
   trader_goal_done: "✅ L'objectif de la semaine est atteint. Un nouveau commence lundi."
@@ -747,6 +749,18 @@ bot_lantern:
   flame_starfire: Feu d'étoile
   flame_white: Blanc
   flame_black: Noir
+  flame_indigo: Indigo
+  shape_plain: Feu de brasier
+  shape_storm: Tempête
+  shape_phoenix: Phénix
+  shape_frostfire: Feu de givre
+  shop_flames_worn_shape: "**En forme de :** {emoji} {name}"
+  shop_shape_wear_opt: 'Forme de flamme : {name}'
+  shop_shape_plain_opt: 'Forme de flamme : retour au feu de brasier'
+  shop_shape_now: "{emoji} Vos alimentations brûlent maintenant avec cette forme : **{name}**."
+  shop_shape_plain_now: "🔥 Vos alimentations sont de retour au feu de brasier."
+  shop_shape_bought_now: "{emoji} **{name}** est à vous : vos alimentations brûlent maintenant avec cette forme. Il vous reste {coins} 🪙."
+  shop_shape_away: "{emoji} **{name}** est reparti avec le marchand. Il sera de retour dans une semaine."
   shop_title_flames: "🔥 Couleurs de flamme"
   shop_flames_help: 'Alimentez avec votre propre couleur : la balise brûle avec celle-ci, dans l''image du jeu et sur le site, jusqu''à ce que quelqu''un alimente à nouveau. Les couleurs achetées sont à vous pour toujours.'
   shop_flames_worn: "**Vous alimentez en :** {emoji} {name}"

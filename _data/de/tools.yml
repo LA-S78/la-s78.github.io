@@ -2538,6 +2538,7 @@ lantern:
   shape_none: Das echte Feuer
   shape_storm: Sturm
   shape_phoenix: Phönix
+  shape_frostfire: Frostfeuer
   shape_colour: Farbe
   shape_indigo: Indigo
   shape_state: Stärke
@@ -2764,9 +2765,24 @@ lantern:
   titles_locked: Du hast {name} noch nicht verdient.
   titles_from_trader: Vom wandernden Händler
   trader_title: Der wandernde Händler
+  trader_note2: 'Jeden Montag (UTC) gibt es neue Waren: eine Flammenform und einen Titel, die nur in dieser Woche verkauft werden, sowie ein Ziel, für das die gesamte Allianz Münzen spendet.'
   trader_ends: Geht {when}
   trader_title_note: 'Titel der Woche: wird nur diese Woche verkauft und kehrt selten zurück.'
   trader_owned: Dein
+  trader_shape: Flammenform der Woche
+  shape_storm_about: Blitze unter einer dunklen Wolke. Es brennt in deiner eigenen Farbe oder in seinem eigenen Indigo. Nach dem Kauf dauerhaft dein.
+  shape_phoenix_about: Ein Vogel aus lebendigem Feuer. Er brennt in deiner eigenen Farbe. Nach dem Kauf dauerhaft dein.
+  shape_frostfire_about: Feuer, eingeschlossen in einer Eishülle. Es brennt in deiner eigenen Farbe. Nach dem Kauf dauerhaft dein.
+  shapes_head: Form
+  colours_head: Farbe
+  shape_plain: Beckenfeuer
+  shape_use: Diese Form verwenden
+  shape_own_note: Die eigene Farbe dieser Form
+  shape_star_note: Ein Nachthimmel in der Farbe deiner Flamme.
+  shape_now: 'Deine Schübe brennen jetzt in dieser Form: {name}.'
+  shape_plain_now: Deine Schübe brennen jetzt wieder mit dem Beckenfeuer.
+  shape_bought: "{name} gehört dir: dein Feuer brennt beim Schüren jetzt in dieser Form. Ändere sie im Stil-Tab."
+  shape_away: "{name} ist mit dem Händler gegangen. Sie ist in einer weiteren Woche wieder da."
   trader_goal_title: Das Ziel der Allianz
   trader_goal_next: Erreicht es gemeinsam und die Drop-Chance aller steigt um {pct}% für {hours} Stunden.
   trader_goal_note: Münzen von allen diese Woche

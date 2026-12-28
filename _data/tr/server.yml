@@ -725,6 +725,8 @@ bot_lantern:
   trader_help: Her Pazartesi (UTC) yeni ürünler; bu haftakiler {when} tarihine kadar kalacak.
   trader_title: "**Haftanın unvanı:** {name} · {cost} 🪙 (sadece bu hafta satılır; nadiren geri gelir)"
   trader_title_owned: "**Haftanın unvanı:** {name} · ✅ senin"
+  trader_shape: "**Haftanın alev şekli:** {emoji} {name} · {cost} 🪙 (haftada bir şekil; bir kez alındığında kalıcı olarak senindir)"
+  trader_shape_owned: "**Haftanın alev şekli:** {emoji} {name} · ✅ senin"
   trader_goal: "**İttifakın hedefi:** birlikte jeton verin. {need} 🪙 olduğunda, herkesin düşürme şansı {hours} saat boyunca {pct}% artar."
   trader_goal_bar: "{bar} {given}/{need} 🪙"
   trader_goal_done: "✅ Bu haftanın hedefine ulaşıldı. Pazartesi yenisi başlar."

@@ -725,6 +725,8 @@ bot_lantern:
   trader_help: Nuevas mercancías cada lunes (UTC); las de esta semana se quedan hasta {when}.
   trader_title: "**Título de la semana:** {name} · {cost} 🪙 (vendido solo esta semana; vuelve rara vez)"
   trader_title_owned: "**Título de la semana:** {name} · ✅ tuyo"
+  trader_shape: "**Forma de llama de la semana:** {emoji} {name} · {cost} 🪙 (una forma por semana; tuya para siempre una vez comprada)"
+  trader_shape_owned: "**Forma de llama de la semana:** {emoji} {name} · ✅ tuyo"
   trader_goal: "**El objetivo de la alianza:** den monedas juntos. Con {need} 🪙, la probabilidad de obtención de todos aumenta un {pct}% por {hours} horas."
   trader_goal_bar: "{bar} {given}/{need} 🪙"
   trader_goal_done: "✅ El objetivo de esta semana se ha alcanzado. Uno nuevo comienza el lunes."
@@ -747,6 +749,18 @@ bot_lantern:
   flame_starfire: Fuego estelar
   flame_white: Blanco
   flame_black: Negro
+  flame_indigo: Índigo
+  shape_plain: Fuego del brasero
+  shape_storm: Tormenta
+  shape_phoenix: Fénix
+  shape_frostfire: Fuego gélido
+  shop_flames_worn_shape: "**En forma de:** {emoji} {name}"
+  shop_shape_wear_opt: 'Forma de llama: {name}'
+  shop_shape_plain_opt: 'Forma de llama: volver al fuego del brasero'
+  shop_shape_now: "{emoji} Tus avivados ahora arden en esta forma: **{name}**."
+  shop_shape_plain_now: "🔥 Tus avivados ahora vuelven a ser el fuego del brasero."
+  shop_shape_bought_now: "{emoji} **{name}** es tuya: tus avivados arden en esa forma ahora. 🪙 {coins} restantes."
+  shop_shape_away: "{emoji} **{name}** se ha ido con el comerciante. Volverá en otra semana."
   shop_title_flames: "🔥 Colores de llama"
   shop_flames_help: 'Aviva en tu propio color: la baliza arde en él, en la imagen del juego y en el sitio web, hasta que alguien avive de nuevo. Los colores comprados son tuyos para siempre.'
   shop_flames_worn: "**Avivas en:** {emoji} {name}"

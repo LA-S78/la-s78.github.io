@@ -728,6 +728,8 @@ bot_lantern:
   trader_help: Новые товары каждый понедельник (UTC); текущие доступны до {when}.
   trader_title: "**Титул недели:** {name} · {cost} 🪙 (продается только на этой неделе; возвращается редко)"
   trader_title_owned: "**Титул недели:** {name} · ✅ ваш"
+  trader_shape: "**Форма пламени недели:** {emoji} {name} · {cost} 🪙 (одна форма в неделю; купленная навсегда остается у вас)"
+  trader_shape_owned: "**Форма пламени недели:** {emoji} {name} · ✅ ваша"
   trader_goal: "**Цель альянса:** собираем монеты вместе. При {need} 🪙 шанс выпадения растет на {pct}% на {hours} часов."
   trader_goal_bar: "{bar} {given}/{need} 🪙"
   trader_goal_done: "✅ Цель достигнута. Новая цель в понедельник."
@@ -750,6 +752,11 @@ bot_lantern:
   flame_starfire: Звездный огонь
   flame_white: Белый
   flame_black: Черный
+  flame_indigo: Индиго
+  shape_plain: Обычное пламя жаровни
+  shape_storm: Шторм
+  shape_phoenix: Феникс
+  shape_frostfire: Морозный огонь
   shop_title_flames: "🔥 Цвета пламени"
   shop_flames_help: Ваш цвет пламени будет гореть в игре и на сайте, пока кто-то не сменит его. Купленные цвета навсегда ваши.
   shop_flames_worn: "**Ваш цвет:** {emoji} {name}"
