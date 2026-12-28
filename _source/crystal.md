@@ -253,37 +253,37 @@ order: 2
 <img src="/images/guides/crystal-tree.webp" alt="Der Fähigkeitenbaum: fünf Stufen, mit einer Fähigkeit auf der linken und einer auf der rechten Seite" class="blueprint-img" width="268" height="443" loading="lazy">
 </div>
 
-Der Fähigkeitenbaum hat fünf Stufen, mit jeweils zwei Fähigkeiten zur Auswahl. Das Freischalten aller Stufen kostet **2.300 Fähigkeitskristalle**. Wähle entsprechend deiner Spielweise: Sammeln oder Kämpfen.
+Der Fähigkeitenbaum hat fünf Stufen, und auf jeder wählst du eine von zwei Fähigkeiten. Alle Stufen freizuschalten kostet **2.300 Fähigkeitskristalle**. Wähle nach deiner Spielweise: Sammeln oder Kämpfen.
 
 #### Stufe 1
 
 * **Links:** +1.080 Kristalle in regelmäßigen Abständen.
 * **Rechts:** +1.500 Kristalle für jede getötete Ratte.
-* **Wahl:** Rechts, wenn du weiterhin Ratten töten willst. Links, wenn du aufhörst, sobald alle deine Fähigkeiten freigeschaltet sind.
+* **Wahl:** rechts, wenn du weiterhin Ratten töten willst. Links, wenn du aufhörst, sobald alle deine Fähigkeiten freigeschaltet sind.
 
 #### Stufe 2
 
 * **Links:** +50 Marschkapazität für einen einzelnen Helden.
 * **Rechts:** +25% Marschgeschwindigkeit.
-* **Wahl:** Rechts für den Geschwindigkeitsvorteil.
+* **Wahl:** rechts für den Geschwindigkeitsvorteil.
 
 #### Stufe 3
 
 * **Links:** +5.000 Kristalle, wenn du **erfolgreich** ein Cluster einnimmst.
-* **Rechts:** +5.000 Kristalle, wenn du **daran scheiterst**, ein Cluster einzunehmen.
-* **Wahl:** Wenn du versuchst, ein besetztes Cluster zu stehlen, wähle Links, wenn du wahrscheinlich gewinnst, und Rechts, wenn du wahrscheinlich verlierst. Es hängt davon ab, ob du stark zuschlägst oder schwere Treffer einstecken musst.
+* **Rechts:** +5.000 Kristalle, wenn es dir **nicht gelingt**, ein Cluster einzunehmen.
+* **Wahl:** Wenn du ein besetztes Cluster stehlen willst, links, wenn du wahrscheinlich gewinnst, und rechts, wenn du wahrscheinlich verlierst. Es kommt darauf an, ob du hart zuschlägst oder schwere Treffer einsteckst.
 
 #### Stufe 4
 
 * **Links:** +15% Sammelgeschwindigkeit.
 * **Rechts:** Debuffs halten 30 Sekunden kürzer an.
-* **Wahl:** Links für Sammler, Rechts für Angreifer.
+* **Wahl:** links für Sammler, Rechts für Angreifer.
 
 #### Stufe 5
 
 * **Links:** +15% Heldenschaden für 60 Sekunden (300 Sekunden Abklingzeit).
 * **Rechts:** +50% Sammelgeschwindigkeit für 60 Sekunden (300 Sekunden Abklingzeit).
-* **Wahl:** Links für Kämpfer, Rechts für Sammler.
+* **Wahl:** links für Kämpfer, Rechts für Sammler.
 
 #### Fähigkeitskristalle erhalten
 
@@ -291,7 +291,7 @@ Der Fähigkeitenbaum hat fünf Stufen, mit jeweils zwei Fähigkeiten zur Auswahl
 <img src="/images/guides/crystal-plaguerat.webp" alt="Eine Seuchenratte Stufe 2" class="blueprint-img" width="160" height="135" loading="lazy">
 </div>
 
-Steige im Fähigkeitenbaum auf, indem du Seuchenratten besiegst:
+Verbessere den Fähigkeitenbaum, indem du Seuchenratten besiegst:
 
 * **Ratte Stufe 1** (200K Macht): 75 Fähigkeitskristalle.
 * **Ratte Stufe 2** (500K Macht): 150 Fähigkeitskristalle.
@@ -313,7 +313,7 @@ order: 3
 </div>
 
 * Ein **Kristallwächter** (Stufe 1, 2 oder 3) unter einem Cluster bedeutet, dass es noch niemand besetzt hat. Wenn du es erreichst, **springen 3 Kristalle heraus**, die deine Späher sammeln können.
-* Je höher die Stufe des Clusters, desto mehr Kristalle enthält es zum Sammeln und desto größer ist der Sofort-Drop: **800 bis 3.000 Kristalle** auf einmal.
+* Je höher die Stufe des Clusters, desto mehr Kristalle gibt es zu sammeln und desto größer ist die Sofortbeute: **800 bis 3.000 Kristalle** auf einmal.
 * Kristalle springen auch um ein Cluster herum, wenn es eingenommen wird. **Stehle sie und sei schnell!**
 * Mit der Stufe-3-Fähigkeit für eine erfolgreiche Einnahme kannst du jemanden **einmal pro Minute** von einem Cluster vertreiben, um 5.000 Kristalle zu erhalten.
 
@@ -332,7 +332,7 @@ order: 3
 <img src="/images/guides/crystal-center.webp" alt="Das Heilige Kristallcluster im Zentrum, aus dem ein blauer Strahl aufsteigt" class="blueprint-img" width="212" height="200" loading="lazy">
 </div>
 
-Wenn sich das Zentrum öffnet (die letzten 7 Minuten): **Teleportiere dich dorthin, aktiviere deine +15% Heldenschaden-Fähigkeit und greife an!**
+Wenn sich das Zentrum öffnet (die letzten 7 Minuten): **Teleportiere dich dorthin, aktiviere deine Fähigkeit für +15% Heldenschaden und greife an!**
 
 === pane--de--events--crystal--04--late ===
 ---
@@ -345,11 +345,11 @@ order: 4
 
 **Scottys späte Methode** für Spieler, die kämpfen:
 
-1. **Betritt das Event 10–15 Minuten später.**
+1. **Betritt das Event mit 10–15 Minuten Verspätung.**
 2. **Wähle die Kampffähigkeiten:** +1.500 Kristalle pro getöteter Ratte, +25% Marschgeschwindigkeit, +5.000 Kristalle für eine erfolgreiche Einnahme, kürzere Debuffs und +15% Heldenschaden für 60 Sekunden.
 3. **Töte so viele Seuchenratten wie möglich:** Jede ist mit deiner Stufe-1-Fähigkeit 1.500 Kristalle wert.
-4. **Vertreibe Spieler von Clustern** einmal pro Minute für jeweils 5.000 Kristalle und schnappe dir die Kristalle, die herausspringen.
-5. **Keine Ratten mehr übrig?** Nimm die Sofort-Cluster oder teleportiere dich dorthin, wo es Wächterkristalle gibt.
+4. **Vertreibe Spieler von Clustern:** einmal pro Minute, für jeweils 5.000 Kristalle, und schnapp dir die Kristalle, die herausspringen.
+5. **Keine Ratten mehr da?** Nimm die Sofort-Cluster oder teleportiere dich dorthin, wo es Wächterkristalle gibt.
 6. **Wenn sich das Zentrum öffnet,** teleportiere dich dorthin, aktiviere +15% Heldenschaden und greife an.
 
 === pane--de--events--crystal--05--controls ===
@@ -388,8 +388,8 @@ Die Fähigkeit der Stufe 5 ist **nicht passiv**: Tippe auf dieses Symbol und dan
 === guide--es--events--crystal ===
 ---
 layout: guides
-title: "Valle de los Racimos de Cristal"
-subtitle: "Habilidades, racimos y cómo ganar cristales"
+title: "Valle de Cristal"
+subtitle: "Habilidades, cúmulos y cómo ganar cristales"
 active_nav: guides
 guide_id: "crystal"
 nav_links:
@@ -422,7 +422,7 @@ lang: "es"
 order: 1
 ---
 
-El Valle de los Racimos de Cristal es un todos contra todos: todos recolectan, roban y luchan por cristales en un mismo mapa.
+El Valle de Cristal es un todos contra todos: todos recolectan, roban y luchan por cristales en un mismo mapa.
 
 <div class="guide-shots">
 <img src="/images/guides/crystal-mapmini.webp" alt="El minimapa del evento, con anillos cuadrados alrededor del centro" class="blueprint-img" width="143" height="175" loading="lazy">
@@ -430,8 +430,8 @@ El Valle de los Racimos de Cristal es un todos contra todos: todos recolectan, r
 
 * **El mapa está dividido en anillos.** Cada anillo cuadrado es un nivel: el gris más claro es el nivel 1, luego el 2, el 3 y finalmente el centro.
 * **Cuanto más alto sea el nivel, más cristales habrá,** y mayor será la competencia por ellos.
-* **El gran cristal del centro** (el Racimo de Cristal Sagrado) se abre durante los **últimos 7 minutos**.
-* **Las Ratas de la Plaga** deambulan por el mapa. Derrotarlas te da cristales de habilidad, que desbloquean tus habilidades.
+* **El gran cristal del centro** (el Cúmulo de Cristal Sagrado) se abre durante los **últimos 7 minutos**.
+* **Las Ratas de la Plaga** deambulan por el mapa. Al derrotarlas consigues cristales de habilidad, que desbloquean tus habilidades.
 
 === pane--es--events--crystal--02--skills ===
 ---
@@ -462,9 +462,9 @@ El árbol de habilidades tiene cinco niveles, con dos habilidades a elegir en ca
 
 #### Nivel 3
 
-* **Izquierda:** +5,000 cristales cuando **tienes éxito** al tomar un racimo.
-* **Derecha:** +5,000 cristales cuando **fallas** al intentar tomar un racimo.
-* **Elección:** Cuando vayas a robar un racimo ocupado, izquierda si es probable que ganes, derecha si es probable que pierdas. Depende de si golpeas fuerte o recibes golpes fuertes.
+* **Izquierda:** +5,000 cristales cuando **tienes éxito** al tomar un cúmulo.
+* **Derecha:** +5,000 cristales cuando **fallas** al intentar tomar un cúmulo.
+* **Elección:** Cuando vayas a robar un cúmulo ocupado, izquierda si es probable que ganes, derecha si es probable que pierdas. Depende de si golpeas fuerte o recibes golpes fuertes.
 
 #### Nivel 4
 
@@ -491,41 +491,41 @@ Sube de nivel el árbol de habilidades derrotando Ratas de la Plaga:
 
 === pane--es--events--crystal--03--clusters ===
 ---
-title: "Racimos"
+title: "Cúmulos"
 nav_id: "clusters"
 parent_guide: "crystal"
 lang: "es"
 order: 3
 ---
 
-#### Racimos de cristal
+#### Cúmulos de cristal
 
 <div class="guide-shots">
-<img src="/images/guides/crystal-guardian.webp" alt="Un Racimo de Cristal de nivel 1, desocupado, con un Guardián de Cristal de Nvl. 1" class="blueprint-img" width="174" height="195" loading="lazy">
-<img src="/images/guides/crystal-victory.webp" alt="Un racimo recién tomado (Victoria), con tres cristales apareciendo a su alrededor" class="blueprint-img" width="214" height="202" loading="lazy">
+<img src="/images/guides/crystal-guardian.webp" alt="Un Cúmulo de Cristal de nivel 1, desocupado, con un Guardián de Cristal de Nvl. 1" class="blueprint-img" width="174" height="195" loading="lazy">
+<img src="/images/guides/crystal-victory.webp" alt="Un cúmulo recién tomado (Victoria), con tres cristales apareciendo a su alrededor" class="blueprint-img" width="214" height="202" loading="lazy">
 </div>
 
-* Un **Guardián de Cristal** (nivel 1, 2 o 3) bajo un racimo significa que nadie lo ha ocupado todavía. Cuando llegues, **aparecerán 3 cristales** que tus exploradores pueden recoger.
-* Cuanto mayor sea el nivel del racimo, más cristales tendrá para recoger y mayor será su botín instantáneo: **de 800 a 3,000 cristales** de golpe.
-* También aparecen cristales alrededor de un racimo cuando es tomado. **¡Róbalos y sé rápido!**
-* Con la habilidad de nivel 3 para capturas exitosas, saca a alguien de un racimo **una vez por minuto** para obtener 5,000 cristales.
+* Un **Guardián de Cristal** (nivel 1, 2 o 3) bajo un cúmulo significa que nadie lo ha ocupado todavía. Cuando llegues, **aparecerán 3 cristales** que tus exploradores pueden recoger.
+* Cuanto mayor sea el nivel del cúmulo, más cristales tendrá para recoger y mayor será su botín instantáneo: **de 800 a 3,000 cristales** de golpe.
+* También aparecen cristales alrededor de un cúmulo cuando es tomado. **¡Róbalos y sé rápido!**
+* Con la habilidad de nivel 3 para capturas exitosas, saca a alguien de un cúmulo **una vez por minuto** para obtener 5,000 cristales.
 
-#### Racimos instantáneos
+#### Cúmulos instantáneos
 
 <div class="guide-shots">
-<img src="/images/guides/crystal-instant.webp" alt="Un Racimo Instantáneo de nivel 4 con cristales púrpuras" class="blueprint-img" width="165" height="207" loading="lazy">
+<img src="/images/guides/crystal-instant.webp" alt="Un Cúmulo Instantáneo de nivel 4 con cristales púrpuras" class="blueprint-img" width="165" height="207" loading="lazy">
 </div>
 
 * **Ve a por ellos cuando no haya ratas que matar.**
 * Si no hay ratas ni cristales de Guardián cerca de ti, teletranspórtate a un área que los tenga.
 
-#### El Racimo de Cristal Sagrado
+#### El Cúmulo de Cristal Sagrado
 
 <div class="guide-shots">
-<img src="/images/guides/crystal-center.webp" alt="El Racimo de Cristal Sagrado en el centro, con un rayo azul elevándose desde él" class="blueprint-img" width="212" height="200" loading="lazy">
+<img src="/images/guides/crystal-center.webp" alt="El Cúmulo de Cristal Sagrado en el centro, con un rayo azul elevándose desde él" class="blueprint-img" width="212" height="200" loading="lazy">
 </div>
 
-Cuando el centro se abre (los últimos 7 minutos): **teletranspórtate allí, activa tu habilidad de +15% de daño de héroe y ataca.**
+Cuando el centro se abre (los últimos 7 minutos): **¡teletranspórtate allí, activa tu habilidad de +15% de daño de héroe y ataca!**
 
 === pane--es--events--crystal--04--late ===
 ---
@@ -539,10 +539,10 @@ order: 4
 **El método tardío de Scotty**, para jugadores que luchan:
 
 1. **Entra al evento 10-15 minutos tarde.**
-2. **Toma las habilidades de lucha:** +1,500 cristales por cada rata asesinada, +25% de velocidad de marcha, +5,000 cristales por una captura exitosa, efectos negativos más cortos y +15% de daño de héroe durante 60 segundos.
+2. **Elige las habilidades de lucha:** +1,500 cristales por cada rata eliminada, +25% de velocidad de marcha, +5,000 cristales por una captura exitosa, efectos negativos más cortos y +15% de daño de héroe durante 60 segundos.
 3. **Mata tantas Ratas de la Plaga como puedas:** cada una vale 1,500 cristales con tu habilidad de nivel 1.
-4. **Saca a los jugadores de los racimos** una vez por minuto para obtener 5,000 cristales cada vez, y agarra los cristales que salgan.
-5. **¿No quedan ratas?** Toma los Racimos Instantáneos o teletranspórtate a donde estén los cristales de Guardián.
+4. **Saca a los jugadores de los cúmulos** una vez por minuto para obtener 5,000 cristales cada vez, y agarra los cristales que salgan.
+5. **¿No quedan ratas?** Toma los Cúmulos Instantáneos o teletranspórtate a donde estén los cristales de Guardián.
 6. **Cuando se abra el centro,** teletranspórtate allí, activa el +15% de daño de héroe y ataca.
 
 === pane--es--events--crystal--05--controls ===
@@ -568,7 +568,7 @@ Obtienes **1 teletransporte gratis cada 5 minutos**. La cuenta atrás debajo del
 <img src="/images/guides/crystal-notif.webp" alt="La lista de notificaciones, con temporizadores para las siguientes oleadas y la apertura de la Cueva Sagrada" class="blueprint-img" width="124" height="159" loading="lazy">
 </div>
 
-Los temporizadores muestran cuándo aparecerán los próximos Racimos Instantáneos y cuándo se abre el centro.
+Los temporizadores muestran cuándo aparecerán los próximos Cúmulos Instantáneos y cuándo se abre el centro.
 
 #### Botón de habilidad
 
@@ -581,7 +581,7 @@ La habilidad de nivel 5 **no es pasiva**: toca este símbolo y luego toca **Acti
 === guide--fr--events--crystal ===
 ---
 layout: guides
-title: "Vallée des amas de cristal"
+title: "Vallée de Cristal"
 subtitle: "Compétences, amas et comment remporter les cristaux"
 active_nav: guides
 guide_id: "crystal"
@@ -615,7 +615,7 @@ lang: "fr"
 order: 1
 ---
 
-La Vallée des amas de cristal est un chacun pour soi : tout le monde rassemble, vole et se bat pour des cristaux sur une même carte.
+La Vallée de Cristal, c'est chacun pour soi : tout le monde récolte, vole et se bat pour des cristaux sur une même carte.
 
 <div class="guide-shots">
 <img src="/images/guides/crystal-mapmini.webp" alt="La mini-carte de l'événement, avec des anneaux carrés autour du centre" class="blueprint-img" width="143" height="175" loading="lazy">
@@ -624,7 +624,7 @@ La Vallée des amas de cristal est un chacun pour soi : tout le monde rassemble,
 * **La carte est divisée en anneaux.** Chaque anneau carré représente un niveau : le gris le plus clair est le niveau 1, puis 2, 3, et enfin le centre.
 * **Plus le niveau est élevé, plus il y a de cristaux,** et plus la concurrence est rude.
 * **Le gros cristal au centre** (l'Amas de cristal sacré) s'ouvre pendant les **7 dernières minutes**.
-* **Des Rats de la peste** parcourent la carte. Les vaincre vous donne des cristaux de compétence, qui débloquent vos aptitudes.
+* **Des Rats de la peste** parcourent la carte. Les vaincre vous donne des cristaux de compétence, qui débloquent vos compétences.
 
 === pane--fr--events--crystal--02--skills ===
 ---
@@ -643,7 +643,7 @@ L'arbre de compétences comporte cinq niveaux, avec un choix entre deux compéte
 
 #### Niveau 1
 
-* **Gauche :** +1 080 cristaux de temps en temps.
+* **Gauche :** +1 080 cristaux à intervalles réguliers.
 * **Droite :** +1 500 cristaux pour chaque rat tué.
 * **Choix :** à droite si vous continuez à tuer des rats. À gauche si vous préférez arrêter une fois toutes vos compétences débloquées.
 
@@ -655,9 +655,9 @@ L'arbre de compétences comporte cinq niveaux, avec un choix entre deux compéte
 
 #### Niveau 3
 
-* **Gauche :** +5 000 cristaux lorsque vous **réussissez** à saisir un amas.
-* **Droite :** +5 000 cristaux lorsque vous **échouez** à saisir un amas.
-* **Choix :** si vous allez voler un amas occupé, à gauche si vous êtes susceptible de gagner, à droite si vous risquez de perdre. Cela dépend de votre force de frappe.
+* **Gauche :** +5 000 cristaux lorsque vous **réussissez** à prendre un amas.
+* **Droite :** +5 000 cristaux lorsque vous **échouez** à prendre un amas.
+* **Choix :** quand vous allez voler un amas occupé, à gauche si vous avez des chances de gagner, à droite si vous risquez de perdre. Tout dépend si vous frappez fort ou si vous encaissez de gros coups.
 
 #### Niveau 4
 
@@ -701,7 +701,7 @@ order: 3
 * Un **Gardien de cristal** (niveau 1, 2 ou 3) sous un amas signifie que personne ne l'a encore occupé. Lorsque vous l'atteignez, **3 cristaux apparaissent** et peuvent être récoltés par vos éclaireurs.
 * Plus le niveau de l'amas est élevé, plus il contient de cristaux, et plus son gain immédiat est important : **de 800 à 3 000 cristaux** instantanément.
 * Des cristaux apparaissent également autour d'un amas lorsqu'il est pris. **Volez-les, et faites vite !**
-* Avec la compétence de niveau 3 pour une saisie réussie, éjectez quelqu'un d'un amas **une fois par minute** pour obtenir 5 000 cristaux.
+* Avec la compétence de niveau 3 pour une prise réussie, éjectez quelqu'un d'un amas **une fois par minute** pour obtenir 5 000 cristaux.
 
 #### Amas instantanés
 
@@ -710,7 +710,7 @@ order: 3
 </div>
 
 * **Visez-les lorsqu'il n'y a plus de rats à tuer.**
-* S'il n'y a pas de rats ni de cristaux de Gardien près de vous, téléportez-vous vers une zone où il y en a.
+* S'il n'y a ni rats ni cristaux de Gardien près de vous, téléportez-vous vers une zone où il y en a.
 
 #### L'Amas de cristal sacré
 
@@ -732,7 +732,7 @@ order: 4
 **La méthode tardive de Scotty**, pour les joueurs qui privilégient le combat :
 
 1. **Rejoignez l'événement avec 10 à 15 minutes de retard.**
-2. **Prenez les compétences de combat :** +1 500 cristaux par rat tué, +25 % de vitesse de marche, +5 000 cristaux pour une saisie réussie, affaiblissements plus courts, et +15 % de dégâts de héros pendant 60 secondes.
+2. **Prenez les compétences de combat :** +1 500 cristaux par rat tué, +25 % de vitesse de marche, +5 000 cristaux pour une prise réussie, affaiblissements plus courts, et +15 % de dégâts de héros pendant 60 secondes.
 3. **Tuez autant de Rats de la peste que possible** : chacun vaut 1 500 cristaux avec votre compétence de niveau 1.
 4. **Éjectez les joueurs des amas** une fois par minute pour obtenir 5 000 cristaux à chaque fois, et ramassez les cristaux qui apparaissent.
 5. **Plus de rats ?** Visez les Amas instantanés ou téléportez-vous là où se trouvent les cristaux des Gardiens.
@@ -817,7 +817,7 @@ order: 1
 * **Карта поделена на кольца.** Каждое квадратное кольцо — это уровень: самый светлый серый — 1-й уровень, затем 2-й, 3-й и центр.
 * **Чем выше уровень, тем больше кристаллов** и тем выше конкуренция за них.
 * **Большой кристалл в центре** (Священное Кристальное Скопление) открывается на **последние 7 минут**.
-* **Чумные крысы** бродят по карте. Победа над ними дает вам кристальные навыки, которые открывают доступ к способностям.
+* **Чумные крысы** бродят по карте. За победу над ними вы получаете кристаллы навыков, которые открывают ваши навыки.
 
 === pane--ru--events--crystal--02--skills ===
 ---
@@ -832,13 +832,13 @@ order: 2
 <img src="/images/guides/crystal-tree.webp" alt="Дерево навыков: пять уровней, навык слева и навык справа" class="blueprint-img" width="268" height="443" loading="lazy">
 </div>
 
-Дерево навыков состоит из пяти уровней, на каждом из которых можно выбрать один из двух навыков. На разблокировку всех уровней требуется **2 300 кристальных навыков**. Выбирайте в зависимости от своего стиля игры: сбор или бой.
+Дерево навыков состоит из пяти уровней, на каждом из которых можно выбрать один из двух навыков. На разблокировку всех уровней требуется **2 300 кристаллов навыков**. Выбирайте в зависимости от своего стиля игры: сбор или бой.
 
 #### Уровень 1
 
 * **Слева:** +1 080 кристаллов через определенные промежутки времени.
 * **Справа:** +1 500 кристаллов за каждую убитую крысу.
-* **Выбор:** справа, если вы планируете продолжать убивать крыс. Слева, если вы перестанете это делать после открытия всех навыков.
+* **Выбор:** справа, если будете и дальше убивать крыс. Слева, если остановитесь, когда откроете все навыки.
 
 #### Уровень 2
 
@@ -850,12 +850,12 @@ order: 2
 
 * **Слева:** +5 000 кристаллов при **успешном** захвате скопления.
 * **Справа:** +5 000 кристаллов при **неудачном** захвате скопления.
-* **Выбор:** при попытке украсть занятое скопление: левый, если вы, скорее всего, победите, правый — если скорее проиграете. Зависит от того, насколько сильны ваши атаки или насколько тяжелый урон вы получаете.
+* **Выбор:** когда идете отбирать занятое скопление, слева, если скорее победите, справа, если скорее проиграете. Все зависит от того, сильно ли вы бьете или сами получаете тяжелый урон.
 
 #### Уровень 4
 
 * **Слева:** +15% к скорости сбора.
-* **Справа:** действие ослаблений сокращается на 30 секунд.
+* **Справа:** дебаффы действуют на 30 секунд меньше.
 * **Выбор:** слева для сборщиков, справа для атакующих.
 
 #### Уровень 5
@@ -864,7 +864,7 @@ order: 2
 * **Справа:** +50% к скорости сбора на 60 секунд (перезарядка 300 секунд).
 * **Выбор:** слева для бойцов, справа для сборщиков.
 
-#### Получение кристальных навыков
+#### Получение кристаллов навыков
 
 <div class="guide-shots">
 <img src="/images/guides/crystal-plaguerat.webp" alt="Чумная крыса 2-го уровня" class="blueprint-img" width="160" height="135" loading="lazy">
@@ -872,8 +872,8 @@ order: 2
 
 Прокачивайте дерево навыков, побеждая Чумных крыс:
 
-* **Крыса 1-го уровня** (200 тыс. мощи): 75 кристальных навыков.
-* **Крыса 2-го уровня** (500 тыс. мощи): 150 кристальных навыков.
+* **Крыса 1-го уровня** (200 тыс. мощи): 75 кристаллов навыков.
+* **Крыса 2-го уровня** (500 тыс. мощи): 150 кристаллов навыков.
 
 === pane--ru--events--crystal--03--clusters ===
 ---
@@ -892,7 +892,7 @@ order: 3
 </div>
 
 * Если под скоплением находится **Кристальный страж** (1, 2 или 3 уровня), значит, его еще никто не занял. Когда вы доберетесь до него, **выпадут 3 кристалла**, которые могут собрать ваши разведчики.
-* Чем выше уровень скопления, тем больше кристаллов для сбора оно содержит и тем больше его мгновенный выпад: **от 800 до 3 000 кристаллов** за раз.
+* Чем выше уровень скопления, тем больше в нем кристаллов для сбора и тем больше мгновенная добыча: **от 800 до 3 000 кристаллов** сразу.
 * Кристаллы также выпадают вокруг скопления, когда его захватывают. **Крадите их и делайте это быстро!**
 * С навыком 3-го уровня на успешный захват выбивайте игроков из скопления **раз в минуту**, чтобы получать по 5 000 кристаллов.
 
@@ -902,8 +902,8 @@ order: 3
 <img src="/images/guides/crystal-instant.webp" alt="Мгновенное скопление 4-го уровня с фиолетовыми кристаллами" class="blueprint-img" width="165" height="207" loading="lazy">
 </div>
 
-* **Отправляйтесь к ним, если нет крыс для убийства.**
-* Если рядом с вами нет крыс и кристальных стражей, телепортируйтесь в область, где они есть.
+* **Беритесь за них, когда нет крыс, которых можно убить.**
+* Если рядом нет ни крыс, ни кристаллов со Стражем, телепортируйтесь туда, где они есть.
 
 #### Священное Кристальное Скопление
 
@@ -925,10 +925,10 @@ order: 4
 **Метод позднего входа от Scotty** для тех, кто предпочитает сражаться:
 
 1. **Заходите в событие с опозданием на 10–15 минут.**
-2. **Берите боевые навыки:** +1 500 кристаллов за убийство крысы, +25% к скорости марша, +5 000 кристаллов за успешный захват, сокращение времени действия ослаблений и +15% к урону героя на 60 секунд.
+2. **Берите боевые навыки:** +1 500 кристаллов за убийство крысы, +25% к скорости марша, +5 000 кристаллов за успешный захват, более короткие дебаффы и +15% к урону героя на 60 секунд.
 3. **Убивайте как можно больше Чумных крыс**: каждая из них стоит 1 500 кристаллов благодаря навыку 1-го уровня.
 4. **Выбивайте игроков из скоплений** раз в минуту, получая по 5 000 кристаллов каждый раз, и подбирайте выпавшие кристаллы.
-5. **Крыс не осталось?** Занимайте Мгновенные скопления или телепортируйтесь туда, где есть Кристальные стражи.
+5. **Крыс не осталось?** Занимайте Мгновенные скопления или телепортируйтесь туда, где есть кристаллы со Стражем.
 6. **Когда открывается центр,** телепортируйтесь туда, активируйте бонус +15% к урону героя и атакуйте.
 
 === pane--ru--events--crystal--05--controls ===
@@ -948,7 +948,7 @@ order: 5
 
 Вы получаете **1 бесплатный телепорт каждые 5 минут**. Таймер под кнопкой показывает, когда будет доступен следующий.
 
-#### Уведомления и таймеры
+#### Таймеры уведомлений
 
 <div class="guide-shots">
 <img src="/images/guides/crystal-notif.webp" alt="Список уведомлений с таймерами до следующих волн и открытия Священной пещеры" class="blueprint-img" width="124" height="159" loading="lazy">
@@ -967,7 +967,7 @@ order: 5
 === guide--tr--events--crystal ===
 ---
 layout: guides
-title: "Kristal Kümesi Vadisi"
+title: "Kristal Vadisi"
 subtitle: "Yetenekler, kümeler ve kristaller nasıl kazanılır"
 active_nav: guides
 guide_id: "crystal"
@@ -1001,15 +1001,15 @@ lang: "tr"
 order: 1
 ---
 
-Kristal Kümesi Vadisi, herkesin tek bir harita üzerinde kristaller topladığı, çaldığı ve onlar için savaştığı bir herkes tek (free-for-all) etkinliğidir.
+Kristal Vadisi'nde herkes tek başınadır: herkes aynı haritada kristal toplar, çalar ve kristaller için savaşır.
 
 <div class="guide-shots">
-<img src="/images/guides/crystal-mapmini.webp" alt="Etkinliğin merkezinde kare halkalar bulunan mini haritası" class="blueprint-img" width="143" height="175" loading="lazy">
+<img src="/images/guides/crystal-mapmini.webp" alt="Etkinliğin mini haritası, merkezin çevresinde kare halkalar var" class="blueprint-img" width="143" height="175" loading="lazy">
 </div>
 
 * **Harita halkalar halindedir.** Her kare halka bir seviyedir: en açık gri 1. seviyedir, ardından 2, 3 ve merkez gelir.
 * **Seviye ne kadar yüksekse, o kadar çok kristal vardır** ve rekabet de o kadar fazladır.
-* **Merkezdeki büyük kristal** (Kutsal Kristal Kümesi), **son 7 dakika** kala açılır.
+* **Merkezdeki büyük kristal** (Kutsal Kristal Kümesi) **son 7 dakika** için açılır.
 * **Veba Fareleri** haritada dolaşır. Onları yenmek size yetenek kristallerini verir, bu da yeteneklerinizin kilidini açar.
 
 === pane--tr--events--crystal--02--skills ===
@@ -1035,14 +1035,14 @@ Yetenek ağacı beş seviyeden oluşur ve her birinde iki yetenek seçeneği bul
 
 #### 2. Seviye
 
-* **Sol:** Tek bir kahraman için +50 birlik kapasitesi.
+* **Sol:** Tek bir kahraman için +50 yürüyüş kapasitesi.
 * **Sağ:** +%25 yürüyüş hızı.
 * **Seçim:** Hız avantajı için sağ tarafı seçin.
 
 #### 3. Seviye
 
-* **Sol:** Bir kümeyi ele almada **başarılı** olduğunuzda +5.000 kristal.
-* **Sağ:** Bir kümeyi ele almada **başarısız** olduğunuzda +5.000 kristal.
+* **Sol:** Bir kümeyi ele geçirmeyi **başardığınızda** +5.000 kristal.
+* **Sağ:** Bir kümeyi ele geçirmeyi **başaramadığınızda** +5.000 kristal.
 * **Seçim:** Dolu bir kümeyi çalmaya gittiğinizde, kazanma ihtimaliniz yüksekse solu, kaybetme ihtimaliniz yüksekse sağı seçin. Bu, sert vuruş yapıp yapmadığınıza veya ağır darbeler alıp almadığınıza bağlıdır.
 
 #### 4. Seviye
@@ -1080,14 +1080,14 @@ order: 3
 #### Kristal kümeleri
 
 <div class="guide-shots">
-<img src="/images/guides/crystal-guardian.webp" alt="1. Seviye Kristal Muhafızı ile henüz kimsenin işgal etmediği 1. seviye Kristal Kümesi" class="blueprint-img" width="174" height="195" loading="lazy">
-<img src="/images/guides/crystal-victory.webp" alt="Yeni ele geçirilmiş (Zafer), etrafından üç kristal çıkan bir küme" class="blueprint-img" width="214" height="202" loading="lazy">
+<img src="/images/guides/crystal-guardian.webp" alt="İşgal edilmemiş 1. seviye Kristal Kümesi ve 1. seviye Kristal Muhafızı" class="blueprint-img" width="174" height="195" loading="lazy">
+<img src="/images/guides/crystal-victory.webp" alt="Yeni ele geçirilmiş bir küme (Zafer), çevresine üç kristal saçılıyor" class="blueprint-img" width="214" height="202" loading="lazy">
 </div>
 
 * Bir kümenin altındaki **Kristal Muhafızı** (1, 2 veya 3. seviye), henüz kimsenin onu işgal etmediği anlamına gelir. Oraya ulaştığınızda, keşif birimlerinizin toplayabileceği **3 kristal ortaya çıkar.**
-* Kümenin seviyesi ne kadar yüksekse, toplanacak o kadar çok kristal içerir ve anlık düşüşü o kadar büyük olur: bir defada **800 ila 3.000 kristal.**
+* Kümenin seviyesi ne kadar yüksekse, toplanacak o kadar çok kristal içerir ve anında düşen miktar o kadar büyük olur: bir defada **800 ila 3.000 kristal.**
 * Bir küme ele geçirildiğinde etrafında kristaller belirir. **Onları çalın ve hızlı olun!**
-* Başarılı bir ele geçirme için 3. seviye yeteneğiyle, dakikada bir kez birini kümeden uzaklaştırarak 5.000 kristal kazanın.
+* Başarılı ele geçirme için 3. seviye yeteneğiyle, **dakikada bir kez** birini bir kümeden atarak 5.000 kristal kazanın.
 
 #### Anlık kümeler
 
@@ -1115,12 +1115,12 @@ lang: "tr"
 order: 4
 ---
 
-**Scotty'nin savaşan oyuncular için geç yöntem stratejisi:**
+**Scotty'nin geç yöntemi**, savaşan oyuncular için:
 
 1. **Etkinliğe 10–15 dakika geç girin.**
 2. **Savaş yeteneklerini seçin:** Fare öldürme başına +1.500 kristal, +%25 yürüyüş hızı, başarılı ele geçirme için +5.000 kristal, daha kısa zayıflatıcılar ve 60 saniyeliğine +%15 kahraman hasarı.
 3. **Mümkün olduğunca çok Veba Faresi öldürün:** 1. seviye yeteneğinizle her biri 1.500 kristal değerindedir.
-4. **Oyuncuları kümelerden uzaklaştırın:** Her seferinde 5.000 kristal için dakikada bir kez yapın ve ortaya çıkan kristalleri kapın.
+4. **Oyuncuları kümelerden atın:** dakikada bir kez, her seferinde 5.000 kristal için, ve ortaya çıkan kristalleri kapın.
 5. **Fare kalmadı mı?** Anlık Kümelere gidin veya Muhafız kristallerinin olduğu yere ışınlanın.
 6. **Merkez açıldığında,** oraya ışınlanın, +%15 kahraman hasarı yeteneğini etkinleştirin ve saldırın.
 
@@ -1139,7 +1139,7 @@ order: 5
 <img src="/images/guides/crystal-teleport.webp" alt="Geri sayımı ile birlikte ışınlanma butonu" class="blueprint-img" width="125" height="118" loading="lazy">
 </div>
 
-**Her 5 dakikada bir ücretsiz ışınlanma** kazanırsınız. Butonun altındaki geri sayım, bir sonrakinin ne zaman hazır olacağını gösterir.
+**Her 5 dakikada 1 ücretsiz ışınlanma** hakkınız olur. Düğmenin altındaki geri sayım, bir sonrakinin ne zaman hazır olacağını gösterir.
 
 #### Bildirim zamanlayıcıları
 
@@ -1160,7 +1160,7 @@ Zamanlayıcılar, sonraki Anlık Kümelerin ne zaman görüneceğini ve merkezin
 === guide--uk--events--crystal ===
 ---
 layout: guides
-title: "Кришталева долина"
+title: "Кришталева Долина"
 subtitle: "Навички, скупчення та як здобути кристали"
 active_nav: guides
 guide_id: "crystal"
@@ -1194,7 +1194,7 @@ lang: "uk"
 order: 1
 ---
 
-Кришталева долина — це формат «кожен сам за себе»: усі збирають, крадуть і б’ються за кристали на одній карті.
+Кришталева Долина — це формат «кожен сам за себе»: усі збирають, крадуть і б’ються за кристали на одній карті.
 
 <div class="guide-shots">
 <img src="/images/guides/crystal-mapmini.webp" alt="Міні-карта події з квадратними кільцями навколо центру" class="blueprint-img" width="143" height="175" loading="lazy">
@@ -1203,7 +1203,7 @@ order: 1
 * **Карта розділена на кільця.** Кожне квадратне кільце — це рівень: найсвітліше сіре — це 1-й рівень, потім 2-й, 3-й, а далі — центр.
 * **Чим вищий рівень, тим більше кристалів** і тим вища конкуренція за них.
 * **Великий кристал у центрі** (Священне кришталеве скупчення) відкривається на **останні 7 хвилин**.
-* **Чумні пацюки** бродять картою. Перемога над ними дає кристали навичок, які відкривають ваші вміння.
+* **Чумні пацюки** бродять картою. Перемога над ними дає кристали навичок, які відкривають ваші навички.
 
 === pane--uk--events--crystal--02--skills ===
 ---
@@ -1222,9 +1222,9 @@ order: 2
 
 #### Рівень 1
 
-* **Ліворуч:** +1080 кристалів кожні певний час.
+* **Ліворуч:** +1080 кристалів через певні проміжки часу.
 * **Праворуч:** +1500 кристалів за кожного вбитого пацюка.
-* **Вибір:** праворуч, якщо збираєтесь постійно вбивати пацюків. Ліворуч, якщо плануєте зупинитися, коли всі навички будуть відкриті.
+* **Вибір:** праворуч, якщо й далі вбиватимете пацюків. Ліворуч, якщо зупинитеся, коли відкриєте всі навички.
 
 #### Рівень 2
 
@@ -1235,14 +1235,14 @@ order: 2
 #### Рівень 3
 
 * **Ліворуч:** +5000 кристалів, коли ви **успішно** захоплюєте скупчення.
-* **Праворуч:** +5000 кристалів, коли ви **не встигаєте** захопити скупчення.
-* **Вибір:** якщо намагаєтеся вкрасти зайняте скупчення, ліворуч, якщо ви, ймовірно, виграєте; праворуч, якщо ви, ймовірно, програєте. Це залежить від того, чи завдаєте ви сильних ударів, чи самі отримуєте важкі втрати.
+* **Праворуч:** +5000 кристалів, коли вам **не вдається** захопити скупчення.
+* **Вибір:** коли йдете відбирати зайняте скупчення, ліворуч, якщо ви, ймовірно, переможете, праворуч, якщо ви, ймовірно, програєте. Усе залежить від того, чи сильно б'єте ви, чи самі зазнаєте важких ударів.
 
 #### Рівень 4
 
 * **Ліворуч:** +15% до швидкості збору.
-* **Праворуч:** дії негативних ефектів коротші на 30 секунд.
-* **Вибір:** ліворуч для збирачів, праворуч для атакуючих.
+* **Праворуч:** дебафи діють на 30 секунд менше.
+* **Вибір:** ліворуч для збирачів, праворуч для тих, хто атакує.
 
 #### Рівень 5
 
@@ -1273,11 +1273,11 @@ order: 3
 #### Кришталеві скупчення
 
 <div class="guide-shots">
-<img src="/images/guides/crystal-guardian.webp" alt="Кришталеве скупчення 1-го рівня, не зайняте, з вартовим кристалів 1-го рівня" class="blueprint-img" width="174" height="195" loading="lazy">
+<img src="/images/guides/crystal-guardian.webp" alt="Кришталеве скупчення 1-го рівня, не зайняте, з Вартовим кристалів 1-го рівня" class="blueprint-img" width="174" height="195" loading="lazy">
 <img src="/images/guides/crystal-victory.webp" alt="Щойно захоплене скупчення (Перемога), з трьома кристалами, що випали навколо" class="blueprint-img" width="214" height="202" loading="lazy">
 </div>
 
-* **Вартівний кристалів** (1, 2 або 3 рівня) під скупченням означає, що його ще ніхто не зайняв. Коли ви досягнете його, **випадуть 3 кристали**, які зможуть зібрати ваші розвідники.
+* **Вартовий кристалів** (1, 2 або 3 рівня) під скупченням означає, що його ще ніхто не зайняв. Коли ви досягнете його, **випадуть 3 кристали**, які зможуть зібрати ваші розвідники.
 * Чим вищий рівень скупчення, тим більше кристалів воно містить і тим більша його миттєва винагорода: **від 800 до 3000 кристалів** за раз.
 * Кристали також з'являються навколо скупчення, коли його захоплюють. **Вкрадьте їх і дійте швидко!**
 * Завдяки навичці 3-го рівня на успішне захоплення, вибивайте гравців зі скупчення **раз на хвилину**, щоб отримувати по 5000 кристалів.
@@ -1288,8 +1288,8 @@ order: 3
 <img src="/images/guides/crystal-instant.webp" alt="Миттєве скупчення 4-го рівня з фіолетовими кристалами" class="blueprint-img" width="165" height="207" loading="lazy">
 </div>
 
-* **Звертайте увагу на них, коли поблизу немає пацюків для вбивства.**
-* Якщо немає пацюків і кристалів вартових поруч, телепортуйтеся в зону, де вони є.
+* **Беріться за них, коли немає пацюків, яких можна вбити.**
+* Якщо поруч немає ні пацюків, ні кристалів із Вартовим, телепортуйтеся туди, де вони є.
 
 #### Священне кришталеве скупчення
 
@@ -1308,13 +1308,13 @@ lang: "uk"
 order: 4
 ---
 
-**Метод пізнього входу від Скотті**, для гравців, які воюють:
+**Метод пізнього входу від Scotty** для гравців, які воюють:
 
 1. **Заходьте на подію із запізненням на 10–15 хвилин.**
 2. **Оберіть бойові навички:** +1500 кристалів за вбивство пацюка, +25% до швидкості маршу, +5000 кристалів за успішне захоплення, коротші дебафи та +15% до шкоди героїв на 60 секунд.
 3. **Вбивайте якомога більше Чумних пацюків**: кожен з них приносить 1500 кристалів завдяки вашій навичці 1-го рівня.
 4. **Вибивайте гравців зі скупчень** раз на хвилину, щоб отримувати 5000 кристалів кожного разу, і хапайте кристали, що випадають.
-5. **Не залишилося пацюків?** Займайте миттєві скупчення або телепортуйтеся туди, де є кристали вартових.
+5. **Не залишилося пацюків?** Займайте миттєві скупчення або телепортуйтеся туди, де є кристали з Вартовим.
 6. **Коли центр відкривається,** телепортуйтеся туди, активуйте +15% до шкоди героїв і атакуйте.
 
 === pane--uk--events--crystal--05--controls ===
@@ -1353,7 +1353,7 @@ order: 5
 === guide--it--events--crystal ===
 ---
 layout: guides
-title: "Valle dei Cristalli"
+title: "Valle di Cristallo"
 subtitle: "Abilità, cluster e come conquistare i cristalli"
 active_nav: guides
 guide_id: "crystal"
@@ -1387,7 +1387,7 @@ lang: "it"
 order: 1
 ---
 
-La Valle dei Cristalli è un "tutti contro tutti": chiunque raccoglie, ruba e combatte per i cristalli su un'unica mappa.
+La Valle di Cristallo è un “tutti contro tutti”: ognuno raccoglie, ruba e combatte per i cristalli su un'unica mappa.
 
 <div class="guide-shots">
 <img src="/images/guides/crystal-mapmini.webp" alt="La minimappa dell'evento, con anelli quadrati attorno al centro" class="blueprint-img" width="143" height="175" loading="lazy">
@@ -1415,7 +1415,7 @@ L'albero delle abilità ha cinque livelli, con una scelta tra due abilità per c
 
 #### Livello 1
 
-* **Sinistra:** +1.080 cristalli ogni tanto.
+* **Sinistra:** +1.080 cristalli a intervalli regolari.
 * **Destra:** +1.500 cristalli per ogni ratto ucciso.
 * **Scelta:** destra se intendi continuare a uccidere ratti. Sinistra se smetterai una volta sbloccate tutte le abilità.
 
@@ -1429,7 +1429,7 @@ L'albero delle abilità ha cinque livelli, con una scelta tra due abilità per c
 
 * **Sinistra:** +5.000 cristalli quando **riesci** a conquistare un cluster.
 * **Destra:** +5.000 cristalli quando **fallisci** la conquista di un cluster.
-* **Scelta:** quando cerchi di rubare un cluster occupato, sinistra se pensi di vincere, destra se pensi di perdere. Dipende dal fatto che tu infligga colpi pesanti o che tu ne subisca.
+* **Scelta:** quando vai a rubare un cluster occupato, sinistra se è probabile che tu vinca, destra se è probabile che tu perda. Dipende se infliggi colpi pesanti o se li subisci.
 
 #### Livello 4
 
@@ -1471,7 +1471,7 @@ order: 3
 </div>
 
 * Un **Guardiano del Cristallo** (livello 1, 2 o 3) sotto un cluster significa che nessuno lo ha ancora occupato. Quando lo raggiungi, **escono 3 cristalli** che i tuoi esploratori possono raccogliere.
-* Più alto è il livello del cluster, più cristalli contiene da raccogliere e più grande è il rilascio immediato: **da 800 a 3.000 cristalli** in un colpo solo.
+* Più alto è il livello del cluster, più cristalli contiene da raccogliere e più grande è il bottino immediato: **da 800 a 3.000 cristalli** in un colpo solo.
 * I cristalli escono anche attorno a un cluster quando viene preso. **Rubali, e sii veloce!**
 * Con l'abilità di livello 3 per una conquista riuscita, scaccia qualcuno da un cluster **una volta al minuto** per ottenere 5.000 cristalli.
 
@@ -1482,7 +1482,7 @@ order: 3
 </div>
 
 * **Punta a questi quando non ci sono ratti da uccidere.**
-* Se non ci sono ratti e non ci sono cristalli del Guardiano vicino a te, teletrasportati in un'area dove si trovano.
+* Se vicino a te non ci sono né ratti né cristalli del Guardiano, teletrasportati in un'area dove si trovano.
 
 #### Il Sacro Cluster di Cristalli
 
@@ -1494,14 +1494,14 @@ Quando il centro si apre (gli ultimi 7 minuti): **teletrasportati lì, attiva la
 
 === pane--it--events--crystal--04--late ===
 ---
-title: "Metodo Late"
+title: "Metodo tardivo"
 nav_id: "late"
 parent_guide: "crystal"
 lang: "it"
 order: 4
 ---
 
-**Il metodo "late" di Scotty**, per i giocatori che combattono:
+**Il metodo tardivo di Scotty**, per i giocatori che combattono:
 
 1. **Entra nell'evento con 10–15 minuti di ritardo.**
 2. **Scegli le abilità di combattimento:** +1.500 cristalli per ogni ratto ucciso, +25% velocità di marcia, +5.000 cristalli per una conquista riuscita, debuff più brevi e +15% danni eroe per 60 secondi.
@@ -1527,7 +1527,7 @@ order: 5
 
 Ottieni **1 teletrasporto gratuito ogni 5 minuti**. Il conto alla rovescia sotto il pulsante mostra quando il prossimo sarà pronto.
 
-#### Timer notifiche
+#### Timer delle notifiche
 
 <div class="guide-shots">
 <img src="/images/guides/crystal-notif.webp" alt="La lista delle notifiche, con i timer per le prossime ondate e l'apertura della Sacra Caverna" class="blueprint-img" width="124" height="159" loading="lazy">
