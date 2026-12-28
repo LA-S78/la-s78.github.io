@@ -491,9 +491,7 @@ bot_lantern:
   album_summary: |-
     Niveau **{level}** · {into}/{need} XP
     **{have}/{total}** autocollants collectés · **{shiny}** Brillants
-  album_missing: "???"
   album_empty: 'Pas encore d''autocollants : alimentez la balise, et réclamez ce qui tombe.'
-  book_heading: "[{tag}] Journal de terrain · {set}"
   book_subheading: "{name} · {have}/{total} · {shiny} Brillants"
   book_guests: "[{tag}] Autocollants invités"
   album_guests: "🤝 **Invités de [{tag}]**"

@@ -302,8 +302,11 @@ Pick 3 to 5 players, ideally in different time zones.
       for **This week** late on Sunday.
 - [ ] `/lantern` is gone from Discord's command list; `/fire` does everything it did.
 - [ ] **📖** (My album) and `/fire action:📖 My album` show each player their own stickers,
-      as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages
-      (four spreads); the missing stickers are silhouettes. Check it on a phone too.
+      as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages.
+      Only stickers the player has are in it; each heading counts its section ("Heroes · 5/31"),
+      and the achievements at the end are all there, missing ones as silhouettes. **Jump to…**
+      opens a section, in a shared album too. A player with none sees one empty spread, then the
+      achievements. Check it on a phone too.
 - [ ] **Spark rounds on the page:** a Steward presses the test panel's **Start a spark round**
       (or a stoke starts one). On the page (several players, phones too, and in the Activity):
       five lanterns hanging from a rope over the beacon, swaying a little, sparks rising to

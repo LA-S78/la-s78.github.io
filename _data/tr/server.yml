@@ -491,9 +491,7 @@ bot_lantern:
   album_summary: |-
     Seviye **{level}** · {into}/{need} XP
     Toplanan **{have}/{total}** çıkartma · **{shiny}** Parlak
-  album_missing: "???"
   album_empty: 'Henüz çıkartma yok: feneri körükle ve düşenleri al.'
-  book_heading: "[{tag}] Saha günlüğü · {set}"
   book_subheading: "{name} · {have}/{total} · {shiny} Parlak"
   book_guests: "[{tag}] Misafir çıkartmaları"
   album_guests: "🤝 **[{tag}]'den misafirler**"

@@ -1161,6 +1161,7 @@ const count = (uid, event, more = {}) =>
 const BUTTON_EVENTS = {
   album: 'album',
   book: 'album',
+  jump: 'album',
   profile: 'album',
   view: 'album',
   refresh: 'refresh',
@@ -1180,8 +1181,8 @@ const BUTTON_EVENTS = {
 };
 
 // --- Buttons: lantern:stoke | lantern:claim | lantern:album | lantern:book:<spread> |
-// lantern:profile[:turn] | lantern:share:book:<spread> | lantern:share:profile |
-// lantern:view:<owner>:book:<spread> ---
+// lantern:jump:<spread> (its choice a section) | lantern:profile[:turn] | lantern:share:book:<spread> | lantern:share:profile |
+// lantern:view:<owner>:book|jump:<spread> ---
 
 export async function handleLanternButton(ctx) {
   const { res, interaction, custom_id } = ctx;
@@ -1270,6 +1271,11 @@ export async function handleLanternButton(ctx) {
       // ◀ ▶ in the album: the same private message, turned to another spread
       const spread = Number.parseInt(custom_id.split(':')[2], 10) || 0;
       return await showAlbum(ctx, { uid, name, site }, { spread, turn: true });
+    }
+    if (action === 'jump') {
+      // "Jump to" in the album: the same private message, turned to that section
+      const section = String(interaction.data?.values?.[0] || 'set');
+      return await showAlbum(ctx, { uid, name, site }, { section, turn: true });
     }
     if (action === 'profile') {
       // From the album: the same private message; elsewhere a new one
@@ -2861,14 +2867,50 @@ function albumEmbed(p, name, have, shiny, { open = false } = {}) {
  * for Odds & ends.
  */
 
+// The album's sections in Discord (api/_lantern_book.js albumSpreads): each one's mark in the
+// "Jump to" menu, and its heading in the book ('set' the set's own; a guest alliance by its tag)
+const SECTION_ICONS = {
+  set: '📖',
+  achieve: '🏆',
+  heroes: '🦸',
+  fire: '🔥',
+  extras: '🎲',
+  afar: '🌍',
+};
+const sectionIcon = (tag) => SECTION_ICONS[tag] || (eraOfGroup(tag) ? '⏳' : '🤝');
+const SECTION_KEYS = {
+  achieve: 'book_achievements',
+  heroes: 'book_heroes',
+  fire: 'book_fire',
+  extras: 'book_extras',
+  afar: 'book_afar',
+};
+const sectionName = (tag) => {
+  if (tag === 'set') return `[${LANTERN_SET.alliance}] ${LANTERN_SET.name}`;
+  if (SECTION_KEYS[tag]) return say(`bot_lantern.${SECTION_KEYS[tag]}`);
+  if (eraOfGroup(tag)) return say('bot_lantern.book_era', { n: eraOfGroup(tag) });
+  return say('bot_lantern.book_guests', { tag });
+};
+const sectionOf = (s) => (isGuest(s) ? guestGroup(s) : 'set');
+
+/** How much of each section a player has: tag → "17/88" ('' for the achievements). */
+function sectionCounts(p, stickers) {
+  const all = {};
+  for (const s of stickers) {
+    const c = (all[sectionOf(s)] ||= { have: 0, of: 0 });
+    c.of += 1;
+    if (p.stickers[s.id]) c.have += 1;
+  }
+  return (tag) => (all[tag] ? `${all[tag].have}/${all[tag].of}` : '');
+}
+
 /**
- * The album as text, rarest first: the stickers held (×2, ✦ Shiny) and ??? for the rest; a
- * guest alliance's stickers after, under their own heading.
+ * The album as text, rarest first: only the stickers held (×2, ✦ Shiny), as in the book
+ * (`stickers`: those, `counts`: sectionCounts); each other section after, under its heading.
  */
-function albumText(p, stickers, embed) {
+function albumText(p, stickers, counts, embed) {
   const label = (s) => {
     const got = p.stickers[s.id];
-    if (!got) return say('bot_lantern.album_missing');
     return `**${s.name}**${s.rank === 'R5' ? ' 👑' : ''}${got.shiny ? ' ✦' : ''}${got.n > 1 ? ` ×${got.n}` : ''}`;
   };
   const byRarity = (list) =>
@@ -2879,8 +2921,7 @@ function albumText(p, stickers, embed) {
   const rows = byRarity(stickers.filter((s) => !isGuest(s)));
   const tags = [...new Set(stickers.filter(isGuest).map(guestGroup))].sort(afarLast);
   for (const tag of tags) {
-    rows.push(
-      '',
+    const heading =
       tag === 'heroes'
         ? say('bot_lantern.album_heroes')
         : eraOfGroup(tag)
@@ -2891,8 +2932,8 @@ function albumText(p, stickers, embed) {
               ? say('bot_lantern.album_extras')
               : tag === 'afar'
                 ? say('bot_lantern.album_afar')
-                : say('bot_lantern.album_guests', { tag }),
-    );
+                : say('bot_lantern.album_guests', { tag });
+    rows.push('', `${heading} · ${counts(tag)}`);
     rows.push(...byRarity(stickers.filter((s) => isGuest(s) && guestGroup(s) === tag)));
   }
   // The achievements: the earned ones by name, the rest by what they need
@@ -2923,14 +2964,44 @@ const shareButton = (target) => ({
 });
 
 /**
- * ◀ ▶ under the book: the spread before and after (greyed at the ends); then Profile, and on
- * a row of its own (a row holds five), Share for the spread shown.
+ * "Jump to" under the book, then ◀ ▶: the spread before and after (greyed at the ends); then
+ * Profile, and on a row of its own (a row holds five), Share for the spread shown.
  */
 function bookButtons(spread, total, opts = {}) {
-  if (opts.owner) return bookRow(spread, total, opts);
+  if (opts.owner) return [...jumpRow(spread, opts), ...bookRow(spread, total, opts)];
   return [
+    ...jumpRow(spread, opts),
     ...bookRow(spread, total, opts),
     { type: 1, components: [shareButton(`book:${spread}`)] },
+  ];
+}
+
+/**
+ * The "Jump to" menu: the sections the album has, each with how much of it is found. Its id
+ * carries the spread, so that Discord shows a fresh menu on each page rather than the last
+ * choice made (it is not read back).
+ */
+function jumpRow(spread, { sections = [], owner = null } = {}) {
+  if (sections.length < 2) return [];
+  return [
+    {
+      type: 1,
+      components: [
+        {
+          type: 3,
+          custom_id: `lantern:${owner ? `view:${owner}:` : ''}jump:${spread}`,
+          placeholder: say('bot_lantern.book_jump'),
+          // (a menu holds 25; the achievements, last, are always in it)
+          options: [...sections.slice(0, -1).slice(0, 24), sections.at(-1)].map(
+            ({ tag, count: found }) => ({
+              label: [sectionName(tag), found].filter(Boolean).join(' · ').slice(0, 100),
+              value: tag,
+              emoji: { name: sectionIcon(tag) },
+            }),
+          ),
+        },
+      ],
+    },
   ];
 }
 
@@ -3125,8 +3196,8 @@ async function shareAnswer(ctx, { waitUntil, text, draw, what }) {
 
 /**
  * The album (step R2): the field journal as a picture of an open book, two pages and eight
- * stickers to a spread, rarest first, with the missing ones as silhouettes, ◀ ▶ to turn and
- * Profile to see the player's card. As text where it can't be drawn.
+ * stickers to a spread, rarest first, only the ones the player has, ◀ ▶ to turn, "Jump to" for
+ * a section and Profile to see the player's card. As text where it can't be drawn.
  */
 /**
  * Is this album or card one everyone sees? Shared or posted openly: yes. A look at someone's
@@ -3141,16 +3212,20 @@ const forAll = (ctx, { share, view, pub }) =>
 async function showAlbum(
   ctx,
   { uid, name, site },
-  { spread = 0, turn = false, share = false, view = false, pub = false } = {},
+  { spread = 0, section = '', turn = false, share = false, view = false, pub = false } = {},
 ) {
   // A copy everyone sees is in English whoever shares or turns it (as the game's message).
   // A hidden look at someone's stays in the reader's language (it did until 2026-12-23,
   // when every look at someone's went to English by mistake)
   if (forAll(ctx, { share, view, pub }) && language() !== 'en')
     return inLocale('en', () =>
-      showAlbum(ctx, { uid, name, site }, { spread, turn, share, view, pub }),
+      showAlbum(ctx, { uid, name, site }, { spread, section, turn, share, view, pub }),
     );
   const [p, stickers] = await Promise.all([readPlayer(uid), currentStickers()]);
+  // Only what the player has, so no pages of silhouettes to turn (owner, 2026-12-28); the counts
+  // in the headings say how much of each section is still to find
+  const mine = stickers.filter((s) => p.stickers[s.id]);
+  const counts = sectionCounts(p, stickers);
   const have = Object.keys(p.stickers).length;
   const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
   // Shared, or a look at someone's: their ◀ ▶ / Profile only (no coins, no shop)
@@ -3161,39 +3236,25 @@ async function showAlbum(
     share,
     pub,
     what: 'book',
-    text: () => ({ embeds: [albumText(p, stickers, embed)], components: [], attachments: [] }),
+    text: () => ({ embeds: [albumText(p, mine, counts, embed)], components: [], attachments: [] }),
     draw: async () => {
       // Loaded only here: the drawing tools are large (as the calendar cards)
       const { bookImage } = await import('./_lantern_book.js');
       const out = await bookImage({
-        stickers,
+        stickers: mine,
         owned: p.stickers,
         cover: wornPicture(p, 'cover'),
         spread,
+        section,
         site,
         rarityName,
         level: p.level,
         achieved: achievementList(p).map((a) => ({ ...a, word: achieveWord(a, say) })),
         achieveName: (id) => say(`bot_lantern.title_${id}`),
         levelWord: (level) => say('bot_lantern.achieve_level', { level }),
-        title: say('bot_lantern.book_heading', {
-          tag: LANTERN_SET.alliance,
-          set: LANTERN_SET.name,
-        }),
-        guestTitle: (tag) =>
-          tag === 'achieve'
-            ? say('bot_lantern.book_achievements')
-            : tag === 'heroes'
-              ? say('bot_lantern.book_heroes')
-              : eraOfGroup(tag)
-                ? say('bot_lantern.book_era', { n: eraOfGroup(tag) })
-                : tag === 'fire'
-                  ? say('bot_lantern.book_fire')
-                  : tag === 'extras'
-                    ? say('bot_lantern.book_extras')
-                    : tag === 'afar'
-                      ? say('bot_lantern.book_afar')
-                      : say('bot_lantern.book_guests', { tag }),
+        title: sectionName('set'),
+        guestTitle: sectionName,
+        counted: (tag) => counts(tag ?? 'set'),
         subtitle: say('bot_lantern.book_subheading', {
           name,
           have,
@@ -3217,6 +3278,7 @@ async function showAlbum(
           components: bookButtons(out.spread, out.total, {
             reroll: sparesOffered(p),
             owner: open ? uid : null,
+            sections: out.sections.map(({ tag }) => ({ tag, count: counts(tag) })),
           }),
         },
       };
@@ -3336,18 +3398,22 @@ async function showProfile(
 
 /**
  * The buttons under a shared album or card, or a look at someone's (lantern:view:<owner>:
- * book:<n> | profile): anyone turns that message itself (owner, 2026-12-16: "everyone can
+ * book:<n> | jump:<n> | profile): anyone turns that message itself (owner, 2026-12-16: "everyone can
  * flip through the shared copy's pages", then Profile and Album back on them).
  */
 async function doView(ctx, { site, customId }) {
   const [, , owner, what, at] = customId.split(':');
   if (!/^\d{1,25}$/.test(owner || ''))
     return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
-  if (what !== 'book' && what !== 'profile')
+  if (!['book', 'jump', 'profile'].includes(what))
     return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
   const name = (await readPlayer(owner)).name || '?';
   if (what === 'profile')
     return showProfile(ctx, { uid: owner, name, site }, { turn: true, view: true });
+  if (what === 'jump') {
+    const section = String(ctx.interaction?.data?.values?.[0] || 'set');
+    return showAlbum(ctx, { uid: owner, name, site }, { section, turn: true, view: true });
+  }
   const spread = Number.parseInt(at, 10) || 0;
   return showAlbum(ctx, { uid: owner, name, site }, { spread, turn: true, view: true });
 }
