@@ -243,7 +243,8 @@ export const flameOf = (id) => {
 };
 
 /**
- * Fire shapes: the whole fire drawn as something else (a storm over the bowl, a phoenix in it),
+ * Fire shapes: the whole fire drawn as something else (a storm over the bowl, a phoenix in it, a
+ * fire trapped in ice),
  * in the player's own colour, with Black and Starfire over it as they have them (owner,
  * 2026-12-28: sold by the Wandering Trader, "only one being available per week", 1,000 coins).
  * Each has its folder in the picture store and the colours its pictures are made in besides the
@@ -258,6 +259,7 @@ export const flameOf = (id) => {
 const SHAPES = {
   storm: { dir: 'storm/v1', colours: ['indigo', 'gold'], own: 'indigo', emoji: '🌩️' },
   phoenix: { dir: 'phoenix/v1', colours: ['gold'], own: '', emoji: '🦅' },
+  frostfire: { dir: 'frostfire/v1', colours: ['gold'], own: '', emoji: '🧊' },
 };
 export const SHAPE_COST = 1000;
 /** Every shape's own colour (Indigo): chosen like a colour, by an owner of its shape. */
@@ -269,7 +271,7 @@ export const shapeEmoji = (id) => (Object.hasOwn(SHAPES, id) ? SHAPES[id].emoji 
  * should then take), so the week under way never changes. A shape in no line isn't in the game
  * yet: Stewards alone may stoke in it (setTrial).
  */
-const SHAPE_TURNS = [{ from: '2026-12-28', shapes: ['storm', 'phoenix'] }];
+const SHAPE_TURNS = [{ from: '2026-12-28', shapes: ['frostfire', 'storm', 'phoenix'] }];
 const sold = (id) => SHAPE_TURNS.some((l) => l.shapes.includes(id));
 
 /** The trader's shape this week ('' before the first). */

@@ -1019,9 +1019,9 @@ Discord Developer Portal → the app → **Activities → URL Mappings** → add
 
 Tell Claude the address (it isn't a secret), or put it in `picture_host` in `_config.yml`. After
 the next deploy, Stewards see a fire shape menu on the Lantern page's **Fire** tab, under **Only for
-testing**: pick the storm or the phoenix, a colour, its strength, and Black or Starfire over it. It shows on your
-screen only. A shape the trader doesn't sell yet also has **My real stokes**: turned on, everyone sees it from your next stoke. (The storm and the phoenix are sold by the Wandering Trader, one a week: `SHAPE_TURNS`, `api/_lantern_flames.js`.) Try it on the website and in the Activity, on a phone too. (It needs their
-pictures in the store, under `lantern/storm/v1/` and `lantern/phoenix/v1/`; the trial picture was for the first test.)
+testing**: pick a shape, a colour, its strength, and Black or Starfire over it. It shows on your
+screen only. A shape the trader doesn't sell yet also has **My real stokes**: turned on, everyone sees it from your next stoke. (The storm, the phoenix and Frostfire are sold by the Wandering Trader, one a week: `SHAPE_TURNS`, `api/_lantern_flames.js`.) Try it on the website and in the Activity, on a phone too. (It needs their
+pictures in the store, under `lantern/storm/v1/`, `lantern/phoenix/v1/` and `lantern/frostfire/v1/`; the trial picture was for the first test.)
 
 **6. Uploading from Claude**
 

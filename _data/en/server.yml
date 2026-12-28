@@ -774,6 +774,7 @@ bot_lantern:
   shape_plain: "Brazier fire"
   shape_storm: "Storm"
   shape_phoenix: "Phoenix"
+  shape_frostfire: "Frostfire"
   shop_flames_worn_shape: "**In the shape of:** {emoji} {name}"
   shop_shape_wear_opt: "Flame shape: {name}"
   shop_shape_plain_opt: "Flame shape: back to the brazier fire"

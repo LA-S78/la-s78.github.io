@@ -2890,6 +2890,7 @@ const FIRE_SHAPES = {
     sold: true,
   },
   phoenix: { dir: 'phoenix/v1', colours: ['gold', ...COLOUR_IDS], sold: true },
+  frostfire: { dir: 'frostfire/v1', colours: ['gold', ...COLOUR_IDS], sold: true },
 };
 /** '<shape>/<look>' ('storm/indigo-black') as its picture's address; '' if there's no such one. */
 function shapeSrc(picked, theme, st) {
