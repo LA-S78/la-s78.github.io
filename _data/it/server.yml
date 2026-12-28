@@ -515,6 +515,7 @@ bot_lantern:
   album_fire: "🔥 **Gioco del fuoco**"
   album_achievements: "🏆 **Obiettivi**"
   album_achieve_locked: "🔒 Livello {level}"
+  book_jump: Vai a…
   book_spread: Pagina {n} di {total}
   btn_book_prev: Indietro
   btn_book_next: Avanti
@@ -725,6 +726,10 @@ bot_lantern:
   trader_title_owned: "**Titolo della settimana:** {name} · ✅ tuo"
   trader_shape: "**Forma della fiamma della settimana:** {emoji} {name} · {cost} 🪙 (una forma a settimana; tua per sempre una volta acquistata)"
   trader_shape_owned: "**Forma della fiamma della settimana:** {emoji} {name} · ✅ tua"
+  trader_frame: "**La sua cornice:** {emoji} {name} · {cost} 🪙 (nel menu qui sotto)"
+  trader_frame_owned: "**La sua cornice:** {emoji} {name} · ✅ tua"
+  trader_cover: "**Il suo libro dell'album:** {emoji} {name} · {cost} 🪙 (nel menu qui sotto)"
+  trader_cover_owned: "**Il suo libro dell'album:** {emoji} {name} · ✅ tuo"
   trader_goal: "**Obiettivo dell'alleanza:** donate monete insieme. A {need} 🪙, la probabilità di ritrovamento di tutti aumenta del {pct}% per {hours} ore."
   trader_goal_bar: "{bar} {given}/{need} 🪙"
   trader_goal_done: "✅ L'obiettivo di questa settimana è raggiunto. Uno nuovo inizia lunedì."
@@ -794,6 +799,12 @@ bot_lantern:
   shop_flame_bought_now: "{emoji} **{name}** è tuo: le tue alimentazioni bruciano con esso ora. 🪙 {coins} rimanenti."
   look_frame_fire: Anello di fuoco
   look_cover_fire: Tomo ardente
+  look_frame_phoenix: Anello della Fenice
+  look_cover_phoenix: Tomo della Fenice
+  look_frame_frostfire: Anello del Fuoco gelido
+  look_cover_frostfire: Tomo del Fuoco gelido
+  look_frame_storm: Anello della Burrasca
+  look_cover_storm: Tomo della Burrasca
   look_frame_none: Cornice semplice
   look_cover_none: Libro semplice
   shop_title_looks: "🖼️ Cornici e copertine"

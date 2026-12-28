@@ -515,6 +515,7 @@ bot_lantern:
   album_fire: "🔥 **Juego de fuego**"
   album_achievements: "🏆 **Logros**"
   album_achieve_locked: "🔒 Nivel {level}"
+  book_jump: Ir a…
   book_spread: Extensión {n} de {total}
   btn_book_prev: Atrás
   btn_book_next: Siguiente
@@ -725,6 +726,10 @@ bot_lantern:
   trader_title_owned: "**Título de la semana:** {name} · ✅ tuyo"
   trader_shape: "**Forma de llama de la semana:** {emoji} {name} · {cost} 🪙 (una forma por semana; tuya para siempre una vez comprada)"
   trader_shape_owned: "**Forma de llama de la semana:** {emoji} {name} · ✅ tuyo"
+  trader_frame: "**Su marco:** {emoji} {name} · {cost} 🪙 (cómpralo en el menú de abajo)"
+  trader_frame_owned: "**Su marco:** {emoji} {name} · ✅ tuyo"
+  trader_cover: "**Su libro de álbum:** {emoji} {name} · {cost} 🪙 (cómpralo en el menú de abajo)"
+  trader_cover_owned: "**Su libro de álbum:** {emoji} {name} · ✅ tuyo"
   trader_goal: "**El objetivo de la alianza:** den monedas juntos. Con {need} 🪙, la probabilidad de obtención de todos aumenta un {pct}% por {hours} horas."
   trader_goal_bar: "{bar} {given}/{need} 🪙"
   trader_goal_done: "✅ El objetivo de esta semana se ha alcanzado. Uno nuevo comienza el lunes."
@@ -794,6 +799,12 @@ bot_lantern:
   shop_flame_bought_now: "{emoji} **{name}** es tuyo: tus avivados arden en él ahora. 🪙 {coins} restantes."
   look_frame_fire: Anillo de fuego
   look_cover_fire: Tomo ardiente
+  look_frame_phoenix: Anillo del Fénix
+  look_cover_phoenix: Tomo del Fénix
+  look_frame_frostfire: Anillo de Fuego gélido
+  look_cover_frostfire: Tomo de Fuego gélido
+  look_frame_storm: Anillo de la Tormenta
+  look_cover_storm: Tomo de la Tormenta
   look_frame_none: Marco simple
   look_cover_none: Libro simple
   shop_title_looks: "🖼️ Marcos y cubiertas"

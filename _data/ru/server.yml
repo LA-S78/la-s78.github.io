@@ -418,10 +418,8 @@ bot_lantern:
   rarity_relic: Реликвия
   minutes_one: "{count} минута"
   minutes_other: "{count} минут"
-  minutes_few: "{count} минуты"
   hours_one: "{count} час"
   hours_other: "{count} часов"
-  hours_few: "{count} часа"
   gale_on: "🌬️ **Бушует шторм!** Масло сгорает в три раза быстрее, пока {need} игроков не защитят пламя ({have}/{need}). Шторм стихнет {when}."
   gale_btn: Защитить пламя ({have}/{need})
   gale_calmed: "🛡️ Шторм был остановлен игроками {names}."
@@ -518,6 +516,7 @@ bot_lantern:
   album_fire: "🔥 **Игра с огнем**"
   album_achievements: "🏆 **Достижения**"
   album_achieve_locked: "🔒 Уровень {level}"
+  book_jump: Перейти к…
   book_spread: Разворот {n} из {total}
   btn_book_prev: Назад
   btn_book_next: Далее
@@ -728,6 +727,10 @@ bot_lantern:
   trader_title_owned: "**Титул недели:** {name} · ✅ ваш"
   trader_shape: "**Форма пламени недели:** {emoji} {name} · {cost} 🪙 (одна форма в неделю; купленная навсегда остается у вас)"
   trader_shape_owned: "**Форма пламени недели:** {emoji} {name} · ✅ ваша"
+  trader_frame: "**Рамка к ней:** {emoji} {name} · {cost} 🪙 (купить в меню ниже)"
+  trader_frame_owned: "**Рамка к ней:** {emoji} {name} · ✅ ваша"
+  trader_cover: "**Книга для альбома к ней:** {emoji} {name} · {cost} 🪙 (купить в меню ниже)"
+  trader_cover_owned: "**Книга для альбома к ней:** {emoji} {name} · ✅ ваша"
   trader_goal: "**Цель альянса:** собираем монеты вместе. При {need} 🪙 шанс выпадения растет на {pct}% на {hours} часов."
   trader_goal_bar: "{bar} {given}/{need} 🪙"
   trader_goal_done: "✅ Цель достигнута. Новая цель в понедельник."
@@ -797,6 +800,12 @@ bot_lantern:
   shop_flame_bought_now: "{emoji} **{name}** ваш: теперь вы горите этим цветом. Осталось 🪙 {coins}."
   look_frame_fire: Кольцо огня
   look_cover_fire: Горящая книга
+  look_frame_phoenix: Кольцо Феникса
+  look_cover_phoenix: Книга Феникса
+  look_frame_frostfire: Кольцо Морозного огня
+  look_cover_frostfire: Книга Морозного огня
+  look_frame_storm: Кольцо Шторма
+  look_cover_storm: Книга Шторма
   look_frame_none: Обычная рамка
   look_cover_none: Обычная обложка
   shop_title_looks: "🖼️ Рамки и обложки"
@@ -902,6 +911,8 @@ bot_lantern:
   wiped_xp: Сброшен прогресс {players} игроков. Альбомы и маяк сохранены.
   wiped_stickers: Сброшены альбомы {players} игроков. Прогресс и маяк сохранены.
   post_failed: 'Бот не смог отправить сообщение. Нужны права: просмотр канала, отправка сообщений, встраивание ссылок и чтение истории (и управление сообщениями, чтобы закрепить).'
+  minutes_few: "{count} минуты"
+  hours_few: "{count} часа"
 bot_caravan:
   server_only: "⚠️ Используйте /caravan на Discord-сервере вашего альянса или на сервере NAP."
   alliance_stewards_only: "⛔ Выбирать альянс могут только Стюарды. Для своего используйте /caravan без указания альянса."

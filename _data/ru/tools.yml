@@ -2541,7 +2541,6 @@ lantern:
   download_alt: Скачать альтернативный арт
   inspect_have_one: У вас {n} копия
   inspect_have_other: У вас {n} копий
-  inspect_have_few: У вас {n} копии
   rank_r5: Лидер альянса (R5)
   stew_all: Влияет на всех
   stew_all_note: 'Только для Стюардов. Изменения здесь реальны: они меняют игру для каждого игрока на странице и в Discord.'
@@ -2728,13 +2727,11 @@ lantern:
   round_over_none: Искры погасли. В этот раз вы ничего не поймали.
   round_over_some_one: Искры погасли. Вы поймали {n} искру (+{xp} XP, +{coins} монет).
   round_over_some_other: Искры погасли. Вы поймали {n} искр (+{xp} XP, +{coins} монет).
-  round_over_some_few: Искры погасли. Вы поймали {n} искры (+{xp} XP, +{coins} монет).
   test_sparks: Запустить раунд искр
   test_sparks_started: Раунд искр запущен.
   test_sparks_busy: 'Раунд не начат: один уже идет.'
   coins_one: "{n} монета"
   coins_other: "{n} монет"
-  coins_few: "{n} монеты"
   purse_boost: 'Бустер: XP ×{mult}, истекает {when}'
   boosted: "(XP ×{mult} от вашего бустера.)"
   shop_title: Магазин
@@ -2787,10 +2784,13 @@ lantern:
   titles_locked: Вы еще не заработали {name}.
   titles_from_trader: От Бродячего торговца
   trader_title: Бродячий торговец
+  trader_note3: 'Новые товары каждый понедельник (UTC): форма пламени с рамкой и книгой для альбома в том же стиле и титул, которые продаются только на этой неделе, а также цель, на которую монеты сдает весь альянс.'
   trader_ends: Уйдет {when}
   trader_title_note: 'Титул недели: продается только на этой неделе, редко возвращается.'
   trader_owned: Ваш
   trader_shape: Форма пламени недели
+  trader_frame_note: Рамка для вашего фото в профиле, в цветах вашего пламени.
+  trader_cover_note: Книга для вашего альбома, в цветах вашего пламени.
   shape_storm_about: Молния под темной тучей. Горит в вашем цвете или собственном цвете индиго. После покупки остается у вас навсегда.
   shape_phoenix_about: Птица из живого огня. Горит в вашем цвете. После покупки остается у вас навсегда.
   shape_frostfire_about: Огонь, заключенный в ледяную оболочку. Горит в вашем цвете. После покупки остается у вас навсегда.
@@ -2889,6 +2889,12 @@ lantern:
   looks_note: Рамка вокруг вашего фото в профиле и обложка для альбома. Остальные тоже их видят. Купленные остаются навсегда.
   look_frame_fire: Кольцо огня
   look_cover_fire: Горящий том
+  look_frame_phoenix: Кольцо Феникса
+  look_cover_phoenix: Том Феникса
+  look_frame_frostfire: Кольцо Морозного огня
+  look_cover_frostfire: Том Морозного огня
+  look_frame_storm: Кольцо Шторма
+  look_cover_storm: Том Шторма
   look_frame_none: Обычная рамка
   look_cover_none: Обычная книга
   look_use: Показать
@@ -2936,6 +2942,9 @@ lantern:
   alt_off_note: Альбом показывает оригинал.
   alt_show_original: Показать оригинал
   alt_show_alt: Показать альтернативный арт
+  inspect_have_few: У вас {n} копии
+  round_over_some_few: Искры погасли. Вы поймали {n} искры (+{xp} XP, +{coins} монет).
+  coins_few: "{n} монеты"
 activity:
   page_title: Портал Discord
   sub_steward: Портал Стюарда
