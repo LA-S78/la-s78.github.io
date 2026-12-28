@@ -130,8 +130,8 @@ function flamesBase() {
   return base ? `${base}/lantern/flames/${folder}` : SITE_FLAMES;
 }
 /**
- * A stored flame picture's copy on the site, or '' for any other picture. A fire shape that
- * isn't in the game yet has none: the look nearest to it stands in.
+ * A stored flame picture's copy on the site, or '' for any other picture. A fire shape
+ * has none: the look nearest to it stands in.
  */
 const siteCopy = (src) => {
   const [, dir, look, file] =
@@ -179,6 +179,8 @@ const EMBERS = {
   rainbow: ['#fdf4ff', '#e879f9', '#7c3aed'],
   starfire: ['#eef2ff', '#a78bfa', '#4338ca'],
   white: ['#ffffff', '#e5e7eb', '#9ca3af'],
+  // (the storm's own colour: its swatch)
+  indigo: ['#eef2ff', '#818cf8', '#3730a3'],
   // Black: white sparks over dark smoke (smoke() below)
   black: ['#ffffff', '#cbd5e1', '#0b0b0f'],
 };
@@ -1657,7 +1659,23 @@ function favourNow() {
   return g?.favourUntil > serverNow() ? g.favour : 0;
 }
 
-/** The Wandering Trader: the title of the week and the alliance's weekly goal. */
+/** The fire shape of the week, burning as it does when roaring, and its one button. */
+function drawTraderShape(x, coins) {
+  const box = $('ln-trader-shape');
+  box.hidden = !x;
+  if (!x) return;
+  // (the picture stays as it is between checks, so it isn't started again)
+  if (box.dataset.shape !== x.id) {
+    box.dataset.shape = x.id;
+    const src = shapeSrc(`${x.id}/${x.own || 'gold'}`, 'classic', 'roaring');
+    box.innerHTML = `${src ? `<img src="${src}" alt="" width="330" height="391" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}<div><span class="ln-shape-week">${esc(t('trader_shape'))}</span><strong>${esc(t(`shape_${x.id}`))}</strong><span class="ln-title-how">${esc(t(`shape_${x.id}_about`))}</span><span id="ln-trader-shape-act"></span></div>`;
+  }
+  $('ln-trader-shape-act').innerHTML = x.owned
+    ? `<span class="ln-title-worn">${esc(t('trader_owned'))}</span>`
+    : `<button type="button" class="btn ln-flame-btn ln-shape-btn" data-shape="${esc(x.id)}"${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: num(x.cost) }))}</button>`;
+}
+
+/** The Wandering Trader: the fire shape and title of the week and the alliance's weekly goal. */
 function drawTrader() {
   const d = state.data;
   const tr = d.shop?.trader;
@@ -1667,6 +1685,7 @@ function drawTrader() {
   const g = tr.goal;
   const pct = Math.round(g.favour * 100);
   $('ln-trader-ends').textContent = t('trader_ends', { when: relative(g.ends) });
+  drawTraderShape(tr.shape, coins);
   const title = tr.title;
   $('ln-trader-title').innerHTML =
     `<div><strong>${esc(title.name)}</strong><span class="ln-booster-line">${esc(t('trader_title_note'))}</span></div>${
@@ -1700,7 +1719,15 @@ function drawTrader() {
  * and under it one line for the swatch that's picked (its picture, name and its one button).
  * Picking only looks: nothing is bought or worn until the line's button is pressed.
  */
-const picked = { flame: null, dark: null, star: null, look: null, flameLook: '', ember: null };
+const picked = {
+  shape: null,
+  flame: null,
+  dark: null,
+  star: null,
+  look: null,
+  flameLook: '',
+  ember: null,
+};
 // The ember styles for coins (api/_lantern_embers.js; '' is the fire's own sparks)
 const EMBER_IDS = ['petals', 'stars', 'snow', 'fireflies', 'runes'];
 const swatch = (row, key, { worn, pick, owned, cost, lock = '', cls = '' }, inner) =>
@@ -1728,7 +1755,13 @@ function drawFlames() {
   const dark = fl.dark;
   // Black isn't a colour: its swatch is a switch beside the row's pick, so any colour can be
   // seen with it or without before either is bought (owner, 2026-12-23)
-  if (!fl.list.some((f) => f.id === picked.flame)) picked.flame = fl.worn;
+  // The shapes they own, and the colours for the one picked: its own first, where it has one
+  const shapes = fl.shapes;
+  if (!shapes.list.some((s) => s.id === picked.shape)) picked.shape = shapes.worn;
+  const own = shapes.list.find((s) => s.id === picked.shape).own;
+  const worn = own && shapes.own ? own : fl.worn;
+  const colours = [...(own ? [{ id: own, owned: true, cost: 0 }] : []), ...fl.list];
+  if (!colours.some((f) => f.id === picked.flame)) picked.flame = worn;
   if (!dark) picked.dark = false;
   else if (picked.dark === null) picked.dark = dark.on;
   // Starfire, likewise (2026-12-27; absent while it is held back from this player)
@@ -1739,21 +1772,36 @@ function drawFlames() {
     const [hot, warm, dim] = EMBERS[id] || EMBERS[''];
     return `<span class="ln-flame-dot${isRainbow(id) ? ' is-rainbow' : ''}" style="--hot:${hot};--warm:${warm};--dim:${dim}"></span>`;
   };
+  const shapeLook = (shape, look = '') =>
+    shape && shapeSrc(`${shape}/${look || 'gold'}`, 'classic', 'steady');
+  $('ln-shapes-part').hidden = shapes.list.length < 2;
+  // (drawn again only when something in it changes, so its pictures don't start over)
+  const row = shapes.list
+    .map((s) =>
+      swatch(
+        'shape',
+        s.id,
+        { worn: s.id === shapes.worn, pick: s.id === picked.shape, owned: true },
+        `<img class="ln-shape-mark" src="${shapeLook(s.id, s.own) || brazierSrc('classic', 'steady')}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>${esc(t(`shape_${s.id || 'plain'}`))}</span>`,
+      ),
+    )
+    .join('');
+  if (drawFlames.row !== row) $('ln-shapes').innerHTML = drawFlames.row = row;
   $('ln-flames').innerHTML =
-    fl.list
+    colours
       .map((f) =>
         swatch(
           'flame',
           f.id,
           {
-            worn: f.id === fl.worn,
+            worn: f.id === worn,
             pick: f.id === picked.flame,
             owned: f.owned,
             cost: f.cost,
             // (unlocked, not bought: how many colours are bought of those it takes)
             lock: f.unlock ? `${Math.min(f.have, f.unlock)}/${f.unlock}` : '',
           },
-          `${dot(f.id)}<span>${esc(t(`flame_${f.id || 'gold'}`))}</span>`,
+          `${dot(f.id)}<span>${esc(t(own && f.id === own ? `shape_${own}` : `flame_${f.id || 'gold'}`))}</span>`,
         ),
       )
       .join('') +
@@ -1795,12 +1843,20 @@ function drawFlames() {
     star: picked.star,
     match: canMatch && star.match,
   });
-  picked.flameLook = look || '';
-  const art = `<img class="ln-pick-art" src="${brazierSrc('classic', 'steady', look)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
-  const f = fl.list.find((x) => x.id === id);
+  // (the frames and covers have no indigo: in the player's own colour)
+  picked.flameLook = id === own && own ? fl.look : look || '';
+  // (over a shape Starfire always takes the colour)
+  const mix = `${id || 'gold'}${picked.star ? '-starfire' : ''}${picked.dark ? '-black' : ''}`;
+  const pic = shapeLook(picked.shape, mix) || brazierSrc('classic', 'steady', look);
+  const art = `<img class="ln-pick-art" src="${pic}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+  const f = colours.find((x) => x.id === id);
   const acts = [];
+  if (picked.shape !== shapes.worn)
+    acts.push(
+      `<button type="button" class="btn ln-flame-btn ln-shape-btn" data-shape="${esc(picked.shape)}"${state.busy ? ' disabled' : ''}>${esc(t('shape_use'))}</button>`,
+    );
   const locked = f.unlock && !f.owned; // (not for coins: no button until it is theirs)
-  if (id !== fl.worn && !locked)
+  if (id !== worn && !locked)
     acts.push(
       f.owned
         ? `<button type="button" class="btn ln-flame-btn" data-flame="${esc(id)}"${state.busy ? ' disabled' : ''}>${esc(t('flame_use'))}</button>`
@@ -1833,14 +1889,19 @@ function drawFlames() {
   // (one still locked isn't "your flame": its line says what unlocks it, and has no button)
   if (!acts.length && !locked)
     acts.push(`<span class="ln-title-worn">${esc(t('flame_in_use'))}</span>`);
-  const name = t(`flame_${id || 'gold'}`);
+  const name = t(own && id === own ? `shape_${own}` : `flame_${id || 'gold'}`);
   $('ln-flame-pick').innerHTML = pickLine(
     art,
-    [name, picked.star ? t('flame_starfire') : '', picked.dark ? t('flame_black') : '']
+    [
+      picked.shape ? t(`shape_${picked.shape}`) : '',
+      name,
+      picked.star ? t('flame_starfire') : '',
+      picked.dark ? t('flame_black') : '',
+    ]
       .filter(Boolean)
       .join(' + '),
     picked.star
-      ? `${t('flame_star_note')}${star.steward ? ` ${t('flame_star_steward')}` : ''}`
+      ? `${t(picked.shape ? 'shape_star_note' : 'flame_star_note')}${star.steward ? ` ${t('flame_star_steward')}` : ''}`
       : picked.dark
         ? t('flame_dark_note')
         : f.unlock
@@ -1851,14 +1912,16 @@ function drawFlames() {
           : f.steward
             ? t('flame_steward_note')
             : id
-              ? ''
+              ? own && id === own
+                ? t('shape_own_note')
+                : ''
               : t('flame_gold_note'),
     `<span class="ln-pick-acts">${acts.join('')}</span>`,
   );
   // "Match my flame colour" for Starfire: there once any colour's matched pictures are made,
   // while Starfire is on or being looked at; said plainly when the picked colour has none yet
   const sw = $('ln-star-match');
-  sw.hidden = !(star && star.matched.length && (star.on || picked.star));
+  sw.hidden = !(!picked.shape && star && star.matched.length && (star.on || picked.star));
   if (!sw.hidden) {
     sw.setAttribute('aria-checked', star.match ? 'true' : 'false');
     sw.disabled = state.busy;
@@ -2068,11 +2131,31 @@ async function useVillager(btn) {
   say([t(out.villager ? 'char_now' : 'char_auto_now')], 'ok', 'ln-shop-toast');
 }
 
+/** A fire shape ('' : the brazier's own fire): stoked in from now on, or bought from the trader. */
+async function useShape(btn) {
+  const id = btn.dataset.shape;
+  const name = t(`shape_${id || 'plain'}`);
+  const out = await shopAction({ action: 'lantern-shape', shape: id });
+  if (!out) return;
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
+  if (out.result === 'away') return say([t('shape_away', { name })], 'bad', 'ln-shop-toast');
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  // The Style tab shows it as it is worn
+  picked.shape = id;
+  if (out.bought) picked.flame = null;
+  drawFlames();
+  drawLooks();
+  const said = out.bought ? 'shape_bought' : id ? 'shape_now' : 'shape_plain_now';
+  say([t(said, { name })], 'ok', 'ln-shop-toast');
+}
+
 /** A flame colour: stoked in from now on, bought first if it's new to the player. */
 async function useFlame(btn) {
   const id = btn.dataset.flame;
-  const name = t(`flame_${id || 'gold'}`);
-  const out = await shopAction({ action: 'lantern-flame', flame: id });
+  const own = FIRE_SHAPES[picked.shape]?.own;
+  const name = t(own && id === own ? `shape_${own}` : `flame_${id || 'gold'}`);
+  const out = await shopAction({ action: 'lantern-flame', flame: id, shape: picked.shape || '' });
   if (!out) return;
   if (out.result === 'poor')
     return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
@@ -2790,16 +2873,23 @@ function storeBase() {
   return /\.discordsays\.com$/.test(location.hostname) ? '/pictures' : `https://${host}`;
 }
 
-// Fire shapes that aren't in the game yet, for Stewards to try (owner, 2026-12-27: "picking any
-// unreleased fire shape with any colours + mixes"). Each one's pictures are in the picture
+// Fire shapes (as SHAPES, api/_lantern_flames.js): the trader's, one a week (`sold`; owner,
+// 2026-12-28), and any not in the game yet. Stewards may look at every one in the testing box
+// ("picking any unreleased fire shape with any colours + mixes", 2026-12-27), but stoke for free
+// only in one that isn't sold. `own`: a colour that comes with the shape. Each one's pictures are in the picture
 // store, under lantern/<dir>/<look>/[<theme>/]brazier-<state>.webp, for every colour here,
 // plain, under black, under Starfire and under both. Browsers keep them for a year, so changed
 // pictures go in a new folder (storm/v2), before the page asks for them. A new shape: its
 // pictures there, a line here, an option in portal/lantern.html (#ln-shape).
 const FIRE_SHAPES = {
   // (indigo is the storm's own colour, not one of the game's)
-  storm: { dir: 'storm/v1', colours: ['indigo', 'gold', ...COLOUR_IDS] },
-  phoenix: { dir: 'phoenix/v1', colours: ['gold', ...COLOUR_IDS] },
+  storm: {
+    dir: 'storm/v1',
+    colours: ['indigo', 'gold', ...COLOUR_IDS],
+    own: 'indigo',
+    sold: true,
+  },
+  phoenix: { dir: 'phoenix/v1', colours: ['gold', ...COLOUR_IDS], sold: true },
 };
 /** '<shape>/<look>' ('storm/indigo-black') as its picture's address; '' if there's no such one. */
 function shapeSrc(picked, theme, st) {
@@ -2955,6 +3045,10 @@ function pickShape() {
   fillColours();
   const live = $('ln-shape-live');
   const was = live.checked;
+  // (one the trader sells isn't stoked in for free)
+  const sold = !!FIRE_SHAPES[$('ln-shape').value]?.sold;
+  $('ln-shape-live-row').hidden = sold;
+  if (sold) live.checked = false;
   if (!$('ln-shape').value) live.checked = false; // (back to the real fire: their stokes too)
   drawShape();
   if (was) saveTrial();
@@ -4997,6 +5091,8 @@ function start() {
         picked.ember = sw.dataset.key;
         return drawEmberStyles();
       }
+      // (another shape: in the colour it burns in for them)
+      if (sw.dataset.pick === 'shape') picked.flame = null;
       if (sw.dataset.pick === 'dark') picked.dark = !picked.dark;
       else if (sw.dataset.pick === 'star') picked.star = !picked.star;
       else picked[sw.dataset.pick] = sw.dataset.key;
@@ -5013,6 +5109,8 @@ function start() {
     if (em && !em.disabled) return toggleEmberMatch();
     const lb = e.target.closest('.ln-look-btn');
     if (lb && !lb.disabled) return useLook(lb);
+    const sb = e.target.closest('.ln-shape-btn');
+    if (sb && !sb.disabled) return useShape(sb);
     const fb = e.target.closest('.ln-flame-btn');
     if (fb && !fb.disabled) return useFlame(fb);
     const gg = e.target.closest('.ln-goal-give');

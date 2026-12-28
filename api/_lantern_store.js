@@ -5,7 +5,7 @@
 // picture_flames in _config.yml ('' : no store, the site's own copies).
 
 import STORE from './_flame_store_data.js';
-import { trialOf } from './_lantern_flames.js';
+import { shapeLook } from './_lantern_flames.js';
 import { SCENES } from './_lantern.js';
 
 const SITE_FLAMES = '/images/lantern/flames/';
@@ -15,15 +15,14 @@ export const storedFlame = (path, store = STORE) =>
   store && String(path).startsWith(SITE_FLAMES) ? `${store}/${path.slice(SITE_FLAMES.length)}` : '';
 
 /**
- * The Discord message's picture of a fire shape that isn't in the game yet, which a Steward
- * stoked in (`last.shape`, api/_lantern_flames.js trialOf): the brazier in the theme's scene,
- * Classic's alone. '' for a cold fire, no such shape, or no store (then the nearest flame's).
+ * The Discord message's picture of the fire shape last stoked in (`last.shape`,
+ * api/_lantern_flames.js shapeLook): the brazier in the theme's scene, Classic's alone. '' for a cold fire, no such shape, or no store (then the nearest flame's).
  */
 export const storedShape = (theme, state, shape, store = STORE) => {
-  const trial = trialOf(shape);
-  if (!trial || !store || state === 'cold') return '';
+  const look = shapeLook(shape);
+  if (!look || !store || state === 'cold') return '';
   const file = SCENES[theme] ? `${theme}/post-${state}.webp` : `brazier-${state}.webp`;
-  return `${new URL(store).origin}/lantern/${trial.folder}/${file}`;
+  return `${new URL(store).origin}/lantern/${look.folder}/${file}`;
 };
 
 /** A coloured flame's bytes from the store, or null (then the caller asks the site, which has

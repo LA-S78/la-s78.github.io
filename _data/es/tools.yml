@@ -2748,7 +2748,6 @@ lantern:
   titles_locked: Aún no has ganado {name}.
   titles_from_trader: Del Comerciante errante
   trader_title: El Comerciante errante
-  trader_note: 'Nuevas mercancías cada lunes (UTC): un título vendido solo esa semana, y un objetivo al que toda la alianza dona monedas.'
   trader_ends: Se va {when}
   trader_title_note: 'Título de la semana: vendido solo esta semana, y vuelve rara vez.'
   trader_owned: Tuyo

@@ -574,7 +574,7 @@ The same game is on the page `/lantern.html`: the Lantern tile in the Discord Ac
 the Lantern Lit" in the account card on the website (WLO members and Stewards), or "Open the
 journal" under the game's message. The game is at the top; under it, tabs show one part at a
 time: **Album**, **Profile**, **Shop** (the Hearth and the Ember Market), **Trader** (only while
-the Wandering Trader is there), **Style** (flame colours and titles) and **Fire** (the fire's
+the Wandering Trader is there), **Style** (flame shapes, flame colours and titles) and **Fire** (the fire's
 numbers, the Theme menu and, on the test site, the Test panel). The tab chosen is remembered on
 that device. In the album, **Duplicates** shows only the stickers with a spare copy to reroll
 or burn. Black is not a flame colour but burns over the one worn: its card under the
@@ -1020,7 +1020,7 @@ Discord Developer Portal → the app → **Activities → URL Mappings** → add
 Tell Claude the address (it isn't a secret), or put it in `picture_host` in `_config.yml`. After
 the next deploy, Stewards see a fire shape menu on the Lantern page's **Fire** tab, under **Only for
 testing**: pick the storm or the phoenix, a colour, its strength, and Black or Starfire over it. It shows on your
-screen only, unless you turn on **My real stokes**: then everyone sees it from your next stoke. Try it on the website and in the Activity, on a phone too. (It needs their
+screen only. A shape the trader doesn't sell yet also has **My real stokes**: turned on, everyone sees it from your next stoke. (The storm and the phoenix are sold by the Wandering Trader, one a week: `SHAPE_TURNS`, `api/_lantern_flames.js`.) Try it on the website and in the Activity, on a phone too. (It needs their
 pictures in the store, under `lantern/storm/v1/` and `lantern/phoenix/v1/`; the trial picture was for the first test.)
 
 **6. Uploading from Claude**

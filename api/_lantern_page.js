@@ -32,7 +32,10 @@
 //   POST { action: 'lantern-kindling' }  🔥 dry kindling bought for the damp wood
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
-//   POST { action: 'lantern-flame', flame }   stoke in a flame colour ('' = gold), bought first if new
+//   POST { action: 'lantern-flame', flame, shape }   stoke in a flame colour ('' = gold), bought first if new
+//                                        (shape: the fire shape it was chosen for, if any)
+//   POST { action: 'lantern-shape', shape }   stoke in a fire shape ('' = the brazier's own fire), bought
+//                                        first if it's the trader's this week
 //   POST { action: 'lantern-starmatch', on }  "match my flame colour" for Starfire, on or off
 //   POST { action: 'lantern-trial', value }   Stewards: stoke in a fire shape not in the game yet ('' = off)
 //   POST { action: 'lantern-ember', ember }   an ember style ('' = sparks), bought first if new
@@ -137,7 +140,7 @@ const UPGRADE_STEP = { bellows: BELLOWS_STEP, reserve: RESERVE_STEP, lucky: LUCK
 
 /**
  * The shop as the page shows it: the Hearth's progress, the boosters, the reroll prices, and
- * the Wandering Trader (the title of the week and the alliance's weekly goal).
+ * the Wandering Trader (the fire shape and title of the week, and the alliance's weekly goal).
  */
 const shopView = (given, goal, me, now) => ({
   hearth: HEARTH.map((u) => ({
@@ -154,6 +157,7 @@ const shopView = (given, goal, me, now) => ({
   merge: { need: MERGE_NEED, up: MERGE_UP },
   altCost: ALT_COST,
   trader: {
+    shape: shapeOffer(me, now),
     title: {
       id: traderTitle(now),
       name: say(titleKey(traderTitle(now))),
@@ -203,7 +207,16 @@ import {
   titleList,
   traderTitle,
 } from './_lantern_titles.js';
-import { FLAMES, chooseFlame, flameList, setStarMatch, setTrial } from './_lantern_flames.js';
+import {
+  FLAMES,
+  chooseFlame,
+  chooseShape,
+  flameList,
+  setStarMatch,
+  setTrial,
+  shapeList,
+  shapeOffer,
+} from './_lantern_flames.js';
 import { chooseEmber, emberList, setEmberMatch } from './_lantern_embers.js';
 import { LOOK_KINDS, chooseLook, lookList } from './_lantern_looks.js';
 
@@ -216,6 +229,8 @@ function flamesView(me, steward = false) {
     dark,
     star,
     look,
+    // The fire shapes they own, and the one worn
+    shapes: shapeList(me),
     list: list.map((f) => ({ ...f, ember: FLAMES.find((x) => x.id === f.id)?.ember || null })),
   };
 }
@@ -637,8 +652,19 @@ export async function lanternPage(req, res, { session, steward }) {
       const out = await chooseFlame({
         uid,
         id: String(req.body?.flame || ''),
+        shape: String(req.body?.shape || ''),
         player: await readPlayer(uid),
         steward: Boolean(steward),
+      });
+      if (out.bought) await count('buy');
+      return answer({ result: out });
+    }
+    if (action === 'lantern-shape') {
+      // Stoke in a fire shape, buying it first if it's the trader's this week
+      const out = await chooseShape({
+        uid,
+        id: String(req.body?.shape || ''),
+        player: await readPlayer(uid),
       });
       if (out.bought) await count('buy');
       return answer({ result: out });
