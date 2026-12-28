@@ -23,7 +23,6 @@ import android.widget.Toast;
 public class SiteActivity extends Activity {
   private static final String OPENED = "opened";
   private static final int PATIENCE = 4000;
-  private static final String CHROME = "com.android.chrome";
 
   private boolean opened, bound;
   private final Handler main = new Handler(Looper.getMainLooper());
@@ -112,10 +111,9 @@ public class SiteActivity extends Activity {
   }
 
   /**
-   * Chrome where the phone has it, else the person's own browser, else any that can show a site
-   * full screen, or null. Chrome first even when it isn't the default (owner report, 2026-12-28):
-   * Samsung's browser shows a thick scroll bar and a button of its own over the page, and the
-   * installed site, its sign-in and theme, are usually Chrome's.
+   * The person's own browser if it can show a site full screen, else one that can, or null.
+   * Always their default first (owner, 2026-12-28), so the app looks like the site as they know
+   * it, with the same sign-in and theme.
    */
   private String browser() {
     PackageManager all = getPackageManager();
@@ -130,9 +128,8 @@ public class SiteActivity extends Activity {
             new Intent(SiteLink.SERVICE), PackageManager.GET_RESOLVED_FILTER)) {
       if (r.filter == null || !r.filter.hasCategory(SiteLink.FULL_SCREEN)) continue;
       String name = r.serviceInfo.packageName;
-      if (name.equals(CHROME)) return name;
-      if (found == null || (own != null && name.equals(own.activityInfo.packageName)))
-        found = name;
+      if (own != null && name.equals(own.activityInfo.packageName)) return name;
+      if (found == null) found = name;
     }
     return found;
   }

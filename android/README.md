@@ -5,7 +5,7 @@ events), **Duel day** and **Kingdom War**. It is not part of the website's build
 
 ## The site in the app
 
-- The phone's browser (Chrome where it has it) shows the site full screen inside the app (a "Trusted Web Activity":
+- The phone's own browser shows the site full screen inside the app (a "Trusted Web Activity":
   `SiteActivity.java`, `SiteLink.java`), so the sign-in, alerts and saved settings are the
   browser's. A changed site needs no new app.
 - The browser hides its address bar only if `/.well-known/assetlinks.json` on the site names this
