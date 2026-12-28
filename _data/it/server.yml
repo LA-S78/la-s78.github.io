@@ -491,9 +491,7 @@ bot_lantern:
   album_summary: |-
     Livello **{level}** · {into}/{need} XP
     Adesivi raccolti **{have}/{total}** · **{shiny}** Brillanti
-  album_missing: "???"
   album_empty: 'Nessun adesivo ancora: alimenta il faro e reclama ciò che cade.'
-  book_heading: "[{tag}] Diario di campo · {set}"
   book_subheading: "{name} · {have}/{total} · {shiny} Brillanti"
   book_guests: "[{tag}] Adesivi ospiti"
   album_guests: "🤝 **Ospiti da [{tag}]**"

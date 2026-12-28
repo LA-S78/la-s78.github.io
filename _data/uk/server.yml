@@ -494,9 +494,7 @@ bot_lantern:
   album_summary: |-
     Рівень **{level}** · {into}/{need} XP
     Зібрано **{have}/{total}** наклейок · **{shiny}** Блискучих
-  album_missing: "???"
   album_empty: 'Наклейок поки немає: підкидайте в маяк і забирайте те, що випаде.'
-  book_heading: "[{tag}] Польовий журнал · {set}"
   book_subheading: "{name} · {have}/{total} · {shiny} Блискучих"
   book_guests: "[{tag}] Гостьові наклейки"
   album_guests: "🤝 **Гості з [{tag}]**"

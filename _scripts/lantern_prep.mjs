@@ -4,9 +4,9 @@
 // build runs in GitHub Actions). Each server used to make these itself before its first
 // drawing, and servers start many times a day:
 //
-//   prep/s/<id>-lift.png, -ink.png      each sticker at the album spread's size: in colour
-//   prep/s/<id>-alt-lift.png              over its shadow, or as its silhouette (alt art too)
-//   prep/a/<id>-lift.png, -ink.png      each achievement, the same
+//   prep/s/<id>-lift.png, -alt-lift.png each sticker at the album spread's size, in colour over
+//                                       its shadow (alt art too)
+//   prep/a/<id>-lift.png, -ink.png      each achievement, the same, and as its silhouette
 //   prep/book/plain.png, looks-….png    the book, and each cover in each flame, at the spread's size
 //   prep/card/plain.png, looks-….png    the profile card's fixed layer, without and with each frame
 //   prep/spark/<theme>.png              the spark round's lit scene, for each theme
@@ -52,8 +52,8 @@ const save = (served, data) => {
 };
 const png = ({ data, info }) => sharp(data, { raw: info }).png().toBuffer();
 
-// Stickers and achievements, in colour and as silhouettes (alt art and Shiny bases: only ever
-// in colour)
+// Stickers in colour (Discord's album shows only those a player has: owner, 2026-12-28), and
+// achievements in colour and as silhouettes
 const pictures = [
   ...STICKERS.filter((s) => s.image !== false).flatMap((s) => [
     { id: s.id, src: `/images/lantern/stickers/${s.id}.webp` },
@@ -72,7 +72,7 @@ const pictures = [
 for (const pic of pictures) {
   const src = local(pic.src);
   if (!src) continue;
-  for (const owned of pic.alt ? [true] : [true, false]) {
+  for (const owned of pic.achieve ? [true, false] : [true]) {
     const { input } = await B.makeSticker(src, owned);
     save(B.prepSticker(pic.id, owned, pic.alt, pic.achieve), input);
   }

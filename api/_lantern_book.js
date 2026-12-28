@@ -421,6 +421,9 @@ function slot(s, got, art, x, y, rarityName) {
  * `owned`: { id: { n, shiny, alt? } }, `site`: where the pictures are, `rarityName`: r → its word
  * in the player's language, `title` / `subtitle`: the two pages' headings, `guestTitle(tag)`:
  * the first page's heading on a guest alliance's spread (marked in ember, as a separate part),
+ * `counted(tag)` (null the set): what follows a section's heading, such as "17/88" (never cut
+ * short, as a long heading is), `section`: a section's tag to open at its first spread, instead
+ * of `spread` ('set' for the set). The answer's `sections`: [{ tag, spread }], where each begins.
  * `cover`: the album's cover picture (api/_lantern_looks.js; '' the plain book). The
  * achievements' spreads: `achieved` the player's (api/_lantern_titles.js achievementList, each
  * with `word`, its pill: "Level 6", "12/25 relights"), or else those up to `level` held;
@@ -430,11 +433,13 @@ export async function bookImage({
   stickers,
   owned = {},
   spread = 0,
+  section = '',
   site,
   rarityName,
   title,
   subtitle,
   guestTitle = (tag) => `[${tag}]`,
+  counted = () => '',
   cover = '',
   level = 1,
   achieved = null,
@@ -443,7 +448,14 @@ export async function bookImage({
 }) {
   const spreads = albumSpreads(stickers);
   const total = spreads.length;
-  const at = Math.min(Math.max(0, spread), total - 1);
+  const sections = [];
+  spreads.forEach((s, i) => {
+    const tag = s.guest ?? 'set';
+    if (sections.at(-1)?.tag !== tag) sections.push({ tag, spread: i });
+  });
+  // (a section that is no longer there: the first spread)
+  const wanted = section ? (sections.find((s) => s.tag === section)?.spread ?? 0) : spread;
+  const at = Math.min(Math.max(0, wanted), total - 1);
   const { guest } = spreads[at];
   let shown = spreads[at].stickers;
   if (guest === 'achieve') {
@@ -548,8 +560,8 @@ export async function bookImage({
               : guest
                 ? '#a8431a'
                 : '#6b4e2e';
-  const heading = (page, text, anchor = 'start') =>
-    `<text x="${anchor === 'start' ? page.x + 4 : page.x + page.w - 4}" y="${page.y + 16}" font-size="12" font-weight="700" fill="${ink}" text-anchor="${anchor}" letter-spacing="1">${esc(fit(String(text).toUpperCase(), 12, page.w - 8))}</text>
+  const heading = (page, text, anchor = 'start', after = '') =>
+    `<text x="${anchor === 'start' ? page.x + 4 : page.x + page.w - 4}" y="${page.y + 16}" font-size="12" font-weight="700" fill="${ink}" text-anchor="${anchor}" letter-spacing="1">${esc(fit(String(text).toUpperCase(), 12, page.w - 8 - after.length * 7.2) + after)}</text>
      <line x1="${page.x}" x2="${page.x + page.w}" y1="${page.y + 25}" y2="${page.y + 25}" stroke="${achieve ? '#b45309' : heroes ? '#6b21a8' : era ? '#0f766e' : fire ? '#b91c1c' : extras ? '#4d7c0f' : afar ? '#1e3a8a' : guest ? '#c2410c' : '#5c3e1e'}" stroke-opacity="${guest ? 0.7 : 0.3}" stroke-width="${guest ? 2 : 1}"/>`;
   const wash = guest
     ? PAGES.map((p, n) =>
@@ -575,9 +587,10 @@ export async function bookImage({
   ${wash}
   ${unders.map((u, n) => onPage(n, u.join(''))).join('')}`);
   // Over them: the words, pills and marks
+  const count = counted(guest);
   const above = svg(`${onPage(
     0,
-    heading(PAGES[0], guest ? guestTitle(guest) : title) +
+    heading(PAGES[0], guest ? guestTitle(guest) : title, 'start', count && ` · ${count}`) +
       parts[0].join('') +
       folio(PAGES[0], at * 2 + 1, 'start'),
   )}
@@ -591,7 +604,7 @@ export async function bookImage({
     const webp = drawnSpreads.get(key);
     drawnSpreads.delete(key);
     drawnSpreads.set(key, webp); // the most recent last
-    return { webp, spread: at, total };
+    return { webp, spread: at, total, sections };
   }
   const layer = (code) => {
     const r = new Resvg(code, {
@@ -627,5 +640,5 @@ export async function bookImage({
     .toBuffer();
   drawnSpreads.set(key, webp);
   if (drawnSpreads.size > KEEP_SPREADS) drawnSpreads.delete(drawnSpreads.keys().next().value);
-  return { webp, spread: at, total };
+  return { webp, spread: at, total, sections };
 }

@@ -491,9 +491,7 @@ bot_lantern:
   album_summary: |-
     Level **{level}** · {into}/{need} XP
     Gesammelt **{have}/{total}** Sticker · **{shiny}** glänzend
-  album_missing: "???"
   album_empty: 'Noch keine Sticker: Schüre das Leuchtfeuer und beanspruche, was herausfällt.'
-  book_heading: "[{tag}] Feldtagebuch · {set}"
   book_subheading: "{name} · {have}/{total} · {shiny} glänzend"
   book_guests: "[{tag}] Gast-Sticker"
   album_guests: "🤝 **Gäste von [{tag}]**"

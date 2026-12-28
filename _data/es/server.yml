@@ -491,9 +491,7 @@ bot_lantern:
   album_summary: |-
     Nivel **{level}** · {into}/{need} XP
     Pegatinas recolectadas **{have}/{total}** · **{shiny}** Brillante
-  album_missing: "???"
   album_empty: 'Aún no hay pegatinas: aviva la baliza y reclama lo que caiga.'
-  book_heading: "[{tag}] Diario de campo · {set}"
   book_subheading: "{name} · {have}/{total} · {shiny} Brillante"
   book_guests: "[{tag}] Pegatinas de invitados"
   album_guests: "🤝 **Invitados de [{tag}]**"
