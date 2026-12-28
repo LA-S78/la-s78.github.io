@@ -832,7 +832,7 @@ export async function refreshPost(site, env = process.env, now = Date.now()) {
 
 async function drawPost(site, env, now) {
   try {
-    const post = await readPost({ env });
+    let post = await readPost({ env });
     if (!post?.channel || !post?.message) return;
     if (await roundRunning({ env })) return; // the round has the message; it restores it
     const [{ beacon, hearth }, theme] = await Promise.all([
@@ -841,23 +841,30 @@ async function drawPost(site, env, now) {
     ]);
     await artReady(beacon, now, site, theme.id, env);
     // (attachments: [] drops a spark round's picture, if one was the last thing shown)
-    const res = await sendMessage(
-      post.channel,
-      { ...gameMessage(beacon, now, site, theme.id, hearth), attachments: [] },
-      { messageId: post.message },
-    );
-    let res2 = res;
-    if (res.status === 429) {
-      // Discord says to wait: once, for as long as it asks (2 seconds at most)
-      const wait = Number((await res.json().catch(() => ({})))?.retry_after) || 1;
-      await new Promise((r) => setTimeout(r, Math.min(2000, wait * 1000) + 50));
-      res2 = await sendMessage(
+    const edit = () =>
+      sendMessage(
         post.channel,
         { ...gameMessage(beacon, now, site, theme.id, hearth), attachments: [] },
         { messageId: post.message },
       );
+    let res = await edit();
+    if (res.status === 404) {
+      // Moved by another server within the last minute, and this one remembered the old place
+      // (2026-12-28: about 400 of these a week, each a press the message didn't show)
+      const moved = await readPost({ env, fresh: true });
+      if (moved?.channel && moved?.message && moved.message !== post.message) {
+        if (await roundRunning({ env })) return; // (it may have moved for a round)
+        post = moved;
+        res = await edit();
+      }
     }
-    if (!res2.ok) console.error('Lantern: the message could not be edited:', res2.status);
+    if (res.status === 429) {
+      // Discord says to wait: once, for as long as it asks (2 seconds at most)
+      const wait = Number((await res.json().catch(() => ({})))?.retry_after) || 1;
+      await new Promise((r) => setTimeout(r, Math.min(2000, wait * 1000) + 50));
+      res = await edit();
+    }
+    if (!res.ok) console.error('Lantern: the message could not be edited:', res.status);
     else await saveShown(shownAs(beacon, now, theme.id), { env });
     await postRecaps(post.channel, beacon, now, env);
   } catch (err) {
@@ -3741,7 +3748,8 @@ async function postAnewNow(channel, site, env) {
   const sent = await sendMessage(channel, gameMessage(beacon, now, site, theme.id, hearth));
   if (!sent.ok) return { ok: false };
   const message = (await sent.json()).id;
-  const old = await readPost({ env });
+  // (fresh: an old place remembered here would leave the real old message in the channel)
+  const old = await readPost({ env, fresh: true });
   await savePost({ channel, message, at: Date.now() }, { env });
   await saveShown(shownAs(beacon, now, theme.id), { env });
   if (old?.channel && old?.message && old.message !== message) {
@@ -3776,7 +3784,7 @@ export async function bumpPost(site, env = process.env) {
  * posted). Returns { moved, post } (post: where it is now), or null when there's no message.
  */
 async function moveDown(site, env = process.env) {
-  const post = await readPost({ env });
+  const post = await readPost({ env, fresh: true });
   if (!post?.channel || !post?.message) return null;
   const channel = await fetch(`${API}/channels/${post.channel}`, {
     headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}` },
@@ -3797,11 +3805,8 @@ async function moveDown(site, env = process.env) {
   if (out.busy) {
     for (let i = 0; i < 13; i++) {
       await new Promise((r) => setTimeout(r, 300));
-      // (asked of the store itself: `readPost` is answered from this server's memory for a
-      // minute, api/_map_session.js MEMO, and never showed another server's move)
-      const now = await store([['MGET', `${lanternPrefix(env)}post`]], { env })
-        .then((r) => JSON.parse(r[0]?.[0] || 'null'))
-        .catch(() => null);
+      // (fresh: this server's memory never showed another server's move)
+      const now = await readPost({ env, fresh: true }).catch(() => null);
       if (now?.message && now.message !== post.message) return { moved: false, post: now };
     }
     return { moved: false, post };
