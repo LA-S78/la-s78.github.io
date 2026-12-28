@@ -42,7 +42,9 @@ import { blacklistSteward } from './_blacklist.js';
 import { myAppearance } from './_appearance.js';
 import { isMapSessionRequest, mapSession } from './_map_session.js';
 import { freshSession } from './_session_fresh.js';
-import { isLanternRequest, lanternPage } from './_lantern_page.js';
+import { isLanternRequest, lanternPage, lanternViewerPage } from './_lantern_page.js';
+import { liveViewer } from './_live_viewer.js';
+import { settingsSet } from './_settings_check.js';
 import { readPlayerIndex, readSkinMap } from './_stats.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { idOf, resolveIds, wantedIds } from './_chart_labels.js';
@@ -108,6 +110,13 @@ async function respond(req, res) {
         .json({ error: say('api_dashboard.load_failed', { reason: err.message }) });
     }
     return stewardTools(req, res, { gist, session: testSteward(req) });
+  }
+  // The view-only player (api/_live_viewer.js): the live site only, three read-only answers
+  const viewer = session ? null : liveViewer(req);
+  if (viewer) {
+    if (req.query.settings) return res.status(200).json({ settings: settingsSet() });
+    setPart('lantern-page');
+    return lanternViewerPage(req, res, viewer);
   }
   if (!session) {
     return res.status(401).json({

@@ -90,6 +90,7 @@ import {
   lanternPrefix,
   lanternReady,
   readBeacon,
+  playerOf,
   readPlayer,
   REROLL_COST,
   rerollOn,
@@ -271,16 +272,16 @@ export async function mayPlay(session, steward, { env = process.env } = {}) {
 
 async function view(
   uid,
-  { test = false, place = false, name = '', steward = false } = {},
+  { test = false, place = false, name = '', steward = false, viewer = null } = {},
   now = Date.now(),
 ) {
   // The place in WLO reads every player, so only when asked (the page's first look, and
   // after the player's own stokes and claims), not on its 30-second checks
   const [{ beacon }, me, stickers, standing, theme, hearth, round] = await Promise.all([
     readBeacon(),
-    readPlayer(uid),
+    viewer || readPlayer(uid),
     currentStickers(),
-    place ? xpPlace(uid) : null,
+    place && !viewer ? xpPlace(uid) : null,
     readTheme({ now }),
     readHearth({ goal: true, now }),
     roundForPage({ now }),
@@ -372,9 +373,9 @@ async function view(
     // The spark round running now (step S4b): the page draws it from the seed; `push`: the
     // page can hear its news through Ably (else it asks every 2 s while one runs)
     round,
-    push: Boolean(pushConfig()),
+    push: !viewer && Boolean(pushConfig()),
     // Phone alerts (api/_lantern_alerts.js): the key a device subscribes with (null: off)
-    devicePush: vapidConfig()?.publicKey || null,
+    devicePush: (!viewer && vapidConfig()?.publicKey) || null,
     ...(test ? { test } : {}),
   };
 }
@@ -410,6 +411,43 @@ async function refreshDiscord(
       ]),
     );
   } else await Promise.all([edit, shown]);
+}
+
+/** A leaderboard's top ten and the player's own place: names and titles only, never IDs. */
+async function boardView({ stat, range, uid }) {
+  const { rows, mine } = await leaderboard(lanternPrefix(), { stat, range, uid });
+  const row = (r) => ({
+    name: r.name,
+    title: boardTitle(r),
+    n: r.n,
+    place: r.place,
+    ...(uid && r.uid === String(uid) ? { me: true } : {}),
+  });
+  return { rows: rows.map(row), mine: mine && row(mine) };
+}
+
+/**
+ * The page and its leaderboards for the view-only player (api/_live_viewer.js, which decides
+ * who that is): the live fire with a made-up record. Reads only: nothing here may write to the
+ * store, count a visit or tell Discord. Anything but these two answers is refused.
+ */
+export async function lanternViewerPage(req, res, { uid, name, record }) {
+  const what = req.method === 'GET' ? req.query?.lantern : '';
+  if (!['1', 'board'].includes(what))
+    return res.status(403).json({ error: say('api_lantern.wlo_only'), code: 'view_only' });
+  if (!lanternReady())
+    return res.status(503).json({ error: say('api_lantern.not_ready'), code: 'not_ready' });
+  try {
+    if (what === '1')
+      return res.status(200).json(await view(uid, { name, viewer: playerOf(record) }));
+    const { stat, range } = req.query;
+    if (!STATS.includes(stat) || !RANGES.includes(range))
+      return res.status(400).json({ error: say('api_lantern.unknown') });
+    return res.status(200).json({ board: await boardView({ stat, range, uid: '' }) });
+  } catch (err) {
+    console.error('Lantern view-only page failed:', err.message);
+    return res.status(503).json({ error: say('api_lantern.failed'), code: 'failed' });
+  }
 }
 
 export async function lanternPage(req, res, { session, steward }) {
@@ -449,16 +487,9 @@ export async function lanternPage(req, res, { session, steward }) {
       const { stat, range } = req.query;
       if (!STATS.includes(stat) || !RANGES.includes(range))
         return res.status(400).json({ error: say('api_lantern.unknown') });
-      const { rows, mine } = await leaderboard(lanternPrefix(), { stat, range, uid });
+      const board = await boardView({ stat, range, uid });
       await count('stats');
-      const row = (r) => ({
-        name: r.name,
-        title: boardTitle(r),
-        n: r.n,
-        place: r.place,
-        ...(r.uid === String(uid) ? { me: true } : {}),
-      });
-      return res.status(200).json({ board: { rows: rows.map(row), mine: mine && row(mine) } });
+      return res.status(200).json({ board });
     }
     if (req.method === 'POST' && req.body?.action === 'lantern-rarity') {
       // Stewards only, and not one of the game's switched-off tools: it changes nothing a
