@@ -227,6 +227,42 @@
     }
   },
   "lantern_terms": {
+    "Frostfire (flame shape)": {
+      "de": "Frostfeuer",
+      "es": "Fuego gélido",
+      "fr": "Feu de givre",
+      "it": "Fuoco gelido",
+      "ru": "Морозный огонь",
+      "tr": "Don Ateşi",
+      "uk": "Морозне полум'я"
+    },
+    "Storm (flame shape)": {
+      "de": "Sturm",
+      "es": "Tormenta",
+      "fr": "Tempête",
+      "it": "Tempesta",
+      "ru": "Шторм",
+      "tr": "Fırtına",
+      "uk": "Шторм"
+    },
+    "Starfire": {
+      "de": "Sternenfeuer",
+      "es": "Fuego estelar",
+      "fr": "Feu stellaire",
+      "it": "Fuoco stellare",
+      "ru": "Звездный огонь",
+      "tr": "Yıldız Ateşi",
+      "uk": "Зоряне полум'я"
+    },
+    "Tome (album book)": {
+      "de": "Foliant",
+      "es": "Tomo",
+      "fr": "Tome",
+      "it": "Tomo",
+      "ru": "Книга",
+      "tr": "Kitap",
+      "uk": "Книга"
+    },
     "sticker": {
       "de": "Sticker",
       "es": "pegatina",
