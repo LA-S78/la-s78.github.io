@@ -2765,7 +2765,6 @@ lantern:
   titles_locked: Du hast {name} noch nicht verdient.
   titles_from_trader: Vom wandernden Händler
   trader_title: Der wandernde Händler
-  trader_note2: 'Jeden Montag (UTC) gibt es neue Waren: eine Flammenform und einen Titel, die nur in dieser Woche verkauft werden, sowie ein Ziel, für das die gesamte Allianz Münzen spendet.'
   trader_ends: Geht {when}
   trader_title_note: 'Titel der Woche: wird nur diese Woche verkauft und kehrt selten zurück.'
   trader_owned: Dein

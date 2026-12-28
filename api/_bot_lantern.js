@@ -55,7 +55,14 @@ import {
   shapeList,
   shapeOffer,
 } from './_lantern_flames.js';
-import { LOOKS, LOOK_KINDS, chooseLook, lookList, wornPicture } from './_lantern_looks.js';
+import {
+  LOOKS,
+  LOOK_KINDS,
+  chooseLook,
+  lookList,
+  lookOffers,
+  wornPicture,
+} from './_lantern_looks.js';
 import {
   KINDLING_COST,
   THIEF_DRAIN,
@@ -2125,16 +2132,17 @@ async function shopView(uid, { note = '' } = {}) {
   const achShiny = achShinyPart(player, shop.coins);
   // One menu for the Shiny achievements, flames, frames and covers (a message holds five rows,
   // all in use)
-  const style = [...achShiny.options, ...flames.options, ...looks.options].slice(0, 25);
-  if (style.length) {
+  // (a menu holds 25: what's left over goes in a second one when a row is free)
+  const style = [...trader.options, ...achShiny.options, ...looks.options, ...flames.options];
+  for (let i = 0; i * 25 < style.length && components.length < 5; i++) {
     components.push({
       type: 1,
       components: [
         {
           type: 3,
-          custom_id: 'lantern:shopflame',
+          custom_id: i ? `lantern:shopflame:${i}` : 'lantern:shopflame',
           placeholder: say('bot_lantern.shop_style_placeholder'),
-          options: style,
+          options: style.slice(i * 25, i * 25 + 25),
         },
       ],
     });
@@ -2256,6 +2264,8 @@ function traderPart(player, shop) {
   const goal = shop.goal;
   const pct = Math.round(FAVOUR * 100);
   const shape = shapeOffer(player);
+  // The shape's own frame and book: bought from the menu (this row of buttons is full)
+  const offers = lookOffers(player);
   const lines = [
     say('bot_lantern.trader_help', { when: ts(goal.ends, 'f') }),
     '',
@@ -2268,6 +2278,13 @@ function traderPart(player, shop) {
           }),
         ]
       : []),
+    ...offers.map((x) =>
+      say(`bot_lantern.trader_${x.kind}${x.owned ? '_owned' : ''}`, {
+        emoji: lookEmoji(x.kind, x.id),
+        name: lookName(x.kind, x.id),
+        cost: x.cost,
+      }),
+    ),
     say(owned ? 'bot_lantern.trader_title_owned' : 'bot_lantern.trader_title', {
       name: titleName(week),
       cost: TRADER_COST,
@@ -2326,7 +2343,10 @@ function traderPart(player, shop) {
   const picture = shape
     ? storedShape('classic', 'roaring', `${shape.id}/${shape.own || 'gold'}`)
     : '';
-  return { text: lines.join('\n'), row, picture };
+  const options = offers
+    .filter((x) => !x.owned && x.cost <= shop.coins)
+    .map((x) => lookOption(x.kind, x));
+  return { text: lines.join('\n'), row, picture, options };
 }
 
 const flameName = (id) => say(`bot_lantern.flame_${id || 'gold'}`);
@@ -2466,6 +2486,16 @@ const lookName = (kind, id) => say(`bot_lantern.look_${kind}_${id || 'none'}`);
 const lookEmoji = (kind, id) =>
   LOOKS[kind].find((x) => x.id === id)?.emoji || (kind === 'frame' ? '⚪' : '📕');
 
+/** A frame or cover in the shop's menu: to show, or to buy and show. */
+const lookOption = (kind, x) => ({
+  label: say(x.owned ? 'bot_lantern.shop_look_wear_opt' : 'bot_lantern.shop_look_buy_opt', {
+    name: lookName(kind, x.id),
+  }).slice(0, 100),
+  ...(x.owned ? {} : { description: `${x.cost} 🪙` }),
+  value: `${kind}:${x.id}`,
+  emoji: { name: lookEmoji(kind, x.id) },
+});
+
 /** The shop's frames and covers: each with its price, and options to show one or buy it. */
 function looksPart(player, coins) {
   const lines = [say('bot_lantern.shop_looks_help'), ''];
@@ -2485,14 +2515,7 @@ function looksPart(player, coins) {
       );
     }
     for (const x of list.filter((l) => l.id !== w && (l.owned || l.cost <= coins))) {
-      options.push({
-        label: say(x.owned ? 'bot_lantern.shop_look_wear_opt' : 'bot_lantern.shop_look_buy_opt', {
-          name: lookName(kind, x.id),
-        }).slice(0, 100),
-        ...(x.owned ? {} : { description: `${x.cost} 🪙` }),
-        value: `${kind}:${x.id}`,
-        emoji: { name: lookEmoji(kind, x.id) },
-      });
+      options.push(lookOption(kind, x));
     }
   }
   lines.splice(
@@ -2568,6 +2591,7 @@ async function doLook(ctx, { uid, kind, id }) {
       say('bot_lantern.shop_title_poor', { name: named.name, cost: out.cost, coins: out.coins }),
     );
   }
+  if (out.result === 'away') return updateShop(ctx, uid, say('bot_lantern.shop_shape_away', named));
   if (out.result !== 'ok') return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
   if (out.bought) await count(uid, 'buy');
   return updateShop(

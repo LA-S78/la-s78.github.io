@@ -3529,6 +3529,36 @@
   height: 33px;
   object-fit: contain;
 }
+/* (the shape's own frame and album book, side by side) */
+.ln-trader-looks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.ln-trader-looks[hidden] {
+  display: none;
+}
+.ln-trader-look {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-card) 70%, #000 6%);
+}
+.ln-trader-look img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+}
+.ln-trader-look .btn {
+  margin-top: 4px;
+}
 .ln-trader-cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3994,6 +4024,132 @@
   .ln-app[data-ln-cover='fire'] .ln-page:first-child,
   .ln-app[data-ln-cover='fire'] .ln-page + .ln-page {
     padding-inline: 10px;
+  }
+}
+/* The fire shapes' frames and books (owner, 2026-12-28), from the picture store in the player's
+   own look: js/lantern.js drawLooks gives their addresses (--ln-look-*). The frames are wider for
+   their hole than the Ring of Fire (it is 49% of the phoenix's, 58% of the others'), so the
+   picture is smaller in them; the books are cut in three as the Burning Tome is, each where its
+   own middle repeats without a line. Shares of the book's width: 1788 px, 1472 on a phone. */
+.ln-app[data-ln-frame='phoenix'] .ln-avatar,
+.ln-app[data-ln-frame='frostfire'] .ln-avatar,
+.ln-app[data-ln-frame='storm'] .ln-avatar {
+  width: 70px;
+  height: 70px;
+  margin: 17px;
+  border: 0;
+}
+.ln-app[data-ln-frame='phoenix'] .ln-avatar {
+  width: 62px;
+  height: 62px;
+  margin: 24px;
+}
+.ln-app[data-ln-frame='phoenix'] .ln-avatar::after,
+.ln-app[data-ln-frame='frostfire'] .ln-avatar::after,
+.ln-app[data-ln-frame='storm'] .ln-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -35.6%;
+  pointer-events: none;
+  background: var(--ln-look-frame) center / contain no-repeat;
+}
+.ln-app[data-ln-frame='phoenix'] .ln-avatar::after {
+  inset: -52.2%;
+}
+.ln-app[data-ln-cover='phoenix'] .ln-cover,
+.ln-app[data-ln-cover='frostfire'] .ln-cover,
+.ln-app[data-ln-cover='storm'] .ln-cover {
+  box-sizing: border-box;
+  /* At least the top and the bottom */
+  aspect-ratio: 1788 / 1158;
+  border: 0;
+  border-radius: 6px;
+  background:
+    var(--ln-look-top) center top / 100% auto no-repeat border-box,
+    var(--ln-look-bot) center bottom / 100% auto no-repeat border-box,
+    var(--ln-look-mid) center top / 100% auto no-repeat round content-box content-box;
+}
+.ln-app[data-ln-cover='phoenix'] .ln-spread,
+.ln-app[data-ln-cover='frostfire'] .ln-spread,
+.ln-app[data-ln-cover='storm'] .ln-spread {
+  column-gap: 16.4%;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.ln-app[data-ln-cover='phoenix'] .ln-spread::after,
+.ln-app[data-ln-cover='frostfire'] .ln-spread::after,
+.ln-app[data-ln-cover='storm'] .ln-spread::after {
+  display: none;
+}
+.ln-app[data-ln-cover='phoenix'] .ln-page:first-child,
+.ln-app[data-ln-cover='frostfire'] .ln-page:first-child,
+.ln-app[data-ln-cover='storm'] .ln-page:first-child {
+  padding-right: 6px;
+}
+.ln-app[data-ln-cover='phoenix'] .ln-page + .ln-page,
+.ln-app[data-ln-cover='frostfire'] .ln-page + .ln-page,
+.ln-app[data-ln-cover='storm'] .ln-page + .ln-page {
+  padding-left: 6px;
+}
+.ln-app[data-ln-cover='phoenix'] .ln-cover {
+  padding: 26.23% 0 38.53%;
+}
+.ln-app[data-ln-cover='phoenix'] .ln-spread {
+  margin: -18.06% 12.9% -27.57% 12.5%;
+}
+.ln-app[data-ln-cover='frostfire'] .ln-cover {
+  padding: 26.73% 0 38.03%;
+}
+.ln-app[data-ln-cover='frostfire'] .ln-spread {
+  margin: -16.67% 12.9% -26.17% 12.5%;
+}
+.ln-app[data-ln-cover='storm'] .ln-cover {
+  padding: 28.58% 0 36.19%;
+}
+.ln-app[data-ln-cover='storm'] .ln-spread {
+  margin: -19.74% 12.9% -25.22% 12.5%;
+}
+@media (max-width: 640px) {
+  .ln-app[data-ln-cover='phoenix'] .ln-cover,
+  .ln-app[data-ln-cover='frostfire'] .ln-cover,
+  .ln-app[data-ln-cover='storm'] .ln-cover {
+    aspect-ratio: 1472 / 1158;
+    background:
+      var(--ln-look-page-top) center top / 100% auto no-repeat border-box,
+      var(--ln-look-page-bot) center bottom / 100% auto no-repeat border-box,
+      var(--ln-look-page-mid) center top / 100% auto no-repeat round content-box content-box;
+  }
+  .ln-app[data-ln-cover='phoenix'] .ln-spread,
+  .ln-app[data-ln-cover='frostfire'] .ln-spread,
+  .ln-app[data-ln-cover='storm'] .ln-spread {
+    column-gap: 0;
+  }
+  .ln-app[data-ln-cover='phoenix'] .ln-page:first-child,
+  .ln-app[data-ln-cover='frostfire'] .ln-page:first-child,
+  .ln-app[data-ln-cover='storm'] .ln-page:first-child,
+  .ln-app[data-ln-cover='phoenix'] .ln-page + .ln-page,
+  .ln-app[data-ln-cover='frostfire'] .ln-page + .ln-page,
+  .ln-app[data-ln-cover='storm'] .ln-page + .ln-page {
+    padding-inline: 10px;
+  }
+  .ln-app[data-ln-cover='phoenix'] .ln-cover {
+    padding: 31.86% 0 46.81%;
+  }
+  .ln-app[data-ln-cover='phoenix'] .ln-spread {
+    margin: -21.67% 15.2% -33.22%;
+  }
+  .ln-app[data-ln-cover='frostfire'] .ln-cover {
+    padding: 32.47% 0 46.20%;
+  }
+  .ln-app[data-ln-cover='frostfire'] .ln-spread {
+    margin: -19.97% 15.2% -30.43%;
+  }
+  .ln-app[data-ln-cover='storm'] .ln-cover {
+    padding: 34.71% 0 43.95%;
+  }
+  .ln-app[data-ln-cover='storm'] .ln-spread {
+    margin: -23.71% 15.2% -30.37%;
   }
 }
 /* The ring and the book in the player's own flame colour (owner, 2026-12-18: "the ring and

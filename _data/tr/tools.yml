@@ -2765,7 +2765,6 @@ lantern:
   titles_locked: "{name} henüz kazanılmadı."
   titles_from_trader: Gezgin Tüccardan
   trader_title: Gezgin Tüccar
-  trader_note2: 'Her Pazartesi (UTC) yeni ürünler: sadece o hafta satılan bir alev şekli ve bir unvan, ayrıca tüm ittifakın jeton katkısında bulunduğu bir hedef.'
   trader_ends: "{when} ayrılıyor"
   trader_title_note: 'Haftanın unvanı: sadece bu hafta satılır ve nadiren geri döner.'
   trader_owned: Sizin
