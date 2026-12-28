@@ -534,7 +534,8 @@ const outliner =
             target.classList.remove('is-waiting');
           }
         },
-        { rootMargin: '400px 0px' },
+        // (scrollMargin: the page scrolls inside <main>, which rootMargin doesn't reach into)
+        { rootMargin: '400px 0px', scrollMargin: '400px 0px' },
       )
     : null;
 

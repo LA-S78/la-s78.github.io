@@ -110,7 +110,11 @@ public class SiteActivity extends Activity {
     return at.buildUpon().appendQueryParameter("app", "android").build(); // js/main.js
   }
 
-  /** The person's own browser if it can show a site full screen, else one that can, or null. */
+  /**
+   * The person's own browser if it can show a site full screen, else one that can, or null.
+   * Always their default first (owner, 2026-12-28), so the app looks like the site as they know
+   * it, with the same sign-in and theme.
+   */
   private String browser() {
     PackageManager all = getPackageManager();
     ResolveInfo own =

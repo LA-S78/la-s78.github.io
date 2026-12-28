@@ -1337,7 +1337,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       const before = card()?.getBoundingClientRect().top;
       change();
       const after = card()?.getBoundingClientRect().top;
-      if (Number.isFinite(before) && Number.isFinite(after) && Math.abs(after - before) > 1) window.scrollBy(0, after - before);
+      if (Number.isFinite(before) && Number.isFinite(after) && Math.abs(after - before) > 1) document.querySelector('main').scrollBy(0, after - before);
     }
 
     /** After a load: the charts not seen before on this device are "New" for this visit. */
