@@ -27,14 +27,14 @@ sb:
   current_event: "Aktuelles Event"
   next_event: "Nächstes Event"
   schedule_title: "Zeitplan Tag {day} (Spielzeit / UTC-2)"
-  footer: "Die Zeiten entsprechen der Spielzeit (UTC-2). Relative Countdowns passen sich Ihrer lokalen Zeit an."
+  footer: "Die Zeiten entsprechen der Spielzeit (UTC-2). Relative Countdowns passen sich deiner Ortszeit an."
   button: "Vollständigen Zeitplan ansehen"
 
 rules:
-  title: "📜 Server-Regeln"
+  title: "📜 Serverregeln"
   description: "Offizielle NAP- & Königreichsregeln."
   not_found_title: "⚠️ Regel nicht gefunden"
-  not_found_desc: "Regel {rule} existiert nicht. Wählen Sie eine Zahl zwischen 1 und {max}."
+  not_found_desc: "Regel {rule} existiert nicht. Wähle eine Zahl zwischen 1 und {max}."
   button: "Regelseite öffnen"
 
 map:
@@ -64,10 +64,10 @@ rules:
 map:
   title: "🗺️ Mapa de Territorio de Last Asylum"
   description: "Ver la propiedad del territorio en tiempo real."
-  button: "Abrir Mapa en Vivo"
+  button: "Abrir el mapa en vivo"
 
 admin:
-  access_denied: "⛔ **Acceso denegado:** Solo los Stewards pueden aprobar o rechazar propuestas."
+  access_denied: "⛔ **Acceso denegado:** Solo los Administradores pueden aprobar o rechazar propuestas."
   failed_update: "No se pudo aplicar la propuesta:"
 </data>
 <data lang="fr" name="bot">
@@ -91,7 +91,7 @@ map:
   button: "Ouvrir la carte en direct"
 
 admin:
-  access_denied: "⛔ **Accès refusé :** Seuls les Stewards peuvent approuver ou rejeter les propositions."
+  access_denied: "⛔ **Accès refusé :** Seuls les Intendants peuvent approuver ou rejeter les propositions."
   failed_update: "Échec de l'application de la proposition :"
 </data>
 <data lang="ru" name="bot">
@@ -112,10 +112,10 @@ rules:
 map:
   title: "🗺️ Карта территорий Last Asylum"
   description: "Посмотреть текущий контроль территорий в реальном времени."
-  button: "Открыть интерактивную карту"
+  button: "Открыть текущую карту"
 
 admin:
-  access_denied: "⛔ **Доступ запрещен:** Только Steward могут одобрять или отклонять предложения."
+  access_denied: "⛔ **Доступ запрещен:** Только Стюарды могут одобрять или отклонять предложения."
   failed_update: "Не удалось применить предложение:"
 </data>
 <data lang="tr" name="bot">
@@ -139,7 +139,7 @@ map:
   button: "Canlı Haritayı Aç"
 
 admin:
-  access_denied: "⛔ **Erişim Engellendi:** Teklifleri yalnızca Steward'lar onaylayabilir veya reddedebilir."
+  access_denied: "⛔ **Erişim Engellendi:** Teklifleri yalnızca Görevliler onaylayabilir veya reddedebilir."
   failed_update: "Teklif uygulanamadı:"
 </data>
 <data lang="uk" name="bot">
@@ -160,10 +160,10 @@ rules:
 map:
   title: "🗺️ Карта території Last Asylum"
   description: "Переглянути поточний стан володіння територіями."
-  button: "Відкрити інтерактивну карту"
+  button: "Відкрити поточну карту"
 
 admin:
-  access_denied: "⛔ **Доступ заборонено:** Лише Steward можуть схвалювати або відхиляти пропозиції."
+  access_denied: "⛔ **Доступ заборонено:** Лише Стюарди можуть схвалювати або відхиляти пропозиції."
   failed_update: "Не вдалося застосувати пропозицію:"
 </data>
 <data lang="it" name="bot">

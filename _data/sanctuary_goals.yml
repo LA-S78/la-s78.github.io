@@ -35,7 +35,7 @@ de:
     level: "Stufe 15"
   - name: "Farm / Sägewerk / Kräutergarten"
     level: "Stufe 13"
-  - name: "Sägewerk / Getreidespeicher / Kräuterlager"
+  - name: "Holzlager / Getreidespeicher / Kräuterlager"
     level: "Stufe 10"
 
 es:
@@ -53,9 +53,9 @@ es:
     level: "Nv 22"
   - name: "Taller de antitoxinas"
     level: "Nv 15"
-  - name: "Granja / Leñera / Jardín de hierbas"
+  - name: "Granja / Aserradero / Jardín de hierbas"
     level: "Nv 13"
-  - name: "Leñera / Granero / Almacén de hierbas"
+  - name: "Almacén de madera / Granero / Almacén de hierbas"
     level: "Nv 10"
 
 fr:
@@ -67,7 +67,7 @@ fr:
     level: "Niv 27"
   - name: "Statue du guerrier"
     level: "Niv 25"
-  - name: "Mur"
+  - name: "Muraille"
     level: "Niv 23"
   - name: "Infirmerie"
     level: "Niv 22"
@@ -75,7 +75,7 @@ fr:
     level: "Niv 15"
   - name: "Ferme / Scierie / Jardin aux herbes"
     level: "Niv 13"
-  - name: "Scierie / Grenier / Stockage d'herbes"
+  - name: "Stock de bois / Grenier / Stockage d'herbes"
     level: "Niv 10"
 
 it:
@@ -93,9 +93,9 @@ it:
     level: "Liv 22"
   - name: "Officina antitossine"
     level: "Liv 15"
-  - name: "Fattoria / Legname / Giardino delle erbe"
+  - name: "Fattoria / Segheria / Giardino delle erbe"
     level: "Liv 13"
-  - name: "Legname / Granaio / Deposito erbe"
+  - name: "Deposito di legname / Granaio / Deposito erbe"
     level: "Liv 10"
 
 ru:
@@ -115,7 +115,7 @@ ru:
     level: "Ур. 15"
   - name: "Ферма / Лесопилка / Травяной сад"
     level: "Ур. 13"
-  - name: "Лесопилка / Склад зерна / Травяной склад"
+  - name: "Склад древесины / Склад зерна / Травяной склад"
     level: "Ур. 10"
 
 tr:
@@ -127,15 +127,15 @@ tr:
     level: "Seviye 27"
   - name: "Savaşçı Heykeli"
     level: "Seviye 25"
-  - name: "Duvar"
+  - name: "Sur"
     level: "Seviye 23"
   - name: "Revir"
     level: "Seviye 22"
   - name: "Antitoksin Atölyesi"
     level: "Seviye 15"
-  - name: "Çiftlik / Kereste / Bitki Bahçesi"
+  - name: "Çiftlik / Kereste Atölyesi / Bitki Bahçesi"
     level: "Seviye 13"
-  - name: "Kereste / Ambar / Bitki Deposu"
+  - name: "Kereste Deposu / Ambar / Bitki Deposu"
     level: "Seviye 10"
 
 uk:
@@ -155,5 +155,5 @@ uk:
     level: "Рів 15"
   - name: "Ферма / Лісопилка / Трав'яний сад"
     level: "Рів 13"
-  - name: "Лісопилка / Зерносховище / Трав'яний склад"
+  - name: "Склад деревини / Зерносховище / Трав'яний склад"
     level: "Рів 10"

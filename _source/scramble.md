@@ -77,7 +77,7 @@ lang: "de"
 order: 1
 ---
 
-Das Königliche Gerangel ist ein wöchentliches Event, bei dem die Top-4-Allianzen den Besitz des Schlosses rotieren. Während dieser Zeit kann jeder auf dem Server teilnehmen und Punkte für Belohnungen sammeln. Die Belohnungen machen dieses Event sehr lohnenswert, insbesondere die Ehre.
+Das Königliche Gerangel ist ein wöchentliches Event, bei dem sich die Top-4-Allianzen beim Besitz der Burg abwechseln. Währenddessen kann jeder auf dem Server mitmachen und Punkte für Belohnungen sammeln. Die Belohnungen machen das Event sehr lohnend, besonders die Ehre.
 
 === pane--de--events--scramble--02--points ===
 ---
@@ -88,11 +88,11 @@ lang: "de"
 order: 2
 ---
 
-Um Punkte zu sammeln, musst du deine Trupps aussenden, um Getreide, Holz oder Kräuter im Schlamm rund um die Burg der Königlichen Stadt zu sammeln. Sobald du mit dem Sammeln beginnst, teile deine Koordinaten im Königreich-Chat. Das Teilen deiner Koordinaten lässt andere wissen, dass du angegriffen werden kannst. Du kannst auch diejenigen angreifen, die im Schlamm sammeln, um Punkte zu verdienen. Sobald die maximalen Belohnungen erreicht sind, ziehe deine Truppen aus dem Schlamm ab und stelle sicher, dass du nicht mehr sammelst. 
+Um Punkte zu verdienen, schicke deine Trupps los, um im Schlamm rund um die Burg der Königsstadt Getreide, Holz oder Kräuter zu sammeln. Sobald du sammelst, teile deine Koordinaten im Königreich-Chat, damit andere wissen, dass sie dich angreifen können. Du kannst auch selbst Sammler im Schlamm angreifen, um Punkte zu verdienen. Wenn du die maximalen Belohnungen erreicht hast, ziehe deine Truppen aus dem Schlamm ab und achte darauf, dass du nicht mehr sammelst. 
 
->#### ⚠️ Compliance-Hinweis
+>#### ⚠️ Bitte die Regeln beachten
 >
->Dieses Event dient NUR dazu, Ressourcenfelder im Schlamm anzugreifen. Greife keine Basen an.
+>Bei diesem Event werden NUR Ressourcenfelder im Schlamm angegriffen. Greife keine Basen an.
 
 === guide--es--events--scramble ===
 ---
@@ -125,7 +125,7 @@ lang: "es"
 order: 1
 ---
 
-La Pelea Real es un evento semanal en el que las 4 mejores alianzas rotan la propiedad del Castillo. Durante este tiempo, todos en el servidor pueden participar y ganar puntos para obtener recompensas. Las recompensas hacen que este evento valga mucho la pena, especialmente el Honor.
+La Pelea Real es un evento semanal en el que las 4 mejores alianzas se turnan la posesión del Castillo. Durante este tiempo, todo el servidor puede participar y ganar puntos para conseguir recompensas. Las recompensas hacen que el evento valga mucho la pena, sobre todo el Honor.
 
 === pane--es--events--scramble--02--points ===
 ---
@@ -136,11 +136,11 @@ lang: "es"
 order: 2
 ---
 
-Para ganar puntos, debes enviar tus escuadrones a recolectar grano, madera o hierbas en el barro alrededor del castillo de la Ciudad Real. Una vez que comiences a recolectar, comparte tus coordenadas en el Chat del Reino; compartir tus coordenadas permite que la gente sepa que estás disponible para ser atacado. También puedes atacar a quienes recolectan en el barro para ganar puntos. Una vez que alcances las recompensas máximas, retira las tropas del barro y asegúrate de no seguir recolectando. 
+Para ganar puntos, envía tus escuadrones a recolectar grano, madera o hierbas en el barro que rodea el castillo de la Ciudad Real. Cuando empieces a recolectar, comparte tus coordenadas en el Chat del Reino para que los demás sepan que pueden atacarte. También puedes atacar a quienes recolectan en el barro para ganar puntos. Cuando alcances las recompensas máximas, retira tus tropas del barro y asegúrate de no seguir recolectando. 
 
->#### ⚠️ Alerta de cumplimiento
+>#### ⚠️ Respeta las reglas
 >
->Este evento consiste ÚNICAMENTE en atacar losetas de recursos en el barro, no ataques bases.
+>En este evento SOLO se atacan las casillas de recursos del barro. No ataques bases.
 
 === guide--fr--events--scramble ===
 ---
@@ -173,7 +173,7 @@ lang: "fr"
 order: 1
 ---
 
-La Mêlée Royale est un événement hebdomadaire au cours duquel les 4 meilleures alliances font tourner la propriété du Château. Pendant ce temps, tout le monde sur le serveur peut également participer et gagner des points pour obtenir des récompenses. Les récompenses rendent cet événement très rentable, en particulier l'Honneur.
+La Mêlée Royale est un événement hebdomadaire au cours duquel les 4 meilleures alliances possèdent le Château à tour de rôle. Pendant ce temps, tout le serveur peut participer et gagner des points pour obtenir des récompenses. Celles-ci, en particulier l'Honneur, rendent l'événement très intéressant.
 
 === pane--fr--events--scramble--02--points ===
 ---
@@ -184,11 +184,11 @@ lang: "fr"
 order: 2
 ---
 
-Pour gagner des points, vous devez envoyer vos escouades collecter du grain, du bois ou des herbes dans la boue autour du château de la Cité Royale. Once que vous commencez la collecte, partagez vos coordonnées dans le Chat de Royaume. Partager vos coordonnées permet aux autres de savoir que vous pouvez être attaqué. Vous pouvez également attaquer ceux qui collectent dans la boue pour gagner des points. Une fois les récompenses maximales atteintes, rappelez vos troupes de la boue et assurez-vous de ne plus collecter. 
+Pour gagner des points, envoyez vos escouades récolter du grain, du bois ou des herbes dans la boue autour du château de la Cité Royale. Dès que vous commencez la récolte, partagez vos coordonnées dans le Chat du Royaume pour que les autres sachent qu'ils peuvent vous attaquer. Vous pouvez aussi attaquer ceux qui récoltent dans la boue pour gagner des points. Une fois les récompenses maximales atteintes, rappelez vos troupes de la boue et vérifiez que vous ne récoltez plus. 
 
->#### ⚠️ Alerte de conformité
+>#### ⚠️ Rappel des règles
 >
->Cet événement consiste UNIQUEMENT à attaquer des tuiles de ressources dans la boue, n'attaquez pas les bases.
+>Pendant cet événement, attaquez UNIQUEMENT les cases de ressources dans la boue. N'attaquez pas les bases.
 
 === guide--it--events--scramble ===
 ---
@@ -221,7 +221,7 @@ lang: "it"
 order: 1
 ---
 
-La Mischia Reale è un evento settimanale in cui le prime 4 alleanze si alternano alla guida del Castello. Durante questo periodo, chiunque nel server può partecipare e guadagnare punti per ottenere ricompense. Le ricompense rendono questo evento davvero vantaggioso, specialmente l'Onore.
+La Mischia Reale è un evento settimanale in cui le prime 4 alleanze si alternano nel possesso del Castello. In questo periodo chiunque nel server può partecipare e guadagnare punti per ottenere ricompense. Le ricompense rendono l'evento davvero vantaggioso, soprattutto l'Onore.
 
 === pane--it--events--scramble--02--points ===
 ---
@@ -232,11 +232,11 @@ lang: "it"
 order: 2
 ---
 
-Per guadagnare punti devi inviare le tue squadre a raccogliere grano, legname o erbe nel fango attorno al castello della Città Reale. Una vez avviata la raccolta, condividi le tue coordinate nella Chat del Regno; la condivisione delle coordinate permette agli altri di sapere che sei disponibile a essere attaccato. Puoi anche attaccare chi raccoglie nel fango per guadagnare punti. Una volta raggiunte le ricompense massime, ritira le truppe dal fango e assicurati di non raccogliere più. 
+Per guadagnare punti, invia le tue squadre a raccogliere grano, legname o erbe nel fango attorno al castello della Città Reale. Appena inizi la raccolta, condividi le tue coordinate nella Chat del Regno, così gli altri sanno che possono attaccarti. Puoi anche attaccare chi raccoglie nel fango per guadagnare punti. Una volta raggiunte le ricompense massime, ritira le truppe dal fango e assicurati di non raccogliere più. 
 
->#### ⚠️ Avviso di conformità
+>#### ⚠️ Rispetta le regole
 >
->Questo evento serve SOLO per colpire le tessere di risorse nel fango, non colpire le basi.
+>In questo evento si attaccano SOLO le caselle di risorse nel fango. Non attaccare le basi.
 
 === guide--ru--events--scramble ===
 ---
@@ -269,7 +269,7 @@ lang: "ru"
 order: 1
 ---
 
-Королевская схватка — это еженедельное событие, в котором топ-4 альянса по очереди владеют Замком. В это время каждый на сервере также может принять участие и заработать очки для получения наград. Награды делают это событие очень стоящим, особенно Честь.
+Королевская схватка — это еженедельное событие, в котором альянсы из Топ-4 по очереди владеют Замком. В это время каждый на сервере тоже может участвовать и зарабатывать очки для наград. Ради наград, особенно Чести, участвовать очень выгодно.
 
 === pane--ru--events--scramble--02--points ===
 ---
@@ -280,11 +280,11 @@ lang: "ru"
 order: 2
 ---
 
-Чтобы заработать очки, вы должны отправить свои отряды собирать зерно, древесину или травы в грязи вокруг замка Королевского города. Как только вы начнете сбор, поделитесь своими координатами в чате королевства. Публикация координат позволяет людям узнать, что на вас можно напасть. Вы также можете нападать на тех, кто собирает ресурсы в грязи, чтобы заработать очки. Как только максимальные награды будут достигнуты, отзовите отряды из грязи и убедитесь, что вы больше не собираете ресурсы. 
+Чтобы заработать очки, отправьте отряды собирать зерно, древесину или травы в грязи вокруг замка Королевского города. Начав сбор, поделитесь своими координатами в чате королевства, чтобы другие знали, что на вас можно напасть. Вы тоже можете нападать на тех, кто собирает ресурсы в грязи, и получать за это очки. Когда получите максимум наград, отзовите войска из грязи и убедитесь, что больше ничего не собираете. 
 
->#### ⚠️ Предупреждение о соблюдении правил
+>#### ⚠️ Соблюдайте правила
 >
->Это событие предназначено ИСКЛЮЧИТЕЛЬНО для атак на плитки ресурсов в грязи, не атакуйте базы.
+>В этом событии атакуйте ТОЛЬКО клетки ресурсов в грязи. Не атакуйте базы.
 
 === guide--tr--events--scramble ===
 ---
@@ -317,7 +317,7 @@ lang: "tr"
 order: 1
 ---
 
-Kraliyet Mücadelesi, en iyi 4 ittifakın Kale sahipliğini sırayla değiştirdiği haftalık bir etkinliktir. Bu süre zarfında sunucudaki herkes etkinliğe katılabilir ve ödüllere yönelik puan kazanabilir. Ödüller, özellikle de Onur, bu etkinliği son derece değerli kılmaktadır.
+Kraliyet Mücadelesi, ilk 4 ittifakın Kaleye sırayla sahip olduğu haftalık bir etkinliktir. Bu sürede sunucudaki herkes de katılıp ödüller için puan kazanabilir. Ödüller, özellikle de Onur, etkinliği çok değerli kılar.
 
 === pane--tr--events--scramble--02--points ===
 ---
@@ -328,11 +328,11 @@ lang: "tr"
 order: 2
 ---
 
-Puan kazanmak için mangalarınızı Kraliyet Şehri kalesinin etrafındaki çamurda tahıl, kereste veya şifalı bitkiler toplamaya göndermelisiniz. Toplamaya başladıktan sonra koordinatlarınızı Krallık Sohbetinde paylaşın; koordinatlarınızı paylaşmak insanların saldırıya açık olduğunuzu bilmesini sağlar. Puan kazanmak için çamurda toplama yapanlara da saldırabilirsiniz. Maksimum ödüllere ulaşıldığında, birlikleri çamurdan geri çağırın ve artık toplama yapmadığınızdan emin olun. 
+Puan kazanmak için birliklerinizi Kraliyet Şehri kalesinin etrafındaki çamurda tahıl, kereste veya şifalı ot toplamaya gönderin. Toplamaya başlayınca koordinatlarınızı Krallık Sohbeti'nde paylaşın; böylece diğerleri size saldırabileceklerini bilir. Puan kazanmak için siz de çamurda toplama yapanlara saldırabilirsiniz. En yüksek ödüle ulaşınca birliklerinizi çamurdan geri çağırın ve artık toplama yapmadığınızdan emin olun. 
 
->#### ⚠️ Uyum Uyarısı
+>#### ⚠️ Kurallara Uyun
 >
->Bu etkinlik YALNIZCA çamurdaki kaynak karolarını vurmak içindir, üslere saldırmayın.
+>Bu etkinlikte YALNIZCA çamurdaki kaynak karelerine saldırılır. Üslere saldırmayın.
 
 === guide--uk--events--scramble ===
 ---
@@ -365,7 +365,7 @@ lang: "uk"
 order: 1
 ---
 
-Королівська сутичка — це щотижнева подія, під час якої топ-4 альянси по черзі володіють Замком. У цей час кожен на сервері також може взяти участь і заробити очки для отримання нагород. Нагороди роблять цю подію дуже вартою уваги, особливо Честь.
+Королівська сутичка — це щотижнева подія, у якій альянси з Топ-4 по черзі володіють Замком. У цей час кожен на сервері теж може брати участь і заробляти очки для нагород. Через нагороди, особливо Честь, участь дуже вигідна.
 
 === pane--uk--events--scramble--02--points ===
 ---
@@ -376,8 +376,8 @@ lang: "uk"
 order: 2
 ---
 
-Щоб заробити очки, ви повинні відправити свої загони збирати зерно, деревину або трави у багнюці навколо замку Королівського міста. Щойно ви почнете збір, поділіться своїми координатами в чаті королівства; публікація координат дає людям знати, що на вас можна напасть. Ви також можете нападати на тих, хто збирає ресурси в багнюці, щоб заробити очки. Як тільки максимальні нагороди будуть досягнуті, відкличте війська з багнюки та переконайтеся, що ви більше не збираєте ресурси. 
+Щоб заробити очки, відправте загони збирати зерно, деревину або трави в багнюці навколо замку Королівського міста. Почавши збір, поділіться своїми координатами в чаті королівства, щоб інші знали, що на вас можна напасти. Ви теж можете нападати на тих, хто збирає ресурси в багнюці, і отримувати за це очки. Коли отримаєте максимум нагород, відкличте війська з багнюки й переконайтеся, що більше нічого не збираєте. 
 
->#### ⚠️ Попередження про дотримання правил
+>#### ⚠️ Дотримуйтеся правил
 >
->Ця подія призначена ТІЛЬКИ для атак на плитки ресурсів у багнюці, не атакуйте бази.
+>У цій події атакуйте ТІЛЬКИ клітинки ресурсів у багнюці. Не атакуйте бази.

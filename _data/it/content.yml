@@ -24,6 +24,8 @@ alliance_page:
     text: "I seguenti giocatori sono banditi dalle alleanze NAP e sono da attaccare a vista:"
     text2: "Le seguenti alleanze sono da attaccare a vista:"
 guides_page:
+  schedule:
+    time: "Ora"
   strategy:
     title: "Strategia di Gioco"
   events:
@@ -51,10 +53,10 @@ writers_page:
     title: "Esempio Markdown"
   submissions:
     title: "Invio di Guide"
-    text: "Le guide possono essere scritte in testo normale o in markdown, inviale a @JJosh sul Discord del S78."
+    text: "Le guide possono essere scritte in testo normale o in markdown, inviale a @JJosh sul Discord di S78."
   splitview:
     title_source: "Sorgente Markdown"
-    title_rendered: "Risultato Renderizzato"
+    title_rendered: "Risultato finale"
     btn_expand: "Espandi"
     btn_collapse: "Comprimi"
     markdown_sample: |
