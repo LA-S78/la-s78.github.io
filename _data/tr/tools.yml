@@ -2765,10 +2765,13 @@ lantern:
   titles_locked: "{name} henüz kazanılmadı."
   titles_from_trader: Gezgin Tüccardan
   trader_title: Gezgin Tüccar
+  trader_note3: 'Her Pazartesi (UTC) yeni ürünler: sadece o hafta satılan bir alev şekli, ona uygun bir çerçeve ve albüm kitabı ile bir unvan; ayrıca tüm ittifakın jeton verdiği bir hedef.'
   trader_ends: "{when} ayrılıyor"
   trader_title_note: 'Haftanın unvanı: sadece bu hafta satılır ve nadiren geri döner.'
   trader_owned: Sizin
   trader_shape: Haftanın alev şekli
+  trader_frame_note: Profil resmin için, alevinin renklerinde bir çerçeve.
+  trader_cover_note: Albümün için, alevinin renklerinde bir kitap.
   shape_storm_about: Karanlık bir bulutun altında şimşekler. Kendi renginizde veya kendi çivit mavisi renginde yanar. Satın alındıktan sonra kalıcı olarak sizindir.
   shape_phoenix_about: Canlı ateşten bir kuş. Kendi renginizde yanar. Satın alındıktan sonra kalıcı olarak sizindir.
   shape_frostfire_about: Buzdan bir kabuğun içine hapsedilmiş ateş. Kendi renginizde yanar. Satın alındıktan sonra kalıcı olarak sizindir.
@@ -2867,6 +2870,12 @@ lantern:
   looks_note: Profilinizdeki resminizin etrafında bir çerçeve ve albümünüz için bir kapak. Başkaları da görür. Satın alınanlar kalıcıdır.
   look_frame_fire: Ateş Çemberi
   look_cover_fire: Yanan Cilt
+  look_frame_phoenix: Anka Kuşu Çemberi
+  look_cover_phoenix: Anka Kuşu Cildi
+  look_frame_frostfire: Buz Ateşi Çemberi
+  look_cover_frostfire: Buz Ateşi Cildi
+  look_frame_storm: Fırtına Çemberi
+  look_cover_storm: Fırtına Cildi
   look_frame_none: Düz çerçeve
   look_cover_none: Düz kitap
   look_use: Göster

@@ -2873,6 +2873,9 @@ lantern:
   look_frame_phoenix: Anello della Fenice
   look_cover_phoenix: Tomo della Fenice
   look_frame_frostfire: Anello Frostfire
+  look_cover_frostfire: Tomo Frostfire
+  look_frame_storm: Anello della Tempesta
+  look_cover_storm: Tomo della Tempesta
   look_frame_none: Cornice semplice
   look_cover_none: Libro semplice
   look_use: Mostralo

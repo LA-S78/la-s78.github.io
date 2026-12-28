@@ -515,6 +515,7 @@ bot_lantern:
   album_fire: "🔥 **Ateş oyunu**"
   album_achievements: "🏆 **Başarılar**"
   album_achieve_locked: "🔒 Seviye {level}"
+  book_jump: Şuraya git…
   book_spread: "{total} üzerinden {n}. sayfa"
   btn_book_prev: Geri
   btn_book_next: İleri
@@ -725,6 +726,10 @@ bot_lantern:
   trader_title_owned: "**Haftanın unvanı:** {name} · ✅ senin"
   trader_shape: "**Haftanın alev şekli:** {emoji} {name} · {cost} 🪙 (haftada bir şekil; bir kez alındığında kalıcı olarak senindir)"
   trader_shape_owned: "**Haftanın alev şekli:** {emoji} {name} · ✅ senin"
+  trader_frame: "**Çerçevesi:** {emoji} {name} · {cost} 🪙 (aşağıdaki menüden satın al)"
+  trader_frame_owned: "**Çerçevesi:** {emoji} {name} · ✅ senin"
+  trader_cover: "**Albüm kitabı:** {emoji} {name} · {cost} 🪙 (aşağıdaki menüden satın al)"
+  trader_cover_owned: "**Albüm kitabı:** {emoji} {name} · ✅ senin"
   trader_goal: "**İttifakın hedefi:** birlikte jeton verin. {need} 🪙 olduğunda, herkesin düşürme şansı {hours} saat boyunca {pct}% artar."
   trader_goal_bar: "{bar} {given}/{need} 🪙"
   trader_goal_done: "✅ Bu haftanın hedefine ulaşıldı. Pazartesi yenisi başlar."
@@ -794,6 +799,12 @@ bot_lantern:
   shop_flame_bought_now: "{emoji} **{name}** senin: körüklemelerin artık bu renkte yanıyor. {coins} 🪙 kaldı."
   look_frame_fire: Alev Çemberi
   look_cover_fire: Yanan Kitap
+  look_frame_phoenix: Anka Kuşu Çemberi
+  look_cover_phoenix: Anka Kuşu Kitabı
+  look_frame_frostfire: Don Ateşi Çemberi
+  look_cover_frostfire: Don Ateşi Kitabı
+  look_frame_storm: Fırtına Çemberi
+  look_cover_storm: Fırtına Kitabı
   look_frame_none: Sade çerçeve
   look_cover_none: Sade kitap
   shop_title_looks: "🖼️ Çerçeveler ve kapaklar"

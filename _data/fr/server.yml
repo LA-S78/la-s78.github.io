@@ -727,6 +727,9 @@ bot_lantern:
   trader_shape: "**Forme de flamme de la semaine :** {emoji} {name} · {cost} 🪙 (une forme par semaine ; à vous pour toujours une fois achetée)"
   trader_shape_owned: "**Forme de flamme de la semaine :** {emoji} {name} · ✅ à vous"
   trader_frame: "**Son cadre :** {emoji} {name} · {cost} 🪙 (achetez-le dans le menu ci-dessous)"
+  trader_frame_owned: "**Son cadre :** {emoji} {name} · ✅ à vous"
+  trader_cover: "**Son livre d'album :** {emoji} {name} · {cost} 🪙 (achetez-le dans le menu ci-dessous)"
+  trader_cover_owned: "**Son livre d'album :** {emoji} {name} · ✅ à vous"
   trader_goal: "**L'objectif de l'alliance :** donner des pièces ensemble. À {need} 🪙, la chance de butin de tout le monde augmente de {pct}% pendant {hours} heures."
   trader_goal_bar: "{bar} {given}/{need} 🪙"
   trader_goal_done: "✅ L'objectif de la semaine est atteint. Un nouveau commence lundi."
@@ -796,6 +799,12 @@ bot_lantern:
   shop_flame_bought_now: "{emoji} **{name}** est à vous : vos alimentations brûlent maintenant avec. Il vous reste {coins} 🪙."
   look_frame_fire: Anneau de feu
   look_cover_fire: Tome ardent
+  look_frame_phoenix: Anneau du Phénix
+  look_cover_phoenix: Tome du Phénix
+  look_frame_frostfire: Anneau de Feu de givre
+  look_cover_frostfire: Tome de Feu de givre
+  look_frame_storm: Anneau de la Tempête
+  look_cover_storm: Tome de la Tempête
   look_frame_none: Cadre simple
   look_cover_none: Livre simple
   shop_title_looks: "🖼️ Cadres et couvertures"

@@ -418,10 +418,8 @@ bot_lantern:
   rarity_relic: Реліквія
   minutes_one: "{count} хвилина"
   minutes_other: "{count} хвилин"
-  minutes_few: "{count} хвилини"
   hours_one: "{count} година"
   hours_other: "{count} годин"
-  hours_few: "{count} години"
   gale_on: "🌬️ **Бушує шторм!** Олія витрачається втричі швидше, поки {need} гравців не захистять вогонь ({have}/{need}). Шторм мине {when}."
   gale_btn: Захистити вогонь ({have}/{need})
   gale_calmed: "🛡️ Шторм стримали {names}."
@@ -518,6 +516,7 @@ bot_lantern:
   album_fire: "🔥 **Вогняна гра**"
   album_achievements: "🏆 **Досягнення**"
   album_achieve_locked: "🔒 Рівень {level}"
+  book_jump: Перейти до…
   book_spread: Сторінка {n} з {total}
   btn_book_prev: Назад
   btn_book_next: Далі
@@ -728,6 +727,10 @@ bot_lantern:
   trader_title_owned: "**Титул тижня:** {name} · ✅ ваш"
   trader_shape: "**Форма полум'я тижня:** {emoji} {name} · {cost} 🪙 (одна форма на тиждень; після придбання залишається з вами назавжди)"
   trader_shape_owned: "**Форма полум'я тижня:** {emoji} {name} · ✅ ваш"
+  trader_frame: "**Рамка до неї:** {emoji} {name} · {cost} 🪙 (купити в меню нижче)"
+  trader_frame_owned: "**Рамка до неї:** {emoji} {name} · ✅ ваша"
+  trader_cover: "**Книга для альбому до неї:** {emoji} {name} · {cost} 🪙 (купити в меню нижче)"
+  trader_cover_owned: "**Книга для альбому до неї:** {emoji} {name} · ✅ ваша"
   trader_goal: "**Ціль альянсу:** дати монети разом. При досягненні {need} 🪙, шанс випадіння для всіх зростає на {pct}% на {hours} годин."
   trader_goal_bar: "{bar} {given}/{need} 🪙"
   trader_goal_done: "✅ Ціль тижня досягнута. Нова почнеться в понеділок."
@@ -797,6 +800,12 @@ bot_lantern:
   shop_flame_bought_now: "{emoji} **{name}** ваш: ваші підкидання горять ним. 🪙 {coins} залишилося."
   look_frame_fire: Кільце вогню
   look_cover_fire: Палаючий фоліант
+  look_frame_phoenix: Кільце Фенікса
+  look_cover_phoenix: Фоліант Фенікса
+  look_frame_frostfire: Кільце Морозного полум'я
+  look_cover_frostfire: Фоліант Морозного полум'я
+  look_frame_storm: Кільце Шторму
+  look_cover_storm: Фоліант Шторму
   look_frame_none: Звичайна рамка
   look_cover_none: Звичайна книга
   shop_title_looks: "🖼️ Рамки та обкладинки"
@@ -902,6 +911,8 @@ bot_lantern:
   wiped_xp: Скинуто рівні та XP {players} гравців. Наклейки та маяк залишилися.
   wiped_stickers: Скинуто наклейки {players} гравців. Рівні, XP та маяк залишилися.
   post_failed: 'Бот не зміг опублікувати повідомлення. Потрібні права: Перегляд каналів, Відправка повідомлень, Вбудовані посилання, Історія повідомлень (та Керування повідомленнями для закріплення).'
+  minutes_few: "{count} хвилини"
+  hours_few: "{count} години"
 bot_caravan:
   server_only: "⚠️ Скористайтеся /caravan на сервері Discord вашого альянсу або на сервері NAP."
   alliance_stewards_only: "⛔ Вибирати альянс можуть лише Стюарди. Для свого скористайтеся /caravan, не вказуючи альянс."

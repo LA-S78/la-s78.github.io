@@ -2871,6 +2871,11 @@ lantern:
   look_frame_fire: Feuerring
   look_cover_fire: Brennender Foliant
   look_frame_phoenix: Phönix-Ring
+  look_cover_phoenix: Phönix-Foliant
+  look_frame_frostfire: Frostfeuer-Ring
+  look_cover_frostfire: Frostfeuer-Foliant
+  look_frame_storm: Sturm-Ring
+  look_cover_storm: Sturm-Foliant
   look_frame_none: Einfacher Rahmen
   look_cover_none: Einfaches Buch
   look_use: Zeigen

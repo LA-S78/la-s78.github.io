@@ -2870,7 +2870,12 @@ lantern:
   looks_note: Un marco alrededor de tu imagen en tu perfil y una portada para tu álbum. Los demás también los ven. Los comprados son tuyos para siempre.
   look_frame_fire: Anillo de fuego
   look_cover_fire: Tomo ardiente
-  look_frame_phoenix: Marco de Fénix
+  look_frame_phoenix: Anillo del Fénix
+  look_cover_phoenix: Tomo del Fénix
+  look_frame_frostfire: Anillo de Fuego gélido
+  look_cover_frostfire: Tomo de Fuego gélido
+  look_frame_storm: Anillo de la Tormenta
+  look_cover_storm: Tomo de la Tormenta
   look_frame_none: Marco simple
   look_cover_none: Libro simple
   look_use: Mostrarlo
