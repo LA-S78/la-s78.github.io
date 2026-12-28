@@ -4326,53 +4326,6 @@
   },
   "pending": {
     "it/bot_lantern": [
-      "trader_shape",
-      "trader_shape_owned",
-      "flame_indigo",
-      "shape_plain",
-      "shape_storm",
-      "shape_phoenix",
-      "shape_frostfire",
-      "shop_flames_worn_shape",
-      "shop_shape_wear_opt",
-      "shop_shape_plain_opt",
-      "shop_shape_now",
-      "shop_shape_plain_now",
-      "shop_shape_bought_now",
-      "shop_shape_away"
-    ],
-    "it/lantern": [
-      "shape_frostfire",
-      "trader_note2",
-      "trader_shape",
-      "shape_storm_about",
-      "shape_phoenix_about",
-      "shape_frostfire_about",
-      "shapes_head",
-      "colours_head",
-      "shape_plain",
-      "shape_use",
-      "shape_own_note",
-      "shape_star_note",
-      "shape_now",
-      "shape_plain_now",
-      "shape_bought",
-      "shape_away"
-    ],
-    "ru/bot_lantern": [
-      "shop_flames_worn_shape",
-      "shop_shape_wear_opt",
-      "shop_shape_plain_opt",
-      "shop_shape_now",
-      "shop_shape_plain_now",
-      "shop_shape_bought_now",
-      "shop_shape_away"
-    ],
-    "ru/lantern": [
-      "shape_use"
-    ],
-    "tr/bot_lantern": [
-      "flame_indigo",
       "shape_plain",
       "shape_storm",
       "shape_phoenix",
@@ -4386,14 +4339,6 @@
       "shop_shape_away"
     ],
     "uk/bot_lantern": [
-      "shape_storm",
-      "shape_phoenix",
-      "shape_frostfire",
-      "shop_flames_worn_shape",
-      "shop_shape_wear_opt",
-      "shop_shape_plain_opt",
-      "shop_shape_now",
-      "shop_shape_plain_now",
       "shop_shape_bought_now",
       "shop_shape_away"
     ]

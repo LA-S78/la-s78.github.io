@@ -2798,6 +2798,7 @@ lantern:
   shapes_head: Форма
   colours_head: Цвет
   shape_plain: Огонь жаровни
+  shape_use: Использовать эту форму
   shape_own_note: Собственный цвет этой формы
   shape_star_note: Ночное небо в цвете вашего пламени.
   shape_now: 'Ваши подпитки теперь горят в этой форме: {name}.'

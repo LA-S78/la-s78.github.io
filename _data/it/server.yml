@@ -725,6 +725,8 @@ bot_lantern:
   trader_help: Nuova merce ogni lunedì (UTC); quella di questa settimana resta fino a {when}.
   trader_title: "**Titolo della settimana:** {name} · {cost} 🪙 (in vendita solo questa settimana; torna raramente)"
   trader_title_owned: "**Titolo della settimana:** {name} · ✅ tuo"
+  trader_shape: "**Forma della fiamma della settimana:** {emoji} {name} · {cost} 🪙 (una forma a settimana; tua per sempre una volta acquistata)"
+  trader_shape_owned: "**Forma della fiamma della settimana:** {emoji} {name} · ✅ tua"
   trader_goal: "**Obiettivo dell'alleanza:** donate monete insieme. A {need} 🪙, la probabilità di ritrovamento di tutti aumenta del {pct}% per {hours} ore."
   trader_goal_bar: "{bar} {given}/{need} 🪙"
   trader_goal_done: "✅ L'obiettivo di questa settimana è raggiunto. Uno nuovo inizia lunedì."
@@ -747,6 +749,7 @@ bot_lantern:
   flame_starfire: Fuoco stellare
   flame_white: Bianco
   flame_black: Nero
+  flame_indigo: Indaco
   shop_title_flames: "🔥 Colori della fiamma"
   shop_flames_help: 'Alimenta nel tuo colore: il faro brucia con quello, nell''immagine del gioco e sul sito, finché qualcuno non alimenta di nuovo. I colori acquistati sono tuoi per sempre.'
   shop_flames_worn: "**Alimenti in:** {emoji} {name}"

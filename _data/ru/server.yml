@@ -757,6 +757,13 @@ bot_lantern:
   shape_storm: Шторм
   shape_phoenix: Феникс
   shape_frostfire: Морозный огонь
+  shop_flames_worn_shape: "**В форме:** {emoji} {name}"
+  shop_shape_wear_opt: 'Форма пламени: {name}'
+  shop_shape_plain_opt: 'Форма пламени: вернуть обычное пламя жаровни'
+  shop_shape_now: "{emoji} Теперь ваши подпитки проходят в этой форме: **{name}**."
+  shop_shape_plain_now: "🔥 Ваши подпитки снова проходят с обычным пламенем жаровни."
+  shop_shape_bought_now: "{emoji} **{name}** ваш: теперь вы горите в этой форме. Осталось 🪙 {coins}."
+  shop_shape_away: "{emoji} **{name}** ушел вместе с торговцем. Он вернется через неделю."
   shop_title_flames: "🔥 Цвета пламени"
   shop_flames_help: Ваш цвет пламени будет гореть в игре и на сайте, пока кто-то не сменит его. Купленные цвета навсегда ваши.
   shop_flames_worn: "**Ваш цвет:** {emoji} {name}"

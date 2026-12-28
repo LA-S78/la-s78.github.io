@@ -749,6 +749,18 @@ bot_lantern:
   flame_starfire: Yıldız ateşi
   flame_white: Beyaz
   flame_black: Siyah
+  flame_indigo: Çivit Mavisi
+  shape_plain: Mangal ateşi
+  shape_storm: Fırtına
+  shape_phoenix: Anka Kuşu
+  shape_frostfire: Don Ateşi
+  shop_flames_worn_shape: "**Alev şekli:** {emoji} {name}"
+  shop_shape_wear_opt: 'Alev şekli: {name}'
+  shop_shape_plain_opt: 'Alev şekli: mangal ateşine geri dön'
+  shop_shape_now: "{emoji} Körüklemelerin artık bu şekilde yanıyor: **{name}**."
+  shop_shape_plain_now: "🔥 Körüklemelerin mangal ateşine geri döndü."
+  shop_shape_bought_now: "{emoji} **{name}** senin: körüklemelerin artık bu şekilde yanıyor. 🪙 {coins} kaldı."
+  shop_shape_away: "{emoji} **{name}** tüccarla birlikte gitti. Bir hafta sonra geri gelecek."
   shop_title_flames: "🔥 Alev renkleri"
   shop_flames_help: 'Kendi renginle körükle: biri tekrar körükleyene kadar fener oyundaki resminde ve sitede o renkte yanar. Alınan renkler kalıcıdır.'
   shop_flames_worn: "**Körükleme rengin:** {emoji} {name}"

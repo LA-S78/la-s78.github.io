@@ -754,6 +754,14 @@ bot_lantern:
   flame_black: Чорне
   flame_indigo: Індигове
   shape_plain: Вогнище жаровні
+  shape_storm: Шторм
+  shape_phoenix: Фенікс
+  shape_frostfire: Морозне полум'я
+  shop_flames_worn_shape: "**У формі:** {emoji} {name}"
+  shop_shape_wear_opt: 'Форма полум''я: {name}'
+  shop_shape_plain_opt: 'Форма полум''я: повернути вогонь жаровні'
+  shop_shape_now: "{emoji} Ваші підкидання тепер горять у цій формі: **{name}**."
+  shop_shape_plain_now: "🔥 Ваші підкидання знову використовують вогонь жаровні."
   shop_title_flames: "🔥 Кольори полум'я"
   shop_flames_help: 'Підкидайте у власному кольорі: маяк горить ним, на зображенні гри та на сайті, поки хтось не підкине знову. Куплені кольори ваші назавжди.'
   shop_flames_worn: "**Ви підкидаєте у:** {emoji} {name}"
