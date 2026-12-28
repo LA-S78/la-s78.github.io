@@ -87,8 +87,8 @@ The transition from Level 25 to 30 represents the steepest climb in the game. To
 === guide--de--strategy--sanctuary ===
 ---
 layout: guides
-title: "Heiligtums-Guide"
-subtitle: "Level-Guide"
+title: "Sanktuarium-Guide"
+subtitle: "Guide zum Aufleveln"
 active_nav: guides
 guide_id: "sanctuary"
 lang: "de"
@@ -122,37 +122,37 @@ lang: "de"
 order: 1
 ---
 
-Das Rennen zum Heiligtum auf Level 30 ist das Hauptziel für langfristige Accountstärke, aber übereiltes Vorgehen ohne Planung führt zu "Flaschenhälsen".
+Das Sanktuarium schnell auf Level 30 zu bringen ist das wichtigste Ziel für einen langfristig starken Account. Wer aber ohne Plan loslegt, landet in „Engpässen“.
 
 > #### ⚠️ Wichtige Info
 > 
-> **Starte niemals ein Upgrade, ohne vorher deine Voraussetzungen zu prüfen.** Du möchtest nicht 2 Tage an Ressourcen sparen, nur um dann festzustellen, dass du vergessen hast, das Labor oder das Trainingsgelände zu leveln.
+> **Starte nie ein Upgrade, ohne vorher die Voraussetzungen zu prüfen.** Sonst sparst du 2 Tage lang Ressourcen und merkst dann erst, dass du das Labor oder das Trainingsgelände nicht aufgelevelt hast.
 
-Die Fortschrittsdynamik ändert sich etwa bei Level 20. Vor Level 20 ist der Fortschritt unkompliziert. Nach Level 20 musst du die Liste der "erforderlichen Gebäude" priorisieren, da diese zu deinen primären Zeitfressern werden.
+Etwa ab Level 20 ändert sich das Vorgehen. Davor geht es einfach voran. Danach musst du die Liste der „erforderlichen Gebäude“ vorziehen, denn sie kosten dich dann die meiste Zeit.
 
 === pane--de--strategy--sanctuary--02--prereqs ===
 ---
-title: "Level-Voraussetzungen"
+title: "Tabelle der Level-Voraussetzungen"
 nav_id: "prereqs"
 parent_guide: "sanctuary"
 lang: "de"
 order: 2
 ---
 
-Verwende die Tabelle unten, um deine Bauschlange zu planen. Sie deckt Ressourcenkosten und spezifische Gebäudeveraussetzungen ab, um Baustopps zu vermeiden.
+Plane mit der Tabelle unten deine Bauschlange. Sie zeigt die Ressourcenkosten und die nötigen Gebäude, damit dein Bau nicht ins Stocken gerät.
 
-<img src="/images/guides/sanctuary-prereqs.jpg" alt="Voraussetzungen Heiligtum-Level" class="blueprint-img" onclick="document.getElementById('sanctuary-prereqsZoom').showModal()" style="cursor: pointer;">
+<img src="/images/guides/sanctuary-prereqs.jpg" alt="Voraussetzungen Sanktuarium-Level" class="blueprint-img" onclick="document.getElementById('sanctuary-prereqsZoom').showModal()" style="cursor: pointer;">
 
 === pane--de--strategy--sanctuary--03--goals ===
 ---
-title: "Gebäude-Höchstziele"
+title: "Ziellevel für Gebäude"
 nav_id: "goals"
 parent_guide: "sanctuary"
 lang: "de"
 order: 3
 ---
 
-Sobald du diese Level erreicht hast, hast du alle Voraussetzungen für das Heiligtum auf Level 30 erfüllt. Du kannst diese Gebäude dann de-priorisieren und deine Ressourcen in Truppen und Forschung investieren.
+Wenn du diese Level erreicht hast, erfüllst du alle Voraussetzungen für Sanktuarium 30. Diese Gebäude sind dann nicht mehr vorrangig, und du kannst deine Ressourcen in Truppen und Technologie stecken.
 
 {% include sanctuary_goals.html lang=page.lang %}
 
@@ -165,17 +165,17 @@ lang: "de"
 order: 4
 ---
 
-Der Übergang von Level 25 auf 30 ist der steilste Anstieg im Spiel. Um das Momentum beizubehalten:
+Von Level 25 auf 30 ist der steilste Anstieg im Spiel. So bleibst du im Tempo:
 
-* **Baugeschwindigkeit:** Stelle sicher, dass deine Forschung zur "Baugeschwindigkeit" im Labor maximiert ist. Dies bietet einen Zinseszinseffekt, der bis Level 30 Wochen an Zeit spart.
-* **Abstimmung:** Stimme deine großen Gebäude-Upgrades nach Möglichkeit mit dem "Allianz-Duell" ab, um Punkte für deine Bemühungen zu erhalten.
-* **Titel:** Nutze unbedingt den Minister für Bauwesen oder den Chef für Angelegenheiten, bevor du mit dem Bau beginnst. Diese Buffs können die Bauzeiten drastisch reduzieren.
+* **Baugeschwindigkeit:** Bringe die Forschung „Baugeschwindigkeit“ im Labor auf das Maximum. Der Bonus summiert sich und spart dir bis Level 30 Wochen an Zeit.
+* **Timing:** Lege deine großen Gebäude-Upgrades wenn möglich auf das Event „Allianz-Duell“, um dafür Punkte zu bekommen.
+* **Titel:** Hole dir vor dem Bauen unbedingt den Titel Bauminister oder Chef der Angelegenheiten. Diese Buffs können die Bauzeit drastisch verkürzen.
 
 === guide--es--strategy--sanctuary ===
 ---
 layout: guides
 title: "Guía del Santuario"
-subtitle: "Guía de Niveles"
+subtitle: "Guía para subir de nivel"
 active_nav: guides
 guide_id: "sanctuary"
 nav_links:
@@ -208,13 +208,13 @@ lang: "es"
 order: 1
 ---
 
-Correr hacia el Santuario Nivel 30 es el objetivo principal para la fuerza a largo plazo de tu cuenta, pero apresurarse sin planificar causa "cuellos de botella".
+Llegar cuanto antes al Santuario Nivel 30 es el objetivo principal para que tu cuenta sea fuerte a largo plazo, pero apresurarse sin planificar causa «cuellos de botella».
 
 > #### ⚠️ Info Prioritaria
 > 
 > **Nunca inicies una mejora sin comprobar primero tus requisitos.** No querrás ahorrar 2 días de recursos solo para darte cuenta de que olvidaste subir de nivel el Laboratorio o el Campo de Entrenamiento.
 
-La progresión cambia alrededor del Nivel 20. Antes del 20, el progreso es sencillo. Después del 20, debes priorizar la lista específica de "Edificios Requeridos", ya que se convertirán en tus principales sumideros de tiempo.
+La progresión cambia hacia el Nivel 20. Antes, el avance es sencillo. Después, debes dar prioridad a la lista de «Edificios requeridos», ya que serán lo que más tiempo te lleve.
 
 === pane--es--strategy--sanctuary--02--prereqs ===
 ---
@@ -225,7 +225,7 @@ lang: "es"
 order: 2
 ---
 
-Usa la tabla a continuación para planificar tu cola de construcción. Esto cubre los costos de recursos y los requisitos específicos de las estructuras para evitar paradas en la construcción.
+Usa la tabla siguiente para planificar tu cola de construcción. Incluye el coste en recursos y los edificios necesarios, para que la construcción no se detenga.
 
 <img src="/images/guides/sanctuary-prereqs.jpg" alt="Requisitos de nivel del Santuario" class="blueprint-img" onclick="document.getElementById('sanctuary-prereqsZoom').showModal()" style="cursor: pointer;">
 
@@ -238,7 +238,7 @@ lang: "es"
 order: 3
 ---
 
-Una vez que alcanzas estos niveles, has satisfecho todos los requisitos previos para el Santuario Nivel 30. Puedes dejar de priorizar estos edificios y reasignar tus recursos hacia tropas y tecnología.
+Cuando alcances estos niveles, cumplirás todos los requisitos para el Santuario 30. Entonces puedes dejar de dar prioridad a estos edificios y dedicar tus recursos a tropas y tecnología.
 
 {% include sanctuary_goals.html lang=page.lang %}
 
@@ -253,15 +253,15 @@ order: 4
 
 La transición del Nivel 25 al 30 representa la escalada más empinada del juego. Para mantener el impulso:
 
-* **Velocidad de Construcción:** Asegúrate de que tu investigación de "Velocidad de Construcción" esté al máximo en el Laboratorio. Esto proporciona una bonificación acumulativa que ahorra semanas de tiempo para el Nivel 30.
-* **Alineación:** Alinea tus mejoras importantes de edificios con el evento "Duelo de Alianzas" siempre que sea posible para ganar puntos por tus esfuerzos.
-* **Títulos:** Asegúrate de utilizar al Ministro de Construcción o al Jefe de Asuntos antes de comenzar la construcción. Estas mejoras pueden reducir drásticamente los tiempos de construcción.
+* **Velocidad de Construcción:** Asegúrate de tener al máximo la investigación «Velocidad de Construcción» en el Laboratorio. Su bonificación se acumula y te ahorra semanas hasta el Nivel 30.
+* **Coordinación:** Siempre que puedas, haz coincidir tus mejoras de edificios importantes con el evento «Duelo de Alianzas» para ganar puntos con ellas.
+* **Títulos:** Asegúrate de tener el título de Ministro de Construcción o Jefe de Asuntos antes de empezar a construir. Estos buffs pueden reducir muchísimo el tiempo de construcción.
 
 === guide--fr--strategy--sanctuary ===
 ---
 layout: guides
 title: "Guide du Sanctuaire"
-subtitle: "Guide de Progression"
+subtitle: "Guide pour monter de niveau"
 active_nav: guides
 guide_id: "sanctuary"
 nav_links:
@@ -294,13 +294,13 @@ lang: "fr"
 order: 1
 ---
 
-La course vers le Sanctuaire Niveau 30 est l'objectif principal pour la puissance à long terme de votre compte, mais se précipiter sans planifier crée des "goulots d'étranglement".
+Atteindre au plus vite le Sanctuaire Niveau 30 est l'objectif principal pour la force à long terme de votre compte, mais se précipiter sans planifier crée des « goulots d'étranglement ».
 
 > #### ⚠️ Info Prioritaire
 > 
-> **Ne commencez jamais une amélioration sans vérifier vos prérequis.** Vous ne voudriez pas économiser 2 jours de ressources pour réaliser que vous avez oublié d'améliorer le Laboratoire ou le Terrain d'Entraînement.
+> **Ne lancez jamais une amélioration sans vérifier d'abord les prérequis.** Vous ne voudriez pas économiser 2 jours de ressources pour découvrir ensuite que vous avez oublié d'améliorer le Laboratoire ou le Terrain d'Entraînement.
 
-La progression change vers le Niveau 20. Avant le niveau 20, la progression est simple. Après le niveau 20, vous devez prioriser la liste spécifique des "Bâtiments Requis", car ils deviendront vos principaux gouffres de temps.
+La progression change vers le Niveau 20. Avant, elle est simple. Après, vous devez donner la priorité à la liste des « Bâtiments requis », car ce sont eux qui vous prendront le plus de temps.
 
 === pane--fr--strategy--sanctuary--02--prereqs ===
 ---
@@ -311,7 +311,7 @@ lang: "fr"
 order: 2
 ---
 
-Utilisez le tableau ci-dessous pour planifier votre file d'attente de construction. Cela couvre les coûts en ressources et les prérequis spécifiques aux structures pour éviter les arrêts de chantier.
+Utilisez le tableau ci-dessous pour planifier votre file de construction. Il indique les coûts en ressources et les bâtiments requis, pour éviter les arrêts de construction.
 
 <img src="/images/guides/sanctuary-prereqs.jpg" alt="Prérequis de niveau du Sanctuaire" class="blueprint-img" onclick="document.getElementById('sanctuary-prereqsZoom').showModal()" style="cursor: pointer;">
 
@@ -324,7 +324,7 @@ lang: "fr"
 order: 3
 ---
 
-Une fois que vous atteignez ces niveaux, vous avez satisfait tous les prérequis pour le Sanctuaire Niveau 30. Vous pouvez déprioriser ces bâtiments et réallouer vos ressources vers les troupes et la technologie.
+Une fois ces niveaux atteints, vous remplissez tous les prérequis pour le Sanctuaire 30. Ces bâtiments ne sont alors plus prioritaires et vous pouvez consacrer vos ressources aux troupes et à la technologie.
 
 {% include sanctuary_goals.html lang=page.lang %}
 
@@ -339,15 +339,15 @@ order: 4
 
 La transition du niveau 25 au 30 représente la montée la plus raide du jeu. Pour maintenir l'élan :
 
-* **Vitesse de Construction :** Assurez-vous que vos recherches sur la "Vitesse de Construction" sont maximisées dans le Laboratoire. Cela offre un bonus cumulatif qui économise des semaines de temps d'ici le Niveau 30.
-* **Alignement :** Alignez vos améliorations majeures de bâtiments avec l'événement "Duel d'Alliance" autant que possible pour gagner des points pour vos efforts.
-* **Titres :** Assurez-vous d'utiliser le Ministre de la Construction ou le Chef des Affaires avant de commencer la construction. Ces bonus peuvent réduire considérablement les temps de construction.
+* **Vitesse de Construction :** Assurez-vous que la recherche « Vitesse de Construction » est au maximum dans le Laboratoire. Son bonus se cumule et vous fait gagner des semaines d'ici le Niveau 30.
+* **Synchronisation :** Dès que possible, faites coïncider vos grandes améliorations de bâtiments avec l'événement « Duel d'Alliances » pour qu'elles vous rapportent des points.
+* **Titres :** Obtenez le titre de Ministre de la Construction ou de Chef des Affaires avant de lancer une construction. Ces buffs peuvent réduire considérablement les temps de construction.
 
 === guide--it--strategy--sanctuary ===
 ---
 layout: guides
 title: "Guida al Santuario"
-subtitle: "Guida al Livellamento"
+subtitle: "Guida per salire di livello"
 active_nav: guides
 guide_id: "sanctuary"
 nav_links:
@@ -380,13 +380,13 @@ lang: "it"
 order: 1
 ---
 
-La corsa verso il Santuario al livello 30 è l'obiettivo principale per la forza a lungo termine dell'account, ma affrettarsi senza pianificare causa "colli di bottiglia".
+Portare in fretta il Santuario al livello 30 è l'obiettivo principale per la forza a lungo termine dell'account, ma correre senza pianificare crea “colli di bottiglia”.
 
 > #### ⚠️ Info Prioritaria
 > 
-> **Non iniziare mai un potenziamento senza aver prima controllato i prerequisiti.** Non vuoi risparmiare 2 giorni di risorse solo per renderti conto di aver dimenticato di far salire di livello il Laboratorio o il Campo di Addestramento.
+> **Non iniziare mai un potenziamento senza aver prima controllato i prerequisiti.** Non vorrai mettere da parte 2 giorni di risorse per poi scoprire che hai dimenticato di potenziare il Laboratorio o il Campo di Addestramento.
 
-La progressione cambia verso il livello 20. Prima del livello 20, il progresso è semplice. Dopo il livello 20, devi dare priorità alla lista specifica degli "Edifici Richiesti", poiché diventeranno i tuoi principali dispendi di tempo.
+La progressione cambia intorno al livello 20. Prima è semplice. Dopo, devi dare la precedenza all'elenco degli “Edifici richiesti”, perché saranno quelli a portarti via più tempo.
 
 === pane--it--strategy--sanctuary--02--prereqs ===
 ---
@@ -397,7 +397,7 @@ lang: "it"
 order: 2
 ---
 
-Usa la tabella sottostante per pianificare la tua coda di costruzione. Copre i costi delle risorse e i requisiti specifici delle strutture per evitare interruzioni nella costruzione.
+Usa la tabella qui sotto per pianificare la coda di costruzione. Indica i costi in risorse e gli edifici richiesti, così la costruzione non si ferma.
 
 <img src="/images/guides/sanctuary-prereqs.jpg" alt="Prerequisiti di livello del Santuario" class="blueprint-img" onclick="document.getElementById('sanctuary-prereqsZoom').showModal()" style="cursor: pointer;">
 
@@ -410,7 +410,7 @@ lang: "it"
 order: 3
 ---
 
-Una volta raggiunti questi livelli, hai soddisfatto tutti i prerequisiti per il Santuario di livello 30. Puoi deprioritizzare questi edifici e riallocare le tue risorse verso truppe e tecnologia.
+Raggiunti questi livelli, hai soddisfatto tutti i prerequisiti per il Santuario 30. Questi edifici non sono più prioritari e puoi destinare le risorse a truppe e tecnologia.
 
 {% include sanctuary_goals.html lang=page.lang %}
 
@@ -425,15 +425,15 @@ order: 4
 
 La transizione dal livello 25 al 30 rappresenta la scalata più ripida del gioco. Per mantenere lo slancio:
 
-* **Velocità di Costruzione:** Assicurati che la tua ricerca sulla "Velocità di Costruzione" sia massimizzata nel Laboratorio. Ciò fornisce un bonus composto che fa risparmiare settimane di tempo entro il livello 30.
-* **Allineamento:** Allinea i tuoi principali potenziamenti edilizi con l'evento "Duello dell'Alleanza" ogni volta che è possibile per guadagnare punti per i tuoi sforzi.
-* **Titoli:** Assicurati di utilizzare il Ministro della Costruzione o il Capo degli Affari prima di iniziare la costruzione. Questi buff possono ridurre drasticamente i tempi di costruzione.
+* **Velocità di Costruzione:** Assicurati che la ricerca “Velocità di Costruzione” sia al massimo nel Laboratorio. Il bonus si accumula e ti fa risparmiare settimane entro il livello 30.
+* **Tempismo:** Quando possibile, fai coincidere i grandi potenziamenti degli edifici con l'evento “Duello tra Alleanze” per guadagnare punti.
+* **Titoli:** Assicurati di avere il titolo di Ministro della Costruzione o Capo degli Affari prima di iniziare a costruire. Questi buff possono ridurre drasticamente i tempi.
 
 === guide--ru--strategy--sanctuary ===
 ---
 layout: guides
-title: "Гайд по Святилищу"
-subtitle: "Руководство по прокачке"
+title: "Гайд по Убежищу"
+subtitle: "Гайд по повышению уровня"
 active_nav: guides
 guide_id: "sanctuary"
 nav_links:
@@ -466,26 +466,26 @@ lang: "ru"
 order: 1
 ---
 
-Гонка к Святилищу 30-го уровня — главная цель для долгосрочного развития аккаунта, но поспешность без планирования создает "узкие места".
+Как можно быстрее довести Убежище до 30-го уровня — главная цель для долгосрочной силы аккаунта, но спешка без планирования создает «узкие места».
 
 > #### ⚠️ Важная информация
 > 
 > **Никогда не начинайте улучшение, не проверив сначала предварительные требования.** Вы же не хотите потратить 2 дня на накопление ресурсов, чтобы потом понять, что забыли повысить уровень Лаборатории или Полигона.
 
-Прогресс меняется примерно на 20-м уровне. До 20-го уровня всё просто. После 20-го уровня вы должны уделить приоритетное внимание списку "Требуемых зданий", так как они станут основными пожирателями вашего времени.
+Примерно на 20-м уровне все меняется. До него развиваться просто. После него в первую очередь стройте здания из списка «Требуемые здания»: именно они будут отнимать больше всего времени.
 
 === pane--ru--strategy--sanctuary--02--prereqs ===
 ---
-title: "Таблица требований уровня"
+title: "Таблица требований по уровням"
 nav_id: "prereqs"
 parent_guide: "sanctuary"
 lang: "ru"
 order: 2
 ---
 
-Используйте таблицу ниже, чтобы спланировать свою очередь строительства. Она охватывает затраты ресурсов и конкретные требования к строениям, чтобы избежать остановок строительства.
+Планируйте очередь строительства по таблице ниже. В ней указаны затраты ресурсов и нужные здания, чтобы строительство не останавливалось.
 
-<img src="/images/guides/sanctuary-prereqs.jpg" alt="Требования к уровню Святилища" class="blueprint-img" onclick="document.getElementById('sanctuary-prereqsZoom').showModal()" style="cursor: pointer;">
+<img src="/images/guides/sanctuary-prereqs.jpg" alt="Требования к уровню Убежища" class="blueprint-img" onclick="document.getElementById('sanctuary-prereqsZoom').showModal()" style="cursor: pointer;">
 
 === pane--ru--strategy--sanctuary--03--goals ===
 ---
@@ -496,13 +496,13 @@ lang: "ru"
 order: 3
 ---
 
-Как только вы достигнете этих уровней, вы выполните все предварительные требования для Святилища 30-го уровня. Вы можете понизить приоритет этих зданий и перераспределить ресурсы на войска и технологии.
+Достигнув этих уровней, вы выполните все требования для Убежища 30. После этого эти здания уже не в приоритете, и ресурсы можно направить на войска и технологии.
 
 {% include sanctuary_goals.html lang=page.lang %}
 
 === pane--ru--strategy--sanctuary--04--efficiency ===
 ---
-title: "Эффективность и ресурсы"
+title: "Эффективность и расходы"
 nav_id: "tips"
 parent_guide: "sanctuary"
 lang: "ru"
@@ -511,9 +511,9 @@ order: 4
 
 Переход с 25-го на 30-й уровень — самый крутой подъем в игре. Чтобы сохранить темп:
 
-* **Скорость строительства:** Убедитесь, что ваше исследование "Скорость строительства" максимально прокачано в Лаборатории. Это дает накопительный бонус, который экономит недели времени к 30-му уровню.
-* **Совмещение:** По возможности совмещайте крупные улучшения зданий с событием "Дуэль Альянсов", чтобы получать очки за свои усилия.
-* **Титулы:** Обязательно используйте Министра строительства или Главу по делам перед началом строительства. Эти баффы могут значительно сократить время строительства.
+* **Скорость строительства:** Доведите исследование «Скорость строительства» в Лаборатории до максимума. Бонус накапливается и к 30-му уровню экономит недели времени.
+* **Совмещение:** По возможности приурочивайте крупные улучшения зданий к событию «Дуэль Альянсов», чтобы получать за них очки.
+* **Титулы:** Перед началом строительства обязательно получите титул Министра строительства или Главы по делам. Эти баффы могут значительно сократить время строительства.
 
 === guide--tr--strategy--sanctuary ===
 ---
@@ -552,13 +552,13 @@ lang: "tr"
 order: 1
 ---
 
-Sığınak 30. Seviye için yarışmak uzun vadeli hesap gücü için birincil hedeftir, ancak plan yapmadan acele etmek "tıkanıklıklara" neden olur.
+Sığınağı bir an önce 30. seviyeye çıkarmak, hesabınızın uzun vadeli gücü için birincil hedeftir; ancak plan yapmadan acele etmek “darboğazlara” yol açar.
 
 > #### ⚠️ Öncelikli Bilgi
 > 
-> **Önkoşullarınızı kontrol etmeden asla bir yükseltme başlatmayın.** Laboratuvarı veya Eğitim Sahasını geliştirmeyi unuttuğunuzu fark etmek için 2 gününüzü kaynak biriktirerek harcamak istemezsiniz.
+> **Önkoşulları kontrol etmeden asla bir yükseltme başlatmayın.** 2 gün kaynak biriktirdikten sonra Laboratuvarı veya Eğitim Sahasını yükseltmeyi unuttuğunuzu fark etmek istemezsiniz.
 
-İlerleme 20. Seviye civarında değişir. 20'den önce ilerleme basittir. 20'den sonra, "Gerekli Binalar" listesine öncelik vermelisiniz, çünkü bunlar birincil zaman kaybettiren unsurlarınız haline gelecektir.
+İlerleme 20. seviye civarında değişir. Öncesinde ilerlemek kolaydır. Sonrasında “Gerekli Binalar” listesine öncelik vermelisiniz; çünkü en çok zamanınızı onlar alacak.
 
 === pane--tr--strategy--sanctuary--02--prereqs ===
 ---
@@ -569,7 +569,7 @@ lang: "tr"
 order: 2
 ---
 
-İnşaat kuyruğunuzu planlamak için aşağıdaki tabloyu kullanın. Bu, inşaat durmalarını önlemek için kaynak maliyetlerini ve belirli yapı gereksinimlerini kapsar.
+İnşaat sıranızı planlamak için aşağıdaki tabloyu kullanın. Tabloda kaynak maliyetleri ve gereken binalar yer alır; böylece inşaatınız durmaz.
 
 <img src="/images/guides/sanctuary-prereqs.jpg" alt="Sığınak Seviyesi Önkoşulları" class="blueprint-img" onclick="document.getElementById('sanctuary-prereqsZoom').showModal()" style="cursor: pointer;">
 
@@ -582,7 +582,7 @@ lang: "tr"
 order: 3
 ---
 
-Bu seviyelere ulaştığınızda, Sığınak 30 için tüm önkoşul gereksinimlerini karşılamış olursunuz. Bu binalara öncelik vermeyi bırakabilir ve kaynaklarınızı birliklere ve teknolojiye yeniden tahsis edebilirsiniz.
+Bu seviyelere ulaştığınızda Sığınak 30 için tüm önkoşulları karşılamış olursunuz. Artık bu binalara öncelik vermeyip kaynaklarınızı birliklere ve teknolojiye ayırabilirsiniz.
 
 {% include sanctuary_goals.html lang=page.lang %}
 
@@ -597,15 +597,15 @@ order: 4
 
 25. seviyeden 30'a geçiş, oyundaki en dik tırmanışı temsil eder. Hızı korumak için:
 
-* **İnşaat Hızı:** Laboratuvardaki "İnşaat Hızı" araştırmanızın en üst düzeye çıkarıldığından emin olun. Bu, 30. seviyeye kadar haftalarca zaman kazandıran birleşik bir bonus sağlar.
-* **Hizalama:** Çabalarınız için puan kazanmak amacıyla büyük bina yükseltmelerinizi mümkün olduğunca "İttifak Düellosu" etkinliğiyle hizalayın.
-* **Unvanlar:** İnşaata başlamadan önce İnşaat Bakanı veya İşler Şefi'ni kullandığınızdan emin olun. Bu güçlendirmeler inşaat sürelerini önemli ölçüde azaltabilir.
+* **İnşaat Hızı:** Laboratuvardaki “İnşaat Hızı” araştırmasını en üst seviyeye çıkarın. Bu bonus birikir ve 30. seviyeye kadar size haftalar kazandırır.
+* **Zamanlama:** Büyük bina yükseltmelerinizi mümkün olduğunca “İttifak Düellosu” etkinliğine denk getirin; böylece emeğiniz puan kazandırır.
+* **Unvanlar:** İnşaata başlamadan önce mutlaka İnşaat Bakanı veya İşler Şefi unvanını alın. Bu takviyeler inşaat süresini büyük ölçüde kısaltabilir.
 
 === guide--uk--strategy--sanctuary ===
 ---
 layout: guides
-title: "Гайд по Святилищу"
-subtitle: "Посібник з прокачування"
+title: "Гайд по Сховищу"
+subtitle: "Гайд з підвищення рівня"
 active_nav: guides
 guide_id: "sanctuary"
 nav_links:
@@ -638,26 +638,26 @@ lang: "uk"
 order: 1
 ---
 
-Гонка до Святилища 30-го рівня — головна мета для довгострокової сили акаунта, але поспіх без планування створює "вузькі місця".
+Якнайшвидше довести Сховище до 30-го рівня — головна мета для довгострокової сили акаунта, але поспіх без планування створює «вузькі місця».
 
 > #### ⚠️ Важлива інформація
 > 
 > **Ніколи не починайте покращення, не перевіривши спочатку попередні вимоги.** Ви ж не хочете витратити 2 дні на накопичення ресурсів, щоб потім зрозуміти, що забули підвищити рівень Лабораторії або Тренувального майданчика.
 
-Прогрес змінюється приблизно на 20-му рівні. До 20-го рівня все просто. Після 20-го рівня ви повинні надати пріоритет списку "Необхідних будівель", оскільки вони стануть основними пожирачами вашого часу.
+Приблизно на 20-му рівні все змінюється. До нього розвиватися просто. Після нього насамперед будуйте споруди зі списку «Необхідні будівлі»: саме вони забиратимуть найбільше часу.
 
 === pane--uk--strategy--sanctuary--02--prereqs ===
 ---
-title: "Таблиця вимог рівня"
+title: "Таблиця вимог за рівнями"
 nav_id: "prereqs"
 parent_guide: "sanctuary"
 lang: "uk"
 order: 2
 ---
 
-Використовуйте таблицю нижче, щоб спланувати свою чергу будівництва. Вона охоплює витрати ресурсів та конкретні вимоги до споруд, щоб уникнути зупинок будівництва.
+Плануйте чергу будівництва за таблицею нижче. У ній указано витрати ресурсів і потрібні будівлі, щоб будівництво не зупинялося.
 
-<img src="/images/guides/sanctuary-prereqs.jpg" alt="Вимоги до рівня Святилища" class="blueprint-img" onclick="document.getElementById('sanctuary-prereqsZoom').showModal()" style="cursor: pointer;">
+<img src="/images/guides/sanctuary-prereqs.jpg" alt="Вимоги до рівня Сховища" class="blueprint-img" onclick="document.getElementById('sanctuary-prereqsZoom').showModal()" style="cursor: pointer;">
 
 === pane--uk--strategy--sanctuary--03--goals ===
 ---
@@ -668,7 +668,7 @@ lang: "uk"
 order: 3
 ---
 
-Як тільки ви досягнете цих рівнів, ви виконаєте всі попередні вимоги для Святилища 30-го рівня. Ви можете знизити пріоритет цих будівель і перерозподілити ресурси на війська та технології.
+Досягнувши цих рівнів, ви виконаєте всі вимоги для Сховища 30. Після цього ці будівлі вже не в пріоритеті, і ресурси можна спрямувати на війська та технології.
 
 {% include sanctuary_goals.html lang=page.lang %}
 
@@ -683,6 +683,6 @@ order: 4
 
 Перехід з 25-го на 30-й рівень — найкрутіший підйом у грі. Щоб зберегти темп:
 
-* **Швидкість будівництва:** Переконайтеся, що ваше дослідження "Швидкість будівництва" максимально прокачане в Лабораторії. Це дає накопичувальний бонус, який економить тижні часу до 30-го рівня.
-* **Суміщення:** За можливості суміщайте великі покращення будівель із подією "Дуель Альянсів", щоб отримувати очки за свої зусилля.
-* **Титули:** Обов'язково використовуйте Міністра будівництва або Голову у справах перед початком будівництва. Ці баффи можуть значно скоротити час будівництва.
+* **Швидкість будівництва:** Доведіть дослідження «Швидкість будівництва» в Лабораторії до максимуму. Бонус накопичується й до 30-го рівня заощаджує тижні часу.
+* **Поєднання:** За можливості приурочуйте великі покращення будівель до події «Дуель Альянсів», щоб отримувати за них очки.
+* **Титули:** Перед початком будівництва обов'язково отримайте титул Міністра будівництва або Голови у справах. Ці бафи можуть значно скоротити час будівництва.

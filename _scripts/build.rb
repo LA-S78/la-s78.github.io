@@ -246,6 +246,14 @@ abort 'build: no Christmas season found in js/theme-init.js (the Lantern needs i
 File.write('api/_seasons_data.js', "export default #{JSON.generate(seasons)};\n")
 puts "Generated api/_seasons_data.js (#{seasons.map { |x| x['id'] }.join(', ')})"
 
+# Where the server finds the coloured flames' pictures (api/_lantern_store.js): their folder in the
+# picture store, or '' for the site's own copies
+site_config = YAML.load_file('_config.yml')
+store_at = [site_config['picture_host'], site_config['picture_flames']].map(&:to_s)
+flame_store = store_at.any?(&:empty?) ? '' : "https://#{store_at[0]}/lantern/flames/#{store_at[1]}"
+File.write('api/_flame_store_data.js', "export default #{JSON.generate(flame_store)};\n")
+puts "Generated api/_flame_store_data.js (#{flame_store.empty? ? 'no store' : flame_store})"
+
 alliances = YAML.load_file('_data/alliances.yml')
 File.write('api/_alliances_data.js', "export default #{JSON.generate(alliances)};\n")
 puts "Generated api/_alliances_data.js (#{alliances['colors'].size} alliance colours)"
@@ -282,10 +290,31 @@ unless system('node', '_scripts/lantern_prep.mjs', File.join(SITE, 'images/lante
   warn 'Warning: Lantern picture prep failed; the servers will draw these themselves.'
 end
 
+# The page asks the picture store for the coloured flames by their fingerprint: a repaint that
+# was never uploaded would leave the old pictures showing
+step 'Checking the stored flame pictures'
+abort 'The stored flame pictures are out of date.' unless system('node', '_scripts/store_flames.mjs')
+
 step 'Staging serverless functions and Vercel config'
 FileUtils.cp_r('api', SITE)
 Dir['package*.json'].each { |f| FileUtils.cp(f, SITE) }
 FileUtils.cp('vercel.json', SITE) if File.exist?('vercel.json')
+
+# The coloured fires are in the picture store, so the published site goes without them (owner,
+# 2026-12-27: about 310 MB of every deploy). Their old addresses still answer, from the store
+# through the site: for pages opened before this, and networks that block the store's own
+# address. The scenes' light stays (the page's CSS uses it).
+unless flame_store.empty?
+  step 'Leaving out the pictures kept in the store'
+  left_out = Dir[File.join(SITE, 'images/lantern/flames/**/{brazier,post}-*.webp')]
+  left_out_mb = left_out.sum { |f| File.size(f) } / 1_048_576
+  FileUtils.rm(left_out)
+  puts "#{left_out.size} pictures, #{left_out_mb} MB"
+  vercel_file = File.join(SITE, 'vercel.json')
+  vercel = JSON.parse(File.read(vercel_file))
+  vercel['rewrites'] << { 'source' => '/images/lantern/flames/:path*', 'destination' => "#{flame_store}/:path*" }
+  File.write(vercel_file, JSON.pretty_generate(vercel))
+end
 
 puts "\nBuild finished in #{(Time.now - started).round(1)}s."
 

@@ -2,6 +2,7 @@
 // Keep the Lantern Lit on the site (docs/LANTERN-PLAN.md, step L2): the page /lantern.html, in
 // the Discord Activity and on the website, through /api/dashboard (no new Vercel function).
 //
+//   GET  ?lantern=board&stat=&range=     a leaderboard's top ten, and the player's own place
 //   GET  ?lantern=1[&place=1]            the beacon, the set and the player's own album and
 //                                        numbers (place=1: also their place in WLO by XP), and
 //                                        the spark round running now, if any (step S4b)
@@ -15,7 +16,7 @@
 //                                        days; set: resume or pause it (paused by default)
 //                                        (api/_lantern_engage.js; the page sends `via`:
 //                                        activity in Discord's Activity, else the website)
-//   POST { action: 'lantern-device', sub, drops, lang, path | off }   phone alerts: this device
+//   POST { action: 'lantern-device', sub, drops, quiet, lang, path | off }   phone alerts: this device
 //                                        saved or forgotten (api/_lantern_alerts.js)
 //   POST { action: 'lantern-catch', round, col }   a lantern pressed in a spark round
 //   POST { action: 'lantern-stoke' }     a stoke, as Discord's Stoke button
@@ -27,11 +28,13 @@
 //   POST { action: 'lantern-chip' }      🪙 coins chipped in for the supply caravan
 //   POST { action: 'lantern-skip' }      👋 a press to send the caravan away (no reward)
 //   POST { action: 'lantern-dry' }       🪵 the damp wood dried by hand
+//   POST { action: 'lantern-wish' }      🌠 a wish on the shooting star
 //   POST { action: 'lantern-kindling' }  🔥 dry kindling bought for the damp wood
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
 //   POST { action: 'lantern-flame', flame }   stoke in a flame colour ('' = gold), bought first if new
 //   POST { action: 'lantern-starmatch', on }  "match my flame colour" for Starfire, on or off
+//   POST { action: 'lantern-trial', value }   Stewards: stoke in a fire shape not in the game yet ('' = off)
 //   POST { action: 'lantern-ember', ember }   an ember style ('' = sparks), bought first if new
 //   POST { action: 'lantern-embermatch', on } "match my flame" for their ember style, on or off
 //   POST { action: 'lantern-achshiny', achievement }   an achievement's Shiny bought (held ones with one)
@@ -66,6 +69,7 @@ import {
   chipIn,
   dry,
   kindling,
+  wish,
   search,
   torch,
   chest,
@@ -161,6 +165,7 @@ const shopView = (given, goal, me, now) => ({
 });
 import { getWaitUntil } from './_after_response.js';
 import {
+  boardTitle,
   bumpPost,
   moveForRound,
   refreshPost,
@@ -183,6 +188,7 @@ import {
   pushConfig,
   pushKeyInfo,
 } from './_board_push.js';
+import { RANGES, STATS, leaderboard } from './_lantern_stats.js';
 import { engagement, readDropLog, setTracking, track, viaOf } from './_lantern_engage.js';
 import { listWloRoles, mayPlayWith, readAccess, saveAccess, MAX_ROLES } from './_lantern_access.js';
 import { say } from './_messages.js';
@@ -197,7 +203,7 @@ import {
   titleList,
   traderTitle,
 } from './_lantern_titles.js';
-import { FLAMES, chooseFlame, flameList, setStarMatch } from './_lantern_flames.js';
+import { FLAMES, chooseFlame, flameList, setStarMatch, setTrial } from './_lantern_flames.js';
 import { chooseEmber, emberList, setEmberMatch } from './_lantern_embers.js';
 import { LOOK_KINDS, chooseLook, lookList } from './_lantern_looks.js';
 
@@ -419,6 +425,23 @@ export async function lanternPage(req, res, { session, steward }) {
       const [round, last] = await Promise.all([roundForPage(), lastRound()]);
       return res.status(200).json({ now: Date.now(), round, last });
     }
+    if (req.method === 'GET' && req.query?.lantern === 'board') {
+      // The Ranking tab: /fire-stats' top tens (api/_lantern_stats.js), and the player's own
+      // place. Names and titles only: never IDs.
+      const { stat, range } = req.query;
+      if (!STATS.includes(stat) || !RANGES.includes(range))
+        return res.status(400).json({ error: say('api_lantern.unknown') });
+      const { rows, mine } = await leaderboard(lanternPrefix(), { stat, range, uid });
+      await count('stats');
+      const row = (r) => ({
+        name: r.name,
+        title: boardTitle(r),
+        n: r.n,
+        place: r.place,
+        ...(r.uid === String(uid) ? { me: true } : {}),
+      });
+      return res.status(200).json({ board: { rows: rows.map(row), mine: mine && row(mine) } });
+    }
     if (req.method === 'POST' && req.body?.action === 'lantern-rarity') {
       // Stewards only, and not one of the game's switched-off tools: it changes nothing a
       // player sees but what the daily job would set anyway. Names only: never might or IDs.
@@ -455,7 +478,8 @@ export async function lanternPage(req, res, { session, steward }) {
     }
     if (req.method === 'POST' && req.body?.action === 'lantern-device') {
       // Phone alerts: this device's subscription saved (refreshed on every visit), or
-      // forgotten (off); `drops`: stickers too (api/_lantern_alerts.js)
+      // forgotten (off); `drops`: stickers too; `quiet`: its quiet hours
+      // (api/_lantern_alerts.js)
       const b = req.body || {};
       if (b.off) {
         await forgetDevice(lanternPrefix(), uid, b.sub?.endpoint);
@@ -463,6 +487,7 @@ export async function lanternPage(req, res, { session, steward }) {
       }
       const out = await saveDevice(lanternPrefix(), uid, b.sub, {
         drops: b.drops === true,
+        quiet: b.quiet,
         lang: String(b.lang || ''),
         path: String(b.path || ''),
       });
@@ -530,7 +555,7 @@ export async function lanternPage(req, res, { session, steward }) {
     const avatar = String(req.body?.avatar || '').slice(0, 300);
     const tab = String(req.body?.tab || '').slice(0, 16);
     if (action === 'lantern-stoke') {
-      const out = await stoke({ uid, name, avatar, tab });
+      const out = await stoke({ uid, name, avatar, tab, steward: Boolean(steward) });
       if (out.wait) {
         const notice = waitNotice(out, { time: pageTime });
         return answer({ result: { wait: out.wait, until: out.until }, notice });
@@ -554,6 +579,7 @@ export async function lanternPage(req, res, { session, steward }) {
       'lantern-skip': () => skipCaravan({ uid, name }),
       'lantern-dry': () => dry({ uid, name, avatar, tab }),
       'lantern-kindling': () => kindling({ uid, name, avatar, tab }),
+      'lantern-wish': () => wish({ uid, name, avatar, tab }),
     };
     if (helpers[action]) {
       const out = await helpers[action]();
@@ -565,6 +591,7 @@ export async function lanternPage(req, res, { session, steward }) {
         'chipped',
         'bought',
         'dried',
+        'wished',
         'pressed',
         'wrong',
         'opened',
@@ -623,6 +650,12 @@ export async function lanternPage(req, res, { session, steward }) {
         on: Boolean(req.body?.on),
         player: await readPlayer(uid),
       });
+      return answer({ result: out });
+    }
+    if (action === 'lantern-trial') {
+      // A Steward's own stokes in a fire shape that isn't in the game yet (owner, 2026-12-27)
+      if (!steward) return res.status(403).json({ error: say('api_lantern.test_denied') });
+      const out = await setTrial({ uid, value: req.body?.value, player: await readPlayer(uid) });
       return answer({ result: out });
     }
     if (action === 'lantern-ember') {
@@ -789,9 +822,16 @@ export async function lanternPage(req, res, { session, steward }) {
         if (round) waitUntil(runRound(round, { restore: () => roundOver(site) }));
         return answer({ result: { test: what, started: Boolean(round) } });
       }
-      const isEvent = ['gale', 'thief', 'caravan', 'damp', 'torches', 'chest', 'end'].includes(
-        what,
-      );
+      const isEvent = [
+        'gale',
+        'thief',
+        'caravan',
+        'damp',
+        'star',
+        'torches',
+        'chest',
+        'end',
+      ].includes(what);
       if (isEvent && test === 'live') {
         // The live site: as Discord's Steward event (no dice; the message moves down)
         const { result } = await stewardEvent(what);

@@ -48,6 +48,7 @@ const LIVE_TESTS = [
   'thief',
   'caravan',
   'damp',
+  'star',
   'torches',
   'chest',
   'end',
@@ -69,9 +70,12 @@ const RANK_ORDER = { relic: 0, epic: 1, rare: 2, uncommon: 3, common: 4 };
 const TYPE_ORDER = { R5: 0, R4: 1, R3: 2, R2: 3, R1: 4 };
 const SORT_KEY = 'lantern-sort';
 const FOLD_KEY = 'lantern-open';
+const SEEN_KEY = 'lantern-seen'; // { who, ids: { <sticker>: 1, or 2 with its Shiny } }
 const TAB_KEY = 'lantern-tab';
 // The tabs under the game (owner, 2026-12-18), in order; the album first
-const TABS = ['album', 'me', 'shop', 'trader', 'style', 'fire'];
+const TABS = ['album', 'me', 'ranking', 'shop', 'style', 'fire'];
+// The Shop's tab holds the Shop and the Wandering Trader, one at a time (owner, 2026-12-27)
+const SHOP_KEY = 'lantern-shop';
 // Themes (owner, 2026-12-15): each has its own four brazier pictures and, but for Classic, a
 // scene behind the brazier (_css/portal/77-lantern.css). The server says which is on.
 const THEMES = ['classic', 'courtyard', 'christmas', 'newyear'];
@@ -107,8 +111,60 @@ const lookOf = (id, { dark = false, star = false, match = false } = {}) =>
     : dark
       ? `${id || 'gold'}-black`
       : id || '';
-const brazierSrc = (theme, st, flame = '') =>
-  `/images/lantern/${isFlame(flame) ? `flames/${flame}/` : ''}${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
+const brazierSrc = (theme, st, flame = '', shape = '') =>
+  (st !== 'cold' && !storeFailed && shapeSrc(shape, theme, st)) ||
+  `${isFlame(flame) ? `${flamesBase()}/${flame}/` : '/images/lantern/'}${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
+
+// The coloured braziers come from the picture store outside the site (owner, 2026-12-27), in a
+// folder named after the pictures (picture_flames, _config.yml; _scripts/store_flames.mjs). Once
+// the store has failed in this visit, or when there's none, they're asked for at the site's own
+// address: copies when there's no store, else the store again but through the site
+// (_scripts/build.rb), for a network that blocks the store's address. Should that fail too, the
+// gold brazier stands in. Gold and the scenes' light are always the site's.
+const SITE_FLAMES = '/images/lantern/flames';
+const STORE_SLOW_MS = 8000;
+let storeFailed = false;
+function flamesBase() {
+  const folder = $('ln-app').dataset.lnStoreFlames;
+  const base = folder && !storeFailed ? storeBase() : '';
+  return base ? `${base}/lantern/flames/${folder}` : SITE_FLAMES;
+}
+/**
+ * A stored flame picture's copy on the site, or '' for any other picture. A fire shape that
+ * isn't in the game yet has none: the look nearest to it stands in.
+ */
+const siteCopy = (src) => {
+  const [, dir, look, file] =
+    String(src || '').match(/\/lantern\/([a-z]+\/v\d+)\/([a-z-]+)\/(.+)$/) || [];
+  const shape = Object.keys(FIRE_SHAPES).find((s) => FIRE_SHAPES[s].dir === dir);
+  if (shape) {
+    const light = shapeLight(look);
+    return `${light ? `${SITE_FLAMES}/${light}` : '/images/lantern'}/${file}`;
+  }
+  const [, rest] = String(src || '').match(/\/lantern\/flames\/[0-9a-f]{10}\/(.+)$/) || [];
+  return rest ? `${SITE_FLAMES}/${rest}` : '';
+};
+/** The gold brazier for a coloured one at the site's address, or '' for any other picture. */
+const goldFor = (src) => {
+  const [, rest] =
+    String(src || '').match(/^\/images\/lantern\/flames\/[a-z-]+\/(.*brazier-.+)$/) || [];
+  return rest ? `/images/lantern/${rest}` : '';
+};
+/** A picture didn't come: the site's address and no more asking the store, then the gold one. */
+function fromSite(img) {
+  const was = img.getAttribute('src');
+  const src = siteCopy(was);
+  if (src) storeFailed = true;
+  if (src || goldFor(was)) loadLayer(img, src || goldFor(was));
+}
+/** Fetches a brazier's picture; one that hasn't begun to arrive in time gives way to the next. */
+function loadLayer(img, src = (storeFailed && siteCopy(img.dataset.src)) || img.dataset.src) {
+  img.src = src;
+  if (!siteCopy(src) && !goldFor(src)) return;
+  setTimeout(() => {
+    if (img.getAttribute('src') === src && !img.naturalWidth) fromSite(img);
+  }, STORE_SLOW_MS);
+}
 // The embers' colours (bright, middle, dying) for each flame
 const EMBERS = {
   '': ['#fde68a', '#fb923c', '#b45309'],
@@ -157,11 +213,14 @@ const state = {
   // The album narrowed (owner, 2026-12-26; not kept either): one part of it ('' all), owned only
   cat: '',
   owned: false,
-  // The album's sections open on this device (the rest are folded to their heading), and those
-  // with a sticker found since they were last open
+  // The album's sections open on this device (the rest are folded to their heading)
   open: new Set(['one']),
-  fresh: new Set(),
+  // New stickers: not seen yet, and those marked "New" (until the page is left, or opened)
+  unseen: new Set(),
+  marked: new Set(),
   tab: 'album',
+  board: { stat: 'stickers', range: 'week' }, // the leaderboard on show
+  shop: 'shop', // the Shop tab's side: 'shop' or 'trader'
   // The spark round on show: { id, seed, start, steps, caught: Set, scores, list (its sparks),
   // mine: { n, xp, coins, shiny: [] }, blockedUntil, over }; null when none
   round: null,
@@ -190,7 +249,7 @@ async function api(method, body, { place = false, what = '1' } = {}) {
     init.headers['Content-Type'] = 'application/json';
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)
-    const shown = /^lantern-(stoke|claim|shield|search|chip|dry|kindling)$/.test(
+    const shown = /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish)$/.test(
       body?.action || '',
     );
     init.body = JSON.stringify({
@@ -264,7 +323,7 @@ function tick() {
   frame.dataset.state = now;
   document.querySelectorAll('.ln-layer').forEach((img) => {
     const on = img.dataset.state === now;
-    if (on && !img.getAttribute('src')) img.src = img.dataset.src;
+    if (on && !img.getAttribute('src')) loadLayer(img);
     img.classList.toggle('is-on', on);
   });
   $('ln-state').textContent = t(`state_${now}`);
@@ -344,6 +403,12 @@ function drawDaily(lit) {
   if (line.textContent !== text) line.textContent = text;
 }
 
+/** The Fire tab's two Steward parts: each there while it has something in it. */
+function drawStewards() {
+  for (const id of ['ln-stew-all', 'ln-stew-test'])
+    $(id).hidden = !$(id).querySelector('.ln-theme-row:not([hidden]), .ln-test:not([hidden])');
+}
+
 /** Everything else, after each answer from the server. */
 function draw() {
   const d = state.data;
@@ -356,13 +421,24 @@ function draw() {
   drawShop();
   drawAlbum();
   $('ln-test').hidden = !d.test;
+  // On the live site its buttons are real: they stand with what affects everyone, and say so
+  const live = d.test === 'live';
+  const home = $(live ? 'ln-stew-all' : 'ln-stew-test');
+  if ($('ln-test').parentElement !== home) home.append($('ln-test'));
+  $('ln-test-title').textContent = t(live ? 'live_title' : 'test_title');
+  $('ln-test-note').textContent = t(live ? 'live_note' : 'test_note');
+  $('ln-test-wipe-all').textContent = t(live ? 'live_wipe' : 'test_wipe');
   // On the live site (Steward tools turned on) only rounds, events and wipes
   for (const b of $('ln-test').querySelectorAll('[data-test]'))
     b.hidden =
       ON_HOLD.includes(b.dataset.test) ||
       (d.test === 'live' && !LIVE_TESTS.includes(b.dataset.test));
+  readTrial();
+  drawStewards();
   drawTabs();
   drawFire();
+  // Opened on the Ranking tab: its board, once the game is in
+  if (state.tab === 'ranking' && !boards.size) loadBoard();
 }
 
 /**
@@ -478,7 +554,7 @@ function drawFolds() {
     head.disabled = fixed;
     head.setAttribute('aria-expanded', String(open));
     part.classList.toggle('is-folded', !open);
-    part.classList.toggle('is-fresh', !open && state.fresh.has(id));
+    part.classList.toggle('is-fresh', !!part.querySelector('.ln-slot.is-unseen'));
   }
   if (outliner) {
     outliner.disconnect();
@@ -489,7 +565,6 @@ function drawFolds() {
 function toggleFold(id) {
   if (state.open.has(id)) state.open.delete(id);
   else state.open.add(id);
-  state.fresh.delete(id);
   try {
     localStorage.setItem(FOLD_KEY, JSON.stringify([...state.open]));
   } catch {
@@ -498,9 +573,95 @@ function toggleFold(id) {
   drawFolds();
 }
 
+// --- New stickers (owner, 2026-12-27): a first copy, or a first Shiny one, is marked "New" and
+// its section has a dot until the player has seen it: in view for a second, or opened. Each
+// device remembers what was seen on it; the first visit, everything held counts as seen. ---
+
+const SEEN_MS = 1000;
+const kindOf = (got) => (got.shiny ? 2 : 1);
+
+function readSeen() {
+  try {
+    const seen = JSON.parse(stored(SEEN_KEY) || 'null');
+    if (seen?.ids && seen.who === stored('auth-username')) return seen.ids;
+  } catch {
+    // (begun again)
+  }
+  return null;
+}
+function saveSeen(ids) {
+  try {
+    localStorage.setItem(SEEN_KEY, JSON.stringify({ who: stored('auth-username'), ids }));
+  } catch {
+    // (private windows: nothing is remembered)
+  }
+}
+
+/** Which held stickers this device hasn't shown yet (one lost since, by a wipe, is forgotten). */
+function findUnseen(mine) {
+  const held = Object.entries(mine).filter(([, got]) => got?.n > 0);
+  const seen = readSeen();
+  const ids = Object.fromEntries(
+    held
+      .filter(([id]) => !seen || seen[id])
+      .map(([id, got]) => [id, seen ? Math.min(seen[id], kindOf(got)) : kindOf(got)]),
+  );
+  if (!seen || JSON.stringify(ids) !== JSON.stringify(seen)) saveSeen(ids);
+  state.unseen = new Set(
+    held.filter(([id, got]) => (ids[id] || 0) < kindOf(got)).map(([id]) => id),
+  );
+  for (const id of state.unseen) state.marked.add(id);
+}
+
+/** Seen: remembered, and its section's dot goes with the last one. `opened`: its mark too. */
+function markSeen(id, opened = false) {
+  const slot = document
+    .querySelector(`.ln-slot-btn[data-id="${CSS.escape(id)}"]`)
+    ?.closest('.ln-slot');
+  if (opened && state.marked.delete(id)) slot?.querySelector('.ln-new')?.remove();
+  if (!state.unseen.delete(id)) return;
+  const got = state.data.me.stickers?.[id];
+  if (got) saveSeen({ ...readSeen(), [id]: kindOf(got) });
+  slot?.classList.remove('is-unseen');
+  drawFolds();
+}
+
+const looking = new Map(); // a slot in view -> its second's timer
+const looker =
+  'IntersectionObserver' in window
+    ? new IntersectionObserver(
+        (list) => {
+          for (const { target, isIntersecting } of list) {
+            clearTimeout(looking.get(target));
+            looking.delete(target);
+            if (isIntersecting && !document.hidden)
+              looking.set(
+                target,
+                setTimeout(() => {
+                  if (document.hidden) return;
+                  looker.unobserve(target);
+                  markSeen(target.querySelector('.ln-slot-btn').dataset.id);
+                }, SEEN_MS),
+              );
+          }
+        },
+        { threshold: 0.6 },
+      )
+    : null;
+
+/** Watches the unseen stickers on show (after a redraw, or back on the page). */
+function watchUnseen() {
+  for (const timer of looking.values()) clearTimeout(timer);
+  looking.clear();
+  looker?.disconnect();
+  for (const slot of document.querySelectorAll('.ln-journal .ln-slot.is-unseen'))
+    looker?.observe(slot);
+}
+
 function drawAlbum() {
   const d = state.data;
   const mine = d.me.stickers || {};
+  findUnseen(mine);
   const byRarity = (a, b) =>
     RANK_ORDER[a.rarity] - RANK_ORDER[b.rarity] ||
     (TYPE_ORDER[a.rank] ?? 9) - (TYPE_ORDER[b.rank] ?? 9) ||
@@ -568,12 +729,13 @@ function drawAlbum() {
         ? `<img src="${altShown(s, got) ? altSrc(s) : shinyStill(s, got.shiny) ? shinySrc(s) : src}" alt="" loading="lazy" decoding="async">`
         : `${outline(src)}`;
     const name = got ? esc(s.name) : t('missing');
+    const fresh = state.marked.has(s.id) && got;
     const label = got
-      ? `${s.name}, ${rarityName(s.rarity)}${got.shiny ? `, ${t('shiny_word')}` : ''}`
+      ? `${s.name}, ${rarityName(s.rarity)}${got.shiny ? `, ${t('shiny_word')}` : ''}${fresh ? `, ${t('new_word')}` : ''}`
       : `${t('missing')}, ${rarityName(s.rarity)}`;
-    return `<li class="ln-slot${got ? ' is-owned' : ''}${got?.shiny ? ' is-shiny' : ''}">
+    return `<li class="ln-slot${got ? ' is-owned' : ''}${got?.shiny ? ' is-shiny' : ''}${state.unseen.has(s.id) ? ' is-unseen' : ''}">
       <button type="button" class="ln-slot-btn" data-id="${esc(s.id)}" aria-label="${esc(label)}"${got ? '' : ' disabled'}>
-        <span class="ln-art">${pic}${got?.n > 1 ? `<span class="ln-count">${esc(t('owned_count', { n: got.n }))}</span>` : ''}${got?.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}</span>
+        <span class="ln-art">${pic}${got?.n > 1 ? `<span class="ln-count">${esc(t('owned_count', { n: got.n }))}</span>` : ''}${got?.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}${fresh ? `<span class="ln-new">${esc(t('new_word'))}</span>` : ''}</span>
         <span class="ln-crown-row">${s.rank === 'R5' ? crown : ''}</span>
         <span class="ln-name${s.name.length > 12 ? ' is-long' : ''}">${name}</span>
         <span class="ln-rarity ln-r-${esc(s.rarity)}">${esc(rarityName(s.rarity))}</span>
@@ -650,6 +812,7 @@ function drawAlbum() {
   // Nothing at all to show (the spares' own note says so when it's only that)
   const any = pageOne.length || pageTwo.length || tags.length || !$('ln-achieve').hidden;
   $('ln-filter-none').hidden = !narrowed || !!any || !$('ln-dupes-none').hidden;
+  watchUnseen();
 }
 
 // The album's groups off the set's pages, in order after the guest alliances (as the server's)
@@ -1080,6 +1243,7 @@ const eventTitle = (ev) =>
           caravan: 'caravan_title',
           damp: 'damp_title',
           gale: 'gale_title',
+          star: 'star_title',
           torches: 'torches_title',
           chest: 'chest_title',
         }[ev.kind] || 'thief_title',
@@ -1147,6 +1311,15 @@ function drawEvent() {
         'btn-secondary',
         `${icon('kindling', 109, 72)} ${esc(t('kindling_btn', { cost: ev.cost }))}`,
       );
+  } else if (ev.kind === 'star') {
+    $('ln-event-title').textContent = eventTitle(ev);
+    $('ln-event-text').textContent = t(ev.mine ? 'star_mine' : 'star_text', {
+      have: ev.have,
+      when: until,
+    });
+    acts.innerHTML = !ev.mine
+      ? btn('wish', 'btn-primary', `${icon('star-small', 96, 96)} ${esc(t('star_btn'))}`)
+      : '';
   } else if (ev.kind === 'chest') {
     // The sealed chest: every try and its answer, the three dials, and the button that tries
     // the setting. What's picked is kept here between redraws (chestPicks), per event
@@ -1249,27 +1422,34 @@ function eventOutcome(ev) {
           : solved
             ? t('damp_dried', { names })
             : t('damp_passed')
-        : ev.kind === 'torches'
+        : ev.kind === 'star'
           ? solved
-            ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
-            : t('torches_dark')
-          : ev.kind === 'chest'
-            ? chestOutcome(ev, solved, names)
-            : ev.kind === 'gale'
-              ? solved
-                ? t('gale_calmed', { names })
-                : t('gale_passed')
-              : ev.caught
-                ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-                : t('thief_escaped');
-  const gifts = (ev.gifts || []).map((g) => {
-    const s = state.data.stickers.find((x) => x.id === g.sticker);
-    return t(g.mine ? 'event_gift_mine' : 'event_gift', {
-      name: g.name,
-      sticker: s?.name || g.sticker,
-      rarity: rarityName(g.rarity),
+            ? t('star_faded', { have: ev.have })
+            : t('star_missed')
+          : ev.kind === 'torches'
+            ? solved
+              ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
+              : t('torches_dark')
+            : ev.kind === 'chest'
+              ? chestOutcome(ev, solved, names)
+              : ev.kind === 'gale'
+                ? solved
+                  ? t('gale_calmed', { names })
+                  : t('gale_passed')
+                : ev.caught
+                  ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+                  : t('thief_escaped');
+  // (a wish's own sticker was told with the wish: again here, it would read as a second one)
+  const gifts = (ev.gifts || [])
+    .filter((g) => !(ev.kind === 'star' && g.mine))
+    .map((g) => {
+      const s = state.data.stickers.find((x) => x.id === g.sticker);
+      return t(g.mine ? 'event_gift_mine' : 'event_gift', {
+        name: g.name,
+        sticker: s?.name || g.sticker,
+        rarity: rarityName(g.rarity),
+      });
     });
-  });
   return [`📜 ${line}`, ...gifts];
 }
 
@@ -1300,7 +1480,7 @@ function tellEnded(ev) {
   if (!ev || ev.on || state.toldEnd === ev.at || stored(TOLD_END_KEY) === String(ev.at)) return;
   toldEnd(ev.at);
   if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
-  const g = (ev.gifts || []).find((x) => x.mine);
+  const g = ev.kind === 'star' ? null : (ev.gifts || []).find((x) => x.mine);
   if (g && state.toldGift !== ev.at) markNew(g.sticker);
   tell(
     eventOutcome(ev),
@@ -1362,6 +1542,11 @@ function drawEventArt(ev) {
   drawSignal(ev);
   $('ln-gale').hidden = !(ev?.on && ev.kind === 'gale');
   $('ln-damp').hidden = !(ev?.on && ev.kind === 'damp');
+  // The shooting star crossing over the fire (its picture fetched with the first one)
+  const star = $('ln-comet');
+  star.hidden = !(ev?.on && ev.kind === 'star');
+  if (!star.hidden && !star.firstChild.getAttribute('src'))
+    star.firstChild.src = `${EVENT_ART}star.webp`;
   // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
   const caravan = $('ln-caravan');
   const stop =
@@ -1422,6 +1607,7 @@ async function helpEvent(btn) {
       'chipped',
       'bought',
       'dried',
+      'wished',
       'skipped',
       'opened',
     ].includes(r.result);
@@ -1610,7 +1796,7 @@ function drawFlames() {
     match: canMatch && star.match,
   });
   picked.flameLook = look || '';
-  const art = `<img class="ln-pick-art" src="${brazierSrc('classic', 'steady', look)}" alt="" loading="lazy">`;
+  const art = `<img class="ln-pick-art" src="${brazierSrc('classic', 'steady', look)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
   const f = fl.list.find((x) => x.id === id);
   const acts = [];
   const locked = f.unlock && !f.owned; // (not for coins: no button until it is theirs)
@@ -2560,28 +2746,218 @@ function drawTheme() {
   const last = state.data.beacon?.last;
   app.dataset.lnEmbers = EMBER_IDS.includes(last?.ember) ? last.ember : '';
   app.dataset.lnEmbersMatch = app.dataset.lnEmbers && last?.emberMatch ? '1' : '';
-  if (app.dataset.lnTheme !== id || (app.dataset.lnFlame || '') !== flame) {
-    const shown = app.dataset.lnTheme === id;
+  const shown = app.dataset.lnTheme === id;
+  // (a Steward's preview of a fire shape gives its own light: the scene's, the glow, the embers)
+  const light = shapeOn.light ?? flame;
+  if (!shown || (app.dataset.lnFlame || '') !== light) {
     app.dataset.lnTheme = id;
     app.classList.toggle('has-scene', id !== 'classic');
-    app.dataset.lnFlame = flame;
+    app.dataset.lnFlame = light;
     // The scene's light layer, tinted to the flame (_css/portal/77-lantern.css)
     if (id === 'classic') app.style.removeProperty('--ln-light');
     else
       app.style.setProperty(
         '--ln-light',
-        `url('/images/lantern/${flame ? `flames/${flame}/` : ''}${id}/scene-light.webp')`,
+        `url('/images/lantern/${light ? `flames/${light}/` : ''}${id}/scene-light.webp')`,
       );
-    document.querySelectorAll('.ln-layer').forEach((img) => {
-      img.dataset.src = brazierSrc(id, img.dataset.state, flame);
-      // The picture on show changes in place (the old one stays until the new one is ready);
-      // the others are fetched when the beacon first reaches them
-      if (shown && img.classList.contains('is-on')) img.src = img.dataset.src;
-      else img.removeAttribute('src');
-    });
   }
+  document.querySelectorAll('.ln-layer').forEach((img) => {
+    const src = brazierSrc(id, img.dataset.state, flame, state.data.beacon?.last?.shape);
+    if (img.dataset.src === src) return;
+    img.dataset.src = src;
+    // The picture on show changes in place (the old one stays until the new one is ready);
+    // the others are fetched when the beacon first reaches them
+    if (shown && img.classList.contains('is-on')) loadLayer(img);
+    else img.removeAttribute('src');
+  });
+  // The preview stands in the theme's own brazier
+  if (!shown && shapeOn.light !== null) drawShape();
+  else if (!shown) drawLook();
   $('ln-theme-row').hidden = !theme.canSet;
+  $('ln-far-row').hidden = !theme.canSet || !storeBase();
   if (theme.canSet && document.activeElement !== $('ln-theme')) $('ln-theme').value = theme.mode;
+  drawStewards();
+}
+
+/**
+ * Where the pictures kept outside the site are (picture_host, _config.yml), or '' when there's
+ * no such store. The Discord Activity may only load from its own address, so there it's the
+ * /pictures URL mapping (docs/HOWTO.md, "Set up the picture store").
+ */
+function storeBase() {
+  const host = $('ln-far-row').dataset.host;
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host)) return '';
+  return /\.discordsays\.com$/.test(location.hostname) ? '/pictures' : `https://${host}`;
+}
+
+// Fire shapes that aren't in the game yet, for Stewards to try (owner, 2026-12-27: "picking any
+// unreleased fire shape with any colours + mixes"). Each one's pictures are in the picture
+// store, under lantern/<dir>/<look>/[<theme>/]brazier-<state>.webp, for every colour here,
+// plain, under black, under Starfire and under both. Browsers keep them for a year, so changed
+// pictures go in a new folder (storm/v2), before the page asks for them. A new shape: its
+// pictures there, a line here, an option in portal/lantern.html (#ln-shape).
+const FIRE_SHAPES = {
+  // (indigo is the storm's own colour, not one of the game's)
+  storm: { dir: 'storm/v1', colours: ['indigo', 'gold', ...COLOUR_IDS] },
+  phoenix: { dir: 'phoenix/v1', colours: ['gold', ...COLOUR_IDS] },
+};
+/** '<shape>/<look>' ('storm/indigo-black') as its picture's address; '' if there's no such one. */
+function shapeSrc(picked, theme, st) {
+  const [shape, look = ''] = String(picked || '').split('/');
+  const known = Object.hasOwn(FIRE_SHAPES, shape) && FIRE_SHAPES[shape];
+  const colour = look.replace(/-black$/, '').replace(/-starfire$/, '');
+  if (!known || !known.colours.includes(colour) || !storeBase()) return '';
+  return `${storeBase()}/lantern/${known.dir}/${look}/${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
+}
+/** The game's own look nearest to a shape's (its light, embers and stand-in; as trialOf,
+ * api/_lantern_flames.js): indigo isn't one of the game's, and Starfire's blue-violet is near. */
+function shapeLight(look) {
+  const dark = look.endsWith('-black');
+  const star = /-starfire(-black)?$/.test(look);
+  const colour = look.replace(/-black$/, '').replace(/-starfire$/, '');
+  if (colour === 'indigo') return lookOf('', { star: true, dark });
+  return lookOf(colour === 'gold' ? '' : colour, { star, dark, match: true });
+}
+const SHAPE_WAIT_MS = 30 * 1000;
+// What is on this screen: the light it gives (a look the page knows), or null for the real fire
+const shapeOn = { light: null, asked: 0 };
+
+/** The choices in the testing box: { id ('storm/indigo-black'), light }, or null. */
+function shapePicked() {
+  const shape = $('ln-shape').value;
+  if (!FIRE_SHAPES[shape]) return null;
+  const colour = $('ln-shape-colour').value;
+  const dark = $('ln-shape-dark').checked;
+  const star = $('ln-shape-star').checked;
+  const look = `${colour}${star ? '-starfire' : ''}${dark ? '-black' : ''}`;
+  return { id: `${shape}/${look}`, light: shapeLight(look) };
+}
+
+/** The small copy of the fire picked, in the testing box (on a phone the fire is out of view). */
+function drawLook() {
+  const pick = shapePicked();
+  const src = pick && shapeSrc(pick.id, $('ln-app').dataset.lnTheme, $('ln-shape-state').value);
+  if (src) $('ln-shape-look').src = src;
+}
+
+/** The preview taken off this screen: the real fire again. */
+function shapeOff() {
+  shapeOn.asked++; // (one still loading isn't drawn)
+  shapeOn.light = null;
+  $('ln-brazier').classList.remove('is-far');
+  $('ln-far').removeAttribute('src');
+  shapeNote();
+  if (state.data) drawTheme();
+}
+
+/** Who sees the shape picked: this screen alone, or everyone from this Steward's next stoke. */
+const shapeNote = () =>
+  ($('ln-shape-note').textContent = t($('ln-shape-live').checked ? 'shape_live_on' : 'shape_here'));
+
+// The Steward's real stokes in the shape picked (the "My real stokes" switch): kept by the
+// server (`trial`, api/_lantern_flames.js), one save at a time, the last choice winning
+const trial = { saving: false, again: false, read: false };
+async function saveTrial() {
+  if (trial.saving) return void (trial.again = true);
+  trial.saving = true;
+  let failed = false;
+  do {
+    trial.again = false;
+    const value = ($('ln-shape-live').checked && shapePicked()?.id) || '';
+    try {
+      const { ok, json } = await api('POST', { action: 'lantern-trial', value });
+      failed = !ok || json.result?.result !== 'ok';
+      if (ok && json.beacon) take(json);
+    } catch {
+      failed = true;
+    }
+  } while (trial.again);
+  trial.saving = false;
+  if (!failed) return;
+  // Not saved: the switch as the server has it
+  $('ln-shape-live').checked = !!state.data?.me?.trial;
+  shapeNote();
+  say([t('failed')], 'bad');
+}
+
+/** The page's first answer: the shape this Steward's stokes already burn in, in the menus. The
+ * fire on show stays the real one until something is picked. */
+function readTrial() {
+  if (trial.read) return;
+  trial.read = true;
+  const [shape, look = ''] = String(state.data.me.trial || '').split('/');
+  if (!Object.hasOwn(FIRE_SHAPES, shape) || !state.data.theme?.canSet) return;
+  $('ln-shape').value = shape;
+  fillColours();
+  $('ln-shape-colour').value = look.replace(/-black$/, '').replace(/-starfire$/, '');
+  $('ln-shape-dark').checked = look.endsWith('-black');
+  $('ln-shape-star').checked = /-starfire(-black)?$/.test(look);
+  $('ln-shape-live').checked = true;
+  $('ln-shape-mix').hidden = false;
+  shapeOff();
+}
+
+/**
+ * The fire shape picked, over the fire on this screen only. What's on show stays until the new
+ * picture is here, so one that can't be reached changes nothing.
+ */
+async function drawShape() {
+  const pick = shapePicked();
+  const asked = ++shapeOn.asked;
+  const img = $('ln-far');
+  const note = $('ln-shape-note');
+  $('ln-shape-mix').hidden = !pick;
+  if (!pick) return shapeOff();
+  const theme = $('ln-app').dataset.lnTheme;
+  const st = $('ln-shape-state').value;
+  const src = shapeSrc(pick.id, theme, st);
+  note.textContent = t('shape_loading');
+  const next = new Image();
+  next.referrerPolicy = 'no-referrer';
+  const loaded = await new Promise((done) => {
+    next.onload = () => done(true);
+    next.onerror = () => done(false);
+    setTimeout(() => done(false), SHAPE_WAIT_MS);
+    next.src = src;
+  });
+  // (another choice since, or the page left: that one is drawn)
+  if (asked !== shapeOn.asked || !img.isConnected) return;
+  if (!loaded) {
+    note.textContent = t('shape_bad');
+    return;
+  }
+  shapeOn.light = pick.light;
+  img.src = src;
+  $('ln-shape-look').src = src;
+  $('ln-brazier').classList.add('is-far');
+  shapeNote();
+  if (state.data) drawTheme();
+}
+
+/** The colours the shape picked comes in (the one chosen stays, if it has it). */
+function fillColours() {
+  const colours = FIRE_SHAPES[$('ln-shape').value]?.colours;
+  if (colours) {
+    const sel = $('ln-shape-colour');
+    const was = sel.value;
+    sel.innerHTML = colours
+      .map(
+        (c) =>
+          `<option value="${c}">${esc(t(c === 'indigo' ? 'shape_indigo' : `flame_${c}`))}</option>`,
+      )
+      .join('');
+    if (colours.includes(was)) sel.value = was;
+  }
+}
+
+/** Something changed in the testing box: on this screen, and in the real stokes if those are on. */
+function pickShape() {
+  fillColours();
+  const live = $('ln-shape-live');
+  const was = live.checked;
+  if (!$('ln-shape').value) live.checked = false; // (back to the real fire: their stokes too)
+  drawShape();
+  if (was) saveTrial();
 }
 
 /** A Steward picks the theme for everyone. */
@@ -2608,12 +2984,11 @@ function setDupes(on) {
 /** The tabs: one shown at a time; a tab with nothing in it (no trader this week) is left out. */
 function drawTabs() {
   const empty = {
-    trader: $('ln-trader').hidden,
     style: $('ln-flames-part').hidden && document.querySelector('.ln-titles-part').hidden,
   };
   for (const id of TABS) $(`ln-tab-${id}`).hidden = !!empty[id];
-  // (not before the game has loaded: the Trader's part starts hidden, so the tab a player
-  // left on Trader was never come back to)
+  // (not before the game has loaded: Style's parts start hidden, so the tab a player left on
+  // Style was never come back to)
   if (empty[state.tab] && state.data) state.tab = 'album';
   for (const id of TABS) {
     const on = id === state.tab;
@@ -2622,6 +2997,82 @@ function drawTabs() {
     tab.tabIndex = on ? 0 : -1;
     $(`ln-panel-${id}`).hidden = !on;
   }
+  // The Shop's two sides; no trader this week: the Shop alone, without the switch
+  const noTrader = $('ln-trader').hidden;
+  $('ln-sides').hidden = noTrader;
+  const side = noTrader ? 'shop' : state.shop;
+  for (const btn of $('ln-sides').querySelectorAll('[data-side]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.side === side));
+  }
+  $('ln-side-shop').hidden = side !== 'shop';
+  $('ln-side-trader').hidden = side !== 'trader';
+}
+
+const BOARD_MS = 60 * 1000; // a leaderboard is asked for again after this long
+const boards = new Map(); // `<stat>:<range>` -> { at, rows, mine }
+
+/** The chosen leaderboard, fetched when it's opened (each kept a minute). */
+async function loadBoard() {
+  const { stat, range } = state.board;
+  const key = `${stat}:${range}`;
+  const kept = boards.get(key);
+  drawBoard(kept);
+  if (kept && Date.now() - kept.at < BOARD_MS) return;
+  let board = null;
+  try {
+    const { ok, json } = await api('GET', null, {
+      what: `board&stat=${stat}&range=${range}`,
+    });
+    if (ok && json.board) board = { ...json.board, at: Date.now() };
+  } catch {
+    // (offline: said below)
+  }
+  if (board) boards.set(key, board);
+  // (another one chosen meanwhile: that one is drawn)
+  if (key !== `${state.board.stat}:${state.board.range}`) return;
+  drawBoard(board || kept, !board && !kept);
+}
+
+/** A leaderboard: the ten rows, then the player's own place when it's further down. */
+function drawBoard(board, failed = false) {
+  const { stat, range } = state.board;
+  for (const b of document.querySelectorAll('#ln-board-stats [data-stat]'))
+    b.setAttribute('aria-pressed', String(b.dataset.stat === stat));
+  for (const b of document.querySelectorAll('#ln-board-ranges [data-range]'))
+    b.setAttribute('aria-pressed', String(b.dataset.range === range));
+  $('ln-board-note').textContent =
+    t(`board_about_${stat}`) + (range === 'all' ? '' : ` ${t('board_utc')}`);
+  const box = $('ln-board');
+  // Being fetched: the last one stays, dimmed, so the page doesn't jump
+  box.classList.toggle('is-loading', !board && !failed);
+  if (!board && !failed) return;
+  if (failed || !board.rows.length) {
+    box.innerHTML = `<p class="ln-board-none">${esc(t(failed ? 'board_failed' : 'board_empty'))}</p>`;
+    return;
+  }
+  const best = board.rows[0].n;
+  const row = (r) =>
+    `<li class="ln-board-row is-p${r.place}${r.me ? ' is-me' : ''}" value="${r.place}" style="--share:${Math.round((r.n / best) * 100)}%">
+      <span class="ln-board-place">${r.place}</span>
+      <span class="ln-board-who"><strong>${esc(r.name)}</strong>${r.me ? `<span class="ln-board-you">${esc(t('board_you'))}</span>` : ''}<span class="ln-board-rank">${esc(r.title)}</span></span>
+      <span class="ln-board-n">${esc(num(r.n))}</span>
+    </li>`;
+  box.innerHTML =
+    `<ol class="ln-board-list">${board.rows.map(row).join('')}</ol>` +
+    (board.mine
+      ? `<p class="ln-board-gap" aria-hidden="true">•••</p><ol class="ln-board-list">${row(board.mine)}</ol>`
+      : '');
+}
+
+/** The Shop or the Trader: the choice is kept on this device. */
+function setSide(side) {
+  state.shop = side === 'trader' ? 'trader' : 'shop';
+  try {
+    localStorage.setItem(SHOP_KEY, state.shop);
+  } catch {
+    // (private windows: the choice lasts this visit)
+  }
+  drawTabs();
 }
 
 /** A tab chosen: kept on this device. */
@@ -2634,6 +3085,7 @@ function setTab(id, { focus = false } = {}) {
     // (private windows: the choice lasts this visit)
   }
   drawTabs();
+  if (id === 'ranking') loadBoard();
   if (focus) $(`ln-tab-${state.tab}`).focus();
 }
 
@@ -2755,6 +3207,7 @@ function inspect(id, { fresh = false } = {}) {
   const got = d.me.stickers?.[id];
   if (!s || !got) return;
   viewing = id;
+  markSeen(id, true);
   const dlg = $('ln-inspect');
   dlg.classList.toggle('is-shiny', Boolean(got.shiny));
   $('ln-inspect-art').innerHTML = s.image ? stickerArt(s, got) : shield;
@@ -2886,11 +3339,6 @@ function toastPic(p) {
 function markNew(id) {
   const slot = document.querySelector(`.ln-slot-btn[data-id="${CSS.escape(id)}"]`);
   slot?.closest('.ln-slot')?.classList.add('is-new');
-  const part = slot?.closest('[data-part].is-folded');
-  if (part) {
-    state.fresh.add(part.dataset.part);
-    drawFolds();
-  }
 }
 function announce(text) {
   $('ln-announce').textContent = '';
@@ -2931,6 +3379,8 @@ async function act(action) {
     const r = json.result || {};
     // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
     if (action === 'stoke' && !r.wait) {
+      // (stoked in the shape being tried: the real fire shows it now)
+      if ($('ln-shape-live').checked) shapeOff();
       flare();
       // A stoke can start a spark round (after the answer): Ably says so; else asked soon
       if (!push.on) [2500, 5000].forEach((ms) => setTimeout(() => pollRound(true), ms));
@@ -2955,12 +3405,13 @@ async function act(action) {
   }
 }
 
-/** The test panel (Stewards on the test site): a change, then the beacon as it is now. */
+/** The test panel (and, on the live site, its real events and wipes): a change, then the beacon now. */
 async function test(btn) {
   const what = btn.dataset.test;
+  const words = state.data.test === 'live' ? 'live' : 'test';
   if (
     what === 'wipe' &&
-    !(await window.siteDialog.confirm(t(`test_wipe_${btn.dataset.value}_confirm`), {
+    !(await window.siteDialog.confirm(t(`${words}_wipe_${btn.dataset.value}_confirm`), {
       ok: btn.textContent.trim(),
       danger: true,
     }))
@@ -2995,7 +3446,7 @@ async function test(btn) {
       if (r.started && !push.on) setTimeout(() => pollRound(true), 600);
     } else if (what === 'end' && json.beacon.event && !json.beacon.event.on) {
       // (the ending's own notice says how it went)
-    } else say([t('test_done')], 'ok');
+    } else say([t(`${words}_done`)], 'ok');
   } catch {
     say([t('failed')], 'bad');
   } finally {
@@ -3051,6 +3502,9 @@ function takeBeacon(d) {
  * asks for its own answer (`ask`).
  */
 function ownEvent(was, ev) {
+  // Back after a relight (none is told while the fire is out): this page saw it run, but no
+  // longer knows this player's part
+  if (ev?.on && !was && state.evRunning === ev.at) return { event: ev, ask: true };
   if (!ev || !was || was.at !== ev.at) return { event: ev, ask: false };
   const part = Boolean(was.mine || was.mySearch);
   const gifts = (ev.gifts || []).map((g) => ({
@@ -3092,6 +3546,7 @@ const FEED_KINDS = [
   'dry',
   'dried',
   'kindling',
+  'wish',
   'chip',
   'bought',
 ];
@@ -3725,7 +4180,7 @@ function alertAway(key, text) {
   }, 1000);
   // (not when this device gets phone alerts: the same news comes that way, and a desktop
   // with the tab in the background was told twice)
-  if (alertsOn() && !device.on) notify(text);
+  if (alertsOn() && !device.on && !quietNow()) notify(text);
 }
 
 /** A notification; tapping it brings the page back. Phones need the site's worker for it. */
@@ -3767,11 +4222,74 @@ function calmAlerts() {
     .catch(() => {});
 }
 
-/** The "Alert me" switch under the Stoke button: asks the browser the first time. */
-function drawAlertsBtn() {
+// Quiet hours (owner, 2026-12-27): no alerts on this device between two hours of the player's
+// own day. Kept here and sent with the device, as the server sends the phone's alerts.
+const QUIET_KEY = 'ln-quiet'; // "23-7", or "off:23-7" (the hours kept for next time)
+const QUIET_USUAL = { on: false, from: 23, to: 7 };
+function quietHours() {
+  const m = /^(off:)?(\d{1,2})-(\d{1,2})$/.exec(stored(QUIET_KEY) || '');
+  return m && m[2] < 24 && m[3] < 24 ? { on: !m[1], from: +m[2], to: +m[3] } : QUIET_USUAL;
+}
+function quietNow() {
+  const { on, from, to } = quietHours();
+  const h = new Date().getHours();
+  return on && from !== to && (from < to ? h >= from && h < to : h >= from || h < to);
+}
+/** The quiet hours as the server keeps them, or null. */
+const quietSent = () => {
+  const { on, from, to } = quietHours();
+  return on ? { from, to, tz: Intl.DateTimeFormat().resolvedOptions().timeZone } : null;
+};
+
+function drawQuiet() {
+  const { on, from, to } = quietHours();
+  $('ln-quiet-box').checked = on;
+  $('ln-quiet-times').hidden = $('ln-quiet').hidden || !on;
+  for (const [id, hour, other] of [
+    ['ln-quiet-from', from, to],
+    ['ln-quiet-to', to, from],
+  ]) {
+    const sel = $(id);
+    if (!sel.options.length) {
+      const lang = document.documentElement.lang || 'en';
+      sel.innerHTML = Array.from({ length: 24 }, (_, h) => {
+        const at = new Date(2026, 0, 1, h);
+        const said = at.toLocaleTimeString(lang === 'en' ? 'en-GB' : lang, {
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+        return `<option value="${h}">${esc(said)}</option>`;
+      }).join('');
+    }
+    // (the same hour twice would be no hours at all, or all of them)
+    for (const o of sel.options) o.disabled = Number(o.value) === other;
+    sel.value = String(hour);
+  }
+}
+
+function changeQuiet() {
+  const on = $('ln-quiet-box').checked;
+  try {
+    localStorage.setItem(
+      QUIET_KEY,
+      `${on ? '' : 'off:'}${$('ln-quiet-from').value}-${$('ln-quiet-to').value}`,
+    );
+  } catch {
+    // (not remembered)
+  }
+  drawQuiet();
+  syncDevice();
+}
+
+/** The Alerts menu under the Stoke button: its button, and this device's switches. */
+function drawAlerts() {
   const btn = $('ln-alerts');
   btn.hidden = !canNotify();
   const on = !btn.hidden && alertsOn();
+  $('ln-alerts-menu').hidden = btn.hidden || btn.getAttribute('aria-expanded') !== 'true';
+  $('ln-alerts-box').checked = on;
+  $('ln-quiet').hidden = !on;
+  drawQuiet();
   $('ln-alert-drops').hidden = !(on && device.on);
   $('ln-alert-drops-box').checked = stored(DROPS_KEY) === '1';
   // iPhone and iPad: Web Push only from the Home Screen
@@ -3779,7 +4297,7 @@ function drawAlertsBtn() {
   hint.hidden = !(on && !device.on && isApple() && !standalone());
   hint.textContent = hint.hidden ? '' : t('alerts_ios');
   if (btn.hidden) return;
-  btn.setAttribute('aria-pressed', String(on));
+  btn.classList.toggle('is-on', on);
   $('ln-alerts-text').textContent = t(on ? 'alerts_on' : 'alerts_off');
 }
 
@@ -3862,7 +4380,7 @@ async function syncDevice(told = false) {
   device.synced = true;
   if (!canPush()) {
     device.on = false;
-    drawAlertsBtn();
+    drawAlerts();
     return;
   }
   try {
@@ -3879,6 +4397,7 @@ async function syncDevice(told = false) {
         action: 'lantern-device',
         sub: sub.toJSON(),
         drops: stored(DROPS_KEY) === '1',
+        quiet: quietSent(),
         lang: (document.documentElement.lang || 'en').slice(0, 2),
         path: location.pathname,
       });
@@ -3888,7 +4407,7 @@ async function syncDevice(told = false) {
   } catch {
     device.on = false;
   }
-  drawAlertsBtn();
+  drawAlerts();
 }
 
 function toggleDrops(e) {
@@ -3919,7 +4438,7 @@ async function toggleAlerts() {
       say([t('alerts_said')], 'ok');
     } else say([t('alerts_blocked')], 'bad');
   }
-  drawAlertsBtn();
+  drawAlerts();
   await syncDevice(true);
 }
 
@@ -4330,10 +4849,23 @@ function start() {
     }
   });
   drawLive();
-  drawAlertsBtn();
-  $('ln-alerts').addEventListener('click', toggleAlerts);
+  drawAlerts();
+  $('ln-alerts').addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
+    drawAlerts();
+  });
+  $('ln-alerts-box').addEventListener('change', toggleAlerts);
+  for (const id of ['ln-quiet-box', 'ln-quiet-from', 'ln-quiet-to'])
+    $(id).addEventListener('change', changeQuiet);
   $('ln-alert-drops-box').addEventListener('change', toggleDrops);
   $('ln-stoke').addEventListener('click', () => act('stoke'));
+  // (a picture's error doesn't bubble: caught on the way down)
+  $('ln-app').addEventListener(
+    'error',
+    (e) => e.target.tagName === 'IMG' && fromSite(e.target),
+    true,
+  );
   $('ln-brazier').addEventListener('click', () => act('stoke'));
   $('ln-drop').addEventListener('click', () => act('claim'));
   $('ln-signal').addEventListener('click', (e) => {
@@ -4363,12 +4895,26 @@ function start() {
     if (btn) test(btn);
   });
   state.sort = stored(SORT_KEY) === 'rarity' ? 'rarity' : 'type';
-  state.tab = TABS.includes(stored(TAB_KEY)) ? stored(TAB_KEY) : 'album';
+  // (a device left on the Trader while it had a tab of its own opens on it still)
+  const onTrader = stored(TAB_KEY) === 'trader';
+  state.tab = onTrader ? 'shop' : TABS.includes(stored(TAB_KEY)) ? stored(TAB_KEY) : 'album';
+  state.shop = (stored(SHOP_KEY) || (onTrader && 'trader')) === 'trader' ? 'trader' : 'shop';
   drawTabs();
   const tabs = document.querySelector('.ln-tabs');
   tabs.addEventListener('click', (e) => {
     const tab = e.target.closest('.ln-tab');
     if (tab) setTab(tab.dataset.tab);
+  });
+  for (const id of ['ln-board-stats', 'ln-board-ranges'])
+    $(id).addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      Object.assign(state.board, btn.dataset);
+      loadBoard();
+    });
+  $('ln-sides').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-side]');
+    if (btn) setSide(btn.dataset.side);
   });
   // The arrow keys, Home and End move between the tabs (the tabs pattern)
   tabs.addEventListener('keydown', (e) => {
@@ -4398,6 +4944,18 @@ function start() {
     if (btn && !btn.disabled) buyAchShiny(btn);
   });
   $('ln-theme').addEventListener('change', (e) => pickTheme(e.target));
+  $('ln-shape').addEventListener('change', pickShape);
+  for (const id of ['ln-shape-colour', 'ln-shape-dark', 'ln-shape-star'])
+    $(id).addEventListener('change', pickShape);
+  // (the strength is the preview's: a real stoke's follows the oil)
+  $('ln-shape-state').addEventListener('change', drawShape);
+  $('ln-shape-live').addEventListener('change', () => {
+    drawShape();
+    saveTrial();
+  });
+  // (a page the browser brought back may have kept its choices; the switch is the server's)
+  $('ln-shape-live').checked = false;
+  pickShape();
   document.querySelector('.ln-sort').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-sort-btn');
     if (btn) setSort(btn.dataset.sort);
@@ -4489,6 +5047,7 @@ function start() {
     }
     clearTimeout(push.away);
     calmAlerts();
+    watchUnseen();
     state.input = Date.now();
     check();
     // A round under way is asked for again (without Ably: its 2-second asking stopped while

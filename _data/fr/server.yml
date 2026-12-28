@@ -1,133 +1,133 @@
 # Translated automatically from _data/en/server.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
-  appearance_save_failed: Votre apparence n'a pas pu être enregistrée sur votre compte pour le moment. Réessayez dans une minute.
-  caravan_key_r5: Seul le R5 de l'alliance (ou un intendant) peut créer ou révoquer la clé de synchronisation de la feuille.
-  sheet_link_needed: Collez d'abord le lien Google Sheet de votre alliance.
+  appearance_save_failed: Vos réglages d'apparence n'ont pas pu être enregistrés sur votre compte. Réessayez dans une minute.
+  caravan_key_r5: Seul le R5 de l'alliance (ou un Intendant) peut créer ou révoquer la clé de synchronisation de la feuille.
+  sheet_link_needed: Collez d'abord le lien de la feuille Google de votre alliance.
   alliance_changed: Votre alliance a changé sur le site depuis votre connexion. Connectez-vous à nouveau avec Discord pour continuer.
   rename_unknown: Cette alliance n'est plus sur la carte. Rechargez la page.
   rename_bad_tag: 'Tapez le nouveau tag tel qu''il apparaît dans le jeu : jusqu''à 12 caractères, sans espaces, deux-points, crochets ou barres obliques.'
-  rename_same: C'est déjà le tag actuel.
-  rename_taken: "[{tag}] possède déjà ce tag. Pour échanger des tags entre deux alliances, utilisez l'échange."
-  rename_fixed: "[{tag}] ne peut pas encore être renommé ici : son tag fait partie du code du site. Demandez d'abord un changement de code."
-  rename_not_moved: 'Le renommage nécessite d''abord que tous les magasins soient déplacés vers les IDs d''alliance (toujours par tag : {stores}).'
-  retire_on_map: Seule une alliance retirée de la carte (dans le planificateur d'Alliance) peut être mise à la retraite.
-  tidy_not_moved: 'Le nettoyage nécessite d''abord que tous les magasins soient déplacés vers les IDs d''alliance (toujours par tag : {stores}).'
-  pending_gone: Cette alliance a déjà fait l'objet d'une réponse.
-  stewards_only: Seuls les intendants peuvent utiliser les outils d'intendant.
-  usage_bad_number: 'Ce chiffre ne semble pas correct : tapez-le tel qu''il est affiché par Upstash ou Vercel (nombres entiers ; CPU en minutes ; jours de cycle de 1 à 28).'
+  rename_same: L'alliance a déjà ce tag.
+  rename_taken: "[{tag}] a déjà ce tag. Pour échanger les tags de deux alliances, utilisez « Échanger les tags »."
+  rename_fixed: "[{tag}] ne peut pas encore être renommée ici : son tag fait partie du code du site. Demandez d'abord une modification du code."
+  rename_not_moved: 'Pour renommer, tous les stockages de données doivent d''abord passer aux ID d''alliance (encore par tag : {stores}).'
+  retire_on_map: Seule une alliance enlevée de la carte (dans le planificateur d'alliances) peut être retirée.
+  tidy_not_moved: 'Pour le nettoyage, tous les stockages de données doivent d''abord passer aux ID d''alliance (encore par tag : {stores}).'
+  pending_gone: Une réponse a déjà été donnée pour cette alliance.
+  stewards_only: Seuls les Intendants peuvent utiliser les outils de l'Intendant.
+  usage_bad_number: 'Ce nombre ne semble pas correct : saisissez-le tel qu''Upstash ou Vercel l''affiche (nombres entiers ; CPU en minutes ; jour du cycle de 1 à 28).'
   pause_name: Donnez un nom à la pause.
-  pause_parts: Choisissez KvK en attente, Capitole gelé, ou les deux.
+  pause_parts: Choisissez « KvK en pause », « Capitole gelé » ou les deux.
   season2_server: Entrez un numéro de serveur (chiffres uniquement), ou laissez vide si aucun serveur n'est encore en Saison 2.
   pause_dates: 'Vérifiez les dates : chaque fin doit être après le début, et ne pas être dans le passé.'
   pause_start: Une pause ne peut pas commencer dans le passé, et une pause en cours conserve sa date de début.
-  pause_monday: 'La Guerre des Royaumes revient le lundi : choisissez un lundi comme fin.'
-  pause_king: Ce Roi n'est pas une alliance sur la carte.
+  pause_monday: 'La Guerre des Royaumes reprend un lundi : choisissez un lundi comme fin.'
+  pause_king: Le Roi choisi n'est pas une alliance de la carte.
   pause_overlap: Une autre pause couvre certaines de ces dates. Une seule pause à la fois.
   pause_gone: Cette pause n'existe plus. Rechargez la page.
   pause_over: Cette pause est terminée, elle ne peut donc pas être modifiée.
-  fix_reason: 'Indiquez pourquoi : la raison s''affiche avec la correction.'
+  fix_reason: 'Dites pourquoi : la raison s''affiche avec la correction.'
   fix_date: Choisissez l'un des vendredis à venir dans la liste.
   fix_past: La capture de ce vendredi a commencé, elle ne peut donc pas être modifiée.
-  fix_frozen: 'Le Capitole est gelé ce vendredi : le Roi le détient.'
+  fix_frozen: 'Le Capitole est gelé ce vendredi-là : le Roi le garde.'
   fix_taken: Ce vendredi a déjà une correction. Annulez-la d'abord.
-  fix_same: 'Cela ne change rien : choisissez une alliance ou une semaine différente.'
+  fix_same: 'Cela ne change rien : choisissez une autre alliance ou une autre semaine.'
   fix_tag: Cette alliance n'est pas sur la carte.
   fix_gone: Cette correction n'existe plus. Rechargez la page.
-  lookups_used: Les recherches de joueurs du jour sont épuisées. Elles recommencent à la réinitialisation quotidienne (00:00 GT).
+  lookups_used: Les recherches de joueurs du jour sont épuisées. Il y en aura de nouvelles après la réinitialisation quotidienne (00:00 GT).
   player_not_found: Aucun joueur n'a cet ID.
-  player_unavailable: Le jeu n'a pas pu être contacté. Réessayez dans quelques minutes.
-  positions_leaders_only: Seuls les R4 et R5 (et les intendants) de votre alliance peuvent voir les membres sur la carte.
+  player_unavailable: Impossible de joindre le jeu. Réessayez dans quelques minutes.
+  positions_leaders_only: Seuls les R4 et R5 de votre alliance (et les Intendants) peuvent voir les membres sur la carte.
   positions_unavailable: Les positions des membres ne peuvent pas être chargées pour le moment. Réessayez dans quelques minutes.
-  links_used: Les liens d'alliance du jour sont épuisés. Ils recommencent à la réinitialisation quotidienne (00:00 GT).
+  links_used: Les associations d'alliances du jour sont épuisées. Il y en aura de nouvelles après la réinitialisation quotidienne (00:00 GT).
   relink_none: Il n'y a plus rien à relier pour cette alliance.
-  link_bad: Choisissez une alliance et tapez le tag qu'elle utilise actuellement dans le jeu.
-  link_same: C'est déjà le tag utilisé par le site.
+  link_bad: Choisissez une alliance et saisissez le tag qu'elle utilise maintenant dans le jeu.
+  link_same: Le site utilise déjà ce tag.
   link_taken: "{tag} est déjà une autre alliance sur le site."
-  link_not_found: Le jeu n'a aucune alliance avec le tag {tag} (la casse des lettres compte).
-  positions_used: Les rafraîchissements de carte du jour sont épuisés. Ils recommencent à la réinitialisation quotidienne (00:00 GT).
-  positions_wait: La carte a été rafraîchie il y a un instant. Réessayez dans {minutes} min.
-  refresh_limit: Plus de rafraîchissements de roster pour aujourd'hui. Ils recommencent à la réinitialisation quotidienne (00:00 GT).
-  refresh_wait: Le roster a été rafraîchi il y a un instant. Réessayez dans {n} min.
-  refresh_failed: Le jeu n'a pas pu être contacté. Réessayez dans quelques minutes.
+  link_not_found: Aucune alliance du jeu n'a le tag {tag} (les majuscules comptent).
+  positions_used: Les actualisations de la carte du jour sont épuisées. Il y en aura de nouvelles après la réinitialisation quotidienne (00:00 GT).
+  positions_wait: La carte vient d'être actualisée. Réessayez dans {minutes} min.
+  refresh_limit: Plus aucune actualisation de la liste des membres aujourd'hui. Il y en aura de nouvelles après la réinitialisation quotidienne (00:00 GT).
+  refresh_wait: La liste des membres vient d'être actualisée. Réessayez dans {n} min.
+  refresh_failed: Impossible de joindre le jeu. Réessayez dans quelques minutes.
   signed_out: Connectez-vous avec Discord (en haut à droite) pour voir le tableau de bord de votre alliance.
   load_failed: 'Impossible de charger le tableau de bord : {reason}'
-  no_alliance: Nous n'avons pas pu déterminer votre alliance. Le site la trouve via votre rôle d'alliance sur le serveur Discord NAP. Demandez le rôle aux leaders de votre alliance ou à un intendant, puis utilisez Rafraîchir l'accès dans votre carte de compte (en haut à droite).
+  no_alliance: Nous n'avons pas pu déterminer votre alliance. Le site la trouve grâce à votre rôle d'alliance sur le serveur Discord du NAP. Demandez ce rôle aux dirigeants de votre alliance ou à un Intendant, puis utilisez « Actualiser l'accès » dans votre carte de compte (en haut à droite).
   alliance_unknown: Cette alliance n'est plus sur la carte. Rechargez la page et sélectionnez-la à nouveau.
-  name_bad: Tapez d'abord le nom de l'alliance.
+  name_bad: Saisissez d'abord le nom de l'alliance.
   leaders_only: Seuls les R4 et R5 de votre alliance peuvent modifier le tableau de bord.
   chart_removed: Ce graphique a été supprimé.
-  chart_changed: "{name} a modifié ce graphique pendant que vous le modifiiez. Appuyez à nouveau sur Enregistrer pour remplacer leur version par la vôtre, ou sur Annuler pour conserver la leur."
+  chart_changed: "{name} a modifié ce graphique pendant que vous y travailliez. Appuyez de nouveau sur « Enregistrer » pour remplacer sa version par la vôtre, ou sur « Annuler » pour garder la sienne."
   chart_changed_someone: Quelqu'un
   chart_already_removed: Ce graphique a déjà été supprimé.
-  not_linked: Ce graphique n'est pas lié à une feuille ou un document Google.
+  not_linked: Ce graphique n'est lié à aucune feuille ni aucun document Google.
   unknown_change: Changement inconnu.
   save_failed: 'Impossible d''enregistrer : {reason}'
-  r5_only_nominate: Seul votre R5 peut ouvrir la page de nomination ici. Utilisez la commande /nominate sur Discord.
-  rewards_closed: Les récompenses sont fermées jusqu'au {when}.
-  no_rank: "[{tag}] n'a aucun classement dans les standings."
-  choose_type: Choisissez un type de graphique ou de tableau.
+  r5_only_nominate: Ici, seul votre R5 peut ouvrir la page des nominations. Utilisez /nominate sur Discord.
+  rewards_closed: Les récompenses sont fermées jusqu'à {when}.
+  no_rank: "[{tag}] n'a pas de rang dans le classement."
+  choose_type: 'Choisissez un type : graphique ou tableau.'
   title_needed: Donnez un titre au graphique ou au tableau.
   too_many_columns: Au maximum {max} colonnes (ce tableau en a {count}).
   too_many_rows: Au maximum {max} lignes (ce tableau en a {count}).
   column_name: Colonne {n}
   paste_first: Collez d'abord un tableau (une ligne d'en-tête, puis les données).
   no_data_rows: Le tableau n'a pas de lignes de données sous son en-tête.
-  needs_numbers: Un graphique nécessite une colonne de chiffres pour s'afficher.
-  needs_target: 'Un graphique de progression nécessite une cible : un nombre ou une colonne de cibles.'
+  needs_numbers: Un graphique a besoin d'une colonne de nombres.
+  needs_target: 'Un graphique de progression a besoin d''un objectif : un nombre ou une colonne d''objectifs.'
   too_many_widgets: Au maximum {max} graphiques et tableaux par alliance.
   sheet_unusable: 'Les données de la feuille ne peuvent pas être utilisées : {reason}'
   too_big: Cela rendrait ce tableau de bord trop volumineux ({size} Ko sur {max} Ko). Utilisez moins de lignes ou supprimez un tableau.
   player_name_needed: Entrez un nom de joueur.
-  time_format: Les heures sont à l'heure du jeu (Game Time) comme 18:00 (ou laissez-les vides).
-  start_time_needed: Donnez aussi l'heure de début (ou laissez les deux vides).
+  time_format: Les heures sont en Game Time, ex. 18:00 (ou laissez-les vides).
+  start_time_needed: Indiquez aussi l'heure de début (ou laissez les deux vides).
   rotor_full: Au maximum {max} joueurs dans le rotor.
   already_in_rotor: "{name} est déjà dans le rotor."
-  player_removed: Ce joueur a été supprimé.
+  player_removed: Ce joueur a été retiré.
 alliance_plan:
-  bad: Ce plan d'alliance n'a pas été compris.
+  bad: Ce plan d'alliance n'a pas pu être lu.
   officers_only: Seuls les R4 et R5 de votre alliance peuvent voir et enregistrer son plan.
-  newer: "{name} a enregistré le plan d'alliance depuis votre ouverture."
+  newer: "{name} a enregistré le plan de l'alliance après que vous l'avez ouvert."
 map_session:
-  board_officers: Seuls les R4, R5 et intendants peuvent voir le tableau de planification.
+  board_officers: Seuls les R4, les R5 et les Intendants peuvent voir le tableau de planification.
   board_already: Un tableau de planification est déjà ouvert pour cette carte.
-  board_month_full: Les tableaux de planification ont épuisé leur quota gratuit de ce mois-ci. Ils seront à nouveau disponibles le mois prochain.
+  board_month_full: Les tableaux de planification ont épuisé le quota gratuit de ce mois-ci. Ils seront de nouveau disponibles le mois prochain.
   board_none: Aucun tableau de planification n'est ouvert pour cette carte.
-  board_failed: Le tableau de planification n'a pas pu être atteint pour le moment. Réessayez plus tard.
+  board_failed: Le tableau de planification est injoignable pour le moment. Réessayez dans un instant.
   board_not_listed: Votre alliance ne figure pas dans l'ordre des alliances de ce tableau.
-  board_max_reached: Votre alliance a atteint le nombre maximum de cases autorisées sur ce tableau.
-  board_no_copy: Il n'y a aucun tableau enregistré pour poursuivre.
+  board_max_reached: Votre alliance a déjà le maximum de cases autorisé sur ce tableau.
+  board_no_copy: Il n'y a aucun tableau enregistré à reprendre.
   board_copy_failed: Le tableau n'a pas pu être copié vers le Gist, il reste donc ouvert. Essayez de le fermer à nouveau dans un instant.
-  ping_turn_round: "{who}, c'est à votre tour de choisir sur le tableau de planification de la Saison {season} (tour {round}) : {n} choix restant(s)."
-  ping_turn: "{who}, c'est à votre tour de choisir sur le tableau de planification de la Saison {season} : {n} choix restant(s)."
-  ping_until: Votre tour se termine {when} ({left}).
+  ping_turn_round: "{who}, c'est à vous de choisir sur le tableau de planification de la Saison {season} (manche {round}). Reste à choisir : {n}."
+  ping_turn: "{who}, c'est à vous de choisir sur le tableau de planification de la Saison {season}. Reste à choisir : {n}."
+  ping_until: 'Fin de votre tour : {when} ({left}).'
   ping_no_limit: Votre tour n'a pas de limite de temps.
   ping_open_activity: Ouvrir sur Discord
   ping_open_site: Ouvrir sur le site
-  board_ping_here: Les notifications de tour pour le tableau de planification seront publiées ici.
+  board_ping_here: Les notifications de tour du tableau de planification seront publiées ici.
   board_ping_bad_channel: Choisissez l'un des salons textuels du serveur NAP.
-  board_ping_no_post: Le bot n'a pas pu publier de message dans ce salon. Donnez-lui les permissions de voir le salon, envoyer des messages et mentionner tous les rôles, puis réessayez.
-  bad: Cette demande de planification n'a pas été comprise.
-  no_store: La planification collaborative n'est pas encore configurée sur ce site.
-  stewards_only: Seul un intendant peut effectuer cette action lors d'une session de planification.
-  changed: Quelqu'un d'autre a choisi en même temps. Vérifiez et réessayez.
-  officers_only: Seuls les R4 ou R5 de votre alliance peuvent choisir des cases.
-  taken: Cette case est déjà prise. Choisissez-en une non réclamée.
-  paused: L'intendant a mis le choix en pause. Attendez qu'il reprenne.
-  nothing_to_undo: Il n'y a rien à annuler.
+  board_ping_no_post: Le bot n'a pas pu publier dans ce salon. Donnez-lui-y « Voir le salon », « Envoyer des messages » et « Mentionner tous les rôles », puis réessayez.
+  bad: Cette demande de planification n'a pas pu être lue.
+  no_store: La planification à plusieurs n'est pas encore configurée sur ce site.
+  stewards_only: Seul un Intendant peut faire cela pendant une session de planification.
+  changed: Quelqu'un d'autre a choisi au même moment. Regardez de nouveau et réessayez.
+  officers_only: Seuls les R4 et R5 de votre alliance peuvent choisir des cases.
+  taken: Cette case est déjà prise. Choisissez-en une libre.
+  paused: L'Intendant a mis les choix en pause. Attendez la reprise.
+  nothing_to_undo: Il n'y a plus rien à annuler.
   not_your_turn: C'est au tour de {tag}.
-  waiting: Attendez que l'intendant donne la main à votre alliance.
-  done: 'La sélection est terminée : plus personne ne peut choisir de cases.'
+  waiting: Attendez que l'Intendant donne le tour à votre alliance.
+  done: 'Les choix sont terminés : plus personne ne peut choisir de cases.'
 api_lantern:
-  wlo_only: 'Keep the Lantern Lit est le jeu de WLO : connectez-vous en tant que membre WLO pour jouer.'
+  wlo_only: "« Gardez la lanterne allumée » est le jeu de WLO : connectez-vous en tant que membre WLO pour jouer."
   not_ready: Le jeu n'est pas encore configuré sur ce site.
   unknown: Action inconnue.
   failed: La balise n'a pas pu être atteinte. Veuillez réessayer dans un instant.
   test_denied: Le panneau de test est réservé aux intendants sur le site de test uniquement.
   steward_tools_off: Les outils d'intendant du jeu sont désactivés pendant que le jeu est testé (LANTERN_STEWARD_TOOLS dans Vercel).
   theme_denied: Seuls les intendants peuvent changer le thème.
-  push_title: Keep the Lantern Lit
+  push_title: Gardez la lanterne allumée
   push_round: "✨ Des étincelles montent de la balise ! Attrapez-les maintenant."
   push_gale: Un coup de vent souffle ! Aidez à protéger la flamme.
   push_thief: Un voleur d'huile ! Aidez à fouiller les barils.
@@ -136,218 +136,219 @@ api_lantern:
   push_damp: Du bois humide ! Aidez à le sécher.
   push_torches: Les lanternes de signalisation sont éteintes ! Aidez à toutes les allumer.
   push_chest: Un coffre scellé ! Aidez à trouver sa combinaison.
-  push_low: "🔥 Le feu est presque éteint : il reste environ {n} min d'huile. Attisez-le !"
+  push_star: Une étoile filante ! Faites un vœu avant qu'elle ne disparaisse.
+  push_low: "🔥 Le feu est presque éteint : il reste environ {n} min d'huile. Alimentez-le !"
   push_drop: Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse.
   push_bad: Cet appareil n'a pas pu être configuré pour les alertes.
 api_sheets:
   no_tabs: Aucun onglet trouvé dans cette feuille. Vérifiez que le lien ouvre bien la feuille de calcul elle-même.
-  tabs_too_few: Moins de 2 onglets correspondent à ce modèle. Vérifiez-le par rapport aux noms des onglets (# est un nombre quelconque, * est n'importe quoi).
-  full_link: Collez le lien complet (commençant par https://docs.google.com/…).
-  google_only: Seuls les liens Google Sheets et Google Docs (docs.google.com) peuvent être utilisés.
-  range_format: La plage doit ressembler à A1:D20 (ou laissez vide).
-  not_sheet_or_doc: Ce lien n'est ni un Google Sheet ni un Google Doc.
-  unexpected_redirect: Google a envoyé le téléchargement vers un endroit inattendu, il n'a donc pas pu être récupéré.
-  too_many_redirects: Trop de redirections de la part de Google.
+  tabs_too_few: Moins de 2 onglets correspondent à ce modèle. Comparez-le aux noms des onglets (# = n'importe quel nombre, * = n'importe quoi).
+  full_link: Collez le lien complet (il commence par https://docs.google.com/…).
+  google_only: Seuls les liens vers une feuille ou un document Google (docs.google.com) peuvent être utilisés.
+  range_format: La plage doit ressembler à A1:D20 (ou laissez-la vide).
+  not_sheet_or_doc: Ce lien ne mène ni à une feuille ni à un document Google.
+  unexpected_redirect: Google a redirigé le téléchargement vers une adresse inattendue, il n'a donc pas été récupéré.
+  too_many_redirects: Trop de redirections de Google.
   too_slow: Google a mis trop de temps à répondre. Réessayez dans un instant.
   unreachable: Impossible de contacter Google ({reason}).
-  doc_not_shared: 'Google a refusé : publiez le document (Fichier → Partager → Publier sur le Web), puis utilisez ce lien.'
-  sheet_not_shared: 'Google a refusé : partagez la feuille avec "Tous les utilisateurs disposant du lien peuvent consulter", ou utilisez Fichier → Partager → Publier sur le Web.'
+  doc_not_shared: 'Google a refusé l''accès : publiez le document (Fichier → Partager → Publier sur le Web), puis utilisez le lien obtenu.'
+  sheet_not_shared: 'Google a refusé l''accès : partagez la feuille avec « Tous les utilisateurs disposant du lien » en lecture, ou utilisez Fichier → Partager → Publier sur le Web.'
   google_error: Google a répondu avec une erreur ({status}). Vérifiez le lien.
   too_large: Cette feuille est trop volumineuse pour être lue (plus de 2 Mo).
   empty: Cette feuille (ou plage) est vide.
   no_such_table_one: Ce document contient {count} tableau ; il n'y a pas de tableau {table}.
   no_such_table_other: Ce document contient {count} tableaux ; il n'y a pas de tableau {table}.
   no_table: Ce document ne contient aucun tableau.
-  list_range: 'Sélectionnez à nouveau les cellules : jusqu''à 26 colonnes, en commençant par une ligne d''en-têtes.'
-  list_name_needed: Choisissez quelle colonne contient les noms des joueurs.
-  list_changed: La feuille a changé depuis que sa liste a été liée (la colonne "{heading}" n'est plus à sa place sur "{tab}"). Reliez la liste à nouveau.
-  list_no_names: Il n'y a aucun nom dans les cellules liées sur "{tab}".
-  too_many: Trop de requêtes de feuilles de la part de votre alliance au cours de la dernière minute. Attendez un instant, puis réessayez.
-  list_pick: 'Choisissez où se trouve la liste dans votre feuille : son onglet, ses cellules, et quelle colonne contient les noms.'
+  list_range: 'Choisissez de nouveau les cellules : jusqu''à 26 colonnes, en commençant par une ligne d''en-têtes.'
+  list_name_needed: Choisissez la colonne qui contient les noms des joueurs.
+  list_changed: La feuille a changé depuis que la liste a été liée (la colonne « {heading} » n'est plus à sa place dans « {tab} »). Liez de nouveau la liste.
+  list_no_names: Il n'y a aucun nom dans les cellules liées de « {tab} ».
+  too_many: Votre alliance a envoyé trop de requêtes vers des feuilles pendant la dernière minute. Attendez un instant, puis réessayez.
+  list_pick: 'Choisissez où se trouve la liste dans votre feuille : l''onglet, les cellules et la colonne des noms.'
 api_blacklist:
-  no_store: Les IDs de la liste noire nécessitent le stockage de fichiers privé du site, ce que ce déploiement ne possède pas.
-  refresh_used: La liste noire a utilisé ses {count} rafraîchissements aujourd'hui. Elle se rafraîchit automatiquement une fois par jour.
+  no_store: Les ID de la liste noire ont besoin du stockage de fichiers privé du site, que cette version du site n'a pas.
+  refresh_used: La liste noire a déjà eu ses {count} actualisations du jour. Elle s'actualise d'elle-même une fois par jour.
 api_migration:
-  no_store: L'outil de migration a besoin du stockage de fichiers privé du site, ce que ce déploiement n'a pas.
-  no_tracker: Last Asylum Tracker n'est pas configuré sur ce déploiement, les joueurs ne peuvent donc pas être recherchés.
-  no_table: Choisissez Applications ou Liste noire.
-  link_first: Liez d'abord une feuille à ce tableau.
-  id_needed: 'Choisissez la colonne contenant les IDs de joueur : les joueurs sont recherchés par ID.'
-  too_many_extras: Au maximum {max} colonnes supplémentaires depuis la feuille.
-  refresh_used: Ce tableau a utilisé ses {count} actualisations aujourd'hui. Il s'actualise seul une fois par jour.
+  no_store: L'outil de migration a besoin du stockage de fichiers privé du site, que cette version du site n'a pas.
+  no_tracker: Last Asylum Tracker n'est pas configuré sur cette version du site, impossible donc de rechercher des joueurs.
+  no_table: Choisissez « Candidatures » ou « Liste noire ».
+  link_first: Liez d'abord une feuille Google à ce tableau.
+  id_needed: 'Choisissez la colonne qui contient les ID de joueur : les joueurs sont recherchés par ID.'
+  too_many_extras: Au maximum {max} colonnes supplémentaires de la feuille.
+  refresh_used: Ce tableau a déjà eu ses {count} actualisations du jour. Il s'actualise de lui-même une fois par jour.
   refresh_wait: 'Actualisé récemment : réessayez dans {minutes} min.'
-  map_not_allowed: Les positions de ce tableau ne vous sont pas partagées.
+  map_not_allowed: Les positions de ce tableau ne sont pas partagées avec vous.
   map_no_position: 'La position de ce joueur n''est pas encore connue : le tableau recherche les joueurs une fois par jour.'
 api_nominate:
-  list_changed: Quelqu'un d'autre a enregistré cette liste après que vous l'avez ouverte. Rechargez la page pour voir la sienne, ou appuyez à nouveau sur Enregistrer pour la remplacer par la vôtre.
-  test_no_save: 'Ceci est un lien de test pour intendant : les listes ne sont pas enregistrées à partir de celui-ci.'
-  sheet_link_needed: Collez d'abord le lien Google Sheets de votre alliance.
-  sheet_no_names: L'onglet "{tab}" de la feuille ne contient aucun nom. Exécutez d'abord une semaine dans la feuille (Outils de Duel).
-  link_invalid: Ce lien est invalide ou a expiré.
-  token_invalid: Le jeton est invalide ou a expiré. Exécutez à nouveau /nominate.
+  list_changed: Quelqu'un d'autre a enregistré cette liste après que vous l'avez ouverte. Rechargez la page pour voir la sienne, ou appuyez de nouveau sur « Enregistrer » pour la remplacer par la vôtre.
+  test_no_save: 'Ceci est un lien de test pour Intendants : aucune liste n''est enregistrée depuis ce lien.'
+  sheet_link_needed: Collez d'abord le lien de la feuille Google de votre alliance.
+  sheet_no_names: L'onglet « {tab} » de la feuille ne contient aucun nom. Envoyez d'abord une semaine depuis la feuille (menu « Duel Tools »).
+  link_invalid: Ce lien n'est pas valide ou a expiré.
+  token_invalid: Le lien n'est pas valide ou a expiré. Utilisez de nouveau /nominate.
   signed_out: Connectez-vous avec Discord (en haut à droite) pour cocher les coffres.
-  invalid_chest: Coffre invalide.
-  no_period: Aucune période de récompense n'est ouverte actuellement.
+  invalid_chest: Coffre non valide.
+  no_period: Aucune période de récompenses n'est ouverte en ce moment.
   king_only: Seule l'alliance du Roi (R4/R5) et les Intendants peuvent cocher les coffres.
   king_only_tag: Seule l'alliance du Roi [{king}] (R4/R5) et les Intendants peuvent cocher les coffres.
-  not_listed: "{name} ne figure plus sur la liste de [{alliance}]. Actualisez la page."
-  id_not_found: Aucun membre de [{alliance}] ne possède l'ID joueur {id}. Vérifiez le numéro ou saisissez le nom.
-  ids_unavailable: Les ID joueurs ne peuvent pas être recherchés pour le moment ({id}). Saisissez le nom à la place.
-  listed_twice: "{name} est présent deux fois dans la liste."
-  save_failed: 'Échec de l''enregistrement : {reason}'
+  not_listed: "{name} n'est plus sur la liste de [{alliance}]. Rechargez la page."
+  id_not_found: Aucun membre de [{alliance}] n'a l'ID de joueur {id}. Vérifiez le numéro ou saisissez le nom.
+  ids_unavailable: Impossible de rechercher des ID de joueur pour le moment ({id}). Saisissez plutôt le nom.
+  listed_twice: "{name} est deux fois dans la liste."
+  save_failed: 'Impossible d''enregistrer : {reason}'
 api_register:
-  guild_id_format: Format d'ID de serveur Discord invalide.
-  token_invalid: Le jeton est invalide ou a expiré. Exécutez /registerbot à nouveau dans Discord.
-  alert_channel_needed: Un ID de canal d'alerte des opérations valide de 17-20 chiffres est requis.
-  alert_role_format: Format d'ID de rôle d'alerte Discord invalide (doit être composé de 17-20 chiffres).
-  officer_channel_needed: Un ID de canal de ticket officier valide de 17-20 chiffres est requis.
-  color_format: 'Format de couleur d''identité d''alliance invalide (doit être un code hexadécimal à 6 chiffres comme #B8975A).'
+  guild_id_format: L'ID du serveur Discord n'a pas le bon format.
+  token_invalid: Le lien n'est pas valide ou a expiré. Utilisez de nouveau /registerbot sur Discord.
+  alert_channel_needed: Le canal d'alertes d'événements a besoin d'un ID valide de 17 à 20 chiffres.
+  alert_role_format: L'ID du rôle d'alertes n'a pas le bon format (il doit avoir de 17 à 20 chiffres).
+  officer_channel_needed: Le canal des tickets pour les officiers a besoin d'un ID valide de 17 à 20 chiffres.
+  color_format: 'La couleur de l''alliance n''a pas le bon format (il faut un code hexadécimal à 6 chiffres comme #B8975A).'
   discord_unreachable: 'Impossible de joindre Discord : {reason}'
   already_linked: L'ID de serveur {guild} est déjà lié à l'alliance [{tag}]. Un serveur Discord ne peut pas être enregistré pour plusieurs alliances.
-  deploy_failed: Échec du déploiement des commandes slash sur votre serveur.
-  save_failed: 'Commandes déployées, mais échec de l''enregistrement de la configuration : {reason}'
-  bot_not_in_server: Le bot n'est pas sur ce serveur. Cliquez sur "Authorize Bot" (étape 1), ajoutez-le à votre serveur, puis enregistrez-vous.
-  server_check_failed: Impossible pour Discord de vérifier le serveur ({status}).
-  old_link: Ce lien provient d'avant une mise à jour de sécurité. Exécutez /registerbot à nouveau.
-  not_member: Vous n'êtes pas membre de "{server}". Enregistrez un serveur que vous gérez.
-  roles_check_failed: Impossible pour Discord de vérifier vos rôles ({status}).
-  needs_manage: Vous devez disposer des droits Administrateur ou Gérer le serveur dans "{server}" pour le lier. Demandez à son propriétaire ou demandez-lui d'exécuter /registerbot.
-  channels_check_failed: Impossible pour Discord de lister les canaux du serveur ({status}).
-  alert_channel_missing: Le canal d'alerte des opérations ({id}) n'est pas dans "{server}" (ou le bot ne peut pas le voir). Copiez à nouveau son ID.
-  officer_channel_missing: Le canal de ticket officier ({id}) n'est pas dans "{server}" (ou le bot ne peut pas le voir). Copiez à nouveau son ID.
-  alert_role_missing: Le rôle d'alerte par défaut ({id}) n'est pas un rôle dans "{server}". Copiez à nouveau son ID, ou laissez vide pour @everyone.
-  member_role_format: ID de rôle de membre invalide (17-20 chiffres, et ne doit pas être @everyone).
-  member_role_missing: Le rôle de membre ({id}) n'est pas un rôle dans "{server}". Copiez à nouveau son ID, ou laissez vide.
-  role_not_found: Aucun rôle dans "{server}" ne correspond à "{role}" pour le moment ; cela fonctionnera dès qu'il y en aura un.
+  deploy_failed: Impossible d'installer les commandes slash sur votre serveur.
+  save_failed: 'Les commandes sont installées, mais la configuration n''a pas pu être enregistrée : {reason}'
+  bot_not_in_server: Le bot n'est pas sur ce serveur. Cliquez sur « Autoriser le bot » (étape 1), ajoutez-le à votre serveur, puis enregistrez le serveur.
+  server_check_failed: Discord n'a pas pu vérifier le serveur ({status}).
+  old_link: Ce lien date d'avant une mise à jour de sécurité. Utilisez de nouveau /registerbot.
+  not_member: Vous n'êtes pas membre de « {server} ». Enregistrez un serveur que vous gérez.
+  roles_check_failed: Discord n'a pas pu vérifier vos rôles ({status}).
+  needs_manage: Pour lier « {server} », il vous faut « Administrateur » ou « Gérer le serveur » sur ce serveur. Demandez à son propriétaire, ou faites-lui utiliser /registerbot.
+  channels_check_failed: Discord n'a pas pu obtenir la liste des canaux du serveur ({status}).
+  alert_channel_missing: Le canal d'alertes d'événements ({id}) n'est pas sur « {server} » (ou le bot ne peut pas le voir). Copiez de nouveau son ID.
+  officer_channel_missing: Le canal des tickets pour les officiers ({id}) n'est pas sur « {server} » (ou le bot ne peut pas le voir). Copiez de nouveau son ID.
+  alert_role_missing: Le rôle d'alertes par défaut ({id}) n'est pas un rôle de « {server} ». Copiez de nouveau son ID, ou laissez vide pour @everyone.
+  member_role_format: L'ID du rôle de membre n'est pas valide (de 17 à 20 chiffres, et pas @everyone).
+  member_role_missing: Le rôle de membre ({id}) n'est pas un rôle de « {server} ». Copiez de nouveau son ID, ou laissez vide.
+  role_not_found: Aucun rôle de « {server} » ne correspond encore à « {role} » ; cela fonctionnera dès qu'il y en aura un.
 api_alliance_images:
   frame_png: Un cadre d'avatar doit être un PNG avec un fond transparent (un JPEG masquerait les photos de vos membres).
   not_set_up: Les images d'alliance ne sont pas encore configurées sur le serveur.
   failed: Un problème est survenu avec l'image de l'alliance. Veuillez réessayer.
   bad_image: Ce fichier n'est pas une image que le site peut utiliser. Veuillez utiliser le formulaire d'envoi.
-  too_big: L'image est trop grande (plus de {kb} Ko). Veuillez utiliser le formulaire d'envoi, qui la compressera.
+  too_big: L'image est trop lourde (plus de {kb} Ko). Veuillez utiliser le formulaire d'envoi, qui la réduit.
   wrong_size: L'image doit faire exactement {width}×{height} pixels. Veuillez utiliser le formulaire d'envoi.
-  has_metadata: L'image contient encore des données cachées (comme le lieu de prise de la photo). Veuillez utiliser le formulaire d'envoi, qui les supprimera.
-  leaders_only: Seuls les chefs R4 et R5 peuvent envoyer des images d'alliance.
+  has_metadata: L'image contient encore des données cachées (comme le lieu où une photo a été prise). Veuillez utiliser le formulaire d'envoi, qui les supprime.
+  leaders_only: Seuls les dirigeants R4 et R5 peuvent envoyer des images d'alliance.
   own_alliance_only: Vous pouvez uniquement envoyer des images pour votre propre alliance.
   unknown_alliance: Cette alliance n'est pas dans le NAP.
-  daily_limit: 'Limite quotidienne atteinte : {max} images par alliance toutes les 24 heures. Vous pourrez envoyer la suivante après {when}.'
-  post_failed: L'image n'a pas pu être envoyée aux intendants sur Discord. Veuillez réessayer plus tard.
-  sent: Envoyé aux intendants pour examen. Elle apparaîtra une fois approuvée.
+  daily_limit: 'Limite quotidienne atteinte : {max} images par alliance en 24 heures. Vous pourrez envoyer la suivante après : {when}.'
+  post_failed: L'image n'a pas pu être envoyée aux Intendants sur Discord. Veuillez réessayer plus tard.
+  sent: Envoyée aux Intendants pour examen. Elle apparaîtra une fois approuvée.
   saved_live: 'Enregistré : l''image est maintenant en ligne.'
-  stewards_only: Seuls les intendants peuvent examiner les images d'alliance.
-  not_found: Cette image n'a pas été trouvée. Elle a peut-être expiré.
+  stewards_only: Seuls les Intendants peuvent examiner les images d'alliance.
+  not_found: Cette image est introuvable. Elle a peut-être expiré.
   already_decided: Cette image a déjà été examinée (ou remplacée par une plus récente).
   approved: 'Approuvée : l''image est maintenant en ligne.'
-  rejected: 'Rejetée : l''image a été supprimée.'
-  remove_not_allowed: Seul le R5 de l'alliance ou un intendant peut supprimer ses images.
+  rejected: 'Refusée : l''image a été supprimée.'
+  remove_not_allowed: Seul le R5 de l'alliance ou un Intendant peut supprimer ses images.
   nothing_to_remove: Il n'y a aucune image à supprimer ici.
   removed: Image supprimée.
 api_proposals:
   login_required: Veuillez vous reconnecter avec Discord pour envoyer des propositions.
-  leaders_only: Seuls les chefs R4 et R5 peuvent envoyer des propositions.
+  leaders_only: Seuls les dirigeants R4 et R5 peuvent envoyer des propositions.
   limit_check_failed: Impossible de vérifier la limite quotidienne de propositions pour le moment. Veuillez réessayer dans une minute.
-  daily_limit: 'Limite quotidienne atteinte : {max} propositions par 24 heures. Vous pouvez en envoyer une nouvelle après {when}.'
+  daily_limit: 'Limite quotidienne atteinte : {max} propositions en 24 heures. Vous pourrez envoyer la suivante après : {when}.'
   too_large: La proposition est trop volumineuse.
   notes_limit: Les notes sont limitées à 500 caractères.
   image_too_large: L'image de la carte est trop volumineuse.
-  pool_limits: 'Limites de réserve dépassées : Or {gold}/{gold_max}, Violet {purple}/{purple_max}, Bleu {blue}/{blue_max}'
-  no_changes: Aucun changement fourni.
-  week_and_threat: La semaine cible et le serveur de menace sont requis.
-  kvk_on_hold: 'La Guerre des Royaumes est en pause saisonnière : aucune annulation de défense tant qu''elle n''est pas de retour.'
-  week_corrected: Un intendant a corrigé qui détient {week}, et une annulation modifierait cette semaine. Annulez d'abord la correction dans les Outils d'intendance.
+  pool_limits: 'Total de coffres dépassé : or {gold}/{gold_max}, violet {purple}/{purple_max}, bleu {blue}/{blue_max}'
+  no_changes: Aucune modification indiquée.
+  week_and_threat: Il faut la semaine et le serveur qui menace.
+  kvk_on_hold: 'La Guerre des Royaumes est en pause entre deux saisons : aucune substitution de défense avant son retour.'
+  week_corrected: Un Intendant a corrigé qui tient le Capitole cette semaine-là ({week}), et une substitution la modifierait. Annulez d'abord la correction dans les Outils de l'Intendant.
   week_name: Semaine {n}
-  off_week_name: la Semaine creuse
+  off_week_name: Semaine de repos
 api_events:
-  optin_global: 'L''adhésion est réservée au canal de votre alliance : basculez d''abord sur le canal de votre alliance.'
-  optin_no_alliance: Votre alliance n'est pas encore sur la carte, elle n'a donc aucun endroit où recevoir les rappels.
-  optin_no_channel: "[{tag}] n'a pas encore de canal d'alerte : exécutez d'abord /registerbot dans votre Discord."
-  optin_closed: Le rappel de cet événement n'est pas ouvert aux alliances.
+  optin_global: 'Les rappels s''activent pour le canal de chaque alliance : passez d''abord aux événements de votre alliance.'
+  optin_no_alliance: Votre alliance n'est pas encore sur la carte, elle n'a donc aucun endroit où recevoir des rappels.
+  optin_no_channel: "[{tag}] n'a pas encore de canal d'alertes d'événements : utilisez d'abord /registerbot dans votre Discord."
+  optin_closed: Le rappel de cet événement n'est pas proposé aux alliances.
   optin_on: "[{tag}] recevra le rappel de cet événement."
   optin_off: "[{tag}] ne recevra pas le rappel de cet événement."
-  kw_stewards_only: Seuls les Stewards peuvent modifier la bataille de Guerre des Royaumes.
-  kw_no_delete: 'La bataille de Guerre des Royaumes suit la rotation : elle peut être modifiée, mais pas supprimée.'
-  kw_saved: 'Bataille de Guerre des Royaumes enregistrée : chaque semaine de Guerre des Royaumes l''utilisera.'
-  session_invalid: Votre connexion ou votre lien de calendrier a expiré. Connectez-vous à nouveau avec Discord, ou relancez /calendar dans Discord.
-  not_leader: Seuls les R4 et R5 peuvent gérer les événements de leur alliance (et les Stewards, ceux du serveur).
+  kw_stewards_only: Seuls les Intendants peuvent modifier la bataille de la Guerre des Royaumes.
+  kw_no_delete: 'La bataille de la Guerre des Royaumes suit la rotation : elle peut être modifiée, mais pas supprimée.'
+  kw_saved: 'Bataille de la Guerre des Royaumes enregistrée : elle sert pour chaque semaine de Guerre des Royaumes.'
+  session_invalid: Votre connexion ou votre lien du calendrier a expiré. Reconnectez-vous avec Discord, ou utilisez de nouveau /calendar sur Discord.
+  not_leader: Seuls les R4 et R5 peuvent gérer les événements de leur alliance (et les Intendants, ceux de tout le serveur).
   required_fields: Le titre, la date et le Game Time sont obligatoires.
   date_format: La date doit être au format AAAA-MM-JJ.
   time_format: Le Game Time doit être au format HH:MM (00:00 à 23:59).
-  time_step: Le Game Time doit être par incréments de 5 minutes (:00, :05, :10, :15, etc.).
-  role_id_needed: Cibler un rôle spécifique nécessite un ID de rôle Discord valide de 17 à 20 chiffres.
-  role_not_in_server: Ce rôle n'est pas présent sur le serveur Discord où ce rappel est envoyé (ou il s'agit d'un rôle de bot). Choisissez-en un dans la liste.
+  time_step: Le Game Time va de 5 en 5 minutes (:00, :05, :10, :15, etc.).
+  role_id_needed: "« Mentionner un rôle précis » demande un ID de rôle Discord valide de 17 à 20 chiffres."
+  role_not_in_server: Ce rôle n'est pas sur le serveur Discord où va ce rappel (ou c'est le rôle d'un bot). Choisissez-en un dans la liste.
   too_many: Ce calendrier contient déjà {max} événements. Supprimez-en d'abord un dont vous n'avez plus besoin.
-  published: Opération "{title}" publiée avec succès.
+  published: Événement « {title} » publié.
   not_found: Événement introuvable ou déjà supprimé.
-  out_of_scope: 'Accès refusé : vous ne pouvez pas modifier ou supprimer des événements en dehors de votre périmètre assigné.'
-  deleted: 'Opération supprimée : {title}'
-  updated: Opération "{title}" mise à jour.
+  out_of_scope: 'Accès refusé : vous ne pouvez modifier ou supprimer que les événements dont vous êtes responsable.'
+  deleted: 'Événement supprimé : {title}'
+  updated: Événement « {title} » mis à jour.
 reminders:
   title: "⏰ Début bientôt : {title}"
-  title_now: "🔔 Début maintenant : {title}"
-  starts: Débute
-  line: "⏰ **{title}** débute {when}"
-  line_now: "🔔 **{title}** débute maintenant"
+  title_now: "🔔 Ça commence : {title}"
+  starts: Début
+  line: "⏰ **{title}** commence {when}"
+  line_now: "🔔 **{title}** commence maintenant"
   card_soon: Début dans {minutes} min
   card_hour: Début dans 1 heure
-  card_now: Début maintenant
+  card_now: Ça commence
 bot_translate:
-  footer: Traduit de {from} vers {to} par Claude · vous seul pouvez voir ceci
-  same: Ce message est déjà en {language}.
-  empty: "(rien n'a été renvoyé)"
+  footer: Traduit par Claude ({from} → {to}) · vous seul voyez ceci
+  same: 'La langue de ce message est déjà : {language}.'
+  empty: "(rien n'est revenu)"
   nothing: Il n'y a aucun texte à traduire dans ce message.
   not_set_up: La traduction n'est pas encore configurée. Un Intendant doit ajouter la clé.
   resting: 'La traduction est en pause jusqu''au mois prochain : le budget de ce mois est épuisé.'
-  too_many: Vous avez beaucoup traduit aujourd'hui. Réessayez demain.
+  too_many: Vous avez déjà beaucoup traduit aujourd'hui. Réessayez demain.
   too_long: Ce message est trop long pour être traduit ici.
   failed: La traduction n'a pas fonctionné cette fois-ci. Réessayez dans un instant.
 bot_common:
   off_week: Semaine de repos
-  kw_week: Semaine de la Guerre des Royaumes {n}
+  kw_week: Semaine {n} de la Guerre des Royaumes
   link_expires_4h: Le lien est privé et expire dans 4 heures.
   link_expires_24h: Le lien est privé et expire dans 24 heures.
-  busy: "⚠️ Connexion occupée : {reason}. Veuillez réessayer dans quelques secondes."
-  leaders_denied: "⛔ **Accès refusé :** Seuls les membres possédant le rôle **@R5** ou des rôles de direction ({roles}) peuvent gérer les événements pour **[{tag}]**."
-  steward_only_kw: "⛔ **Accès refusé :** Seuls les intendants désignés du Royaume peuvent enregistrer le résultat de la Guerre des Royaumes."
+  busy: "⚠️ Connexion saturée : {reason}. Veuillez réessayer dans quelques secondes."
+  leaders_denied: "⛔ **Accès refusé :** Seuls les membres ayant **@R5** ou un rôle de direction ({roles}) peuvent gérer les événements de **[{tag}]**."
+  steward_only_kw: "⛔ **Accès refusé :** Seuls les Intendants du Royaume peuvent enregistrer le résultat de la Guerre des Royaumes."
 bot_garrison:
   title: "⚔️ Garnison du Capitole"
-  live: "🔴 **En direct**"
+  live: "🔴 **En cours**"
   starts: Commence {when}
   you: " (vous)"
-  captures: " · 👑 captures"
+  captures: " · 👑 capture"
   now: " · **maintenant ~{pct}%**, se termine {when}"
-  leave_at: laisser à {pct}%
-  to_full: maintenir jusqu'à 100%
-  updated: _Mis à jour {when} · heures dans votre fuseau horaire_
-  refresh: Rafraîchir
+  leave_at: partez à {pct}%
+  to_full: tenez jusqu'à 100%
+  updated: _Actualisé {when} · heures dans votre fuseau horaire_
+  refresh: Actualiser
   open_calendar: Ouvrir le calendrier
-  none: Aucun événement de Capitole en cours. Le prochain commence {when} ({rel}).
-  unknown: 'L''ordre de garnison n''est pas encore connu : les 4 meilleurs rangs sont manquants. Réessayez plus tard.'
-  frozen: "❄️ Le Capitole est gelé : {king} reste Roi jusqu'au {when} ({rel}). Aucun événement de Capitole d'ici là."
-  frozen_open: "❄️ Le Capitole est gelé : {king} reste Roi jusqu'à nouvel ordre. Aucun événement de Capitole d'ici là."
-  no_king: "👑 Pas encore de Roi. Le premier événement de Capitole aura lieu après {when} ({rel})."
-  no_king_open: "👑 Pas encore de Roi. La date du premier événement de Capitole n'est pas encore connue."
+  none: 'Aucun événement du Capitole en cours. Prochain début : {when} ({rel}).'
+  unknown: 'L''ordre de la garnison n''est pas encore connu : les rangs du Top 4 manquent. Réessayez plus tard.'
+  frozen: "❄️ Le Capitole est gelé : {king} reste Roi jusqu'à cette date : {when} ({rel}). Aucun événement du Capitole d'ici là."
+  frozen_open: "❄️ Le Capitole est gelé : {king} reste Roi jusqu'à nouvel ordre. Aucun événement du Capitole d'ici là."
+  no_king: "👑 Pas encore de Roi. Le premier événement du Capitole aura lieu après cette date : {when} ({rel})."
+  no_king_open: "👑 Pas encore de Roi. La date du premier événement du Capitole n'est pas encore connue."
 bot_calendar:
-  no_alliance: "⚠️ Impossible de détecter votre alliance. Exécutez cette commande sur le serveur de votre alliance enregistrée ou assurez-vous d'avoir votre rôle d'alliance sur le serveur NAP."
-  manage_moved: 'La gestion des événements a été déplacée sur le site : connectez-vous avec Discord sur la page du calendrier, puis utilisez **Ajouter un événement**. Les R4 et R5 gèrent les événements de leur alliance ; les intendants gèrent également ceux à l''échelle du serveur.'
+  no_alliance: "⚠️ Impossible de détecter votre alliance. Utilisez cette commande sur le serveur enregistré de votre alliance, ou vérifiez que vous avez votre rôle d'alliance sur le serveur NAP."
+  manage_moved: 'Les événements se gèrent maintenant sur le site : connectez-vous avec Discord sur la page du calendrier, puis utilisez **Ajouter un événement**. Les R4 et R5 gèrent les événements de leur alliance ; les Intendants, aussi ceux de tout le serveur.'
   manage_button: Ouvrir le calendrier
   alliance_today: "🛡️ Événements de [{tag}] aujourd'hui"
   kingdom_today: "🏰 Événements du Royaume aujourd'hui"
   today_none: Rien de prévu aujourd'hui.
-  today_count: "{count} aujourd'hui, de {from} à {to} (heure du jeu)."
-  next_up: 'Suivant : **{title}** {when}'
+  today_count: 'Aujourd''hui : {count}, de {from} à {to} (jour en Game Time).'
+  next_up: 'À venir : **{title}** {when}'
   nothing_soon: Rien de prévu dans les deux prochaines semaines.
-  more_events: "+{count} de plus sur le calendrier"
+  more_events: "+{count} autres dans le calendrier"
   all_day: Toute la journée
   starts_in: "{time}, {relative}"
   started: "{time} (a commencé {relative})"
   ends: jusqu'à {time}
-  card_current: DÉTENTEUR ACTUEL DU CAPITOLE
-  card_this_week: DÉTENTEUR DU CAPITOLE CETTE SEMAINE
-  card_next: PROCHAIN DÉTENTEUR DU CAPITOLE
+  card_current: TIENT ACTUELLEMENT LE CAPITOLE
+  card_this_week: TIENT LE CAPITOLE CETTE SEMAINE
+  card_next: TIENDRA ENSUITE LE CAPITOLE
   card_captured: Capturé vendredi
   card_captures_today: Capture le Capitole aujourd'hui
-  card_captures: Capture le vendredi {date}
-  card_next_line: "{week} · capture le vendredi {date}"
+  card_captures: Le capture vendredi, {date}
+  card_next_line: "{week} · capture vendredi, {date}"
   card_king: ROI
   card_capitol: CAPITOLE
   card_frozen_until: Gelé jusqu'au {date}
@@ -355,33 +356,33 @@ bot_calendar:
   no_king: Pas encore de Roi
   decided_at_reset: Décidé à la réinitialisation
   week_on_hold: KvK en pause
-  pause_frozen: "❄️ **Capitole gelé{name}** : {king} reste Roi jusqu'au {when} ({rel})."
+  pause_frozen: "❄️ **Capitole gelé{name}** : {king} reste Roi jusqu'à cette date : {when} ({rel})."
   pause_frozen_open: "❄️ **Capitole gelé{name}** : {king} reste Roi jusqu'à nouvel ordre."
-  pause_no_king: "👑 **Pas encore de Roi{name}** : le premier événement de Capitole arrive après {when} ({rel})."
-  pause_no_king_open: "👑 **Pas encore de Roi{name}** : la date du premier événement de Capitole n'est pas encore connue."
-  pause_kvk_off: "⏸️ **KvK en pause{name}** : retour {when} ({rel}) avec la semaine Off."
-  pause_kvk_w1: "⏸️ **KvK en pause{name}** : retour {when} ({rel}) avec la semaine 1."
+  pause_no_king: "👑 **Pas encore de Roi{name}** : le premier événement du Capitole aura lieu après cette date : {when} ({rel})."
+  pause_no_king_open: "👑 **Pas encore de Roi{name}** : la date du premier événement du Capitole n'est pas encore connue."
+  pause_kvk_off: "⏸️ **KvK en pause{name}** : reprise avec la Semaine de repos : {when} ({rel})."
+  pause_kvk_w1: "⏸️ **KvK en pause{name}** : reprise avec la Semaine 1 : {when} ({rel})."
   pause_kvk_open: "⏸️ **KvK en pause{name}** jusqu'à nouvel ordre."
   sys_capture: "👑 Capture du Capitole — {who}"
   sys_capture_text: "{who} capture le Capitole aujourd'hui."
   sys_kw: "⚔️ Bataille de la Guerre des Royaumes"
-  sys_kw_text: Début 12:00 GT, généralement terminé vers 14:00 GT.
-  sys_rewards_open: "🎁 Récompenses ouvertes"
-  sys_rewards_open_text: La Mention du Roi s'ouvre après l'événement du Capitole.
-  sys_rewards_close: "⌛ Récompenses fermées"
-  sys_rewards_close_text: 'Les coffres expirent le mercredi à 00:00 GT : distribuez tout avant cette échéance.'
+  sys_kw_text: Commence à 12:00 GT et se termine en général vers 14:00 GT.
+  sys_rewards_open: "🎁 Ouverture des récompenses"
+  sys_rewards_open_text: La Commendation du Roi s'ouvre après l'événement du Capitole.
+  sys_rewards_close: "⌛ Fermeture des récompenses"
+  sys_rewards_close_text: 'Les coffres expirent mercredi à 00:00 GT : distribuez tout avant.'
   rank: Rang n°{rank}
   open_alliance: Ouvrir le calendrier ([{tag}])
   open_full: Ouvrir le calendrier complet
 bot_map:
-  failed: "⚠️ Impossible de générer l'aperçu de la carte."
-  level_title: "🏰 Last Asylum : Niveaux de Territoire"
-  level_text: Territoires classés par niveau (Niv. 1 à Niv. 8).
-  alliance_title: "🗺️ Last Asylum : Territoires d'Alliance"
-  alliance_text: Territoires colorés par appartenance à une alliance.
-  resource_title: "🌾 Last Asylum : Ressources & Bonus Régionaux"
-  resource_text: Territoires colorés par rendement des ressources et bonus régionaux.
-  footer: Cliquez sur les boutons ci-dessous pour changer de perspective
+  failed: "⚠️ Impossible de créer l'image de la carte."
+  level_title: "🏰 Last Asylum : niveaux des territoires"
+  level_text: Territoires par niveau (niv. 1 à niv. 8).
+  alliance_title: "🗺️ Last Asylum : territoires des alliances"
+  alliance_text: Territoires aux couleurs de l'alliance qui les possède.
+  resource_title: "🌾 Last Asylum : ressources et buffs régionaux"
+  resource_text: Territoires colorés selon les ressources produites et les buffs régionaux.
+  footer: Utilisez les boutons ci-dessous pour changer de vue
   levels: Niveaux
   alliances: Alliances
   resources: Ressources
@@ -390,7 +391,7 @@ bot_map:
 bot_lantern:
   head: "**{state}** · {bar} {n}%"
   level_lit: Niveau {level} · allumé {lit} · record {best}
-  level_cold: Niveau 1 à la rallumage · record {best}
+  level_cold: Niveau 1 au rallumage · record {best}
   last_cold: "**{name}** a alimenté {when} · refroidit {cold}"
   drop_pct: "🎁 {n}% chance de butin"
   title: Gardez la lanterne allumée · [{tag}]
@@ -399,7 +400,7 @@ bot_lantern:
   updated: Mis à jour
   round_last: "🏮 Dernier round d'étincelles : {list}"
   round_last_none: "🏮 Dernier round d'étincelles : aucune étincelle attrapée"
-  round_shiny_found: "🌟 {name} a trouvé un autocollant brillant parmi les braises : **{sticker}** ({rarity})."
+  round_shiny_found: "🌟 {name} a trouvé un autocollant Brillant parmi les braises : **{sticker}** ({rarity})."
   status_out_now: 'Éteint : n''importe qui peut le rallumer'
   state_roaring: Flamme rugissante
   state_steady: Flamme stable
@@ -408,7 +409,7 @@ bot_lantern:
   cold_at: Refroidit {when}
   cold_since: Refroidi {when}. La prochaine alimentation le rallumera.
   drop_fell: "✨ Un autocollant est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
-  drop_fell_shiny: "🌟 Un autocollant **brillant** est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
+  drop_fell_shiny: "🌟 Un autocollant **Brillant** est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
   rarity_common: Commun
   rarity_uncommon: Peu commun
   rarity_rare: Rare
@@ -418,19 +419,19 @@ bot_lantern:
   minutes_other: "{count} minutes"
   hours_one: "{count} heure"
   hours_other: "{count} heures"
-  gale_on: "🌬️ **Une tempête souffle !** Le pétrole brûle trois fois plus vite jusqu'à ce que {need} joueurs protègent la flamme ({have}/{need}). Elle passe {when}."
+  gale_on: "🌬️ **Une tempête souffle !** L'huile brûle trois fois plus vite jusqu'à ce que {need} joueurs protègent la flamme ({have}/{need}). Elle passe {when}."
   gale_btn: Protéger la flamme ({have}/{need})
   gale_calmed: "🛡️ La tempête a été repoussée par {names}."
   gale_passed: "🌬️ La tempête s'est calmée : personne n'a protégé la flamme à temps."
   gale_already: "🛡️ Vous protégez déjà la flamme : d'autres doivent vous rejoindre."
-  thief_on: "🦝 **Un voleur de pétrole !** Il vole {n}% du pétrole par minute, se cachant derrière l'un des barils. Chaque joueur peut en fouiller un. Il s'enfuit {when}."
-  thief_caught: "🦝 **{name}** a attrapé le voleur de pétrole : {n}% du pétrole est revenu."
-  thief_escaped: "🦝 Le voleur de pétrole s'est enfui avec son butin."
+  thief_on: "🦝 **Un voleur d'huile !** Il vole {n}% de l'huile par minute, se cachant derrière l'un des barils. Chaque joueur peut en fouiller un. Il s'enfuit {when}."
+  thief_caught: "🦝 **{name}** a attrapé le voleur d'huile : {n}% de l'huile est revenue."
+  thief_escaped: "🦝 Le voleur d'huile s'est enfui avec son butin."
   thief_miss: "🛢️ Pas derrière le baril {n}. D'autres peuvent essayer le reste."
   thief_already: "🛢️ Vous avez déjà fouillé un baril : d'autres doivent trouver le voleur."
   thief_searched: "🛢️ Quelqu'un a déjà fouillé ce baril. Essayez-en un autre."
   event_over: 'C''est fini : rien à faire pour le moment.'
-  torches_on: "🏮 **Les lanternes de signalisation sont éteintes !** {row}\nElles sont suspendues en cercle : en presser une allume également celle de chaque côté (1 et 5 sont voisins). Allumez les cinq pour +{oil}% de pétrole : cela peut être fait en {moves} pressions. Une pression chacun (une deuxième une fois que {again} joueurs ont pressé). Le temps s'écoule {when}."
+  torches_on: "🏮 **Les lanternes de signalisation sont éteintes !** {row}\nElles sont suspendues en cercle : en presser une allume également celle de chaque côté (1 et 5 sont voisins). Allumez les cinq pour +{oil}% d'huile : cela peut être fait en {moves} pressions. Une pression chacun (une deuxième une fois que {again} joueurs ont pressé). Le temps s'écoule {when}."
   torches_on_trial: "🏮 **Les lanternes de signalisation sont éteintes !** {row}\nElles sont suspendues en cercle : en presser une allume également celle de chaque côté (1 et 5 sont voisins). Allumez les cinq : cela peut être fait en {moves} pressions. Une pression chacun (une deuxième une fois que {again} joueurs ont pressé). Le temps s'écoule {when}.\n-# Un essai de l'Intendant : aucune récompense."
   torches_lit: "🏮 Les lanternes de signalisation brûlent toutes (+{oil}%), allumées par {names}."
   torches_lit_trial: "🏮 Les lanternes de signalisation brûlent toutes, allumées par {names} (un essai : aucune récompense)."
@@ -455,7 +456,7 @@ bot_lantern:
   chest_try_btn: Essayer cette combinaison
   chest_spent: "🔐 Vous avez utilisé votre essai : d'autres doivent deviner le reste."
   chest_tried: "🔐 Cette combinaison a déjà été essayée. Choisissez-en une autre : cela ne vous coûte pas d'essai."
-  caravan_on2: "🐪 **Une caravane de ravitaillement !** Elle vend un baril de pétrole (+{oil}%) pour 🪙 {need}, payé ensemble ({have}/{need} jusqu'ici). Elle repart {when} ; si ce n'est pas payé d'ici là, les pièces de tout le monde reviennent. Pas besoin ? {skipNeed} joueurs peuvent la renvoyer ({skip}/{skipNeed})."
+  caravan_on2: "🐪 **Une caravane de ravitaillement !** Elle vend un baril d'huile (+{oil}%) pour 🪙 {need}, payé ensemble ({have}/{need} jusqu'ici). Elle repart {when} ; si ce n'est pas payé d'ici là, les pièces de tout le monde reviennent. Pas besoin ? {skipNeed} joueurs peuvent la renvoyer ({skip}/{skipNeed})."
   rescue_on: "🐪 **Une caravane de secours !** Le feu s'est éteint au niveau {level}. Son baril (+{oil}%) ramène le feu à ce niveau pour 🪙 {need}, payé ensemble ({have}/{need} jusqu'ici). Elle repart {when} ; si non payé, le niveau est perdu et les pièces de tout le monde reviennent. Plutôt recommencer ? {skipNeed} joueurs peuvent la renvoyer ({skip}/{skipNeed})."
   rescue_skip_btn: Renvoyer la caravane ({have}/{need})
   rescue_bought: "🐪 Le baril de la caravane de secours a été utilisé : le feu est revenu au niveau {level}, payé par {names}. S'il s'éteint à nouveau avant de gagner un niveau, le prochain secours coûtera plus cher."
@@ -466,15 +467,20 @@ bot_lantern:
   chip_poor: "🪙 Vous n'avez pas de pièces à contribuer."
   caravan_btn: Contribuer {n} ({have}/{need})
   caravan_bought: "🐪 Le baril de la caravane a été utilisé (+{oil}%), payé par {names}."
-  caravan_left_xp: "🐪 La caravane est partie sans être payée : les pièces sont revenues, tout comme l'XP de la contribution."
+  caravan_left_xp: "🐪 La caravane est partie sans être payée : les pièces sont revenues, et l'XP de la contribution a été retirée."
   caravan_left_none: "🐪 La caravane est partie : personne n'a acheté son baril."
-  damp_on: "🌧️ **Bois humide !** Une alimentation ajoute la moitié de son pétrole jusqu'à ce que {need} joueurs sèchent le bois ({have}/{need}), ou que quelqu'un achète du petit bois sec pour 🪙 {cost}. Il sèche de lui-même {when}."
+  damp_on: "🌧️ **Bois humide !** Une alimentation ajoute la moitié de son huile jusqu'à ce que {need} joueurs sèchent le bois ({have}/{need}), ou que quelqu'un achète du petit bois sec pour 🪙 {cost}. Il sèche de lui-même {when}."
   damp_btn: Sécher le bois ({have}/{need})
   kindling_btn: "Petit bois sec (🪙 {cost})"
   damp_dried: "🪵 Le bois a été séché par {names}."
   damp_kindled: "🔥 **{name}** a acheté du petit bois sec : le bois est sec."
   damp_passed: "🌧️ Le bois a fini par sécher de lui-même."
   damp_already: "🪵 Vous séchez déjà le bois : d'autres doivent vous rejoindre."
+  star_on: "🌠 **Une étoile filante !** Tout le monde peut faire un vœu, et chaque vœu apporte une petite chose. Elle s'estompe {when}. Vœux formulés : {have}."
+  star_btn: Faire un vœu
+  star_faded: "🌠 L'étoile filante s'est estompée. Vœux formulés : {have}."
+  star_missed: "🌠 L'étoile filante s'est estompée avant que quiconque ne fasse un vœu."
+  star_already: "🌠 Vous avez déjà formulé votre vœu sur cette étoile."
   event_poor: "🪙 Cela coûte {cost} pièces, et vous en avez {coins}."
   shiny_word: ", Brillant"
   too_late: 'Trop tard : **{name}** l''a réclamé {when}.'
@@ -539,7 +545,7 @@ bot_lantern:
   stat_stokes: Plus grand nombre d'alimentations
   stat_stolen: Plus grand nombre d'autocollants volés
   stat_stickers_about: Autocollants réclamés, et Brillants attrapés lors des rounds d'étincelles.
-  stat_shiny_about: Autocollants brillants réclamés ou attrapés lors des rounds d'étincelles.
+  stat_shiny_about: Autocollants Brillants réclamés ou attrapés lors des rounds d'étincelles.
   stat_stokes_about: Alimentations et rallumages.
   stat_stolen_about: Autocollants réclamés lorsque quelqu'un d'autre a pressé Réclamer dans la minute qui suit.
   range_day: Aujourd'hui
@@ -548,6 +554,10 @@ bot_lantern:
   range_all: Depuis toujours
   stats_empty: Personne pour le moment.
   stats_footer: Les jours, semaines (à partir du lundi) et mois suivent l'UTC.
+  week_title: "🏆 La semaine dernière près du feu"
+  week_more: et {n} autre ex æquo
+  week_total: L'alliance a alimenté le feu {stokes} fois et a trouvé {stickers} autocollants.
+  week_new: Une nouvelle semaine a commencé. Bonne chance !
   post_recent: 'Le jeu vient d''être publié : {link}'
   posted_here: Le message du jeu est maintenant dans ce canal. Tout ancien message a été supprimé.
   wipe_denied: Seuls les Intendants peuvent réinitialiser le jeu.
@@ -559,41 +569,41 @@ bot_lantern:
   album_coins: "🪙 **{coins}** pièces"
   reroll_pick_spare: "🎲 **Relancer un exemplaire en double**\nÉchangez un exemplaire en double contre un autre autocollant de la **même rareté**, choisi au hasard : il pourrait s'agir d'un exemplaire que vous n'avez pas encore, ou d'un autre doublon. Vous avez besoin de deux exemplaires du même type pour en échanger un (deux normaux, ou deux 🌟 Brillants), donc votre dernier exemplaire normal et votre dernier Brillant sont toujours conservés. Un exemplaire 🌟 Brillant donne toujours un Brillant.\nCoût : {costs} 🪙. Vous avez **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
-  reroll_opt_shiny: "Exemplaire brillant · {rarity} · {cost} 🪙 · vous obtiendrez un Brillant"
+  reroll_opt_shiny: "Exemplaire Brillant · {rarity} · {cost} 🪙 · vous obtiendrez un Brillant"
   reroll_placeholder: Choisissez un doublon à échanger
   reroll_poor: "Une relance coûte **{cost} 🪙**, et vous en avez **{coins} 🪙**. Alimentez la balise et attrapez des étincelles pour en gagner davantage."
   reroll_done: "🎲 Vous avez échangé un **{old}** contre **{name}** ({rarity}) ! +{xp} XP · 🪙 {coins} restants."
   reroll_was_dupe: "(Vous aviez déjà celui-ci : il compte comme un doublon.)"
   reroll_gone: Vous n'avez plus d'exemplaire en double de **{name}**.
-  btn_spares_alt: Doublons & art alternatif
-  alt_pick: "🎨 **Art alternatif** : une image différente d'un autocollant que vous possédez, pour votre album. Débloquez-le une fois avec {copies} exemplaires en double et {coins} 🪙 (votre dernier exemplaire normal et votre dernier Brillant sont conservés), puis affichez l'image que vous préférez."
-  alt_placeholder: Art alternatif
-  alt_kept: "-# 🎨 marque un exemplaire conservé pour un art alternatif que vous n'avez pas débloqué ({copies} exemplaires en double chacun). La fusion ne les prend jamais ; brûler ou relancer l'un d'eux est votre choix."
-  alt_kept_opt: "🎨 Conservé pour art alternatif · {text}"
-  alt_kept_opt_shiny: "🎨 L'art alternatif prendrait un Brillant · {text}"
-  alt_kept_burn_shiny: "🎨 Ceci est l'un des exemplaires normaux conservés pour son art alternatif. Brûlez-le et le déblocage de l'art alternatif prendra un exemplaire 🌟 Brillant à la place."
-  alt_kept_burn: "🎨 Cet exemplaire est l'un des {copies} conservés pour son art alternatif. Brûlez-le et vous aurez besoin d'un autre double avant de pouvoir débloquer l'art alternatif."
-  alt_opt_unlock: Débloquer l'art alternatif de {name}
+  btn_spares_alt: Doublons & illustration alternative
+  alt_pick: "🎨 **Illustration alternative** : une image différente d'un autocollant que vous possédez, pour votre album. Débloquez-la une fois avec {copies} exemplaires en double et {coins} 🪙 (votre dernier exemplaire normal et votre dernier Brillant sont conservés), puis affichez l'image que vous préférez."
+  alt_placeholder: Illustration alternative
+  alt_kept: "-# 🎨 marque un exemplaire conservé pour une illustration alternative que vous n'avez pas débloquée ({copies} exemplaires en double chacun). La fusion ne les prend jamais ; brûler ou relancer l'un d'eux est votre choix."
+  alt_kept_opt: "🎨 Conservé pour l'illustration alternative · {text}"
+  alt_kept_opt_shiny: "🎨 L'illustration alternative prendrait un Brillant · {text}"
+  alt_kept_burn_shiny: "🎨 Ceci est l'un des exemplaires normaux conservés pour son illustration alternative. Brûlez-le et le déblocage de l'illustration alternative prendra un exemplaire 🌟 Brillant à la place."
+  alt_kept_burn: "🎨 Cet exemplaire est l'un des {copies} conservés pour son illustration alternative. Brûlez-le et vous aurez besoin d'un autre double avant de pouvoir débloquer l'illustration alternative."
+  alt_opt_unlock: Débloquer l'illustration alternative de {name}
   alt_opt_hide: "{name} : afficher l'original"
-  alt_opt_show: "{name} : afficher l'art alternatif"
+  alt_opt_show: "{name} : afficher l'illustration alternative"
   alt_desc_unlock: "{copies} exemplaires + {coins} 🪙 · voir d'abord"
-  alt_desc_hide: Votre album affiche l'art alternatif maintenant
+  alt_desc_hide: Votre album affiche l'illustration alternative maintenant
   alt_desc_show: Votre album affiche l'original maintenant
-  alt_confirm: "🎨 Débloquer l'art alternatif de **{name}** pour **{copies} exemplaires** et **{coins} 🪙** ? Votre album l'affiche immédiatement, et vous pouvez revenir en arrière à tout moment."
+  alt_confirm: "🎨 Débloquer l'illustration alternative de **{name}** pour **{copies} exemplaires** et **{coins} 🪙** ? Votre album l'affiche immédiatement, et vous pouvez revenir en arrière à tout moment."
   alt_need_copies: 'Vous avez besoin de {copies} exemplaires de celui-ci (vous en avez {have}) : votre dernier exemplaire normal et votre dernier Brillant sont toujours conservés.'
   alt_need_coins: "Cela coûte **{coins} 🪙**, et vous en avez {have} 🪙."
   alt_not_yours: Vous devez d'abord posséder cet autocollant.
   btn_alt_unlock: Débloquer
-  alt_unlocked: "🎨 L'art alternatif de **{name}** est à vous, et votre album l'affiche maintenant. Il vous reste **{coins} 🪙**."
-  alt_already: Vous avez déjà débloqué l'art alternatif de **{name}**.
-  alt_now_shown: "🎨 Votre album affiche l'art alternatif de **{name}** maintenant."
+  alt_unlocked: "🎨 L'illustration alternative de **{name}** est à vous, et votre album l'affiche maintenant. Il vous reste **{coins} 🪙**."
+  alt_already: Vous avez déjà débloqué l'illustration alternative de **{name}**.
+  alt_now_shown: "🎨 Votre album affiche l'illustration alternative de **{name}** maintenant."
   alt_now_hidden: Votre album affiche l'image originale de {name} maintenant.
   spares_none: "Vous n'avez pas d'exemplaire en double à relancer ou à brûler. Vous avez besoin de deux du même autocollant (deux normaux, ou deux 🌟 Brillants) : votre dernier exemplaire normal et votre dernier Brillant sont toujours conservés."
   spares_none_burn: "Vous n'avez pas d'exemplaire en double à brûler. Vous avez besoin de deux du même autocollant (deux normaux, ou deux 🌟 Brillants) : votre dernier exemplaire normal et votre dernier Brillant sont toujours conservés."
   burn_pick: "🔥 **Brûler un exemplaire** pour des pièces (un exemplaire 🌟 Brillant en donne deux fois plus) : {values} 🪙."
   burn_placeholder: Choisissez un exemplaire à brûler
   burn_opt: "{rarity} · brûle pour {coins} 🪙"
-  burn_opt_shiny: "Exemplaire brillant · {rarity} · brûle pour {coins} 🪙"
+  burn_opt_shiny: "Exemplaire Brillant · {rarity} · brûle pour {coins} 🪙"
   burn_confirm: "🔥 Brûler un **{name}** ({rarity}) pour **{coins} 🪙** ? Il disparaîtra définitivement."
   btn_burn: Brûler
   btn_back: Retour
@@ -601,18 +611,18 @@ bot_lantern:
   merge_pick: "⚗️ **Fusionner des exemplaires** d'une rareté en un autocollant aléatoire de la rareté supérieure : {need} exemplaires normaux pour un autocollant normal, ou {shiny} exemplaires 🌟 Brillants pour un Brillant. Votre dernier exemplaire de chaque type est conservé ; les reliques ne fusionnent pas."
   merge_placeholder: Choisissez des exemplaires à fusionner
   merge_opt: Fusionner {need} exemplaires {rarity}
-  merge_opt_shiny: Fusionner {need} exemplaires brillants {rarity}
+  merge_opt_shiny: Fusionner {need} exemplaires Brillants {rarity}
   merge_opt_desc: En un {up} aléatoire · vous avez {have} exemplaires
-  merge_opt_desc_shiny: En un {up} brillant aléatoire · vous avez {have} exemplaires
+  merge_opt_desc_shiny: En un {up} Brillant aléatoire · vous avez {have} exemplaires
   merge_confirm: |-
     ⚗️ Fusionner ces {need} exemplaires **{rarity}** en un **{up}** aléatoire ? Ils disparaîtront définitivement.
     {list}
-  merge_confirm_shiny: "🌟 Fusionner ces {need} exemplaires brillants **{rarity}** en un **{up}** brillant aléatoire ? Ils disparaîtront définitivement.\n{list}"
+  merge_confirm_shiny: "🌟 Fusionner ces {need} exemplaires Brillants **{rarity}** en un **{up}** Brillant aléatoire ? Ils disparaîtront définitivement.\n{list}"
   btn_merge: Fusionner
   merge_done: "⚗️ Vous avez fusionné {need} exemplaires {rarity} en **{sticker}** ({up}), nouveau dans votre album ! +{xp} XP"
   merge_done_dupe: "⚗️ Vous avez fusionné {need} exemplaires {rarity} en **{sticker}** ({up}), un doublon. +{xp} XP"
-  merge_done_shiny: "🌟 Vous avez fusionné {need} exemplaires brillants {rarity} en un **{sticker}** brillant ({up}), nouveau dans votre album ! +{xp} XP"
-  merge_done_shiny_dupe: "🌟 Vous avez fusionné {need} exemplaires brillants {rarity} en un **{sticker}** brillant ({up}), un exemplaire que vous aviez déjà. +{xp} XP"
+  merge_done_shiny: "🌟 Vous avez fusionné {need} exemplaires Brillants {rarity} en un **{sticker}** Brillant ({up}), nouveau dans votre album ! +{xp} XP"
+  merge_done_shiny_dupe: "🌟 Vous avez fusionné {need} exemplaires Brillants {rarity} en un **{sticker}** Brillant ({up}), un exemplaire que vous aviez déjà. +{xp} XP"
   merge_gone: 'Ces exemplaires ne sont plus là : rien n''a été fusionné.'
   announce_burning: "🔥 **{name}** brûle un **{sticker}** en double…"
   announce_burning_more: "-# {count} autocollants brûlés jusqu'ici, {coins} 🪙"
@@ -620,11 +630,11 @@ bot_lantern:
   announce_burned_many: "🔥 **{name}** a brûlé {count} autocollants en double pour **{coins} 🪙** : {list}."
   announce_more: et {count} de plus
   announce_merging: "⚗️ **{name}** fusionne {need} autocollants {rarity} en double…"
-  announce_merging_shiny: "🌟 **{name}** fusionne {need} autocollants brillants {rarity} en double…"
+  announce_merging_shiny: "🌟 **{name}** fusionne {need} autocollants Brillants {rarity} en double…"
   announce_merged: "⚗️ **{name}** a fusionné {need} autocollants {rarity} ({list}) en **{sticker}** ({up})."
-  announce_merged_shiny: "🌟 **{name}** a fusionné {need} autocollants brillants {rarity} ({list}) en un **{sticker}** brillant ({up})."
+  announce_merged_shiny: "🌟 **{name}** a fusionné {need} autocollants Brillants {rarity} ({list}) en un **{sticker}** Brillant ({up})."
   hearth_bellows: Soufflets
-  hearth_reserve: Réserve de pétrole
+  hearth_reserve: Réserve d'huile
   hearth_lucky: Braises chanceuses
   boost_applied: "⚡ XP ×{mult} grâce à votre booster, jusqu'au {when}"
   btn_shop: Boutique
@@ -632,8 +642,8 @@ bot_lantern:
   shop_title_hearth: "🔥 Le Foyer"
   shop_hearth_help: 'Les pièces de tout le monde servent à améliorer la balise : faites un don, et toute l''alliance en bénéficie.'
   shop_upgrade_line: "{emoji} **{name}** · niveau {level}/{max}"
-  shop_effect_bellows: 'Chaque alimentation a {n}% de chance de s''enflammer : pétrole doublé.'
-  shop_effect_reserve: Le pétrole brûle {n}% moins vite.
+  shop_effect_bellows: 'Chaque alimentation a {n}% de chance de s''enflammer : huile doublée.'
+  shop_effect_reserve: L'huile brûle {n}% moins vite.
   shop_effect_lucky: Un autocollant qui tombe a {n}% de chance supplémentaire d'être Brillant.
   shop_not_built: " (à partir du niveau 1)"
   shop_next: "{bar} {into}/{need} 🪙 pour le niveau suivant"
@@ -663,12 +673,12 @@ bot_lantern:
   title_pyre_keeper: Gardien du bûcher
   title_sovereign_eternal_fire: Souverain du feu éternel
   title_fire_breather: Cracheur de feu
-  title_arsonist: Pyrotechnicien
+  title_arsonist: Boutefeu
   title_ember_collector: Collecteur de braises
   title_apex_inferno: Apex de l'Enfer
   title_curator_cinders: Conservateur des cendres
   title_paragon_flames: Parangon des mille flammes
-  title_kindle_kin: Kindle-Kin
+  title_kindle_kin: Famille du feu
   title_stoker: Alimenteur
   title_firebug: Amateur de feu
   title_child_of_flame: Enfant de la flamme
@@ -677,7 +687,7 @@ bot_lantern:
   title_sun_blooded: Sang solaire
   title_warmth_spreader: Propagateur de chaleur
   title_coal_keeper: Gardien de charbon
-  title_scion_of_blaze: Scion du brasier
+  title_scion_of_blaze: Descendant du brasier
   title_keeper_of_flame: Gardien de la flamme
   title_blaze_brotherhood: Fraternité du brasier
   title_unburned: Inbrûlé
@@ -699,7 +709,7 @@ bot_lantern:
   shop_title_stat_relights: rallumages
   shop_title_stat_stokes: alimentations
   shop_title_stat_kinds: autocollants différents
-  shop_title_stat_shinies: autocollants brillants
+  shop_title_stat_shinies: autocollants Brillants
   shop_title_stat_shinyKinds: autocollants avec un Brillant
   shop_title_stat_given: "🪙 donnés au Foyer"
   shop_title_placeholder: Choisissez un titre à porter…
@@ -780,15 +790,15 @@ bot_lantern:
   shop_look_wear_opt: Montrer {name}
   shop_look_buy_opt: Acheter {name} et le montrer
   shop_look_now: "{emoji} Vous montrez maintenant **{name}**."
-  shop_ach_shiny_head: "🏆 **Réalisations brillantes** : un look animé pour une réalisation que vous possédez, à vous pour toujours."
+  shop_ach_shiny_head: "🏆 **Réalisations Brillantes** : un look animé pour une réalisation que vous possédez, à vous pour toujours."
   shop_ach_shiny_line: "{mark} 🌟 {name} · {cost} 🪙"
   shop_ach_shiny_locked: "🔒 🌟 {name} · {cost} 🪙 (gagnez la réalisation d'abord)"
-  shop_ach_shiny_opt: Rendre {name} brillant
-  shop_ach_shiny_bought: "🌟 **{name}** est maintenant brillant, dans les Réalisations de votre album. Il vous reste {coins} 🪙."
+  shop_ach_shiny_opt: Rendre {name} Brillant
+  shop_ach_shiny_bought: "🌟 **{name}** est maintenant Brillant, dans les Réalisations de votre album. Il vous reste {coins} 🪙."
   shop_look_bought_now: "{emoji} **{name}** est à vous, et s'affiche maintenant. Il vous reste {coins} 🪙."
   shop_style_placeholder: Choisissez une flamme, un cadre ou une couverture…
   round_you_none: "✨ Les étincelles se sont éteintes. Vous n'en avez pas attrapé cette fois-ci."
-  round_you_shiny: "🌟 Vous avez trouvé un autocollant brillant parmi les braises : **{sticker}** ({rarity}, +{xp} XP) !"
+  round_you_shiny: "🌟 Vous avez trouvé un autocollant Brillant parmi les braises : **{sticker}** ({rarity}, +{xp} XP) !"
   round_you_sticker: "🎁 Vous avez trouvé un autocollant alors que les étincelles s'éteignaient : **{sticker}** ({rarity}), nouveau dans votre album ! +{xp} XP"
   round_you_sticker_dupe: "🎁 Vous avez trouvé un autocollant alors que les étincelles s'éteignaient : **{sticker}** ({rarity}), un doublon. +{xp} XP"
   round_started: Un round d'étincelles commence dans le message du jeu.
@@ -799,12 +809,12 @@ bot_lantern:
   n_ago: il y a {d}
   n_soon: dans un instant
   n_just_now: à l'instant
-  n_stoked: "🔥 Alimenté : {fuel}% pétrole (+{added}%) · +{xp} XP · 🪙 +{coins} ({total})"
-  n_relit: "🔥 Rallumé : {fuel}% pétrole · +{xp} XP · 🪙 +{coins} ({total})"
-  n_stoked_quiet: "🔥 Alimenté : {fuel}% pétrole (+{added}%) · aucune récompense : les vôtres reviennent {when}"
-  n_relit_quiet: "🔥 Rallumé : {fuel}% pétrole · aucune récompense : les vôtres reviennent {when}"
-  n_flared: "🪶 Les soufflets ont doublé le pétrole."
-  n_damp: "🌧️ Bois humide : moitié du pétrole."
+  n_stoked: "🔥 Alimenté : {fuel}% d'huile (+{added}%) · +{xp} XP · 🪙 +{coins} ({total})"
+  n_relit: "🔥 Rallumé : {fuel}% d'huile · +{xp} XP · 🪙 +{coins} ({total})"
+  n_stoked_quiet: "🔥 Alimenté : {fuel}% d'huile (+{added}%) · aucune récompense : les vôtres reviennent {when}"
+  n_relit_quiet: "🔥 Rallumé : {fuel}% d'huile · aucune récompense : les vôtres reviennent {when}"
+  n_flared: "🪶 Les soufflets ont doublé l'huile."
+  n_damp: "🌧️ Bois humide : moitié de l'huile."
   n_boost: "⚡ XP ×{mult} · finit {when}"
   n_beacon_up: "🎉 Niveau de balise {level} : chance de Brillant {pct}%"
   n_dropped: "✨ Un autocollant est tombé : réclamez-le avant que quelqu'un d'autre ne le fasse !"
@@ -824,7 +834,7 @@ bot_lantern:
   n_claimed_dupe: "{icon} **{name}** ({rarity}) : un doublon. +{xp} XP"
   n_torch: "🏮 Vous pressez une lanterne : {have}/{need} brûlent maintenant · +{xp} XP · 🪙 +{coins}"
   n_torch_trial: "🏮 Vous pressez une lanterne : {have}/{need} brûlent maintenant (un essai : aucune récompense)"
-  n_torches_lit: "🏮 Vous pressez une lanterne : elles brûlent toutes, pétrole à {fuel}% ! · +{xp} XP · 🪙 +{coins}"
+  n_torches_lit: "🏮 Vous pressez une lanterne : elles brûlent toutes, huile à {fuel}% ! · +{xp} XP · 🪙 +{coins}"
   n_torches_lit_trial: "🏮 Vous pressez une lanterne : elles brûlent toutes ! (un essai : aucune récompense)"
   n_chest_wrong: "🔐 {right} de {need} cadrans corrects · +{xp} XP · 🪙 +{coins}"
   n_chest_wrong_trial: "🔐 {right} de {need} cadrans corrects (un essai : aucune récompense)"
@@ -832,14 +842,17 @@ bot_lantern:
   n_chest_opened_trial: "🔐 Le verrou s'ouvre ! (un essai : aucune récompense)"
   n_gale_shield: "🛡️ Vous protégez la flamme ({have}/{need}) · +{xp} XP · 🪙 +{coins}"
   n_gale_calmed: "🛡️ Vous protégez la flamme : la tempête est repoussée ! · +{xp} XP · 🪙 +{coins}"
-  n_thief_caught: "🦝 Vous avez trouvé le voleur : {n}% de pétrole récupéré ! · +{xp} XP · 🪙 +{coins}"
+  n_thief_caught: "🦝 Vous avez trouvé le voleur : {n}% d'huile récupérée ! · +{xp} XP · 🪙 +{coins}"
   n_dry: "🪵 Vous aidez à sécher le bois ({have}/{need}) · +{xp} XP · 🪙 +{coins}"
   n_dried: "🪵 Vous aidez à sécher le bois : il est sec ! · +{xp} XP · 🪙 +{coins}"
   n_kindling: "🔥 Petit bois sec acheté (🪙 {cost}) : le bois est sec ! · +{xp} XP · 🪙 {total} restants"
+  n_wish_coins: "🌠 Votre vœu a été exaucé : 🪙 +{coins} · +{xp} XP"
+  n_wish_xp: "🌠 Votre vœu a été exaucé : +{xp} XP"
+  n_wish_sticker: "🌠 Votre vœu a été exaucé : un autocollant ! · +{xp} XP"
   n_chip: "🪙 Vous contribuez {n} ({have}/{need}) · +{xp} XP · 🪙 {total} restants"
-  n_caravan_bought: "🐪 Vous contribuez {n} : le baril est payé, pétrole à {fuel}% ! · +{xp} XP · 🪙 {total} restants"
+  n_caravan_bought: "🐪 Vous contribuez {n} : le baril est payé, huile à {fuel}% ! · +{xp} XP · 🪙 {total} restants"
   n_caravan_relit2: "🐪 Vous contribuez {n} : le baril est payé, la balise est rallumée à {fuel}% ! · +{xp} XP · 🪙 {total} restants"
-  n_rescue_bought: "🐪 Vous contribuez {n} : le feu est revenu au niveau {level}, pétrole à {fuel}% ! · +{xp} XP · 🪙 {total} restants"
+  n_rescue_bought: "🐪 Vous contribuez {n} : le feu est revenu au niveau {level}, huile à {fuel}% ! · +{xp} XP · 🪙 {total} restants"
   n_rescue_skip: "👋 Vous demandez à ce que la caravane soit renvoyée ({have}/{need})."
   n_rescue_sent: "👋 La caravane est renvoyée : les pièces contribuées reviennent."
   n_gift_new: "🎁 Vous avez trouvé un autocollant : **{sticker}** ({rarity}), nouveau dans votre album ! +{xp} XP"
@@ -875,219 +888,220 @@ bot_lantern:
   wiped_stickers: Autocollants de {players} joueurs réinitialisés. Leurs niveaux, XP et la balise restent.
   post_failed: Le bot n'a pas pu publier ici. Il a besoin des permissions Voir le canal, Envoyer des messages, Intégrer des liens et Lire l'historique des messages (et Gérer les messages pour l'épingler).
 bot_caravan:
-  server_only: "⚠️ Utilisez /caravan dans le serveur Discord de votre alliance ou le serveur NAP."
-  alliance_stewards_only: "⛔ Seuls les Stewards peuvent choisir une alliance. Exécutez /caravan sans argument pour la vôtre."
+  server_only: "⚠️ Utilisez /caravan sur le serveur Discord de votre alliance ou sur le serveur NAP."
+  alliance_stewards_only: "⛔ Seuls les Intendants peuvent choisir une alliance. Pour la vôtre, utilisez /caravan sans en indiquer."
   player_needed: Saisissez le nom du joueur dans **player** pour choisir ou annuler.
   unknown_alliance: "⚠️ Aucune alliance avec le tag **{tag}** sur la carte."
   no_alliance: "⚠️ Impossible d'identifier votre alliance : assurez-vous d'avoir le rôle de votre alliance."
-  leaders_only: "⛔ Seuls les chefs de votre alliance (R4, R5 et rôles d'officiers) peuvent utiliser le Rotor de Caravane ici."
+  leaders_only: "⛔ Ici, seuls les dirigeants de votre alliance (R4, R5 et rôles d'officier) peuvent utiliser le Rotor de caravanes."
   not_in_rotor: "**{name}** n'est pas dans le rotor."
-  already_picked: "**{name}** a déjà été choisi cette semaine."
-  not_picked: "**{name}** n'est pas choisi cette semaine."
-  added: "➕ **{name}** n'était pas dans le rotor, il a donc été ajouté."
-  picked_done: "✅ **{name}** choisi."
-  unpicked_done: "↩️ **{name}** est à nouveau disponible."
-  failed: "⚠️ Le rotor n'a pas pu être lu ou sauvegardé pour le moment. Veuillez réessayer plus tard."
-  title: "🐪 [{tag}] Rotor de Caravane : {picked}/{total} choisis"
+  already_picked: "**{name}** est déjà dans la sélection de cette semaine."
+  not_picked: "**{name}** n'est pas dans la sélection de cette semaine."
+  added: "➕ **{name}** n'était pas dans le rotor : ajout effectué."
+  picked_done: "✅ Choix enregistré : **{name}**."
+  unpicked_done: "↩️ **{name}** est de nouveau disponible."
+  failed: "⚠️ Le rotor n'a pas pu être lu ou enregistré. Veuillez réessayer dans un instant."
+  title: "🐪 [{tag}] Rotor de caravanes : {picked}/{total} choisis"
   picked: 'Choisis cette semaine :'
-  available: 'Disponible :'
-  footer: Le Rotor de Caravane du tableau de bord affiche la même liste (et les suggestions de la feuille).
+  available: 'Disponibles :'
+  footer: Le Rotor de caravanes du tableau de bord montre la même liste (et les suggestions de la feuille).
 bot_nominate:
-  alliance_stewards_only: "⛔ Seuls les intendants peuvent choisir une alliance. Exécutez /nominate sans précision pour la vôtre."
-  unknown_alliance: "⚠️ Il n'y a aucune alliance avec le tag **{tag}** sur la carte."
-  list_title: "📋 Liste de nomination [{tag}]"
-  list_none: Aucune liste enregistrée pour **[{tag}]** pour cette période pour le moment. Exécutez /nominate pour obtenir le lien.
-  list_saved: Enregistré {when}.
-  list_reserves: "**Aucun coffre :** {names}"
-  list_unfilled: "⚠️ {n} coffre(s) ont encore besoin d'un nom."
+  alliance_stewards_only: "⛔ Seuls les Intendants peuvent choisir une alliance. Pour la vôtre, utilisez /nominate sans en indiquer."
+  unknown_alliance: "⚠️ Aucune alliance de la carte n'a le tag **{tag}**."
+  list_title: "📋 Liste des nominations de [{tag}]"
+  list_none: Aucune liste de **[{tag}]** n'est encore enregistrée pour cette période. Utilisez /nominate pour obtenir le lien.
+  list_saved: 'Enregistrée : {when}.'
+  list_reserves: "**Pas de coffre :** {names}"
+  list_unfilled: "⚠️ Coffres qui attendent encore un nom : {n}."
   test_title: "🧪 Lien de test — [{tag}]"
-  test_text: "{why} Voici un lien de test à la place : la page fonctionne normalement, mais rien n'est enregistré. Valide 24 heures."
-  test_why_closed: Les récompenses sont fermées pour le moment.
-  test_why_no_rank: Cette alliance n'a aucun rang dans le classement.
-  test_why_no_chests: Cette alliance n'a aucun coffre cette période.
-  server_only: "⚠️ Utilisez /nominate dans le serveur de votre alliance ou le serveur NAP."
-  owner_server: "⛔ Nommez depuis le serveur NAP ou le serveur de votre alliance."
-  dedicated_denied: "⛔ Seuls les rôles @R5 et les dirigeants ({roles}) peuvent nommer pour **[{tag}]**."
-  r5_only: "⛔ Seul le @R5 peut nommer."
-  no_tag_role: "⚠️ Aucun rôle d'alliance trouvé sur vous (ex: `@{example}`)."
-  closed: "🔒 Les récompenses sont fermées. La prochaine période s'ouvre {opens}."
-  period_busy: "⚠️ Occupation lors de l'ouverture de la nouvelle période de récompenses : réessayez dans quelques secondes."
-  no_rank: "⚠️ **[{tag}]** n'a aucun rang dans le classement."
-  no_chests: "⚠️ **[{tag}]** n'a aucun coffre cette période."
+  test_text: "{why} Voici plutôt un lien de test : la page fonctionne comme d'habitude, mais rien n'est enregistré. Valable 24 heures."
+  test_why_closed: Les récompenses sont fermées en ce moment.
+  test_why_no_rank: Cette alliance n'a pas de rang dans le classement.
+  test_why_no_chests: Cette alliance n'a pas de coffres pour cette période.
+  server_only: "⚠️ Utilisez /nominate sur le serveur de votre alliance ou sur le serveur NAP."
+  owner_server: "⛔ Les nominations se font depuis le serveur NAP ou celui de votre alliance."
+  dedicated_denied: "⛔ Seuls @R5 et les rôles de direction ({roles}) peuvent faire les nominations de **[{tag}]**."
+  r5_only: "⛔ Seul @R5 peut faire les nominations."
+  no_tag_role: "⚠️ Vous n'avez aucun rôle d'alliance (ex. `@{example}`)."
+  closed: "🔒 Les récompenses sont fermées. Prochaine ouverture : {opens}."
+  period_busy: "⚠️ La nouvelle période de récompenses est en train de s'ouvrir : réessayez dans quelques secondes."
+  no_rank: "⚠️ **[{tag}]** n'a pas de rang dans le classement."
+  no_chests: "⚠️ **[{tag}]** n'a pas de coffres pour cette période."
   chests: "🟨 {gold}  🟪 {purple}  🟦 {blue}"
   commendation: "👑 Commendation : {chests}"
-  battle_pending: "⚔️ Bataille : {chests} si victoire (résultat vers {time})"
-  battle_won: "⚔️ Bataille (victoire) : {chests}"
+  battle_pending: "⚔️ Bataille : {chests} en cas de victoire (résultat vers {time})"
+  battle_won: "⚔️ Bataille (gagnée) : {chests}"
   battle_lost: "⚔️ Bataille : perdue cette semaine"
   buyout: "🛡️ Rachat : +1 Volonté du Commandant (+1 Avant-garde d'Honneur en cas de victoire)"
-  funds_buyout: "⚖️ Financement d'un rachat : −1 Volonté du Commandant (−1 Avant-garde d'Honneur en cas de victoire)"
-  title: "🎁 [{tag}] · Récompenses {week}"
+  funds_buyout: "⚖️ Finance un rachat : −1 Volonté du Commandant (−1 Avant-garde d'Honneur en cas de victoire)"
+  title: "🎁 [{tag}] · Récompenses : {week}"
   summary: 'Rang #{rank} · ferme {relative}'
-  open_page: Ouvrir la page de nomination
+  open_page: Ouvrir la page des nominations
 bot_rewards:
-  reset_denied: "⛔ **Accès refusé :** Seuls les intendants du Royaume désignés peuvent effacer les nominations."
-  nothing_to_clear: "🔒 Aucune période de récompense n'est ouverte, il n'y a donc rien à effacer."
+  reset_denied: "⛔ **Accès refusé :** Seuls les Intendants du Royaume peuvent effacer les nominations."
+  nothing_to_clear: "🔒 Aucune période de récompenses n'est ouverte, il n'y a donc rien à effacer."
   cleared_title: "🔄 Nominations effacées — {week}"
   cleared_text: |-
-    Les listes de toutes les alliances pour cette semaine ont été effacées par **{name}**.
+    **{name}** a effacé les listes de toutes les alliances pour cette semaine.
 
-    • Les chefs peuvent envoyer de nouvelles listes avec `/nominate`.
-    • Les récompenses ferment {closes}.
-    • Rappelez au Roi d'appuyer sur **Reset Checklist** sur la console.
-  none_eligible: "⚠️ Aucune alliance n'est actuellement éligible selon le plan de récompenses actif."
+    • Les dirigeants peuvent envoyer de nouvelles listes avec `/nominate`.
+    • Fermeture des récompenses : {closes}.
+    • Rappelez au Roi de **réinitialiser la liste de contrôle** dans la console.
+  none_eligible: "⚠️ Avec le plan de récompenses actuel, aucune alliance n'a droit à des coffres."
   tag_buyout: " 🛡️ [Rachat]"
-  tag_funds: " ⚖️ [Rachat financé]"
-  awaiting: "⏳ **[{tag}]** (Rang #{rank}){buyout} — **En attente de liste** ({total} coffres)"
-  sent: "✅ **[{tag}]** (Rang #{rank}){buyout} — **{named}/{total}** nommés ({when})"
-  closed: "🔒 **Fermé.** Les prochaines récompenses ouvrent {opens}."
-  open: "🎁 **Récompenses {week}** · ouvertes jusqu'au {closes}"
-  battle_no_kw: "⚔️ Récompense Roi de la Bataille : pas de Guerre des Royaumes cette semaine."
-  battle_won: "⚔️ Récompense Roi de la Bataille : **victoire**, ouvert."
-  battle_lost: "⚔️ Récompense Roi de la Bataille : perdue, pas cette semaine."
-  battle_waiting: "⚔️ Récompense Roi de la Bataille : ⏳ **en attente du résultat de la bataille** (vers {time}). Le Roi distribue après cela."
-  open_console: Ouvrir la console du Roi
-  title: "📋 État des récompenses d'Alliance — {week}"
+  tag_funds: " ⚖️ [Finance un rachat]"
+  awaiting: "⏳ **[{tag}]** (Rang \\#{rank}){buyout} — **Liste attendue** ({total} coffres)"
+  sent: "✅ **[{tag}]** (Rang \\#{rank}){buyout} — **{named}/{total}** avec un nom ({when})"
+  closed: "🔒 **Fermées.** Prochaine ouverture des récompenses : {opens}."
+  open: "🎁 **Récompenses : {week}** · fermeture : {closes}"
+  battle_no_kw: "⚔️ Récompense du Roi de la Bataille : pas de Guerre des Royaumes cette semaine."
+  battle_won: "⚔️ Récompense du Roi de la Bataille : **gagnée**, ouverte."
+  battle_lost: "⚔️ Récompense du Roi de la Bataille : perdue, pas cette semaine."
+  battle_waiting: "⚔️ Récompense du Roi de la Bataille : ⏳ **en attente du résultat de la bataille** (vers {time}). Le Roi la distribue ensuite."
+  open_console: Ouvrir la Console du Roi
+  title: "📋 État des récompenses d'alliance — {week}"
   count_line: "**{sent} sur {total} alliances ont envoyé une liste**"
-  footer: Administration du Capitole Last Asylum
-  old_button: 'ℹ️ Ce bouton n''est plus utilisé : les récompenses ouvrent maintenant chaque vendredi à 20:00 GT d''elles-mêmes. Enregistrez le résultat de la Guerre des Royaumes avec `/rewards` (Gagnée ou Perdue) après la bataille de samedi.'
-  overrides_denied: "⛔ **Accès refusé :** Seuls les intendants du Royaume désignés peuvent réinitialiser les priorités du Capitole."
+  footer: Last Asylum · Administration du Capitole
+  old_button: 'ℹ️ Ce bouton ne sert plus : les récompenses s''ouvrent maintenant d''elles-mêmes chaque vendredi à 20:00 GT. Enregistrez le résultat de la Guerre des Royaumes avec `/rewards` (Gagnée ou Perdue) après la bataille de samedi.'
+  overrides_denied: "⛔ **Accès refusé :** Seuls les Intendants du Royaume peuvent réinitialiser les substitutions du Capitole."
   overrides_nothing: |-
-    ℹ️ Rien à réinitialiser : aucune priorité ou rachat, et la rotation suit déjà le calendrier standard.
+    ℹ️ Rien à réinitialiser : aucune substitution ni aucun rachat, et la rotation suit déjà le calendrier normal.
     {schedule}
-  overrides_title: "🧹 Réinitialisation des priorités du Capitole"
+  overrides_title: "🧹 Substitutions du Capitole réinitialisées"
   overrides_text: |-
-    Réinitialisé par **{name}**. La rotation est revenue au calendrier standard :
+    Réinitialisé par **{name}**. La rotation suit de nouveau le calendrier normal :
     {after}
 
     Avant : {before}
 
-    • Priorités effacées : {overrides}
-    • Rachats en temps de guerre annulés : {buyouts} (conservés dans l'historique)
+    • Substitutions effacées : {overrides}
+    • Rachats de guerre annulés : {buyouts} (conservés dans l'historique)
     • La liste de chaque alliance a été retriée pour les coffres corrigés.
 bot_ascension:
   stewards_only: "⛔ Seuls les Intendants du Royaume peuvent appliquer ou conserver l'ordre du Top 4."
   no_race: Les résultats de cette course ne sont plus enregistrés.
-  already: "{name} a déjà tranché cette course."
-  cannot_apply: 'Le Top 4 ne peut pas être appliqué : {reason}. Utilisez /rank.'
+  already: "{name} a déjà pris la décision pour cette course."
+  cannot_apply: 'Le Top 4 ne peut pas être appliqué : {reason}. Utilisez plutôt /rank.'
 bot_admin:
-  rank_none: Aucune alliance enregistrée dans l'état actuel.
+  rank_none: Aucune alliance n'est enregistrée pour le moment.
   rank_title: "🛡️ Classement NAP du serveur"
-  rank_open: Diplomatie ouverte et classement
-  rank_fetch_failed: "⚠️ Échec de la récupération du classement : {reason}"
-  rank_denied: "⛔ **Accès refusé :** Seuls les intendants du royaume désignés peuvent mettre à jour le classement des alliances."
-  rank_missing: "⚠️ Arguments requis manquants : tag et rank."
-  rank_set_title: "👑 Classement NAP mis à jour"
-  rank_set_text: 'L''alliance `[{tag}]` a été assignée au **Rang #{rank}** *(précédemment : {previous})*.'
-  rank_unranked: Non classé
+  rank_open: Ouvrir Diplomatie et classement
+  rank_fetch_failed: "⚠️ Impossible de charger le classement : {reason}"
+  rank_denied: "⛔ **Accès refusé :** Seuls les Intendants du Royaume peuvent mettre à jour le classement des alliances."
+  rank_missing: "⚠️ Il manque des informations : le tag et le rang."
+  rank_set_title: "👑 Rang NAP mis à jour"
+  rank_set_text: 'L''alliance `[{tag}]` a maintenant le **Rang \#{rank}** *(avant : {previous})*.'
+  rank_unranked: Sans rang
   rank_updated_by: Mis à jour par {name}
   rank_view: Voir le classement
-  rank_set_failed: "⚠️ Échec de la mise à jour du rang : {reason}"
-  rank_ambiguous: "[{tag}] peut correspondre à plus d'une alliance ({options}) : saisissez le tag exactement, avec ses majuscules."
+  rank_set_failed: "⚠️ Impossible de mettre à jour le rang : {reason}"
+  rank_ambiguous: "[{tag}] peut désigner plusieurs alliances ({options}) : saisissez le tag exact, avec ses majuscules."
   dev_done: |-
-    ✅ **Données de test mises à jour.** {count} fichier(s) copié(s) depuis les données réelles vers le Gist de test utilisé par dev.la-s78.app : {files}.
-    Les données réelles ont seulement été lues, et non modifiées.
-  dev_removed: 'Supprimé du Gist de test (absent des données réelles) : {files}.'
-  dev_scrubbed: 'Exclu : le journal des propositions. Effacé : les IDs de serveur Discord, de canal et de rôle de chaque alliance.'
-  dev_blobs: 'Également copié vers les propres fichiers du site de test : {stats} fichier(s) de statistiques, les {days} dernier(s) jour(s) d''instantanés et {pictures} image(s) d''alliance.'
-  dev_blobs_failed: "⚠️ {count} fichier(s) n'ont pas pu être copiés (voir les journaux) ; les autres l'ont été."
+    ✅ **Données de test mises à jour.** Fichiers copiés des vraies données vers le Gist de test de dev.la-s78.app : {count} ({files}).
+    Les vraies données ont seulement été lues, pas modifiées.
+  dev_removed: 'Supprimé du Gist de test (absent des vraies données) : {files}.'
+  dev_scrubbed: 'Non copié : le journal des propositions. Vidé : les ID de serveur, de canal et de rôle Discord de toutes les alliances.'
+  dev_blobs: 'Également copié dans les fichiers du site de test : fichiers de statistiques : {stats}, derniers jours de relevés : {days}, images d''alliance : {pictures}.'
+  dev_blobs_failed: "⚠️ Fichiers qui n'ont pas pu être copiés : {count} (voir les journaux). Les autres l'ont été."
   dev_blobs_skipped: "⚠️ Statistiques et images non copiées : {reason}"
   dev_failed: "⚠️ **Données de test non mises à jour :** {reason}"
-  dev_denied: "⛔ **Accès refusé :** Seuls les intendants peuvent mettre à jour les données de test."
-  test_proposal: "🧪 Ceci est une proposition de test provenant du site de test. Elle utilise des données de test, elle ne peut donc pas être approuvée ni modifier quoi que ce soit en direct."
+  dev_denied: "⛔ **Accès refusé :** Seuls les Intendants peuvent mettre à jour les données de test."
+  test_proposal: "🧪 Ceci est une proposition de test venant du site de test. Elle utilise des données de test : elle ne peut pas être approuvée et ne change rien sur le vrai site."
   approved_not_updated: "✅ Approuvé et enregistré, mais ce message n'a pas pu être mis à jour ({reason})."
 bot_register:
-  nap_only: "⚠️ Cette commande peut uniquement être exécutée sur le serveur NAP officiel."
-  sync_denied: "⛔ **Accès refusé :** Seuls les intendants du Royaume désignés peuvent synchroniser les commandes."
-  sync_title: "🔄 Commandes Slash d'Alliance synchronisées"
+  nap_only: "⚠️ Cette commande ne fonctionne que sur le serveur NAP officiel."
+  sync_denied: "⛔ **Accès refusé :** Seuls les Intendants du Royaume peuvent synchroniser les commandes sur tous les serveurs."
+  sync_title: "🔄 Commandes slash de toutes les alliances synchronisées"
   sync_done: |-
-    Dernier schéma de commande envoyé à :
+    Les commandes les plus récentes ont été envoyées à :
 
     {results}
-  sync_none: "⚠️ Aucun serveur d'alliance enregistré trouvé dans l'état."
-  sync_footer: Gestionnaire de déploiement du bot Last Asylum
+  sync_none: "⚠️ Aucun serveur d'alliance n'est enregistré."
+  sync_footer: Bot Last Asylum · Envoi des commandes
   sync_failed: "❌ Échec de la synchronisation : {reason}"
-  r5_only: "⛔ **Accès refusé :** Seuls les chefs d'alliance détenant le rôle **@R5** peuvent enregistrer des serveurs d'alliance."
-  no_tag_role: "⚠️ Impossible de détecter votre rôle de tag d'alliance. Assurez-vous de détenir votre rôle d'alliance (ex: `@{example}`) sur le serveur NAP."
-  title: "🤖 Configuration du serveur d'alliance — [{tag}]"
+  r5_only: "⛔ **Accès refusé :** Seuls les dirigeants ayant le rôle **@R5** peuvent enregistrer le serveur de leur alliance."
+  no_tag_role: "⚠️ Votre rôle d'alliance est introuvable. Il vous faut le rôle de votre alliance (ex. `@{example}`) sur le serveur NAP."
+  title: "🤖 Configuration du serveur de l'alliance — [{tag}]"
   text: |-
-    Cliquez ci-dessous pour autoriser le bot et lier le serveur Discord de votre alliance au site web.
+    Cliquez ci-dessous pour autoriser le bot et lier le serveur Discord de votre alliance au site.
 
     • Installe les commandes (`/calendar`, `/suggest`, `/nominate`, `/rewards`, `/map`, `/sb`, `/rules`).
-    • Permet de configurer les rôles délégués (ex : `@HR`).
-  open_portal: Ouvrir le portail d'enregistrement
-  busy: "⚠️ Service occupé : {reason}. Veuillez réessayer dans quelques instants."
+    • Permet de choisir des rôles délégués (ex. `@HR`).
+  open_portal: Ouvrir la page d'enregistrement
+  busy: "⚠️ Service saturé : {reason}. Veuillez réessayer dans quelques instants."
 bot_commands:
   translate: Traduire
   calendar: Voir le Capitole et les événements d'aujourd'hui
-  calendar_view: 'Quoi montrer (laisser vide : la carte du Capitole)'
-  calendar_view_capitol: "👑 Capitole : détenteur, réinitialisation quotidienne et ce qui suit"
+  calendar_view: 'Quoi afficher (vide : la carte du Capitole)'
+  calendar_view_capitol: "👑 Capitole : qui le tient, réinitialisation quotidienne et la suite"
   calendar_view_alliance: "🛡️ Alliance : les événements de votre alliance aujourd'hui"
-  calendar_view_kingdom: "🏰 Royaume : les événements du serveur aujourd'hui"
+  calendar_view_kingdom: "🏰 Royaume : les événements de tout le serveur aujourd'hui"
   calendar_view_garrison: "⚔️ Garnison : l'ordre et les horaires de l'événement du Capitole"
-  calendar_share: 'Qui voit la réponse (laisser vide : seulement vous)'
-  calendar_share_private: "🔒 Seulement moi"
+  calendar_share: 'Qui voit la réponse (vide : vous seul)'
+  calendar_share_private: "🔒 Moi uniquement"
   calendar_share_public: "📢 Tout le monde dans ce canal"
-  nominate: Demander un lien de portail pour soumettre les nominations hebdomadaires pour les coffres
-  nominate_authenticated: Demander un lien de portail authentifié pour soumettre les nominations hebdomadaires pour les coffres
-  nominate_show: Laisser vide pour le lien de nomination
-  nominate_show_link: "🔗 Obtenir le lien de nomination"
-  nominate_show_list: "📋 Voir notre liste actuelle"
-  nominate_alliance: 'Intendants : agir pour une autre alliance (un lien de test quand les récompenses sont fermées)'
-  caravan: 'Le rotor de caravane de votre alliance : le voir, ou choisir un joueur (leaders)'
-  caravan_action: Laisser vide pour voir le rotor
-  caravan_show: "👀 Voir le rotor"
+  nominate: Obtenir le lien pour envoyer les nominations hebdomadaires de coffres
+  nominate_authenticated: Obtenir votre lien personnel pour envoyer les nominations hebdomadaires de coffres
+  nominate_show: Laissez vide pour obtenir le lien des nominations
+  nominate_show_link: "🔗 Obtenir le lien des nominations"
+  nominate_show_list: "📋 Afficher notre liste actuelle"
+  nominate_alliance: 'Intendants : pour une autre alliance (un lien de test si les récompenses sont fermées)'
+  caravan: 'Le Rotor de caravanes de votre alliance : le voir ou choisir un joueur (dirigeants)'
+  caravan_action: Laissez vide pour voir le rotor
+  caravan_show: "👀 Afficher le rotor"
   caravan_pick: "✅ Choisir un joueur"
   caravan_unpick: "↩️ Annuler un choix"
   caravan_player: Le nom du joueur dans le jeu (pour choisir ou annuler)
-  caravan_alliance: 'Intendants : tag d''une autre alliance'
-  rewards: 'Récompenses de cette semaine : statut, et résultat de la Guerre des Royaumes (intendants)'
-  rewards_action: Laisser vide pour voir le statut des récompenses de cette semaine
-  rewards_won: 'Enregistrer Guerre des Royaumes : Gagné (intendant)'
-  rewards_lost: 'Enregistrer Guerre des Royaumes : Perdu (intendant)'
-  rewards_reset: Effacer les nominations de cette semaine (intendant)
-  rewards_reset_overrides: Réinitialiser les priorités et rachats du Capitole (intendant)
-  rank: Voir ou gérer les classements NAP de l'alliance
-  rank_set: Mettre à jour le rang NAP d'une alliance (admin seulement)
-  rank_tag: 'Tag de l''alliance (ex: ABC)'
-  rank_position: 'Nouvelle position de rang (ex: 1 à 10)'
-  rank_list: Afficher les classements et positions NAP actuels
+  caravan_alliance: 'Intendants : le tag d''une autre alliance'
+  rewards: 'Récompenses de la semaine : état et résultat de la Guerre des Royaumes (Intendants)'
+  rewards_action: Laissez vide pour voir l'état des récompenses de cette semaine
+  rewards_won: 'Enregistrer la Guerre des Royaumes : Gagnée (Intendant)'
+  rewards_lost: 'Enregistrer la Guerre des Royaumes : Perdue (Intendant)'
+  rewards_reset: Effacer les nominations de cette semaine (Intendant)
+  rewards_reset_overrides: Réinitialiser les substitutions et rachats du Capitole (Intendant)
+  rank: Voir ou gérer le classement NAP des alliances
+  rank_set: Mettre à jour le rang NAP d'une alliance (Intendants uniquement)
+  rank_tag: Tag de l'alliance (ex. ABC)
+  rank_position: Nouveau rang (ex. de 1 à 10)
+  rank_list: Afficher le classement NAP actuel
   sb: Afficher le calendrier de la Bataille de Survie
-  sb_long: Afficher le calendrier de la course aux armements de la Bataille de Survie et les événements actifs
+  sb_long: Afficher le calendrier de la Bataille de Survie et les événements en cours
   sb_day: Jour du cycle (1-7)
-  rules: Afficher les règles NAP du serveur et du Royaume
-  rules_rule: Numéro de règle spécifique à voir
-  map: Voir la carte du territoire en direct
-  map_long: Voir la carte du territoire de Last Asylum en direct
-  menu: Ouvrir le portail LA-S78 ici dans Discord
-  lantern: 'Keep the Lantern Lit : attisez la balise de WLO et collectez des autocollants'
-  lantern_action_post: Laisser vide pour publier le jeu dans ce canal
+  rules: Afficher les règles du NAP pour le serveur et le Royaume
+  rules_rule: Numéro de la règle à afficher
+  map: Voir la carte actuelle des territoires
+  map_long: Voir la carte actuelle des territoires de Last Asylum
+  menu: Ouvrir le portail LA-S78 ici, dans Discord
+  lantern: 'Gardez la lanterne allumée : alimentez la balise de WLO et collectionnez des autocollants'
+  lantern_action_post: Laissez vide pour publier le jeu dans ce canal
   lantern_album: "📖 Mon album"
   lantern_profile: "👤 Mon profil"
   lantern_shop: "🛒 La boutique"
-  lantern_theme: "🎨 Changer le thème (intendants)"
-  lantern_wipe_beacon: "🧹 Réinitialiser la balise : retour au niveau 1 (intendants)"
-  lantern_wipe_xp: "🧹 Réinitialiser les niveaux et l'XP de tout le monde (intendants)"
-  lantern_wipe_stickers: "🧹 Réinitialiser les autocollants de tout le monde (intendants)"
-  lantern_wipe: "🧹 Réinitialiser le jeu et recommencer (intendants)"
-  lantern_sparks: "✨ Lancer une session d'étincelles maintenant (intendants)"
-  lantern_event_gale: "🌬️ Lancer un coup de vent maintenant (intendants)"
-  lantern_event_thief: "🦝 Envoyer un voleur d'huile maintenant (intendants)"
-  lantern_event_caravan: "🐪 Apporter une caravane de ravitaillement maintenant (intendants)"
-  lantern_event_damp: "🌧️ Rendre le bois humide maintenant (intendants)"
-  lantern_event_torches: "🏮 Lanternes de signalisation maintenant : un essai, aucune récompense (intendants)"
-  lantern_event_chest: "🔐 Coffre scellé maintenant : un essai, aucune récompense (intendants)"
-  lantern_event_end: "⏹️ Terminer l'événement en cours maintenant (intendants)"
-  stickers: Regarder un album d'autocollants de Keep the Lantern Lit
-  stickers_user: Album de qui (le vôtre si laissé vide)
-  stickers_hidden: Seulement vous le voyez (activé sauf si vous le désactivez)
-  fire_stats: Classements de Keep the Lantern Lit
-  fire_stats_hidden: Seulement vous le voyez (désactivé sauf si vous l'activez)
-  devupdate: Copier les données en direct vers les données du site de test (intendants seulement ; seulement vous voyez la réponse)
-  registerbot: Enregistrer le serveur de l'alliance ou synchroniser les commandes slash
-  registerbot_action: Action à effectuer (laisser vide pour obtenir le lien du portail d'enregistrement)
-  registerbot_sync: Synchroniser tous les serveurs enregistrés (admin seulement)
-  suggest: Soumettre une proposition de règle, signaler un problème d'alliance, ou vérifier le statut de votre ticket
-  suggest_type: Sélectionner la catégorie du ticket ou vérifier vos soumissions actives
-  suggest_nap: "👑 Proposition Royaume / NAP (Règle à l'échelle du serveur ou idée d'événement)"
-  suggest_alliance: "🛡️ Problème d'alliance interne (géré en privé par vos R4/R5)"
-  suggest_status: "📋 Voir le statut de mon ticket (historique actif et récent)"
+  lantern_theme: "🎨 Changer le thème (Intendants)"
+  lantern_wipe_beacon: "🧹 Réinitialiser la balise : retour au niveau 1 (Intendants)"
+  lantern_wipe_xp: "🧹 Effacer les niveaux et l'XP de tout le monde (Intendants)"
+  lantern_wipe_stickers: "🧹 Effacer les autocollants de tout le monde (Intendants)"
+  lantern_wipe: "🧹 Effacer le jeu et recommencer (Intendants)"
+  lantern_sparks: "✨ Lancer un round d'étincelles maintenant (Intendants)"
+  lantern_event_gale: "🌬️ Lancer une tempête maintenant (Intendants)"
+  lantern_event_thief: "🦝 Envoyer un voleur d'huile maintenant (Intendants)"
+  lantern_event_caravan: "🐪 Faire venir une caravane de ravitaillement maintenant (Intendants)"
+  lantern_event_damp: "🌧️ Rendre le bois humide maintenant (Intendants)"
+  lantern_event_star: "🌠 Envoyer une étoile filante maintenant (Intendants)"
+  lantern_event_torches: "🏮 Lanternes de signalisation maintenant : un essai, sans récompenses (Intendants)"
+  lantern_event_chest: "🔐 Coffre scellé maintenant : un essai, sans récompenses (Intendants)"
+  lantern_event_end: "⏹️ Terminer maintenant l'événement en cours (Intendants)"
+  stickers: Voir un album d'autocollants de « Gardez la lanterne allumée »
+  stickers_user: 'L''album de qui (vide : le vôtre)'
+  stickers_hidden: Vous seul le voyez (activé, sauf si vous le désactivez)
+  fire_stats: Les classements de « Gardez la lanterne allumée »
+  fire_stats_hidden: Vous seul les voyez (désactivé, sauf si vous l'activez)
+  devupdate: Copier les vraies données vers le site de test (Intendants ; vous seul voyez la réponse)
+  registerbot: Enregistrer le serveur de votre alliance ou synchroniser les commandes slash
+  registerbot_action: 'Que faire (vide : le lien vers la page d''enregistrement)'
+  registerbot_sync: Synchroniser tous les serveurs enregistrés (Intendants uniquement)
+  suggest: Proposer une règle, signaler un problème d'alliance ou voir l'état de vos tickets
+  suggest_type: Choisissez le type de ticket ou voyez vos tickets en cours
+  suggest_nap: "👑 Proposition pour le Royaume / NAP (règle ou idée d'événement pour tout le serveur)"
+  suggest_alliance: "🛡️ Problème interne à l'alliance (traité en privé par vos R4/R5)"
+  suggest_status: "📋 Voir l'état de mes tickets (en cours et récents)"

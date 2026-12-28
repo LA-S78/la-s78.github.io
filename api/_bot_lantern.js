@@ -31,7 +31,7 @@ import { sendForm, sendMessage } from './_discord_send.js';
 import { getWaitUntil } from './_after_response.js';
 import { inLocale, language, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
-import { RANGES, STATS, leaderboard } from './_lantern_stats.js';
+import { RANGES, STATS, lastWeek, leaderboard, periods } from './_lantern_stats.js';
 import { track } from './_lantern_engage.js';
 import {
   TITLE_IDS,
@@ -59,6 +59,7 @@ import {
   settleEvents,
   shield,
   skipCaravan,
+  wish,
   torch,
   chest,
   chestLeft,
@@ -71,6 +72,7 @@ import {
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
 import { eventPicture, signalArt } from './_lantern_eventpic.js';
+import { storedFlame, storedShape } from './_lantern_store.js';
 import { announceBurn, announceMerge, plain } from './_lantern_announce.js';
 import {
   claimNotice,
@@ -137,6 +139,7 @@ import {
   saveAvatar,
   readPost,
   firstRecap,
+  forgetRecap,
   readShown,
   readForCheck,
   readTheme,
@@ -282,11 +285,11 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
       // During an event, with it drawn in (api/_lantern_eventpic.js): the gale's wind, the thief
       // (an event's picture only once it's been made: artReady)
       image: {
-        url: `${site}${
+        url:
           eventArt(ev) && madePics.has(eventPicture(theme, state, b.last?.flame, eventArt(ev)))
-            ? eventPicture(theme, state, b.last?.flame, eventArt(ev))
-            : `${postPicture(theme, state, b.last?.flame)}?v=${PICTURE_V}`
-        }`,
+            ? `${site}${eventPicture(theme, state, b.last?.flame, eventArt(ev))}`
+            : storedShape(theme, state, b.last?.shape) ||
+              fireUrl(site, postPicture(theme, state, b.last?.flame)),
       },
     },
     {
@@ -342,6 +345,11 @@ function buttons(b, now = Date.now()) {
 // until then the plain fire's, while the picture is asked for behind the answer and the
 // message redrawn with it.
 const madePics = new Set();
+/**
+ * The plain fire's address: a coloured one in the picture store, whose folder changes with the
+ * pictures; the site's with PICTURE_V, as Discord keeps a picture by its address.
+ */
+const fireUrl = (site, path) => storedFlame(path) || `${site}${path}?v=${PICTURE_V}`;
 const askedPics = new Map(); // path → when it was last asked for
 const ASK_AGAIN_MS = 60 * 1000;
 /** Before the game's message is built: its event picture known to be made, or asked for. */
@@ -379,6 +387,7 @@ function eventArt(ev) {
   if (!ev) return null;
   if (ev.kind === 'gale') return ev.on ? 'gale' : null;
   if (ev.kind === 'damp') return ev.on ? 'damp' : null;
+  if (ev.kind === 'star') return ev.on ? 'star' : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
@@ -443,6 +452,12 @@ function eventText(ev) {
     return ev.result === 'solved'
       ? say('bot_lantern.damp_dried', { names: ev.names.map(plain).join(', ') })
       : say('bot_lantern.damp_passed');
+  }
+  if (ev.kind === 'star') {
+    if (ev.on) return say('bot_lantern.star_on', { have: ev.have, when: ts(ev.until) });
+    return ev.have
+      ? say('bot_lantern.star_faded', { have: ev.have })
+      : say('bot_lantern.star_missed');
   }
   if (ev.kind === 'chest') {
     if (ev.on) {
@@ -609,6 +624,20 @@ function eventRow(ev) {
           custom_id: 'lantern:kindling',
           emoji: { name: '🔥' },
           label: say('bot_lantern.kindling_btn', { cost: KINDLING_COST }),
+        },
+      ],
+    };
+  }
+  if (ev.kind === 'star') {
+    return {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 1,
+          custom_id: 'lantern:wish',
+          emoji: { name: '🌠' },
+          label: say('bot_lantern.star_btn'),
         },
       ],
     };
@@ -882,6 +911,85 @@ export async function roundOver(site, env = process.env) {
   }
 }
 
+/** Monday's recap is posted from this hour (UTC), by the first 5-minute check after it. */
+const WEEK_HOUR = 8;
+const WEEK_ICONS = { stickers: '🎴', shiny: '✨', stokes: '🔥', stolen: '🫳' };
+const commas = (n) => n.toLocaleString('en');
+let weekTold = ''; // the week this server last asked about, so the store isn't asked again
+
+/** "21–27 December", or "28 December – 3 January". */
+const weekDates = ({ from, to }) => {
+  const told = (day, options) =>
+    new Date(`${day}T00:00:00Z`).toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' });
+  const full = { day: 'numeric', month: 'long' };
+  return from.slice(0, 7) === to.slice(0, 7)
+    ? `${told(from, { day: 'numeric' })}–${told(to, full)}`
+    : `${told(from, full)} – ${told(to, full)}`;
+};
+
+/** Monday's recap card, in English as every shared post: last week's top places. */
+const weekCard = (week) =>
+  inLocale('en', () => ({
+    title: say('bot_lantern.week_title'),
+    color: GOLD,
+    description: [
+      `-# ${weekDates(week)}`,
+      ...STATS.filter((stat) => week.boards[stat].rows.length).flatMap((stat) => [
+        '',
+        `${WEEK_ICONS[stat]} **${say(`bot_lantern.stat_${stat}`)}**`,
+        ...week.boards[stat].rows.map(
+          (r) => `${MEDALS[r.place - 1]} ${plain(r.name)} · **${commas(r.n)}**`,
+        ),
+        week.boards[stat].more
+          ? `-# ${say('bot_lantern.week_more', { n: week.boards[stat].more })}`
+          : null,
+      ]),
+      '',
+      say('bot_lantern.week_total', {
+        stokes: `**${commas(week.totals.stokes)}**`,
+        stickers: `**${commas(week.totals.stickers)}**`,
+      }),
+      `-# ${say('bot_lantern.week_new')}`,
+    ]
+      .filter((line) => line != null)
+      .join('\n'),
+  }));
+
+/**
+ * Monday's recap (owner, 2026-12-27): last week's best on the leaderboards, as a lasting card in
+ * the game's channel, pinging nobody. Once a week, from Monday 08:00 UTC; nothing after a week
+ * nobody played. Refused by Discord, it's tried again at the next check. Errors are logged.
+ */
+async function postWeek(channel, now, env = process.env) {
+  const at = new Date(now);
+  if (at.getUTCDay() !== 1 || at.getUTCHours() < WEEK_HOUR) return;
+  const tag = `week:${periods(now).week}`;
+  const mine = lanternPrefix(env) + tag;
+  if (weekTold === mine) return;
+  try {
+    if (await firstRecap(tag, { env })) {
+      const week = await lastWeek(lanternPrefix(env), { now, env }).catch(async (err) => {
+        await forgetRecap(tag, { env });
+        throw err;
+      });
+      if (week) {
+        const r = await sendMessage(channel, {
+          embeds: [weekCard(week)],
+          allowed_mentions: { parse: [] },
+        });
+        if (!r.ok) {
+          console.error('Lantern: the week’s recap was not posted:', r.status);
+          await forgetRecap(tag, { env });
+          return;
+        }
+      }
+    }
+    weekTold = mine;
+  } catch (err) {
+    console.error('Lantern: the week’s recap was not posted:', err.message);
+  }
+}
+
 /**
  * What the message shows, to compare: its readiness, theme, whether a sticker waits and the
  * event, running or over ("busy:christmas:drop:caravan-over").
@@ -936,7 +1044,10 @@ export async function checkLanternPost({
     readShown({ env }),
     readTheme({ env, now: at }),
   ]);
-  if (!dryRun) await lowAlert(beacon, env, at);
+  if (!dryRun) {
+    await lowAlert(beacon, env, at);
+    await postWeek(post.channel, at, env);
+  }
   const now = shownAs(beacon, at, theme.id);
   const dropped = {
     ...(fell?.drop ? { dropped: fell.drop.sticker } : {}),
@@ -955,6 +1066,9 @@ export async function checkLanternPost({
     await reveal();
     return { shown, ...dropped };
   }
+  // (The one it replaced at a cold fire never ran out: its ending told first)
+  if (!dryRun && fell?.over)
+    await postRecaps(post.channel, { ...beacon, event: { ...fell.over, until: at } }, at, env);
   // A new event: the message moves down to be the newest, so it's noticed
   const bump = !dryRun && fell?.event ? bumpPost(site, env) : null;
   const edit = !dryRun && !fell?.event ? refreshPost(site, env) : null;
@@ -1193,7 +1307,12 @@ async function redrawStale(site, pressedId, env = process.env) {
 }
 
 async function doStoke(ctx, { uid, name, site }) {
-  const out = await stoke({ uid, name, avatar: avatarUrl(ctx.interaction) });
+  const out = await stoke({
+    uid,
+    name,
+    avatar: avatarUrl(ctx.interaction),
+    steward: isSteward(uid),
+  });
   if (out.wait) {
     // The message they pressed still shows the fire ready (its 🔥 blue) though it's been
     // stoked: it's out of date (an edit Discord didn't take, or one still on its way), so it's
@@ -1251,7 +1370,17 @@ async function doStoke(ctx, { uid, name, site }) {
  * caravan away): a private
  * answer (api/_lantern_notice.js), and the message redrawn when it counted.
  */
-const HELP = { shield, search, dry, kindling, chip: chipIn, skip: skipCaravan, torch, chest };
+const HELP = {
+  shield,
+  search,
+  dry,
+  kindling,
+  chip: chipIn,
+  skip: skipCaravan,
+  torch,
+  chest,
+  wish,
+};
 const HELPED = [
   'shielded',
   'calmed',
@@ -1264,6 +1393,7 @@ const HELPED = [
   'lit',
   'wrong',
   'opened',
+  'wished',
 ];
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];
@@ -1867,7 +1997,7 @@ const multText = (mult) => String(mult);
 
 /** "⚡ XP ×1.5 from your booster, until …" */
 const boostLine = (boost) =>
-  say('bot_lantern.boost_applied', { mult: multText(boost.mult), when: ts(boost.until) });
+  say('bot_lantern.boost_applied', { mult: multText(boost.mult), when: ts(boost.until, 'f') });
 
 const shopButton = () => ({
   type: 2,
@@ -1924,7 +2054,7 @@ async function shopView(uid, { note = '' } = {}) {
       '',
       say('bot_lantern.shop_boost_on', {
         mult: multText(shop.boost.mult),
-        when: ts(shop.boost.until),
+        when: ts(shop.boost.until, 'f'),
       }),
     );
   }
@@ -2477,7 +2607,10 @@ async function doBuy(ctx, { uid }) {
     return updateShop(
       ctx,
       uid,
-      say('bot_lantern.shop_active', { mult: multText(out.boost.mult), when: ts(out.boost.until) }),
+      say('bot_lantern.shop_active', {
+        mult: multText(out.boost.mult),
+        when: ts(out.boost.until, 'f'),
+      }),
     );
   }
   const b = BOOSTERS.find((x) => x.id === id);
@@ -2495,7 +2628,7 @@ async function doBuy(ctx, { uid }) {
       emoji: b.emoji,
       name: boosterName(id),
       mult: multText(b.mult),
-      when: ts(out.until),
+      when: ts(out.until, 'f'),
       coins: out.coins,
     }),
   );
@@ -3564,7 +3697,7 @@ export async function handleStickersCommand(ctx) {
 const MEDALS = ['🥇', '🥈', '🥉'];
 
 /** A leaderboard row's title: the one they chose, or their level's. */
-const boardTitle = (r) => {
+export const boardTitle = (r) => {
   const level = titleList({ level: playerLevel(r.xp).level });
   const chosen = renamedTitle(r.title);
   const id = TITLE_IDS.has(chosen) ? chosen : level.worn;

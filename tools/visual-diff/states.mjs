@@ -50,6 +50,8 @@ const cycle = (change) => (fixture, data) => {
 
 /** Fills in the Capitol Defense console so its preview box appears. */
 const defensePreview = (week) => async (page) => {
+  // The form is folded until its title is tapped.
+  await page.evaluate(() => (document.querySelector('.ops-override-box').open = true));
   await page.selectOption('#ops-input-target-week', String(week));
   await page.fill('#ops-input-threat', 'Server 112');
   // Leave the box, so the blinking text cursor isn't in the screenshot.

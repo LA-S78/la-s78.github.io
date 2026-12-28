@@ -19,15 +19,21 @@
 // ONE store command: its day's running totals, under its own field of the day's hash
 // (`use:<day>`, field `<site>:<server>`). A server that stops loses what it counted since its
 // last save, so the figures read a little low. Live and the test site share the store (and
-// Vercel's project), so both are counted, side by side. A Steward can type in the real
-// figures (`use:cal`) to line the card up with Upstash's and Vercel's own pages.
+// Vercel's project), so both are counted, side by side. A Steward can type in Upstash's real
+// figure (`use:cal`) to line the card up with its own page. Vercel's and the others' costs
+// come from a daily job instead (api/_costs.js; owner, 2026-12-27).
 
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { randomBytes } from 'node:crypto';
 import { getWaitUntil } from './_after_response.js';
+import { COSTS_KEY, VERCEL_PLAN, readCosts } from './_costs.js';
 
-/** The free plans' monthly limits. */
-export const LIMITS = { commands: 500000, cpuMs: 4 * 3600 * 1000, calls: 1000000 };
+/** The free plan's monthly limit (Upstash; the site moved to Vercel Pro on 2026-12-27). */
+export const LIMITS = { commands: 500000 };
+/** Upstash's pay-as-you-go price in US dollars, from the first command (looked up 2026-12-27). */
+export const UPSTASH_PRICE = { per100k: 0.2 };
+/** The month's spending to aim for on pay as you go, until a Steward sets another (dollars). */
+const UPSTASH_TARGET = 5;
 /** The parts of the site, in the card's order. */
 export const PARTS = [
   'lantern-discord',
@@ -250,22 +256,27 @@ function sumDay(raw) {
 
 /**
  * The card's figures: { days: [{ day, commands, cpuMs, calls, parts, sites }] (newest first,
- * the longer of the two cycles and the last 7 days), cal, cycles: { upstash, vercel }, limits }.
+ * Upstash's month and the last 7 days), cal, cycles: { upstash }, limits, prices,
+ * targets, costs, plan }.
+ * `cal.upstashPlan` is 'payg' once a Steward has said so; anything else is the free plan.
  */
 export async function usageReport({ env = process.env, now = Date.now() } = {}) {
   const { store } = await import('./_map_session.js');
-  const [calRaw] = await store([['GET', CAL_KEY]], { env });
+  const [calRaw, costsRaw] = await store(
+    [
+      ['GET', CAL_KEY],
+      ['GET', COSTS_KEY],
+    ],
+    { env },
+  );
   let cal = {};
   try {
     cal = JSON.parse(calRaw || '{}') || {};
   } catch {
     cal = {};
   }
-  const cycles = {
-    upstash: cycleDays(cal.upstashDay, now),
-    vercel: cycleDays(cal.vercelDay, now),
-  };
-  const want = new Set([...cycles.upstash.days, ...cycles.vercel.days]);
+  const cycles = { upstash: cycleDays(cal.upstashDay, now) };
+  const want = new Set(cycles.upstash.days);
   for (let i = 0; i < 7; i++) want.add(dayOf(now - i * DAY_MS));
   const days = [...want].sort().reverse();
   const raw = await store(
@@ -278,23 +289,18 @@ export async function usageReport({ env = process.env, now = Date.now() } = {}) 
     cal,
     cycles,
     limits: LIMITS,
+    prices: { upstash: UPSTASH_PRICE },
+    targets: { upstash: num(cal.upstashTarget) || UPSTASH_TARGET },
+    costs: readCosts(costsRaw),
+    plan: VERCEL_PLAN,
   };
 }
 
-/** The month so far, as counted (for lining up): { commands, cpuMs, calls }. */
-const cycleTotals = (report, which) => {
-  const days = new Set(report.cycles[which].days);
-  const out = { commands: 0, cpuMs: 0, calls: 0 };
-  for (const d of report.days)
-    if (days.has(d.day)) for (const k of Object.keys(out)) out[k] += num(d[k]);
-  return out;
-};
-
 /**
- * Lines the card up with the real figures a Steward typed in (any of them; blank ones keep
- * the last): Upstash's commands, Vercel's CPU minutes and function calls, and the day each
- * cycle starts. Kept with what the site had counted by then, so the card can add on from
- * there and say how far apart they were.
+ * Lines the card up with Upstash's real figure, typed in by a Steward (blank ones keep the
+ * last): the month's commands, the day its month starts, which plan it's on and the
+ * month's target spending (these two only change what the card shows). Kept with what the site had
+ * counted by then, so the card can add on from there and say how far apart they were.
  */
 export async function calibrate(body, { env = process.env, now = Date.now() } = {}) {
   const { store } = await import('./_map_session.js');
@@ -306,24 +312,21 @@ export async function calibrate(body, { env = process.env, now = Date.now() } = 
     if (!Number.isFinite(n) || n < 0 || n > max) throw new Error('bad number');
     return n;
   };
-  for (const [k, max] of [
-    ['upstashDay', 28],
-    ['vercelDay', 28],
-  ])
-    if (given(body?.[k])) cal[k] = Math.max(1, Math.round(whole(body[k], max)));
-  const counted = {
-    upstash: cycleTotals(
-      { ...report, cycles: { upstash: cycleDays(cal.upstashDay, now) } },
-      'upstash',
-    ),
-    vercel: cycleTotals({ ...report, cycles: { vercel: cycleDays(cal.vercelDay, now) } }, 'vercel'),
-  };
-  if (given(body?.commands))
-    cal.commands = { real: whole(body.commands, 1e9), counted: counted.upstash.commands, at: now };
-  if (given(body?.cpuMin))
-    cal.cpu = { real: whole(body.cpuMin, 1e6) * 60000, counted: counted.vercel.cpuMs, at: now };
-  if (given(body?.calls))
-    cal.calls = { real: whole(body.calls, 1e9), counted: counted.vercel.calls, at: now };
+  if (given(body?.upstashPlan)) {
+    if (!['free', 'payg'].includes(body.upstashPlan)) throw new Error('bad number');
+    cal.upstashPlan = body.upstashPlan;
+  }
+  if (given(body?.upstashTarget)) {
+    const target = Math.round(whole(body.upstashTarget, 10000) * 100) / 100;
+    if (!target) throw new Error('bad number');
+    cal.upstashTarget = target;
+  }
+  if (given(body?.upstashDay)) cal.upstashDay = Math.max(1, Math.round(whole(body.upstashDay, 28)));
+  if (given(body?.commands)) {
+    const days = new Set(cycleDays(cal.upstashDay, now).days);
+    const counted = report.days.reduce((n, d) => n + (days.has(d.day) ? num(d.commands) : 0), 0);
+    cal.commands = { real: whole(body.commands, 1e9), counted, at: now };
+  }
   await store([['SET', CAL_KEY, JSON.stringify(cal)]], { env });
   return usageReport({ env, now });
 }

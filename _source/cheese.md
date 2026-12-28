@@ -103,17 +103,17 @@ parent_guide: "cheese"
 lang: "de"
 order: 1 
 ---
-Die Käsefalle ist ein Event, das jeden zweiten Tag gemeinsam mit deinen Allianzmitgliedern absolviert wird. Es stehen zwei mögliche Fallen zur Auswahl, aber du kannst jeden Tag nur an einer teilnehmen.
+Die Käsefalle ist ein Event, das du jeden zweiten Tag mit deinen Allianzmitgliedern spielst. Es gibt zwei Fallen zur Auswahl, du kannst aber pro Tag nur an einer teilnehmen.
 
 === pane--de--events--cheese--02--cheese ===
 ---
-title: "Käse erhalten"
+title: "Käse sammeln"
 nav_id: "cheese"
 parent_guide: "cheese"
 lang: "de"
 order: 2 
 ---
-Durch das Erledigen deiner täglichen Aufgaben verdienst du Käse, mit dem du die Fallen verstärken kannst, indem du ihn direkt an die Falle spendest, was den von Spielern am Boss verursachten Schaden erhöht.
+Für deine täglichen Aufgaben bekommst du Käse. Spende ihn direkt an die Falle, um sie zu verstärken: So fügen die Spieler dem Boss mehr Schaden zu.
 
 === pane--de--events--cheese--03--strategy ===
 ---
@@ -123,9 +123,9 @@ parent_guide: "cheese"
 lang: "de"
 order: 3
 ---
-Jede Falle hat 5 Punktephasen für die Allianz als Ganzes sowie ein persönliches Punkteranglistensystem. Um schnell die maximalen persönlichen und Allianz-Belohnungen zu erreichen, starte einen Sammelruf mit einem Trupp, während du mit deinen anderen Trupps den Sammelrufen von Allianzmitgliedern beitrittst.
+Jede Falle hat 5 Punktestufen für die ganze Allianz sowie eine Rangliste für persönliche Punkte. Um die maximalen persönlichen und Allianz-Belohnungen schnell zu erreichen, starte mit einem Trupp eine Rally und tritt mit deinen anderen Trupps den Rallys deiner Allianzmitglieder bei.
 
-Wenn das Event beginnt, hat jeder Spieler die Möglichkeit, entweder einen eigenen Sammelruf zu starten oder dem eines anderen Spielers beizutreten. Jeder Sammelruf eines betitelten Führungsmitglieds erhält einen zusätzlichen Schadensboost von 5% für jedes Mitglied, das beitritt.
+Wenn das Event beginnt, kann jeder Spieler eine eigene Rally starten oder der eines anderen beitreten. Die Rallys von Führungsmitgliedern mit Titel erhalten für jedes Mitglied, das beitritt, zusätzlich 5 % Schaden.
 
 === pane--de--events--cheese--04--rewards ===
 ---
@@ -196,7 +196,7 @@ order: 3
 ---
 Cada trampa tiene 5 fases de puntos para la alianza en general, así como un sistema de clasificación de puntos personales. Para alcanzar las máximas recompensas personales y de la alianza rápidamente, convoca un rally con un escuadrón mientras te unes a los rallies de los miembros de la alianza con tus otros escuadrones.
 
-Cuando comienza el evento, cada jugador tiene la opción de iniciar su propio rally o unirse al de otro jugador. El rally de cualquier miembro con título de los líderes tendrá un aumento de daño adicional del 5% por cada miembro que se una.
+Cuando comienza el evento, cada jugador puede iniciar su propio rally o unirse al de otro. Los rallies de los miembros de la dirección con título tienen un 5 % de daño adicional por cada miembro que se una.
 
 === pane--es--events--cheese--04--rewards ===
 ---
@@ -245,7 +245,7 @@ parent_guide: "cheese"
 lang: "fr"
 order: 1 
 ---
-Le Piège à Fromage est un événement à réaliser tous les deux jours avec les membres de votre alliance. Il y a deux pièges possibles parmi lesquels choisir, mais vous ne pouvez participer qu'à un seul par jour.
+Le Piège à Fromage est un événement qui se joue tous les deux jours avec les membres de votre alliance. Vous avez le choix entre deux pièges, mais vous ne pouvez participer qu'à un seul par jour.
 
 === pane--fr--events--cheese--02--cheese ===
 ---
@@ -255,7 +255,7 @@ parent_guide: "cheese"
 lang: "fr"
 order: 2 
 ---
-Accomplir vos tâches quotidiennes vous permet de gagner du fromage, que vous utilisez pour booster les pièges en en faisant don directement au piège, augmentant ainsi les dégâts infligés au boss par les joueurs.
+Vos tâches quotidiennes vous rapportent du fromage. Donnez-le directement au piège pour le renforcer : les joueurs infligent alors plus de dégâts au boss.
 
 === pane--fr--events--cheese--03--strategy ===
 ---
@@ -265,9 +265,9 @@ parent_guide: "cheese"
 lang: "fr"
 order: 3
 ---
-Chaque piège comporte 5 phases de points pour l'alliance dans son ensemble, ainsi qu'un système de classement par points personnels. Pour obtenir rapidement un maximum de récompenses personnelles et d'alliance, lancez un ralliement avec une escouade tout en rejoignant les ralliements des membres de l'alliance avec vos autres escouades.
+Chaque piège comporte 5 paliers de points pour toute l'alliance, ainsi qu'un classement par points personnels. Pour obtenir rapidement le maximum de récompenses personnelles et d'alliance, lancez un ralliement avec une escouade et rejoignez ceux des membres de l'alliance avec vos autres escouades.
 
-Lorsque l'événement commence, chaque joueur a la possibilité de lancer son propre ralliement ou de rejoindre celui d'un autre joueur. Les ralliements de chaque membre titré de la direction bénéficieront d'un boost de dégâts supplémentaire de 5 % pour chaque membre qui les rejoint.
+Lorsque l'événement commence, chaque joueur peut lancer son propre ralliement ou rejoindre celui d'un autre. Les ralliements des membres titrés de la direction gagnent 5 % de dégâts supplémentaires pour chaque membre qui les rejoint.
 
 === pane--fr--events--cheese--04--rewards ===
 ---
@@ -316,7 +316,7 @@ parent_guide: "cheese"
 lang: "it"
 order: 1 
 ---
-La Trappola di Formaggio è un evento che se completa a giorni alterni con i membri della tua alleanza. Ci sono due possibili trappole tra cui scegliere, ma puoi partecipare a una sola al giorno.
+La Trappola di Formaggio è un evento che si svolge a giorni alterni con i membri della tua alleanza. Ci sono due trappole tra cui scegliere, ma puoi partecipare a una sola al giorno.
 
 === pane--it--events--cheese--02--cheese ===
 ---
@@ -336,9 +336,9 @@ parent_guide: "cheese"
 lang: "it"
 order: 3
 ---
-Ogni trappola ha 5 fasi di punti per l'alleanza nel suo complesso, oltre a un sistema di classificazione dei punti personali. Per raggiungere rapidamente il massimo delle ricompense personali e dell'alleanza, avvia un raduno con una squadra e unisciti ai raduni dei membri dell'alleanza con le tue altre squadre.
+Ogni trappola ha 5 fasi di punti per tutta l'alleanza, oltre a una classifica dei punti personali. Per raggiungere in fretta il massimo delle ricompense personali e dell'alleanza, avvia un rally con una squadra e unisciti ai rally dei membri dell'alleanza con le altre.
 
-All'inizio dell'evento, ogni giocatore ha l'opzione di avviare il proprio raduno o unirsi a quello di un altro giocatore. Ogni raduno dei membri con titolo della leadership avrà un aumento dei danni extra del 5% per ogni membro che si unisce.
+All'inizio dell'evento, ogni giocatore può avviare il proprio rally o unirsi a quello di un altro. I rally dei membri della leadership con un titolo ottengono il 5% di danni in più per ogni membro che si unisce.
 
 === pane--it--events--cheese--04--rewards ===
 ---
@@ -356,8 +356,8 @@ order: 4
 === guide--ru--events--cheese ===
 ---
 layout: guides
-title: "Сырная ловушка"
-subtitle: "Сырная ловушка"
+title: "Сырная Ловушка"
+subtitle: "Сырная Ловушка"
 active_nav: guides
 guide_id: "cheese"
 nav_links:
@@ -381,13 +381,13 @@ nav_links:
 
 === pane--ru--events--cheese--01--event ===
 ---
-title: "Сырная ловушка"
+title: "Сырная Ловушка"
 nav_id: "event"
 parent_guide: "cheese"
 lang: "ru"
 order: 1 
 ---
-Сырная ловушка — это событие, которое проводится через день вместе с участниками вашего альянса. На выбор доступно две ловушки, но в день можно участвовать только в одной.
+Сырная Ловушка — это событие, которое проводится через день вместе с участниками вашего альянса. На выбор доступно две ловушки, но в день можно участвовать только в одной.
 
 === pane--ru--events--cheese--02--cheese ===
 ---
@@ -397,7 +397,7 @@ parent_guide: "cheese"
 lang: "ru"
 order: 2 
 ---
-Выполнение ежедневных заданий принесет вам сыр, который используется для усиления ловушек путем его прямого пожертвования в ловушку, что увеличивает урон, наносимый игроками боссу.
+За ежедневные задания вы получаете сыр. Жертвуйте его прямо в ловушку, чтобы усилить ее: тогда игроки наносят боссу больше урона.
 
 === pane--ru--events--cheese--03--strategy ===
 ---
@@ -407,9 +407,9 @@ parent_guide: "cheese"
 lang: "ru"
 order: 3
 ---
-Каждая ловушка имеет 5 фаз очков для альянса в целом, а также систему рейтинга личных очков. Чтобы быстро получить максимальные личные награды и награды альянса, запустите сбор одним отрядом и одновременно вступайте в сборы участников альянса другими своими отрядами.
+В каждой ловушке 5 этапов очков для всего альянса, а также рейтинг личных очков. Чтобы быстро получить максимум личных наград и наград альянса, запустите ралли одним отрядом, а остальными вступайте в ралли участников альянса.
 
-Когда событие начинается, у каждого игрока есть выбор: начать собственный сбор или присоединиться к сбору другого игрока. Сборы каждого титулованного члена руководства получат дополнительный бонус к урону в размере 5% за каждого присоединившегося участника.
+Когда событие начинается, каждый игрок может начать собственное ралли или вступить в чужое. Ралли членов руководства с титулом получают дополнительные 5% урона за каждого вступившего участника.
 
 === pane--ru--events--cheese--04--rewards ===
 ---
@@ -420,8 +420,8 @@ lang: "ru"
 order: 4
 ---
 <div class="guide-grid">
-<img src="/images/guides/cheese-alliance.jpg" alt="Награды альянса за Сырную ловушку" class="blueprint-img">
-<img src="/images/guides/cheese-personal.jpg" alt="Личные награды за Сырную ловушку" class="blueprint-img">
+<img src="/images/guides/cheese-alliance.jpg" alt="Награды альянса за Сырную Ловушку" class="blueprint-img">
+<img src="/images/guides/cheese-personal.jpg" alt="Личные награды за Сырную Ловушку" class="blueprint-img">
 </div>
 
 === guide--tr--events--cheese ===
@@ -458,7 +458,7 @@ parent_guide: "cheese"
 lang: "tr"
 order: 1 
 ---
-Peynir Tuzağı, ittifak üyelerinizle birlikte gün aşırı tamamlanan bir etkinliktir. Seçebileceğiniz iki olası tuzak vardır, ancak her gün yalnızca birine katılabilirsiniz.
+Peynir Tuzağı, ittifak üyelerinizle gün aşırı yaptığınız bir etkinliktir. Seçebileceğiniz iki tuzak vardır, ancak her gün yalnızca birine katılabilirsiniz.
 
 === pane--tr--events--cheese--02--cheese ===
 ---
@@ -468,7 +468,7 @@ parent_guide: "cheese"
 lang: "tr"
 order: 2 
 ---
-Günlük görevlerinizi yapmak size peynir kazandırır; bu peyniri doğrudan tuzağa bağışlayarak tuzakları güçlendirebilir ve oyuncuların patrona verdiği hasarı artırabilirsiniz.
+Günlük görevleriniz size peynir kazandırır. Peyniri doğrudan tuzağa bağışlayarak onu güçlendirin; böylece oyuncular boss'a daha çok hasar verir.
 
 === pane--tr--events--cheese--03--strategy ===
 ---
@@ -478,9 +478,9 @@ parent_guide: "cheese"
 lang: "tr"
 order: 3
 ---
-Her tuzağın tüm ittifak için 5 puan aşaması ve ayrıca kişisel bir puan sıralama sistemi vardır. Maksimum kişisel ve ittifak ödüllerine hızlıca ulaşmak için bir manganızla miting başlatırken, diğer mangalarınızla ittifak üyelerinin mitinglerine katılın.
+Her tuzakta tüm ittifak için 5 puan aşaması ve ayrıca kişisel puan sıralaması vardır. En yüksek kişisel ve ittifak ödüllerine hızla ulaşmak için bir birliğinizle ralli başlatın, diğer birliklerinizle ittifak üyelerinin rallilerine katılın.
 
-Etkinlik başladığında her oyuncunun kendi mitingini başlatma veya başka bir oyuncunun mitingine katılma seçeneği vardır. Unvanlı liderlik üyelerinin başlattığı her miting, katılan her üye için mitinge fazladan %5 hasar desteği sağlayacaktır.
+Etkinlik başladığında her oyuncu kendi rallisini başlatabilir veya başkasınınkine katılabilir. Unvan sahibi liderlerin rallileri, katılan her üye için fazladan %5 hasar kazanır.
 
 === pane--tr--events--cheese--04--rewards ===
 ---
@@ -498,8 +498,8 @@ order: 4
 === guide--uk--events--cheese ===
 ---
 layout: guides
-title: "Сирна пастка"
-subtitle: "Сирна пастка"
+title: "Сирна Пастка"
+subtitle: "Сирна Пастка"
 active_nav: guides
 guide_id: "cheese"
 nav_links:
@@ -523,13 +523,13 @@ nav_links:
 
 === pane--uk--events--cheese--01--event ===
 ---
-title: "Сирна пастка"
+title: "Сирна Пастка"
 nav_id: "event"
 parent_guide: "cheese"
 lang: "uk"
 order: 1 
 ---
-Сирна пастка — це подія, яка проходить через день разом із членами вашого альянсу. На вибір є дві можливі пастки, але ви можете брати участь лише в одній щодня.
+Сирна Пастка — це подія, яка проходить через день разом із членами вашого альянсу. На вибір є дві можливі пастки, але ви можете брати участь лише в одній щодня.
 
 === pane--uk--events--cheese--02--cheese ===
 ---
@@ -539,7 +539,7 @@ parent_guide: "cheese"
 lang: "uk"
 order: 2 
 ---
-Виконання щоденних завдань приносить вам сир, який ви використовуєте для підсилення пасток, жертвуючи його безпосередньо в пастку, що збільшує шкоду, яку гравці завдають босу.
+За щоденні завдання ви отримуєте сир. Жертвуйте його прямо в пастку, щоб підсилити її: тоді гравці завдають босу більше шкоди.
 
 === pane--uk--events--cheese--03--strategy ===
 ---
@@ -549,9 +549,9 @@ parent_guide: "cheese"
 lang: "uk"
 order: 3
 ---
-Кожна пастка має 5 фаз очок для альянсу в цілому, а також систему рейтингу особистих очок. Щоб швидко отримати максимальні особисті нагороди та нагороди альянсу, організуйте збір одним загоном і одночасно приєднуйтесь до зборів інших членів альянсу своїми іншими загонами.
+У кожній пастці 5 етапів очок для всього альянсу, а також рейтинг особистих очок. Щоб швидко отримати максимум особистих нагород і нагород альянсу, запустіть ралі одним загоном, а іншими приєднуйтеся до ралі учасників альянсу.
 
-Коли подія починається, кожен гравець має можливість або почати власний збір, або приєднатися до збору іншого гравця. Збори кожного титулованого члена керівництва матимуть додаткове посилення шкоди на 5% за кожного учасника, який приєднається.
+Коли подія починається, кожен гравець може почати власне ралі або приєднатися до чужого. Ралі членів керівництва з титулом отримують додаткові 5% шкоди за кожного учасника, який приєднався.
 
 === pane--uk--events--cheese--04--rewards ===
 ---
@@ -562,6 +562,6 @@ lang: "uk"
 order: 4
 ---
 <div class="guide-grid">
-<img src="/images/guides/cheese-alliance.jpg" alt="Нагороди альянсу за Сирну пастку" class="blueprint-img">
-<img src="/images/guides/cheese-personal.jpg" alt="Особисті Нагороди за Сирну пастку" class="blueprint-img">
+<img src="/images/guides/cheese-alliance.jpg" alt="Нагороди альянсу за Сирну Пастку" class="blueprint-img">
+<img src="/images/guides/cheese-personal.jpg" alt="Особисті Нагороди за Сирну Пастку" class="blueprint-img">
 </div>

@@ -1,14 +1,14 @@
 # Translated automatically from _data/en/ui.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 header:
   title: LAST ASYLUM
-  subtitle: Hayatta Kalma Külliyatı
+  subtitle: Hayatta Kalma Rehberi
   activity_back: Portal
 appearance_sync:
-  failed: Görünüşünüz şu anda hesabınıza kaydedilemedi. Bu cihazda tutulmaktadır ve daha sonra kaydedilecektir.
-  too_big: Görünüşünüz hesabınıza kaydedilmek için çok büyük. Bu cihazda tutulmaktadır.
-  signed_out: Oturumunuz sona erdiğinden görünüşünüz hesabınıza kaydedilmiyor. Kaydetmek için tekrar giriş yapın.
+  failed: Görünüm ayarlarınız şu anda hesabınıza kaydedilemedi. Bu cihazda duruyor ve daha sonra kaydedilecek.
+  too_big: Görünüm ayarlarınız hesabınıza kaydedilemeyecek kadar büyük. Bu cihazda duruyor.
+  signed_out: Oturumunuzun süresi doldu, bu yüzden görünüm ayarlarınız hesabınıza kaydedilmiyor. Kaydetmek için tekrar giriş yapın.
   dismiss: Tamam
 footer:
   nav_home: Ana Sayfa
@@ -51,7 +51,7 @@ guides:
 pages:
   home:
     title: Ana Sayfa
-    subtitle: Hayatta Kalma Kılavuzu
+    subtitle: Hayatta Kalma Rehberi
   rules:
     title: Kurallar
     subtitle: Sunucu Kuralları & Rotasyon
@@ -74,10 +74,10 @@ pages:
     title: Krallık Haritası
     subtitle: Krallık Haritası
   rewards:
-    title: Capitol Ödülleri
-    subtitle: Capitol Ödülleri
+    title: Başkent Ödülleri
+    subtitle: Başkent Ödülleri
   support:
-    title: Işıkları açık tutun
+    title: Siteyi ayakta tutun
     subtitle: Siteye destek olun
   '404':
     title: Sayfa Bulunamadı
@@ -85,7 +85,7 @@ pages:
   guide_panes:
     kill_event:
       title: Öldürme Etkinliği
-      subtitle: İttifak Düellosu rakibinizi yağmalayın
+      subtitle: İttifak Düellosu rakibinize baskın
     frozen_era:
       title: Donmuş Çağ
       subtitle: 2. Sezon hayatta kalma rehberi
@@ -141,8 +141,8 @@ pages:
       title: Sefer Mağazası
       subtitle: Sefer Mağazası
     premium_shop:
-      title: Premium & Mücevher Paketleri
-      subtitle: Premium & Mücevher Paketleri
+      title: Premium & Elmas Paketleri
+      subtitle: Premium & Elmas Paketleri
     t10:
       title: T10 Rehberi
       subtitle: T10 Gereksinimleri
@@ -155,12 +155,12 @@ nav_anchors:
   thief_explanation: Hırsız Avı
   t10_calc: T10 Hesap Makinesi
   sanctuary_shop_extra: Ekstra Bonuslar
-  sanctuary_shop_priority: Satın Alma Önceliği
+  sanctuary_shop_priority: Öncelik
   sanctuary_shop_explanation: Açıklama
   sanctuary_tips: Verimlilik ve Harcama
   sanctuary_prereqs: Seviye Önkoşulları Tablosu
   kingdom_objectives: Stratejik Odak
-  kill_event_targets: Kimi Vurmalı
+  kill_event_targets: Kime Saldırmalı
   kill_event_home: Eve Dönüş
   kill_event_travel: Oraya Gitme
   frozen_era_heroes: Kahraman Güçlendirmeleri
@@ -170,7 +170,7 @@ nav_anchors:
   frozen_era_buildings: Ocaklar & Binalar
   frozen_era_resources: Çağ Kaynakları
   frozen_era_temperature: Sıcaklık
-  duel_day6: '6. Gün: İstilâ'
+  duel_day6: '6. Gün: İstila'
   duel_day5: '5. Gün: Savaş Hazırlığı'
   duel_day4: '4. Gün: Kahramanlar'
   duel_day3: '3. Gün: Araştırma'
@@ -187,7 +187,7 @@ nav_anchors:
   rewards: Ödüller
   nap_alliances: NAP İttifakları
   nap_academies: NAP Akademileri
-  nap_ranks: NAP Dereceleri
+  nap_ranks: NAP Sıralaması
   nap_territory: NAP Bölgesi
   blacklist: Kara Liste
   nap_stats: İstatistik
@@ -215,8 +215,8 @@ nav_anchors:
 status:
   coming_soon: Yakında
 search:
-  guides: Rehberleri ara...
-  placeholder: Ara...
+  guides: Rehberleri ara…
+  placeholder: Ara…
   results_label: Arama sonuçları
   no_results: "“{query}” için hiçbir sonuç bulunamadı."
   unavailable: Arama şu anda kullanılamıyor. Çevrimiçi olduğunuzda tekrar deneyin.
@@ -226,7 +226,7 @@ image_viewer:
 pwa:
   toast_msg: Yeni istihbarat elde edildi.
   update_btn: Güncelle
-  updating: Şifresi çözülüyor...
+  updating: Şifre çözülüyor…
   updated_msg: Uygulama en son sürüme güncellendi.
 identity:
   account: Hesabınız
@@ -239,32 +239,32 @@ identity:
   force_update: Uygulamayı Güncelle
   force_updating: Güncelleniyor…
   dashboard: İttifak Paneli
-  steward_tools: Kâhya Araçları
+  steward_tools: Görevli Araçları
   user_dashboard: Kullanıcı Paneli
   lantern: Feneri Yanık Tut
   close: Kapat
-  role_steward: Kâhya
+  role_steward: Görevli
   role_r5: R5
   role_r4: R4
   role_officer: Subay
   role_member: Üye
   role_guest: Misafir
-  role_expired: Süresi Dolmuş
+  role_expired: Süresi doldu
   alliance_label: İttifak
   alliance_none: yok
   access_title: Erişiminiz
-  access_view: Canlı haritayı, programları ve sıralamaları görüntüleyin
-  access_draft: Planlayıcı Modunda taslaklar oluşturun
+  access_view: Canlı haritayı, programları ve sıralamayı görüntüleyin
+  access_draft: Planlayıcı Modu'nda plan hazırlayın
   access_join: Daha fazla erişim için NAP Discord sunucusuna katılın
-  access_ask_leader: Planlarınızı öneri olarak göndermeleri için R4 veya R5'inize danışın
-  access_send: Harita, sıralamalar, kara liste ve ödüller için öneriler gönderin (günde 5 adet)
-  access_send_unlimited: Günlük sınır olmadan öneriler gönderin
-  access_approve: Discord'daki önerileri onaylayın veya reddedin
-  access_expired: Giriş süreniz doldu. Öneri göndermek için tekrar giriş yapın.
-  expires_days: Girişin süresi {n} gün içinde dolacak
-  expires_one: Girişin süresi 1 gün içinde dolacak
-  expires_today: Girişin süresi bugün doluyor
-  found_role_id: rol kimliği ile bulundu
-  found_role_name: rol ismi ile bulundu
-  found_nickname: takma ad ile bulundu
-  found_member_role: ittifak sunucusunun üye rolü ile bulundu
+  access_ask_leader: R4 veya R5'inizden planlarınızı teklif olarak göndermesini isteyin
+  access_send: Harita, sıralama, kara liste ve ödüller için teklif gönderin (günde 5)
+  access_send_unlimited: Günlük sınır olmadan teklif gönderin
+  access_approve: Discord'da teklifleri onaylayın veya reddedin
+  access_expired: Oturumunuzun süresi doldu. Teklif göndermek için tekrar giriş yapın.
+  expires_days: Oturumunuzun süresi {n} gün içinde dolacak
+  expires_one: Oturumunuzun süresi 1 gün içinde dolacak
+  expires_today: Oturumunuzun süresi bugün doluyor
+  found_role_id: rol ID'siyle bulundu
+  found_role_name: rol adıyla bulundu
+  found_nickname: takma adla bulundu
+  found_member_role: ittifak sunucusunun üye rolüyle bulundu

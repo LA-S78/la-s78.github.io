@@ -3,11 +3,11 @@ rules_page:
     title: "Sunucu Kuralları"
     text: "Adil oyun ve sunucu istikrarını sağlamak için aşağıdaki kurallar zorunludur."
   rotation:
-    title: "Kapitol Rotasyonu"
-    text: "NAP sıralamaları Güç ile belirlenir: akademiler dahil her NAP ittifakı, Krallık Savaşı 1. Hafta'nın İttifak Düellosu 3., 4. ve 5. günlerindeki toplam Gücüne göre sıralanır. En yüksek dört ittifak bir sonraki döngüden itibaren İlk 4 yerlerini alır. Yeni sıralamalar bir Steward onayladığında uygulanır."
+    title: "Başkent Rotasyonu"
+    text: "NAP sıralamaları Güç ile belirlenir: akademiler dahil her NAP ittifakı, Krallık Savaşı 1. Hafta'nın İttifak Düellosu 3., 4. ve 5. günlerindeki toplam Gücüne göre sıralanır. En yüksek dört ittifak bir sonraki döngüden itibaren İlk 4 yerlerini alır. Yeni sıralamalar bir Görevli onayladığında uygulanır."
     note: "*Not: Güç, üç günün her birinde sıfırlamadan 10 dakika önce (23:50 GT) otomatik olarak ölçülür.*"
   rewards:
-    title: "Kapitol Ödülleri"
+    title: "Başkent Ödülleri"
 alliance_page:
   nap_alliances:
     title: "NAP İttifakları"
@@ -15,15 +15,17 @@ alliance_page:
     title: "NAP Akademileri"
     text: "Akademisi: "
   nap_ranks:
-    title: "NAP Dereceleri"
+    title: "NAP Sıralaması"
     text: "NAP içindeki mevcut İlk 4 ittifak hiyerarşisi:"
   nap_territory:
     title: "NAP Bölgesi"
   blacklist:
     title: "Kara Liste"
-    text: "Aşağıdaki oyuncular NAP ittifaklarından yasaklıdır ve vur-öldür hedefidir:"
-    text2: "Aşağıdaki ittifaklar vur-öldür hedefidir:"
+    text: "Aşağıdaki oyuncular NAP ittifaklarından men edilmiştir ve görüldükleri yerde saldırılır:"
+    text2: "Aşağıdaki ittifaklara görüldükleri yerde saldırılır:"
 guides_page:
+  schedule:
+    time: "Saat"
   strategy:
     title: "Oyun Stratejisi"
   events:
@@ -32,8 +34,8 @@ guides_page:
     title: "Ekonomi & Mağazalar"
   writers:
     title: "Rehber Yazarları"
-    text: "Rehber yazarları aranıyor! Tıkla "
-    text2: "buraya!"
+    text: "Rehber yazarları aranıyor! Bilgi için "
+    text2: "tıklayın!"
     link_url: "/guides/writers.html"
 home_page:
   pinned:
@@ -54,7 +56,7 @@ writers_page:
     text: "Rehberler düz metin veya markdown formatında yazılabilir, S78 Discord'unda @JJosh'a gönderin."
   splitview:
     title_source: "Markdown Kaynağı"
-    title_rendered: "İşlenmiş Sonuç"
+    title_rendered: "Sonuç"
     btn_expand: "Genişlet"
     btn_collapse: "Daralt"
     markdown_sample: |

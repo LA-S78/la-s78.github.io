@@ -64,17 +64,13 @@ jobs:
             echo "No English source drafts found. Skipping."
           fi
 
-      # --- TRANSLATE THE TOOLS' TEXT AND ui.yml (only the sections whose English changed) ---
+      # --- TRANSLATE THE TOOLS' TEXT AND ui.yml (only the lines whose English changed) ---
       # _data/en/{tools,ui}.yml -> _data/<lang>/...; see _scripts/translate_sections.rb.
       - name: Translating changed tool text via AI
         if: github.event_name != 'pull_request'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        # --adopt first: a section that already has every English key and no record yet (e.g.
-        # ui.yml's hand translations, the first time) is kept as it is, not sent to Gemini.
-        run: |
-          bundle exec ruby _scripts/translate_sections.rb --adopt
-          bundle exec ruby _scripts/translate_sections.rb
+        run: bundle exec ruby _scripts/translate_sections.rb
 
       # --- FIXED INTERCEPT STAGE FOR UNTRACKED FILES ---
       - name: Saving master translation files

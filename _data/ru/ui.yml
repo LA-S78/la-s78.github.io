@@ -1,14 +1,14 @@
 # Translated automatically from _data/en/ui.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 header:
   title: LAST ASYLUM
-  subtitle: Справочник выживания
+  subtitle: Сборник по выживанию
   activity_back: Портал
 appearance_sync:
-  failed: Ваш внешний вид не удалось сохранить в аккаунте прямо сейчас. Он сохранен на этом устройстве и будет загружен позже.
-  too_big: Ваш внешний вид слишком велик для сохранения в аккаунте. Он сохранен на этом устройстве.
-  signed_out: Срок действия входа истек, поэтому ваш внешний вид не сохраняется в аккаунте. Войдите снова, чтобы сохранить его.
+  failed: Не удалось сохранить настройки оформления в вашем аккаунте. Они остаются на этом устройстве и будут сохранены позже.
+  too_big: Настройки оформления занимают слишком много места, чтобы сохранить их в аккаунте. Они остаются на этом устройстве.
+  signed_out: Время входа истекло, поэтому настройки оформления не сохраняются в аккаунте. Войдите снова, чтобы сохранить их.
   dismiss: ОК
 footer:
   nav_home: Главная
@@ -16,10 +16,10 @@ footer:
   nav_guides: Гайды
   nav_alliance: Альянс
   nav_calendar: Календарь
-  aria_home: Перейти на Главную страницу
-  aria_rules: Перейти на страницу Правил сервера
-  aria_guides: Перейти на страницу Гайдов
-  aria_alliance: Перейти на страницу Альянса и Дипломатии
+  aria_home: Перейти на главную страницу
+  aria_rules: Перейти на страницу правил сервера
+  aria_guides: Перейти на страницу гайдов
+  aria_alliance: Перейти на страницу альянса и дипломатии
   aria_calendar: Перейти на страницу календаря событий
 guides:
   heroes: Герои и Билды
@@ -39,7 +39,7 @@ guides:
   honor_shop: Магазин Чести
   sanctuary_shop: Магазин Убежища
   campaign_shop: Магазин Кампании
-  premium_shop: Премиум и Наборы самоцветов
+  premium_shop: Премиум и наборы самоцветов
   t10: Калькулятор T10
   frozen_era: Ледяная эра
   scramble: Королевская схватка
@@ -65,14 +65,14 @@ pages:
     title: Альянс
     subtitle: Альянс и дипломатия
   api-test:
-    title: Секретные данные альянса
-    subtitle: Секретные данные альянса
+    title: Совершенно секретные данные альянса
+    subtitle: Совершенно секретные данные альянса
   calendar:
     title: Календарь событий
     subtitle: События альянса и сервера
   map:
-    title: Карта королевства
-    subtitle: Карта королевства
+    title: Карта Королевства
+    subtitle: Карта Королевства
   rewards:
     title: Награды Капитолия
     subtitle: Награды Капитолия
@@ -84,10 +84,10 @@ pages:
     subtitle: Территория захвачена
   guide_panes:
     kill_event:
-      title: Kill Event
-      subtitle: Набег на противника в Дуэль Альянсов
+      title: Событие убийств
+      subtitle: Набеги на противника по Дуэли Альянсов
     frozen_era:
-      title: Замороженная эра
+      title: Ледяная эра
       subtitle: Гайд по выживанию во 2-м сезоне
     heroes:
       title: Герои и Билды
@@ -150,21 +150,21 @@ pages:
       title: Королевская схватка
       subtitle: Королевская схватка
 nav_anchors:
-  thief_shop: Магазин Охоты на Вора
+  thief_shop: Магазин Охоты на Воров
   thief_coins: Львиные Монеты
-  thief_explanation: Охота на Вора
+  thief_explanation: Охота на Воров
   t10_calc: Калькулятор T10
-  sanctuary_shop_extra: Дополнительные Бонусы
-  sanctuary_shop_priority: Приоритеты Покупок
+  sanctuary_shop_extra: Дополнительные бонусы
+  sanctuary_shop_priority: Приоритеты
   sanctuary_shop_explanation: Описание
-  sanctuary_tips: Эффективность и ресурсы
+  sanctuary_tips: Эффективность и расходы
   sanctuary_prereqs: Таблица требований уровня
-  kingdom_objectives: Стратегический Фокус
+  kingdom_objectives: Стратегические цели
   kill_event_targets: Кого атаковать
   kill_event_home: Как вернуться домой
-  kill_event_travel: Как попасть на сервер врага
+  kill_event_travel: Как добраться
   frozen_era_heroes: Усиления героев
-  frozen_era_war: Война Огненных кристаллов
+  frozen_era_war: Война огненных кристаллов
   frozen_era_factions: Фракции
   frozen_era_realm: Снежное царство
   frozen_era_buildings: Печи и здания
@@ -175,7 +175,7 @@ nav_anchors:
   duel_day4: 'День 4: Герои'
   duel_day3: 'День 3: Исследования'
   duel_day2: 'День 2: Территория'
-  duel_day1: 'День 1: Вороны'
+  duel_day1: 'День 1: Ворон'
   duel_overview: Обзор
   crystal_controls: Управление
   crystal_late: Метод позднего входа
@@ -185,8 +185,8 @@ nav_anchors:
   server_rules: Правила сервера
   rotation: Ротация
   rewards: Награды
-  nap_alliances: NAP Альянсы
-  nap_academies: NAP Академии
+  nap_alliances: Альянсы NAP
+  nap_academies: Академии NAP
   nap_ranks: Ранги NAP
   nap_territory: Территория NAP
   blacklist: Черный список
@@ -215,8 +215,8 @@ nav_anchors:
 status:
   coming_soon: Скоро
 search:
-  guides: Поиск гайдов...
-  placeholder: Поиск...
+  guides: Поиск гайдов…
+  placeholder: Поиск…
   results_label: Результаты поиска
   no_results: Ничего не найдено по запросу «{query}».
   unavailable: Поиск сейчас недоступен. Попробуйте снова, когда будете в сети.
@@ -226,45 +226,45 @@ image_viewer:
 pwa:
   toast_msg: Получены новые разведданные.
   update_btn: Обновить
-  updating: Расшифровка...
+  updating: Расшифровка…
   updated_msg: Приложение обновлено до последней версии.
 identity:
   account: Ваш аккаунт
   sign_in: Войти
   signing_in: Вход…
-  sign_in_failed: Ошибка входа, попробуйте еще раз
+  sign_in_failed: Не удалось войти, попробуйте еще раз
   sign_in_again: Войти снова
   refresh: Обновить доступ
   sign_out: Выйти
   force_update: Обновить приложение
   force_updating: Обновление…
-  dashboard: Панель Альянса
-  steward_tools: Инструменты управляющего
+  dashboard: Панель альянса
+  steward_tools: Инструменты Стюарда
   user_dashboard: Личная панель
-  lantern: Поддерживать огонь в фонаре
+  lantern: Поддерживайте огонь в фонаре
   close: Закрыть
-  role_steward: Управляющий
+  role_steward: Стюард
   role_r5: R5
   role_r4: R4
   role_officer: Офицер
   role_member: Участник
   role_guest: Гость
-  role_expired: Истек
+  role_expired: Вход истек
   alliance_label: Альянс
   alliance_none: нет
   access_title: Ваш доступ
-  access_view: Просмотр живой карты, расписаний и рейтингов
-  access_draft: Создание планов в режиме планировщика
-  access_join: Присоединиться к Discord-серверу NAP для расширенного доступа
-  access_ask_leader: Попросить R4 или R5 отправить ваши планы в качестве предложений
-  access_send: Отправка предложений по карте, рейтингам, черному списку и наградам (5 в день)
-  access_send_unlimited: Отправка предложений без ограничений в день
+  access_view: Просмотр текущей карты, расписаний и рейтинга
+  access_draft: Создание планов в Режиме планировщика
+  access_join: Вступите в Discord-сервер NAP, чтобы получить больше доступа
+  access_ask_leader: Попросите своего R4 или R5 отправить ваши планы как предложения
+  access_send: Отправка предложений по карте, рейтингу, черному списку и наградам (5 в день)
+  access_send_unlimited: Отправка предложений без дневного лимита
   access_approve: Утверждение или отклонение предложений в Discord
-  access_expired: Срок действия вашего входа истек. Войдите снова, чтобы отправлять предложения.
-  expires_days: До истечения входа осталось {n} дней
-  expires_one: До истечения входа остался 1 день
-  expires_today: Срок действия входа истекает сегодня
-  found_role_id: найдено по ID роли
-  found_role_name: найдено по имени роли
-  found_nickname: найдено по никнейму
-  found_member_role: найдено по роли участника сервера альянса
+  access_expired: Время входа истекло. Войдите снова, чтобы отправлять предложения.
+  expires_days: 'Дней до окончания входа: {n}'
+  expires_one: До окончания входа 1 день
+  expires_today: Вход истекает сегодня
+  found_role_id: найден по ID роли
+  found_role_name: найден по названию роли
+  found_nickname: найден по никнейму
+  found_member_role: найден по роли участника на сервере альянса

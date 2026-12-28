@@ -242,6 +242,55 @@ export const flameOf = (id) => {
   return FLAME_IDS.includes(look) ? look : '';
 };
 
+/**
+ * Fire shapes that aren't in the game yet, which a Steward may stoke in (owner, 2026-12-27: "a
+ * toggle between affecting your live stokes, or just previewing it locally"), each with its
+ * folder in the picture store and the colours its pictures are made in besides the game's. The page has the same list, with where
+ * the pictures are (FIRE_SHAPES, js/lantern.js): change them together. A Steward's choice is
+ * `trial` in their hash, '<shape>/<colour>[-starfire][-black]' ('' : off); it counts only while
+ * they are a Steward (stoke() in api/_lantern.js), and is told on the beacon as `last.shape`.
+ */
+const SHAPES = {
+  storm: { dir: 'storm/v1', colours: ['indigo', 'gold'] },
+  phoenix: { dir: 'phoenix/v1', colours: ['gold'] },
+};
+/**
+ * A trial choice read: { shape (the choice as kept), folder (its pictures', under lantern/ in the
+ * picture store), flame (the game's own look nearest to it,
+ * for Discord's event and spark pictures and wherever the shape's can't be shown) }, or null for none. Indigo
+ * isn't one of the game's colours: Starfire's blue-violet is the nearest.
+ */
+export function trialOf(value) {
+  const [, shape, colour, star, dark] =
+    String(value || '').match(/^([a-z]+)\/([a-z]+?)(-starfire)?(-black)?$/) || [];
+  if (!Object.hasOwn(SHAPES, shape || '')) return null;
+  if (!SHAPES[shape].colours.includes(colour) && !COLOURS.some((f) => f.id === colour)) return null;
+  const own = colour === 'gold' ? '' : colour;
+  const flame =
+    colour === 'indigo'
+      ? starLook('', { dark: !!dark })
+      : star
+        ? starLook(own, { match: true, dark: !!dark })
+        : dark
+          ? darkLook(own)
+          : own;
+  const look = String(value).slice(shape.length + 1);
+  return { shape: String(value), folder: `${SHAPES[shape].dir}/${look}`, flame };
+}
+/**
+ * A Steward's stokes in a fire shape from now on, or '' to go back to their own flame. Nothing
+ * is bought and the flame they wear is left as it is. { result: 'ok', trial }, 'none' (no such
+ * shape or colour) or 'new' (never played). Whether they are a Steward: the caller's check.
+ */
+export async function setTrial({ uid, value, player, env = process.env }) {
+  const want = String(value || '');
+  if (want && !trialOf(want)) return { result: 'none' };
+  if (!player || !(player.xp > 0 || player.stokes > 0 || Object.keys(player.stickers || {}).length))
+    return { result: 'new' };
+  await store([['HSET', `${lanternPrefix(env)}p:${uid}`, 'trial', want]], { env });
+  return { result: 'ok', trial: want };
+}
+
 /** How many colours a player has bought (black and Starfire, switches, and the free ones don't count). */
 export const paidColours = (p) => {
   const owned = new Set(p?.flames || []);

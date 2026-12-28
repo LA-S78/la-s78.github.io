@@ -5,6 +5,14 @@ url: "https://la-s78.app"
 # The tip jar's Ko-fi page (support.html): the name in ko-fi.com/<name>. Empty ("") closes the
 # jar: the page says "Tips open soon" and the Home page shows no tip strip.
 kofi_page: "las78"
+# The Lantern's big pictures, kept outside the site (Cloudflare R2; docs/HOWTO.md, "Set up the
+# picture store"): the store's web address without https://, e.g. "pictures.example.com".
+# Empty (""): the page never asks for them, and the Stewards' trial button isn't shown.
+picture_host: "pictures.las78.uk"
+# The coloured flames' folder in the store, named after the pictures (_scripts/store_flames.mjs
+# says what it should be; the build stops when it's out of date), and the published site goes
+# without them. Empty (""): the site carries and uses its own copies.
+picture_flames: "5940120870"
 
 plugins:
   - jekyll-optional-front-matter

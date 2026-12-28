@@ -87,6 +87,10 @@ There are two places to test:
       caravan waits, rolling the barrel over once it's paid (in Discord too); damp wood: rain,
       wet logs at the brazier's foot and steam rising over the flames (in Discord the rain holds
       still); a coin pouch and a bundle of kindling on their buttons.
+- [ ] **Shooting star:** test panel **Shooting star now**: the star crosses the top of the scene every
+      few seconds, 🌠 Make a wish works once a player and says what it brought (coins, XP or a
+      sticker). The Stoke button works all the while. After 5 minutes (or **End the event**) the
+      outcome says how many wishes were made and who found a sticker, in Discord too.
 - [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
       and **Wipe stickers** each clear only that. **Wipe the test game**: everything.
 
@@ -215,13 +219,16 @@ Pick 3 to 5 players, ideally in different time zones.
       it: "Approved: joins with the next update". Send another and reject it (press twice): it
       disappears. After the next update the approved one says "In the game"; clear it.
 - [ ] **Tabs (page, 2026-12-18):** on a phone, the game is at the top and a row of six tabs
-      under it (Album, Profile, Shop, Trader, Style, Fire; Trader only while the trader is
-      there), all in one row with no sideways scrolling. Only one part shows at a time, so the
-      page is much shorter. Each tab works: buying in the Shop, the trader's goal, flame
-      colours and titles in Style (the "bought" message shows just under the tabs), and the
-      fire's numbers in Fire (Stewards: the Theme menu there; on the test site the Test panel
-      too). Reload: the same tab is open. With a keyboard, the arrow keys move between tabs.
-      Also try it in the Discord Activity.
+      under it (Album, Profile, Ranking, Shop, Style, Fire), all in one row with no sideways scrolling.
+      Only one part shows at a time, so the page is much shorter. Each tab works: buying in the
+      Shop, its Shop / Trader switch (reload: the same side is open) and the trader's goal,
+      flame colours and titles in Style (the "bought" message shows just under the tabs), and
+      the fire's numbers in Fire (Stewards: the Theme menu there; on the test site the Test
+      panel too). Reload: the same tab is open. With a keyboard, the arrow keys move between
+      tabs. Also try it in the Discord Activity.
+- [ ] **Ranking (page):** the Ranking tab shows the same ten, in the same order, as
+      `/fire-stats` for the same board and time. Your row is outlined; outside the ten, your
+      place is under the list. Each board and time range loads when picked.
 - [ ] **Duplicates (page album):** next to By rank / By rarity, **Duplicates** with how many
       stickers have a spare copy. On: only those stickers show (with either sort, guests
       too); a sticker with one plain and one Shiny copy is not a duplicate (neither can go).
@@ -290,6 +297,9 @@ Pick 3 to 5 players, ideally in different time zones.
       only you). Both menus redraw it: each stat and each time range. Claim a sticker and have
       someone else press Claim on the same one within a minute: "Most stickers snatched" shows
       you with 1. Stokes show under "Most stokes" for today, the week and the month.
+- [ ] **Monday's recap**: on a Monday, soon after 08:00 UTC, one card in the game's channel with
+      last week's top three for each board, pinging nobody. It matches what `/fire-stats` showed
+      for **This week** late on Sunday.
 - [ ] `/lantern` is gone from Discord's command list; `/fire` does everything it did.
 - [ ] **📖** (My album) and `/fire action:📖 My album` show each player their own stickers,
       as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages

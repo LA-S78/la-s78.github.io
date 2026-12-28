@@ -201,8 +201,7 @@ for pull requests a workflow opens. The workflow's own build check stands in for
    ```liquid
    {{ site.data[site.active_lang].ui.search.events }}
    ```
-3. Merge. GitHub translates the changed section (the whole `search:` block here) into the
-   other 7 languages, as for the tools' text ([Add or change text in a tool](#add-or-change-text-in-a-tool)).
+3. Merge. GitHub translates the new and changed lines into the other 7 languages, as for the tools' text ([Add or change text in a tool](#add-or-change-text-in-a-tool)).
    Until then, other languages show **nothing** for a new key (ui.yml has no English
    fallback), so preview in English. Use `content.yml` instead of `ui.yml` for longer page
    wording.
@@ -229,14 +228,20 @@ translated automatically when your change reaches `main`.
    and plural, use two keys ending in `_one` and `_other`.
 2. Use it: in a page `{{ "caravan.new_week" | t }}`; in a script `t('caravan.new_week')`
    (the page's front matter lists the sections its scripts use: `strings: [caravan]`).
-3. Merge. GitHub sends every changed **section** (the whole `caravan:` block here) to
-   Gemini, saves `_data/<lang>/tools.yml` and builds. Until then, and if a translation
-   fails, that text shows in English.
+3. Merge. GitHub asks Gemini for the new and changed **lines**, showing it the whole section
+   (`caravan:` here) so each line keeps its context, saves `_data/<lang>/tools.yml` and builds. Until then, and if a translation
+   fails, that line shows in English
+   (or keeps its earlier translation) and is asked for again on the next push.
 
-To fix one translation by hand, add it to `_data/translation_overrides.yml` (language →
-section → key, keeping the same `{placeholders}`); it's applied on the next push and kept
-through every re-translation. Don't edit `_data/<lang>/tools.yml` directly: it's rewritten.
-A game term that should always read the same goes in `_data/terminology.json` instead.
+To fix one translation by hand, correct its line in `_data/<lang>/tools.yml` (or `ui.yml`,
+`server.yml`), keeping the same `{placeholders}`. It stays until the English line changes; then
+Gemini translates it again, with your wording in front of it. A fix that must outlast even
+that goes in `_data/translation_overrides.yml` (language → section → key): it's laid over the
+translation on every push, so check it whenever its English changes.
+A game term that should always read the same goes in `_data/terminology.json` instead: under
+`enforced_terms` for the whole site, or `lantern_terms` for the Lantern's own words (sent only with
+the Lantern's page, Discord, sticker and command text). Adding one doesn't change lines already
+translated: correct those by hand.
 Keep sections to about 25–60 strings. To see what would be sent, run
 `ruby _scripts/translate_sections.rb --check`.
 
@@ -532,6 +537,7 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    UTC). A sticker counts as snatched when someone else pressed Claim within a minute of its
    claim; it counts once, for whoever claimed it. `/stickers` and `/fire-stats` work in the
    game's channel (Stewards anywhere), like the album.
+   Every Monday, soon after 08:00 UTC, the bot posts last week's top three in the game's channel.
    (The game's command was `/lantern` until 16 December 2026; Discord replaced it with `/fire`.)
 4. **The game's Steward tools are off** (since 21 December 2026, while the game is being
    tested): spark rounds, events and wipes, from Discord or the page's Test panel, refuse with
@@ -591,7 +597,7 @@ at the front; for a new or changed scene, have Gemini mark its objects and floor
 (`_art/lantern-scene-masks/`, as DECISIONS says) and run `python3 _scripts/lantern_scene_props.py`. Courtyard's two paintings come from `python3 _scripts/lantern_courtyard.py`; after it, or after changing a scene's `SCENES` numbers in `api/_lantern.js` (and the same two in `_css/portal/77-lantern.css`), `node _scripts/lantern_flames.mjs scene=courtyard` remakes that scene's light and Discord pictures in every flame.
 
 To try it out before players do: dev.la-s78.app/lantern.html has its own game and, for
-Stewards, a **Test panel** in the Fire tab (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes), once `LANTERN_STEWARD_TOOLS` is `on` for Preview in Vercel (see above). The
+Stewards, a **Test panel** in the Fire tab, under **Only for testing** (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes), once `LANTERN_STEWARD_TOOLS` is `on` for Preview in Vercel (see above). The
 full checklist: `docs/LANTERN-TEST.md`. Albums are copied to the Gist once a day
 (`lantern-albums.json`); if the store ever loses them, ask Claude to put them back from there.
 
@@ -723,7 +729,7 @@ catch them, for XP and a small chance of a Shiny; each gets a private summary at
 Once the beacon is back, the round's catches ("📜 🏮 Last spark round: …", with any stickers
 found) are posted as a message of their own under it, which stays in the channel. An event's
 outcome is posted the same way when it ends; the game's message shows only running events. Stewards can start one from the page's Test panel.
-Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood) or
+Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood, a shooting star) or
 end the running one, from the page's Test panel.
 
 **A flame colour for Stewards only.** In `api/_lantern_flames.js`, add `steward: true` to a
@@ -769,7 +775,7 @@ within one. In cron-job.org, copy the live site's existing job (the one posting
 
 It reads the store once and edits the message only when what it shows has changed; it never
 rolls for stickers or events (those stay on the 5-minute job, so the odds don't change), and
-reads no Gist. Its cost shows on Steward Tools' usage card as "1-minute Lantern check". The
+reads no Gist. Its cost shows on Steward Tools' Costs card as "1-minute Lantern check". The
 dev site needs none (the 5-minute check is enough for testing). To stop it, pause the job.
 
 **Coins:** players earn 🪙 from stokes (3), relights (4) and sparks caught (4), and can spend
@@ -829,7 +835,7 @@ Vercel, never in GitHub, Discord or a chat).
 3. Redeploy (Deployments → the latest → Redeploy) for each site, so the functions see them.
 4. Check: Steward Tools → **Stickers** → Lantern engagement says "Phone alerts: on, with key
    …" (the last characters of the public key you added).
-5. On a phone: open the game's page, press **🔔 Alert me** and allow notifications. On iPhone
+5. On a phone: open the game's page, press **🔔 Alert me**, turn on **Alerts on this device** and allow notifications. On iPhone
    or iPad, first add the site to the Home Screen (Share → Add to Home Screen) and open it from
    there. Then close the page; on the test site, start a test event (Test panel) to see one.
 
@@ -887,7 +893,7 @@ use Ko-fi's button to make a new one and change it in Vercel.
 
 ## Stay within the free limits
 
-The site runs on free plans. Check these before adding anything that polls, counts or draws pictures (usage review, 2026-12-17):
+The site runs mostly on free plans. Check these before adding anything that polls, counts or draws pictures (usage review, 2026-12-17):
 
 | Limit | Free | Where to look | What uses it most |
 |---|---|---|---|
@@ -897,7 +903,15 @@ The site runs on free plans. Check these before adding anything that polls, coun
 | Vercel functions | 12 | the `api/` folder | 10 used: new code goes in `api/_*.js` helpers behind an existing function |
 | CDN requests | 1,000,000 a month | Vercel, Usage | Pages and pictures |
 
-The **Free-plan usage** card on Steward Tools shows the first three as the site counts them, where the month is heading and which part of the site uses most; type in the real figures from Upstash and Vercel now and then to keep it lined up.
+The site moved to **Vercel Pro** on 2026-12-27, so passing Vercel's figures above no longer pauses
+it: use past the $20 a month included is charged instead. They stay the figures to aim for.
+
+The **Costs** card on Steward Tools (Site tab) shows what each service costs this month, where
+Upstash's commands are heading, and which part of the site used what today. Type in Upstash's
+real figure now and then to keep its count lined up. If Upstash moves to pay as you go, choose
+that under "Upstash: its plan and real figure": the card then estimates its cost, adds it to the
+total and warns when the month is heading past a target ($5 until a Steward sets another). The
+target is only a warning: it stops nothing. The next section connects the companies.
 
 Rules:
 
@@ -911,6 +925,37 @@ Rules:
 - **Prepare fixed picture parts in the build.** `_scripts/lantern_prep.mjs` writes `/images/lantern/prep/`; a new fixed part (a cover, frame, sticker) is prepared by the next deploy, and the server draws it itself until then.
 - **Pictures are the CPU cost.** Lay ready pictures on with sharp rather than embedding them in an SVG, encode WebP at `effort: 0`, keep drawn ones, and don't draw on a check.
 - If Upstash is close to its limit before the month ends, pay-as-you-go is $0.20 per 100,000 commands (about $5 a month at December 2026's pace).
+
+## Connect the costs card (once)
+
+The **Costs** card on Steward Tools gets its figures once a day from the **Collect costs** job
+on GitHub (`.github/workflows/costs.yml`). The keys stay on GitHub, and only the totals reach
+the site. A company without a key shows "Not connected yet", and the rest work without it.
+
+Every key goes in the same place: GitHub, the repository, **Settings** → **Secrets and variables**
+→ **Actions** → **New repository secret**. Type the name exactly as below. Never paste a key into
+a chat, Discord or a file.
+
+1. **Vercel.** Try step 4 first: the key that publishes the site may already be enough. If the
+   job says `vercel: not collected (HTTP 403)`, make one that can see billing: Vercel → your
+   account (not the team) → **Settings** → **Tokens**, name it "Costs card", choose the team and
+   **All Projects** as its scope, pick an expiry and create it. Save it as `VERCEL_BILLING_TOKEN`.
+   Vercel has no read-only keys, so this one can change the site too: keep it on GitHub only.
+2. **Cloudflare.** On the dashboard's API tokens page, **Create token** → **Start from scratch**,
+   with one permission for the account: **Billing Read**. Save it as `CLOUDFLARE_BILLING_TOKEN`.
+   Then search the dashboard for "Copy account ID" and save that as `CLOUDFLARE_ACCOUNT_ID`.
+   Both must come from the same account.
+3. **Ably.** Ably → your account menu → **Access tokens** → **Create new token**, with only
+   **Read Stats** ticked. Choose no expiry, or it stops after 30 days. Save it as `ABLY_STATS_TOKEN`.
+4. **Try it.** GitHub → **Actions** → **Collect costs** → **Run workflow**. Its log says which
+   companies it reached, never any amounts (the log is public). Then reload Steward Tools.
+
+When a key expires, the card keeps the last figures and says when they are from. Make a new key
+and save it under the same name.
+
+For a warning the moment spending climbs, use Vercel's own: **Settings** → **Billing** → **Spend
+Management**, a team budget of a few dollars (it counts only what's past the $20 included).
+Leave **Pause production deployments** off, or reaching it takes the site down.
 
 ## The Last Asylum Tracker key
 
@@ -933,6 +978,74 @@ Alliance images are kept in a private Vercel Blob store. To switch them on:
    up on the server yet."
 
 Stewards review each image from the link in the war-room post (the test channel on the test site).
+
+## Set up the picture store (once)
+
+The Lantern's biggest pictures (the storm flames, about 840 MB) are to be kept outside the site,
+in Cloudflare R2, at a web address of their own. Only pictures anyone may see go there: never
+alliance pictures waiting for review, player data or anything else private.
+
+**1. The account and the address**
+
+1. Make a free account at https://dash.cloudflare.com/sign-up and confirm your email address.
+   Turn on two-step sign-in (your profile → **Authentication**).
+2. Open **Register domains**, search for a name, press **Purchase**. Choose a name with nothing
+   personal in it. It renews every year by itself unless you turn that off.
+3. Leave la-s78.app where it is. Nothing about it changes.
+
+**2. The store**
+
+1. **Storage & databases → R2 → Overview**: go through the checkout to turn R2 on.
+2. **Create bucket**, named `lantern-pictures`. Leave the other choices as they are.
+3. In the bucket: **Settings → Custom Domains → Add**. Type `pictures.` and your new address
+   (e.g. `pictures.example.com`), then **Continue** and **Connect Domain**. Wait for **Active**.
+   Leave the **r2.dev** address off: it's for testing only and is slowed down.
+4. **Manage Account → Billing → Billable Usage → Create budget alert**: 1 dollar, your email.
+   It warns you; it doesn't stop anything.
+
+**3. The trial picture**
+
+1. In the bucket, **Create folder** `lantern`, and in it `trial`.
+2. In `trial`, **Upload** the file `storm-indigo-roaring.webp`. Keep the name exactly.
+3. Open `https://pictures.<your address>/lantern/trial/storm-indigo-roaring.webp` in a browser:
+   the storm should play.
+
+**4. The Discord Activity**
+
+Discord Developer Portal → the app → **Activities → URL Mappings** → add a mapping: prefix
+`/pictures`, target `pictures.<your address>` (no https://). Leave the others as they are.
+
+**5. The site**
+
+Tell Claude the address (it isn't a secret), or put it in `picture_host` in `_config.yml`. After
+the next deploy, Stewards see a fire shape menu on the Lantern page's **Fire** tab, under **Only for
+testing**: pick the storm or the phoenix, a colour, its strength, and Black or Starfire over it. It shows on your
+screen only, unless you turn on **My real stokes**: then everyone sees it from your next stoke. Try it on the website and in the Activity, on a phone too. (It needs their
+pictures in the store, under `lantern/storm/v1/` and `lantern/phoenix/v1/`; the trial picture was for the first test.)
+
+**6. Uploading from Claude**
+
+Claude uploads pictures with a key of its own (2026-12-27): an R2 **Account API token**, **Object
+Read & Write**, limited to the `lantern-pictures` bucket. It's saved as `R2_ACCESS_KEY_ID`,
+`R2_SECRET_ACCESS_KEY` and `R2_ACCOUNT_ID` in the project's cloud environment (Project settings →
+Cloud environment), never in GitHub, Discord or a chat. The website itself needs no key. To stop it,
+delete the token in Cloudflare (**R2 → API Tokens → Manage**).
+
+- Upload a picture before anything asks for it: an address opened too early answers "not found"
+  for a few minutes after the picture is there, and up to 4 hours in that person's browser.
+- A changed picture gets a new name. Browsers and Cloudflare keep the old one under the old name.
+
+**7. The coloured flames**
+
+The coloured fires on the Lantern page and in Discord's messages come from the store (2026-12-27).
+`images/lantern/flames/` keeps the originals in the repository, but the published site goes without
+them. When the store's address fails, the page and the server ask for the picture through the site
+(`/images/lantern/flames/…`, passed on to the store), and the page then falls back to the gold fire.
+Discord fetches the message's plain fire itself, so that one has no stand-in.
+
+After changing any picture in that folder: run `node _scripts/store_flames.mjs --upload`, then put the
+fingerprint it prints in `picture_flames` in `_config.yml`. The build stops until they agree. To put
+the pictures back in the site and stop using the store for them, empty `picture_flames`.
 
 ## Test on dev.la-s78.app (test data)
 
