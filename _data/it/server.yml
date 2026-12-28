@@ -750,6 +750,17 @@ bot_lantern:
   flame_white: Bianco
   flame_black: Nero
   flame_indigo: Indaco
+  shape_plain: Fuoco del braciere
+  shape_storm: Burrasca
+  shape_phoenix: Fenice
+  shape_frostfire: Fuoco gelido
+  shop_flames_worn_shape: "**A forma di:** {emoji} {name}"
+  shop_shape_wear_opt: 'Forma della fiamma: {name}'
+  shop_shape_plain_opt: 'Forma della fiamma: torna al fuoco del braciere'
+  shop_shape_now: "{emoji} Le tue alimentazioni ora bruciano con questa forma: **{name}**."
+  shop_shape_plain_now: "🔥 Le tue alimentazioni sono tornate al fuoco del braciere."
+  shop_shape_bought_now: "{emoji} **{name}** è tua: le tue alimentazioni bruciano con questa forma ora. 🪙 {coins} rimanenti."
+  shop_shape_away: "{emoji} **{name}** è partito con il mercante. Tornerà tra un'altra settimana."
   shop_title_flames: "🔥 Colori della fiamma"
   shop_flames_help: 'Alimenta nel tuo colore: il faro brucia con quello, nell''immagine del gioco e sul sito, finché qualcuno non alimenta di nuovo. I colori acquistati sono tuoi per sempre.'
   shop_flames_worn: "**Alimenti in:** {emoji} {name}"
