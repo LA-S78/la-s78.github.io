@@ -268,11 +268,10 @@ export const shapeEmoji = (id) => (Object.hasOwn(SHAPES, id) ? SHAPES[id].emoji 
 /**
  * Whose turn it is at the trader: from each Monday here, its shapes one a week in this order,
  * over and over. A new shape is a new line from a Monday to come (the shapes in the order they
- * should then take), so the week under way never changes. A shape in no line isn't in the game
- * yet: Stewards alone may stoke in it (setTrial).
+ * should then take), so the week under way never changes. Until its first week starts, or while
+ * it's in no line, a shape isn't out yet: Stewards alone may stoke in it (setTrial).
  */
 const SHAPE_TURNS = [{ from: '2026-12-28', shapes: ['phoenix', 'frostfire', 'storm'] }];
-const sold = (id) => SHAPE_TURNS.some((l) => l.shapes.includes(id));
 
 /** The trader's shape this week ('' before the first). */
 export function traderShape(now = Date.now()) {
@@ -281,6 +280,14 @@ export function traderShape(now = Date.now()) {
   if (!line) return '';
   const weeks = Math.round((Date.parse(week) - Date.parse(line.from)) / (7 * 864e5));
   return line.shapes[weeks % line.shapes.length];
+}
+
+/** The shapes the trader hasn't had yet, not even this week: those a Steward may stoke in free. */
+export function shapesToCome(now = Date.now()) {
+  const out = new Set();
+  for (let at = Date.parse(SHAPE_TURNS[0].from); at <= now; at += 7 * 864e5)
+    out.add(traderShape(at));
+  return Object.keys(SHAPES).filter((id) => !out.has(id));
 }
 
 /**
@@ -369,25 +376,26 @@ export async function chooseShape({ uid, id, player, now = Date.now(), env = pro
 }
 
 /**
- * A shape that isn't in the game yet, which a Steward may stoke in (owner, 2026-12-27: "a toggle
- * between affecting your live stokes, or just previewing it locally"): shapeLook's answer, or
- * null for none, and for one the trader sells (Stewards buy those as everyone does). The choice
- * is `trial` in their hash ('' : off), and counts only while they are a Steward (stoke() in
- * api/_lantern.js).
+ * A shape that isn't out yet (shapesToCome), which a Steward may stoke in (owner, 2026-12-27:
+ * "a toggle between affecting your live stokes, or just previewing it locally"; 2026-12-28:
+ * "reenable steward previews for unreleased flame types"): shapeLook's answer, or
+ * null for none, and for one the trader has had (from its first week Stewards buy it as everyone
+ * does, and a trial of it ends by itself). The choice is `trial` in their hash ('' : off), and
+ * counts only while they are a Steward (stoke() in api/_lantern.js).
  */
-export function trialOf(value) {
+export function trialOf(value, now = Date.now()) {
   const look = shapeLook(value);
-  return look && !sold(look.shape.split('/')[0]) ? look : null;
+  return look && shapesToCome(now).includes(look.shape.split('/')[0]) ? look : null;
 }
 /**
  * A Steward's stokes in a fire shape from now on, or '' to go back to their own flame. Nothing
  * is bought and the flame they wear is left as it is. { result: 'ok', trial }, 'none' (no such
- * shape or colour, or one that is sold) or 'new' (never played). Whether they are a Steward: the
+ * shape or colour, or one that is out) or 'new' (never played). Whether they are a Steward: the
  * caller's check.
  */
-export async function setTrial({ uid, value, player, env = process.env }) {
+export async function setTrial({ uid, value, player, now = Date.now(), env = process.env }) {
   const want = String(value || '');
-  if (want && !trialOf(want)) return { result: 'none' };
+  if (want && !trialOf(want, now)) return { result: 'none' };
   if (!player || !(player.xp > 0 || player.stokes > 0 || Object.keys(player.stickers || {}).length))
     return { result: 'new' };
   await store([['HSET', `${lanternPrefix(env)}p:${uid}`, 'trial', want]], { env });

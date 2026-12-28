@@ -1781,7 +1781,7 @@ export async function stoke({
     if (blocked) return blocked;
     const stickers = withRarities(rarity);
     const hearthAt = hearthNow(flatHash(hearth), now);
-    const trial = steward ? trialOf(mine?.[15]) : null;
+    const trial = steward ? trialOf(mine?.[15], now) : null;
     const wears = {
       flame: mine?.[2],
       flames: String(mine?.[6] || '').split(','),
