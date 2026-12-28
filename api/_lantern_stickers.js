@@ -322,7 +322,7 @@ export const STICKERS = [
   { id: 'albertthealcoholic', name: 'Albert the Alcoholic', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'tonythetimberman', name: 'Tony the Timber Man', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'harveythehunter', name: 'Harvey the Hunter', fire: true, rarity: 'epic', image: true, tool: true },
-  { id: 'bettytheboozbringer', name: 'Betty the Booz Bringer', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'bettytheboozbringer', name: 'Betty the Booze Bringer', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'crazytownconspiracisttom', name: 'Crazy Town Conspiracist Tom', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'nightmarefuelnatalie', name: 'Nightmare Fuel Natalie', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'spearingsally', name: 'Spearing Sally', fire: true, rarity: 'epic', image: true, tool: true },
