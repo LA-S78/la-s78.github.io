@@ -23,6 +23,10 @@
     {
       "source": "/lantern-pic/:file",
       "destination": "/api/proposal?lantern_pic=:file"
+    },
+    {
+      "source": "/lantern-fire/:file",
+      "destination": "/api/proposal?lantern_fire=:file"
     }
   ],
   "headers": [
