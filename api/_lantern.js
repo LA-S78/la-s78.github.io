@@ -731,15 +731,6 @@ export async function readPlayer(uid, { env = process.env } = {}) {
   const [flat] = await store([['HGETALL', keys(env, uid).player]], { env });
   const h = {};
   for (let i = 0; i + 1 < (flat || []).length; i += 2) h[flat[i]] = flat[i + 1];
-  const stickers = {};
-  for (const s of STICKERS) {
-    const n = Number(h[`c:${s.id}`]) || 0;
-    if (!n) continue;
-    stickers[s.id] = { n, shiny: Number(h[`s:${s.id}`]) || 0 };
-    // Alt art unlocked (unlockAlt): '1' shown in their album, '0' the original shown
-    const alt = h[`a:${s.id}`];
-    if (s.alt && alt != null) stickers[s.id].alt = alt === '1' ? 'shown' : 'hidden';
-  }
   // Titles retired 2026-12-18: refunded once, then read as they are now
   const hasRetired = (id) => Object.hasOwn(RETIRED_TITLES, id);
   if (
@@ -768,6 +759,20 @@ export async function readPlayer(uid, { env = process.env } = {}) {
       .filter((id) => id && !hasRetired(id))
       .join(',');
     if (hasRetired(h.title || '')) h.title = '';
+  }
+  return playerOf(h);
+}
+
+/** A player as the game reads them, from their record's stored fields. */
+export function playerOf(h) {
+  const stickers = {};
+  for (const s of STICKERS) {
+    const n = Number(h[`c:${s.id}`]) || 0;
+    if (!n) continue;
+    stickers[s.id] = { n, shiny: Number(h[`s:${s.id}`]) || 0 };
+    // Alt art unlocked (unlockAlt): '1' shown in their album, '0' the original shown
+    const alt = h[`a:${s.id}`];
+    if (s.alt && alt != null) stickers[s.id].alt = alt === '1' ? 'shown' : 'hidden';
   }
   const xp = Number(h.xp) || 0;
   return {

@@ -138,9 +138,8 @@ export async function freshSession(
     return session;
   }
   if (takesAway(session, who))
-    console.warn(
-      `Login pass: less than it says for ${session.uid} (${session.role} → ${who.role})`,
-    );
+    // (no Discord ID: server logs are read when looking for faults; owner, 2026-12-28)
+    console.warn(`Login pass: less than it says (${session.role} → ${who.role})`);
   const rec = { until: now + CHECK_MS, at: now, who };
   keep(rec);
   if (canStore) {
