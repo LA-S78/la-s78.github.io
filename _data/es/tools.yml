@@ -2536,6 +2536,7 @@ lantern:
   shape_none: El fuego real
   shape_storm: Tormenta
   shape_phoenix: Fénix
+  shape_frostfire: Fuego gélido
   shape_colour: Color
   shape_indigo: Índigo
   shape_state: Intensidad
@@ -2762,10 +2763,24 @@ lantern:
   titles_locked: Aún no has ganado {name}.
   titles_from_trader: Del Comerciante errante
   trader_title: El Comerciante errante
-  trader_note: 'Nuevas mercancías cada lunes (UTC): un título vendido solo esa semana, y un objetivo al que toda la alianza dona monedas.'
+  trader_note2: 'Nuevos artículos cada lunes (UTC): una forma de llama y un título vendidos solo esa semana, y un objetivo al que toda la alianza contribuye con monedas.'
   trader_ends: Se va {when}
   trader_title_note: 'Título de la semana: vendido solo esta semana, y vuelve rara vez.'
   trader_owned: Tuyo
+  trader_shape: Forma de llama de la semana
+  shape_storm_about: Relámpagos bajo una nube oscura. Arde en tu propio color, o en su propio índigo. Es tuyo para siempre una vez comprado.
+  shape_phoenix_about: Un ave de fuego vivo. Arde en tu propio color. Es tuyo para siempre una vez comprado.
+  shape_frostfire_about: Fuego atrapado dentro de una capa de hielo. Arde en tu propio color. Es tuyo para siempre una vez comprado.
+  shapes_head: Forma
+  colours_head: Color
+  shape_plain: Fuego del brasero
+  shape_use: Usar esta forma
+  shape_own_note: El color propio de esta forma
+  shape_star_note: Un cielo nocturno del color de tu llama.
+  shape_now: 'Tus avivados ahora arden con esta forma: {name}.'
+  shape_plain_now: Tus avivados han vuelto al fuego del brasero.
+  shape_bought: "{name} es tuyo: tus avivados arden en su forma ahora. Cámbiala en la pestaña Estilo."
+  shape_away: "{name} se ha ido con el comerciante. Volverá en otra semana."
   trader_goal_title: El objetivo de la alianza
   trader_goal_next: Alcáncenlo juntos y la probabilidad de caída de todos aumenta un {pct}% durante {hours} horas.
   trader_goal_note: Monedas de todos esta semana

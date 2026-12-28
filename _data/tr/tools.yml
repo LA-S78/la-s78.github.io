@@ -2536,6 +2536,7 @@ lantern:
   shape_none: Gerçek ateş
   shape_storm: Fırtına
   shape_phoenix: Anka Kuşu
+  shape_frostfire: Buz Ateşi
   shape_colour: Renk
   shape_indigo: Çivit mavisi
   shape_state: Güç
@@ -2762,10 +2763,24 @@ lantern:
   titles_locked: "{name} henüz kazanılmadı."
   titles_from_trader: Gezgin Tüccardan
   trader_title: Gezgin Tüccar
-  trader_note: 'Her Pazartesi (UTC) yeni mallar: sadece o hafta satılan bir unvan ve tüm ittifakın jeton vererek ulaşacağı bir hedef.'
+  trader_note2: 'Her Pazartesi (UTC) yeni ürünler: sadece o hafta satılan bir alev şekli ve bir unvan, ayrıca tüm ittifakın jeton katkısında bulunduğu bir hedef.'
   trader_ends: "{when} ayrılıyor"
   trader_title_note: 'Haftanın unvanı: sadece bu hafta satılır ve nadiren geri döner.'
   trader_owned: Sizin
+  trader_shape: Haftanın alev şekli
+  shape_storm_about: Karanlık bir bulutun altında şimşekler. Kendi renginizde veya kendi çivit mavisi renginde yanar. Satın alındıktan sonra kalıcı olarak sizindir.
+  shape_phoenix_about: Canlı ateşten bir kuş. Kendi renginizde yanar. Satın alındıktan sonra kalıcı olarak sizindir.
+  shape_frostfire_about: Buzdan bir kabuğun içine hapsedilmiş ateş. Kendi renginizde yanar. Satın alındıktan sonra kalıcı olarak sizindir.
+  shapes_head: Şekil
+  colours_head: Renk
+  shape_plain: Mangal ateşi
+  shape_use: Bu şekli kullan
+  shape_own_note: Bu şeklin kendi rengi
+  shape_star_note: Alevinizin renginde bir gece gökyüzü.
+  shape_now: 'Körüklemeleriniz artık bu şekilde yanıyor: {name}.'
+  shape_plain_now: Körüklemeleriniz tekrar mangal ateşine döndü.
+  shape_bought: "{name} artık sizin: körüklemeleriniz artık o şekilde yanıyor. Stil sekmesinden değiştirebilirsiniz."
+  shape_away: "{name} tüccar ile birlikte ayrıldı. Bir hafta sonra geri gelecek."
   trader_goal_title: İttifakın hedefi
   trader_goal_next: Birlikte ulaşın, herkesin düşme şansı {hours} saatliğine {pct}% artsın.
   trader_goal_note: Bu hafta herkesten gelen jetonlar

@@ -35,7 +35,7 @@
 
 import { store } from './_map_session.js';
 import { lanternPrefix } from './_lantern.js';
-import { BUY_COSMETIC } from './_lantern_shop.js';
+import { BUY_COSMETIC, weekOf } from './_lantern_shop.js';
 
 /** The colours for coins, cheapest first (hue: where the flame's orange turns to). */
 export const FLAMES = [
@@ -243,24 +243,60 @@ export const flameOf = (id) => {
 };
 
 /**
- * Fire shapes that aren't in the game yet, which a Steward may stoke in (owner, 2026-12-27: "a
- * toggle between affecting your live stokes, or just previewing it locally"), each with its
- * folder in the picture store and the colours its pictures are made in besides the game's. The page has the same list, with where
- * the pictures are (FIRE_SHAPES, js/lantern.js): change them together. A Steward's choice is
- * `trial` in their hash, '<shape>/<colour>[-starfire][-black]' ('' : off); it counts only while
- * they are a Steward (stoke() in api/_lantern.js), and is told on the beacon as `last.shape`.
+ * Fire shapes: the whole fire drawn as something else (a storm over the bowl, a phoenix in it, a
+ * fire trapped in ice),
+ * in the player's own colour, with Black and Starfire over it as they have them (owner,
+ * 2026-12-28: sold by the Wandering Trader, "only one being available per week", 1,000 coins).
+ * Each has its folder in the picture store and the colours its pictures are made in besides the
+ * game's; `own` is a colour that comes with the shape and is nobody else's. The page has the same
+ * list, with where the pictures are (FIRE_SHAPES, js/lantern.js): change them together.
+ *
+ * In the player's hash: `shapes` (those bought, comma-separated), `shape` (the one worn; empty:
+ * the brazier's own fire) and `shapeOwn` ('0': the shape burns in their colour; else in its own,
+ * where it has one). The beacon keeps the last stoker's as `last.shape`,
+ * '<shape>/<colour>[-starfire][-black]', beside `last.flame`, the game's nearest look.
  */
 const SHAPES = {
-  storm: { dir: 'storm/v1', colours: ['indigo', 'gold'] },
-  phoenix: { dir: 'phoenix/v1', colours: ['gold'] },
+  storm: { dir: 'storm/v1', colours: ['indigo', 'gold'], own: 'indigo', emoji: '🌩️' },
+  phoenix: { dir: 'phoenix/v1', colours: ['gold'], own: '', emoji: '🦅' },
+  frostfire: { dir: 'frostfire/v1', colours: ['gold'], own: '', emoji: '🧊' },
 };
+export const SHAPE_COST = 1000;
+/** Every shape's own colour (Indigo): chosen like a colour, by an owner of its shape. */
+export const OWN_COLOURS = Object.values(SHAPES).flatMap((s) => (s.own ? [s.own] : []));
+export const shapeEmoji = (id) => (Object.hasOwn(SHAPES, id) ? SHAPES[id].emoji : '🔥');
 /**
- * A trial choice read: { shape (the choice as kept), folder (its pictures', under lantern/ in the
- * picture store), flame (the game's own look nearest to it,
- * for Discord's event and spark pictures and wherever the shape's can't be shown) }, or null for none. Indigo
- * isn't one of the game's colours: Starfire's blue-violet is the nearest.
+ * Whose turn it is at the trader: from each Monday here, its shapes one a week in this order,
+ * over and over. A new shape is a new line from a Monday to come (the shapes in the order they
+ * should then take), so the week under way never changes. Until its first week starts, or while
+ * it's in no line, a shape isn't out yet: Stewards alone may stoke in it (setTrial).
  */
-export function trialOf(value) {
+const SHAPE_TURNS = [{ from: '2026-12-28', shapes: ['phoenix', 'frostfire', 'storm'] }];
+
+/** The trader's shape this week ('' before the first). */
+export function traderShape(now = Date.now()) {
+  const week = weekOf(now);
+  const line = SHAPE_TURNS.filter((l) => l.from <= week).pop();
+  if (!line) return '';
+  const weeks = Math.round((Date.parse(week) - Date.parse(line.from)) / (7 * 864e5));
+  return line.shapes[weeks % line.shapes.length];
+}
+
+/** The shapes the trader hasn't had yet, not even this week: those a Steward may stoke in free. */
+export function shapesToCome(now = Date.now()) {
+  const out = new Set();
+  for (let at = Date.parse(SHAPE_TURNS[0].from); at <= now; at += 7 * 864e5)
+    out.add(traderShape(at));
+  return Object.keys(SHAPES).filter((id) => !out.has(id));
+}
+
+/**
+ * A shape's look read: { shape (as kept), folder (its pictures', under lantern/ in the picture
+ * store), flame (the game's own look nearest to it, for Discord's event and spark pictures and
+ * wherever the shape's can't be shown) }, or null for none. Indigo isn't one of the game's
+ * colours: Starfire's blue-violet is the nearest.
+ */
+export function shapeLook(value) {
   const [, shape, colour, star, dark] =
     String(value || '').match(/^([a-z]+)\/([a-z]+?)(-starfire)?(-black)?$/) || [];
   if (!Object.hasOwn(SHAPES, shape || '')) return null;
@@ -277,14 +313,89 @@ export function trialOf(value) {
   const look = String(value).slice(shape.length + 1);
   return { shape: String(value), folder: `${SHAPES[shape].dir}/${look}`, flame };
 }
+
+/**
+ * The shape a player's hash says they wear: { id ('' : the brazier's own fire), own (the colour
+ * of its own it burns in, or '': theirs), look (as the beacon keeps it, or '') }. Only what they
+ * own counts. Starfire over a shape always takes the colour: no pictures are made of its own sky.
+ */
+export function wornShape(p) {
+  const id = String(p?.shape || '');
+  if (!Object.hasOwn(SHAPES, id) || !(p?.shapes || []).includes(id))
+    return { id: '', own: '', look: '' };
+  const own = String(p?.shapeOwn ?? '') === '0' ? '' : SHAPES[id].own;
+  const { colour, star, dark } = wornFlame(p);
+  const look = `${id}/${own || colour || 'gold'}${star ? `-${STAR}` : ''}${dark ? `-${DARK}` : ''}`;
+  return { id, own, look };
+}
+
+/** A player's shapes for the shop: those they own (the brazier's own fire first), the one worn. */
+export function shapeList(p) {
+  const worn = wornShape(p);
+  const have = Object.keys(SHAPES).filter((id) => (p?.shapes || []).includes(id));
+  return {
+    list: ['', ...have].map((id) => ({ id, own: id ? SHAPES[id].own : '' })),
+    worn: worn.id,
+    // (the switch as they left it, whether or not the shape worn has a colour of its own)
+    own: String(p?.shapeOwn ?? '') !== '0',
+  };
+}
+
+/** The trader's shape this week for a player: { id, cost, owned, own }, or null. */
+export function shapeOffer(p, now = Date.now()) {
+  const id = traderShape(now);
+  if (!id) return null;
+  return { id, cost: SHAPE_COST, owned: (p?.shapes || []).includes(id), own: SHAPES[id].own };
+}
+
+/**
+ * A player chooses a shape ('' : the brazier's own fire), buying it first if it's the trader's
+ * this week. Returns { result: 'ok', id, bought, coins? }, 'poor' ({ coins, cost }), 'away' (not
+ * theirs, and not this week's), 'none' (no such shape) or 'new' (never played).
+ */
+export async function chooseShape({ uid, id, player, now = Date.now(), env = process.env }) {
+  if (!player || !(player.xp > 0 || player.stokes > 0 || Object.keys(player.stickers || {}).length))
+    return { result: 'new' };
+  const key = `${lanternPrefix(env)}p:${uid}`;
+  const want = String(id || '');
+  if (want && !Object.hasOwn(SHAPES, want)) return { result: 'none' };
+  if (!want || (player.shapes || []).includes(want)) {
+    await store([['HSET', key, 'shape', want]], { env });
+    return { result: 'ok', id: want, bought: false };
+  }
+  if (want !== traderShape(now)) return { result: 'away' };
+  const [done, coins] = await store(
+    [
+      ['EVAL', BUY_COSMETIC, 1, key, want, SHAPE_COST, 'shapes', 'shape'],
+      ['HGET', key, 'coins'],
+    ],
+    { env },
+  );
+  if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: SHAPE_COST };
+  return { result: 'ok', id: want, bought: Number(done) === 1, coins: Number(coins) || 0 };
+}
+
+/**
+ * A shape that isn't out yet (shapesToCome), which a Steward may stoke in (owner, 2026-12-27:
+ * "a toggle between affecting your live stokes, or just previewing it locally"; 2026-12-28:
+ * "reenable steward previews for unreleased flame types"): shapeLook's answer, or
+ * null for none, and for one the trader has had (from its first week Stewards buy it as everyone
+ * does, and a trial of it ends by itself). The choice is `trial` in their hash ('' : off), and
+ * counts only while they are a Steward (stoke() in api/_lantern.js).
+ */
+export function trialOf(value, now = Date.now()) {
+  const look = shapeLook(value);
+  return look && shapesToCome(now).includes(look.shape.split('/')[0]) ? look : null;
+}
 /**
  * A Steward's stokes in a fire shape from now on, or '' to go back to their own flame. Nothing
  * is bought and the flame they wear is left as it is. { result: 'ok', trial }, 'none' (no such
- * shape or colour) or 'new' (never played). Whether they are a Steward: the caller's check.
+ * shape or colour, or one that is out) or 'new' (never played). Whether they are a Steward: the
+ * caller's check.
  */
-export async function setTrial({ uid, value, player, env = process.env }) {
+export async function setTrial({ uid, value, player, now = Date.now(), env = process.env }) {
   const want = String(value || '');
-  if (want && !trialOf(want)) return { result: 'none' };
+  if (want && !trialOf(want, now)) return { result: 'none' };
   if (!player || !(player.xp > 0 || player.stokes > 0 || Object.keys(player.stickers || {}).length))
     return { result: 'new' };
   await store([['HSET', `${lanternPrefix(env)}p:${uid}`, 'trial', want]], { env });
@@ -379,9 +490,18 @@ export function flameList(p, { steward = false } = {}) {
  * black on over their colour, or off if it is on (bought first, and then on); 'starfire' does
  * the same for Starfire. Returns { result: 'ok', id, bought, coins?, dark? (black: on or off
  * now), star? (Starfire: on or off now) }, 'poor' ({ coins, cost }),
+ * `shape`: the fire shape they are looking at, if not the one worn; choosing its own colour
+ * (Indigo) has it burn in that, and any other colour in theirs (`shapeOwn`).
  * 'none' (no such colour, or one held back for Stewards and they aren't one), 'locked' (not unlocked yet: { need, have }) or 'new' (never played).
  */
-export async function chooseFlame({ uid, id, player, steward = false, env = process.env }) {
+export async function chooseFlame({
+  uid,
+  id,
+  shape = '',
+  player,
+  steward = false,
+  env = process.env,
+}) {
   if (!player || !(player.xp > 0 || player.stokes > 0 || Object.keys(player.stickers || {}).length))
     return { result: 'new' };
   const key = `${lanternPrefix(env)}p:${uid}`;
@@ -395,8 +515,16 @@ export async function chooseFlame({ uid, id, player, steward = false, env = proc
       : String(player.flame || '') === STAR && now.star
         ? [['HSET', key, 'flame', '', 'star', STAR]]
         : [];
+  // A shape with a colour of its own (the storm's indigo): that colour, or theirs from now on
+  const on = (player.shapes || []).includes(shape) ? shape : wornShape(player).id;
+  const own = on ? SHAPES[on].own : '';
+  if (own && want === own) {
+    await store([['HSET', key, 'shapeOwn', '1']], { env });
+    return { result: 'ok', id: want, bought: false };
+  }
+  const theirs = own ? [['HSET', key, 'shapeOwn', '0']] : [];
   if (!want) {
-    await store([...old, ['HSET', key, 'flame', '']], { env });
+    await store([...old, ...theirs, ['HSET', key, 'flame', '']], { env });
     return { result: 'ok', id: '', bought: false };
   }
   const f = FLAMES.find((x) => x.id === want);
@@ -405,7 +533,7 @@ export async function chooseFlame({ uid, id, player, steward = false, env = proc
   if (f.unlock) {
     const have = paidColours(player);
     if (have < f.unlock) return { result: 'locked', need: f.unlock, have };
-    await store([...old, ['HSET', key, 'flame', want]], { env });
+    await store([...old, ...theirs, ['HSET', key, 'flame', want]], { env });
     return { result: 'ok', id: want, bought: false };
   }
   if (want === DARK && now.dark) {
@@ -437,6 +565,7 @@ export async function chooseFlame({ uid, id, player, steward = false, env = proc
     )
   ).slice(-2);
   if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: f.cost };
+  if (theirs.length && want !== DARK && want !== STAR) await store(theirs, { env });
   return {
     result: 'ok',
     id: want,

@@ -44,7 +44,17 @@ import {
   titleList,
   traderTitle,
 } from './_lantern_titles.js';
-import { FLAMES, chooseFlame, flameList, setStarMatch } from './_lantern_flames.js';
+import {
+  FLAMES,
+  OWN_COLOURS,
+  chooseFlame,
+  chooseShape,
+  flameList,
+  setStarMatch,
+  shapeEmoji,
+  shapeList,
+  shapeOffer,
+} from './_lantern_flames.js';
 import { LOOKS, LOOK_KINDS, chooseLook, lookList, wornPicture } from './_lantern_looks.js';
 import {
   KINDLING_COST,
@@ -1156,6 +1166,7 @@ const BUTTON_EVENTS = {
   shoptitle: 'shop',
   goal: 'give',
   traderbuy: 'buy',
+  tradershape: 'shop',
   shopflame: 'shop',
   share: 'share',
   stats: 'stats',
@@ -1204,6 +1215,7 @@ export async function handleLanternButton(ctx) {
       return await doGoal(ctx, { uid, name, site, amount: custom_id.split(':')[2] });
     }
     if (action === 'traderbuy') return await doTraderBuy(ctx, { uid });
+    if (action === 'tradershape') return await doShape(ctx, { uid, id: custom_id.split(':')[2] });
     if (action === 'shopflame') return await doFlame(ctx, { uid });
     if (action === 'catch') return await doCatch(ctx, { uid, name, customId: custom_id });
     if (action === 'chestopen') {
@@ -2143,7 +2155,12 @@ async function shopView(uid, { note = '' } = {}) {
         description: marketLines.join('\n'),
       },
       { title: say('bot_lantern.shop_title_titles'), color: GOLD, description: titles.text },
-      { title: say('bot_lantern.shop_title_trader'), color: GOLD, description: trader.text },
+      {
+        title: say('bot_lantern.shop_title_trader'),
+        color: GOLD,
+        description: trader.text,
+        ...(trader.picture ? { thumbnail: { url: trader.picture } } : {}),
+      },
       { title: say('bot_lantern.shop_title_flames'), color: GOLD, description: flames.text },
       {
         title: say('bot_lantern.shop_title_looks'),
@@ -2232,15 +2249,25 @@ function titlesPart(player, coins) {
   return { text: lines.join('\n'), menu };
 }
 
-/** The Wandering Trader: the title of the week and the alliance's weekly goal, with a row of buttons. */
+/** The Wandering Trader: the fire shape and title of the week and the alliance's weekly goal, with a row of buttons. */
 function traderPart(player, shop) {
   const week = traderTitle();
   const owned = (player.titles || []).includes(week);
   const goal = shop.goal;
   const pct = Math.round(FAVOUR * 100);
+  const shape = shapeOffer(player);
   const lines = [
     say('bot_lantern.trader_help', { when: ts(goal.ends, 'f') }),
     '',
+    ...(shape
+      ? [
+          say(shape.owned ? 'bot_lantern.trader_shape_owned' : 'bot_lantern.trader_shape', {
+            emoji: shapeEmoji(shape.id),
+            name: shapeName(shape.id),
+            cost: shape.cost,
+          }),
+        ]
+      : []),
     say(owned ? 'bot_lantern.trader_title_owned' : 'bot_lantern.trader_title', {
       name: titleName(week),
       cost: TRADER_COST,
@@ -2278,19 +2305,45 @@ function traderPart(player, shop) {
         emoji: { name: '🏷️' },
         disabled: owned || shop.coins < TRADER_COST,
       },
+      // (the shape's id is in the button: one pressed after Monday buys nothing else)
+      ...(shape
+        ? [
+            {
+              type: 2,
+              style: shape.owned ? 2 : 1,
+              custom_id: `lantern:tradershape:${shape.id}`,
+              label: (shape.owned
+                ? say('bot_lantern.trader_owned_btn', { name: shapeName(shape.id) })
+                : say('bot_lantern.trader_buy', { name: shapeName(shape.id), cost: shape.cost })
+              ).slice(0, 80),
+              emoji: { name: shapeEmoji(shape.id) },
+              disabled: shape.owned || shop.coins < shape.cost,
+            },
+          ]
+        : []),
     ],
   };
-  return { text: lines.join('\n'), row };
+  const picture = shape
+    ? storedShape('classic', 'roaring', `${shape.id}/${shape.own || 'gold'}`)
+    : '';
+  return { text: lines.join('\n'), row, picture };
 }
 
 const flameName = (id) => say(`bot_lantern.flame_${id || 'gold'}`);
-const flameEmoji = (id) => FLAMES.find((f) => f.id === id)?.emoji || '🧡';
+const flameEmoji = (id) =>
+  FLAMES.find((f) => f.id === id)?.emoji || (OWN_COLOURS.includes(id) ? '🟣' : '🧡');
+const shapeName = (id) => say(`bot_lantern.shape_${id || 'plain'}`);
 
 /** The shop's flame colours: each with its price, and a menu to stoke in one or buy it. */
 function flamesPart(player, coins, steward = false) {
-  const { list, worn, dark, star } = flameList(player, { steward });
-  // (Starfire can take the colour worn only where that colour's pictures are made)
-  const canMatch = !!star?.on && star.matched.includes(worn || 'gold');
+  const { list, worn: colour, dark, star } = flameList(player, { steward });
+  // The fire shape worn, and the colour it burns in: one of its own, or theirs
+  const shapes = shapeList(player);
+  const own = shapes.list.find((s) => s.id === shapes.worn)?.own || '';
+  const worn = own && shapes.own ? own : colour;
+  // (Starfire can take the colour worn only where that colour's pictures are made; over a
+  // shape it always does)
+  const canMatch = !shapes.worn && !!star?.on && star.matched.includes(worn || 'gold');
   const lines = [
     say('bot_lantern.shop_flames_help'),
     '',
@@ -2301,10 +2354,18 @@ function flamesPart(player, coins, steward = false) {
     ...(star?.on
       ? [
           say(
-            canMatch && star.match
+            shapes.worn || (canMatch && star.match)
               ? 'bot_lantern.shop_flames_worn_star_match'
               : 'bot_lantern.shop_flames_worn_star',
           ),
+        ]
+      : []),
+    ...(shapes.worn
+      ? [
+          say('bot_lantern.shop_flames_worn_shape', {
+            emoji: shapeEmoji(shapes.worn),
+            name: shapeName(shapes.worn),
+          }),
         ]
       : []),
     '',
@@ -2340,17 +2401,29 @@ function flamesPart(player, coins, steward = false) {
         ]
       : []),
   ];
-  const options = list
-    // (one that is unlocked, not bought: offered once it is theirs)
-    .filter((f) => f.id !== worn && (f.owned || (!f.unlock && f.cost <= coins)))
-    .map((f) => ({
+  // The shapes they own (the brazier's own fire among them, to go back)
+  const options = shapes.list
+    .filter((s) => s.id !== shapes.worn)
+    .map((s) => ({
+      label: say(s.id ? 'bot_lantern.shop_shape_wear_opt' : 'bot_lantern.shop_shape_plain_opt', {
+        name: shapeName(s.id),
+      }).slice(0, 100),
+      value: `shape:${s.id}`,
+      emoji: { name: shapeEmoji(s.id) },
+    }));
+  // The colours, the worn shape's own first; one that is unlocked, not bought, once it is theirs
+  const colours = [...(own ? [{ id: own, owned: true }] : []), ...list].filter(
+    (f) => f.id !== worn && (f.owned || (!f.unlock && f.cost <= coins)),
+  );
+  for (const f of colours)
+    options.push({
       label: say(f.owned ? 'bot_lantern.shop_flame_wear_opt' : 'bot_lantern.shop_flame_buy_opt', {
         name: flameName(f.id),
       }).slice(0, 100),
       ...(f.owned ? {} : { description: `${f.cost} 🪙` }),
       value: f.id || 'gold',
       emoji: { name: flameEmoji(f.id) },
-    }));
+    });
   if (dark.owned || dark.cost <= coins)
     options.push({
       label: say(
@@ -2506,11 +2579,35 @@ async function doLook(ctx, { uid, kind, id }) {
   );
 }
 
+/** A fire shape chosen ('' : the brazier's own fire), bought first if it's the trader's this week. */
+async function doShape(ctx, { uid, id }) {
+  const out = await chooseShape({ uid, id, player: await readPlayer(uid) });
+  const named = { emoji: shapeEmoji(id), name: shapeName(id) };
+  if (out.result === 'poor') {
+    return updateShop(
+      ctx,
+      uid,
+      say('bot_lantern.shop_title_poor', { name: named.name, cost: out.cost, coins: out.coins }),
+    );
+  }
+  if (out.result === 'away') return updateShop(ctx, uid, say('bot_lantern.shop_shape_away', named));
+  if (out.result !== 'ok') return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  if (out.bought) await count(uid, 'buy');
+  return updateShop(
+    ctx,
+    uid,
+    out.bought
+      ? say('bot_lantern.shop_shape_bought_now', { ...named, coins: out.coins })
+      : say(id ? 'bot_lantern.shop_shape_now' : 'bot_lantern.shop_shape_plain_now', named),
+  );
+}
+
 /** A flame chosen: stoked in from now on, bought first if it's new to them. */
 async function doFlame(ctx, { uid }) {
   const value = String(ctx.interaction?.data?.values?.[0] || '');
   // The same menu holds the frames and covers (`frame:<id>`, `cover:<id>`; '' the plain one)
   const [kind, look] = value.split(':');
+  if (kind === 'shape' && look !== undefined) return doShape(ctx, { uid, id: look });
   if (kind === 'ach' && look) return doAchShiny(ctx, { uid, id: look });
   if (kind === 'starmatch' && look) {
     const on = look === 'on';

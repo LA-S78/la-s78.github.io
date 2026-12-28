@@ -2536,6 +2536,7 @@ lantern:
   shape_none: Le vrai feu
   shape_storm: Tempête
   shape_phoenix: Phénix
+  shape_frostfire: Frostfire
   shape_colour: Couleur
   shape_indigo: Indigo
   shape_state: Intensité
@@ -2762,10 +2763,24 @@ lantern:
   titles_locked: Vous n'avez pas encore gagné {name}.
   titles_from_trader: Du Marchand Itinérant
   trader_title: Le Marchand Itinérant
-  trader_note: 'Nouvelles marchandises chaque lundi (UTC) : un titre vendu uniquement cette semaine-là, et un objectif auquel toute l''alliance donne des pièces.'
+  trader_note2: 'De nouvelles marchandises chaque lundi (UTC) : une forme de flamme et un titre vendus uniquement cette semaine-là, ainsi qu''un objectif auquel toute l''alliance contribue en pièces.'
   trader_ends: Part {when}
   trader_title_note: 'Titre de la semaine : vendu uniquement cette semaine, et il revient rarement.'
   trader_owned: Le vôtre
+  trader_shape: Forme de flamme de la semaine
+  shape_storm_about: La foudre sous un nuage sombre. Elle brûle dans votre propre couleur, ou dans son propre indigo. À vous pour toujours une fois achetée.
+  shape_phoenix_about: Un oiseau de feu vivant. Il brûle dans votre propre couleur. À vous pour toujours une fois acheté.
+  shape_frostfire_about: Du feu piégé dans une carapace de glace. Il brûle dans votre propre couleur. À vous pour toujours une fois acheté.
+  shapes_head: Forme
+  colours_head: Couleur
+  shape_plain: Feu du brasero
+  shape_use: Utiliser cette forme
+  shape_own_note: Couleur propre à cette forme
+  shape_star_note: Un ciel nocturne de la couleur de votre flamme.
+  shape_now: 'Vos alimentations brûlent maintenant sous cette forme : {name}.'
+  shape_plain_now: Vos alimentations sont revenues au feu du brasero.
+  shape_bought: "{name} est à vous : vos alimentations brûlent maintenant sous cette forme. Changez-la dans l'onglet Style."
+  shape_away: "{name} est parti avec le marchand. Il reviendra dans une autre semaine."
   trader_goal_title: L'objectif de l'alliance
   trader_goal_next: Atteignez-le ensemble et la chance d'obtention de chacun augmente de {pct}% pendant {hours} heures.
   trader_goal_note: Pièces de tout le monde cette semaine

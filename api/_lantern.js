@@ -85,7 +85,7 @@ import {
   boosted,
   hearthNow,
 } from './_lantern_shop.js';
-import { flameOf, trialOf, wornFlame } from './_lantern_flames.js';
+import { flameOf, shapeLook, trialOf, wornFlame, wornShape } from './_lantern_flames.js';
 import { emberOf, wornEmber } from './_lantern_embers.js';
 // (A cycle: the events use the oil's rules here; only functions cross it, called later)
 import { dampOn, eventView, relitEvent } from './_lantern_events.js';
@@ -373,8 +373,8 @@ export function applyStoke(
         name,
         at: now,
         ...(flameOf(flame) ? { flame: flameOf(flame) } : {}),
-        // (a Steward's trial of a fire shape: the page's picture; `flame` stands in elsewhere)
-        ...(trialOf(shape) ? { shape } : {}),
+        // (a fire shape: `flame`, the nearest look, stands in where it can't be shown)
+        ...(shapeLook(shape) ? { shape } : {}),
         ...(emberOf(ember?.style)
           ? { ember: emberOf(ember.style), ...(ember.match ? { match: 1 } : {}) }
           : {}),
@@ -806,6 +806,13 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     // Starfire over the colour, likewise, and its "match my flame colour" switch
     ...(h.star === undefined ? {} : { star: h.star }),
     starMatch: h.starMatch || '',
+    // Fire shapes (api/_lantern_flames.js): the one worn ('' = the brazier's own fire), those
+    // bought, and whether one with a colour of its own burns in it ('0': no)
+    shape: h.shape || '',
+    shapes: String(h.shapes || '')
+      .split(',')
+      .filter(Boolean),
+    shapeOwn: h.shapeOwn || '',
     // A Steward's trial of a fire shape (setTrial, api/_lantern_flames.js; '' : off)
     ...(trialOf(h.trial) ? { trial: h.trial } : {}),
     // Frames and album covers (api/_lantern_looks.js): the ones worn ('' = plain) and bought
@@ -1506,7 +1513,7 @@ export function beaconView(b, uid, now, { reveal = false } = {}) {
           mine: Boolean(uid) && b.last.uid === uid,
           // The last stoker's flame colour: the brazier burns in it
           ...(flameOf(b.last.flame) ? { flame: flameOf(b.last.flame) } : {}),
-          ...(trialOf(b.last.shape) ? { shape: b.last.shape } : {}),
+          ...(shapeLook(b.last.shape) ? { shape: b.last.shape } : {}),
           // and their ember style, with whether it takes their flame's colours
           ...(emberOf(b.last.ember)
             ? { ember: emberOf(b.last.ember), ...(b.last.match ? { emberMatch: true } : {}) }
@@ -1762,6 +1769,9 @@ export async function stoke({
           'star',
           'starMatch',
           'trial',
+          'shape',
+          'shapes',
+          'shapeOwn',
         ],
         ['GET', k.dropHold],
       ],
@@ -1771,14 +1781,19 @@ export async function stoke({
     if (blocked) return blocked;
     const stickers = withRarities(rarity);
     const hearthAt = hearthNow(flatHash(hearth), now);
-    const trial = steward ? trialOf(mine?.[15]) : null;
-    const worn = wornFlame({
+    const trial = steward ? trialOf(mine?.[15], now) : null;
+    const wears = {
       flame: mine?.[2],
       flames: String(mine?.[6] || '').split(','),
       dark: mine?.[7],
       star: mine?.[13],
       starMatch: mine?.[14],
-    });
+      shape: mine?.[16],
+      shapes: String(mine?.[17] || '').split(','),
+      shapeOwn: mine?.[18],
+    };
+    // (a Steward trying a fire shape: that; else the shape they wear, if any)
+    const shape = trial || shapeLook(wornShape(wears).look);
     const out = applyStoke(parse(raw), {
       now,
       uid,
@@ -1787,9 +1802,9 @@ export async function stoke({
       stickers,
       hearth: hearthAt,
       // The look they stoke in: their colour, with black or Starfire over it if those are on
-      // (a Steward trying a fire shape: that, and the look nearest to it)
-      flame: trial ? trial.flame : worn.look,
-      shape: trial?.shape,
+      // (in a fire shape: that, and the look nearest to it)
+      flame: shape ? shape.flame : wornFlame(wears).look,
+      shape: shape?.shape,
       ember: wornEmber({ ember: mine?.[10], embers: mine?.[11], emberMatch: mine?.[12] }),
       rewardAt: mine?.[3],
       fig: mine?.[8],

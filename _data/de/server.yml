@@ -725,6 +725,8 @@ bot_lantern:
   trader_help: Jeden Montag (UTC) neue Waren; diese Woche verfügbar bis {when}.
   trader_title: "**Titel der Woche:** {name} · {cost} 🪙 (nur diese Woche verkauft; kommt selten wieder)"
   trader_title_owned: "**Titel der Woche:** {name} · ✅ deiner"
+  trader_shape: "**Flammenform der Woche:** {emoji} {name} · {cost} 🪙 (eine Form pro Woche; nach dem Kauf für immer deine)"
+  trader_shape_owned: "**Flammenform der Woche:** {emoji} {name} · ✅ deine"
   trader_goal: "**Ziel der Allianz:** Münzen gemeinsam geben. Bei {need} 🪙 steigt die Fundchance für alle um {pct}% für {hours} Stunden."
   trader_goal_bar: "{bar} {given}/{need} 🪙"
   trader_goal_done: "✅ Das Ziel dieser Woche ist erreicht. Ein neues startet am Montag."
@@ -747,6 +749,18 @@ bot_lantern:
   flame_starfire: Sternenfeuer
   flame_white: Weiß
   flame_black: Schwarz
+  flame_indigo: Indigo
+  shape_plain: Beckenfeuer
+  shape_storm: Sturm
+  shape_phoenix: Phönix
+  shape_frostfire: Frostfeuer
+  shop_flames_worn_shape: "**In der Form von:** {emoji} {name}"
+  shop_shape_wear_opt: 'Flammenform: {name}'
+  shop_shape_plain_opt: 'Flammenform: zurück zum Beckenfeuer'
+  shop_shape_now: "{emoji} Deine Schürvorgänge brennen jetzt in dieser Form: **{name}**."
+  shop_shape_plain_now: "🔥 Deine Schürvorgänge brennen wieder als Beckenfeuer."
+  shop_shape_bought_now: "{emoji} **{name}** gehört dir: Deine Schürvorgänge brennen jetzt in dieser Form. 🪙 {coins} verbleiben."
+  shop_shape_away: "{emoji} **{name}** ist mit dem Händler weitergezogen. Sie kehrt in einer anderen Woche zurück."
   shop_title_flames: "🔥 Flammenfarben"
   shop_flames_help: 'Schüre in deiner eigenen Farbe: Das Leuchtfeuer brennt darin, im Bild und auf der Website, bis jemand anderes schürt. Gekaufte Farben gehören dir für immer.'
   shop_flames_worn: "**Du schürst in:** {emoji} {name}"
