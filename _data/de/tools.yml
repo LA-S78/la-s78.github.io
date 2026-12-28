@@ -2771,6 +2771,7 @@ lantern:
   trader_owned: Dein
   trader_shape: Flammenform der Woche
   trader_frame_note: Ein Rahmen für dein Profilbild, in den Farben deiner Flamme.
+  trader_cover_note: Ein Buch für dein Album, in den Farben deiner Flamme.
   shape_storm_about: Blitze unter einer dunklen Wolke. Es brennt in deiner eigenen Farbe oder in seinem eigenen Indigo. Nach dem Kauf dauerhaft dein.
   shape_phoenix_about: Ein Vogel aus lebendigem Feuer. Er brennt in deiner eigenen Farbe. Nach dem Kauf dauerhaft dein.
   shape_frostfire_about: Feuer, eingeschlossen in einer Eishülle. Es brennt in deiner eigenen Farbe. Nach dem Kauf dauerhaft dein.

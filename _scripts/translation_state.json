@@ -4357,7 +4357,6 @@
       "look_cover_storm"
     ],
     "de/lantern": [
-      "trader_cover_note",
       "look_frame_phoenix",
       "look_cover_phoenix",
       "look_frame_frostfire",
@@ -4397,7 +4396,6 @@
       "look_cover_storm"
     ],
     "fr/lantern": [
-      "look_cover_frostfire",
       "look_frame_storm",
       "look_cover_storm"
     ],
@@ -4414,8 +4412,6 @@
       "look_cover_storm"
     ],
     "it/lantern": [
-      "look_cover_phoenix",
-      "look_frame_frostfire",
       "look_cover_frostfire",
       "look_frame_storm",
       "look_cover_storm"
