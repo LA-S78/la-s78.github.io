@@ -24,6 +24,8 @@ alliance_page:
     text: "The following players are banned from NAP alliances and are kill-on-sight:"
     text2: "The following alliances are kill-on-sight:"
 guides_page:
+  schedule:
+    time: "Time"
   strategy:
     title: "Game Strategy"
   events:
@@ -38,20 +40,6 @@ guides_page:
 home_page:
   pinned:
     title: "Pinned Pages"
-  directories:
-    title: "Directories"
-    rules:
-      title: "Server Rules"
-      sub: "Rules, routines, and punishments"
-    guides:
-      title: "Game Guides"
-      sub: "Mechanics, strategies, & builds"
-    alliance:
-      title: "Alliance & Diplomacy"
-      sub: "Ranks, diplomatic status, & territory agreements"
-    calendar:
-      title: "Event Calendar"
-      sub: "Alliance & server events, and the Capitol rotation"
 writers_page:
   usage:
     title: "Markdown Usage"

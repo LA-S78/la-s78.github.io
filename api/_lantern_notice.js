@@ -7,7 +7,15 @@
 
 import { say, sayCount } from './_messages.js';
 import { newAchievements, playerLevel, shinyChance } from './_lantern.js';
-import { STICKERS, isAfar, isExtra, isHero, stickerAlliance } from './_lantern_stickers.js';
+import {
+  STICKERS,
+  eraOf,
+  isAfar,
+  isExtra,
+  isFire,
+  isHero,
+  stickerAlliance,
+} from './_lantern_stickers.js';
 
 /** A length of time in words: "1 minute", "38 minutes", "4 hours". */
 export function duration(ms) {
@@ -84,8 +92,12 @@ export function dailyLine(daily) {
   });
 }
 
-/** A stoke or relight (api/_lantern.js stoke); `daily: false` leaves the daily bonus out. */
-export function stokeNotice(out, { time, daily = true }) {
+/**
+ * A stoke or relight (api/_lantern.js stoke); `daily: false` leaves the daily bonus out. `brief`
+ * (the page, owner, 2026-12-27): without what the page shows anyway, the player's level when it
+ * didn't go up (the Profile tab) and the waits (the Stoke button, Info).
+ */
+export function stokeNotice(out, { time, daily = true, brief = false }) {
   const v = {
     fuel: Math.round(out.fuel),
     added: out.added,
@@ -111,8 +123,10 @@ export function stokeNotice(out, { time, daily = true }) {
   }
   if (daily && out.daily) lines.push(dailyLine(out.daily));
   if (out.dropped) lines.push(say('bot_lantern.n_dropped'));
-  if (out.rewarded) lines.push(levelLine(out.xpTotal, out.xp + (out.daily?.xp || 0)));
+  if (out.rewarded)
+    lines.push((brief ? levelUpLine : levelLine)(out.xpTotal, out.xp + (out.daily?.xp || 0)));
   lines.push(...earnedLines(out.achieved));
+  if (brief) return lines.filter(Boolean);
   lines.push(
     out.rewarded
       ? say('bot_lantern.n_next_rewards', { when: time(out.next), again: time(out.rewardAt) })
@@ -121,8 +135,8 @@ export function stokeNotice(out, { time, daily = true }) {
   return lines;
 }
 
-/** A claim (api/_lantern.js claim), or too late for one. */
-export function claimNotice(out, { time, now = Date.now() }) {
+/** A claim (api/_lantern.js claim), or too late for one. `brief`: as stokeNotice's. */
+export function claimNotice(out, { time, now = Date.now(), brief = false }) {
   if (out.gone) {
     const last = out.lastClaim;
     return [
@@ -141,25 +155,38 @@ export function claimNotice(out, { time, now = Date.now() }) {
     }),
   ];
   if (boost) lines.push(say('bot_lantern.n_boost', { mult: boost.mult, when: time(boost.until) }));
-  lines.push(levelLine(xpTotal, xp), ...earnedLines(out.achieved));
-  return lines;
+  lines.push((brief ? levelUpLine : levelLine)(xpTotal, xp), ...earnedLines(out.achieved));
+  return lines.filter(Boolean);
 }
 
-/** A sticker's tag before its name: its alliance, 🦸 a hero, 🎲 an extra, 🌍 from afar. */
+/** A sticker's tag before its name: its alliance, 🦸 a hero, ⏳ from an era, 🔥 from this game, 🎲 an extra, 🌍 from afar. */
 export const tagOf = (s) =>
-  isHero(s) ? '🦸' : isExtra(s) ? '🎲' : isAfar(s) ? '🌍' : `[${stickerAlliance(s)}]`;
+  isHero(s)
+    ? '🦸'
+    : eraOf(s)
+      ? '⏳'
+      : isFire(s)
+        ? '🔥'
+        : isExtra(s)
+          ? '🎲'
+          : isAfar(s)
+            ? '🌍'
+            : `[${stickerAlliance(s)}]`;
 
 /**
  * A sticker's picture on the site: a Shiny of a sticker with animated effects moves (its
- * `-shiny.webp`, the effects over the sticker); anything else is the still picture.
+ * `-shiny.webp`, the effects over the sticker); a Shiny of one with a Shiny base and no
+ * animation yet is that base; anything else is the still picture.
  */
 export function stickerPicture(site, sticker, shiny = false) {
   const s = STICKERS.find((x) => x.id === (sticker?.id || sticker)) || sticker;
   const id = encodeURIComponent(s?.id || sticker);
   return shiny && s?.shinyFx
     ? `${site}/images/lantern/stickers/shiny/${id}-shiny.webp`
-    : // An edited sticker's new picture under a new address, so Discord doesn't show the old one
-      `${site}/images/lantern/stickers/${id}.webp${s?.edited ? `?v=${s.edited}` : ''}`;
+    : shiny && s?.shinyBase
+      ? `${site}/images/lantern/stickers/shiny/${id}-base.webp?v=${s.shinyBase}`
+      : // An edited sticker's new picture under a new address, so Discord doesn't show the old one
+        `${site}/images/lantern/stickers/${id}.webp${s?.edited ? `?v=${s.edited}` : ''}`;
 }
 
 /**
@@ -203,19 +230,27 @@ export function giftLine(gift) {
 export function eventNotice(kind, out, { spot } = {}) {
   const r = out?.result || 'none';
   if (r === 'none') return [say('bot_lantern.event_over')];
+  if (r === 'poor' && kind === 'chip') return [say('bot_lantern.chip_poor')];
   if (r === 'poor') return [say('bot_lantern.event_poor', { cost: out.cost, coins: out.coins })];
   if (r === 'already') {
-    const who = { shield: 'gale', dry: 'damp', search: 'thief' }[kind] || 'gale';
+    const who =
+      { shield: 'gale', dry: 'damp', search: 'thief', skip: 'rescue', wish: 'star' }[kind] ||
+      'gale';
     return [say(`bot_lantern.${who}_already`)];
   }
+  if (r === 'spent')
+    return [say(kind === 'chest' ? 'bot_lantern.chest_spent' : 'bot_lantern.torches_spent')];
+  if (r === 'tried') return [say('bot_lantern.chest_tried')];
   if (r === 'searched') return [say('bot_lantern.thief_searched')];
   if (r === 'miss') return [say('bot_lantern.thief_miss', { n: Number(spot) + 1 })];
   const v = {
     xp: out.xp,
     coins: out.coins,
     total: out.coinsTotal,
-    have: out.have,
+    have: out.have ?? out.lit,
     need: out.need,
+    right: out.right,
+    each: out.each,
     n: kind === 'search' ? out.stolen : out.used,
     cost: out.cost,
     fuel: out.fuel,
@@ -225,9 +260,20 @@ export function eventNotice(kind, out, { spot } = {}) {
     {
       shield: r === 'calmed' ? 'n_gale_calmed' : 'n_gale_shield',
       search: 'n_thief_caught',
+      torch: `${r === 'lit' ? 'n_torches_lit' : 'n_torch'}${out.trial ? '_trial' : ''}`,
+      chest: `${r === 'opened' ? 'n_chest_opened' : 'n_chest_wrong'}${out.trial ? '_trial' : ''}`,
       dry: r === 'dried' ? 'n_dried' : 'n_dry',
       kindling: 'n_kindling',
-      chip: r === 'bought' ? (out.relit ? 'n_caravan_relit' : 'n_caravan_bought') : 'n_chip',
+      wish: out.gift ? 'n_wish_sticker' : out.coins ? 'n_wish_coins' : 'n_wish_xp',
+      chip:
+        r !== 'bought'
+          ? 'n_chip'
+          : out.rescue
+            ? 'n_rescue_bought'
+            : out.relit
+              ? 'n_caravan_relit2'
+              : 'n_caravan_bought',
+      skip: r === 'sent' ? 'n_rescue_sent' : 'n_rescue_skip',
     }[kind] || 'n_gale_shield';
   return [
     say(`bot_lantern.${key}`, v),

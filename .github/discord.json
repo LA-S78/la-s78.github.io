@@ -709,6 +709,21 @@
               "disabled": true
             },
             {
+              "name": "🌠 Send a shooting star now (Stewards)",
+              "value": "event-star",
+              "disabled": true
+            },
+            {
+              "name": "🏮 Signal lanterns now: a trial, no rewards (Stewards)",
+              "value": "event-torches",
+              "disabled": true
+            },
+            {
+              "name": "🔐 Sealed chest now: a trial, no rewards (Stewards)",
+              "value": "event-chest",
+              "disabled": true
+            },
+            {
               "name": "⏹️ End the running event now (Stewards)",
               "value": "event-end",
               "disabled": true

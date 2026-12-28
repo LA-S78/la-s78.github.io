@@ -40,9 +40,11 @@ repomix-output.xml
 /api/_alliances_data.js
 /api/_event_types.js
 /api/_seasons_data.js
+/api/_flame_store_data.js
 /js/alliance-defaults.js
 /js/ui-icons.js
 /api/_font_data.js
+/api/_build_stamp.js
 /api/_card_fonts.js
 # Root pages generated from _source/ "page--" blocks
 /index.md

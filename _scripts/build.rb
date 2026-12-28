@@ -184,6 +184,9 @@ FileUtils.cp('site.webmanifest', SITE)
 FileUtils.cp('_deploy/redirect.html', File.join(SITE, 'index.html'))
 # /reset (vercel.json): a plain page, so it needs no serverless function (Hobby plan: 12 at most)
 FileUtils.cp('_deploy/reset.html', File.join(SITE, 'reset.html'))
+# The Android app and this site belong together (android/README.md). Served as
+# /.well-known/assetlinks.json (vercel.json): the deploy leaves out names starting with a dot.
+FileUtils.cp('_deploy/assetlinks.json', SITE)
 
 # Quick single-language builds skip the root build, which normally produces /sw.js.
 if options[:lang] && !File.exist?(File.join(SITE, 'sw.js'))
@@ -246,6 +249,24 @@ abort 'build: no Christmas season found in js/theme-init.js (the Lantern needs i
 File.write('api/_seasons_data.js', "export default #{JSON.generate(seasons)};\n")
 puts "Generated api/_seasons_data.js (#{seasons.map { |x| x['id'] }.join(', ')})"
 
+# Where the server finds the coloured flames' pictures (api/_lantern_store.js): their folder in the
+# picture store, or '' for the site's own copies
+site_config = YAML.load_file('_config.yml')
+store_at = [site_config['picture_host'], site_config['picture_flames']].map(&:to_s)
+flame_store = store_at.any?(&:empty?) ? '' : "https://#{store_at[0]}/lantern/flames/#{store_at[1]}"
+File.write('api/_flame_store_data.js', "export default #{JSON.generate(flame_store)};\n")
+puts "Generated api/_flame_store_data.js (#{flame_store.empty? ? 'no store' : flame_store})"
+
+# Which build this is, so the test site notices an update and fills the test player's data again
+# (api/_test_player.js), unless the update's message has "[keep test data]" in it. (On GitHub
+# the message is the pushed commit's: the translator may have added its own on top since.)
+event = JSON.parse(File.read(ENV['GITHUB_EVENT_PATH'], encoding: 'UTF-8')) rescue {}
+message = event.dig('head_commit', 'message') || `git log -1 --format=%B 2>/dev/null`.to_s
+build_id = ENV['GITHUB_RUN_ID'] ? "#{ENV['GITHUB_RUN_ID']}-#{ENV['GITHUB_RUN_ATTEMPT']}" : "local-#{Time.now.to_i}"
+build_stamp = { 'id' => build_id, 'keep' => message.include?('[keep test data]') }
+File.write('api/_build_stamp.js', "export default #{JSON.generate(build_stamp)};\n")
+puts "Generated api/_build_stamp.js (#{build_id}#{build_stamp['keep'] ? ', test data kept' : ''})"
+
 alliances = YAML.load_file('_data/alliances.yml')
 File.write('api/_alliances_data.js', "export default #{JSON.generate(alliances)};\n")
 puts "Generated api/_alliances_data.js (#{alliances['colors'].size} alliance colours)"
@@ -282,10 +303,27 @@ unless system('node', '_scripts/lantern_prep.mjs', File.join(SITE, 'images/lante
   warn 'Warning: Lantern picture prep failed; the servers will draw these themselves.'
 end
 
+# The page asks the picture store for the coloured flames by their fingerprint: a repaint that
+# was never uploaded would leave the old pictures showing
+step 'Checking the stored flame pictures'
+abort 'The stored flame pictures are out of date.' unless system('node', '_scripts/store_flames.mjs')
+
 step 'Staging serverless functions and Vercel config'
 FileUtils.cp_r('api', SITE)
 Dir['package*.json'].each { |f| FileUtils.cp(f, SITE) }
 FileUtils.cp('vercel.json', SITE) if File.exist?('vercel.json')
+
+# The coloured fires are in the picture store, so the published site goes without them (owner,
+# 2026-12-27: about 310 MB of every deploy). A network that blocks the store's own address gets
+# them through the site (/lantern-fire/*, api/_lantern_store.js). The scenes' light stays (the
+# page's CSS uses it).
+unless flame_store.empty?
+  step 'Leaving out the pictures kept in the store'
+  left_out = Dir[File.join(SITE, 'images/lantern/flames/**/{brazier,post}-*.webp')]
+  left_out_mb = left_out.sum { |f| File.size(f) } / 1_048_576
+  FileUtils.rm(left_out)
+  puts "#{left_out.size} pictures, #{left_out_mb} MB"
+end
 
 puts "\nBuild finished in #{(Time.now - started).round(1)}s."
 

@@ -27,14 +27,15 @@
    * Odds & ends start Rare, players Common (owner, 2026-12-20: "Rare is the usual rarity"),
    * heroes Epic (owner, 2026-12-23), until the rarity is picked by hand.
    */
-  const START_RARITY = { extra: 'rare', hero: 'epic' };
+  // (the eras Rare, the fire game's own Epic: owner, 2026-12-26)
+  const START_RARITY = { extra: 'rare', hero: 'epic', era1: 'rare', era2: 'rare', fire: 'epic' };
   function defaultRarity(kindSelect, raritySelect) {
     if (raritySelect.dataset.touched) return;
     raritySelect.value = START_RARITY[kindSelect.value] || 'common';
   }
   /** Not a player (Odds & ends, a hero): no player's name, ID, alliance or rank to give. */
-  const noPlayer = (kind) => kind === 'extra' || kind === 'hero';
-  const KINDS = ['member', 'guest', 'hero', 'extra'];
+  const noPlayer = (kind) => ['extra', 'hero', 'era1', 'era2', 'fire'].includes(kind);
+  const KINDS = ['member', 'guest', 'hero', 'era1', 'era2', 'fire', 'extra'];
   const WORK_SIDE = 1200; // the sticker is made at most this size, then fitted to 480 by the server
   const MAX_SEND = 3_000_000; // each picture, as the server takes it
   // A whole request (both pictures, as text): Vercel refuses anything over 4.5 MB before the
@@ -259,7 +260,7 @@
         <label class="sn-field"><span>${esc(L('name'))}</span><input type="text" id="sn-name" maxlength="40" autocomplete="off"></label>
         <label class="sn-field"><span>${esc(L('id'))}</span><input type="text" id="sn-id" maxlength="24" autocomplete="off" pattern="[a-z0-9]{2,24}"></label>
         <label class="sn-field"><span>${esc(L('kind'))}</span><select id="sn-kind" data-site-select>
-          ${opt('member', L('kind_member'), true)}${opt('guest', L('kind_guest'))}${opt('hero', L('kind_hero'))}${opt('extra', L('kind_extra'))}</select></label>
+          ${opt('member', L('kind_member'), true)}${opt('guest', L('kind_guest'))}${opt('hero', L('kind_hero'))}${opt('era1', L('kind_era1'))}${opt('era2', L('kind_era2'))}${opt('fire', L('kind_fire'))}${opt('extra', L('kind_extra'))}</select></label>
         <label class="sn-field sn-player"><span>${esc(L('player_either'))}</span><input type="text" id="sn-player" maxlength="40" autocomplete="off"></label>
         <label class="sn-field sn-player"><span>${esc(L('rank'))}</span><select id="sn-rank" data-site-select>${RANKS.map((r) => opt(r, r, r === 'R3')).join('')}</select></label>
         <label class="sn-field sn-guest"><span>${esc(L('alliance'))}</span><input type="text" id="sn-alliance" maxlength="8" autocomplete="off"></label>
@@ -410,7 +411,15 @@
     function sendLabel() {
       $('sn-send').querySelector('span').textContent = state.reviewed
         ? L('send_anyway')
-        : L(state.edit ? 'send_edit' : state.alt ? 'send_alt' : 'send');
+        : L(
+            state.edit
+              ? 'send_edit'
+              : state.alt
+                ? state.alt.shiny
+                  ? 'send_shiny'
+                  : 'send_alt'
+                : 'send',
+          );
     }
     function clearReview() {
       state.reviewed = null;
@@ -572,6 +581,7 @@
       $('sn-edit-cancel').querySelector('span').textContent = L('edit_cancel');
       clearReview();
       $('sn-make').hidden = true;
+      window.StewardFolds?.reveal(el);
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       say(L('edit_loading', { name }));
       ready();
@@ -604,26 +614,38 @@
      * game, made from a raw picture like a new one. Its name, who it is, rank and rarity are
      * the sticker's own, so they show locked; only the pictures are sent.
      */
-    function startAlt({ id, name, rank, rarity, guest }) {
+    function startAlt({ id, name, rank, rarity, guest, shiny = false }) {
       leaveEdit();
       $('sn-form').reset();
       delete $('sn-rarity').dataset.touched;
       state.idTouched = true;
-      state.alt = { id, name };
+      // (`shiny`: a Shiny base, owner 2026-12-25: the same steps, kept as the Shiny's picture)
+      state.alt = { id, name, shiny };
       $('sn-name').value = name;
       $('sn-id').value = id;
       $('sn-kind').value =
-        guest === 'heroes' ? 'hero' : guest === 'extras' ? 'extra' : guest ? 'guest' : 'member';
+        guest === 'heroes'
+          ? 'hero'
+          : /^(era[12]|fire)$/.test(guest || '')
+            ? guest
+            : guest === 'extras'
+              ? 'extra'
+              : guest
+                ? 'guest'
+                : 'member';
       if (rank) $('sn-rank').value = rank;
       $('sn-rarity').value = rarity;
       showKind();
       for (const x of ALT_LOCKED) $(x).disabled = true;
       $('sn-form').classList.add('is-alt');
       $('sn-editing').hidden = false;
-      $('sn-editing-text').textContent = L('alt_adding', { name });
-      $('sn-edit-cancel').querySelector('span').textContent = L('alt_cancel');
+      $('sn-editing-text').textContent = L(shiny ? 'shiny_adding' : 'alt_adding', { name });
+      $('sn-edit-cancel').querySelector('span').textContent = L(
+        shiny ? 'shiny_cancel' : 'alt_cancel',
+      );
       clearReview();
       $('sn-make').hidden = true;
+      window.StewardFolds?.reveal(el);
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       say('');
       ready();
@@ -647,6 +669,7 @@
         ok: false,
         json: {},
       }));
+      window.StewardFolds?.reveal(el);
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (!ok) say(errorText(json.error, true), 'bad');
       else say(L('undo_sent', { name }), 'ok');
@@ -698,9 +721,11 @@
         ? L(
             change === 'alt'
               ? 'error_alt_waiting'
-              : change === 'altedit'
-                ? 'error_altedit_waiting'
-                : 'error_edit_waiting',
+              : change === 'shiny'
+                ? 'error_shiny_waiting'
+                : change === 'altedit'
+                  ? 'error_altedit_waiting'
+                  : 'error_edit_waiting',
           )
         : code === 'too_big'
           ? L('too_big')
@@ -708,6 +733,7 @@
                 'pending',
                 'has_alt',
                 'no_alt',
+                'animated',
                 'not_edited',
                 'name',
                 'id',
@@ -799,17 +825,22 @@
           return;
         }
         if (state.alt) {
-          const { id, name } = state.alt;
-          const { ok, json } = await post({ type: 'lantern_sticker', alt: id, raw, sticker });
+          const { id, name, shiny } = state.alt;
+          const { ok, json } = await post({
+            type: 'lantern_sticker',
+            [shiny ? 'shinyBase' : 'alt']: id,
+            raw,
+            sticker,
+          });
           if (!ok) {
-            say(errorText(json.error, 'alt'), 'bad');
+            say(errorText(json.error, shiny ? 'shiny' : 'alt'), 'bad');
             return;
           }
           leaveEdit();
           $('sn-form').reset();
           state.idTouched = false;
           showKind();
-          say(L('sent_alt', { name }), 'ok');
+          say(L(shiny ? 'sent_shiny' : 'sent_alt', { name }), 'ok');
           await load();
           return;
         }

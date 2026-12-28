@@ -1,26 +1,26 @@
-# Translates the tools' text (_data/en/tools.yml) into the site's other languages with
-# Gemini, one top-level section at a time (owner decision, 2026-11-12; maintainer review):
+# Translates the tools' text (_data/en/tools.yml, ui.yml, server.yml) into the site's other
+# languages with Gemini, line by line, each line seen in its whole section (owner decisions,
+# 2026-11-12 and 2026-12-27):
 #
 #   - The English file is the only one people edit. Each top-level key (e.g. `dashboard`)
 #     is a section (aim for about 25–60 strings each).
-#   - When anything in a section's English changes, that whole section is translated again
-#     for every language (so wording stays consistent with its neighbours). Unchanged
-#     sections are not sent again.
-#   - What was translated from which English is remembered in _scripts/translation_state.json
-#     (a fingerprint of each section's English per language).
+#   - Only lines that are new, changed or missing are translated. Gemini is still shown the
+#     whole section, in English and as it reads today in that language, so a line keeps its
+#     context and matches its neighbours' wording; it just doesn't write them all out again.
+#   - Every line is checked on its own: it must keep its {placeholders}. Good lines are saved
+#     even if others in the same reply are bad; bad ones are asked for once more, then left for
+#     the next push (the line keeps its current text, or shows in English if it has none).
+#     Russian and Ukrainian add a `_few` form (2–4) beside each `_one`/`_other` pair; a
+#     missing one is asked for like a bad line.
+#   - _scripts/translation_state.json remembers a fingerprint of each English line ("lines")
+#     and what each language still waits for ("pending").
 #   - Text goes to Gemini and back as JSON (no YAML quoting pitfalls, e.g. French "Statut : …").
-#   - A reply is only saved if it has the English keys and keeps every {placeholder};
-#     otherwise that section stays as it was (the site shows English until the next run).
-#     Russian and Ukrainian may add a `_few` form (2–4) beside each `_one`/`_other` pair.
 #   - Human fixes go in _data/translation_overrides.yml (lang → section → key); they are laid
 #     over the translation every run, so they survive re-translations.
 #
 # Runs in CI on pushes to main/dev (see .github/workflows/workflow.yml), before the build.
 #   GEMINI_API_KEY=... ruby _scripts/translate_sections.rb            translate what changed
 #   ruby _scripts/translate_sections.rb --check                         list what would be sent
-#   ruby _scripts/translate_sections.rb --adopt                         mark existing translations that
-#     already have every English key (and its {placeholders}) as up to date, so they aren't sent
-#     again until their English changes (used once when ui.yml joined, keeping its hand translations)
 
 require 'yaml'
 require 'json'
@@ -35,6 +35,8 @@ FILES = %w[tools ui server].freeze # _data/en/<name>.yml files translated this w
 # Sections left alone: in ui.yml, guide titles and their tab anchors come from the guides'
 # own translations (_scripts/sync_ui_data.rb adds them at build time); Gemini mustn't replace them.
 SKIP_SECTIONS = { 'ui' => %w[guides nav_anchors] }.freeze
+# The game's page, Discord and sticker tools, and the Steward pages that speak of them
+LANTERN_SECTIONS = /lantern|\Asticker_|\A(?:bot_commands|steward|image_review|key_maker|usage_card)\z/
 LANGS = %w[de es fr ru tr uk it].freeze
 LANG_NAMES = { 'de' => 'German', 'es' => 'Spanish', 'fr' => 'French', 'ru' => 'Russian',
                'tr' => 'Turkish', 'uk' => 'Ukrainian', 'it' => 'Italian' }.freeze
@@ -46,17 +48,22 @@ VERBS = { 'tr' => 'the usual UI imperative (e.g. "Kopyala")' }.freeze
 FEW_PLURAL = %w[ru uk].freeze # languages with a separate form for 2–4
 STATE_FILE = '_scripts/translation_state.json'
 OVERRIDES_FILE = '_data/translation_overrides.yml'
-COOLDOWN = 8 # seconds between Gemini calls
+PACE = 6 # seconds between the starts of two Gemini calls (at most 10 a minute, for the free tier)
+WORKERS = 3 # languages translated at the same time
+# Lines asked for in one call (a call's length is what it writes, so long lists are split; a
+# later call sees the lines the earlier ones translated).
+BATCH_LINES = 60
+BATCH_CHARS = 6000
+CONTEXT_CHARS = 60_000 # of the sections shown with them
 # The whole run's time (2026-11-23: a slow Gemini held a deploy for over an hour, each call
 # waiting out timeouts and retries). Once it's used up no new call starts: what's left keeps
-# its current text and is translated on a later push (its state isn't marked done).
+# its current text and is translated on a later push (it stays pending).
 BUDGET = Integer(ENV.fetch('TRANSLATE_BUDGET_SECONDS', '900'))
 STARTED = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 def over_budget?
   Process.clock_gettime(Process::CLOCK_MONOTONIC) - STARTED > BUDGET
 end
 CHECK_ONLY = ARGV.include?('--check')
-ADOPT = ARGV.include?('--adopt')
 
 def fingerprint(value)
   Digest::SHA256.hexdigest(JSON.generate(value))[0, 16]
@@ -72,84 +79,65 @@ def extra_plural_keys(en_hash, lang)
   en_hash.keys.map(&:to_s).grep(/_other\z/).map { |k| k.sub(/_other\z/, '_few') }
 end
 
-# The English keys (and list lengths) at every level, every string keeps its {placeholders}.
-def same_shape?(en, tr, lang)
-  case en
-  when Hash
-    return false unless tr.is_a?(Hash)
-    keys = tr.keys.map(&:to_s)
-    extra = keys - en.keys.map(&:to_s)
-    return false unless (en.keys.map(&:to_s) - keys).empty? && (extra - extra_plural_keys(en, lang)).empty?
-    extra.each do |few|
-      return false unless same_shape?(en[few.sub(/_few\z/, '_other')], tr[few], lang)
-    end
-    en.all? { |k, v| same_shape?(v, tr[k.to_s], lang) }
-  when Array
-    tr.is_a?(Array) && tr.length == en.length && en.each_with_index.all? { |v, i| same_shape?(v, tr[i], lang) }
-  when String
-    tr.is_a?(String) && !tr.strip.empty? && placeholders(tr) == placeholders(en)
-  else
-    tr == en
+# A section as { "key" or "group.key" => text }, and back again.
+def flat(node, prefix = '')
+  return {} unless node.is_a?(Hash)
+  node.each_with_object({}) do |(k, v), out|
+    v.is_a?(Hash) ? out.merge!(flat(v, "#{prefix}#{k}.")) : out["#{prefix}#{k}"] = v
   end
 end
 
-# What's wrong with a reply, for the log (nil when it matches): the first key that differs.
-def shape_problem(en, tr, lang, path = '')
-  case en
-  when Hash
-    return "#{path.empty? ? 'the section' : path} isn't a group of texts" unless tr.is_a?(Hash)
-    keys = tr.keys.map(&:to_s)
-    missing = en.keys.map(&:to_s) - keys
-    return "#{path}#{missing.first} is missing" unless missing.empty?
-    extra = keys - en.keys.map(&:to_s) - extra_plural_keys(en, lang)
-    return "#{path}#{extra.first} isn't in the English" unless extra.empty?
-    (keys - en.keys.map(&:to_s)).each do |few|
-      problem = shape_problem(en[few.sub(/_few\z/, '_other')], tr[few], lang, "#{path}#{few}")
-      return problem if problem
-    end
-    en.each do |k, v|
-      problem = shape_problem(v, tr[k.to_s], lang, "#{path}#{k}.")
-      return problem if problem
-    end
-    nil
-  when Array
-    return "#{path.chomp('.')} has #{tr.is_a?(Array) ? tr.length : 'no'} items, not #{en.length}" unless tr.is_a?(Array) && tr.length == en.length
-    en.each_with_index do |v, i|
-      problem = shape_problem(v, tr[i], lang, "#{path}#{i}.")
-      return problem if problem
-    end
-    nil
-  when String
-    key = path.chomp('.')
-    return "#{key} is empty" unless tr.is_a?(String) && !tr.strip.empty?
-    return nil if placeholders(tr) == placeholders(en)
-
-    "#{key} has #{placeholders(tr).join(' ').then { |p| p.empty? ? 'no placeholders' : p }}, " \
-      "not #{placeholders(en).join(' ').then { |p| p.empty? ? 'none' : p }}"
-  else
-    tr == en ? nil : "#{path.chomp('.')} differs"
+def nested(lines)
+  lines.each_with_object({}) do |(path, text), out|
+    *groups, key = path.split('.')
+    groups.reduce(out) { |node, group| node[group] ||= {} }[key] = text
   end
 end
 
-# Gemini sometimes invents plural forms beside a key that only looks like a plural (set_one /
-# set_two, expires_one / expires_days): `set_few`, `expires_other`. That made the whole section
-# fail on every run (owner report, 2026-11-29). Keys the English doesn't have (beyond the
-# allowed `_few` forms) are nothing the site reads, so they're dropped from the reply.
-def drop_stray_keys(en, tr, lang)
-  return tr unless en.is_a?(Hash) && tr.is_a?(Hash)
-  allowed = en.keys.map(&:to_s) + extra_plural_keys(en, lang)
-  tr.each_with_object({}) do |(k, v), out|
-    next unless allowed.include?(k.to_s)
-    out[k] = en.key?(k) ? drop_stray_keys(en[k], v, lang) : v
-  end
+# What's wrong with a translated line, for the log (nil when it can be used).
+def line_problem(english, text)
+  return 'is missing' unless text.is_a?(String) && !text.strip.empty?
+  return nil if placeholders(text) == placeholders(english)
+
+  list = ->(t) { placeholders(t).join(' ').then { |p| p.empty? ? 'no placeholders' : p } }
+  "has #{list.call(text)}, not #{list.call(english)}"
 end
 
-def glossary_for(lang)
-  terms = JSON.parse(File.read('_data/terminology.json'))['enforced_terms'] rescue {}
+# `x_few` for `x_other` where the language has that form and English has both `x_one` and `x_other`.
+def few_key(path, english, lang)
+  return nil unless FEW_PLURAL.include?(lang) && path.end_with?('_other')
+  base = path.delete_suffix('_other')
+  english.key?("#{base}_one") ? "#{base}_few" : nil
+end
+
+# The lines of a plural (`x_one` + `x_other`) are always translated together.
+def with_plurals(paths, english)
+  paths.flat_map do |path|
+    base = path[/\A(.*)_(?:one|other)\z/, 1]
+    pair = base ? ["#{base}_one", "#{base}_other"] : []
+    pair.any? && pair.all? { |k| english.key?(k) } ? pair : [path]
+  end.uniq
+end
+
+# The Lantern game's own words ("lantern_terms") go only with its sections: the rest of the site
+# uses some of them for other things (the guides' caravans aren't the game's).
+def glossary_for(lang, sections)
+  lists = JSON.parse(File.read('_data/terminology.json')) rescue {}
+  terms = lists['enforced_terms'] || {}
+  terms = terms.merge(lists['lantern_terms'] || {}) if sections.any? { |s| s.match?(LANTERN_SECTIONS) }
   terms.filter_map { |en, by| "#{en} = #{by[lang]}" if by.is_a?(Hash) && by[lang] }.join('; ')
 end
 
-def prompt_for(sections, lang)
+# The context as JSON with one line of text per row (indenting it all would double its size)
+def context_text(context)
+  rows = context.map do |section, lines|
+    "#{section.to_json}: {\n" + lines.map { |key, texts| "#{key.to_json}: #{texts.to_json}" }.join(",\n") + "\n}"
+  end
+  "{\n#{rows.join(",\n")}\n}"
+end
+
+# `todo`: { "section.key" => English }; `context`: { section => { key => { "en" => …, lang => … } } }
+def prompt_for(todo, context, lang, problems)
   plural = if FEW_PLURAL.include?(lang)
              "For every pair of keys ending in _one and _other, also add a key ending in _few " \
                "(the form for 2–4, e.g. \"3 строки\"); _other is then the form for 5 and more. " \
@@ -158,9 +146,22 @@ def prompt_for(sections, lang)
            else
              'Keys ending in _one and _other are the singular and plural of the same text.'
            end
+  again = if problems.empty?
+            ''
+          else
+            "\nYour last reply had mistakes in these lines; get them right this time:\n" +
+              problems.map { |id, problem| "- #{id} #{problem}" }.join("\n") + "\n"
+          end
   <<~PROMPT
     You translate the user interface text of a website for players of the mobile strategy
     game "Last Asylum" from English into #{LANG_NAMES[lang]}. The text is JSON.
+
+    CONTEXT below holds the whole sections the lines belong to, in the order of the page:
+    each line's English ("en") and its current #{LANG_NAMES[lang]} ("#{lang}"), if it has one.
+    Read it to understand what each line is about, and use the same words for the same things
+    as the lines around it. "old" is a translation of an earlier English wording: keep what
+    still fits, and change what the new English changes.
+    Translate ONLY the lines in TRANSLATE. Don't repeat the other lines.
 
     RULES:
     1. Keep every JSON key exactly as it is. Translate only the text values.
@@ -172,23 +173,117 @@ def prompt_for(sections, lang)
     5. Address the reader with #{ADDRESS[lang]}. Buttons and short labels use
        #{VERBS[lang] || 'the infinitive, as apps usually do (e.g. French "Copier", Russian "Скопировать")'},
        and must stay short.
-    6. Use these game terms: #{glossary_for(lang)}
-    7. Reply with the JSON only, in the same structure.
+    6. Use these game terms: #{glossary_for(lang, todo.keys.map { |id| id.split('.').first })}
+    7. Reply with one flat JSON object only: the keys of TRANSLATE, each with its translation.
+    #{again}
+    CONTEXT:
+    #{context_text(context)}
 
-    #{JSON.pretty_generate(sections)}
+    TRANSLATE:
+    #{JSON.pretty_generate(todo)}
   PROMPT
 end
 
-def ask_gemini(sections, lang)
-  require_relative 'gemini_client'
+# Spaces out the calls of all languages together (see PACE).
+PACE_LOCK = Mutex.new
+def wait_turn
+  PACE_LOCK.synchronize do
+    now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    start = [now, $next_call || now].max
+    $next_call = start + PACE
+    $calls = $calls.to_i + 1
+    start - now
+  end.then { |wait| sleep(wait) if wait.positive? }
+end
+
+def ask_gemini(todo, context, lang, problems)
+  wait_turn
   # Few retries: a busy Gemini mustn't hold up the deploy; English shows until the next push.
-  reply = call_gemini_api(prompt_for(sections, lang), lang, max_retries: 2, json: true, read_timeout: 240).to_s
+  reply = call_gemini_api(prompt_for(todo, context, lang, problems), lang, max_retries: 2, json: true, read_timeout: 120).to_s
   reply = reply.gsub(/^```[a-z]*\s*$/i, '').strip
   parsed = JSON.parse(reply)
-  parsed.is_a?(Hash) ? parsed : {}
+  flat(parsed) # also when it came back grouped by section
 rescue => e
   puts "  ⚠️ #{lang}: no usable reply (#{e.message.lines.first&.strip})"
-  {}
+  nil
+end
+
+# One call's worth of lines at a time, whole plurals together.
+def batches(ids, english)
+  groups = ids.chunk_while { |(s1, a), (s2, b)| s1 == s2 && a.end_with?('_one') && b == a.sub(/_one\z/, '_other') }.to_a
+  shown = ->(section) { english[section].sum { |k, v| k.length + (v.length * 2) + 30 } }
+  out = []
+  groups.each do |group|
+    batch = (out.last || []) + group
+    size = batch.sum { |section, key| english[section][key].length }
+    context = batch.map(&:first).uniq.sum(&shown)
+    fits = batch.size <= BATCH_LINES && size <= BATCH_CHARS && context <= CONTEXT_CHARS
+    out.empty? || !fits ? out << group : out[-1] = batch
+  end
+  out
+end
+
+# Translates one language's waiting lines ({ section => [key…] }) into `current`
+# ({ section => { key => text } }, changed in place). Returns what is still waiting.
+def translate_language(lang, waiting, english, current)
+  left = waiting.transform_values(&:dup)
+  problems = {}
+  asked_again = false
+  loop do
+    ids = left.flat_map { |section, keys| (english[section].keys & keys).map { |k| [section, k] } }
+    ids.select! { |section, key| problems.key?("#{section}.#{key}") } if asked_again
+    failed = false
+    batches(ids, english).each do |batch|
+      break if failed
+      if over_budget?
+        puts "  ⏱️ #{lang}: time's up for this run; the rest is left for the next push"
+        return left
+      end
+      todo = batch.to_h { |section, key| ["#{section}.#{key}", english[section][key]] }
+      context = batch.map(&:first).uniq.to_h do |section|
+        lines = english[section].to_h do |key, text|
+          mine = current[section][key]
+          [key, { 'en' => text, (left[section].include?(key) ? 'old' : lang) => mine }.compact]
+        end
+        [section, lines]
+      end
+      reply = ask_gemini(todo, context, lang, asked_again ? problems.slice(*todo.keys) : {})
+      # Gemini is busy or down: the lines stay as they are, for the next push
+      next failed = true if reply.nil?
+
+      batch.each do |section, key|
+        id = "#{section}.#{key}"
+        text = reply[id]
+        problem = line_problem(english[section][key], text)
+        if problem
+          problems[id] = problem
+          next
+        end
+        reworded = current[section][key] != text
+        current[section][key] = text
+        if (few = few_key(key, english[section], lang))
+          form = reply["#{section}.#{few}"]
+          if line_problem(text, form)
+            # Asked for again, then on the next push. Until then the page uses `_other`,
+            # never the form of an older wording
+            current[section].delete(few) if reworded
+            unless current[section][few]
+              problems[id] = "needs its form for 2-4 too, as the key #{section}.#{few}"
+              next
+            end
+          else
+            current[section][few] = form
+          end
+        end
+        problems.delete(id)
+        left[section].delete(key)
+      end
+    end
+    break if failed || asked_again || problems.empty?
+    asked_again = true
+  end
+  problems.each { |id, problem| puts "  ⚠️ #{lang}/#{id}: #{problem}; kept as it was" }
+  left
 end
 
 # Human fixes (_data/translation_overrides.yml, lang → section → key…): laid over the
@@ -215,13 +310,18 @@ end
 
 def yaml_text(data, source)
   "# Translated automatically from #{source} by _scripts/translate_sections.rb.\n" \
-    "# Don't edit: change the English file (a section is translated again when its English\n" \
+    "# Don't edit: change the English file (a line is translated again when its English\n" \
     "# changes), or put a fix in #{OVERRIDES_FILE} (kept through re-translations).\n" +
     data.to_yaml(line_width: -1).sub(/\A---\s*\n/, '')
         .gsub(/\\U([0-9A-Fa-f]{8})/) { [Regexp.last_match(1).hex].pack('U') } # 🔄, not "\U0001F504"
 end
 
-state = File.exist?(STATE_FILE) ? JSON.parse(File.read(STATE_FILE)) : {}
+saved = File.exist?(STATE_FILE) ? JSON.parse(File.read(STATE_FILE)) : {}
+# Before 2026-12-27 the file held one fingerprint per section and language ("tools/de/lantern").
+# Sections it calls up to date are taken as they are; the others are translated once more.
+per_section = saved.key?('lines') ? {} : saved
+seen_lines = saved['lines'] || {}
+pending = saved['pending'] || {}
 
 # Section names must be unique across the files: overrides go by section name.
 seen = {}
@@ -240,91 +340,101 @@ overrides = (File.exist?(OVERRIDES_FILE) && YAML.load_file(OVERRIDES_FILE)) || {
   end
 end
 
-if ADOPT
-  FILES.each do |name|
-    english = (File.exist?("_data/en/#{name}.yml") && YAML.load_file("_data/en/#{name}.yml")) || {}
-    LANGS.each do |lang|
-      path = "_data/#{lang}/#{name}.yml"
-      current = (File.exist?(path) && YAML.load_file(path)) || {}
-      english.each do |section, value|
-        next if SKIP_SECTIONS.fetch(name, []).include?(section)
-        key = "#{name}/#{lang}/#{section}"
-        next if state[key]
-        if same_shape?(value, current[section], lang)
-          state[key] = fingerprint(value)
-          puts "adopted #{key}"
-        else
-          puts "left for translation: #{key}"
-        end
-      end
-    end
-  end
-  File.write(STATE_FILE, JSON.pretty_generate(state.sort.to_h) + "\n")
-  exit 0
-end
 unless CHECK_ONLY || ENV['GEMINI_API_KEY'].to_s != ''
   puts 'GEMINI_API_KEY is not set: nothing translated (this only runs in CI).'
   exit 0
 end
 
-calls = 0
-FILES.each do |name|
-  source = "_data/en/#{name}.yml"
-  next unless File.exist?(source)
-  english = YAML.load_file(source) || {}
+read_yaml = ->(path) { (File.exist?(path) && YAML.load_file(path)) || {} }
+sources = FILES.to_h { |name| [name, read_yaml.call("_data/en/#{name}.yml")] }.reject { |_, v| v.empty? }
+files = LANGS.to_h { |lang| [lang, sources.keys.to_h { |name| [name, read_yaml.call("_data/#{lang}/#{name}.yml")] }] }
 
-  LANGS.each do |lang|
-    path = "_data/#{lang}/#{name}.yml"
-    current = (File.exist?(path) && YAML.load_file(path)) || {}
-    todo = english.select do |section, value|
-      next false if SKIP_SECTIONS.fetch(name, []).include?(section)
-      state["#{name}/#{lang}/#{section}"] != fingerprint(value) || !current.key?(section)
-    end
-    stale = current.keys - english.keys
-    unless todo.empty? && stale.empty?
-      puts "#{name} [#{lang}]: #{todo.empty? ? 'no' : todo.keys.join(', ')} to translate" \
-           "#{stale.empty? ? '' : "; removing #{stale.join(', ')}"}"
-    end
-    next if CHECK_ONLY
-
-    translated = {}
-    if !todo.empty? && over_budget?
-      puts "  ⏱️ #{lang}: time's up for this run; #{todo.keys.join(', ')} left for the next push"
-      todo = {}
-    end
-    unless todo.empty?
-      sleep(COOLDOWN) if calls.positive?
-      calls += 1
-      reply = ask_gemini(todo, lang)
-      todo.each do |section, value|
-        answer = drop_stray_keys(value, reply[section], lang)
-        problem = shape_problem(value, answer, lang)
-        if problem.nil?
-          translated[section] = answer
-          state["#{name}/#{lang}/#{section}"] = fingerprint(value)
-        else
-          puts "  ⚠️ #{lang}/#{section}: reply didn't match the English (#{problem}); kept as it was"
-        end
-      end
-    end
-
-    # English order; sections removed from the English file go; human fixes on top.
-    merged = english.keys.each_with_object({}) do |section, out|
-      value = translated.key?(section) ? translated[section] : current[section]
-      out[section] = Marshal.load(Marshal.dump(value)) unless value.nil?
-    end
-    # Only this file's sections: the other file's fixes are applied when it's done
-    fixes = (overrides[lang] || {}).select { |section, _| english.key?(section) }
-    apply_overrides(merged, english, fixes, lang, lang)
-    stale.each { |section| state.delete("#{name}/#{lang}/#{section}") }
-
-    text = yaml_text(merged, source)
-    next if File.exist?(path) && File.read(path) == text && translated.empty? && stale.empty?
-
-    FileUtils.mkdir_p(File.dirname(path))
-    File.write(path, text)
-    File.write(STATE_FILE, JSON.pretty_generate(state.sort.to_h) + "\n")
-    puts "  ✅ #{path} (#{translated.size} section(s) translated)"
+# Every line of the sections translated here, by section (their names are unique)
+english = {}
+file_of = {}
+sources.each do |name, sections|
+  sections.each do |section, value|
+    next if SKIP_SECTIONS.fetch(name, []).include?(section)
+    english[section] = flat(value)
+    file_of[section] = name
   end
 end
-puts(calls.zero? && !CHECK_ONLY ? 'Every translated section is up to date.' : "Done (#{calls} Gemini call(s)).")
+current = LANGS.to_h { |lang| [lang, english.keys.to_h { |s| [s, flat(files[lang][file_of[s]][s])] }] }
+
+# What each language needs: lines whose English changed, whose translation is missing or lost a
+# {placeholder} or its `_few` form, or that were left waiting last time. A new line that already has a good
+# translation (written by hand) is kept.
+now = english.transform_values { |lines| lines.transform_values { |text| fingerprint(text)[0, 8] } }
+changed = now.to_h do |section, lines|
+  before = seen_lines["#{file_of[section]}/#{section}"] || {}
+  [section, lines.keys.select { |key| before[key] && before[key] != lines[key] }]
+end
+waiting = LANGS.to_h do |lang|
+  sections = english.to_h do |section, lines|
+    old = per_section["#{file_of[section]}/#{lang}/#{section}"]
+    redo_all = old && old != fingerprint(sources[file_of[section]][section])
+    keys = redo_all ? lines.keys : changed[section] | (pending["#{lang}/#{section}"] || [])
+    keys |= lines.keys.select do |key|
+      few = few_key(key, lines, lang)
+      line_problem(lines[key], current[lang][section][key]) || (few && !current[lang][section][few])
+    end
+    [section, with_plurals(lines.keys & keys, lines)]
+  end
+  [lang, sections.reject { |_, keys| keys.empty? }]
+end
+waiting.each do |lang, sections|
+  next if sections.empty?
+  puts "#{lang}: #{sections.map { |section, keys| "#{section} (#{keys.size})" }.join(', ')} to translate"
+end
+if CHECK_ONLY
+  puts 'Every line is up to date.' if waiting.values.all?(&:empty?)
+  exit 0
+end
+
+require_relative 'gemini_client'
+jobs = Queue.new
+waiting.each { |lang, sections| jobs << lang unless sections.empty? }
+jobs.close
+left = {}
+Array.new(WORKERS) do
+  Thread.new do
+    while (lang = jobs.pop)
+      left[lang] = translate_language(lang, waiting[lang], english, current[lang])
+    end
+  end
+end.each(&:join)
+
+LANGS.each do |lang|
+  sources.each do |name, source_sections|
+    # English order; lines and sections removed from the English file go; human fixes on top.
+    merged = source_sections.keys.each_with_object({}) do |section, out|
+      unless english.key?(section)
+        out[section] = files[lang][name][section] if files[lang][name].key?(section)
+        next
+      end
+      mine = current[lang][section]
+      lines = english[section].keys.flat_map { |key| [key, few_key(key, english[section], lang)] }.compact
+      lines = lines.select { |key| mine[key].is_a?(String) }.to_h { |key| [key, mine[key]] }
+      out[section] = nested(lines) unless lines.empty?
+    end
+    # Only this file's sections: the other files' fixes are applied with theirs
+    fixes = (overrides[lang] || {}).select { |section, _| source_sections.key?(section) }
+    apply_overrides(merged, source_sections, fixes, lang, lang)
+
+    path = "_data/#{lang}/#{name}.yml"
+    next if File.exist?(path) && merged == files[lang][name]
+    FileUtils.mkdir_p(File.dirname(path))
+    File.write(path, yaml_text(merged, "_data/en/#{name}.yml"))
+    puts "  ✅ #{path}"
+  end
+end
+
+state = {
+  'lines' => now.to_h { |section, lines| ["#{file_of[section]}/#{section}", lines] }.sort.to_h,
+  'pending' => left.flat_map { |lang, sections| sections.map { |s, keys| ["#{lang}/#{s}", keys] } }
+                   .reject { |_, keys| keys.empty? }.sort.to_h
+}
+File.write(STATE_FILE, JSON.pretty_generate(state) + "\n")
+sent = waiting.values.sum { |sections| sections.values.sum(&:size) }
+missed = left.values.sum { |sections| sections.values.sum(&:size) }
+puts sent.zero? ? 'Every line is up to date.' : "Done: #{sent - missed} of #{sent} line(s) in #{$calls.to_i} Gemini call(s)."

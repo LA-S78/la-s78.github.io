@@ -40,7 +40,20 @@ const API = '/api/dashboard';
 // anything missed). After 30 minutes with no touch, key or mouse it stops asking until the
 // player is back (owner, 2026-12-17: the free store's monthly commands)
 // The Test panel's buttons on the live site (api/_lantern.js LIVE_TESTS)
-const LIVE_TESTS = ['sparks', 'gale', 'thief', 'caravan', 'damp', 'end', 'wipe'];
+// Events on hold (owner, 2026-12-27; EVENT_HOLD, api/_lantern_events.js): not offered to test
+const ON_HOLD = ['torches', 'chest'];
+const LIVE_TESTS = [
+  'sparks',
+  'gale',
+  'thief',
+  'caravan',
+  'damp',
+  'star',
+  'torches',
+  'chest',
+  'end',
+  'wipe',
+];
 const CHECK_MS = 30 * 1000;
 const CHECK_LIVE_MS = 5 * 60 * 1000;
 const IDLE_MS = 30 * 60 * 1000;
@@ -56,20 +69,122 @@ const ic = (name) => (window.uiIcon ? window.uiIcon(name) : '');
 const RANK_ORDER = { relic: 0, epic: 1, rare: 2, uncommon: 3, common: 4 };
 const TYPE_ORDER = { R5: 0, R4: 1, R3: 2, R2: 3, R1: 4 };
 const SORT_KEY = 'lantern-sort';
+const FOLD_KEY = 'lantern-open';
+const SEEN_KEY = 'lantern-seen'; // { who, ids: { <sticker>: 1, or 2 with its Shiny } }
 const TAB_KEY = 'lantern-tab';
 // The tabs under the game (owner, 2026-12-18), in order; the album first
-const TABS = ['album', 'me', 'shop', 'trader', 'style', 'fire'];
+const TABS = ['album', 'me', 'ranking', 'shop', 'style', 'fire'];
+// The Shop's tab holds the Shop and the Wandering Trader, one at a time (owner, 2026-12-27)
+const SHOP_KEY = 'lantern-shop';
 // Themes (owner, 2026-12-15): each has its own four brazier pictures and, but for Classic, a
 // scene behind the brazier (_css/portal/77-lantern.css). The server says which is on.
-const THEMES = ['classic', 'christmas', 'newyear'];
+const THEMES = ['classic', 'courtyard', 'christmas', 'newyear'];
+// The scenes that stand Classic's plain brazier in them (SCENES in api/_lantern.js)
+const PLAIN_BRAZIER = ['classic', 'courtyard'];
 // Flame colours (2026-12-18, api/_lantern_flames.js): the brazier burns in the last stoker's
 // colour, from pictures made once (images/lantern/flames/<look>/); gold is the painted one.
 // Black burns over a colour (2026-12-22): the looks named <colour>-black
-const COLOUR_IDS = ['red', 'blue', 'green', 'violet', 'pink', 'teal', 'copper', 'ice', 'white'];
+const COLOUR_IDS = [
+  'red',
+  'blue',
+  'green',
+  'violet',
+  'pink',
+  'teal',
+  'copper',
+  'ice',
+  'rainbow',
+  'white',
+];
+// The rainbow (2026-12-25): its embers are every colour (hsl, in the embers' loop), its swatch a wheel
+const isRainbow = (look) => String(look || '').startsWith('rainbow');
 const FLAME_IDS = [...COLOUR_IDS, ...['gold', ...COLOUR_IDS].map((c) => `${c}-black`)];
+// Starfire burns over a colour too (2026-12-27): 'starfire' with its own sky, '<colour>-starfire'
+// in the colour's (where the server says that colour's pictures are made), each with '-black'
+const STAR_LOOK = new RegExp(`^(?:(gold|${COLOUR_IDS.join('|')})-)?starfire(-black)?$`);
+const isFlame = (look) => FLAME_IDS.includes(look) || STAR_LOOK.test(String(look || ''));
 const isDark = (look) => String(look || '').endsWith('-black');
-const brazierSrc = (theme, st, flame = '') =>
-  `/images/lantern/${FLAME_IDS.includes(flame) ? `flames/${flame}/` : ''}${theme !== 'classic' ? `${theme}/` : ''}brazier-${st}.webp`;
+/** The look a colour ('' : gold) makes with Starfire and Black switched over it. */
+const lookOf = (id, { dark = false, star = false, match = false } = {}) =>
+  star
+    ? `${match ? `${id || 'gold'}-` : ''}starfire${dark ? '-black' : ''}`
+    : dark
+      ? `${id || 'gold'}-black`
+      : id || '';
+const brazierSrc = (theme, st, flame = '', shape = '') =>
+  (st !== 'cold' && shapeSrc(shape, theme, st)) ||
+  `${isFlame(flame) ? `${flamesBase()}/${flame}/` : '/images/lantern/'}${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
+
+// The coloured braziers come from the picture store outside the site (owner, 2026-12-27), in a
+// folder named after the pictures (picture_flames, _config.yml; _scripts/store_flames.mjs), and
+// the fire shapes from theirs. A picture that fails, or hasn't begun to arrive in time, is asked
+// for through the site (/lantern-fire/<name>, api/_lantern_store.js), for a network that blocks
+// the store's address; should that fail too, the gold brazier stands in. The real one still
+// takes its place whenever it arrives. With no store, the site's own copies are used. Gold and
+// the scenes' light are always the site's.
+const SITE_FLAMES = '/images/lantern/flames';
+const STORE_SLOW_MS = 8000;
+let storeFailed = false;
+function flamesBase() {
+  const folder = $('ln-app').dataset.lnStoreFlames;
+  const base = folder ? storeBase() : '';
+  return base ? `${base}/lantern/flames/${folder}` : SITE_FLAMES;
+}
+/** A stored picture's address through the site, or '' for any other picture. */
+const siteCopy = (src) => {
+  const [, file] =
+    String(src || '').match(/\/lantern\/((?:flames\/[0-9a-f]{10}|[a-z]+\/v\d+)\/.+)$/) || [];
+  return file ? `/lantern-fire/${file.replaceAll('/', '.')}` : '';
+};
+/** Where to ask for a picture now: through the site once the store has failed in this visit. */
+const reach = (src) => (storeFailed && siteCopy(src)) || src;
+/** The gold brazier for a coloured one at the site's address, or '' for any other picture. */
+const goldFor = (src) => {
+  const [, theme = '', file] =
+    String(src || '').match(
+      /^\/(?:lantern-fire\/[a-z]+\.\w+\.|images\/lantern\/flames\/)[a-z-]+[./](?:([a-z]+)[./])?(brazier-[a-z]+\.webp)$/,
+    ) || [];
+  return file ? `/images/lantern/${theme ? `${theme}/` : ''}${file}` : '';
+};
+/** A picture didn't come: the site's address and no more asking the store, then the gold one. */
+function fromSite(img) {
+  const was = img.getAttribute('src');
+  const src = siteCopy(was);
+  if (src) storeFailed = true;
+  if (src || goldFor(was)) loadLayer(img, src || goldFor(was));
+}
+/** Fetches a brazier's picture; one that hasn't begun to arrive in time gives way to the next. */
+function loadLayer(img, src = reach(img.dataset.src)) {
+  if (!siteCopy(src) && !goldFor(src)) return void (img.src = src);
+  const coming = whenItComes(img, src);
+  img.src = src;
+  setTimeout(() => {
+    if (img.getAttribute('src') === src && !coming.naturalWidth) fromSite(img);
+  }, STORE_SLOW_MS);
+}
+/**
+ * The same picture, asked for beside the brazier's own (one download): the brazier's still has
+ * the size of the fire before it, so only this one tells whether it has begun to arrive. Should
+ * it come after another has stood in for it, it goes on the brazier if that's still its fire.
+ */
+function whenItComes(img, src) {
+  const want = img.dataset.src;
+  const coming = new Image();
+  coming.referrerPolicy = img.referrerPolicy;
+  coming.onload = () => {
+    if (src === want) storeFailed = false;
+    const now = img.getAttribute('src');
+    if (img.dataset.src === want && now && now !== src && now !== want) img.src = src;
+  };
+  coming.src = src;
+  return coming;
+}
+/** Back on the page or online: the fire on show is asked of the store again if it had failed. */
+function retryStore() {
+  const img = document.querySelector('.ln-layer.is-on');
+  if (storeFailed && !document.hidden && siteCopy(img?.dataset.src))
+    whenItComes(img, img.dataset.src);
+}
 // The embers' colours (bright, middle, dying) for each flame
 const EMBERS = {
   '': ['#fde68a', '#fb923c', '#b45309'],
@@ -81,17 +196,26 @@ const EMBERS = {
   teal: ['#ccfbf1', '#2dd4bf', '#0f766e'],
   copper: ['#ffe4d6', '#f4622a', '#9a3412'],
   ice: ['#ecfeff', '#a5f3fc', '#22a3b8'],
+  rainbow: ['#fdf4ff', '#e879f9', '#7c3aed'],
+  starfire: ['#eef2ff', '#a78bfa', '#4338ca'],
   white: ['#ffffff', '#e5e7eb', '#9ca3af'],
+  // (the storm's own colour: its swatch)
+  indigo: ['#eef2ff', '#818cf8', '#3730a3'],
   // Black: white sparks over dark smoke (smoke() below)
   black: ['#ffffff', '#cbd5e1', '#0b0b0f'],
 };
 // A look's embers: its colour's, or under black the colour's sparks dying to smoke's black
+// (Starfire: its own sky's, or in a colour that colour's)
 const embersOf = (look) => {
-  if (!isDark(look)) return EMBERS[look || ''] || EMBERS[''];
-  const c = EMBERS[look === 'gold-black' ? '' : look.slice(0, -6)];
+  const dark = isDark(look);
+  let key = dark ? look.slice(0, -6) : look || '';
+  if (key.endsWith('-starfire')) key = key.slice(0, -9);
+  if (key === 'gold') key = '';
+  const c = EMBERS[key];
+  if (!dark) return c || EMBERS[''];
   // (the colour's middle and deep shades: its palest is nearly white, and read as white
   // sparks against the black flame)
-  return c && look !== 'white-black' ? [c[1], c[2], EMBERS.black[2]] : EMBERS.black;
+  return c && key !== 'white' ? [c[1], c[2], EMBERS.black[2]] : EMBERS.black;
 };
 const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -108,7 +232,17 @@ const state = {
   sort: 'type',
   dupes: false, // the album shows only stickers with a spare copy (not kept: a filter left on
   // would hide most of the album next time)
+  // The album narrowed (owner, 2026-12-26; not kept either): one part of it ('' all), owned only
+  cat: '',
+  owned: false,
+  // The album's sections open on this device (the rest are folded to their heading)
+  open: new Set(['one']),
+  // New stickers: not seen yet, and those marked "New" (until the page is left, or opened)
+  unseen: new Set(),
+  marked: new Set(),
   tab: 'album',
+  board: { stat: 'stickers', range: 'week' }, // the leaderboard on show
+  shop: 'shop', // the Shop tab's side: 'shop' or 'trader'
   // The spark round on show: { id, seed, start, steps, caught: Set, scores, list (its sparks),
   // mine: { n, xp, coins, shiny: [] }, blockedUntil, over }; null when none
   round: null,
@@ -137,7 +271,7 @@ async function api(method, body, { place = false, what = '1' } = {}) {
     init.headers['Content-Type'] = 'application/json';
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)
-    const shown = /^lantern-(stoke|claim|shield|search|chip|dry|kindling)$/.test(
+    const shown = /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish)$/.test(
       body?.action || '',
     );
     init.body = JSON.stringify({
@@ -211,7 +345,7 @@ function tick() {
   frame.dataset.state = now;
   document.querySelectorAll('.ln-layer').forEach((img) => {
     const on = img.dataset.state === now;
-    if (on && !img.getAttribute('src')) img.src = img.dataset.src;
+    if (on && !img.getAttribute('src')) loadLayer(img);
     img.classList.toggle('is-on', on);
   });
   $('ln-state').textContent = t(`state_${now}`);
@@ -256,6 +390,7 @@ function tick() {
             n: b.event?.on && b.event.kind === 'damp' ? b.stokeFuel / 2 : b.stokeFuel,
           })
         : t('relight_now', { n: b.relightFuel });
+  drawDaily(lit);
   if (b.last)
     $('ln-last').textContent = t('fact_last_value', {
       name: b.last.name,
@@ -263,6 +398,37 @@ function tick() {
     });
   embers.level = now === 'roaring' ? 1 : now === 'steady' ? 0.55 : now === 'smoldering' ? 0.18 : 0;
   embers.start?.();
+}
+
+/**
+ * Today's sticker, under Stoke (owner, 2026-12-27): ready (the next stoke gives it), ready once
+ * the player's stokes earn rewards again, or collected and when the next day starts (UTC). As
+ * the server's dailyState (api/_lantern.js); a cold fire's relight always earns rewards.
+ */
+function drawDaily(lit) {
+  const me = state.data.me;
+  const line = $('ln-daily');
+  line.hidden = typeof me?.daily !== 'string';
+  if (line.hidden) return;
+  const now = serverNow();
+  const today = new Date(now).toISOString().slice(0, 10);
+  const done = me.daily === today;
+  const wait = !done && lit && me.rewardAt > now;
+  line.dataset.state = done ? 'done' : wait ? 'wait' : 'ready';
+  const words = done
+    ? t('daily_done', { when: relative(Date.parse(`${today}T00:00:00Z`) + 24 * 3600 * 1000) })
+    : wait
+      ? t('daily_wait', { when: relative(me.rewardAt) })
+      : t('daily_ready');
+  // (only when it changes: this runs every second)
+  const text = `${done ? '✅' : '🎁'} ${words}`;
+  if (line.textContent !== text) line.textContent = text;
+}
+
+/** The Fire tab's two Steward parts: each there while it has something in it. */
+function drawStewards() {
+  for (const id of ['ln-stew-all', 'ln-stew-test'])
+    $(id).hidden = !$(id).querySelector('.ln-theme-row:not([hidden]), .ln-test:not([hidden])');
 }
 
 /** Everything else, after each answer from the server. */
@@ -277,11 +443,24 @@ function draw() {
   drawShop();
   drawAlbum();
   $('ln-test').hidden = !d.test;
+  // On the live site its buttons are real: they stand with what affects everyone, and say so
+  const live = d.test === 'live';
+  const home = $(live ? 'ln-stew-all' : 'ln-stew-test');
+  if ($('ln-test').parentElement !== home) home.append($('ln-test'));
+  $('ln-test-title').textContent = t(live ? 'live_title' : 'test_title');
+  $('ln-test-note').textContent = t(live ? 'live_note' : 'test_note');
+  $('ln-test-wipe-all').textContent = t(live ? 'live_wipe' : 'test_wipe');
   // On the live site (Steward tools turned on) only rounds, events and wipes
   for (const b of $('ln-test').querySelectorAll('[data-test]'))
-    b.hidden = d.test === 'live' && !LIVE_TESTS.includes(b.dataset.test);
+    b.hidden =
+      ON_HOLD.includes(b.dataset.test) ||
+      (d.test === 'live' && !LIVE_TESTS.includes(b.dataset.test));
+  readTrial();
+  drawStewards();
   drawTabs();
   drawFire();
+  // Opened on the Ranking tab: its board, once the game is in
+  if (state.tab === 'ranking' && !boards.size) loadBoard();
 }
 
 /**
@@ -355,9 +534,157 @@ function rarityRange(list) {
   return first === last ? first : t('rarity_range', { from: first, to: last });
 }
 
+// The outlines of stickers not found yet are masks, and a browser fetches every mask on the page
+// at once (it has no lazy loading for them): each is given its picture only as it nears the
+// screen. One fetched before is drawn at once, so a redraw doesn't blink.
+const outlined = new Set();
+const outline = (src) =>
+  !outliner || outlined.has(src)
+    ? `<span class="ln-sil" style="--sil:url('${src}')"></span>`
+    : `<span class="ln-sil is-waiting" data-sil="${src}"></span>`;
+const outliner =
+  'IntersectionObserver' in window
+    ? new IntersectionObserver(
+        (seen) => {
+          for (const { target, isIntersecting } of seen) {
+            if (!isIntersecting) continue;
+            outliner.unobserve(target);
+            outlined.add(target.dataset.sil);
+            target.style.setProperty('--sil', `url('${target.dataset.sil}')`);
+            target.classList.remove('is-waiting');
+          }
+        },
+        // (scrollMargin: the page scrolls inside <main>, which rootMargin doesn't reach into)
+        { rootMargin: '400px 0px', scrollMargin: '400px 0px' },
+      )
+    : null;
+
+/** A section's heading: its name, how many are held, and the arrow that folds it. */
+const foldHead = (title, have, all) =>
+  `<button type="button" class="ln-page-meta ln-fold" style="--have:${all ? have / all : 0}"><span>${esc(title)}</span><span class="ln-fold-n">${esc(t('guests_count', { have, all }))}</span>${ic('chevron')}</button>`;
+
+// The book's two pages lie side by side on a wide screen, so they fold only when stacked
+const stacked = window.matchMedia('(max-width: 640px)');
+
+/** Each section open or folded, as the player left it; all open while the album is narrowed. */
+function drawFolds() {
+  const narrowed = state.dupes || state.owned || !!state.cat;
+  for (const part of document.querySelectorAll('.ln-journal [data-part]')) {
+    const id = part.dataset.part;
+    const fixed = narrowed || (part.classList.contains('ln-page') && !stacked.matches);
+    const open = fixed || state.open.has(id);
+    const head = part.querySelector('.ln-fold');
+    head.disabled = fixed;
+    head.setAttribute('aria-expanded', String(open));
+    part.classList.toggle('is-folded', !open);
+    part.classList.toggle('is-fresh', !!part.querySelector('.ln-slot.is-unseen'));
+  }
+  if (outliner) {
+    outliner.disconnect();
+    document.querySelectorAll('.ln-journal .ln-sil.is-waiting').forEach((x) => outliner.observe(x));
+  }
+}
+
+function toggleFold(id) {
+  if (state.open.has(id)) state.open.delete(id);
+  else state.open.add(id);
+  try {
+    localStorage.setItem(FOLD_KEY, JSON.stringify([...state.open]));
+  } catch {
+    // (private windows: the choice lasts this visit)
+  }
+  drawFolds();
+}
+
+// --- New stickers (owner, 2026-12-27): a first copy, or a first Shiny one, is marked "New" and
+// its section has a dot until the player has seen it: in view for a second, or opened. Each
+// device remembers what was seen on it; the first visit, everything held counts as seen. ---
+
+const SEEN_MS = 1000;
+const kindOf = (got) => (got.shiny ? 2 : 1);
+
+function readSeen() {
+  try {
+    const seen = JSON.parse(stored(SEEN_KEY) || 'null');
+    if (seen?.ids && seen.who === stored('auth-username')) return seen.ids;
+  } catch {
+    // (begun again)
+  }
+  return null;
+}
+function saveSeen(ids) {
+  try {
+    localStorage.setItem(SEEN_KEY, JSON.stringify({ who: stored('auth-username'), ids }));
+  } catch {
+    // (private windows: nothing is remembered)
+  }
+}
+
+/** Which held stickers this device hasn't shown yet (one lost since, by a wipe, is forgotten). */
+function findUnseen(mine) {
+  const held = Object.entries(mine).filter(([, got]) => got?.n > 0);
+  const seen = readSeen();
+  const ids = Object.fromEntries(
+    held
+      .filter(([id]) => !seen || seen[id])
+      .map(([id, got]) => [id, seen ? Math.min(seen[id], kindOf(got)) : kindOf(got)]),
+  );
+  if (!seen || JSON.stringify(ids) !== JSON.stringify(seen)) saveSeen(ids);
+  state.unseen = new Set(
+    held.filter(([id, got]) => (ids[id] || 0) < kindOf(got)).map(([id]) => id),
+  );
+  for (const id of state.unseen) state.marked.add(id);
+}
+
+/** Seen: remembered, and its section's dot goes with the last one. `opened`: its mark too. */
+function markSeen(id, opened = false) {
+  const slot = document
+    .querySelector(`.ln-slot-btn[data-id="${CSS.escape(id)}"]`)
+    ?.closest('.ln-slot');
+  if (opened && state.marked.delete(id)) slot?.querySelector('.ln-new')?.remove();
+  if (!state.unseen.delete(id)) return;
+  const got = state.data.me.stickers?.[id];
+  if (got) saveSeen({ ...readSeen(), [id]: kindOf(got) });
+  slot?.classList.remove('is-unseen');
+  drawFolds();
+}
+
+const looking = new Map(); // a slot in view -> its second's timer
+const looker =
+  'IntersectionObserver' in window
+    ? new IntersectionObserver(
+        (list) => {
+          for (const { target, isIntersecting } of list) {
+            clearTimeout(looking.get(target));
+            looking.delete(target);
+            if (isIntersecting && !document.hidden)
+              looking.set(
+                target,
+                setTimeout(() => {
+                  if (document.hidden) return;
+                  looker.unobserve(target);
+                  markSeen(target.querySelector('.ln-slot-btn').dataset.id);
+                }, SEEN_MS),
+              );
+          }
+        },
+        { threshold: 0.6 },
+      )
+    : null;
+
+/** Watches the unseen stickers on show (after a redraw, or back on the page). */
+function watchUnseen() {
+  for (const timer of looking.values()) clearTimeout(timer);
+  looking.clear();
+  looker?.disconnect();
+  for (const slot of document.querySelectorAll('.ln-journal .ln-slot.is-unseen'))
+    looker?.observe(slot);
+}
+
 function drawAlbum() {
   const d = state.data;
   const mine = d.me.stickers || {};
+  findUnseen(mine);
   const byRarity = (a, b) =>
     RANK_ORDER[a.rarity] - RANK_ORDER[b.rarity] ||
     (TYPE_ORDER[a.rank] ?? 9) - (TYPE_ORDER[b.rank] ?? 9) ||
@@ -372,7 +699,16 @@ function drawAlbum() {
     const shinies = got?.shiny || 0;
     return !!got && (got.n - shinies >= 2 || shinies >= 2);
   };
-  const shown = (s) => !state.dupes || spareOf(s);
+  // One part of the album (state.cat: '' all, 'own' the set's pages, a guest group, 'eras' both
+  // eras, 'achieve'), only what's owned, only spares: each narrows the others
+  const inCat = (s) =>
+    !state.cat ||
+    state.cat === (s.guest || 'own') ||
+    (state.cat === 'eras' && /^era\d$/.test(s.guest || ''));
+  const shown = (s) => inCat(s) && (!state.dupes || spareOf(s)) && (!state.owned || !!mine[s.id]);
+  const narrowed = state.dupes || state.owned || !!state.cat;
+  drawCats();
+  $('ln-owned').setAttribute('aria-pressed', String(state.owned));
   const spareCount = d.stickers.filter(spareOf).length;
   $('ln-dupes').setAttribute('aria-pressed', String(state.dupes));
   $('ln-dupes-n').textContent = spareCount ? String(spareCount) : '';
@@ -405,7 +741,6 @@ function drawAlbum() {
   const shiny = list.filter((s) => mine[s.id]?.shiny).length;
   $('ln-journal-title').textContent = t('journal_title', { tag: d.set.alliance, set: d.set.name });
   $('ln-collected').textContent = t('collected', { have, all: list.length, shiny });
-  $('ln-tag-1').textContent = `[${d.set.alliance}]`;
   const slot = (s) => {
     const got = mine[s.id];
     // Not found yet: the sticker's outline only, drawn as a mask (owner, 2026-12-16: on phones,
@@ -414,15 +749,16 @@ function drawAlbum() {
     const pic = !s.image
       ? shield
       : got
-        ? `<img src="${altShown(s, got) ? altSrc(s) : src}" alt="" loading="lazy" decoding="async">`
-        : `<span class="ln-sil" style="--sil:url('${src}')"></span>`;
+        ? `<img src="${altShown(s, got) ? altSrc(s) : shinyStill(s, got.shiny) ? shinySrc(s) : src}" alt="" loading="lazy" decoding="async">`
+        : `${outline(src)}`;
     const name = got ? esc(s.name) : t('missing');
+    const fresh = state.marked.has(s.id) && got;
     const label = got
-      ? `${s.name}, ${rarityName(s.rarity)}${got.shiny ? `, ${t('shiny_word')}` : ''}`
+      ? `${s.name}, ${rarityName(s.rarity)}${got.shiny ? `, ${t('shiny_word')}` : ''}${fresh ? `, ${t('new_word')}` : ''}`
       : `${t('missing')}, ${rarityName(s.rarity)}`;
-    return `<li class="ln-slot${got ? ' is-owned' : ''}${got?.shiny ? ' is-shiny' : ''}">
+    return `<li class="ln-slot${got ? ' is-owned' : ''}${got?.shiny ? ' is-shiny' : ''}${state.unseen.has(s.id) ? ' is-unseen' : ''}">
       <button type="button" class="ln-slot-btn" data-id="${esc(s.id)}" aria-label="${esc(label)}"${got ? '' : ' disabled'}>
-        <span class="ln-art">${pic}${got?.n > 1 ? `<span class="ln-count">${esc(t('owned_count', { n: got.n }))}</span>` : ''}${got?.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}</span>
+        <span class="ln-art">${pic}${got?.n > 1 ? `<span class="ln-count">${esc(t('owned_count', { n: got.n }))}</span>` : ''}${got?.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}${fresh ? `<span class="ln-new">${esc(t('new_word'))}</span>` : ''}</span>
         <span class="ln-crown-row">${s.rank === 'R5' ? crown : ''}</span>
         <span class="ln-name${s.name.length > 12 ? ' is-long' : ''}">${name}</span>
         <span class="ln-rarity ln-r-${esc(s.rarity)}">${esc(rarityName(s.rarity))}</span>
@@ -432,12 +768,12 @@ function drawAlbum() {
   $('ln-grid-1').innerHTML = pageOne.map(slot).join('');
   $('ln-grid-2').innerHTML = pageTwo.map(slot).join('');
   // Filtered: a page with nothing on it is left out (and the book, if both are empty)
-  $('ln-grid-1').closest('.ln-page').hidden = state.dupes && !pageOne.length;
-  $('ln-grid-2').closest('.ln-page').hidden = state.dupes && !pageTwo.length;
-  document.querySelector('.ln-cover').hidden = state.dupes && !pageOne.length && !pageTwo.length;
+  $('ln-grid-1').closest('.ln-page').hidden = narrowed && !pageOne.length;
+  $('ln-grid-2').closest('.ln-page').hidden = narrowed && !pageTwo.length;
+  document.querySelector('.ln-cover').hidden = narrowed && !pageOne.length && !pageTwo.length;
   // Each guest alliance: a loose leaf of its own, in the chosen order
   // (guest alliances in tag order, then the guests from other servers, Heroes, then Odds & ends)
-  const LAST = { afar: 1, heroes: 2, extras: 3 };
+  const LAST = GROUP_LAST;
   const tags = [...new Set(d.stickers.filter((s) => s.guest && shown(s)).map((s) => s.guest))].sort(
     (a, b) => (LAST[a] || 0) - (LAST[b] || 0) || a.localeCompare(b),
   );
@@ -452,28 +788,123 @@ function drawAlbum() {
       const afar = tag === 'afar';
       const extras = tag === 'extras';
       const heroes = tag === 'heroes';
+      const era = /^era\d$/.test(tag) ? tag.slice(3) : '';
+      const fire = tag === 'fire';
       const title = heroes
         ? t('heroes_title')
-        : extras
-          ? t('extras_title')
-          : afar
-            ? t('guests_afar_title')
-            : t('guests_title', { tag });
+        : era
+          ? t('era_title', { n: era })
+          : fire
+            ? t('fire_title')
+            : extras
+              ? t('extras_title')
+              : afar
+                ? t('guests_afar_title')
+                : t('guests_title', { tag });
       const note = heroes
         ? t('heroes_note')
-        : extras
-          ? t('extras_note')
-          : afar
-            ? t('guests_afar_note')
-            : t('guests_note', { tag, own: d.set.alliance });
-      return `<section class="ln-guest${afar ? ' is-afar' : ''}${extras ? ' is-extras' : ''}${heroes ? ' is-heroes' : ''}" aria-label="${esc(title)}">
-        <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: set.length }))}</span></div>
+        : era
+          ? t('era_note', { n: era })
+          : fire
+            ? t('fire_note')
+            : extras
+              ? t('extras_note')
+              : afar
+                ? t('guests_afar_note')
+                : t('guests_note', { tag, own: d.set.alliance });
+      return `<section class="ln-guest${afar ? ' is-afar' : ''}${extras ? ' is-extras' : ''}${heroes ? ' is-heroes' : ''}${era ? ' is-era' : ''}${fire ? ' is-fire' : ''}" data-part="${esc(tag)}" aria-label="${esc(title)}">
+        ${foldHead(title, held, set.length)}
         <p class="ln-guest-note">${esc(note)}</p>
         <ul class="ln-grid ln-guest-grid">${set.map(slot).join('')}</ul>
       </section>`;
     })
     .join('');
   drawAchievements();
+  for (const [n, page] of [
+    [1, pageOne],
+    [2, pageTwo],
+  ]) {
+    const held = page.filter((s) => mine[s.id]).length;
+    $(`ln-page-n-${n}`).textContent = t('guests_count', { have: held, all: page.length });
+    $(`ln-page-n-${n}`).parentElement.style.setProperty(
+      '--have',
+      page.length ? held / page.length : 0,
+    );
+  }
+  drawFolds();
+  // Nothing at all to show (the spares' own note says so when it's only that)
+  const any = pageOne.length || pageTwo.length || tags.length || !$('ln-achieve').hidden;
+  $('ln-filter-none').hidden = !narrowed || !!any || !$('ln-dupes-none').hidden;
+  watchUnseen();
+}
+
+// The album's groups off the set's pages, in order after the guest alliances (as the server's)
+const GROUP_LAST = { afar: 1, heroes: 2, era1: 3, era2: 4, fire: 5, extras: 6 };
+
+/**
+ * The album's parts in one dropdown, the site's own (owner, 2026-12-26: "a convenient way to
+ * show only one category", then "easier than several buttons"): all, the set's own pages,
+ * each guest group that has stickers, the eras (both, then each) and the achievements, each
+ * with how many are held of how many. Only parts that exist are offered.
+ */
+function drawCats() {
+  const d = state.data;
+  const mine = d.me.stickers || {};
+  const groups = [...new Set(d.stickers.filter((s) => s.guest).map((s) => s.guest))].sort(
+    (a, b) => (GROUP_LAST[a] || 0) - (GROUP_LAST[b] || 0) || a.localeCompare(b),
+  );
+  const isEra = (g) => /^era\d$/.test(g || '');
+  const eras = groups.filter(isEra);
+  const name = (g) =>
+    g === 'heroes'
+      ? t('heroes_title')
+      : g === 'extras'
+        ? t('extras_title')
+        : g === 'fire'
+          ? t('fire_title')
+          : g === 'afar'
+            ? t('guests_afar_title')
+            : isEra(g)
+              ? t('era_title', { n: g.slice(3) })
+              : t('cat_guests', { tag: g });
+  const of = (list) =>
+    t('cat_count', { have: list.filter((s) => mine[s.id]).length, all: list.length });
+  const ach = d.achievements || [];
+  const cats = [
+    ['', t('cat_all'), of(d.stickers)],
+    ['own', t('cat_own', { tag: d.set.alliance }), of(d.stickers.filter((s) => !s.guest))],
+    ...groups.flatMap((g) => [
+      // Both eras, just before the first of them (when there are two to tell apart)
+      ...(g === eras[0] && eras.length > 1
+        ? [['eras', t('cat_eras'), of(d.stickers.filter((s) => isEra(s.guest)))]]
+        : []),
+      [g, name(g), of(d.stickers.filter((s) => s.guest === g))],
+    ]),
+    ...(ach.length
+      ? [
+          [
+            'achieve',
+            t('achieve_title'),
+            t('cat_count', { have: ach.filter((a) => a.owned).length, all: ach.length }),
+          ],
+        ]
+      : []),
+  ];
+  // A part that's gone (or was never there) falls back to the whole album
+  if (!cats.some((c) => c[0] === state.cat)) state.cat = '';
+  const sel = $('ln-cat');
+  const html = cats
+    .map(
+      ([id, label, hint]) =>
+        `<option value="${esc(id)}" data-hint="${esc(hint)}">${esc(label)}</option>`,
+    )
+    .join('');
+  // Redrawn only when something in it changed (it may be open)
+  if (sel.dataset.drawn !== html) {
+    sel.innerHTML = html;
+    sel.dataset.drawn = html;
+  }
+  if (sel.value !== state.cat) sel.value = state.cat;
 }
 
 /**
@@ -483,17 +914,19 @@ function drawAlbum() {
  * left out while only spares are shown.
  */
 function drawAchievements() {
-  const list = state.data.achievements || [];
   const box = $('ln-achieve');
-  box.hidden = state.dupes || !list.length;
+  // Never spares; shown with the whole album or as its own part; Owned keeps the held ones
+  const all = state.data.achievements || [];
+  const list = state.owned ? all.filter((a) => a.owned) : all;
+  box.hidden = state.dupes || (state.cat && state.cat !== 'achieve') || !list.length;
   if (box.hidden) {
     box.innerHTML = '';
     return;
   }
-  const held = list.filter((a) => a.owned).length;
+  const held = all.filter((a) => a.owned).length;
   const title = t('achieve_title');
-  box.innerHTML = `<section class="ln-guest is-achieve" aria-label="${esc(title)}">
-    <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: list.length }))}</span></div>
+  box.innerHTML = `<section class="ln-guest is-achieve" data-part="achieve" aria-label="${esc(title)}">
+    ${foldHead(title, held, all.length)}
     <p class="ln-guest-note">${esc(t('achieve_note_titles'))}</p>
     <ul class="ln-grid ln-guest-grid">${list
       .map((a) => {
@@ -512,22 +945,28 @@ function drawAchievements() {
           a.owned && a.shinyFx && !a.shiny
             ? `<button type="button" class="btn ln-ach-shiny" data-ach="${esc(a.id)}" data-cost="${esc(a.cost)}" data-label="${esc(t('achieve_shiny_buy', { cost: a.cost }))}"${state.busy ? ' disabled' : ''}>${coinsBtn(t('achieve_shiny_buy', { cost: a.cost }))}</button>`
             : '';
+        // Held: it opens in the viewer, as a sticker does (owner, 2026-12-27); not held, a
+        // picture only
+        const tag = a.owned
+          ? `button type="button" class="ln-slot-btn" data-ach="${esc(a.id)}"`
+          : 'div class="ln-slot-btn" role="img"';
         return `<li class="ln-slot${a.owned ? ' is-owned' : ''}${a.shiny ? ' is-shiny' : ''}">
-          <div class="ln-slot-btn" role="img" aria-label="${esc(label)}">
+          <${tag} aria-label="${esc(label)}">
             <span class="ln-art">${
               a.owned
                 ? `<img src="${shown}" alt="" loading="lazy" decoding="async">${a.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}`
-                : `<span class="ln-sil" style="--sil:url('${src}')"></span>`
+                : `${outline(src)}`
             }</span>
             <span class="ln-crown-row"></span>
             <span class="ln-name${a.name.length > 12 ? ' is-long' : ''}">${esc(a.name)}</span>
             <span class="ln-rarity ln-achieve-level">${esc(level)}</span>
-          </div>
+          </${a.owned ? 'button' : 'div'}>
           ${buy}
         </li>`;
       })
       .join('')}</ul>
   </section>`;
+  drawFolds();
 }
 
 /** The player's Discord picture, as the sign-in kept it (Discord's own picture server only). */
@@ -605,7 +1044,19 @@ const SPOTS = [
   [0.29, 0.92],
 ];
 // Each picture's height, of the first eight's tallest at 300 (_scripts/lantern_villagers.py)
-const VILLAGER_H = [280, 256, 257, 190, 302, 280, 270, 274, 293, 282, 269, 275, 276, 284, 266, 193];
+// (17 to 20 are the animals: St Bernard, sheepdog, fox, cat)
+const VILLAGER_H = [
+  280, 256, 257, 190, 302, 280, 270, 274, 293, 282, 269, 275, 276, 284, 266, 193, 190, 165, 141,
+  106,
+];
+const ANIMALS = ['stbernard', 'sheepdog', 'fox', 'cat'];
+// The two outer places (OUTER) are behind the scene's front objects (its crates, sacks and
+// gifts): a grown figure shows from the waist up there, but a short one (a child, an animal)
+// was mostly hidden, the cat all but its ears (found 2026-12-26). So a short figure takes one
+// of the four open places while there is one, changing places with a grown figure if it must.
+const SHORT_H = 200;
+const OUTER = [2, 3];
+const isShort = (fig) => VILLAGER_H[fig - 1] <= SHORT_H;
 const CROWD_MS = 15 * 60 * 1000;
 const crowdSpots = new Map(); // name → spot
 /**
@@ -664,10 +1115,36 @@ function drawCrowd() {
   const here = (b.crowd || []).filter((c) => now - c.at < CROWD_MS && VILLAGER_H[c.fig - 1]);
   for (const name of [...crowdSpots.keys()])
     if (!here.some((c) => c.name === name)) crowdSpots.delete(name);
+  // (their own: the one they chose shows at once; the live news doesn't say whose: by name)
+  const figOf = (c) =>
+    ((c.mine || c.name === state.data.me?.name) && state.data.villager?.worn) || c.fig;
   for (const c of here) {
     if (crowdSpots.has(c.name)) continue;
     const free = SPOTS.findIndex((_, i) => ![...crowdSpots.values()].includes(i));
     if (free >= 0) crowdSpots.set(c.name, free);
+  }
+  // A short figure in an outer place: to a free open one, else places changed with a grown
+  // figure on open floor (the one on its own side first, so nobody crosses the fire)
+  for (const c of here) {
+    const at = crowdSpots.get(c.name);
+    if (!OUTER.includes(at) || !isShort(figOf(c))) continue;
+    const taken = new Map([...crowdSpots].map(([name, i]) => [i, name]));
+    const open = SPOTS.map((_, i) => i)
+      .filter((i) => !OUTER.includes(i))
+      .sort(
+        (p, q) =>
+          (SPOTS[q][0] < 0.5 === SPOTS[at][0] < 0.5) - (SPOTS[p][0] < 0.5 === SPOTS[at][0] < 0.5),
+      );
+    const empty = open.find((i) => !taken.has(i));
+    const grown = open.find((i) => {
+      const other = here.find((o) => o.name === taken.get(i));
+      return other && !isShort(figOf(other));
+    });
+    if (empty !== undefined) crowdSpots.set(c.name, empty);
+    else if (grown !== undefined) {
+      crowdSpots.set(taken.get(grown), at);
+      crowdSpots.set(c.name, grown);
+    }
   }
   const want = new Map(here.filter((c) => crowdSpots.has(c.name)).map((c) => [c.name, c]));
   for (const el of [...box.children]) if (!want.has(el.dataset.name)) el.remove();
@@ -675,15 +1152,17 @@ function drawCrowd() {
     // (the live news doesn't say whose: by name then)
     const mine = c.mine || name === state.data.me?.name;
     // Their own: the one they chose shows at once (the others see it from their next stoke)
-    const fig = (mine && state.data.villager?.worn) || c.fig;
+    const fig = figOf(c);
+    const spot = crowdSpots.get(name);
     const was = [...box.children].find((el) => el.dataset.name === name);
-    if (was && Number(was.dataset.fig) === fig) continue;
+    if (was && Number(was.dataset.fig) === fig && Number(was.dataset.spot) === spot) continue;
     was?.remove();
-    const [x, y] = SPOTS[crowdSpots.get(name)];
+    const [x, y] = SPOTS[spot];
     const el = document.createElement('div');
     el.className = `ln-villager${mine ? ' is-mine' : ''}`;
     el.dataset.name = name;
     el.dataset.fig = String(fig);
+    el.dataset.spot = String(spot);
     el.dataset.side = x < 0.5 ? 'l' : 'r';
     el.style.left = `${x * 100}%`;
     el.style.bottom = `${(1 - y) * 100}%`;
@@ -764,12 +1243,34 @@ function drawShop() {
   drawTrader();
   drawFlames();
   drawLooks();
+  drawEmberStyles();
   drawChars();
+}
+
+/** The sealed chest's symbols, a dial's settings in order (as Discord's, api/_bot_lantern.js). */
+const CHEST_SYMS = ['🌙', '⭐', '🔥', '🗝️'];
+let chestPicked = { at: 0, picks: [] };
+/** What this player has set on the chest's dials so far (null: not yet), kept for this event. */
+function chestPicks(ev) {
+  if (chestPicked.at !== ev.at || chestPicked.picks.length !== ev.dials)
+    chestPicked = { at: ev.at, picks: Array.from({ length: ev.dials }, () => null) };
+  return chestPicked.picks;
 }
 
 /** An event's heading: "A gale is blowing!" and so on. */
 const eventTitle = (ev) =>
-  t({ caravan: 'caravan_title', damp: 'damp_title', gale: 'gale_title' }[ev.kind] || 'thief_title');
+  t(
+    ev.rescue
+      ? 'rescue_title'
+      : {
+          caravan: 'caravan_title',
+          damp: 'damp_title',
+          gale: 'gale_title',
+          star: 'star_title',
+          torches: 'torches_title',
+          chest: 'chest_title',
+        }[ev.kind] || 'thief_title',
+  );
 
 /**
  * The event (a gale, an oil thief, a caravan or damp wood) while it runs: what to do. Once it
@@ -792,16 +1293,33 @@ function drawEvent() {
   if (ev.kind === 'caravan') {
     $('ln-event-title').textContent = eventTitle(ev);
     $('ln-event-text').textContent = [
-      t('caravan_text', { oil: ev.oil, have: ev.have, need: ev.need, when: until }),
+      ev.rescue
+        ? t('rescue_text', {
+            oil: ev.oil,
+            level: ev.level,
+            have: ev.have,
+            need: ev.need,
+            when: until,
+          })
+        : t('caravan_text2', { oil: ev.oil, have: ev.have, need: ev.need, when: until }),
       ev.mine ? t('caravan_mine', { n: ev.mine }) : '',
     ]
       .filter(Boolean)
       .join(' ');
-    acts.innerHTML = btn(
-      'chip',
-      'btn-primary',
-      `${icon('pouch', 81, 96)} ${esc(t('caravan_btn', { n: ev.chip }))} (${ev.have}/${ev.need})`,
-    );
+    acts.innerHTML =
+      btn(
+        'chip',
+        'btn-primary',
+        `${icon('pouch', 81, 96)} ${esc(t('caravan_btn', { n: ev.chip }))} (${ev.have}/${ev.need})`,
+      ) +
+      // Sent away by enough players (each once)
+      (!ev.mySkip
+        ? btn(
+            'skip',
+            'btn-secondary',
+            `👋 ${esc(t('rescue_skip_btn'))} (${ev.skip}/${ev.skipNeed})`,
+          )
+        : '');
   } else if (ev.kind === 'damp') {
     $('ln-event-title').textContent = eventTitle(ev);
     $('ln-event-text').textContent = ev.mine
@@ -816,6 +1334,73 @@ function drawEvent() {
         'btn-secondary',
         `${icon('kindling', 109, 72)} ${esc(t('kindling_btn', { cost: ev.cost }))}`,
       );
+  } else if (ev.kind === 'star') {
+    $('ln-event-title').textContent = eventTitle(ev);
+    $('ln-event-text').textContent = t(ev.mine ? 'star_mine' : 'star_text', {
+      have: ev.have,
+      when: until,
+    });
+    acts.innerHTML = !ev.mine
+      ? btn('wish', 'btn-primary', `${icon('star-small', 96, 96)} ${esc(t('star_btn'))}`)
+      : '';
+  } else if (ev.kind === 'chest') {
+    // The sealed chest: every try and its answer, the three dials, and the button that tries
+    // the setting. What's picked is kept here between redraws (chestPicks), per event
+    const picks = chestPicks(ev);
+    $('ln-event-title').textContent = eventTitle(ev);
+    $('ln-event-text').textContent = [
+      t(ev.trial ? 'chest_text_trial' : 'chest_text', {
+        coins: ev.coins,
+        when: until,
+      }),
+      ev.left > 1
+        ? t('chest_left_two')
+        : ev.left === 1
+          ? t('chest_left_one')
+          : t('chest_left_none', { again: ev.again }),
+    ].join(' ');
+    const tries = ev.tries.length
+      ? `<ol class="ln-chest-tries" aria-label="${esc(t('chest_tries'))}">${ev.tries
+          .map(
+            (x) =>
+              `<li><span class="ln-chest-code" aria-hidden="true">${x.guess.map((d) => CHEST_SYMS[d]).join(' ')}</span><span class="ln-chest-said">${esc(x.guess.map((d) => t(`chest_sym_${d}`)).join(', '))}: </span><span class="ln-chest-right">${esc(t('chest_right', { right: x.right, need: ev.dials }))}</span><span class="ln-chest-who">${esc(x.name)}</span></li>`,
+          )
+          .join('')}</ol>`
+      : `<p class="ln-chest-none">${esc(t('chest_no_tries'))}</p>`;
+    const dials = ev.left
+      ? `<div class="ln-chest-dials">${picks
+          .map(
+            (cur, i) =>
+              `<div class="ln-chest-dial" role="group" data-n="${i + 1}" aria-label="${esc(t('chest_dial', { n: i + 1 }))}">${CHEST_SYMS.map(
+                (sym, k) =>
+                  `<button type="button" class="ln-dial-btn" data-ev="dial" data-spot="${i}-${k}" aria-pressed="${cur === k ? 'true' : 'false'}" aria-label="${esc(t('chest_dial_opt', { n: i + 1, name: t(`chest_sym_${k}`) }))}">${sym}</button>`,
+              ).join('')}</div>`,
+          )
+          .join(
+            '',
+          )}</div><button type="button" class="btn btn-primary ln-ev-btn" data-ev="chest"${picks.every((x) => x !== null) ? '' : ' disabled'}>${icon('lock', 84, 96)} ${esc(t('chest_btn'))}</button>`
+      : '';
+    acts.innerHTML = `<div class="ln-chest">${tries}${dials}</div>`;
+  } else if (ev.kind === 'torches') {
+    // The signal lanterns hang over the fire (drawSignal): pressed there. Nothing is hidden, so
+    // they show even with no press left (off then), and every press redraws them for everyone
+    $('ln-event-title').textContent = eventTitle(ev);
+    $('ln-event-text').textContent = [
+      t(ev.trial ? 'torches_text_trial' : 'torches_text', {
+        oil: ev.oil,
+        moves: ev.moves,
+        when: until,
+      }),
+      ev.left > 1
+        ? t('torches_left_two')
+        : ev.left === 1
+          ? t('torches_left_one')
+          : t('torches_left_none', { again: ev.again }),
+      ev.left ? t('torches_tap') : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    acts.innerHTML = '';
   } else if (ev.kind === 'gale') {
     $('ln-event-title').textContent = eventTitle(ev);
     $('ln-event-text').textContent = ev.mine
@@ -833,7 +1418,7 @@ function drawEvent() {
       ? Array.from(
           { length: ev.spots },
           (_, i) =>
-            `<button type="button" class="btn btn-secondary ln-ev-btn" data-ev="search" data-spot="${i}"${ev.searched.includes(i) ? ' disabled' : ''}><img class="ln-barrel" src="${EVENT_ART}barrel.webp" alt="" width="17" height="24"> ${esc(t('thief_barrel', { n: i + 1 }))}</button>`,
+            `<button type="button" class="btn btn-secondary ln-ev-btn" data-ev="search" data-spot="${i}" aria-label="${esc(t('thief_barrel', { n: i + 1 }))}"${ev.searched.includes(i) ? ' disabled' : ''}><img class="ln-barrel" src="${EVENT_ART}barrel.webp" alt="" width="17" height="24"><span>${i + 1}</span></button>`,
         ).join('')
       : '';
   }
@@ -845,30 +1430,49 @@ function eventOutcome(ev) {
   const solved = ev.result === 'solved';
   const line =
     ev.kind === 'caravan'
-      ? solved
-        ? t('caravan_bought', { oil: ev.oil, names })
-        : t(ev.names.length ? 'caravan_left_xp' : 'caravan_left_none')
+      ? ev.rescue
+        ? solved
+          ? t('rescue_bought', { level: ev.level, names })
+          : t(ev.skipped ? 'rescue_sent' : 'rescue_left')
+        : solved
+          ? t('caravan_bought', { oil: ev.oil, names })
+          : ev.skipped
+            ? t('caravan_sent')
+            : t(ev.names.length ? 'caravan_left_xp' : 'caravan_left_none')
       : ev.kind === 'damp'
         ? ev.kindling
           ? t('damp_kindled', { name: ev.kindling })
           : solved
             ? t('damp_dried', { names })
             : t('damp_passed')
-        : ev.kind === 'gale'
+        : ev.kind === 'star'
           ? solved
-            ? t('gale_calmed', { names })
-            : t('gale_passed')
-          : ev.caught
-            ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-            : t('thief_escaped');
-  const gifts = (ev.gifts || []).map((g) => {
-    const s = state.data.stickers.find((x) => x.id === g.sticker);
-    return t(g.mine ? 'event_gift_mine' : 'event_gift', {
-      name: g.name,
-      sticker: s?.name || g.sticker,
-      rarity: rarityName(g.rarity),
+            ? t('star_faded', { have: ev.have })
+            : t('star_missed')
+          : ev.kind === 'torches'
+            ? solved
+              ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
+              : t('torches_dark')
+            : ev.kind === 'chest'
+              ? chestOutcome(ev, solved, names)
+              : ev.kind === 'gale'
+                ? solved
+                  ? t('gale_calmed', { names })
+                  : t('gale_passed')
+                : ev.caught
+                  ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+                  : t('thief_escaped');
+  // (a wish's own sticker was told with the wish: again here, it would read as a second one)
+  const gifts = (ev.gifts || [])
+    .filter((g) => !(ev.kind === 'star' && g.mine))
+    .map((g) => {
+      const s = state.data.stickers.find((x) => x.id === g.sticker);
+      return t(g.mine ? 'event_gift_mine' : 'event_gift', {
+        name: g.name,
+        sticker: s?.name || g.sticker,
+        rarity: rarityName(g.rarity),
+      });
     });
-  });
   return [`📜 ${line}`, ...gifts];
 }
 
@@ -899,7 +1503,7 @@ function tellEnded(ev) {
   if (!ev || ev.on || state.toldEnd === ev.at || stored(TOLD_END_KEY) === String(ev.at)) return;
   toldEnd(ev.at);
   if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
-  const g = (ev.gifts || []).find((x) => x.mine);
+  const g = ev.kind === 'star' ? null : (ev.gifts || []).find((x) => x.mine);
   if (g && state.toldGift !== ev.at) markNew(g.sticker);
   tell(
     eventOutcome(ev),
@@ -915,13 +1519,57 @@ const EVENT_ART = '/images/lantern/events/';
 const icon = (name, w, h) =>
   `<img class="ln-barrel" src="${EVENT_ART}${name}.webp" alt="" width="${Math.round((w * 24) / h)}" height="24">`;
 
+/** How the sealed chest ended: opened (by whom, what each got) or still sealed; its code told. */
+function chestOutcome(ev, solved, names) {
+  const code = (ev.code || []).map((d) => CHEST_SYMS[d]).join(' ');
+  if (!solved) return t('chest_sealed', { code });
+  return t(ev.trial ? 'chest_opened_trial' : 'chest_opened', {
+    code,
+    coins: ev.coins,
+    name: ev.tries.at(-1)?.name || '',
+    names,
+  });
+}
+
+/**
+ * The signal lanterns over the fire (api/_lantern_events.js, 'torches'): five buttons, each the
+ * painted lantern burning or dark (images/lantern/events/lantern-*.webp, as Discord's picture).
+ * Made once and changed in place, so the keyboard's place among them is kept.
+ */
+function drawSignal(ev) {
+  const box = $('ln-signal');
+  const on = Boolean(ev?.on && ev.kind === 'torches');
+  box.hidden = !on;
+  if (!on) return;
+  if (box.children.length !== ev.lit.length) {
+    box.innerHTML = ev.lit
+      .map(
+        (_, i) =>
+          `<button type="button" class="ln-ev-btn ln-sig" data-ev="torch" data-spot="${i}"><img class="ln-sig-lit" src="${EVENT_ART}lantern-lit.webp" alt="" width="160" height="329" draggable="false"><img class="ln-sig-dark" src="${EVENT_ART}lantern-dark.webp" alt="" width="160" height="329" draggable="false"><span class="ln-sig-n" aria-hidden="true">${i + 1}</span></button>`,
+      )
+      .join('');
+  }
+  [...box.children].forEach((btn, i) => {
+    btn.classList.toggle('is-lit', ev.lit[i]);
+    btn.setAttribute('aria-label', t(ev.lit[i] ? 'torch_lit' : 'torch_dark', { n: i + 1 }));
+    // (not `disabled`: a button that goes off under the keyboard loses its place)
+    btn.setAttribute('aria-disabled', ev.left ? 'false' : 'true');
+  });
+}
+
 /**
  * The event's pictures on the stage: the gale's wind sweeping over the brazier while it blows;
  * the oil thief peeking out from behind a barrel while he drinks, caught with his paws up after.
  */
 function drawEventArt(ev) {
+  drawSignal(ev);
   $('ln-gale').hidden = !(ev?.on && ev.kind === 'gale');
   $('ln-damp').hidden = !(ev?.on && ev.kind === 'damp');
+  // The shooting star crossing over the fire (its picture fetched with the first one)
+  const star = $('ln-comet');
+  star.hidden = !(ev?.on && ev.kind === 'star');
+  if (!star.hidden && !star.firstChild.getAttribute('src'))
+    star.firstChild.src = `${EVENT_ART}star.webp`;
   // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
   const caravan = $('ln-caravan');
   const stop =
@@ -931,6 +1579,16 @@ function drawEventArt(ev) {
     caravan.dataset.pose = stop;
     caravan.src = `${EVENT_ART}caravan-${stop}.webp`;
     caravan.height = stop === 'wait' ? 447 : 431;
+  }
+  // The sealed chest on the floor; thrown open once the code is found
+  const box = $('ln-strongbox');
+  const lid = ev?.kind === 'chest' ? (ev.on ? 'sealed' : ev.result === 'solved' ? 'open' : '') : '';
+  box.hidden = !lid;
+  if (lid && box.dataset.pose !== lid) {
+    box.dataset.pose = lid;
+    box.src = `${EVENT_ART}chest-${lid}.webp`;
+    box.width = lid === 'sealed' ? 420 : 469;
+    box.height = lid === 'sealed' ? 352 : 413;
   }
   const thief = $('ln-thief');
   const pose = ev?.kind === 'thief' ? (ev.on ? 'peek' : ev.caught ? 'caught' : '') : '';
@@ -943,25 +1601,44 @@ function drawEventArt(ev) {
 
 /** A shield against the gale, a barrel searched, coins for the caravan, the damp wood dried. */
 async function helpEvent(btn) {
-  if (state.busy) return;
+  if (state.busy || btn.getAttribute('aria-disabled') === 'true') return;
   state.busy = true;
-  btn.disabled = true;
+  // (a lantern stays: made once, and a button that goes off loses the keyboard's place)
+  const kept = btn.classList.contains('ln-sig');
+  if (!kept) btn.disabled = true;
   let done = false;
   try {
     const kind = btn.dataset.ev;
     const { ok, json } = await api(
       'POST',
-      kind === 'search'
-        ? { action: 'lantern-search', spot: Number(btn.dataset.spot) }
-        : { action: `lantern-${kind}` },
+      kind === 'search' || kind === 'torch'
+        ? { action: `lantern-${kind}`, spot: Number(btn.dataset.spot) }
+        : kind === 'chest'
+          ? { action: 'lantern-chest', guess: chestPicked.picks.join('') }
+          : { action: `lantern-${kind}` },
     );
     if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
     take(json);
     done = true;
     const r = json.result || {};
     // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
-    if (['calmed', 'caught', 'dried', 'bought'].includes(r.result)) flare();
-    const good = ['shielded', 'calmed', 'caught', 'chipped', 'bought', 'dried'].includes(r.result);
+    if (['calmed', 'caught', 'dried', 'bought', 'opened'].includes(r.result)) flare();
+    const good = [
+      'shielded',
+      'calmed',
+      'caught',
+      'chipped',
+      'bought',
+      'dried',
+      'wished',
+      'skipped',
+      'opened',
+    ].includes(r.result);
+    // (a try made: the dials are cleared for the next; one tried already keeps them)
+    if (kind === 'chest' && r.result !== 'tried') {
+      chestPicked = { at: 0, picks: [] };
+      drawEvent();
+    }
     if (r.gift?.mine) state.toldGift = state.data.beacon.event?.at;
     if (!state.data.beacon.event?.on) toldEnd(state.data.beacon.event?.at);
     // (as the outcome itself when this press ended it: it takes the outcome's place, not a
@@ -1003,7 +1680,41 @@ function favourNow() {
   return g?.favourUntil > serverNow() ? g.favour : 0;
 }
 
-/** The Wandering Trader: the title of the week and the alliance's weekly goal. */
+/** The fire shape of the week, burning as it does when roaring, and its one button. */
+function drawTraderShape(x, coins) {
+  const box = $('ln-trader-shape');
+  box.hidden = !x;
+  if (!x) return;
+  // (the picture stays as it is between checks, so it isn't started again)
+  if (box.dataset.shape !== x.id) {
+    box.dataset.shape = x.id;
+    const src = reach(shapeSrc(`${x.id}/${x.own || 'gold'}`, 'classic', 'roaring'));
+    box.innerHTML = `${src ? `<img src="${src}" alt="" width="330" height="391" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}<div><span class="ln-shape-week">${esc(t('trader_shape'))}</span><strong>${esc(t(`shape_${x.id}`))}</strong><span class="ln-title-how">${esc(t(`shape_${x.id}_about`))}</span><span id="ln-trader-shape-act"></span></div>`;
+  }
+  $('ln-trader-shape-act').innerHTML = x.owned
+    ? `<span class="ln-title-worn">${esc(t('trader_owned'))}</span>`
+    : `<button type="button" class="btn ln-flame-btn ln-shape-btn" data-shape="${esc(x.id)}"${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: num(x.cost) }))}</button>`;
+}
+
+/** The shape's own frame and album book, in the player's colours, sold beside it. */
+function drawTraderLooks(looks, coins) {
+  const box = $('ln-trader-looks');
+  const html = looks
+    .map((x) => {
+      const src = shapeLookSrc(x.kind, x.id, wornMix(x.id));
+      if (!src) return '';
+      const act = x.owned
+        ? `<span class="ln-title-worn">${esc(t('trader_owned'))}</span>`
+        : `<button type="button" class="btn ln-flame-btn ln-look-btn" data-kind="${x.kind}" data-look="${esc(x.id)}"${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: x.cost }))}</button>`;
+      return `<div class="ln-trader-look"><img src="${src}" alt="" width="120" height="78" loading="lazy" decoding="async" referrerpolicy="no-referrer"><strong>${esc(t(`look_${x.kind}_${x.id}`))}</strong><span class="ln-title-how">${esc(t(`trader_${x.kind}_note`))}</span>${act}</div>`;
+    })
+    .join('');
+  box.hidden = !html;
+  // (drawn again only when something in it changes, so its pictures don't start over)
+  if (drawTraderLooks.html !== html) box.innerHTML = drawTraderLooks.html = html;
+}
+
+/** The Wandering Trader: the fire shape and title of the week and the alliance's weekly goal. */
 function drawTrader() {
   const d = state.data;
   const tr = d.shop?.trader;
@@ -1013,6 +1724,8 @@ function drawTrader() {
   const g = tr.goal;
   const pct = Math.round(g.favour * 100);
   $('ln-trader-ends').textContent = t('trader_ends', { when: relative(g.ends) });
+  drawTraderShape(tr.shape, coins);
+  drawTraderLooks(tr.looks || [], coins);
   const title = tr.title;
   $('ln-trader-title').innerHTML =
     `<div><strong>${esc(title.name)}</strong><span class="ln-booster-line">${esc(t('trader_title_note'))}</span></div>${
@@ -1046,21 +1759,33 @@ function drawTrader() {
  * and under it one line for the swatch that's picked (its picture, name and its one button).
  * Picking only looks: nothing is bought or worn until the line's button is pressed.
  */
-const picked = { flame: null, dark: null, look: null, flameLook: '' };
-const swatch = (row, key, { worn, pick, owned, cost, cls = '' }, inner) =>
+const picked = {
+  shape: null,
+  flame: null,
+  dark: null,
+  star: null,
+  look: null,
+  flameLook: '',
+  ember: null,
+};
+// The ember styles for coins (api/_lantern_embers.js; '' is the fire's own sparks)
+const EMBER_IDS = ['petals', 'stars', 'snow', 'fireflies', 'runes'];
+const swatch = (row, key, { worn, pick, owned, cost, lock = '', cls = '' }, inner) =>
   `<li class="ln-flame${cls}${worn ? ' is-worn' : ''}${pick ? ' is-picked' : ''}">
     <button type="button" class="ln-swatch" data-pick="${row}" data-key="${esc(key)}" aria-pressed="${pick ? 'true' : 'false'}">${inner}${
       worn
         ? `<span class="ln-swatch-mark">${ic('check')}</span>`
         : owned
           ? ''
-          : `<span class="ln-swatch-cost">${num(cost)}</span>`
+          : lock
+            ? `<span class="ln-swatch-cost ln-swatch-lock">${esc(lock)}</span>`
+            : `<span class="ln-swatch-cost">${num(cost)}</span>`
     }</button>
   </li>`;
 const pickLine = (art, name, note, action) =>
   `${art}<span class="ln-pick-text"><strong>${esc(name)}</strong>${note ? `<span class="ln-title-how">${esc(note)}</span>` : ''}</span>${action}`;
 
-/** The flame colours: a swatch each (Black too, which burns over the colour worn). */
+/** The flame colours: a swatch each (Black and Starfire too, which burn over the colour worn). */
 function drawFlames() {
   const d = state.data;
   const fl = d.flames;
@@ -1070,21 +1795,53 @@ function drawFlames() {
   const dark = fl.dark;
   // Black isn't a colour: its swatch is a switch beside the row's pick, so any colour can be
   // seen with it or without before either is bought (owner, 2026-12-23)
-  if (!fl.list.some((f) => f.id === picked.flame)) picked.flame = fl.worn;
+  // The shapes they own, and the colours for the one picked: its own first, where it has one
+  const shapes = fl.shapes;
+  if (!shapes.list.some((s) => s.id === picked.shape)) picked.shape = shapes.worn;
+  const own = shapes.list.find((s) => s.id === picked.shape).own;
+  const worn = own && shapes.own ? own : fl.worn;
+  const colours = [...(own ? [{ id: own, owned: true, cost: 0 }] : []), ...fl.list];
+  if (!colours.some((f) => f.id === picked.flame)) picked.flame = worn;
   if (!dark) picked.dark = false;
   else if (picked.dark === null) picked.dark = dark.on;
+  // Starfire, likewise (2026-12-27; absent while it is held back from this player)
+  const star = fl.star;
+  if (!star) picked.star = false;
+  else if (picked.star === null) picked.star = star.on;
   const dot = (id) => {
     const [hot, warm, dim] = EMBERS[id] || EMBERS[''];
-    return `<span class="ln-flame-dot" style="--hot:${hot};--warm:${warm};--dim:${dim}"></span>`;
+    return `<span class="ln-flame-dot${isRainbow(id) ? ' is-rainbow' : ''}" style="--hot:${hot};--warm:${warm};--dim:${dim}"></span>`;
   };
+  const shapeLook = (shape, look = '') =>
+    shape && reach(shapeSrc(`${shape}/${look || 'gold'}`, 'classic', 'steady'));
+  $('ln-shapes-part').hidden = shapes.list.length < 2;
+  // (drawn again only when something in it changes, so its pictures don't start over)
+  const row = shapes.list
+    .map((s) =>
+      swatch(
+        'shape',
+        s.id,
+        { worn: s.id === shapes.worn, pick: s.id === picked.shape, owned: true },
+        `<img class="ln-shape-mark" src="${shapeLook(s.id, s.own) || brazierSrc('classic', 'steady')}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>${esc(t(`shape_${s.id || 'plain'}`))}</span>`,
+      ),
+    )
+    .join('');
+  if (drawFlames.row !== row) $('ln-shapes').innerHTML = drawFlames.row = row;
   $('ln-flames').innerHTML =
-    fl.list
+    colours
       .map((f) =>
         swatch(
           'flame',
           f.id,
-          { worn: f.id === fl.worn, pick: f.id === picked.flame, owned: f.owned, cost: f.cost },
-          `${dot(f.id)}<span>${esc(t(`flame_${f.id || 'gold'}`))}</span>`,
+          {
+            worn: f.id === worn,
+            pick: f.id === picked.flame,
+            owned: f.owned,
+            cost: f.cost,
+            // (unlocked, not bought: how many colours are bought of those it takes)
+            lock: f.unlock ? `${Math.min(f.have, f.unlock)}/${f.unlock}` : '',
+          },
+          `${dot(f.id)}<span>${esc(t(own && f.id === own ? `shape_${own}` : `flame_${f.id || 'gold'}`))}</span>`,
         ),
       )
       .join('') +
@@ -1101,16 +1858,45 @@ function drawFlames() {
           },
           `${dot('black')}<span>${esc(t('flame_black'))}</span>`,
         )
+      : '') +
+    (star
+      ? swatch(
+          'star',
+          'starfire',
+          {
+            worn: star.on,
+            pick: picked.star,
+            owned: star.owned,
+            cost: star.cost,
+            cls: ' ln-flame-dark ln-flame-star',
+          },
+          `${dot('starfire')}<span>${esc(t('flame_starfire'))}</span>`,
+        )
       : '');
   // The line: the brazier burning in the picked colour, under Black if that's switched in.
   // Lazy: not fetched while the Style tab is closed
   const id = picked.flame;
-  const look = picked.dark ? `${id || 'gold'}-black` : id;
-  picked.flameLook = look || '';
-  const art = `<img class="ln-pick-art" src="${brazierSrc('classic', 'steady', look)}" alt="" loading="lazy">`;
-  const f = fl.list.find((x) => x.id === id);
+  // (Starfire takes the picked colour when its switch is on and that colour's pictures are made)
+  const canMatch = !!star && star.matched.includes(id || 'gold');
+  const look = lookOf(id, {
+    dark: picked.dark,
+    star: picked.star,
+    match: canMatch && star.match,
+  });
+  // (the frames and covers have no indigo: in the player's own colour)
+  picked.flameLook = id === own && own ? fl.look : look || '';
+  // (over a shape Starfire always takes the colour)
+  const mix = `${id || 'gold'}${picked.star ? '-starfire' : ''}${picked.dark ? '-black' : ''}`;
+  const pic = shapeLook(picked.shape, mix) || reach(brazierSrc('classic', 'steady', look));
+  const art = `<img class="ln-pick-art" src="${pic}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+  const f = colours.find((x) => x.id === id);
   const acts = [];
-  if (id !== fl.worn)
+  if (picked.shape !== shapes.worn)
+    acts.push(
+      `<button type="button" class="btn ln-flame-btn ln-shape-btn" data-shape="${esc(picked.shape)}"${state.busy ? ' disabled' : ''}>${esc(t('shape_use'))}</button>`,
+    );
+  const locked = f.unlock && !f.owned; // (not for coins: no button until it is theirs)
+  if (id !== worn && !locked)
     acts.push(
       f.owned
         ? `<button type="button" class="btn ln-flame-btn" data-flame="${esc(id)}"${state.busy ? ' disabled' : ''}>${esc(t('flame_use'))}</button>`
@@ -1128,14 +1914,118 @@ function drawFlames() {
       `<button type="button" class="btn ln-flame-btn" data-flame="black" aria-pressed="${dark.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`,
     );
   }
-  if (!acts.length) acts.push(`<span class="ln-title-worn">${esc(t('flame_in_use'))}</span>`);
-  const name = t(`flame_${id || 'gold'}`);
+  // Starfire's own button, the same way
+  if (star && picked.star !== star.on) {
+    const label = star.on
+      ? esc(t('flame_star_off'))
+      : star.owned
+        ? esc(t('flame_star_on'))
+        : `${dot('starfire')}${coinsBtn(t('buy', { cost: star.cost }))}`;
+    const ok = (star.owned || coins >= star.cost) && !state.busy;
+    acts.push(
+      `<button type="button" class="btn ln-flame-btn" data-flame="starfire" aria-pressed="${star.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`,
+    );
+  }
+  // (one still locked isn't "your flame": its line says what unlocks it, and has no button)
+  if (!acts.length && !locked)
+    acts.push(`<span class="ln-title-worn">${esc(t('flame_in_use'))}</span>`);
+  const name = t(own && id === own ? `shape_${own}` : `flame_${id || 'gold'}`);
   $('ln-flame-pick').innerHTML = pickLine(
     art,
-    picked.dark ? `${name} + ${t('flame_black')}` : name,
-    picked.dark ? t('flame_dark_note') : id ? '' : t('flame_gold_note'),
+    [
+      picked.shape ? t(`shape_${picked.shape}`) : '',
+      name,
+      picked.star ? t('flame_starfire') : '',
+      picked.dark ? t('flame_black') : '',
+    ]
+      .filter(Boolean)
+      .join(' + '),
+    picked.star
+      ? `${t(picked.shape ? 'shape_star_note' : 'flame_star_note')}${star.steward ? ` ${t('flame_star_steward')}` : ''}`
+      : picked.dark
+        ? t('flame_dark_note')
+        : f.unlock
+          ? t(f.owned ? 'flame_unlocked_note' : 'flame_unlock_note', {
+              need: f.unlock,
+              have: Math.min(f.have, f.unlock),
+            })
+          : f.steward
+            ? t('flame_steward_note')
+            : id
+              ? own && id === own
+                ? t('shape_own_note')
+                : ''
+              : t('flame_gold_note'),
     `<span class="ln-pick-acts">${acts.join('')}</span>`,
   );
+  // "Match my flame colour" for Starfire: there once any colour's matched pictures are made,
+  // while Starfire is on or being looked at; said plainly when the picked colour has none yet
+  const sw = $('ln-star-match');
+  sw.hidden = !(!picked.shape && star && star.matched.length && (star.on || picked.star));
+  if (!sw.hidden) {
+    sw.setAttribute('aria-checked', star.match ? 'true' : 'false');
+    sw.disabled = state.busy;
+    $('ln-star-match-note').textContent = t(
+      !canMatch ? 'star_match_none' : star.match ? 'star_match_on' : 'star_match_off',
+    );
+  }
+}
+
+/** Starfire's "match my flame colour", on or off. */
+async function toggleStarMatch() {
+  const on = !state.data.flames?.star?.match;
+  const out = await shopAction({ action: 'lantern-starmatch', on });
+  if (!out) return;
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  say([t(on ? 'star_match_now_on' : 'star_match_now_off')], 'ok', 'ln-shop-toast');
+}
+
+/**
+ * A fire shape's frame or book in the picture store (as shapeLookPicture, api/_lantern_looks.js),
+ * `file` one of its other pictures; '' for any other look, or without a store.
+ */
+const SHAPE_LOOKS = ['phoenix', 'frostfire', 'storm'];
+const shapeLookSrc = (kind, id, mix, file = kind === 'frame' ? 'frame' : 'book-small') =>
+  SHAPE_LOOKS.includes(id) && storeBase()
+    ? `${storeBase()}/lantern/looks/${id}/v1/${mix}/${file}.webp`
+    : '';
+const mixOf = (colour, star, dark) =>
+  `${colour || 'gold'}${star ? '-starfire' : ''}${dark ? '-black' : ''}`;
+/** The colours a fire shape's frame and book have for this player: its own (the storm's indigo)
+ * only while they stoke in that. */
+function wornMix(id) {
+  const fl = state.data.flames;
+  if (!fl) return 'gold';
+  const own = fl.shapes.worn === id && fl.shapes.own && FIRE_SHAPES[id]?.own;
+  return mixOf(own || fl.worn, fl.star?.on, fl.dark?.on);
+}
+/** The same for the flame picked in the Style tab, worn or not. */
+function pickedMix(id) {
+  const fl = state.data.flames;
+  if (!fl) return 'gold';
+  const own = FIRE_SHAPES[picked.shape]?.own;
+  const theirs = own && picked.flame === own && picked.shape !== id ? fl.worn : picked.flame;
+  return mixOf(theirs, picked.star, picked.dark);
+}
+/**
+ * A look the page can wear: a fire shape's comes from the store, so it is put on once its first
+ * picture is here (its others follow), and the plain one stays if it can't be had.
+ */
+const lookReady = new Map(); // address -> true, false (failed), or null (on its way)
+function wearable(kind, id) {
+  const src = shapeLookSrc(kind, id, wornMix(id), kind === 'frame' ? 'frame' : 'top');
+  if (!src) return SHAPE_LOOKS.includes(id) ? '' : id;
+  if (!lookReady.has(src)) {
+    lookReady.set(src, null);
+    const img = new Image();
+    img.referrerPolicy = 'no-referrer';
+    img.onload = img.onerror = (e) => {
+      lookReady.set(src, e.type === 'load');
+      if (state.data) drawLooks();
+    };
+    img.src = src;
+  }
+  return lookReady.get(src) ? id : '';
 }
 
 /**
@@ -1146,12 +2036,22 @@ function drawLooks() {
   const d = state.data;
   const looks = d.looks;
   const app = $('ln-app');
-  app.dataset.lnFrame = looks?.frame?.worn || '';
-  app.dataset.lnCover = looks?.cover?.worn || '';
+  app.dataset.lnFrame = wearable('frame', looks?.frame?.worn || '');
+  app.dataset.lnCover = wearable('cover', looks?.cover?.worn || '');
+  // (the fire shapes' pictures, for their rules in _css/portal/77-lantern.css)
+  const put = (name, kind, file) => {
+    const id = looks?.[kind]?.worn;
+    const src = shapeLookSrc(kind, id, SHAPE_LOOKS.includes(id) ? wornMix(id) : '', file);
+    if (src) app.style.setProperty(`--ln-look-${name}`, `url('${src}')`);
+    else app.style.removeProperty(`--ln-look-${name}`);
+  };
+  put('frame', 'frame', 'frame');
+  for (const part of ['top', 'mid', 'bot', 'page-top', 'page-mid', 'page-bot'])
+    put(part, 'cover', part);
   // In the player's own flame (not the brazier's, data-ln-flame: the last stoker's)
   // (black over any colour but white: a black ring and book edged in it; over white the black ones)
   const lookFlame = (look) =>
-    !isDark(look) ? look : look !== 'white-black' && FLAME_IDS.includes(look) ? look : 'black';
+    !isDark(look) ? look : look !== 'white-black' && isFlame(look) ? look : 'black';
   app.dataset.lnLookFlame = lookFlame(d.flames?.look || '');
   // The shop's pictures follow the flame picked above (worn or not), so a colour and a book
   // can be seen together before either is bought (owner, 2026-12-23)
@@ -1170,7 +2070,7 @@ function drawLooks() {
   if (!all.some((x) => x.key === picked.look)) picked.look = all.find((x) => x.worn)?.key;
   const pic = (x, cls = 'ln-look-pic') =>
     x.id
-      ? `<img class="${cls}" src="/images/lantern/looks/${flame ? `${esc(flame)}/` : ''}${x.kind}-${esc(x.id)}.webp" alt="" loading="lazy">`
+      ? `<img class="${cls}" src="${SHAPE_LOOKS.includes(x.id) ? shapeLookSrc(x.kind, x.id, pickedMix(x.id)) : `/images/lantern/looks/${flame ? `${esc(flame)}/` : ''}${x.kind}-${esc(x.id)}.webp`}" alt="" loading="lazy" referrerpolicy="no-referrer">`
       : `<span class="${cls} ln-look-plain is-${x.kind}"></span>`;
   const name = (x) => t(`look_${x.kind}_${x.id || 'none'}`);
   $('ln-looks').innerHTML = all
@@ -1201,6 +2101,76 @@ function drawLooks() {
   $('ln-look-pick').innerHTML = pickLine(pic(x, 'ln-look-pic ln-pick-art'), name(x), '', action);
 }
 
+/**
+ * The ember styles (owner, 2026-12-26): a swatch each, the picked one's line with its button,
+ * and under them the "match my flame" switch, always in view. What's drawn above the fire is
+ * the last stoker's (drawTheme), so a style shows from the player's next stoke.
+ */
+function drawEmberStyles() {
+  const d = state.data;
+  const em = d.embers;
+  $('ln-embers-part').hidden = !em;
+  if (!em) return;
+  const coins = d.me.coins || 0;
+  if (!em.list.some((x) => x.id === picked.ember)) picked.ember = em.worn;
+  const name = (id) => t(`ember_${id || 'sparks'}`);
+  // A style's swatch: the first square of its painted strip (images/lantern/embers/<id>.webp)
+  const mark = (id, cls = '') =>
+    EMBER_IDS.includes(id)
+      ? `<span class="ln-ember-mark is-sprite${cls}" style="background-image:url(/images/lantern/embers/${id}.webp)" aria-hidden="true"></span>`
+      : `<span class="ln-ember-mark${cls}" aria-hidden="true">✨</span>`;
+  $('ln-ember-styles').innerHTML = em.list
+    .map((x) =>
+      swatch(
+        'ember',
+        x.id,
+        { worn: x.id === em.worn, pick: x.id === picked.ember, owned: x.owned, cost: x.cost },
+        `${mark(x.id)}<span>${esc(name(x.id))}</span>`,
+      ),
+    )
+    .join('');
+  const x = em.list.find((y) => y.id === picked.ember);
+  const btn = (label, ok) =>
+    `<button type="button" class="btn ln-flame-btn ln-ember-btn" data-ember="${esc(x.id)}"${ok && !state.busy ? '' : ' disabled'}>${label}</button>`;
+  $('ln-ember-pick').innerHTML = x
+    ? pickLine(
+        mark(x.id, ' ln-pick-art'),
+        name(x.id),
+        x.id ? '' : t('ember_sparks_note'),
+        x.id === em.worn
+          ? `<span class="ln-title-worn">${esc(t('ember_in_use'))}</span>`
+          : x.owned
+            ? btn(esc(t('ember_use')), true)
+            : btn(coinsBtn(t('buy', { cost: x.cost })), coins >= x.cost),
+      )
+    : '';
+  const sw = $('ln-ember-match');
+  sw.setAttribute('aria-checked', em.match ? 'true' : 'false');
+  sw.disabled = state.busy;
+  $('ln-ember-match-note').textContent = t(em.match ? 'ember_match_on' : 'ember_match_off');
+}
+
+/** An ember style: used from now on, bought first if it's new to the player. */
+async function useEmber(btn) {
+  const id = btn.dataset.ember || '';
+  const name = t(`ember_${id || 'sparks'}`);
+  const out = await shopAction({ action: 'lantern-ember', ember: id });
+  if (!out) return;
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  say([t(out.bought ? 'ember_bought' : 'ember_now', { name })], 'ok', 'ln-shop-toast');
+}
+
+/** "Match my flame", on or off. */
+async function toggleEmberMatch() {
+  const on = !state.data.embers?.match;
+  const out = await shopAction({ action: 'lantern-embermatch', on });
+  if (!out) return;
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  say([t(on ? 'ember_match_now_on' : 'ember_match_now_off')], 'ok', 'ln-shop-toast');
+}
+
 /** A frame or cover: shown from now on, bought first if it's new to the player. */
 async function useLook(btn) {
   const { kind, look } = btn.dataset;
@@ -1209,6 +2179,7 @@ async function useLook(btn) {
   if (!out) return;
   if (out.result === 'poor')
     return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
+  if (out.result === 'away') return say([t('shape_away', { name })], 'bad', 'ln-shop-toast');
   if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
   say([t(out.bought ? 'look_bought' : 'look_now', { name })], 'ok', 'ln-shop-toast');
 }
@@ -1231,15 +2202,23 @@ function drawChars() {
       ? `<img src="/images/lantern/villagers/${fig}.webp" alt="" loading="lazy" decoding="async" />`
       : '<span class="ln-char-any" aria-hidden="true">?</span>'
   }</span><span class="ln-pick-text"><strong>${esc(t(worn ? 'char_yours' : 'char_auto_on'))}</strong><span>${esc(t('char_change'))}</span></span>`;
+  const people = Math.min(v.people || v.count, v.count);
   const tile = (n) =>
-    `<li><button type="button" class="ln-char${n === worn ? ' is-worn' : ''}" data-villager="${n}" aria-pressed="${n === worn}"${state.busy ? ' disabled' : ''} aria-label="${esc(n ? t('char_n', { n }) : t('char_auto'))}">${
+    `<li><button type="button" class="ln-char${n === worn ? ' is-worn' : ''}" data-villager="${n}" aria-pressed="${n === worn}"${state.busy ? ' disabled' : ''} aria-label="${esc(!n ? t('char_auto') : n > people ? t(`char_${ANIMALS[n - people - 1]}`) : t('char_n', { n }))}">${
       n
         ? `<img src="/images/lantern/villagers/face-${n}.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />`
         : `<span class="ln-char-any" aria-hidden="true">?</span><span class="ln-char-auto">${esc(t('char_auto'))}</span>`
     }</button></li>`;
-  $('ln-char-grid').innerHTML = [0, ...Array.from({ length: v.count }, (_, i) => i + 1)]
-    .map(tile)
-    .join('');
+  // The townsfolk, then the animals under a heading of their own (owner, 2026-12-26)
+  const all = Array.from({ length: Math.min(v.count, VILLAGER_H.length) }, (_, i) => i + 1);
+  $('ln-char-grid').innerHTML =
+    [0, ...all.filter((n) => n <= people)].map(tile).join('') +
+    (all.length > people
+      ? `<li class="ln-char-head">${esc(t('char_animals'))}</li>${all
+          .filter((n) => n > people)
+          .map(tile)
+          .join('')}`
+      : '');
 }
 async function useVillager(btn) {
   const out = await shopAction({
@@ -1251,11 +2230,31 @@ async function useVillager(btn) {
   say([t(out.villager ? 'char_now' : 'char_auto_now')], 'ok', 'ln-shop-toast');
 }
 
+/** A fire shape ('' : the brazier's own fire): stoked in from now on, or bought from the trader. */
+async function useShape(btn) {
+  const id = btn.dataset.shape;
+  const name = t(`shape_${id || 'plain'}`);
+  const out = await shopAction({ action: 'lantern-shape', shape: id });
+  if (!out) return;
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
+  if (out.result === 'away') return say([t('shape_away', { name })], 'bad', 'ln-shop-toast');
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  // The Style tab shows it as it is worn
+  picked.shape = id;
+  if (out.bought) picked.flame = null;
+  drawFlames();
+  drawLooks();
+  const said = out.bought ? 'shape_bought' : id ? 'shape_now' : 'shape_plain_now';
+  say([t(said, { name })], 'ok', 'ln-shop-toast');
+}
+
 /** A flame colour: stoked in from now on, bought first if it's new to the player. */
 async function useFlame(btn) {
   const id = btn.dataset.flame;
-  const name = t(`flame_${id || 'gold'}`);
-  const out = await shopAction({ action: 'lantern-flame', flame: id });
+  const own = FIRE_SHAPES[picked.shape]?.own;
+  const name = t(own && id === own ? `shape_${own}` : `flame_${id || 'gold'}`);
+  const out = await shopAction({ action: 'lantern-flame', flame: id, shape: picked.shape || '' });
   if (!out) return;
   if (out.result === 'poor')
     return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
@@ -1263,6 +2262,12 @@ async function useFlame(btn) {
   if (out.dark !== undefined)
     return say(
       [t(out.bought ? 'flame_dark_bought' : out.dark ? 'flame_dark_now' : 'flame_dark_gone')],
+      'ok',
+      'ln-shop-toast',
+    );
+  if (out.star !== undefined)
+    return say(
+      [t(out.bought ? 'flame_star_bought' : out.star ? 'flame_star_now' : 'flame_star_gone')],
       'ok',
       'ln-shop-toast',
     );
@@ -1472,11 +2477,11 @@ function drawReroll(s, got) {
     return;
   }
   const btn = (shiny, label) =>
-    `<button type="button" class="btn ln-reroll-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}"${coins >= cost && others ? '' : ' disabled'}>${coinsBtn(label)}</button>`;
+    `<button type="button" class="btn ln-reroll-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}" data-alt="${altNeeds(s, got, shiny)}" data-label="${esc(label)}"${coins >= cost && others ? '' : ' disabled'}>${coinsBtn(label)}</button>`;
   const burnBtn = (shiny) => {
     const gain = value * (shiny ? 2 : 1);
     const label = t(shiny ? 'burn_shiny_btn' : 'burn_btn', { coins: gain });
-    return `<button type="button" class="btn ln-burn-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}" data-coins="${gain}" data-label="${esc(label)}">${ic('flame')}<span>${esc(label)}</span></button>`;
+    return `<button type="button" class="btn ln-burn-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}" data-alt="${altNeeds(s, got, shiny)}" data-coins="${gain}" data-label="${esc(label)}">${ic('flame')}<span>${esc(label)}</span></button>`;
   };
   const reroll = cost
     ? `<p class="ln-reroll-note">${esc(others ? t('reroll_note', { rarity: rarityName(s.rarity) }) : t('reroll_lone'))}</p>
@@ -1487,7 +2492,13 @@ function drawReroll(s, got) {
     ? `<div class="ln-reroll-row">${plain ? burnBtn(false) : ''}${shinySpare ? burnBtn(true) : ''}</div>`
     : '';
   const merging = (plain ? mergeRow(s, false) : '') + (shinySpare ? mergeRow(s, true) : '');
-  box.innerHTML = reroll + burning + merging;
+  // Copies kept for its alt art: said, as burning or trading one would use it
+  const held = altHeld(s, got);
+  const kept =
+    held.plain + held.shiny
+      ? `<p class="ln-reroll-note ln-alt-kept">${ic('palette')}${esc(t('alt_kept_note', { n: held.plain + held.shiny, copies: state.data.shop?.altCost?.copies ?? 2 }))}</p>`
+      : '';
+  box.innerHTML = kept + reroll + burning + merging;
 }
 
 /**
@@ -1495,23 +2506,62 @@ function drawReroll(s, got) {
  * into a random sticker of the next rarity up, Shiny from Shiny ones, once there are enough;
  * press twice.
  */
+/** A player's spare copies of a sticker, of one kind (the last of each kind kept). */
+const spareCopies = (got, shiny) =>
+  Math.max(0, (shiny ? got?.shiny || 0 : (got?.n || 0) - (got?.shiny || 0)) - 1);
+/**
+ * The spare copies kept for a sticker's alt art until it's unlocked ({ plain, shiny }; regular
+ * ones first), as the server's (altHeld, api/_lantern.js): a merge never takes them, and
+ * burning or trading one is warned of (owner, 2026-12-27).
+ */
+function altHeld(s, got) {
+  if (!s?.alt || !got || got.alt) return { plain: 0, shiny: 0 };
+  const need = state.data.shop?.altCost?.copies ?? 2;
+  const plain = Math.min(spareCopies(got, false), need);
+  return { plain, shiny: Math.min(spareCopies(got, true), need - plain) };
+}
+/**
+ * What giving up one spare of that kind would cost the alt art, as the server's (altNeeds):
+ * '' nothing, 'kept' it couldn't be unlocked any more, 'shiny' it still could, with a Shiny
+ * copy in the regular one's place.
+ */
+const altNeeds = (s, got, shiny) => {
+  const held = altHeld(s, got);
+  const mine = held[shiny ? 'shiny' : 'plain'];
+  if (!mine || spareCopies(got, shiny) > mine) return '';
+  const need = state.data.shop?.altCost?.copies ?? 2;
+  return spareCopies(got, false) + spareCopies(got, true) - 1 >= need ? 'shiny' : 'kept';
+};
+
 function mergeRow(s, shiny) {
   const m = state.data.shop?.merge;
   const up = m?.up?.[s.rarity];
   if (!up) return '';
   const need = m.need[shiny ? 'shiny' : 'plain'];
   const mine = state.data.me.stickers || {};
-  const spareOf = (got) =>
-    Math.max(0, (shiny ? got?.shiny || 0 : (got?.n || 0) - (got?.shiny || 0)) - 1);
+  // (the copies kept for alt art not yet unlocked are never merged: altHeld)
+  const spareOf = (x) =>
+    spareCopies(mine[x.id], shiny) - altHeld(x, mine[x.id])[shiny ? 'shiny' : 'plain'];
   const have = state.data.stickers
     .filter((x) => x.rarity === s.rarity)
-    .reduce((n, x) => n + spareOf(mine[x.id]), 0);
+    .reduce((n, x) => n + spareOf(x), 0);
   const v = { need, rarity: rarityName(s.rarity), up: rarityName(up), have };
   const label = t(shiny ? 'merge_shiny_btn' : 'merge_btn', v);
   const note = `merge_${shiny ? 'shiny_' : ''}${have >= need ? 'note' : 'short'}`;
   return `<p class="ln-reroll-note">${esc(t(note, v))}</p>
     <div class="ln-reroll-row"><button type="button" class="btn ln-merge-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-rarity="${esc(s.rarity)}" data-shiny="${shiny ? 1 : ''}" data-need="${need}" data-label="${esc(label)}"${have >= need ? '' : ' disabled'}>${ic('sparkles')}<span>${esc(label)}</span></button></div>`;
 }
+
+/**
+ * What the viewer shows now (a sticker's id, or `ach:` and an achievement's), and whether it
+ * still shows this one. A burn, merge or trade answers after a wait (and an animation): by then
+ * the player may have closed the viewer or opened another sticker, and the answer redrew the
+ * first one over it, or reopened a viewer they'd closed (2026-12-27). So the viewer is redrawn
+ * only if it still shows that sticker; the answer is told on the page if not.
+ */
+let viewing = '';
+const viewingIt = (id) => $('ln-inspect').open && viewing === id;
+const toastFor = (id) => (viewingIt(id) ? 'ln-inspect-toast' : 'ln-toast');
 
 /** ⚗️ A merge: the first press asks, the second merges; the new sticker shown with its picture. */
 async function doMerge(btn) {
@@ -1524,12 +2574,12 @@ async function doMerge(btn) {
     'ln-inspect-toast',
   );
   if (!out) return;
-  if (!$('ln-inspect').open) return;
-  if (out.result !== 'ok') inspect(id); // the copies as they are now
-  if (out.result !== 'ok') return say([t('merge_gone')], 'bad', 'ln-inspect-toast');
-  await mergeFx(out);
-  if (!$('ln-inspect').open) return;
-  inspect(id);
+  if (out.result !== 'ok') {
+    if (viewingIt(id)) inspect(id); // the copies as they are now
+    return say([t('merge_gone')], 'bad', toastFor(id));
+  }
+  if (viewingIt(id)) await mergeFx(out);
+  if (viewingIt(id)) inspect(id);
   const s = state.data.stickers.find((x) => x.id === out.sticker);
   const key = `merged${out.shiny ? '_shiny' : ''}${out.duplicate ? '_dupe' : ''}`;
   tell(
@@ -1538,7 +2588,7 @@ async function doMerge(btn) {
       ...achievedLines(out),
     ],
     'ok',
-    'ln-inspect-toast',
+    toastFor(id),
     [{ id: out.sticker, shiny: out.shiny }],
   );
   markNew(out.sticker);
@@ -1576,7 +2626,9 @@ function fxPic(id, shiny) {
     ? altSrc(s)
     : shiny && s.shinyFx && !stillMotion()
       ? `/images/lantern/stickers/shiny/${encodeURIComponent(id)}-shiny.webp`
-      : `/images/lantern/stickers/${encodeURIComponent(id)}.webp`;
+      : shinyStill(s, shiny)
+        ? shinySrc(s)
+        : `/images/lantern/stickers/${encodeURIComponent(id)}.webp`;
   return `<img src="${src}" alt="">`;
 }
 function mergeFx(out) {
@@ -1645,7 +2697,9 @@ function pressedTwice(btn, asking) {
 
 /** 🔥 A spare copy burned: the first press asks, the second burns it. */
 async function doBurn(btn) {
-  if (!pressedTwice(btn, t('burn_sure', { coins: btn.dataset.coins }))) return;
+  const sure = { kept: 'burn_sure_alt', shiny: 'burn_sure_alt_shiny' }[btn.dataset.alt];
+  const asking = t(sure || 'burn_sure', { coins: btn.dataset.coins });
+  if (!pressedTwice(btn, asking)) return;
   const id = btn.dataset.id;
   const old = state.data.stickers.find((x) => x.id === id);
   const out = await shopAction(
@@ -1654,17 +2708,18 @@ async function doBurn(btn) {
   );
   if (!out) return;
   if (out.result !== 'ok') {
-    inspect(id); // the copies as they are now
-    return say([t('reroll_gone', { name: old?.name || id })], 'bad', 'ln-inspect-toast');
+    if (viewingIt(id)) inspect(id); // the copies as they are now
+    return say([t('reroll_gone', { name: old?.name || id })], 'bad', toastFor(id));
   }
-  await burnFx(out.gained);
-  if (!$('ln-inspect').open) return;
-  inspect(id);
-  const art = $('ln-inspect-art');
-  art.classList.add('is-back');
-  setTimeout(() => art.classList.remove('is-back'), 700);
+  if (viewingIt(id)) await burnFx(out.gained);
+  if (viewingIt(id)) {
+    inspect(id);
+    const art = $('ln-inspect-art');
+    art.classList.add('is-back');
+    setTimeout(() => art.classList.remove('is-back'), 700);
+  }
   const name = `${old?.name || id}${out.shiny ? ` (${t('shiny_word')})` : ''}`;
-  say([t('burned', { name, coins: out.gained })], 'ok', 'ln-inspect-toast');
+  say([t('burned', { name, coins: out.gained })], 'ok', toastFor(id));
 }
 
 /**
@@ -1796,11 +2851,11 @@ async function doUnlockAlt(btn) {
   const s = state.data.stickers.find((x) => x.id === id);
   const out = await shopAction({ action: 'lantern-alt', sticker: id }, 'ln-inspect-toast');
   if (!out) return;
-  inspect(id);
+  if (viewingIt(id)) inspect(id);
   if (out.result === 'poor')
-    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-inspect-toast');
-  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-inspect-toast');
-  say([t('alt_unlocked', { name: s?.name || id })], 'ok', 'ln-inspect-toast');
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', toastFor(id));
+  if (out.result !== 'ok') return say([t('failed')], 'bad', toastFor(id));
+  say([t('alt_unlocked', { name: s?.name || id })], 'ok', toastFor(id));
 }
 
 async function doShowAlt(btn) {
@@ -1810,8 +2865,8 @@ async function doShowAlt(btn) {
     'ln-inspect-toast',
   );
   if (!out) return;
-  inspect(id);
-  if (out.result !== 'ok') say([t('failed')], 'bad', 'ln-inspect-toast');
+  if (viewingIt(id)) inspect(id);
+  if (out.result !== 'ok') say([t('failed')], 'bad', toastFor(id));
 }
 
 function disarm(btn) {
@@ -1821,6 +2876,9 @@ function disarm(btn) {
 }
 
 async function doReroll(btn) {
+  // (a copy kept for alt art: asked first; any other trades at once, as before)
+  const sure = { kept: 'reroll_sure_alt', shiny: 'reroll_sure_alt_shiny' }[btn.dataset.alt];
+  if (sure && !pressedTwice(btn, t(sure))) return;
   const id = btn.dataset.id;
   const before = state.data.me;
   const out = await shopAction(
@@ -1830,10 +2888,10 @@ async function doReroll(btn) {
   if (!out) return;
   const old = state.data.stickers.find((x) => x.id === id);
   if (out.result === 'poor')
-    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-inspect-toast');
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', toastFor(id));
   if (out.result !== 'ok') {
-    inspect(id); // the copies as they are now
-    return say([t('reroll_gone', { name: old?.name || id })], 'bad', 'ln-inspect-toast');
+    if (viewingIt(id)) inspect(id); // the copies as they are now
+    return say([t('reroll_gone', { name: old?.name || id })], 'bad', toastFor(id));
   }
   const s = state.data.stickers.find((x) => x.id === out.sticker);
   const rarity = `${rarityName(out.rarity)}${out.shiny ? `, ${t('shiny_word')}` : ''}`;
@@ -1846,10 +2904,10 @@ async function doReroll(btn) {
       ...achievedLines(out),
     ],
     'ok',
-    'ln-inspect-toast',
+    toastFor(id),
   );
-  // The new sticker, in the same view
-  inspect(out.sticker, { fresh: true });
+  // The new sticker, in the same view (if it still shows the one traded)
+  if (viewingIt(id)) inspect(out.sticker, { fresh: true });
   document
     .querySelector(`.ln-slot-btn[data-id="${CSS.escape(out.sticker)}"]`)
     ?.closest('.ln-slot')
@@ -1864,30 +2922,236 @@ function drawTheme() {
   const theme = state.data.theme || { id: 'classic', mode: 'auto' };
   const id = THEMES.includes(theme.id) ? theme.id : 'classic';
   const app = $('ln-app');
-  const flame = FLAME_IDS.includes(state.data.beacon?.last?.flame)
-    ? state.data.beacon.last.flame
-    : '';
-  if (app.dataset.lnTheme !== id || (app.dataset.lnFlame || '') !== flame) {
-    const shown = app.dataset.lnTheme === id;
+  const flame = isFlame(state.data.beacon?.last?.flame) ? state.data.beacon.last.flame : '';
+  // The last stoker's ember style and whether it takes their flame's colours (the embers'
+  // loop draws by these two; '' : the fire's own sparks)
+  const last = state.data.beacon?.last;
+  app.dataset.lnEmbers = EMBER_IDS.includes(last?.ember) ? last.ember : '';
+  app.dataset.lnEmbersMatch = app.dataset.lnEmbers && last?.emberMatch ? '1' : '';
+  const shown = app.dataset.lnTheme === id;
+  // (a Steward's preview of a fire shape gives its own light: the scene's, the glow, the embers)
+  const light = shapeOn.light ?? flame;
+  if (!shown || (app.dataset.lnFlame || '') !== light) {
     app.dataset.lnTheme = id;
-    app.dataset.lnFlame = flame;
+    app.classList.toggle('has-scene', id !== 'classic');
+    app.dataset.lnFlame = light;
     // The scene's light layer, tinted to the flame (_css/portal/77-lantern.css)
     if (id === 'classic') app.style.removeProperty('--ln-light');
     else
       app.style.setProperty(
         '--ln-light',
-        `url('/images/lantern/${flame ? `flames/${flame}/` : ''}${id}/scene-light.webp')`,
+        `url('/images/lantern/${light ? `flames/${light}/` : ''}${id}/scene-light.webp')`,
       );
-    document.querySelectorAll('.ln-layer').forEach((img) => {
-      img.dataset.src = brazierSrc(id, img.dataset.state, flame);
-      // The picture on show changes in place (the old one stays until the new one is ready);
-      // the others are fetched when the beacon first reaches them
-      if (shown && img.classList.contains('is-on')) img.src = img.dataset.src;
-      else img.removeAttribute('src');
-    });
   }
+  document.querySelectorAll('.ln-layer').forEach((img) => {
+    const src = brazierSrc(id, img.dataset.state, flame, state.data.beacon?.last?.shape);
+    if (img.dataset.src === src) return;
+    img.dataset.src = src;
+    // The picture on show changes in place (the old one stays until the new one is ready);
+    // the others are fetched when the beacon first reaches them
+    if (shown && img.classList.contains('is-on')) loadLayer(img);
+    else img.removeAttribute('src');
+  });
+  // The preview stands in the theme's own brazier
+  if (!shown && shapeOn.light !== null) drawShape();
+  else if (!shown) drawLook();
   $('ln-theme-row').hidden = !theme.canSet;
+  $('ln-far-row').hidden = !theme.canSet || !storeBase();
   if (theme.canSet && document.activeElement !== $('ln-theme')) $('ln-theme').value = theme.mode;
+  drawStewards();
+}
+
+/**
+ * Where the pictures kept outside the site are (picture_host, _config.yml), or '' when there's
+ * no such store. The Discord Activity may only load from its own address, so there it's the
+ * /pictures URL mapping (docs/HOWTO.md, "Set up the picture store").
+ */
+function storeBase() {
+  const host = $('ln-far-row').dataset.host;
+  if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host)) return '';
+  return /\.discordsays\.com$/.test(location.hostname) ? '/pictures' : `https://${host}`;
+}
+
+// Fire shapes (as SHAPES, api/_lantern_flames.js): the trader's, one a week (owner,
+// 2026-12-28), and any not out yet. Stewards may look at every one in the testing box
+// ("picking any unreleased fire shape with any colours + mixes", 2026-12-27), but stoke for free
+// only in one the trader hasn't had yet (`theme.tries`, from the server). `own`: a colour that
+// comes with the shape. Each one's pictures are in the picture store, under
+// lantern/<dir>/<look>/[<theme>/]brazier-<state>.webp, for every colour here, plain, under black, under Starfire and under both. Browsers keep them for a year, so changed
+// pictures go in a new folder (storm/v2), before the page asks for them. A new shape: its
+// pictures there, a line here, an option in portal/lantern.html (#ln-shape).
+const FIRE_SHAPES = {
+  // (indigo is the storm's own colour, not one of the game's)
+  storm: {
+    dir: 'storm/v1',
+    colours: ['indigo', 'gold', ...COLOUR_IDS],
+    own: 'indigo',
+  },
+  phoenix: { dir: 'phoenix/v1', colours: ['gold', ...COLOUR_IDS] },
+  frostfire: { dir: 'frostfire/v1', colours: ['gold', ...COLOUR_IDS] },
+};
+/** '<shape>/<look>' ('storm/indigo-black') as its picture's address; '' if there's no such one. */
+function shapeSrc(picked, theme, st) {
+  const [shape, look = ''] = String(picked || '').split('/');
+  const known = Object.hasOwn(FIRE_SHAPES, shape) && FIRE_SHAPES[shape];
+  const colour = look.replace(/-black$/, '').replace(/-starfire$/, '');
+  if (!known || !known.colours.includes(colour) || !storeBase()) return '';
+  return `${storeBase()}/lantern/${known.dir}/${look}/${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
+}
+/** The game's own look nearest to a shape's (its light, embers and stand-in; as trialOf,
+ * api/_lantern_flames.js): indigo isn't one of the game's, and Starfire's blue-violet is near. */
+function shapeLight(look) {
+  const dark = look.endsWith('-black');
+  const star = /-starfire(-black)?$/.test(look);
+  const colour = look.replace(/-black$/, '').replace(/-starfire$/, '');
+  if (colour === 'indigo') return lookOf('', { star: true, dark });
+  return lookOf(colour === 'gold' ? '' : colour, { star, dark, match: true });
+}
+const SHAPE_WAIT_MS = 30 * 1000;
+// What is on this screen: the light it gives (a look the page knows), or null for the real fire
+const shapeOn = { light: null, asked: 0 };
+
+/** The choices in the testing box: { id ('storm/indigo-black'), light }, or null. */
+function shapePicked() {
+  const shape = $('ln-shape').value;
+  if (!FIRE_SHAPES[shape]) return null;
+  const colour = $('ln-shape-colour').value;
+  const dark = $('ln-shape-dark').checked;
+  const star = $('ln-shape-star').checked;
+  const look = `${colour}${star ? '-starfire' : ''}${dark ? '-black' : ''}`;
+  return { id: `${shape}/${look}`, light: shapeLight(look) };
+}
+
+/** The small copy of the fire picked, in the testing box (on a phone the fire is out of view). */
+function drawLook() {
+  const pick = shapePicked();
+  const src = pick && shapeSrc(pick.id, $('ln-app').dataset.lnTheme, $('ln-shape-state').value);
+  if (src) $('ln-shape-look').src = src;
+}
+
+/** The preview taken off this screen: the real fire again. */
+function shapeOff() {
+  shapeOn.asked++; // (one still loading isn't drawn)
+  shapeOn.light = null;
+  $('ln-brazier').classList.remove('is-far');
+  $('ln-far').removeAttribute('src');
+  shapeNote();
+  if (state.data) drawTheme();
+}
+
+/** Who sees the shape picked: this screen alone, or everyone from this Steward's next stoke. */
+const shapeNote = () =>
+  ($('ln-shape-note').textContent = t($('ln-shape-live').checked ? 'shape_live_on' : 'shape_here'));
+
+// The Steward's real stokes in the shape picked (the "My real stokes" switch): kept by the
+// server (`trial`, api/_lantern_flames.js), one save at a time, the last choice winning
+const trial = { saving: false, again: false, read: false };
+async function saveTrial() {
+  if (trial.saving) return void (trial.again = true);
+  trial.saving = true;
+  let failed = false;
+  do {
+    trial.again = false;
+    const value = ($('ln-shape-live').checked && shapePicked()?.id) || '';
+    try {
+      const { ok, json } = await api('POST', { action: 'lantern-trial', value });
+      failed = !ok || json.result?.result !== 'ok';
+      if (ok && json.beacon) take(json);
+    } catch {
+      failed = true;
+    }
+  } while (trial.again);
+  trial.saving = false;
+  if (!failed) return;
+  // Not saved: the switch as the server has it
+  $('ln-shape-live').checked = !!state.data?.me?.trial;
+  shapeNote();
+  say([t('failed')], 'bad');
+}
+
+/** The page's first answer: the shape this Steward's stokes already burn in, in the menus. The
+ * fire on show stays the real one until something is picked. */
+function readTrial() {
+  if (trial.read) return;
+  trial.read = true;
+  const [shape, look = ''] = String(state.data.me.trial || '').split('/');
+  if (!Object.hasOwn(FIRE_SHAPES, shape) || !state.data.theme?.canSet) return;
+  $('ln-shape').value = shape;
+  fillColours();
+  $('ln-shape-colour').value = look.replace(/-black$/, '').replace(/-starfire$/, '');
+  $('ln-shape-dark').checked = look.endsWith('-black');
+  $('ln-shape-star').checked = /-starfire(-black)?$/.test(look);
+  $('ln-shape-live').checked = true;
+  $('ln-shape-live-row').hidden = false; // (the server keeps a trial only while it's allowed)
+  $('ln-shape-mix').hidden = false;
+  shapeOff();
+}
+
+/**
+ * The fire shape picked, over the fire on this screen only. What's on show stays until the new
+ * picture is here, so one that can't be reached changes nothing.
+ */
+async function drawShape() {
+  const pick = shapePicked();
+  const asked = ++shapeOn.asked;
+  const img = $('ln-far');
+  const note = $('ln-shape-note');
+  $('ln-shape-mix').hidden = !pick;
+  if (!pick) return shapeOff();
+  const theme = $('ln-app').dataset.lnTheme;
+  const st = $('ln-shape-state').value;
+  const src = shapeSrc(pick.id, theme, st);
+  note.textContent = t('shape_loading');
+  const next = new Image();
+  next.referrerPolicy = 'no-referrer';
+  const loaded = await new Promise((done) => {
+    next.onload = () => done(true);
+    next.onerror = () => done(false);
+    setTimeout(() => done(false), SHAPE_WAIT_MS);
+    next.src = src;
+  });
+  // (another choice since, or the page left: that one is drawn)
+  if (asked !== shapeOn.asked || !img.isConnected) return;
+  if (!loaded) {
+    note.textContent = t('shape_bad');
+    return;
+  }
+  shapeOn.light = pick.light;
+  img.src = src;
+  $('ln-shape-look').src = src;
+  $('ln-brazier').classList.add('is-far');
+  shapeNote();
+  if (state.data) drawTheme();
+}
+
+/** The colours the shape picked comes in (the one chosen stays, if it has it). */
+function fillColours() {
+  const colours = FIRE_SHAPES[$('ln-shape').value]?.colours;
+  if (colours) {
+    const sel = $('ln-shape-colour');
+    const was = sel.value;
+    sel.innerHTML = colours
+      .map(
+        (c) =>
+          `<option value="${c}">${esc(t(c === 'indigo' ? 'shape_indigo' : `flame_${c}`))}</option>`,
+      )
+      .join('');
+    if (colours.includes(was)) sel.value = was;
+  }
+}
+
+/** Something changed in the testing box: on this screen, and in the real stokes if those are on. */
+function pickShape() {
+  fillColours();
+  const live = $('ln-shape-live');
+  const was = live.checked;
+  // (one the trader has had isn't stoked in for free)
+  const free = !!state.data?.theme?.tries?.includes($('ln-shape').value);
+  $('ln-shape-live-row').hidden = !free;
+  if (!free) live.checked = false;
+  if (!$('ln-shape').value) live.checked = false; // (back to the real fire: their stokes too)
+  drawShape();
+  if (was) saveTrial();
 }
 
 /** A Steward picks the theme for everyone. */
@@ -1914,12 +3178,11 @@ function setDupes(on) {
 /** The tabs: one shown at a time; a tab with nothing in it (no trader this week) is left out. */
 function drawTabs() {
   const empty = {
-    trader: $('ln-trader').hidden,
     style: $('ln-flames-part').hidden && document.querySelector('.ln-titles-part').hidden,
   };
   for (const id of TABS) $(`ln-tab-${id}`).hidden = !!empty[id];
-  // (not before the game has loaded: the Trader's part starts hidden, so the tab a player
-  // left on Trader was never come back to)
+  // (not before the game has loaded: Style's parts start hidden, so the tab a player left on
+  // Style was never come back to)
   if (empty[state.tab] && state.data) state.tab = 'album';
   for (const id of TABS) {
     const on = id === state.tab;
@@ -1928,6 +3191,82 @@ function drawTabs() {
     tab.tabIndex = on ? 0 : -1;
     $(`ln-panel-${id}`).hidden = !on;
   }
+  // The Shop's two sides; no trader this week: the Shop alone, without the switch
+  const noTrader = $('ln-trader').hidden;
+  $('ln-sides').hidden = noTrader;
+  const side = noTrader ? 'shop' : state.shop;
+  for (const btn of $('ln-sides').querySelectorAll('[data-side]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.side === side));
+  }
+  $('ln-side-shop').hidden = side !== 'shop';
+  $('ln-side-trader').hidden = side !== 'trader';
+}
+
+const BOARD_MS = 60 * 1000; // a leaderboard is asked for again after this long
+const boards = new Map(); // `<stat>:<range>` -> { at, rows, mine }
+
+/** The chosen leaderboard, fetched when it's opened (each kept a minute). */
+async function loadBoard() {
+  const { stat, range } = state.board;
+  const key = `${stat}:${range}`;
+  const kept = boards.get(key);
+  drawBoard(kept);
+  if (kept && Date.now() - kept.at < BOARD_MS) return;
+  let board = null;
+  try {
+    const { ok, json } = await api('GET', null, {
+      what: `board&stat=${stat}&range=${range}`,
+    });
+    if (ok && json.board) board = { ...json.board, at: Date.now() };
+  } catch {
+    // (offline: said below)
+  }
+  if (board) boards.set(key, board);
+  // (another one chosen meanwhile: that one is drawn)
+  if (key !== `${state.board.stat}:${state.board.range}`) return;
+  drawBoard(board || kept, !board && !kept);
+}
+
+/** A leaderboard: the ten rows, then the player's own place when it's further down. */
+function drawBoard(board, failed = false) {
+  const { stat, range } = state.board;
+  for (const b of document.querySelectorAll('#ln-board-stats [data-stat]'))
+    b.setAttribute('aria-pressed', String(b.dataset.stat === stat));
+  for (const b of document.querySelectorAll('#ln-board-ranges [data-range]'))
+    b.setAttribute('aria-pressed', String(b.dataset.range === range));
+  $('ln-board-note').textContent =
+    t(`board_about_${stat}`) + (range === 'all' ? '' : ` ${t('board_utc')}`);
+  const box = $('ln-board');
+  // Being fetched: the last one stays, dimmed, so the page doesn't jump
+  box.classList.toggle('is-loading', !board && !failed);
+  if (!board && !failed) return;
+  if (failed || !board.rows.length) {
+    box.innerHTML = `<p class="ln-board-none">${esc(t(failed ? 'board_failed' : 'board_empty'))}</p>`;
+    return;
+  }
+  const best = board.rows[0].n;
+  const row = (r) =>
+    `<li class="ln-board-row is-p${r.place}${r.me ? ' is-me' : ''}" value="${r.place}" style="--share:${Math.round((r.n / best) * 100)}%">
+      <span class="ln-board-place">${r.place}</span>
+      <span class="ln-board-who"><strong>${esc(r.name)}</strong>${r.me ? `<span class="ln-board-you">${esc(t('board_you'))}</span>` : ''}<span class="ln-board-rank">${esc(r.title)}</span></span>
+      <span class="ln-board-n">${esc(num(r.n))}</span>
+    </li>`;
+  box.innerHTML =
+    `<ol class="ln-board-list">${board.rows.map(row).join('')}</ol>` +
+    (board.mine
+      ? `<p class="ln-board-gap" aria-hidden="true">•••</p><ol class="ln-board-list">${row(board.mine)}</ol>`
+      : '');
+}
+
+/** The Shop or the Trader: the choice is kept on this device. */
+function setSide(side) {
+  state.shop = side === 'trader' ? 'trader' : 'shop';
+  try {
+    localStorage.setItem(SHOP_KEY, state.shop);
+  } catch {
+    // (private windows: the choice lasts this visit)
+  }
+  drawTabs();
 }
 
 /** A tab chosen: kept on this device. */
@@ -1940,6 +3279,7 @@ function setTab(id, { focus = false } = {}) {
     // (private windows: the choice lasts this visit)
   }
   drawTabs();
+  if (id === 'ranking') loadBoard();
   if (focus) $(`ln-tab-${state.tab}`).focus();
 }
 
@@ -1964,6 +3304,11 @@ const stillMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)'
 const altSrc = (s) => `/images/lantern/stickers/alt/${encodeURIComponent(s.id)}.webp`;
 /** Whether the player's album shows a sticker's alt art (unlocked, and chosen). */
 const altShown = (s, got) => Boolean(s.alt && got?.alt === 'shown');
+// A Shiny's own still picture (owner, 2026-12-25: a "Shiny base" with a scene of its own, sent
+// from the Sticker editor): shown for a Shiny copy until that Shiny is animated (`shinyFx`)
+const shinyStill = (s, shiny) => Boolean(s.shinyBase && !s.shinyFx && shiny);
+const shinySrc = (s) =>
+  `/images/lantern/stickers/shiny/${encodeURIComponent(s.id)}-base.webp?v=${s.shinyBase}`;
 
 function stickerArt(s, got) {
   const id = encodeURIComponent(s.id);
@@ -1972,6 +3317,7 @@ function stickerArt(s, got) {
   if (s.shinyFx && got.shiny && !stillMotion()) {
     return `<span class="ln-fx"><img src="/images/lantern/stickers/shiny/${id}-base.webp" alt=""><img class="ln-fx-top" src="/images/lantern/stickers/shiny/${id}-fx.webp" alt=""></span>`;
   }
+  if (shinyStill(s, got.shiny)) return `<img src="${shinySrc(s)}" alt="">`;
   return `<img src="/images/lantern/stickers/${id}.webp" alt="">`;
 }
 
@@ -2002,7 +3348,51 @@ function drawDownload(s, got) {
           `${file} Shiny.webp`,
           t('download_shiny'),
         )
-      : '');
+      : shinyStill(s, got.shiny)
+        ? link(shinySrc(s), `${file} Shiny.webp`, t('download_shiny_still'))
+        : '');
+}
+
+/**
+ * A held achievement in the viewer, as a sticker (owner, 2026-12-27: "some people seem unable
+ * to download achievement stickers": its tile opened nothing, so only a browser's own "save
+ * image" could keep one). Its picture large, what earned it, and its pictures to keep; nothing
+ * to reroll or merge. In Discord's Activity the links open on the site (as drawDownload's).
+ */
+function inspectAch(id) {
+  const a = (state.data.achievements || []).find((x) => x.id === id);
+  if (!a?.owned) return;
+  viewing = `ach:${a.id}`;
+  const dlg = $('ln-inspect');
+  const aid = encodeURIComponent(a.id);
+  const src = `/images/lantern/achievements/${aid}.webp`;
+  const moving = `/images/lantern/achievements/shiny/${aid}-shiny.webp`;
+  dlg.classList.toggle('is-shiny', Boolean(a.shiny));
+  $('ln-inspect-art').innerHTML = `<img src="${a.shiny && !stillMotion() ? moving : src}" alt="">`;
+  $('ln-inspect-name').textContent = a.name;
+  const how = a.earned
+    ? t(`achieve_need_${a.stat}`, { n: a.need })
+    : t('achieve_level', { level: a.level });
+  $('ln-inspect-meta').textContent = [
+    t('achieve_title'),
+    how,
+    ...(a.shiny ? [t('shiny_word')] : []),
+  ].join(' · ');
+  for (const part of ['ln-reroll', 'ln-alt']) {
+    $(part).hidden = true;
+    $(part).innerHTML = '';
+  }
+  const inDiscord = document.documentElement.classList.contains('in-discord');
+  const file = a.name.replace(/[\\/:*?"<>|]+/g, '').trim() || a.id;
+  const link = (path, name, label) =>
+    `<a class="btn ln-dl-btn" href="${inDiscord ? `https://la-s78.app${path}` : path}" download="${esc(name)}"${inDiscord ? ' target="_blank" rel="noopener"' : ''}>${ic('download')}${esc(label)}</a>`;
+  const box = $('ln-dl');
+  box.hidden = false;
+  box.innerHTML =
+    link(src, `${file}.webp`, t('download')) +
+    (a.shiny ? link(moving, `${file} Shiny.webp`, t('download_shiny')) : '');
+  say([], '', 'ln-inspect-toast');
+  if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
 }
 
 function inspect(id, { fresh = false } = {}) {
@@ -2010,6 +3400,8 @@ function inspect(id, { fresh = false } = {}) {
   const s = d.stickers.find((x) => x.id === id);
   const got = d.me.stickers?.[id];
   if (!s || !got) return;
+  viewing = id;
+  markSeen(id, true);
   const dlg = $('ln-inspect');
   dlg.classList.toggle('is-shiny', Boolean(got.shiny));
   $('ln-inspect-art').innerHTML = s.image ? stickerArt(s, got) : shield;
@@ -2019,11 +3411,15 @@ function inspect(id, { fresh = false } = {}) {
       ? [
           s.guest === 'heroes'
             ? t('heroes_title')
-            : s.guest === 'extras'
-              ? t('extras_title')
-              : s.guest === 'afar'
-                ? t('guest_afar')
-                : t('guest_of', { tag: s.guest }),
+            : /^era\d$/.test(s.guest)
+              ? t('era_title', { n: s.guest.slice(3) })
+              : s.guest === 'fire'
+                ? t('fire_title')
+                : s.guest === 'extras'
+                  ? t('extras_title')
+                  : s.guest === 'afar'
+                    ? t('guest_afar')
+                    : t('guest_of', { tag: s.guest }),
         ]
       : []),
     ...(s.rank ? [s.rank === 'R5' ? t('rank_r5') : s.rank] : []), // (Odds & ends have none)
@@ -2073,10 +3469,12 @@ function tell(lines, tone = '', where = 'ln-toast', pics = [], ended = false) {
 const bold = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
 /**
- * A notice as cards (owner, 2026-12-20: "clear separation between different insights"): a
- * card a line, its first part the headline and the parts after " · " small chips (the dots
+ * A notice as one small card (owner, 2026-12-27; a card a line until then), a row a line with a
+ * thin rule between them (owner, 2026-12-20: "clear separation between different insights"):
+ * each row's first part the headline and the parts after " · " small chips beside it (the dots
  * kept in the text, hidden, so it still reads as one line). The stickers' pictures go in the
- * cards that name a sticker (bold, not an achievement), in order; each card has its close button.
+ * rows that name a sticker (bold, not an achievement), in order; those rows and achievements
+ * stand out (is-find). One button closes the card.
  */
 function notice(toast, lines, tone = '', pics = []) {
   const list = lines
@@ -2095,19 +3493,21 @@ function notice(toast, lines, tone = '', pics = []) {
     picFor[Math.max(at, 0)].push(img);
   }
   const close = `<button type="button" class="ln-dismiss" aria-label="${esc(t('notice_close'))}" title="${esc(t('notice_close'))}"></button>`;
-  const cards = list.map((l, i) => {
+  const rows = list.map((l, i) => {
     const [head, ...rest] = l.split(' · ');
     const chips = rest
       .map((x) => `<span class="ln-sep"> · </span><span class="ln-chip">${bold(x)}</span>`)
       .join('');
     const pic = picFor[i].length ? `<span class="ln-card-pics">${picFor[i].join('')}</span>` : '';
-    return `<div class="ln-card${pic ? ' has-pic' : ''}" data-line="${esc(l)}">${pic}<div class="ln-card-body"><span class="ln-card-head">${bold(head)}</span>${chips ? `<span class="ln-chips">${chips}</span>` : ''}</div>${close}</div>`;
+    const find = pic || l.startsWith('🏆') ? ' is-find' : '';
+    return `<div class="ln-card-row${find}" data-line="${esc(l)}">${pic}<div class="ln-card-body"><span class="ln-card-head">${bold(head)}</span>${chips}</div></div>`;
   });
-  toast.innerHTML = `<div class="ln-cards">${cards.join('')}</div>`;
+  toast.innerHTML = `<div class="ln-card"><div class="ln-card-rows">${rows.join('')}</div>${close}</div>`;
 }
 
 /** The lines a notice shows now (for adding to it). */
-const noticeLines = (toast) => [...toast.querySelectorAll('.ln-card')].map((x) => x.dataset.line);
+const noticeLines = (toast) =>
+  [...toast.querySelectorAll('.ln-card-row')].map((x) => x.dataset.line);
 
 /**
  * A sticker's picture in a notice ({ id, shiny }): the player's alt art if they show it, a Shiny
@@ -2123,7 +3523,9 @@ function toastPic(p) {
     ? altSrc(s)
     : p.shiny && s.shinyFx && !stillMotion()
       ? `/images/lantern/stickers/shiny/${id}-shiny.webp`
-      : `/images/lantern/stickers/${id}.webp`;
+      : shinyStill(s, p.shiny)
+        ? shinySrc(s)
+        : `/images/lantern/stickers/${id}.webp`;
   return `<img class="ln-toast-pic${p.shiny ? ' is-shiny' : ''}" src="${src}" alt="" width="64" height="78">`;
 }
 
@@ -2171,6 +3573,8 @@ async function act(action) {
     const r = json.result || {};
     // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
     if (action === 'stoke' && !r.wait) {
+      // (stoked in the shape being tried: the real fire shows it now)
+      if ($('ln-shape-live').checked) shapeOff();
       flare();
       // A stoke can start a spark round (after the answer): Ably says so; else asked soon
       if (!push.on) [2500, 5000].forEach((ms) => setTimeout(() => pollRound(true), ms));
@@ -2195,12 +3599,13 @@ async function act(action) {
   }
 }
 
-/** The test panel (Stewards on the test site): a change, then the beacon as it is now. */
+/** The test panel (and, on the live site, its real events and wipes): a change, then the beacon now. */
 async function test(btn) {
   const what = btn.dataset.test;
+  const words = state.data.test === 'live' ? 'live' : 'test';
   if (
     what === 'wipe' &&
-    !(await window.siteDialog.confirm(t(`test_wipe_${btn.dataset.value}_confirm`), {
+    !(await window.siteDialog.confirm(t(`${words}_wipe_${btn.dataset.value}_confirm`), {
       ok: btn.textContent.trim(),
       danger: true,
     }))
@@ -2235,7 +3640,7 @@ async function test(btn) {
       if (r.started && !push.on) setTimeout(() => pollRound(true), 600);
     } else if (what === 'end' && json.beacon.event && !json.beacon.event.on) {
       // (the ending's own notice says how it went)
-    } else say([t('test_done')], 'ok');
+    } else say([t(`${words}_done`)], 'ok');
   } catch {
     say([t('failed')], 'bad');
   } finally {
@@ -2291,6 +3696,9 @@ function takeBeacon(d) {
  * asks for its own answer (`ask`).
  */
 function ownEvent(was, ev) {
+  // Back after a relight (none is told while the fire is out): this page saw it run, but no
+  // longer knows this player's part
+  if (ev?.on && !was && state.evRunning === ev.at) return { event: ev, ask: true };
   if (!ev || !was || was.at !== ev.at) return { event: ev, ask: false };
   const part = Boolean(was.mine || was.mySearch);
   const gifts = (ev.gifts || []).map((g) => ({
@@ -2302,7 +3710,16 @@ function ownEvent(was, ev) {
   const own = {};
   if ('mine' in was) own.mine = was.mine;
   if ('mySearch' in was) own.mySearch = was.mySearch;
-  return { event: { ...ev, ...own, gifts }, ask: false };
+  // How many presses or tries this player has left (the lanterns, the chest): the news says
+  // none, as it's nobody's, which took everyone's buttons until a reload (owner, 2026-12-27).
+  // Kept; and asked afresh when enough players have joined for everyone's second go
+  let again = false;
+  if ('left' in was && 'left' in ev) {
+    own.left = was.left;
+    const n = (e) => (e.names || []).length;
+    again = Boolean(ev.again) && n(was) < ev.again && n(ev) >= ev.again;
+  }
+  return { event: { ...ev, ...own, gifts }, ask: again };
 }
 
 // --- The live feed (owner, 2026-12-20: '"X stoked" with a profile picture shown as a
@@ -2316,9 +3733,14 @@ const FEED_KINDS = [
   'calmed',
   'search',
   'caught',
+  'torch',
+  'torchlit',
+  'chest',
+  'chestopen',
   'dry',
   'dried',
   'kindling',
+  'wish',
   'chip',
   'bought',
 ];
@@ -2952,7 +4374,7 @@ function alertAway(key, text) {
   }, 1000);
   // (not when this device gets phone alerts: the same news comes that way, and a desktop
   // with the tab in the background was told twice)
-  if (alertsOn() && !device.on) notify(text);
+  if (alertsOn() && !device.on && !quietNow()) notify(text);
 }
 
 /** A notification; tapping it brings the page back. Phones need the site's worker for it. */
@@ -2994,11 +4416,74 @@ function calmAlerts() {
     .catch(() => {});
 }
 
-/** The "Alert me" switch under the Stoke button: asks the browser the first time. */
-function drawAlertsBtn() {
+// Quiet hours (owner, 2026-12-27): no alerts on this device between two hours of the player's
+// own day. Kept here and sent with the device, as the server sends the phone's alerts.
+const QUIET_KEY = 'ln-quiet'; // "23-7", or "off:23-7" (the hours kept for next time)
+const QUIET_USUAL = { on: false, from: 23, to: 7 };
+function quietHours() {
+  const m = /^(off:)?(\d{1,2})-(\d{1,2})$/.exec(stored(QUIET_KEY) || '');
+  return m && m[2] < 24 && m[3] < 24 ? { on: !m[1], from: +m[2], to: +m[3] } : QUIET_USUAL;
+}
+function quietNow() {
+  const { on, from, to } = quietHours();
+  const h = new Date().getHours();
+  return on && from !== to && (from < to ? h >= from && h < to : h >= from || h < to);
+}
+/** The quiet hours as the server keeps them, or null. */
+const quietSent = () => {
+  const { on, from, to } = quietHours();
+  return on ? { from, to, tz: Intl.DateTimeFormat().resolvedOptions().timeZone } : null;
+};
+
+function drawQuiet() {
+  const { on, from, to } = quietHours();
+  $('ln-quiet-box').checked = on;
+  $('ln-quiet-times').hidden = $('ln-quiet').hidden || !on;
+  for (const [id, hour, other] of [
+    ['ln-quiet-from', from, to],
+    ['ln-quiet-to', to, from],
+  ]) {
+    const sel = $(id);
+    if (!sel.options.length) {
+      const lang = document.documentElement.lang || 'en';
+      sel.innerHTML = Array.from({ length: 24 }, (_, h) => {
+        const at = new Date(2026, 0, 1, h);
+        const said = at.toLocaleTimeString(lang === 'en' ? 'en-GB' : lang, {
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+        return `<option value="${h}">${esc(said)}</option>`;
+      }).join('');
+    }
+    // (the same hour twice would be no hours at all, or all of them)
+    for (const o of sel.options) o.disabled = Number(o.value) === other;
+    sel.value = String(hour);
+  }
+}
+
+function changeQuiet() {
+  const on = $('ln-quiet-box').checked;
+  try {
+    localStorage.setItem(
+      QUIET_KEY,
+      `${on ? '' : 'off:'}${$('ln-quiet-from').value}-${$('ln-quiet-to').value}`,
+    );
+  } catch {
+    // (not remembered)
+  }
+  drawQuiet();
+  syncDevice();
+}
+
+/** The Alerts menu under the Stoke button: its button, and this device's switches. */
+function drawAlerts() {
   const btn = $('ln-alerts');
   btn.hidden = !canNotify();
   const on = !btn.hidden && alertsOn();
+  $('ln-alerts-menu').hidden = btn.hidden || btn.getAttribute('aria-expanded') !== 'true';
+  $('ln-alerts-box').checked = on;
+  $('ln-quiet').hidden = !on;
+  drawQuiet();
   $('ln-alert-drops').hidden = !(on && device.on);
   $('ln-alert-drops-box').checked = stored(DROPS_KEY) === '1';
   // iPhone and iPad: Web Push only from the Home Screen
@@ -3006,7 +4491,7 @@ function drawAlertsBtn() {
   hint.hidden = !(on && !device.on && isApple() && !standalone());
   hint.textContent = hint.hidden ? '' : t('alerts_ios');
   if (btn.hidden) return;
-  btn.setAttribute('aria-pressed', String(on));
+  btn.classList.toggle('is-on', on);
   $('ln-alerts-text').textContent = t(on ? 'alerts_on' : 'alerts_off');
 }
 
@@ -3089,7 +4574,7 @@ async function syncDevice(told = false) {
   device.synced = true;
   if (!canPush()) {
     device.on = false;
-    drawAlertsBtn();
+    drawAlerts();
     return;
   }
   try {
@@ -3106,6 +4591,7 @@ async function syncDevice(told = false) {
         action: 'lantern-device',
         sub: sub.toJSON(),
         drops: stored(DROPS_KEY) === '1',
+        quiet: quietSent(),
         lang: (document.documentElement.lang || 'en').slice(0, 2),
         path: location.pathname,
       });
@@ -3115,7 +4601,7 @@ async function syncDevice(told = false) {
   } catch {
     device.on = false;
   }
-  drawAlertsBtn();
+  drawAlerts();
 }
 
 function toggleDrops(e) {
@@ -3146,23 +4632,255 @@ async function toggleAlerts() {
       say([t('alerts_said')], 'ok');
     } else say([t('alerts_blocked')], 'bad');
   }
-  drawAlertsBtn();
+  drawAlerts();
   await syncDevice(true);
 }
 
 // --- Embers over the brazier ---
 
 const embers = { level: 0, parts: [], raf: 0 };
+
+// Ember styles (owner, 2026-12-26): beside the plain sparks, what rises from the brazier can be
+// petals, stars, snow, fireflies or runes: small painted graphics (images/lantern/embers/, cut
+// from Gemini's sheets by _scripts/lantern_embers.py), each style moving its own way. Nothing
+// follows the fire's sway (owner: that "waving" made them look unnatural): each one has a path
+// of its own, and they travel wider than sparks do (a larger canvas: 77-lantern.css).
+// The style is the app's data-ln-embers ('' : sparks); with data-ln-embers-match="1" the
+// graphics take the flame's colours, else their own. Who owns and wears a style is not here.
+// A style: how many at once, how often one is born, how long it lives (frames), how large it is
+// drawn, how many graphics its sheet has; born(E) and move(p, E), E = { w, h, scale, t, top }
+// (`top`: how much taller than the sparks' canvas this one is, in pixels); alpha(p).
+const EMBER_SHEET = 96;
+// A soft breeze, the same for every ember, that changes slowly
+const breeze = (t, y) => 0.35 * Math.sin(t * 0.011 + y * 0.004) + 0.22 * Math.sin(t * 0.027 + 1.7);
+const rnd = Math.random;
+const EMBER_STYLES = {
+  // Thrown up by the heat, then they stall and float away sideways, rocking like a falling leaf
+  petals: {
+    max: 18,
+    rate: 0.14,
+    life: 230,
+    size: 3.6,
+    count: 8,
+    spin: 1,
+    flutter: true,
+    born: (E) => ({
+      x: E.w * (0.36 + rnd() * 0.28),
+      y: E.h * 0.5,
+      vx: (rnd() - 0.5) * 1.6 * E.scale,
+      vy: -(1.1 + rnd() * 0.9) * E.scale,
+      f: 0.035 + rnd() * 0.03,
+      ph: rnd() * 6.28,
+      amp: (0.5 + rnd() * 0.9) * E.scale,
+    }),
+    move: (p, E) => {
+      p.vy = p.vy * 0.988 + 0.006 * E.scale;
+      p.vx += breeze(E.t, p.y) * 0.012 * E.scale;
+      p.x += p.vx * 0.6 + Math.cos(p.age * p.f + p.ph) * p.amp;
+      p.y += p.vy + Math.abs(Math.sin(p.age * p.f + p.ph)) * 0.25 * E.scale;
+    },
+    alpha: (p) => Math.min(1, p.age / 12, p.life * 2.2),
+  },
+  // Burst out of the fire in a wide fan and coast to a stop, twinkling
+  stars: {
+    max: 26,
+    rate: 0.2,
+    life: 150,
+    size: 3.2,
+    count: 8,
+    spin: 0.3,
+    twinkle: true,
+    born: (E) => {
+      const a = (rnd() - 0.5) * 2;
+      const v = (1.6 + rnd() * 2.2) * E.scale;
+      return {
+        x: E.w * (0.42 + rnd() * 0.16),
+        y: E.h * 0.48,
+        vx: Math.sin(a) * v,
+        vy: -Math.cos(a) * v,
+      };
+    },
+    move: (p, E) => {
+      p.vx *= 0.975;
+      p.vy = p.vy * 0.975 - 0.004 * E.scale;
+      p.x += p.vx;
+      p.y += p.vy;
+    },
+    alpha: (p) => Math.min(1, p.age / 6, p.life * 2),
+  },
+  // Lifted a little, then it drifts on the breeze and settles, each flake rocking at its own pace
+  snow: {
+    max: 26,
+    rate: 0.16,
+    life: 260,
+    size: 3.2,
+    count: 8,
+    spin: 0.5,
+    born: (E) => ({
+      x: E.w * (0.2 + rnd() * 0.6),
+      y: E.h * (0.18 + rnd() * 0.3),
+      vx: (rnd() - 0.5) * 0.9 * E.scale,
+      vy: -(0.15 + rnd() * 0.5) * E.scale,
+      f: 0.02 + rnd() * 0.035,
+      ph: rnd() * 6.28,
+      amp: (0.25 + rnd() * 0.5) * E.scale,
+    }),
+    move: (p, E) => {
+      p.vy = Math.min(0.45 * E.scale, p.vy + 0.004 * E.scale);
+      p.x += p.vx * 0.5 + breeze(E.t, p.y) * 0.5 * E.scale + Math.sin(p.age * p.f + p.ph) * p.amp;
+      p.y += p.vy;
+    },
+    alpha: (p) => Math.min(1, p.age / 25, p.life * 3),
+  },
+  // They don't rise: each wanders round the brazier on a path of its own, blinking
+  fireflies: {
+    max: 12,
+    rate: 0.05,
+    life: 420,
+    size: 3,
+    count: 8,
+    spin: 0,
+    twinkle: true,
+    face: true,
+    born: (E) => ({
+      x: E.w * (0.08 + rnd() * 0.84),
+      y: E.h * (0.12 + rnd() * 0.5),
+      dir: rnd() * 6.28,
+      turn: 0,
+      sp: (0.35 + rnd() * 0.45) * E.scale,
+    }),
+    move: (p, E) => {
+      p.turn = p.turn * 0.94 + (rnd() - 0.5) * 0.06;
+      p.dir += p.turn;
+      // (turned back from the canvas's edges, and from the brazier's foot)
+      p.dir += (p.x < E.w * 0.1 ? 0.05 : p.x > E.w * 0.9 ? -0.05 : 0) * Math.cos(p.dir);
+      p.dir += (p.y > E.full * 0.62 ? -0.06 : p.y < E.full * 0.08 ? 0.06 : 0) * Math.cos(p.dir);
+      p.vx = Math.cos(p.dir) * p.sp;
+      p.vy = Math.sin(p.dir) * p.sp * 0.7;
+      p.x += p.vx;
+      p.y += p.vy;
+    },
+    alpha: (p) => Math.min(1, p.age / 40, p.life * 4),
+  },
+  // They rise straight and steady out of the fire, like something being cast, and fade.
+  // (Which runes are on the sheet matters: _scripts/lantern_embers.py.)
+  runes: {
+    max: 9,
+    rate: 0.045,
+    life: 210,
+    size: 3.8,
+    count: 13,
+    spin: 0,
+    born: (E) => ({
+      x: E.w * (0.3 + rnd() * 0.4),
+      y: E.h * (0.36 + rnd() * 0.16),
+      vx: 0,
+      vy: -(0.32 + rnd() * 0.22) * E.scale,
+    }),
+    move: (p) => {
+      p.y += p.vy;
+    },
+    alpha: (p) => Math.min(1, p.age / 22, p.life * 2.5),
+  },
+};
+/** The ember style worn ('' : sparks), once its pictures are in (till then, sparks). */
+const emberSheets = {};
+const emberTints = {};
+function emberStyle() {
+  const style = $('ln-app').dataset.lnEmbers || '';
+  if (!EMBER_STYLES[style]) return '';
+  if (!emberSheets[style]) {
+    const load = (k) => {
+      const im = new Image();
+      im.src = `/images/lantern/embers/${style}${k}.webp`;
+      return im;
+    };
+    emberSheets[style] = { own: load(''), tint: load('-tint') };
+  }
+  const { own, tint } = emberSheets[style];
+  return own.complete && own.naturalWidth && tint.complete && tint.naturalWidth ? style : '';
+}
+/** A style's white sheet in a colour (made once a colour and kept). */
+function emberTint(style, colour) {
+  const key = `${style} ${colour}`;
+  if (!emberTints[key]) {
+    const c = document.createElement('canvas');
+    const im = emberSheets[style].tint;
+    c.width = im.naturalWidth;
+    c.height = im.naturalHeight;
+    const x = c.getContext('2d');
+    x.drawImage(im, 0, 0);
+    x.globalCompositeOperation = 'source-in';
+    x.fillStyle = colour;
+    x.fillRect(0, 0, c.width, c.height);
+    emberTints[key] = c;
+  }
+  return emberTints[key];
+}
+/**
+ * Where things are on the ember canvas: with a style on it is larger than the sparks' (172% by
+ * 122% of the brazier, for 120% by 106%), so `scale` and the sparks' place are worked out as if
+ * it weren't: { w, h (the sparks' canvas's height), full, top, scale, left, wide }.
+ */
+function emberField(canvas, styled) {
+  const w = canvas.width;
+  const full = canvas.height;
+  if (!styled) return { w, h: full, full, top: 0, scale: w / 300, left: 0, wide: w };
+  const wide = (w / 1.72) * 1.2;
+  const top = (full * 16) / 122;
+  return { w, h: full - top, full, top, scale: wide / 300, left: (w - wide) / 2, wide };
+}
+/** One painted ember. */
+function drawEmber(ctx, style, p, look, match) {
+  const st = EMBER_STYLES[style];
+  const n = Math.floor(p.seed * 997) % st.count;
+  const turn = p.seed * 6.28 + (1 - p.life) * (3 + p.seed * 4);
+  let r = p.r * st.size;
+  if (st.twinkle) r *= 0.75 + 0.25 * Math.sin(turn * 4);
+  let src = emberSheets[style].own;
+  if (match) {
+    const [hot, warm] = embersOf(look);
+    // (the rainbow: twelve colours round the wheel, so only twelve tinted sheets are kept)
+    src = emberTint(
+      style,
+      isRainbow(look) ? `hsl(${Math.round(p.hue / 30) * 30} 95% 72%)` : p.life > 0.45 ? hot : warm,
+    );
+  }
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  if (st.face) ctx.rotate(Math.atan2(p.vy, p.vx || 0.001) + Math.PI / 2);
+  else ctx.rotate(turn * st.spin);
+  if (st.flutter) ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.cos(turn * 1.6)));
+  ctx.drawImage(src, n * EMBER_SHEET, 0, EMBER_SHEET, EMBER_SHEET, -r, -r, r * 2, r * 2);
+  ctx.restore();
+}
+/** A new ember of a style. */
+function bornEmber(style, E) {
+  const p = EMBER_STYLES[style].born(E);
+  p.y += E.top;
+  return {
+    ...p,
+    style,
+    life: 1,
+    age: 0,
+    r: (0.8 + rnd() * 1.8) * E.scale,
+    hue: Math.floor(rnd() * 360),
+    seed: rnd(),
+  };
+}
+
 function runEmbers() {
   const canvas = $('ln-embers');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  let t = 0;
   const frame = () => {
     embers.raf = 0;
     if (document.hidden || calm() || (!embers.level && !embers.parts.length)) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       return;
     }
+    const style = emberStyle();
     const dpr = window.devicePixelRatio || 1;
     const cw = Math.round(canvas.clientWidth * dpr);
     const ch = Math.round(canvas.clientHeight * dpr);
@@ -3170,33 +4888,67 @@ function runEmbers() {
       canvas.width = cw;
       canvas.height = ch;
     }
-    const w = cw;
-    const h = ch;
-    const scale = w / 300;
-    const black = isDark($('ln-app').dataset.lnFlame);
-    if (Math.random() < embers.level * 0.45 && embers.parts.length < 60) {
-      // A black flame (owner, 2026-12-18): mostly dark smoke, slow and wide, with sparks in
-      // its colour (white over gold and white)
-      const smoke = black && Math.random() < 0.6;
+    const app = $('ln-app');
+    // (the canvas is the larger one whenever data-ln-embers is set, as the stylesheet has it: a
+    // style whose pictures aren't in yet, or a name this script doesn't know, burns sparks on it)
+    const E = { ...emberField(canvas, Boolean(app.dataset.lnEmbers)), t: t++ };
+    const { w, scale } = E;
+    const black = isDark(app.dataset.lnFlame);
+    const match = app.dataset.lnEmbersMatch === '1';
+    // A black flame (owner, 2026-12-18): mostly dark smoke, slow and wide, with sparks in
+    // its colour (white over gold and white). Under a style: the smoke, and the style's embers
+    const smoke = black && rnd() < 0.6;
+    if ((smoke || !style) && rnd() < embers.level * 0.45 && embers.parts.length < 60) {
       embers.parts.push({
-        x: w * (0.38 + Math.random() * 0.24),
-        y: h * 0.5,
-        vx: (Math.random() - 0.5) * 0.5 * scale,
-        vy: -(0.6 + Math.random() * 1.1) * scale * (smoke ? 0.55 : 1),
+        x: E.left + E.wide * (0.38 + rnd() * 0.24),
+        y: E.top + E.h * 0.5,
+        vx: (rnd() - 0.5) * 0.5 * scale,
+        vy: -(0.6 + rnd() * 1.1) * scale * (smoke ? 0.55 : 1),
         life: 1,
-        r: (0.8 + Math.random() * 1.8) * scale * (smoke ? 3 : 1),
+        r: (0.8 + rnd() * 1.8) * scale * (smoke ? 3 : 1),
         smoke,
+        hue: Math.floor(rnd() * 360),
       });
     }
-    ctx.clearRect(0, 0, w, h);
-    embers.parts = embers.parts.filter((p) => p.life > 0);
+    if (style) {
+      const st = EMBER_STYLES[style];
+      const mine = embers.parts.filter((p) => p.style === style).length;
+      // (fewer over a lower fire, as the sparks are)
+      if (rnd() < st.rate * (0.35 + 0.65 * embers.level) && mine < st.max)
+        embers.parts.push(bornEmber(style, E));
+    }
+    ctx.clearRect(0, 0, w, E.full);
+    embers.parts = embers.parts.filter((p) => p.life > 0 && p.y < E.full);
     for (const p of embers.parts) {
+      if (p.style) {
+        const st = EMBER_STYLES[p.style];
+        // (a style taken off, or its pictures not in: its embers go)
+        if (!emberSheets[p.style]?.own.naturalWidth) {
+          p.life = 0;
+          continue;
+        }
+        st.move(p, E);
+        p.age++;
+        p.life -= 1 / st.life;
+        ctx.globalAlpha = Math.max(0, st.alpha(p));
+        drawEmber(ctx, p.style, p, app.dataset.lnFlame, match);
+        continue;
+      }
       p.x += p.vx + Math.sin(p.life * 9) * 0.3 * scale;
       p.y += p.vy;
       p.life -= 0.012;
       ctx.globalAlpha = Math.max(0, p.life) * (p.smoke ? 0.4 : 1);
-      const [hot, warm, dim] = embersOf($('ln-app').dataset.lnFlame);
-      ctx.fillStyle = p.smoke ? dim : p.life > 0.6 ? hot : p.life > 0.3 ? warm : dim;
+      const [hot, warm, dim] = embersOf(app.dataset.lnFlame);
+      ctx.fillStyle = p.smoke
+        ? dim
+        : isRainbow(app.dataset.lnFlame)
+          ? // Each ember its own colour, paler while it is hot (dimmer over black)
+            `hsl(${p.hue} 95% ${(p.life > 0.6 ? 80 : p.life > 0.3 ? 64 : 46) - (black ? 14 : 0)}%)`
+          : p.life > 0.6
+            ? hot
+            : p.life > 0.3
+              ? warm
+              : dim;
       ctx.beginPath();
       // Smoke spreads as it rises
       ctx.arc(p.x, p.y, p.smoke ? p.r * (1.8 - p.life) : p.r, 0, Math.PI * 2);
@@ -3225,18 +4977,23 @@ function flare() {
     canvas.width = Math.round(canvas.clientWidth * (window.devicePixelRatio || 1));
     canvas.height = Math.round(canvas.clientHeight * (window.devicePixelRatio || 1));
   }
-  const w = canvas.width;
-  const h = canvas.height;
-  const scale = w / 300;
-  for (let i = 0; i < 24; i++) {
-    embers.parts.push({
-      x: w * (0.4 + Math.random() * 0.2),
-      y: h * 0.5,
-      vx: (Math.random() - 0.5) * 2.4 * scale,
-      vy: -(1.2 + Math.random() * 2.2) * scale,
-      life: 1,
-      r: (1 + Math.random() * 2) * scale,
-    });
+  const style = emberStyle();
+  const E = { ...emberField(canvas, Boolean($('ln-app').dataset.lnEmbers)), t: 0 };
+  if (style) {
+    // A burst of the style's own embers (a third of its most at once)
+    for (let i = 0; i < Math.ceil(EMBER_STYLES[style].max / 3); i++)
+      embers.parts.push(bornEmber(style, E));
+  } else {
+    for (let i = 0; i < 24; i++) {
+      embers.parts.push({
+        x: E.left + E.wide * (0.4 + rnd() * 0.2),
+        y: E.top + E.h * 0.5,
+        vx: (rnd() - 0.5) * 2.4 * E.scale,
+        vy: -(1.2 + rnd() * 2.2) * E.scale,
+        life: 1,
+        r: (1 + rnd() * 2) * E.scale,
+      });
+    }
   }
   embers.start?.();
 }
@@ -3257,18 +5014,12 @@ function start() {
   $('ln-sign-in').addEventListener('click', () => window.triggerDiscordLogin?.());
   // A notice's close button (owner, 2026-12-20: notices dismissable)
   $('ln-app').addEventListener('click', (e) => {
-    // Each card closes by itself; the last one clears the notice
     const x = e.target.closest('.ln-dismiss');
     if (!x) return;
     const toast = x.closest('[role="status"]');
-    x.closest('.ln-card').remove();
-    // (a card closed isn't brought back by the next notice joining this one; those still
-    // open stay)
-    if (toast.id === 'ln-toast' && state.toast) {
-      const left = noticeLines(toast);
-      state.toast = left.length ? { ...state.toast, lines: left } : null;
-    }
-    if (!toast.querySelector('.ln-card')) notice(toast, []);
+    // (what's closed isn't brought back by the next notice joining it)
+    if (toast.id === 'ln-toast') state.toast = null;
+    notice(toast, []);
   });
   // The game's rules and odds behind "Info ›" (remembered on this device)
   const info = $('ln-info');
@@ -3292,13 +5043,41 @@ function start() {
     }
   });
   drawLive();
-  drawAlertsBtn();
-  $('ln-alerts').addEventListener('click', toggleAlerts);
+  drawAlerts();
+  $('ln-alerts').addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
+    drawAlerts();
+  });
+  $('ln-alerts-box').addEventListener('change', toggleAlerts);
+  for (const id of ['ln-quiet-box', 'ln-quiet-from', 'ln-quiet-to'])
+    $(id).addEventListener('change', changeQuiet);
   $('ln-alert-drops-box').addEventListener('change', toggleDrops);
   $('ln-stoke').addEventListener('click', () => act('stoke'));
+  // (a picture's error doesn't bubble: caught on the way down)
+  $('ln-app').addEventListener(
+    'error',
+    (e) => e.target.tagName === 'IMG' && fromSite(e.target),
+    true,
+  );
   $('ln-brazier').addEventListener('click', () => act('stoke'));
   $('ln-drop').addEventListener('click', () => act('claim'));
+  $('ln-signal').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ln-ev-btn');
+    if (btn) helpEvent(btn);
+  });
   $('ln-event-acts').addEventListener('click', (e) => {
+    // A chest's dial set: marked in place (no redraw, so the keyboard stays where it is)
+    const dial = e.target.closest('.ln-dial-btn');
+    if (dial) {
+      const [i, k] = dial.dataset.spot.split('-').map(Number);
+      chestPicked.picks[i] = k;
+      for (const x of dial.parentElement.children)
+        x.setAttribute('aria-pressed', x === dial ? 'true' : 'false');
+      const go = $('ln-event-acts').querySelector('[data-ev="chest"]');
+      if (go) go.disabled = !chestPicked.picks.every((x) => x !== null && x !== undefined);
+      return;
+    }
     const btn = e.target.closest('.ln-ev-btn');
     if (btn && !btn.disabled) helpEvent(btn);
   });
@@ -3310,12 +5089,26 @@ function start() {
     if (btn) test(btn);
   });
   state.sort = stored(SORT_KEY) === 'rarity' ? 'rarity' : 'type';
-  state.tab = TABS.includes(stored(TAB_KEY)) ? stored(TAB_KEY) : 'album';
+  // (a device left on the Trader while it had a tab of its own opens on it still)
+  const onTrader = stored(TAB_KEY) === 'trader';
+  state.tab = onTrader ? 'shop' : TABS.includes(stored(TAB_KEY)) ? stored(TAB_KEY) : 'album';
+  state.shop = (stored(SHOP_KEY) || (onTrader && 'trader')) === 'trader' ? 'trader' : 'shop';
   drawTabs();
   const tabs = document.querySelector('.ln-tabs');
   tabs.addEventListener('click', (e) => {
     const tab = e.target.closest('.ln-tab');
     if (tab) setTab(tab.dataset.tab);
+  });
+  for (const id of ['ln-board-stats', 'ln-board-ranges'])
+    $(id).addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      Object.assign(state.board, btn.dataset);
+      loadBoard();
+    });
+  $('ln-sides').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-side]');
+    if (btn) setSide(btn.dataset.side);
   });
   // The arrow keys, Home and End move between the tabs (the tabs pattern)
   tabs.addEventListener('keydown', (e) => {
@@ -3332,19 +5125,50 @@ function start() {
     setTab(to, { focus: true });
   });
   $('ln-dupes').addEventListener('click', () => setDupes(!state.dupes));
+  $('ln-owned').addEventListener('click', () => {
+    state.owned = !state.owned;
+    if (state.data) drawAlbum();
+  });
+  $('ln-cat').addEventListener('change', (e) => {
+    state.cat = e.target.value;
+    if (state.data) drawAlbum();
+  });
   $('ln-achieve').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-ach-shiny');
     if (btn && !btn.disabled) buyAchShiny(btn);
   });
   $('ln-theme').addEventListener('change', (e) => pickTheme(e.target));
+  $('ln-shape').addEventListener('change', pickShape);
+  for (const id of ['ln-shape-colour', 'ln-shape-dark', 'ln-shape-star'])
+    $(id).addEventListener('change', pickShape);
+  // (the strength is the preview's: a real stoke's follows the oil)
+  $('ln-shape-state').addEventListener('change', drawShape);
+  $('ln-shape-live').addEventListener('change', () => {
+    drawShape();
+    saveTrial();
+  });
+  // (a page the browser brought back may have kept its choices; the switch is the server's)
+  $('ln-shape-live').checked = false;
+  pickShape();
   document.querySelector('.ln-sort').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-sort-btn');
     if (btn) setSort(btn.dataset.sort);
   });
+  try {
+    const open = JSON.parse(stored(FOLD_KEY) || 'null');
+    if (Array.isArray(open)) state.open = new Set(open);
+  } catch {
+    // (not a list: as on a first visit)
+  }
+  stacked.addEventListener('change', () => state.data && drawFolds());
   document.querySelector('.ln-journal').addEventListener('click', (e) => {
+    const fold = e.target.closest('.ln-fold');
+    if (fold) return toggleFold(fold.closest('[data-part]').dataset.part);
     const btn = e.target.closest('.ln-slot-btn');
     if (btn && !btn.disabled && btn.dataset.id) inspect(btn.dataset.id);
+    else if (btn?.dataset.ach) inspectAch(btn.dataset.ach);
   });
+  $('ln-inspect').addEventListener('close', () => (viewing = ''));
   $('ln-inspect').addEventListener('click', (e) => {
     if (e.target === e.currentTarget) return e.currentTarget.close();
     const btn = e.target.closest('.ln-reroll-btn');
@@ -3363,15 +5187,30 @@ function start() {
     if (g && !g.disabled) return give(g);
     const sw = e.target.closest('.ln-swatch');
     if (sw) {
+      if (sw.dataset.pick === 'ember') {
+        picked.ember = sw.dataset.key;
+        return drawEmberStyles();
+      }
+      // (another shape: in the colour it burns in for them)
+      if (sw.dataset.pick === 'shape') picked.flame = null;
       if (sw.dataset.pick === 'dark') picked.dark = !picked.dark;
+      else if (sw.dataset.pick === 'star') picked.star = !picked.star;
       else picked[sw.dataset.pick] = sw.dataset.key;
       if (sw.dataset.pick !== 'look') drawFlames();
       return drawLooks();
     }
     const ch = e.target.closest('.ln-char');
     if (ch && !ch.disabled) return useVillager(ch);
+    const eb = e.target.closest('.ln-ember-btn');
+    if (eb && !eb.disabled) return useEmber(eb);
+    const sm = e.target.closest('.ln-star-match');
+    if (sm) return sm.disabled ? undefined : toggleStarMatch();
+    const em = e.target.closest('.ln-ember-match');
+    if (em && !em.disabled) return toggleEmberMatch();
     const lb = e.target.closest('.ln-look-btn');
     if (lb && !lb.disabled) return useLook(lb);
+    const sb = e.target.closest('.ln-shape-btn');
+    if (sb && !sb.disabled) return useShape(sb);
     const fb = e.target.closest('.ln-flame-btn');
     if (fb && !fb.disabled) return useFlame(fb);
     const gg = e.target.closest('.ln-goal-give');
@@ -3396,6 +5235,8 @@ function start() {
       catchAt(col);
     }
   });
+  document.addEventListener('visibilitychange', retryStore);
+  window.addEventListener('online', retryStore);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       clearTimeout(state.roundTimer);
@@ -3406,6 +5247,7 @@ function start() {
     }
     clearTimeout(push.away);
     calmAlerts();
+    watchUnseen();
     state.input = Date.now();
     check();
     // A round under way is asked for again (without Ably: its 2-second asking stopped while

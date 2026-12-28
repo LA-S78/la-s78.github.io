@@ -198,9 +198,50 @@
   border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 12px 14px; /* compact padding */
+}
+
+/* The form folds under its title (a <details>): the whole title row opens and closes it */
+.ops-override-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.ops-override-head::-webkit-details-marker {
+  display: none;
+}
+.ops-override-head:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.ops-override-chev {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-main);
+}
+.ops-override-chev svg {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  transition: transform 0.2s ease;
+}
+.ops-override-box[open] .ops-override-chev svg {
+  transform: rotate(180deg);
+}
+.ops-override-body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  margin-top: 10px;
 }
 
 /* Strip default browser h3 margin that caused the huge blank top space */

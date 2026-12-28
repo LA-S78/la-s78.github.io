@@ -561,16 +561,17 @@ async function initCalendar() {
           : t('calendar.kw_on_hold');
       } else if (status.isKW) {
         kwBox.style.opacity = '1';
-        const kwDate = new Date(status.kwBattleTimestamp * 1000);
-        kwCountdown.innerHTML = status.isKWBattleDay
-          ? ic('flame') + esc(t('calendar.today'))
-          : esc(
-              kwDate.toLocaleDateString(undefined, {
-                weekday: 'short',
-                month: 'short',
-                day: 'numeric',
-              }),
-            );
+        // The Sunday after a battle, the server sends the next one (null: none planned). The
+        // date is the Game Time one: in the Americas, 00:00 GT is still the evening before.
+        const kwAt =
+          status.nextKwBattleAt === undefined
+            ? status.kwBattleTimestamp * 1000
+            : status.nextKwBattleAt;
+        if (status.isKWBattleDay) kwCountdown.innerHTML = ic('flame') + esc(t('calendar.today'));
+        else
+          kwCountdown.textContent = kwAt
+            ? gtDay(kwAt, { weekday: 'short', day: 'numeric', month: 'short' })
+            : t('calendar.none_this_week');
       } else {
         kwBox.style.opacity = '0.5';
         kwCountdown.textContent = t('calendar.none_this_week');

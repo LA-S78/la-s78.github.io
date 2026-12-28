@@ -13,6 +13,7 @@
 //   ?steward=positions&refresh=1   asks the game again for every NAP alliance (one request
 //                              each), at most POSITIONS_PER_DAY a day between all Stewards
 //                              and one every POSITIONS_COOLDOWN_MIN minutes
+//   ?steward=folds-save&data=… which cards this Steward keeps folded (api/_steward_folds.js)
 // The overview also shows the day's tracker usage without asking the tracker: the latest
 // figure any of its answers gave (with its time) and what made the requests (tracker-usage.json,
 // kept by api/_tracker.js).
@@ -65,6 +66,8 @@ import { currentPauses, endPause, gtDate, savePause } from './_season_pause.js';
 import { DEFAULT_CALENDAR_CONFIG, getCycleState } from './_cycle_clock.js';
 import { roundFor } from './_rotation_schedule.js';
 import { testSteward } from './_test_steward.js';
+import { readFolds, saveFolds } from './_steward_folds.js';
+import { settingsSet } from './_settings_check.js';
 import { SEASONS_FILE, saveNewest, seasonsView } from './_map_seasons.js';
 import {
   currentFixes,
@@ -367,6 +370,8 @@ export async function stewardTools(req, res, { gist, session }) {
     const race = latestRace(gist);
     return res.status(200).json({
       pending,
+      // Which cards this Steward keeps folded (api/_steward_folds.js)
+      folds: await readFolds(session.uid),
       race: race
         ? {
             id: race.id,
@@ -397,6 +402,21 @@ export async function stewardTools(req, res, { gist, session }) {
       // On the test site: when its data was last copied from the live site (/devupdate)
       testCopy: isTestDeployment() ? gistJson(gist, TEST_COPY_FILE, null)?.copiedAt || '' : null,
     });
+  }
+
+  // Which settings this deployment has: names, never values (api/_settings_check.js)
+  if (what === 'settings') return res.status(200).json({ settings: settingsSet() });
+
+  // The cards this Steward folded or opened: ?steward=folds-save&data={"<card>":true|false}
+  if (what === 'folds-save') {
+    try {
+      const kept = await saveFolds(session.uid, req.query.data);
+      return res.status(kept ? 200 : 400).json({ ok: kept });
+    } catch (err) {
+      // The page keeps its own copy and sends it again next time
+      console.error('Folds not saved:', err.message);
+      return res.status(503).json({ ok: false });
+    }
   }
 
   // Alliance settings (owner request, 2026-11-23): one alliance's name, colour and pictures,

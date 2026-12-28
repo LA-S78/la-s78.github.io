@@ -71,6 +71,10 @@ def sticker_line(s):
         parts.append('extra: true')
     elif s.get('kind') == 'hero':
         parts.append('hero: true')
+    elif s.get('kind') in ('era1', 'era2'):
+        parts.append(f"era: {int(s['kind'][3])}")
+    elif s.get('kind') == 'fire':
+        parts.append('fire: true')
     else:
         # A player sent with only their ID (owner, 2026-12-20) has no name here: the rarity job
         # follows them by the ID kept in the store
@@ -96,7 +100,7 @@ def check(s, existing):
         return 'already in the game'
     if not s.get('name') or s.get('rarity') not in RARITIES:
         return 'name or rarity missing'
-    if s.get('kind') not in ('extra', 'hero') and s.get('rank') not in RANKS:
+    if s.get('kind') not in ('extra', 'hero', 'era1', 'era2', 'fire') and s.get('rank') not in RANKS:
         return 'rank missing'
     if s.get('kind') == 'guest' and not s.get('alliance'):
         return 'guest without an alliance'
@@ -253,6 +257,37 @@ def apply_alt_edit(source, s, dry):
     return source[:span[0]] + new + source[span[1]:], f"{'would replace' if dry else 'replaced'} the alt art of {sid}"
 
 
+def apply_shiny(source, s, dry):
+    """A sticker's Shiny base added or replaced in STICKERS' source (and its pictures): (source, message)."""
+    sid = str(s.get('id', ''))
+    span = line_span(source, sid)
+    if not span:
+        return source, f'skipped {s.get("key")}: {sid} is not in the game'
+    line = source[span[0]:span[1]]
+    if prop(line, 'shinyFx') == 'true':
+        return source, f'skipped {s.get("key")}: the Shiny of {sid} is animated already'
+    at = int(s.get('at') or 0)
+    sticker = base64.b64decode(s.get('sticker') or '')
+    raw = base64.b64decode(s.get('raw') or '')
+    if not at or not is_webp(sticker) or not is_webp(raw):
+        return source, f'skipped {s.get("key")}: no webp pictures'
+    before = prop(line, 'shinyBase')
+    if before == str(at):
+        return source, f'skipped {s.get("key")}: {sid} has this Shiny base already'
+    new = set_props(line, drop=('shinyBase',), add=[('shinyBase', str(at))])
+    pic = os.path.join(PICS, 'shiny', f'{sid}-base.webp')
+    if not dry:
+        if before and os.path.exists(pic):
+            os.makedirs(OLD, exist_ok=True)
+            os.replace(pic, os.path.join(OLD, f'{sid}-shiny-{at}.webp'))
+        for file, data in ((pic, sticker), (os.path.join(PICS, 'raw', 'shiny', f'{sid}.webp'), raw)):
+            os.makedirs(os.path.dirname(file), exist_ok=True)
+            with open(file, 'wb') as f:
+                f.write(data)
+    verb = 'replace' if before else 'add'
+    return source[:span[0]] + new + source[span[1]:], f"{'would ' + verb if dry else verb + ('d' if verb.endswith('e') else 'ed')} the Shiny base of {sid}"
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dry = '--dry-run' in sys.argv
@@ -266,8 +301,8 @@ def main():
         source = f.read()
     # Edits, undos and alt art first, in the order they were asked for
     changed = False
-    for s in sorted((s for s in requests if s.get('mode') in ('edit', 'undo', 'alt', 'altedit')), key=lambda s: s.get('at') or 0):
-        apply = {'alt': apply_alt, 'altedit': apply_alt_edit}.get(s['mode'], apply_change)
+    for s in sorted((s for s in requests if s.get('mode') in ('edit', 'undo', 'alt', 'altedit', 'shiny')), key=lambda s: s.get('at') or 0):
+        apply = {'alt': apply_alt, 'altedit': apply_alt_edit, 'shiny': apply_shiny}.get(s['mode'], apply_change)
         after, message = apply(source, s, dry)
         print(message)
         if after != source:

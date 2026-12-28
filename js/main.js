@@ -40,6 +40,29 @@
   // where they were (the calendar's day, js/calendar.js)
   window.__cameBack = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
 
+  // Inside the LA Hub app on Android (android/), which opens its first page with ?app=android.
+  // Kept for the visit only: the app shares its saved settings with the phone's browser.
+  // js/identity-pill.js offers the widgets' settings there.
+  try {
+    const at = new URL(location.href);
+    if (at.searchParams.get('app') === 'android') {
+      sessionStorage.setItem('android-app', '1');
+      at.searchParams.delete('app');
+      history.replaceState(history.state, '', at);
+    }
+    window.inAndroidApp = sessionStorage.getItem('android-app') === '1';
+  } catch {
+    // no session storage: the site as in a browser
+  }
+  if (window.inAndroidApp)
+    window.addEventListener('message', (e) => {
+      const [port] = e.ports; // the app's, after each page loads
+      if (port)
+        import('/js/android-app.js')
+          .then((app) => app.connect(port))
+          .catch((err) => console.warn('Android app:', err));
+    });
+
   // --- AUTHENTICATION CONFIGURATION ---
   const AUTH_CONFIG = {
     clientId: '1524254079235391558',
@@ -856,6 +879,13 @@
         html = `<p class="search-result-none">${esc(results.dataset.unavailable)}</p>`;
       }
       if (ticket !== latest) return; // a newer search has started
+      // No "nothing found" under a tile or card that was found
+      const cards = [...document.querySelectorAll('.searchable-item')];
+      if (html.includes('search-result-none') && cards.some((c) => c.getClientRects().length)) {
+        results.hidden = true;
+        results.innerHTML = '';
+        return;
+      }
       results.innerHTML = html;
       results.hidden = false;
     };
@@ -866,7 +896,7 @@
       items.forEach((item) => {
         item.style.display = item.textContent.toLowerCase().includes(query) ? '' : 'none';
       });
-      // A box of cards (Pinned Pages, Directories, a guides category) with none left is
+      // A box of cards (Pinned Pages, the tiles, a guides category) with none left is
       // hidden rather than left empty under the results
       document.querySelectorAll('.content-pane').forEach((pane) => {
         const cards = [...pane.querySelectorAll('.searchable-item')];

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="app.las78.widgets"
+    android:versionCode="5"
+    android:versionName="0.5">
+
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
+  <!-- The calendar, and starting the half-hourly refresh again after a restart. Nothing else. -->
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+  <!-- To find a browser that can show the site inside the app -->
+  <queries>
+    <intent>
+      <action android:name="android.support.customtabs.action.CustomTabsService" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW" />
+      <category android:name="android.intent.category.BROWSABLE" />
+      <data android:scheme="https" />
+    </intent>
+  </queries>
+
+  <application
+      android:allowBackup="false"
+      android:icon="@drawable/app_icon"
+      android:label="@string/app_name"
+      android:supportsRtl="true"
+      android:theme="@style/App"
+      android:usesCleartextTraffic="false">
+
+    <activity
+        android:name=".SiteActivity"
+        android:alwaysRetainTaskState="true"
+        android:exported="true"
+        android:label="@string/app_name">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+    </activity>
+
+    <activity
+        android:name=".SettingsActivity"
+        android:exported="true"
+        android:label="@string/widgets"
+        android:launchMode="singleTask">
+      <!-- From the site: its account menu (settings) and its sign-in, /widgets.html (connect) -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="las78widgets" android:host="connect" />
+        <data android:scheme="las78widgets" android:host="settings" />
+      </intent-filter>
+    </activity>
+
+    <receiver
+        android:name=".TodayWidget"
+        android:exported="false"
+        android:label="@string/widget_today">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_today" />
+    </receiver>
+    <receiver
+        android:name=".DuelWidget"
+        android:exported="false"
+        android:label="@string/widget_duel">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_duel" />
+    </receiver>
+    <receiver
+        android:name=".KingdomWarWidget"
+        android:exported="false"
+        android:label="@string/widget_kw">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_kw" />
+    </receiver>
+
+    <!-- Draws the widgets again when something they show starts or ends, and when the phone's
+         clock, time zone or language changes -->
+    <receiver
+        android:name=".ClockReceiver"
+        android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.TIME_SET" />
+        <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+        <action android:name="android.intent.action.LOCALE_CHANGED" />
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+      </intent-filter>
+    </receiver>
+
+    <!-- The site's messages, handed over by the browser (its theme) -->
+    <service
+        android:name="androidx.browser.customtabs.PostMessageService"
+        android:exported="true" />
+    <service
+        android:name=".RefreshJob"
+        android:exported="false"
+        android:permission="android.permission.BIND_JOB_SERVICE" />
+  </application>
+</manifest>

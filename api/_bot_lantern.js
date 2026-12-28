@@ -31,7 +31,7 @@ import { sendForm, sendMessage } from './_discord_send.js';
 import { getWaitUntil } from './_after_response.js';
 import { inLocale, language, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
-import { RANGES, STATS, leaderboard } from './_lantern_stats.js';
+import { RANGES, STATS, lastWeek, leaderboard, periods } from './_lantern_stats.js';
 import { track } from './_lantern_engage.js';
 import {
   TITLE_IDS,
@@ -44,10 +44,26 @@ import {
   titleList,
   traderTitle,
 } from './_lantern_titles.js';
-import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
-import { LOOKS, LOOK_KINDS, chooseLook, lookList, wornPicture } from './_lantern_looks.js';
 import {
-  CARAVAN_CHIP,
+  FLAMES,
+  OWN_COLOURS,
+  chooseFlame,
+  chooseShape,
+  flameList,
+  setStarMatch,
+  shapeEmoji,
+  shapeList,
+  shapeOffer,
+} from './_lantern_flames.js';
+import {
+  LOOKS,
+  LOOK_KINDS,
+  chooseLook,
+  lookList,
+  lookOffers,
+  wornPicture,
+} from './_lantern_looks.js';
+import {
   KINDLING_COST,
   THIEF_DRAIN,
   chipIn,
@@ -59,11 +75,21 @@ import {
   search,
   settleEvents,
   shield,
+  skipCaravan,
+  wish,
+  torch,
+  chest,
+  chestLeft,
+  EVENT_KINDS,
+  EVENT_POOL,
+  EVENT_HOLD,
+  CHEST_DIALS,
   WINNERS,
 } from './_lantern_events.js';
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
-import { eventPicture } from './_lantern_eventpic.js';
+import { eventPicture, signalArt } from './_lantern_eventpic.js';
+import { storedFlame, storedShape } from './_lantern_store.js';
 import { announceBurn, announceMerge, plain } from './_lantern_announce.js';
 import {
   claimNotice,
@@ -82,6 +108,7 @@ import {
   LANTERN_SET,
   STICKERS,
   afarLast,
+  eraOfGroup,
   guestGroup,
   isAfar,
   isExtra,
@@ -113,6 +140,7 @@ import {
   MERGE_UP,
   ALT_COST,
   altSpares,
+  altNeeds,
   unlockAlt,
   showAlt,
   reroll,
@@ -128,6 +156,7 @@ import {
   saveAvatar,
   readPost,
   firstRecap,
+  forgetRecap,
   readShown,
   readForCheck,
   readTheme,
@@ -143,6 +172,7 @@ import {
   stewardToolsOn,
   wipe,
   dailyCopy,
+  dailyState,
 } from './_lantern.js';
 import {
   BELLOWS_STEP,
@@ -272,11 +302,11 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
       // During an event, with it drawn in (api/_lantern_eventpic.js): the gale's wind, the thief
       // (an event's picture only once it's been made: artReady)
       image: {
-        url: `${site}${
+        url:
           eventArt(ev) && madePics.has(eventPicture(theme, state, b.last?.flame, eventArt(ev)))
-            ? eventPicture(theme, state, b.last?.flame, eventArt(ev))
-            : `${postPicture(theme, state, b.last?.flame)}?v=${PICTURE_V}`
-        }`,
+            ? `${site}${eventPicture(theme, state, b.last?.flame, eventArt(ev))}`
+            : storedShape(theme, state, b.last?.shape) ||
+              fireUrl(site, postPicture(theme, state, b.last?.flame)),
       },
     },
     {
@@ -332,6 +362,11 @@ function buttons(b, now = Date.now()) {
 // until then the plain fire's, while the picture is asked for behind the answer and the
 // message redrawn with it.
 const madePics = new Set();
+/**
+ * The plain fire's address: a coloured one in the picture store, whose folder changes with the
+ * pictures; the site's with PICTURE_V, as Discord keeps a picture by its address.
+ */
+const fireUrl = (site, path) => storedFlame(path) || `${site}${path}?v=${PICTURE_V}`;
 const askedPics = new Map(); // path → when it was last asked for
 const ASK_AGAIN_MS = 60 * 1000;
 /** Before the game's message is built: its event picture known to be made, or asked for. */
@@ -369,7 +404,12 @@ function eventArt(ev) {
   if (!ev) return null;
   if (ev.kind === 'gale') return ev.on ? 'gale' : null;
   if (ev.kind === 'damp') return ev.on ? 'damp' : null;
+  if (ev.kind === 'star') return ev.on ? 'star' : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
+  // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
+  if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
+  if (ev.kind === 'chest') return ev.on ? 'chest' : ev.result === 'solved' ? 'chestopen' : null;
+  if (ev.kind !== 'thief') return null;
   if (ev.on) return 'peek';
   return ev.caught ? 'caught' : null;
 }
@@ -383,16 +423,37 @@ function eventLine(ev) {
 /** An event's text: running (what to do, until when) or how it ended. */
 function eventText(ev) {
   if (ev.kind === 'caravan') {
+    const names = ev.names.map(plain).join(', ');
+    if (ev.rescue) {
+      if (ev.on) {
+        return say('bot_lantern.rescue_on', {
+          oil: ev.oil,
+          level: ev.level,
+          have: ev.have,
+          need: ev.need,
+          skip: ev.skip,
+          skipNeed: ev.skipNeed,
+          when: ts(ev.until),
+        });
+      }
+      if (ev.result === 'solved') {
+        return say('bot_lantern.rescue_bought', { level: ev.level, names });
+      }
+      return say(ev.skipped ? 'bot_lantern.rescue_sent' : 'bot_lantern.rescue_left');
+    }
     if (ev.on) {
-      return say('bot_lantern.caravan_on', {
+      return say('bot_lantern.caravan_on2', {
         oil: ev.oil,
         have: ev.have,
         need: ev.need,
+        skip: ev.skip,
+        skipNeed: ev.skipNeed,
         when: ts(ev.until),
       });
     }
+    if (ev.skipped) return say('bot_lantern.caravan_sent');
     return ev.result === 'solved'
-      ? say('bot_lantern.caravan_bought', { oil: ev.oil, names: ev.names.map(plain).join(', ') })
+      ? say('bot_lantern.caravan_bought', { oil: ev.oil, names })
       : say(ev.names.length ? 'bot_lantern.caravan_left_xp' : 'bot_lantern.caravan_left_none');
   }
   if (ev.kind === 'damp') {
@@ -409,6 +470,62 @@ function eventText(ev) {
       ? say('bot_lantern.damp_dried', { names: ev.names.map(plain).join(', ') })
       : say('bot_lantern.damp_passed');
   }
+  if (ev.kind === 'star') {
+    if (ev.on) return say('bot_lantern.star_on', { have: ev.have, when: ts(ev.until) });
+    return ev.have
+      ? say('bot_lantern.star_faded', { have: ev.have })
+      : say('bot_lantern.star_missed');
+  }
+  if (ev.kind === 'chest') {
+    if (ev.on) {
+      // The last few tries (the message has room for so much); each: the setting, how many right
+      const tries = ev.tries.slice(-CHEST_SHOWN).map((x) =>
+        say('bot_lantern.chest_try_line', {
+          code: chestCode(x.guess),
+          right: x.right,
+          need: ev.dials,
+          name: plain(x.name),
+        }),
+      );
+      return [
+        say(ev.trial ? 'bot_lantern.chest_on_trial' : 'bot_lantern.chest_on', {
+          again: ev.again,
+          coins: ev.coins,
+          when: ts(ev.until),
+        }),
+        ...(ev.tries.length > CHEST_SHOWN
+          ? [say('bot_lantern.chest_earlier', { n: ev.tries.length - CHEST_SHOWN })]
+          : []),
+        ...(tries.length ? tries : [say('bot_lantern.chest_no_tries')]),
+      ].join('\n');
+    }
+    const code = chestCode(ev.code);
+    if (ev.result !== 'solved') return say('bot_lantern.chest_sealed', { code });
+    return say(ev.trial ? 'bot_lantern.chest_opened_trial' : 'bot_lantern.chest_opened', {
+      code,
+      coins: ev.coins,
+      name: plain(ev.tries.at(-1)?.name || ''),
+      names: ev.names.map(plain).join(', '),
+    });
+  }
+  if (ev.kind === 'torches') {
+    if (ev.on) {
+      return say(ev.trial ? 'bot_lantern.torches_on_trial' : 'bot_lantern.torches_on', {
+        // (on a line of its own: after the heading the five wrapped in two on a phone)
+        row: `\n${torchRow(ev.lit)}`,
+        moves: ev.moves,
+        oil: ev.oil,
+        again: ev.again,
+        when: ts(ev.until),
+      });
+    }
+    return ev.result === 'solved'
+      ? say(ev.trial ? 'bot_lantern.torches_lit_trial' : 'bot_lantern.torches_lit', {
+          oil: ev.oil,
+          names: ev.names.map(plain).join(', '),
+        })
+      : say('bot_lantern.torches_dark');
+  }
   if (ev.on && ev.kind === 'gale') {
     return say('bot_lantern.gale_on', { have: ev.have, need: ev.need, when: ts(ev.until) });
   }
@@ -422,6 +539,62 @@ function eventText(ev) {
     ? say('bot_lantern.thief_caught', { name: plain(ev.caught.name), n: ev.caught.stolen })
     : say('bot_lantern.thief_escaped');
 }
+
+/** The sealed chest's symbols, a dial's settings in order; a setting as text. */
+export const CHEST_SYMS = ['🌙', '⭐', '🔥', '🗝️'];
+const chestCode = (dials) => (dials || []).map((d) => CHEST_SYMS[d] || '❔').join(' ');
+const CHEST_SHOWN = 8;
+/**
+ * The chest's dials, shown privately to one player: a menu a dial and the button that tries
+ * the setting. What's picked so far rides in the custom ids ('-' for a dial not set yet), so
+ * nothing is kept between presses.
+ */
+function chestDials(state, note = '') {
+  const picks = [...String(state || '')].slice(0, CHEST_DIALS);
+  while (picks.length < CHEST_DIALS) picks.push('-');
+  const set = picks.every((x) => /^\d$/.test(x));
+  return {
+    content: [note, say('bot_lantern.chest_pick')].filter(Boolean).join('\n'),
+    embeds: [],
+    components: [
+      ...picks.map((cur, i) => ({
+        type: 1,
+        components: [
+          {
+            type: 3,
+            custom_id: `lantern:chestdial:${picks.join('')}:${i}`,
+            placeholder: say('bot_lantern.chest_dial', { n: i + 1 }),
+            options: CHEST_SYMS.map((sym, k) => ({
+              label: say('bot_lantern.chest_dial_opt', {
+                n: i + 1,
+                name: say(`bot_lantern.chest_sym_${k}`),
+              }),
+              value: String(k),
+              emoji: { name: sym },
+              default: cur === String(k),
+            })),
+          },
+        ],
+      })),
+      {
+        type: 1,
+        components: [
+          {
+            type: 2,
+            style: 1,
+            custom_id: `lantern:chest:${set ? picks.join('') : 'x'}`,
+            emoji: { name: '🔐' },
+            label: say('bot_lantern.chest_try_btn'),
+            disabled: !set,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+/** The signal lanterns as a line of text: 🏮 burning, ⚫ dark. */
+const torchRow = (lit) => lit.map((on) => (on ? '🏮' : '⚫')).join(' ');
 
 /**
  * The running event's buttons: 🛡️ Shield the flame, the thief's barrels (searched: off), 🪙
@@ -438,7 +611,15 @@ function eventRow(ev) {
           style: 1,
           custom_id: 'lantern:chip',
           emoji: { name: '🪙' },
-          label: say('bot_lantern.caravan_btn', { n: CARAVAN_CHIP, have: ev.have, need: ev.need }),
+          label: say('bot_lantern.caravan_btn', { n: ev.chip, have: ev.have, need: ev.need }),
+        },
+        // Sent away by enough players: no reward, the next event needn't wait
+        {
+          type: 2,
+          style: 2,
+          custom_id: 'lantern:skip',
+          emoji: { name: '👋' },
+          label: say('bot_lantern.rescue_skip_btn', { have: ev.skip, need: ev.skipNeed }),
         },
       ],
     };
@@ -462,6 +643,48 @@ function eventRow(ev) {
           label: say('bot_lantern.kindling_btn', { cost: KINDLING_COST }),
         },
       ],
+    };
+  }
+  if (ev.kind === 'star') {
+    return {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 1,
+          custom_id: 'lantern:wish',
+          emoji: { name: '🌠' },
+          label: say('bot_lantern.star_btn'),
+        },
+      ],
+    };
+  }
+  if (ev.kind === 'chest') {
+    // One button: the dials open privately (chestDials)
+    return {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 1,
+          custom_id: 'lantern:chestopen',
+          emoji: { name: '🔐' },
+          label: say('bot_lantern.chest_btn'),
+        },
+      ],
+    };
+  }
+  if (ev.kind === 'torches') {
+    // One button a torch, in their order: burning ones stand out (pressing one douses it)
+    return {
+      type: 1,
+      components: ev.lit.map((on, i) => ({
+        type: 2,
+        style: on ? 1 : 2,
+        custom_id: `lantern:torch:${i}`,
+        emoji: { name: on ? '🏮' : '⚫' },
+        label: String(i + 1),
+      })),
     };
   }
   if (ev.kind === 'gale') {
@@ -609,7 +832,7 @@ export async function refreshPost(site, env = process.env, now = Date.now()) {
 
 async function drawPost(site, env, now) {
   try {
-    const post = await readPost({ env });
+    let post = await readPost({ env });
     if (!post?.channel || !post?.message) return;
     if (await roundRunning({ env })) return; // the round has the message; it restores it
     const [{ beacon, hearth }, theme] = await Promise.all([
@@ -618,23 +841,30 @@ async function drawPost(site, env, now) {
     ]);
     await artReady(beacon, now, site, theme.id, env);
     // (attachments: [] drops a spark round's picture, if one was the last thing shown)
-    const res = await sendMessage(
-      post.channel,
-      { ...gameMessage(beacon, now, site, theme.id, hearth), attachments: [] },
-      { messageId: post.message },
-    );
-    let res2 = res;
-    if (res.status === 429) {
-      // Discord says to wait: once, for as long as it asks (2 seconds at most)
-      const wait = Number((await res.json().catch(() => ({})))?.retry_after) || 1;
-      await new Promise((r) => setTimeout(r, Math.min(2000, wait * 1000) + 50));
-      res2 = await sendMessage(
+    const edit = () =>
+      sendMessage(
         post.channel,
         { ...gameMessage(beacon, now, site, theme.id, hearth), attachments: [] },
         { messageId: post.message },
       );
+    let res = await edit();
+    if (res.status === 404) {
+      // Moved by another server within the last minute, and this one remembered the old place
+      // (2026-12-28: about 400 of these a week, each a press the message didn't show)
+      const moved = await readPost({ env, fresh: true });
+      if (moved?.channel && moved?.message && moved.message !== post.message) {
+        if (await roundRunning({ env })) return; // (it may have moved for a round)
+        post = moved;
+        res = await edit();
+      }
     }
-    if (!res2.ok) console.error('Lantern: the message could not be edited:', res2.status);
+    if (res.status === 429) {
+      // Discord says to wait: once, for as long as it asks (2 seconds at most)
+      const wait = Number((await res.json().catch(() => ({})))?.retry_after) || 1;
+      await new Promise((r) => setTimeout(r, Math.min(2000, wait * 1000) + 50));
+      res = await edit();
+    }
+    if (!res.ok) console.error('Lantern: the message could not be edited:', res.status);
     else await saveShown(shownAs(beacon, now, theme.id), { env });
     await postRecaps(post.channel, beacon, now, env);
   } catch (err) {
@@ -705,6 +935,85 @@ export async function roundOver(site, env = process.env) {
   }
 }
 
+/** Monday's recap is posted from this hour (UTC), by the first 5-minute check after it. */
+const WEEK_HOUR = 8;
+const WEEK_ICONS = { stickers: '🎴', shiny: '✨', stokes: '🔥', stolen: '🫳' };
+const commas = (n) => n.toLocaleString('en');
+let weekTold = ''; // the week this server last asked about, so the store isn't asked again
+
+/** "21–27 December", or "28 December – 3 January". */
+const weekDates = ({ from, to }) => {
+  const told = (day, options) =>
+    new Date(`${day}T00:00:00Z`).toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' });
+  const full = { day: 'numeric', month: 'long' };
+  return from.slice(0, 7) === to.slice(0, 7)
+    ? `${told(from, { day: 'numeric' })}–${told(to, full)}`
+    : `${told(from, full)} – ${told(to, full)}`;
+};
+
+/** Monday's recap card, in English as every shared post: last week's top places. */
+const weekCard = (week) =>
+  inLocale('en', () => ({
+    title: say('bot_lantern.week_title'),
+    color: GOLD,
+    description: [
+      `-# ${weekDates(week)}`,
+      ...STATS.filter((stat) => week.boards[stat].rows.length).flatMap((stat) => [
+        '',
+        `${WEEK_ICONS[stat]} **${say(`bot_lantern.stat_${stat}`)}**`,
+        ...week.boards[stat].rows.map(
+          (r) => `${MEDALS[r.place - 1]} ${plain(r.name)} · **${commas(r.n)}**`,
+        ),
+        week.boards[stat].more
+          ? `-# ${say('bot_lantern.week_more', { n: week.boards[stat].more })}`
+          : null,
+      ]),
+      '',
+      say('bot_lantern.week_total', {
+        stokes: `**${commas(week.totals.stokes)}**`,
+        stickers: `**${commas(week.totals.stickers)}**`,
+      }),
+      `-# ${say('bot_lantern.week_new')}`,
+    ]
+      .filter((line) => line != null)
+      .join('\n'),
+  }));
+
+/**
+ * Monday's recap (owner, 2026-12-27): last week's best on the leaderboards, as a lasting card in
+ * the game's channel, pinging nobody. Once a week, from Monday 08:00 UTC; nothing after a week
+ * nobody played. Refused by Discord, it's tried again at the next check. Errors are logged.
+ */
+async function postWeek(channel, now, env = process.env) {
+  const at = new Date(now);
+  if (at.getUTCDay() !== 1 || at.getUTCHours() < WEEK_HOUR) return;
+  const tag = `week:${periods(now).week}`;
+  const mine = lanternPrefix(env) + tag;
+  if (weekTold === mine) return;
+  try {
+    if (await firstRecap(tag, { env })) {
+      const week = await lastWeek(lanternPrefix(env), { now, env }).catch(async (err) => {
+        await forgetRecap(tag, { env });
+        throw err;
+      });
+      if (week) {
+        const r = await sendMessage(channel, {
+          embeds: [weekCard(week)],
+          allowed_mentions: { parse: [] },
+        });
+        if (!r.ok) {
+          console.error('Lantern: the week’s recap was not posted:', r.status);
+          await forgetRecap(tag, { env });
+          return;
+        }
+      }
+    }
+    weekTold = mine;
+  } catch (err) {
+    console.error('Lantern: the week’s recap was not posted:', err.message);
+  }
+}
+
 /**
  * What the message shows, to compare: its readiness, theme, whether a sticker waits and the
  * event, running or over ("busy:christmas:drop:caravan-over").
@@ -759,7 +1068,10 @@ export async function checkLanternPost({
     readShown({ env }),
     readTheme({ env, now: at }),
   ]);
-  if (!dryRun) await lowAlert(beacon, env, at);
+  if (!dryRun) {
+    await lowAlert(beacon, env, at);
+    await postWeek(post.channel, at, env);
+  }
   const now = shownAs(beacon, at, theme.id);
   const dropped = {
     ...(fell?.drop ? { dropped: fell.drop.sticker } : {}),
@@ -778,6 +1090,9 @@ export async function checkLanternPost({
     await reveal();
     return { shown, ...dropped };
   }
+  // (The one it replaced at a cold fire never ran out: its ending told first)
+  if (!dryRun && fell?.over)
+    await postRecaps(post.channel, { ...beacon, event: { ...fell.over, until: at } }, at, env);
   // A new event: the message moves down to be the newest, so it's noticed
   const bump = !dryRun && fell?.event ? bumpPost(site, env) : null;
   const edit = !dryRun && !fell?.event ? refreshPost(site, env) : null;
@@ -787,9 +1102,11 @@ export async function checkLanternPost({
 
 /** Phone alerts: the fire nearly out (api/_lantern_alerts.js); never fails the check. */
 const lowAlert = (beacon, env, now) =>
-  alertIfLow(lanternPrefix(env), coldAt(beacon, now), { env, now }).catch((err) =>
-    console.error('Lantern: the low-fire alert failed:', err.message),
-  );
+  alertIfLow(lanternPrefix(env), coldAt(beacon, now), {
+    oil: fuelAt(beacon, now),
+    env,
+    now,
+  }).catch((err) => console.error('Lantern: the low-fire alert failed:', err.message));
 
 /**
  * The 1-minute check (owner, 2026-12-20: "refreshing the game's stoke timer and state more
@@ -851,6 +1168,7 @@ const count = (uid, event, more = {}) =>
 const BUTTON_EVENTS = {
   album: 'album',
   book: 'album',
+  jump: 'album',
   profile: 'album',
   view: 'album',
   refresh: 'refresh',
@@ -863,14 +1181,15 @@ const BUTTON_EVENTS = {
   shoptitle: 'shop',
   goal: 'give',
   traderbuy: 'buy',
+  tradershape: 'shop',
   shopflame: 'shop',
   share: 'share',
   stats: 'stats',
 };
 
 // --- Buttons: lantern:stoke | lantern:claim | lantern:album | lantern:book:<spread> |
-// lantern:profile[:turn] | lantern:share:book:<spread> | lantern:share:profile |
-// lantern:view:<owner>:book:<spread> ---
+// lantern:jump:<spread> (its choice a section) | lantern:profile[:turn] | lantern:share:book:<spread> | lantern:share:profile |
+// lantern:view:<owner>:book|jump:<spread> ---
 
 export async function handleLanternButton(ctx) {
   const { res, interaction, custom_id } = ctx;
@@ -890,7 +1209,7 @@ export async function handleLanternButton(ctx) {
     if (action === 'reroll') return await showReroll(ctx, { uid });
     if (action === 'rerollpick') return await doReroll(ctx, { uid, name, site });
     if (action === 'spares') return await backToSpares(ctx, { uid });
-    if (action === 'burnpick') return await askBurn(ctx);
+    if (action === 'burnpick') return await askBurn(ctx, { uid });
     if (action === 'mergepick') return await askMerge(ctx, { uid });
     if (action === 'mergeok') {
       const [, , rarity, kind] = custom_id.split(':');
@@ -911,8 +1230,35 @@ export async function handleLanternButton(ctx) {
       return await doGoal(ctx, { uid, name, site, amount: custom_id.split(':')[2] });
     }
     if (action === 'traderbuy') return await doTraderBuy(ctx, { uid });
+    if (action === 'tradershape') return await doShape(ctx, { uid, id: custom_id.split(':')[2] });
     if (action === 'shopflame') return await doFlame(ctx, { uid });
     if (action === 'catch') return await doCatch(ctx, { uid, name, customId: custom_id });
+    if (action === 'chestopen') {
+      // The dials, privately: only while the chest waits and this player has a try
+      const { beacon } = await readBeacon();
+      const on = eventView(beacon, uid, Date.now());
+      if (!on?.on || on.kind !== 'chest')
+        return sendEphemeralMessage(res, say('bot_lantern.event_over'));
+      if (chestLeft(beacon.event, uid) < 1)
+        return sendEphemeralMessage(res, say('bot_lantern.chest_spent'));
+      return privately(res, chestDials(''));
+    }
+    if (action === 'chestdial') {
+      // A dial set: the same private message, with it marked
+      const [, , state, i] = custom_id.split(':');
+      const picks = [...String(state || '')];
+      const v = String(interaction.data?.values?.[0] ?? '');
+      if (
+        /^\d$/.test(v) &&
+        Number(v) < CHEST_SYMS.length &&
+        /^\d$/.test(String(i)) &&
+        Number(i) < CHEST_DIALS
+      )
+        picks[Number(i)] = v;
+      return res
+        .status(200)
+        .json({ type: InteractionResponseType.UPDATE_MESSAGE, data: chestDials(picks.join('')) });
+    }
     if (HELP[action]) {
       return await doHelp(ctx, action, { uid, name, site, spot: custom_id.split(':')[2] });
     }
@@ -932,6 +1278,11 @@ export async function handleLanternButton(ctx) {
       // ◀ ▶ in the album: the same private message, turned to another spread
       const spread = Number.parseInt(custom_id.split(':')[2], 10) || 0;
       return await showAlbum(ctx, { uid, name, site }, { spread, turn: true });
+    }
+    if (action === 'jump') {
+      // "Jump to" in the album: the same private message, turned to that section
+      const section = String(interaction.data?.values?.[0] || 'set');
+      return await showAlbum(ctx, { uid, name, site }, { section, turn: true });
     }
     if (action === 'profile') {
       // From the album: the same private message; elsewhere a new one
@@ -988,7 +1339,12 @@ async function redrawStale(site, pressedId, env = process.env) {
 }
 
 async function doStoke(ctx, { uid, name, site }) {
-  const out = await stoke({ uid, name, avatar: avatarUrl(ctx.interaction) });
+  const out = await stoke({
+    uid,
+    name,
+    avatar: avatarUrl(ctx.interaction),
+    steward: isSteward(uid),
+  });
   if (out.wait) {
     // The message they pressed still shows the fire ready (its 🔥 blue) though it's been
     // stoked: it's out of date (an edit Discord didn't take, or one still on its way), so it's
@@ -1042,13 +1398,40 @@ async function doStoke(ctx, { uid, name, site }) {
 }
 
 /**
- * Help with the running event (🛡️ shield, 🛢️ search, 🪵 dry, 🔥 kindling, 🪙 chip in): a private
+ * Help with the running event (🛡️ shield, 🛢️ search, 🪵 dry, 🔥 kindling, 🪙 chip in, 👋 send the
+ * caravan away): a private
  * answer (api/_lantern_notice.js), and the message redrawn when it counted.
  */
-const HELP = { shield, search, dry, kindling, chip: chipIn };
-const HELPED = ['shielded', 'calmed', 'caught', 'miss', 'chipped', 'bought', 'dried'];
+const HELP = {
+  shield,
+  search,
+  dry,
+  kindling,
+  chip: chipIn,
+  skip: skipCaravan,
+  torch,
+  chest,
+  wish,
+};
+const HELPED = [
+  'shielded',
+  'calmed',
+  'caught',
+  'miss',
+  'chipped',
+  'bought',
+  'dried',
+  'pressed',
+  'lit',
+  'wrong',
+  'opened',
+  'wished',
+];
+// (sending a caravan away redraws the message, but is no help: not counted, nothing won)
+const SKIPPED = ['skipped', 'sent'];
 async function doHelp(ctx, kind, { uid, name, site, spot }) {
   const out = await HELP[kind]({ uid, name, spot, avatar: avatarUrl(ctx.interaction) });
+  if (SKIPPED.includes(out?.result)) await afterAnswer(() => refreshPost(site));
   if (HELPED.includes(out?.result)) {
     await count(uid, 'event');
     // Where to tell them privately if the event gives them a sticker once someone else solves it
@@ -1060,6 +1443,21 @@ async function doHelp(ctx, kind, { uid, name, site, spot }) {
     });
   }
   const text = eventNotice(kind, out, { spot }).join('\n');
+  // The chest's try comes from the private dials: that message becomes the answer (a setting
+  // tried already keeps the dials, to pick another)
+  if (kind === 'chest') {
+    const data =
+      out?.result === 'tried'
+        ? chestDials(spot, text)
+        : out?.gift?.mine
+          ? {
+              content: '',
+              components: [],
+              embeds: [stickerCard({ site, sticker: out.gift.sticker, text })],
+            }
+          : { content: text, components: [], embeds: [] };
+    return ctx.res.status(200).json({ type: InteractionResponseType.UPDATE_MESSAGE, data });
+  }
   // Their own sticker: the card, as a claim's
   if (out?.gift?.mine) {
     return privately(ctx.res, { embeds: [stickerCard({ site, sticker: out.gift.sticker, text })] });
@@ -1167,6 +1565,13 @@ function rerollChoice(p, stickers) {
   const label = ({ d, shiny }) =>
     (shiny ? `🌟 ${d.sticker.name} ×${d.shiny}` : `${d.sticker.name} ×${d.plain}`).slice(0, 100);
   const value = ({ d, shiny }) => (shiny ? `${d.sticker.id}:s` : d.sticker.id);
+  // A copy kept for alt art not yet unlocked: said on its line (a merge never takes those)
+  const needed = ({ d, shiny }) => d.alt[shiny ? 'shiny' : 'plain'];
+  const altMark = (c, text) =>
+    (needed(c)
+      ? say(`bot_lantern.alt_kept_opt${needed(c) === 'shiny' ? '_shiny' : ''}`, { text })
+      : text
+    ).slice(0, 100);
   const costs = Object.entries(REROLL_COST)
     .map(([r, c]) => `${rarityName(r)} ${c}`)
     .join(' · ');
@@ -1198,6 +1603,7 @@ function rerollChoice(p, stickers) {
   if (alts.length) {
     text.push(say('bot_lantern.alt_pick', { copies: ALT_COST.copies, coins: ALT_COST.coins }));
   }
+  if (kinds(all).some(needed)) text.push(say('bot_lantern.alt_kept', { copies: ALT_COST.copies }));
   const menu = (id, placeholder, options) => ({
     type: 1,
     components: [{ type: 3, custom_id: id, placeholder, options: options.slice(0, 25) }],
@@ -1214,10 +1620,13 @@ function rerollChoice(p, stickers) {
                 // The copies of that kind held (×2 meant two in all, a Shiny included)
                 label: label(c),
                 value: value(c),
-                description: say(
-                  c.shiny ? 'bot_lantern.reroll_opt_shiny' : 'bot_lantern.reroll_opt',
-                  { rarity: rarityName(c.d.sticker.rarity), cost: c.d.cost },
-                ).slice(0, 100),
+                description: altMark(
+                  c,
+                  say(c.shiny ? 'bot_lantern.reroll_opt_shiny' : 'bot_lantern.reroll_opt', {
+                    rarity: rarityName(c.d.sticker.rarity),
+                    cost: c.d.cost,
+                  }),
+                ),
               })),
             ),
           ]
@@ -1230,10 +1639,13 @@ function rerollChoice(p, stickers) {
               kinds(all).map((c) => ({
                 label: label(c),
                 value: value(c),
-                description: say(c.shiny ? 'bot_lantern.burn_opt_shiny' : 'bot_lantern.burn_opt', {
-                  rarity: rarityName(c.d.sticker.rarity),
-                  coins: c.shiny ? c.d.burn.shiny : c.d.burn.plain,
-                }).slice(0, 100),
+                description: altMark(
+                  c,
+                  say(c.shiny ? 'bot_lantern.burn_opt_shiny' : 'bot_lantern.burn_opt', {
+                    rarity: rarityName(c.d.sticker.rarity),
+                    coins: c.shiny ? c.d.burn.shiny : c.d.burn.plain,
+                  }),
+                ),
                 emoji: { name: '🔥' },
               })),
             ),
@@ -1399,18 +1811,25 @@ async function backToSpares(ctx, { uid }) {
 }
 
 /** A copy chosen to burn: asked once more, in place (it can't be undone). */
-async function askBurn(ctx) {
+async function askBurn(ctx, { uid }) {
   const [id, kind] = String(ctx.interaction?.data?.values?.[0] || '').split(':');
   const stickers = await currentStickers();
   const sticker = stickers.find((s) => s.id === id);
   if (!sticker) return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
   const shiny = kind === 's';
+  // A copy kept for its alt art (owner, 2026-12-27): said before it's burned
+  const got = sticker.alt ? (await readPlayer(uid)).stickers[id] : null;
+  const needs = altNeeds(sticker, got, shiny);
+  const kept = needs
+    ? `\n${say(`bot_lantern.alt_kept_burn${needs === 'shiny' ? '_shiny' : ''}`, { copies: ALT_COST.copies })}`
+    : '';
   return updateWith(ctx, {
-    content: say('bot_lantern.burn_confirm', {
-      name: `${shiny ? '🌟 ' : ''}${sticker.name}`,
-      rarity: rarityName(sticker.rarity) + (shiny ? say('bot_lantern.shiny_word') : ''),
-      coins: burnValue(sticker.rarity, shiny),
-    }),
+    content:
+      say('bot_lantern.burn_confirm', {
+        name: `${shiny ? '🌟 ' : ''}${sticker.name}`,
+        rarity: rarityName(sticker.rarity) + (shiny ? say('bot_lantern.shiny_word') : ''),
+        coins: burnValue(sticker.rarity, shiny),
+      }) + kept,
     embeds: [],
     components: [
       {
@@ -1610,7 +2029,7 @@ const multText = (mult) => String(mult);
 
 /** "⚡ XP ×1.5 from your booster, until …" */
 const boostLine = (boost) =>
-  say('bot_lantern.boost_applied', { mult: multText(boost.mult), when: ts(boost.until) });
+  say('bot_lantern.boost_applied', { mult: multText(boost.mult), when: ts(boost.until, 'f') });
 
 const shopButton = () => ({
   type: 2,
@@ -1667,7 +2086,7 @@ async function shopView(uid, { note = '' } = {}) {
       '',
       say('bot_lantern.shop_boost_on', {
         mult: multText(shop.boost.mult),
-        when: ts(shop.boost.until),
+        when: ts(shop.boost.until, 'f'),
       }),
     );
   }
@@ -1721,21 +2140,22 @@ async function shopView(uid, { note = '' } = {}) {
   if (titles.menu) components.push(titles.menu);
   const trader = traderPart(player, shop);
   components.push(trader.row);
-  const flames = flamesPart(player, shop.coins);
+  const flames = flamesPart(player, shop.coins, isSteward(uid));
   const looks = looksPart(player, shop.coins);
   const achShiny = achShinyPart(player, shop.coins);
   // One menu for the Shiny achievements, flames, frames and covers (a message holds five rows,
   // all in use)
-  const style = [...achShiny.options, ...flames.options, ...looks.options].slice(0, 25);
-  if (style.length) {
+  // (a menu holds 25: what's left over goes in a second one when a row is free)
+  const style = [...trader.options, ...achShiny.options, ...looks.options, ...flames.options];
+  for (let i = 0; i * 25 < style.length && components.length < 5; i++) {
     components.push({
       type: 1,
       components: [
         {
           type: 3,
-          custom_id: 'lantern:shopflame',
+          custom_id: i ? `lantern:shopflame:${i}` : 'lantern:shopflame',
           placeholder: say('bot_lantern.shop_style_placeholder'),
-          options: style,
+          options: style.slice(i * 25, i * 25 + 25),
         },
       ],
     });
@@ -1756,7 +2176,12 @@ async function shopView(uid, { note = '' } = {}) {
         description: marketLines.join('\n'),
       },
       { title: say('bot_lantern.shop_title_titles'), color: GOLD, description: titles.text },
-      { title: say('bot_lantern.shop_title_trader'), color: GOLD, description: trader.text },
+      {
+        title: say('bot_lantern.shop_title_trader'),
+        color: GOLD,
+        description: trader.text,
+        ...(trader.picture ? { thumbnail: { url: trader.picture } } : {}),
+      },
       { title: say('bot_lantern.shop_title_flames'), color: GOLD, description: flames.text },
       {
         title: say('bot_lantern.shop_title_looks'),
@@ -1845,15 +2270,34 @@ function titlesPart(player, coins) {
   return { text: lines.join('\n'), menu };
 }
 
-/** The Wandering Trader: the title of the week and the alliance's weekly goal, with a row of buttons. */
+/** The Wandering Trader: the fire shape and title of the week and the alliance's weekly goal, with a row of buttons. */
 function traderPart(player, shop) {
   const week = traderTitle();
   const owned = (player.titles || []).includes(week);
   const goal = shop.goal;
   const pct = Math.round(FAVOUR * 100);
+  const shape = shapeOffer(player);
+  // The shape's own frame and book: bought from the menu (this row of buttons is full)
+  const offers = lookOffers(player);
   const lines = [
     say('bot_lantern.trader_help', { when: ts(goal.ends, 'f') }),
     '',
+    ...(shape
+      ? [
+          say(shape.owned ? 'bot_lantern.trader_shape_owned' : 'bot_lantern.trader_shape', {
+            emoji: shapeEmoji(shape.id),
+            name: shapeName(shape.id),
+            cost: shape.cost,
+          }),
+        ]
+      : []),
+    ...offers.map((x) =>
+      say(`bot_lantern.trader_${x.kind}${x.owned ? '_owned' : ''}`, {
+        emoji: lookEmoji(x.kind, x.id),
+        name: lookName(x.kind, x.id),
+        cost: x.cost,
+      }),
+    ),
     say(owned ? 'bot_lantern.trader_title_owned' : 'bot_lantern.trader_title', {
       name: titleName(week),
       cost: TRADER_COST,
@@ -1891,17 +2335,48 @@ function traderPart(player, shop) {
         emoji: { name: '🏷️' },
         disabled: owned || shop.coins < TRADER_COST,
       },
+      // (the shape's id is in the button: one pressed after Monday buys nothing else)
+      ...(shape
+        ? [
+            {
+              type: 2,
+              style: shape.owned ? 2 : 1,
+              custom_id: `lantern:tradershape:${shape.id}`,
+              label: (shape.owned
+                ? say('bot_lantern.trader_owned_btn', { name: shapeName(shape.id) })
+                : say('bot_lantern.trader_buy', { name: shapeName(shape.id), cost: shape.cost })
+              ).slice(0, 80),
+              emoji: { name: shapeEmoji(shape.id) },
+              disabled: shape.owned || shop.coins < shape.cost,
+            },
+          ]
+        : []),
     ],
   };
-  return { text: lines.join('\n'), row };
+  const picture = shape
+    ? storedShape('classic', 'roaring', `${shape.id}/${shape.own || 'gold'}`)
+    : '';
+  const options = offers
+    .filter((x) => !x.owned && x.cost <= shop.coins)
+    .map((x) => lookOption(x.kind, x));
+  return { text: lines.join('\n'), row, picture, options };
 }
 
 const flameName = (id) => say(`bot_lantern.flame_${id || 'gold'}`);
-const flameEmoji = (id) => FLAMES.find((f) => f.id === id)?.emoji || '🧡';
+const flameEmoji = (id) =>
+  FLAMES.find((f) => f.id === id)?.emoji || (OWN_COLOURS.includes(id) ? '🟣' : '🧡');
+const shapeName = (id) => say(`bot_lantern.shape_${id || 'plain'}`);
 
 /** The shop's flame colours: each with its price, and a menu to stoke in one or buy it. */
-function flamesPart(player, coins) {
-  const { list, worn, dark } = flameList(player);
+function flamesPart(player, coins, steward = false) {
+  const { list, worn: colour, dark, star } = flameList(player, { steward });
+  // The fire shape worn, and the colour it burns in: one of its own, or theirs
+  const shapes = shapeList(player);
+  const own = shapes.list.find((s) => s.id === shapes.worn)?.own || '';
+  const worn = own && shapes.own ? own : colour;
+  // (Starfire can take the colour worn only where that colour's pictures are made; over a
+  // shape it always does)
+  const canMatch = !shapes.worn && !!star?.on && star.matched.includes(worn || 'gold');
   const lines = [
     say('bot_lantern.shop_flames_help'),
     '',
@@ -1909,30 +2384,79 @@ function flamesPart(player, coins) {
       emoji: flameEmoji(worn),
       name: flameName(worn),
     }),
+    ...(star?.on
+      ? [
+          say(
+            shapes.worn || (canMatch && star.match)
+              ? 'bot_lantern.shop_flames_worn_star_match'
+              : 'bot_lantern.shop_flames_worn_star',
+          ),
+        ]
+      : []),
+    ...(shapes.worn
+      ? [
+          say('bot_lantern.shop_flames_worn_shape', {
+            emoji: shapeEmoji(shapes.worn),
+            name: shapeName(shapes.worn),
+          }),
+        ]
+      : []),
     '',
     ...list.map((f) =>
-      f.id
-        ? say('bot_lantern.shop_flame_line', {
+      f.unlock
+        ? say('bot_lantern.shop_flame_unlock_line', {
             mark: f.owned ? '✅' : '▫️',
             emoji: flameEmoji(f.id),
             name: flameName(f.id),
-            cost: f.cost,
+            need: f.unlock,
+            have: Math.min(f.have, f.unlock),
           })
-        : say('bot_lantern.shop_flame_gold_line'),
+        : f.id
+          ? say('bot_lantern.shop_flame_line', {
+              mark: f.owned ? '✅' : '▫️',
+              emoji: flameEmoji(f.id),
+              name: flameName(f.id),
+              cost: f.cost,
+            })
+          : say('bot_lantern.shop_flame_gold_line'),
     ),
     // Black isn't a colour: it burns over the one worn, switched on and off
     say('bot_lantern.shop_flame_dark_line', { mark: dark.owned ? '✅' : '▫️', cost: dark.cost }),
+    // Starfire neither: a night sky over the colour worn (left out while held back from them)
+    ...(star
+      ? [
+          say(
+            star.steward
+              ? 'bot_lantern.shop_flame_star_line_steward'
+              : 'bot_lantern.shop_flame_star_line',
+            { mark: star.owned ? '✅' : '▫️', cost: star.cost },
+          ),
+        ]
+      : []),
   ];
-  const options = list
-    .filter((f) => f.id !== worn && (f.owned || f.cost <= coins))
-    .map((f) => ({
+  // The shapes they own (the brazier's own fire among them, to go back)
+  const options = shapes.list
+    .filter((s) => s.id !== shapes.worn)
+    .map((s) => ({
+      label: say(s.id ? 'bot_lantern.shop_shape_wear_opt' : 'bot_lantern.shop_shape_plain_opt', {
+        name: shapeName(s.id),
+      }).slice(0, 100),
+      value: `shape:${s.id}`,
+      emoji: { name: shapeEmoji(s.id) },
+    }));
+  // The colours, the worn shape's own first; one that is unlocked, not bought, once it is theirs
+  const colours = [...(own ? [{ id: own, owned: true }] : []), ...list].filter(
+    (f) => f.id !== worn && (f.owned || (!f.unlock && f.cost <= coins)),
+  );
+  for (const f of colours)
+    options.push({
       label: say(f.owned ? 'bot_lantern.shop_flame_wear_opt' : 'bot_lantern.shop_flame_buy_opt', {
         name: flameName(f.id),
       }).slice(0, 100),
       ...(f.owned ? {} : { description: `${f.cost} 🪙` }),
       value: f.id || 'gold',
       emoji: { name: flameEmoji(f.id) },
-    }));
+    });
   if (dark.owned || dark.cost <= coins)
     options.push({
       label: say(
@@ -1946,12 +2470,44 @@ function flamesPart(player, coins) {
       value: 'black',
       emoji: { name: flameEmoji('black') },
     });
+  if (star && (star.owned || star.cost <= coins))
+    options.push({
+      label: say(
+        star.on
+          ? 'bot_lantern.shop_star_off_opt'
+          : star.owned
+            ? 'bot_lantern.shop_star_on_opt'
+            : 'bot_lantern.shop_star_buy_opt',
+      ).slice(0, 100),
+      ...(star.owned ? {} : { description: `${star.cost} 🪙` }),
+      value: 'starfire',
+      emoji: { name: flameEmoji('starfire') },
+    });
+  // "Match my flame colour": Starfire takes the colour worn, or keeps its own sky
+  if (canMatch)
+    options.push({
+      label: say(
+        star.match ? 'bot_lantern.shop_star_match_off_opt' : 'bot_lantern.shop_star_match_on_opt',
+      ).slice(0, 100),
+      value: star.match ? 'starmatch:off' : 'starmatch:on',
+      emoji: { name: flameEmoji('starfire') },
+    });
   return { text: lines.join('\n'), options };
 }
 
 const lookName = (kind, id) => say(`bot_lantern.look_${kind}_${id || 'none'}`);
 const lookEmoji = (kind, id) =>
   LOOKS[kind].find((x) => x.id === id)?.emoji || (kind === 'frame' ? '⚪' : '📕');
+
+/** A frame or cover in the shop's menu: to show, or to buy and show. */
+const lookOption = (kind, x) => ({
+  label: say(x.owned ? 'bot_lantern.shop_look_wear_opt' : 'bot_lantern.shop_look_buy_opt', {
+    name: lookName(kind, x.id),
+  }).slice(0, 100),
+  ...(x.owned ? {} : { description: `${x.cost} 🪙` }),
+  value: `${kind}:${x.id}`,
+  emoji: { name: lookEmoji(kind, x.id) },
+});
 
 /** The shop's frames and covers: each with its price, and options to show one or buy it. */
 function looksPart(player, coins) {
@@ -1972,14 +2528,7 @@ function looksPart(player, coins) {
       );
     }
     for (const x of list.filter((l) => l.id !== w && (l.owned || l.cost <= coins))) {
-      options.push({
-        label: say(x.owned ? 'bot_lantern.shop_look_wear_opt' : 'bot_lantern.shop_look_buy_opt', {
-          name: lookName(kind, x.id),
-        }).slice(0, 100),
-        ...(x.owned ? {} : { description: `${x.cost} 🪙` }),
-        value: `${kind}:${x.id}`,
-        emoji: { name: lookEmoji(kind, x.id) },
-      });
+      options.push(lookOption(kind, x));
     }
   }
   lines.splice(
@@ -2055,6 +2604,7 @@ async function doLook(ctx, { uid, kind, id }) {
       say('bot_lantern.shop_title_poor', { name: named.name, cost: out.cost, coins: out.coins }),
     );
   }
+  if (out.result === 'away') return updateShop(ctx, uid, say('bot_lantern.shop_shape_away', named));
   if (out.result !== 'ok') return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
   if (out.bought) await count(uid, 'buy');
   return updateShop(
@@ -2066,20 +2616,66 @@ async function doLook(ctx, { uid, kind, id }) {
   );
 }
 
+/** A fire shape chosen ('' : the brazier's own fire), bought first if it's the trader's this week. */
+async function doShape(ctx, { uid, id }) {
+  const out = await chooseShape({ uid, id, player: await readPlayer(uid) });
+  const named = { emoji: shapeEmoji(id), name: shapeName(id) };
+  if (out.result === 'poor') {
+    return updateShop(
+      ctx,
+      uid,
+      say('bot_lantern.shop_title_poor', { name: named.name, cost: out.cost, coins: out.coins }),
+    );
+  }
+  if (out.result === 'away') return updateShop(ctx, uid, say('bot_lantern.shop_shape_away', named));
+  if (out.result !== 'ok') return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  if (out.bought) await count(uid, 'buy');
+  return updateShop(
+    ctx,
+    uid,
+    out.bought
+      ? say('bot_lantern.shop_shape_bought_now', { ...named, coins: out.coins })
+      : say(id ? 'bot_lantern.shop_shape_now' : 'bot_lantern.shop_shape_plain_now', named),
+  );
+}
+
 /** A flame chosen: stoked in from now on, bought first if it's new to them. */
 async function doFlame(ctx, { uid }) {
   const value = String(ctx.interaction?.data?.values?.[0] || '');
   // The same menu holds the frames and covers (`frame:<id>`, `cover:<id>`; '' the plain one)
   const [kind, look] = value.split(':');
+  if (kind === 'shape' && look !== undefined) return doShape(ctx, { uid, id: look });
   if (kind === 'ach' && look) return doAchShiny(ctx, { uid, id: look });
+  if (kind === 'starmatch' && look) {
+    const on = look === 'on';
+    const done = await setStarMatch({ uid, on, player: await readPlayer(uid) });
+    if (done.result !== 'ok') return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+    return updateShop(
+      ctx,
+      uid,
+      say(on ? 'bot_lantern.shop_star_match_on' : 'bot_lantern.shop_star_match_off'),
+    );
+  }
   if (look !== undefined && LOOK_KINDS.includes(kind)) return doLook(ctx, { uid, kind, id: look });
   const id = value === 'gold' ? '' : value;
-  const out = await chooseFlame({ uid, id, player: await readPlayer(uid) });
+  const out = await chooseFlame({
+    uid,
+    id,
+    player: await readPlayer(uid),
+    steward: isSteward(uid),
+  });
   if (out.result === 'poor') {
     return updateShop(
       ctx,
       uid,
       say('bot_lantern.shop_title_poor', { name: flameName(id), cost: out.cost, coins: out.coins }),
+    );
+  }
+  if (out.result === 'locked') {
+    return updateShop(
+      ctx,
+      uid,
+      say('bot_lantern.shop_flame_locked', { name: flameName(id), need: out.need, have: out.have }),
     );
   }
   if (out.result !== 'ok') return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
@@ -2093,6 +2689,15 @@ async function doFlame(ctx, { uid }) {
       out.bought
         ? say('bot_lantern.shop_dark_bought', { coins: out.coins })
         : say(out.dark ? 'bot_lantern.shop_dark_on' : 'bot_lantern.shop_dark_off'),
+    );
+  // Starfire, likewise
+  if (out.star !== undefined)
+    return updateShop(
+      ctx,
+      uid,
+      out.bought
+        ? say('bot_lantern.shop_star_bought', { coins: out.coins })
+        : say(out.star ? 'bot_lantern.shop_star_on' : 'bot_lantern.shop_star_off'),
     );
   return updateShop(
     ctx,
@@ -2136,7 +2741,10 @@ async function doBuy(ctx, { uid }) {
     return updateShop(
       ctx,
       uid,
-      say('bot_lantern.shop_active', { mult: multText(out.boost.mult), when: ts(out.boost.until) }),
+      say('bot_lantern.shop_active', {
+        mult: multText(out.boost.mult),
+        when: ts(out.boost.until, 'f'),
+      }),
     );
   }
   const b = BOOSTERS.find((x) => x.id === id);
@@ -2154,7 +2762,7 @@ async function doBuy(ctx, { uid }) {
       emoji: b.emoji,
       name: boosterName(id),
       mult: multText(b.mult),
-      when: ts(out.until),
+      when: ts(out.until, 'f'),
       coins: out.coins,
     }),
   );
@@ -2230,6 +2838,12 @@ async function doTraderBuy(ctx, { uid }) {
   );
 }
 
+/** The player's own line about today's sticker (never on a shared album or card). */
+function dailyWord(p, now = Date.now()) {
+  const { state, at } = dailyState(p, now);
+  return say(`bot_lantern.daily_${state}`, { when: ts(at) });
+}
+
 /** The album's heading: level, XP, stickers held and Shiny. */
 function albumEmbed(p, name, have, shiny, { open = false } = {}) {
   return {
@@ -2249,7 +2863,7 @@ function albumEmbed(p, name, have, shiny, { open = false } = {}) {
         shiny,
       }),
       // (a player's coins stay theirs: not on a shared album)
-      ...(open ? [] : [say('bot_lantern.album_coins', { coins: p.coins })]),
+      ...(open ? [] : [say('bot_lantern.album_coins', { coins: p.coins }), dailyWord(p)]),
       ...(have ? [] : ['', say('bot_lantern.album_empty')]),
     ].join('\n'),
   };
@@ -2260,14 +2874,50 @@ function albumEmbed(p, name, have, shiny, { open = false } = {}) {
  * for Odds & ends.
  */
 
+// The album's sections in Discord (api/_lantern_book.js albumSpreads): each one's mark in the
+// "Jump to" menu, and its heading in the book ('set' the set's own; a guest alliance by its tag)
+const SECTION_ICONS = {
+  set: '📖',
+  achieve: '🏆',
+  heroes: '🦸',
+  fire: '🔥',
+  extras: '🎲',
+  afar: '🌍',
+};
+const sectionIcon = (tag) => SECTION_ICONS[tag] || (eraOfGroup(tag) ? '⏳' : '🤝');
+const SECTION_KEYS = {
+  achieve: 'book_achievements',
+  heroes: 'book_heroes',
+  fire: 'book_fire',
+  extras: 'book_extras',
+  afar: 'book_afar',
+};
+const sectionName = (tag) => {
+  if (tag === 'set') return `[${LANTERN_SET.alliance}] ${LANTERN_SET.name}`;
+  if (SECTION_KEYS[tag]) return say(`bot_lantern.${SECTION_KEYS[tag]}`);
+  if (eraOfGroup(tag)) return say('bot_lantern.book_era', { n: eraOfGroup(tag) });
+  return say('bot_lantern.book_guests', { tag });
+};
+const sectionOf = (s) => (isGuest(s) ? guestGroup(s) : 'set');
+
+/** How much of each section a player has: tag → "17/88" ('' for the achievements). */
+function sectionCounts(p, stickers) {
+  const all = {};
+  for (const s of stickers) {
+    const c = (all[sectionOf(s)] ||= { have: 0, of: 0 });
+    c.of += 1;
+    if (p.stickers[s.id]) c.have += 1;
+  }
+  return (tag) => (all[tag] ? `${all[tag].have}/${all[tag].of}` : '');
+}
+
 /**
- * The album as text, rarest first: the stickers held (×2, ✦ Shiny) and ??? for the rest; a
- * guest alliance's stickers after, under their own heading.
+ * The album as text, rarest first: only the stickers held (×2, ✦ Shiny), as in the book
+ * (`stickers`: those, `counts`: sectionCounts); each other section after, under its heading.
  */
-function albumText(p, stickers, embed) {
+function albumText(p, stickers, counts, embed) {
   const label = (s) => {
     const got = p.stickers[s.id];
-    if (!got) return say('bot_lantern.album_missing');
     return `**${s.name}**${s.rank === 'R5' ? ' 👑' : ''}${got.shiny ? ' ✦' : ''}${got.n > 1 ? ` ×${got.n}` : ''}`;
   };
   const byRarity = (list) =>
@@ -2278,16 +2928,19 @@ function albumText(p, stickers, embed) {
   const rows = byRarity(stickers.filter((s) => !isGuest(s)));
   const tags = [...new Set(stickers.filter(isGuest).map(guestGroup))].sort(afarLast);
   for (const tag of tags) {
-    rows.push(
-      '',
+    const heading =
       tag === 'heroes'
         ? say('bot_lantern.album_heroes')
-        : tag === 'extras'
-          ? say('bot_lantern.album_extras')
-          : tag === 'afar'
-            ? say('bot_lantern.album_afar')
-            : say('bot_lantern.album_guests', { tag }),
-    );
+        : eraOfGroup(tag)
+          ? say('bot_lantern.album_era', { n: eraOfGroup(tag) })
+          : tag === 'fire'
+            ? say('bot_lantern.album_fire')
+            : tag === 'extras'
+              ? say('bot_lantern.album_extras')
+              : tag === 'afar'
+                ? say('bot_lantern.album_afar')
+                : say('bot_lantern.album_guests', { tag });
+    rows.push('', `${heading} · ${counts(tag)}`);
     rows.push(...byRarity(stickers.filter((s) => isGuest(s) && guestGroup(s) === tag)));
   }
   // The achievements: the earned ones by name, the rest by what they need
@@ -2318,14 +2971,44 @@ const shareButton = (target) => ({
 });
 
 /**
- * ◀ ▶ under the book: the spread before and after (greyed at the ends); then Profile, and on
- * a row of its own (a row holds five), Share for the spread shown.
+ * "Jump to" under the book, then ◀ ▶: the spread before and after (greyed at the ends); then
+ * Profile, and on a row of its own (a row holds five), Share for the spread shown.
  */
 function bookButtons(spread, total, opts = {}) {
-  if (opts.owner) return bookRow(spread, total, opts);
+  if (opts.owner) return [...jumpRow(spread, opts), ...bookRow(spread, total, opts)];
   return [
+    ...jumpRow(spread, opts),
     ...bookRow(spread, total, opts),
     { type: 1, components: [shareButton(`book:${spread}`)] },
+  ];
+}
+
+/**
+ * The "Jump to" menu: the sections the album has, each with how much of it is found. Its id
+ * carries the spread, so that Discord shows a fresh menu on each page rather than the last
+ * choice made (it is not read back).
+ */
+function jumpRow(spread, { sections = [], owner = null } = {}) {
+  if (sections.length < 2) return [];
+  return [
+    {
+      type: 1,
+      components: [
+        {
+          type: 3,
+          custom_id: `lantern:${owner ? `view:${owner}:` : ''}jump:${spread}`,
+          placeholder: say('bot_lantern.book_jump'),
+          // (a menu holds 25; the achievements, last, are always in it)
+          options: [...sections.slice(0, -1).slice(0, 24), sections.at(-1)].map(
+            ({ tag, count: found }) => ({
+              label: [sectionName(tag), found].filter(Boolean).join(' · ').slice(0, 100),
+              value: tag,
+              emoji: { name: sectionIcon(tag) },
+            }),
+          ),
+        },
+      ],
+    },
   ];
 }
 
@@ -2520,8 +3203,8 @@ async function shareAnswer(ctx, { waitUntil, text, draw, what }) {
 
 /**
  * The album (step R2): the field journal as a picture of an open book, two pages and eight
- * stickers to a spread, rarest first, with the missing ones as silhouettes, ◀ ▶ to turn and
- * Profile to see the player's card. As text where it can't be drawn.
+ * stickers to a spread, rarest first, only the ones the player has, ◀ ▶ to turn, "Jump to" for
+ * a section and Profile to see the player's card. As text where it can't be drawn.
  */
 /**
  * Is this album or card one everyone sees? Shared or posted openly: yes. A look at someone's
@@ -2536,16 +3219,20 @@ const forAll = (ctx, { share, view, pub }) =>
 async function showAlbum(
   ctx,
   { uid, name, site },
-  { spread = 0, turn = false, share = false, view = false, pub = false } = {},
+  { spread = 0, section = '', turn = false, share = false, view = false, pub = false } = {},
 ) {
   // A copy everyone sees is in English whoever shares or turns it (as the game's message).
   // A hidden look at someone's stays in the reader's language (it did until 2026-12-23,
   // when every look at someone's went to English by mistake)
   if (forAll(ctx, { share, view, pub }) && language() !== 'en')
     return inLocale('en', () =>
-      showAlbum(ctx, { uid, name, site }, { spread, turn, share, view, pub }),
+      showAlbum(ctx, { uid, name, site }, { spread, section, turn, share, view, pub }),
     );
   const [p, stickers] = await Promise.all([readPlayer(uid), currentStickers()]);
+  // Only what the player has, so no pages of silhouettes to turn (owner, 2026-12-28); the counts
+  // in the headings say how much of each section is still to find
+  const mine = stickers.filter((s) => p.stickers[s.id]);
+  const counts = sectionCounts(p, stickers);
   const have = Object.keys(p.stickers).length;
   const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
   // Shared, or a look at someone's: their ◀ ▶ / Profile only (no coins, no shop)
@@ -2556,35 +3243,25 @@ async function showAlbum(
     share,
     pub,
     what: 'book',
-    text: () => ({ embeds: [albumText(p, stickers, embed)], components: [], attachments: [] }),
+    text: () => ({ embeds: [albumText(p, mine, counts, embed)], components: [], attachments: [] }),
     draw: async () => {
       // Loaded only here: the drawing tools are large (as the calendar cards)
       const { bookImage } = await import('./_lantern_book.js');
       const out = await bookImage({
-        stickers,
+        stickers: mine,
         owned: p.stickers,
         cover: wornPicture(p, 'cover'),
         spread,
+        section,
         site,
         rarityName,
         level: p.level,
         achieved: achievementList(p).map((a) => ({ ...a, word: achieveWord(a, say) })),
         achieveName: (id) => say(`bot_lantern.title_${id}`),
         levelWord: (level) => say('bot_lantern.achieve_level', { level }),
-        title: say('bot_lantern.book_heading', {
-          tag: LANTERN_SET.alliance,
-          set: LANTERN_SET.name,
-        }),
-        guestTitle: (tag) =>
-          tag === 'achieve'
-            ? say('bot_lantern.book_achievements')
-            : tag === 'heroes'
-              ? say('bot_lantern.book_heroes')
-              : tag === 'extras'
-                ? say('bot_lantern.book_extras')
-                : tag === 'afar'
-                  ? say('bot_lantern.book_afar')
-                  : say('bot_lantern.book_guests', { tag }),
+        title: sectionName('set'),
+        guestTitle: sectionName,
+        counted: (tag) => counts(tag ?? 'set'),
         subtitle: say('bot_lantern.book_subheading', {
           name,
           have,
@@ -2608,6 +3285,7 @@ async function showAlbum(
           components: bookButtons(out.spread, out.total, {
             reroll: sparesOffered(p),
             owner: open ? uid : null,
+            sections: out.sections.map(({ tag }) => ({ tag, count: counts(tag) })),
           }),
         },
       };
@@ -2687,6 +3365,7 @@ async function showProfile(
               place.place
                 ? say('bot_lantern.profile_place', place)
                 : say('bot_lantern.profile_unplaced'),
+              ...(open ? [] : [dailyWord(p)]),
             ].join('\n'),
           },
         ],
@@ -2709,7 +3388,14 @@ async function showProfile(
         filename: 'profile.webp',
         webp: out.webp,
         payload: {
-          embeds: [{ title: heading, color: GOLD, image: { url: 'attachment://profile.webp' } }],
+          embeds: [
+            {
+              title: heading,
+              color: GOLD,
+              ...(open ? {} : { description: dailyWord(p) }),
+              image: { url: 'attachment://profile.webp' },
+            },
+          ],
           components: buttonsRow,
         },
       };
@@ -2719,18 +3405,22 @@ async function showProfile(
 
 /**
  * The buttons under a shared album or card, or a look at someone's (lantern:view:<owner>:
- * book:<n> | profile): anyone turns that message itself (owner, 2026-12-16: "everyone can
+ * book:<n> | jump:<n> | profile): anyone turns that message itself (owner, 2026-12-16: "everyone can
  * flip through the shared copy's pages", then Profile and Album back on them).
  */
 async function doView(ctx, { site, customId }) {
   const [, , owner, what, at] = customId.split(':');
   if (!/^\d{1,25}$/.test(owner || ''))
     return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
-  if (what !== 'book' && what !== 'profile')
+  if (!['book', 'jump', 'profile'].includes(what))
     return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
   const name = (await readPlayer(owner)).name || '?';
   if (what === 'profile')
     return showProfile(ctx, { uid: owner, name, site }, { turn: true, view: true });
+  if (what === 'jump') {
+    const section = String(ctx.interaction?.data?.values?.[0] || 'set');
+    return showAlbum(ctx, { uid: owner, name, site }, { section, turn: true, view: true });
+  }
   const spread = Number.parseInt(at, 10) || 0;
   return showAlbum(ctx, { uid: owner, name, site }, { spread, turn: true, view: true });
 }
@@ -2810,8 +3500,16 @@ export async function handleLanternCommand(ctx) {
     if (action.startsWith('event-')) {
       // An event now (owner, 2026-12-18), as the spark round: Stewards only, on any site
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.event_denied'));
-      if (!stewardToolsOn()) return sendEphemeralMessage(res, say('bot_lantern.steward_tools_off'));
       const kind = action.slice('event-'.length);
+      // A trial (an event the dice don't bring yet: no rewards, no alert) needs no
+      // LANTERN_STEWARD_TOOLS (owner, 2026-12-27: its choice is shown, so it must work); the
+      // rest, and ending an event, do
+      // On hold (owner, 2026-12-27): not started from here, tools on or off
+      if (EVENT_HOLD.includes(kind))
+        return sendEphemeralMessage(res, say('bot_lantern.event_hold'));
+      const trial = EVENT_KINDS.includes(kind) && !EVENT_POOL.includes(kind);
+      if (!trial && !stewardToolsOn())
+        return sendEphemeralMessage(res, say('bot_lantern.steward_tools_off'));
       const { result } = await stewardEvent(kind);
       if (result === 'started') await afterAnswer(() => bumpPost(site));
       else if (result === 'ended') await afterAnswer(() => refreshPost(site));
@@ -2903,7 +3601,7 @@ function themeChoice(theme, done = false) {
         ? say('bot_lantern.theme_set', { theme: named })
         : say('bot_lantern.theme_now', { theme: named }),
       theme.mode === 'auto'
-        ? say('bot_lantern.theme_auto_note')
+        ? say('bot_lantern.theme_auto_note2')
         : say('bot_lantern.theme_fixed_note'),
     ].join('\n'),
     components: [
@@ -2914,7 +3612,11 @@ function themeChoice(theme, done = false) {
           style: mode === theme.mode ? 3 : 2,
           custom_id: `lantern:theme:${mode}`,
           label: say(`bot_lantern.theme_${mode}`),
-          emoji: { name: { auto: '📅', classic: '🔥', christmas: '🎄', newyear: '🎆' }[mode] },
+          emoji: {
+            name: { auto: '📅', classic: '🔥', courtyard: '🏰', christmas: '🎄', newyear: '🎆' }[
+              mode
+            ],
+          },
         })),
       },
     ],
@@ -3046,7 +3748,8 @@ async function postAnewNow(channel, site, env) {
   const sent = await sendMessage(channel, gameMessage(beacon, now, site, theme.id, hearth));
   if (!sent.ok) return { ok: false };
   const message = (await sent.json()).id;
-  const old = await readPost({ env });
+  // (fresh: an old place remembered here would leave the real old message in the channel)
+  const old = await readPost({ env, fresh: true });
   await savePost({ channel, message, at: Date.now() }, { env });
   await saveShown(shownAs(beacon, now, theme.id), { env });
   if (old?.channel && old?.message && old.message !== message) {
@@ -3081,7 +3784,7 @@ export async function bumpPost(site, env = process.env) {
  * posted). Returns { moved, post } (post: where it is now), or null when there's no message.
  */
 async function moveDown(site, env = process.env) {
-  const post = await readPost({ env });
+  const post = await readPost({ env, fresh: true });
   if (!post?.channel || !post?.message) return null;
   const channel = await fetch(`${API}/channels/${post.channel}`, {
     headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}` },
@@ -3102,11 +3805,8 @@ async function moveDown(site, env = process.env) {
   if (out.busy) {
     for (let i = 0; i < 13; i++) {
       await new Promise((r) => setTimeout(r, 300));
-      // (asked of the store itself: `readPost` is answered from this server's memory for a
-      // minute, api/_map_session.js MEMO, and never showed another server's move)
-      const now = await store([['MGET', `${lanternPrefix(env)}post`]], { env })
-        .then((r) => JSON.parse(r[0]?.[0] || 'null'))
-        .catch(() => null);
+      // (fresh: this server's memory never showed another server's move)
+      const now = await readPost({ env, fresh: true }).catch(() => null);
       if (now?.message && now.message !== post.message) return { moved: false, post: now };
     }
     return { moved: false, post };
@@ -3189,7 +3889,7 @@ export async function handleStickersCommand(ctx) {
 const MEDALS = ['🥇', '🥈', '🥉'];
 
 /** A leaderboard row's title: the one they chose, or their level's. */
-const boardTitle = (r) => {
+export const boardTitle = (r) => {
   const level = titleList({ level: playerLevel(r.xp).level });
   const chosen = renamedTitle(r.title);
   const id = TITLE_IDS.has(chosen) ? chosen : level.worn;

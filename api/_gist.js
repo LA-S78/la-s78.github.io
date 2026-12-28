@@ -5,6 +5,7 @@
 // Files starting with "_" in api/ are helpers, not public endpoints.
 
 import { STORES, storeForFile } from './_id_stores.js';
+import { inSandbox } from './_sandbox.js';
 import { readRegister, REGISTER_FILE } from './_alliance_register.js';
 import { reportGistFailure, failureStatus } from './_gist_log.js';
 
@@ -29,6 +30,15 @@ export const TEST_PROPOSAL_FIELD = '🧪 Test proposal';
  * to GIST_ID is refused the same way.
  */
 function gistConfig() {
+  // The test player's own Gist (api/_sandbox.js): never the test or the live one
+  if (inSandbox()) {
+    const id = (process.env.SANDBOX_GIST_ID || '').trim();
+    const others = [process.env.TEST_GIST_ID, process.env.GIST_ID].map((v) => (v || '').trim());
+    return {
+      id: id && !others.includes(id) ? id : undefined,
+      token: process.env.TEST_GIST_TOKEN || process.env.GIST_TOKEN,
+    };
+  }
   if (isTestDeployment()) {
     const testId = (process.env.TEST_GIST_ID || '').trim();
     // A test Gist set to the live one (an easy slip) counts as no test Gist at all.

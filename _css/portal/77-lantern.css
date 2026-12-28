@@ -301,6 +301,23 @@
 .ln-layer.is-on {
   opacity: 1;
 }
+/* A Steward's preview of a fire shape: in the fire's place once it has loaded (js/lantern.js
+   drawShape) */
+.ln-far {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  visibility: hidden;
+}
+.ln-brazier.is-far .ln-far {
+  visibility: visible;
+}
+.ln-brazier.is-far .ln-layer.is-on {
+  opacity: 0;
+}
 .ln-brazier.is-flare .ln-layer.is-on {
   filter: brightness(1.22) saturate(1.15) drop-shadow(0 0 18px rgba(var(--ln-glow, 251, 146, 60), 0.55));
 }
@@ -310,6 +327,13 @@
   width: 120%;
   height: 106%;
   pointer-events: none;
+}
+/* An ember style (petals, stars, snow, fireflies, runes: js/lantern.js) travels wider than sparks
+   do, so its canvas is larger: 172% by 122% of the brazier (the script counts on these numbers) */
+.ln-app[data-ln-embers]:not([data-ln-embers='']) .ln-embers {
+  inset: -22% -36% 0;
+  width: 172%;
+  height: 122%;
 }
 
 /* A waiting sticker, floating over the brazier's side */
@@ -414,6 +438,28 @@
   height: 14px;
   color: #fbbf24;
 }
+/* Narrow phones: the name, and the flame with its drop chance, on one line each, so Stoke stays
+   above the site's bar at the bottom (owner, 2026-12-27) */
+@media (max-width: 420px) {
+  .ln-state-row {
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .ln-badge,
+  .ln-bonus {
+    padding: 3px 8px;
+    font-size: 0.72rem;
+  }
+  .ln-badge {
+    letter-spacing: 0.02em;
+  }
+}
+@media (max-width: 380px) {
+  #ln-app #ln-title {
+    font-size: 1.1rem !important;
+    letter-spacing: 0.05em;
+  }
+}
 .ln-fuel {
   text-align: start;
 }
@@ -469,7 +515,21 @@
   width: 18px;
   height: 18px;
 }
-/* An event (a gale, an oil thief): above the Stoke button, with its own buttons */
+/* Today's sticker, under Stoke: bright while there's one to get */
+.ln-daily {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+.ln-daily[data-state='ready'] {
+  font-weight: 600;
+  color: var(--text-main);
+}
+.ln-daily[hidden] {
+  display: none;
+}
+/* An event (a gale, an oil thief): under the Stoke button and its notice, with its own buttons */
 /* The gale over the brazier: the owner's wind picture held still, with snow blowing across it
    one way (owner, 2026-12-18: the swaying wind "is very uncomfortable to look at"). The snow
    is two tiled layers of dots moving left to right and a little down, each by whole tiles per
@@ -514,6 +574,41 @@
     radial-gradient(circle, rgba(255, 255, 255, 0.8) 0 1.6px, transparent 2.6px) 150px 110px / 220px 165px,
     radial-gradient(circle, #f5faff 0 2.2px, transparent 3.2px) 90px 140px / 220px 165px;
   animation: ln-snow-near 2.6s linear infinite;
+}
+/* The shooting star (an event, 2026-12-27; the owner's art, by Gemini): its picture flies level, head first to the right,
+   and the box's slant takes it down across the top of the scene; then a pause, unseen. */
+.ln-comet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.ln-comet[hidden],
+.ln-app.is-round .ln-comet {
+  display: none;
+}
+.ln-comet img {
+  position: absolute;
+  top: 3%;
+  left: 0;
+  width: 58%;
+  height: auto;
+  transform: translate(-105%, -40%) rotate(7deg);
+  animation: ln-comet 7s linear infinite;
+}
+@keyframes ln-comet {
+  28%,
+  100% {
+    transform: translate(180%, 60%) rotate(7deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-comet img {
+    animation: none;
+    transform: translate(45%, 0) rotate(7deg);
+  }
 }
 @keyframes ln-snow {
   to {
@@ -577,6 +672,27 @@
   animation: ln-arrive 0.8s ease-out;
 }
 .ln-caravan[hidden] {
+  display: none;
+}
+/* The sealed chest, on the floor where the thief and the trader stand (smaller). Opened, its
+   picture is wider by the chain spilled at its sides: the chest itself stays the same size */
+.ln-strongbox {
+  position: absolute;
+  left: -8%;
+  bottom: 2%;
+  z-index: 2;
+  width: 36%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+  animation: ln-arrive 0.8s ease-out;
+}
+.ln-strongbox[data-pose='open'] {
+  left: -10.2%;
+  width: 40.2%;
+  animation: ln-thief-caught 0.5s ease-out;
+}
+.ln-strongbox[hidden] {
   display: none;
 }
 @keyframes ln-arrive {
@@ -661,6 +777,7 @@
   .ln-gale::after,
   .ln-thief,
   .ln-caravan,
+  .ln-strongbox,
   .ln-rain {
     animation: none;
   }
@@ -673,8 +790,8 @@
   }
 }
 .ln-event {
-  margin: 12px 0 4px;
-  padding: 10px 12px;
+  margin: 8px 0 4px;
+  padding: 8px 12px;
   border: 1px solid color-mix(in srgb, var(--ln-brass) 60%, transparent);
   border-radius: 12px;
   background: color-mix(in srgb, var(--ln-brass) 10%, transparent);
@@ -693,8 +810,9 @@
   color: var(--text-main);
 }
 .ln-event-text {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   font-size: 0.85rem;
+  line-height: 1.4;
   color: var(--text-muted);
 }
 /* The game's own button (owner, 2026-12-23: "some of the game's site page use generic theming
@@ -730,6 +848,18 @@
   flex: 1 1 auto;
   min-width: 0;
 }
+/* The thief's barrels: one row, a number under each (owner, 2026-12-27) */
+.ln-event[data-kind='thief'] .ln-event-acts {
+  flex-wrap: nowrap;
+}
+.ln-event[data-kind='thief'] .ln-event-acts .btn {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+}
 .ln-info-btn {
   display: inline-flex;
   align-items: center;
@@ -758,24 +888,53 @@
 .ln-alerts-btn[hidden] {
   display: none;
 }
-.ln-alerts-btn[aria-pressed='false'] > span:first-child {
+.ln-alerts-btn:not(.is-on) > .ln-alerts-bell {
   filter: grayscale(1);
   opacity: 0.6;
 }
-.ln-alerts-btn[aria-pressed='true'] {
+.ln-alerts-btn.is-on {
   color: var(--text-main);
 }
-/* Phone alerts: "Also when a sticker falls" (js/lantern.js, syncDevice) */
-.ln-alert-drops {
+/* The Alerts menu (js/lantern.js, drawAlerts): this device's switches, one under another */
+.ln-alerts-menu {
+  display: grid;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 6px auto 0;
+  text-align: start;
+}
+.ln-alert-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 4px 0 0;
+  gap: 10px;
+  min-height: 40px;
+  margin: 0;
   font-size: 0.85rem;
   color: var(--text-secondary, inherit);
 }
-.ln-alert-drops[hidden] {
+.ln-quiet-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.ln-quiet-times label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.85rem;
+}
+.ln-quiet-times .site-select,
+.ln-quiet-times select {
+  min-width: 96px;
+}
+.ln-quiet-times .ln-hint {
+  flex-basis: 100%;
+}
+.ln-alerts-menu[hidden],
+.ln-alert-row[hidden],
+.ln-quiet-times[hidden] {
   display: none;
 }
 .ln-hint[hidden] {
@@ -798,31 +957,50 @@
 .ln-toast[data-tone='bad'] {
   color: #f87171;
 }
-/* A notice as cards (js/lantern.js notice): a card a line, the headline in the tone's colour,
-   the details after it as small chips; one close button beside them */
+/* The game's own notice, between Stoke and an event: no room taken while it's empty (it stays in
+   the page, so screen readers still hear one come) */
+#ln-toast:empty {
+  min-height: 0;
+  margin: 0;
+}
+/* A notice as one small card (js/lantern.js notice): a row a line, thin rules between them, the
+   first headline in the tone's colour, the details beside it as small chips; one close button */
 .ln-toast:not(:empty),
 .ln-round-toast:not(:empty) {
   text-align: left;
 }
-.ln-cards {
-  display: grid;
-  flex: 1;
-  gap: 6px;
-  min-width: 0;
-}
 .ln-card {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--ln-tone, currentColor) 45%, transparent);
   border-radius: 10px;
   background: color-mix(in srgb, currentColor 7%, transparent);
   color: var(--text-main);
   animation: ln-card-in 0.25s ease-out;
 }
-.ln-card:first-child {
-  border-color: color-mix(in srgb, var(--ln-tone, currentColor) 45%, transparent);
+.ln-card-rows {
+  flex: 1;
+  min-width: 0;
+}
+.ln-card-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  line-height: 1.4;
+}
+.ln-card-row + .ln-card-row {
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+/* A sticker found or an achievement: it stands out from the XP and coins */
+.ln-card-row.is-find {
+  margin: 2px -4px;
+  padding: 4px;
+  border-top: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ln-brass) 18%, transparent);
 }
 [data-tone='ok'] {
   --ln-tone: var(--accent-color);
@@ -830,24 +1008,19 @@
 [data-tone='bad'] {
   --ln-tone: #f87171;
 }
-.ln-card:first-child .ln-card-head {
+.ln-card-row:first-child .ln-card-head {
   color: var(--ln-tone, inherit);
 }
 .ln-card-body {
+  display: flex;
   flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
   min-width: 0;
 }
-.ln-card-head {
-  display: block;
-}
-.ln-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 4px;
-}
 .ln-chip {
-  padding: 1px 8px;
+  padding: 0 8px;
   border-radius: 999px;
   background: color-mix(in srgb, currentColor 10%, transparent);
   font-size: 0.8rem;
@@ -858,10 +1031,9 @@
 }
 .ln-dismiss {
   flex: none;
-  align-self: flex-start;
   width: 28px;
   height: 28px;
-  margin: -4px -6px 0 0;
+  margin: 1px -5px 0 0;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -894,8 +1066,8 @@
 }
 .ln-toast-pic {
   width: auto;
-  height: 78px;
-  max-width: 72px;
+  height: 52px;
+  max-width: 52px;
   object-fit: contain;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
   animation: ln-toast-pic 0.35s ease-out;
@@ -934,7 +1106,53 @@
   overflow-wrap: anywhere;
 }
 
-/* The test panel (Stewards on the test site) */
+/* The Fire tab's Steward parts: what changes the game for everyone (ember, a solid edge), and
+   what is only for testing (quiet, a dashed one) */
+.ln-stew {
+  --stew: #94a3b8;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px dashed color-mix(in srgb, var(--stew) 60%, transparent);
+  border-radius: 12px;
+}
+.ln-stew.is-all {
+  --stew: #f97316;
+  border-style: solid;
+  background: color-mix(in srgb, var(--stew) 8%, transparent);
+}
+.ln-stew[hidden] {
+  display: none;
+}
+/* First in the card: no gap above it (the testing one, or the other where that one is away) */
+.ln-stew:first-child,
+.ln-stew[hidden]:first-child + .ln-stew {
+  margin-top: 0;
+}
+.ln-stew-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-main);
+}
+.ln-stew-title .ui-ic {
+  width: 18px;
+  height: 18px;
+  color: var(--stew);
+}
+.ln-stew-note {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  text-align: start;
+  color: var(--text-muted);
+}
+
+.ln-stew.is-all .ln-test {
+  border: 1px solid color-mix(in srgb, var(--stew) 45%, transparent);
+}
+
+/* The test panel (Stewards on the test site; the live site's events and wipes) */
 .ln-test {
   margin-top: 14px;
   padding: 10px 12px;
@@ -971,6 +1189,10 @@
   flex: 1 1 auto;
   min-height: 36px;
   font-size: 0.82rem;
+}
+/* (.btn sets a display of its own, which showed buttons the live site and the held events hide) */
+.ln-test-row .btn[hidden] {
+  display: none;
 }
 .ln-test-wipe {
   color: #f87171;
@@ -1143,6 +1365,8 @@
 }
 @media (max-width: 560px) {
   .ln-tab {
+    /* A longer word gets a wider tab (some languages' were cut off in equal ones) */
+    flex: 1 1 auto;
     flex-direction: column;
     gap: 2px;
     padding: 6px 2px;
@@ -1152,6 +1376,211 @@
     width: 18px;
     height: 18px;
   }
+}
+/* The leaderboards (the Ranking tab) */
+/* (each as wide as its word needs, as the tabs; a second row rather than a cut word) */
+.ln-board-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+.ln-board-pick button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 30%, var(--border-color));
+  border-radius: 10px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.ln-board-stats {
+  padding: 4px;
+  border-radius: 13px;
+  background: rgba(0, 0, 0, 0.22);
+}
+.ln-board-stats button {
+  border-color: transparent;
+}
+.ln-board-pick button:hover {
+  color: var(--text-main);
+}
+.ln-board-stats button[aria-pressed='true'] {
+  background: var(--ln-brass);
+  color: #1c1208;
+  font-weight: 700;
+}
+#ln-board-ranges button[aria-pressed='true'] {
+  border-color: var(--ln-brass);
+  background: color-mix(in srgb, var(--ln-brass) 18%, transparent);
+  color: var(--text-main);
+  font-weight: 700;
+}
+.ln-board-pick button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+#ln-board {
+  min-height: 120px;
+  margin-top: 10px;
+}
+#ln-board.is-loading {
+  opacity: 0.45;
+}
+.ln-board-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-board-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 6px 10px 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ln-board-row + .ln-board-row {
+  margin-top: 3px;
+}
+/* Their share of the first one's count */
+.ln-board-row::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--share);
+  border-radius: 9px;
+  background: linear-gradient(90deg, rgba(240, 150, 50, 0.2), rgba(240, 150, 50, 0.07));
+}
+.ln-board-row > * {
+  position: relative;
+}
+.ln-board-row.is-me {
+  border-color: #e0a43a;
+}
+.ln-board-place {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.is-p1 > .ln-board-place {
+  background: linear-gradient(#ffe08a, #d79a24);
+  color: #3a2503;
+}
+.is-p2 > .ln-board-place {
+  background: linear-gradient(#eef2f6, #a3afbb);
+  color: #25303a;
+}
+.is-p3 > .ln-board-place {
+  background: linear-gradient(#eeb184, #b8743f);
+  color: #331a09;
+}
+.ln-board-who strong {
+  overflow-wrap: anywhere;
+  color: var(--text-main);
+}
+.ln-board-you {
+  margin-inline-start: 6px;
+  padding: 1px 7px;
+  border-radius: 9px;
+  background: #e0a43a;
+  color: #1c1208;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.ln-board-rank {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+.ln-board-n {
+  font-weight: 700;
+  font-size: 1.08rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+}
+.ln-board-gap {
+  margin: 0;
+  padding: 2px 0 6px;
+  text-align: center;
+  letter-spacing: 4px;
+  color: var(--text-muted);
+}
+.ln-board-none {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+@media (max-width: 560px) {
+  .ln-board-pick button {
+    padding: 4px 2px;
+    font-size: 0.76rem;
+  }
+  .ln-board-stats button {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 52px;
+  }
+}
+/* The Shop's tab: the Shop or the Trader */
+.ln-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 4px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 35%, var(--border-color));
+  background: color-mix(in srgb, var(--surface-card) 85%, transparent);
+}
+.ln-sides[hidden],
+.ln-shop[hidden] {
+  display: none;
+}
+.ln-side-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.ln-side-btn:hover {
+  color: var(--text-main);
+}
+.ln-side-btn[aria-pressed='true'] {
+  border-color: var(--ln-brass);
+  background: color-mix(in srgb, var(--ln-brass) 18%, transparent);
+  color: var(--text-main);
+  font-weight: 700;
+}
+.ln-side-btn:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
 }
 .ln-tabs-toast:empty {
   display: none;
@@ -1176,6 +1605,10 @@
   padding-top: 0;
   border-top: 0;
   text-align: center;
+}
+/* Under the Stewards' parts, where they are there */
+.ln-fire-card .ln-stew:not([hidden]) ~ .ln-facts {
+  margin-top: 16px;
 }
 
 /* The journal's sort, and the duplicates switch beside it */
@@ -1224,6 +1657,18 @@
 }
 .ln-dupes-btn[aria-pressed='true'] .ln-dupes-n {
   background: rgba(28, 18, 8, 0.18);
+}
+/* The album's parts: the site's dropdown, with its label */
+.ln-cat-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.ln-cat-pick .site-select,
+.ln-cat-pick select {
+  min-width: 190px;
 }
 .ln-dupes-none {
   margin: 0 0 10px;
@@ -1399,6 +1844,71 @@
   text-transform: uppercase;
   color: #6b4e2e;
 }
+/* The heading folds its section (a line under it shows how much is held) */
+.ln-fold {
+  position: relative;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: -10px;
+  padding: 0 0 2px;
+  border-width: 0 0 1px;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+.ln-fold:disabled {
+  cursor: default;
+}
+.ln-fold:focus-visible {
+  outline: 2px solid #8a6939;
+  outline-offset: 2px;
+}
+.ln-fold > span:first-child {
+  flex: 1;
+}
+.ln-fold::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(var(--have, 0));
+  transform-origin: left;
+}
+.ln-fold svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  transition: transform 0.16s ease;
+}
+.ln-fold:disabled svg {
+  display: none;
+}
+.ln-fold[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.is-folded > :not(.ln-fold) {
+  display: none;
+}
+.is-folded > .ln-fold {
+  margin-bottom: -4px;
+}
+.ln-guest.is-folded {
+  margin-top: 10px;
+  padding-bottom: 12px;
+}
+/* A new sticker in this section, not seen yet */
+.is-fresh > .ln-fold > span:first-child::after {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-inline-start: 8px;
+  border-radius: 50%;
+  background: #dc2626;
+}
 .ln-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1457,6 +1967,9 @@
   width: 70%;
   color: #8a6939;
 }
+.ln-art .ln-sil.is-waiting {
+  background: none;
+}
 /* Not found yet: the ink silhouette of the sticker, a mask (no picture to long-press) */
 .ln-art .ln-sil {
   position: relative;
@@ -1508,7 +2021,8 @@
   }
 }
 .ln-star,
-.ln-count {
+.ln-count,
+.ln-new {
   position: absolute;
   z-index: 2;
   display: inline-flex;
@@ -1517,6 +2031,17 @@
   font-size: 0.68rem;
   font-weight: 800;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+/* A sticker new to this player (js/lantern.js, findUnseen) */
+.ln-new {
+  top: 0;
+  left: 0;
+  padding: 2px 7px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 .ln-star {
   top: 0;
@@ -1697,15 +2222,25 @@
   }
 }
 
-/* Themes (owner, 2026-12-15): Christmas and New Year put the brazier in a courtyard scene,
-   on the middle of its round floor; Classic keeps the plain frame. Every brazier picture is
+/* Themes (owner, 2026-12-15): Courtyard (the everyday one, 2026-12-25), Christmas and New Year
+   put the brazier in a courtyard scene, on the middle of its round floor; Classic keeps the
+   plain frame. js/lantern.js gives the app `has-scene` for them. Every brazier picture is
    330×391 with its base's middle (the plinth's widest point) at row 337, so with the picture
    46% of the stage's width that point is 10% of the stage's height above the picture's
    bottom. `--ln-floor` is the picture's bottom: the floor circle's middle (Christmas 19.8%,
-   New Year 19.5% from the bottom) less 10%.
+   New Year 19.5% from the bottom) less 10%. Courtyard's brazier is a little smaller
+   (`--ln-brazier-w` 40%, owner: at 46% it "feels too close"), so the point is 8.7% up and its
+   floor (20%) gives 11.3%. The same numbers are SCENES in api/_lantern.js, for Discord's
+   pictures; the build checks they agree (_scripts/build.rb).
    Each scene is two paintings (owner, 2026-12-18): the courtyard unlit (`--ln-scene`) and the
    fire's light alone (`--ln-light`, tinted to the flame's colour: js/lantern.js sets it),
    screened over it as strongly as the fire burns, with a glow round the brazier's foot. */
+.ln-app[data-ln-theme='courtyard'] {
+  --ln-scene: url('/images/lantern/courtyard/scene-base.webp');
+  --ln-front: url('/images/lantern/courtyard/scene-front.webp');
+  --ln-floor: 11.3%;
+  --ln-brazier-w: 40%;
+}
 .ln-app[data-ln-theme='christmas'] {
   --ln-scene: url('/images/lantern/christmas/scene-base.webp');
   --ln-front: url('/images/lantern/christmas/scene-front.webp');
@@ -1716,10 +2251,8 @@
   --ln-front: url('/images/lantern/newyear/scene-front.webp');
   --ln-floor: 9.5%;
 }
-.ln-app[data-ln-theme='christmas'] .ln-stage::before,
-.ln-app[data-ln-theme='newyear'] .ln-stage::before,
-.ln-app[data-ln-theme='christmas'] .ln-front::before,
-.ln-app[data-ln-theme='newyear'] .ln-front::before {
+.ln-app.has-scene .ln-stage::before,
+.ln-app.has-scene .ln-front::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -1748,8 +2281,7 @@
 .ln-app[data-ln-theme][data-state='roaring'] .ln-front::before {
   opacity: 1;
 }
-.ln-app[data-ln-theme='christmas'] .ln-stage,
-.ln-app[data-ln-theme='newyear'] .ln-stage {
+.ln-app.has-scene .ln-stage {
   width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 12px;
@@ -1757,16 +2289,14 @@
   background: #141a2a var(--ln-scene) center / cover no-repeat;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ln-brass) 35%, transparent);
 }
-.ln-app[data-ln-theme='christmas'] .ln-brazier,
-.ln-app[data-ln-theme='newyear'] .ln-brazier {
+.ln-app.has-scene .ln-brazier {
   position: absolute;
-  left: 27%;
+  left: calc(50% - var(--ln-brazier-w, 46%) / 2);
   bottom: var(--ln-floor);
-  width: 46%;
+  width: var(--ln-brazier-w, 46%);
 }
 /* A soft shadow under the brazier, on the scene's floor */
-.ln-app[data-ln-theme='christmas'] .ln-brazier::before,
-.ln-app[data-ln-theme='newyear'] .ln-brazier::before {
+.ln-app.has-scene .ln-brazier::before {
   content: '';
   position: absolute;
   left: 8%;
@@ -1777,26 +2307,32 @@
   background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), transparent);
 }
 /* In a scene, the gale fills it and the thief stands on its floor, left of the brazier */
-.ln-app[data-ln-theme='christmas'] .ln-gale,
-.ln-app[data-ln-theme='newyear'] .ln-gale {
+.ln-app.has-scene .ln-gale {
   inset: 0;
   border-radius: 0;
 }
 /* Their feet on the open floor, behind the crates and gifts at the front (owner, 2026-12-23:
    they "often appear in odd places in the image, such as on top of boxes"). As the Discord
    picture's (FIGURES, SCENE_FEET in api/_lantern_eventpic.js) */
-.ln-app[data-ln-theme='christmas'] .ln-thief,
-.ln-app[data-ln-theme='newyear'] .ln-thief {
+.ln-app.has-scene .ln-thief {
   left: 12%;
   bottom: 13%;
   /* (a little smaller than at first, to the townsfolk's size: owner, 2026-12-23) */
   width: 24%;
 }
-.ln-app[data-ln-theme='christmas'] .ln-caravan,
-.ln-app[data-ln-theme='newyear'] .ln-caravan {
+.ln-app.has-scene .ln-caravan {
   left: 4.5%;
   bottom: 13%;
   width: 32%;
+}
+.ln-app.has-scene .ln-strongbox {
+  left: 12%;
+  bottom: 13%;
+  width: 20%;
+}
+.ln-app.has-scene .ln-strongbox[data-pose='open'] {
+  left: 10.8%;
+  width: 22.3%;
 }
 /* The Style tab's character: a line that opens a grid of faces, four across (drawChars) */
 .ln-chars > summary {
@@ -1859,6 +2395,14 @@
 .ln-char-grid li:first-child {
   grid-column: 1 / -1;
 }
+/* "Animals": a heading across the grid, over their row */
+.ln-char-head {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
 .ln-char[data-villager='0'] {
   display: flex;
   align-items: center;
@@ -1881,8 +2425,7 @@
 .ln-crowd {
   display: none;
 }
-.ln-app[data-ln-theme='christmas'] .ln-crowd,
-.ln-app[data-ln-theme='newyear'] .ln-crowd {
+.ln-app.has-scene .ln-crowd {
   display: block;
   position: absolute;
   inset: 0;
@@ -1892,6 +2435,7 @@
 }
 .ln-villager {
   position: absolute;
+  width: max-content;
   transform: translateX(-50%);
   animation: ln-villager-in 0.6s ease-out;
 }
@@ -1899,6 +2443,9 @@
   display: block;
   height: 100%;
   width: auto;
+  /* Its own width whatever room is left beside it: by the scene's right edge a wide figure was
+     squeezed to the gap (the blacksmith, a seventh thinner; found 2026-12-26) */
+  max-width: none;
   filter: brightness(0.86) drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5));
 }
 /* Those right of the fire face it */
@@ -1908,8 +2455,7 @@
 .ln-names {
   display: none;
 }
-.ln-app[data-ln-theme='christmas'] .ln-names,
-.ln-app[data-ln-theme='newyear'] .ln-names {
+.ln-app.has-scene .ln-names {
   display: block;
   position: absolute;
   inset: 0;
@@ -1956,8 +2502,10 @@
   font-weight: 700;
 }
 /* An event's thief or trader stands on the left: the townsfolk there step away */
-.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden])) .ln-villager[data-side='l'],
-.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden])) .ln-villager-name[data-side='l'] {
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]))
+  .ln-villager[data-side='l'],
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]))
+  .ln-villager-name[data-side='l'] {
   display: none;
 }
 @keyframes ln-villager-in {
@@ -1976,8 +2524,7 @@
 .ln-front {
   display: none;
 }
-.ln-app[data-ln-theme='christmas'] .ln-front,
-.ln-app[data-ln-theme='newyear'] .ln-front {
+.ln-app.has-scene .ln-front {
   display: block;
   position: absolute;
   inset: 0;
@@ -1987,32 +2534,26 @@
   -webkit-mask: var(--ln-front) center / cover no-repeat;
   mask: var(--ln-front) center / cover no-repeat;
 }
-.ln-app[data-ln-theme='christmas'] .ln-damp,
-.ln-app[data-ln-theme='newyear'] .ln-damp {
+.ln-app.has-scene .ln-damp {
   inset: 0;
 }
-.ln-app[data-ln-theme='christmas'] .ln-rain,
-.ln-app[data-ln-theme='newyear'] .ln-rain {
+.ln-app.has-scene .ln-rain {
   border-radius: 0;
 }
-.ln-app[data-ln-theme='christmas'] .ln-steam,
-.ln-app[data-ln-theme='newyear'] .ln-steam {
+.ln-app.has-scene .ln-steam {
   left: 38%;
   bottom: 50%;
   width: 22%;
 }
-.ln-app[data-ln-theme='christmas'] .ln-steam + .ln-steam,
-.ln-app[data-ln-theme='newyear'] .ln-steam + .ln-steam {
+.ln-app.has-scene .ln-steam + .ln-steam {
   left: 42%;
 }
-.ln-app[data-ln-theme='christmas'] .ln-logs,
-.ln-app[data-ln-theme='newyear'] .ln-logs {
+.ln-app.has-scene .ln-logs {
   right: 6%;
   bottom: 5%;
   width: 24%;
 }
-.ln-app[data-ln-theme='christmas'] .ln-drop,
-.ln-app[data-ln-theme='newyear'] .ln-drop {
+.ln-app.has-scene .ln-drop {
   right: 3%;
 }
 
@@ -2042,6 +2583,85 @@
 .ln-theme-row .site-select {
   flex: 0 1 15rem;
   min-width: 11rem;
+}
+/* (in the Steward boxes: the menu gives way so it stays on its label's line on a phone) */
+.ln-stew .ln-theme-row > .site-select {
+  min-width: 8rem;
+  flex: 0 1 12rem;
+}
+/* The testing box is kept low (owner, 2026-12-27: "condense the layout … so stewards can see
+   their changes update"): its title and the shape on one line, then a small copy of the fire
+   beside the colour, the strength and the switches */
+.ln-stew.is-test {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px;
+}
+.ln-stew.is-test[hidden] {
+  display: none;
+}
+.ln-stew.is-test .ln-test {
+  flex: 1 0 100%;
+  box-sizing: border-box;
+  margin-top: 0;
+}
+.ln-shape-row:not([hidden]) {
+  display: contents;
+}
+.ln-stew .ln-shape-row > .site-select {
+  flex: 1 1 8rem;
+  max-width: 16rem;
+  margin-inline-start: auto;
+}
+.ln-shape-mix {
+  display: grid;
+  grid-template-columns: 5.75rem repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  flex: 1 0 100%;
+  font-size: 0.85rem;
+}
+.ln-shape-mix[hidden] {
+  display: none;
+}
+.ln-shape-mix .site-select {
+  min-width: 0;
+}
+.ln-shape-over {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  grid-column: 2 / -1;
+}
+/* The fire picked, small, beside its menus */
+.ln-shape-look {
+  grid-row: span 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 330 / 391;
+  object-fit: contain;
+}
+.ln-shape-look:not([src]) {
+  visibility: hidden;
+}
+/* (the narrowest phones: the colour above the strength, or their words are cut short) */
+@media (max-width: 400px) {
+  .ln-shape-mix > .site-select {
+    grid-column: 2 / -1;
+  }
+  .ln-shape-look {
+    grid-row: span 3;
+  }
+}
+.ln-shape-over label {
+  gap: 6px;
+}
+.ln-shape-mix .ln-theme-note {
+  grid-column: 1 / -1;
+  text-align: center;
 }
 .ln-theme-note {
   flex-basis: 100%;
@@ -2106,6 +2726,30 @@
   border-bottom-color: rgba(88, 28, 135, 0.55);
 }
 
+/* The eras (things from the game): the same leaf, edged in teal */
+.ln-guest.is-era {
+  background:
+    linear-gradient(rgba(20, 184, 166, 0.07), rgba(20, 184, 166, 0.07)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+  border-color: #134e4a;
+}
+.ln-guest.is-era .ln-page-meta {
+  color: #134e4a;
+  border-bottom-color: rgba(19, 78, 74, 0.55);
+}
+
+/* The fire game's own: the same leaf, edged in brick red */
+.ln-guest.is-fire {
+  background:
+    linear-gradient(rgba(239, 68, 68, 0.07), rgba(239, 68, 68, 0.07)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+  border-color: #7f1d1d;
+}
+.ln-guest.is-fire .ln-page-meta {
+  color: #7f1d1d;
+  border-bottom-color: rgba(127, 29, 29, 0.55);
+}
+
 /* Odds & ends (not players): the same leaf, edged in moss green */
 .ln-guest.is-extras {
   background:
@@ -2129,7 +2773,8 @@
   color: #78350f;
   border-bottom-color: rgba(180, 83, 9, 0.55);
 }
-.ln-guest.is-achieve .ln-slot-btn {
+/* (one not held is a picture; a held one opens in the viewer) */
+.ln-guest.is-achieve div.ln-slot-btn {
   cursor: default;
 }
 .ln-achieve-level {
@@ -2144,6 +2789,19 @@
   padding: 3px 8px;
   font-size: 0.78rem;
 }
+/* Spare copies kept for a sticker's alt art: said over its burn, trade and merge buttons */
+.ln-alt-kept {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.ln-alt-kept .ui-icon {
+  flex: none;
+  margin-top: 2px;
+}
+
 .ln-ach-shiny.is-sure {
   border-color: #ea580c;
   color: #9a3412;
@@ -2508,11 +3166,11 @@
 /* A spark round (step S4b): five lanterns across the top of the stage, sparks drawn on a
    canvas from the flames up to them (js/lantern.js); the stage grows a band for the lanterns
    in the Classic look (the scenes have room above the brazier) */
-.ln-app.is-round:not([data-ln-theme='christmas']):not([data-ln-theme='newyear']) .ln-stage {
+.ln-app.is-round:not(.has-scene) .ln-stage {
   width: min(100%, 360px);
   padding-top: 72px;
 }
-.ln-app.is-round:not([data-ln-theme='christmas']):not([data-ln-theme='newyear']) .ln-brazier {
+.ln-app.is-round:not(.has-scene) .ln-brazier {
   width: 78%;
   margin: 0 auto;
 }
@@ -2820,6 +3478,87 @@
   color: var(--text-muted);
   white-space: nowrap;
 }
+/* The fire shape of the week (2026-12-28): its moving picture beside its words and button */
+.ln-trader-shape {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 55%, var(--border-color));
+  background: color-mix(in srgb, var(--surface-card) 70%, #000 6%);
+}
+.ln-trader-shape[hidden] {
+  display: none;
+}
+.ln-trader-shape img {
+  width: 132px;
+  height: 156px;
+  object-fit: contain;
+}
+.ln-trader-shape > div {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  min-width: 0;
+}
+.ln-trader-shape strong {
+  font-size: 1.05rem;
+}
+.ln-shape-week {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ln-brass);
+}
+.ln-trader-shape .btn {
+  margin-top: 4px;
+}
+.ln-shape-over .site-switch[hidden] {
+  display: none;
+}
+.ln-row-head {
+  margin: 8px 0 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.ln-shape-mark {
+  width: 28px;
+  height: 33px;
+  object-fit: contain;
+}
+/* (the shape's own frame and album book, side by side) */
+.ln-trader-looks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.ln-trader-looks[hidden] {
+  display: none;
+}
+.ln-trader-look {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-card) 70%, #000 6%);
+}
+.ln-trader-look img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+}
+.ln-trader-look .btn {
+  margin-top: 4px;
+}
 .ln-trader-cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2850,82 +3589,119 @@
 
 /* Flame colours (2026-12-18): the brazier's glow in the last stoker's colour (its pictures and
    embers are chosen in js/lantern.js) */
-.ln-app[data-ln-flame='red'] {
+.ln-app[data-ln-flame='red'],
+.ln-app[data-ln-flame='red-starfire'] {
   --ln-glow: 248, 113, 113;
   --ln-glow-deep: 185, 28, 28;
 }
-.ln-app[data-ln-flame='blue'] {
+.ln-app[data-ln-flame='blue'],
+.ln-app[data-ln-flame='blue-starfire'] {
   --ln-glow: 56, 189, 248;
   --ln-glow-deep: 3, 105, 161;
 }
-.ln-app[data-ln-flame='green'] {
+.ln-app[data-ln-flame='green'],
+.ln-app[data-ln-flame='green-starfire'] {
   --ln-glow: 74, 222, 128;
   --ln-glow-deep: 21, 128, 61;
 }
-.ln-app[data-ln-flame='violet'] {
+.ln-app[data-ln-flame='violet'],
+.ln-app[data-ln-flame='violet-starfire'] {
   --ln-glow: 192, 132, 252;
   --ln-glow-deep: 126, 34, 206;
 }
-.ln-app[data-ln-flame='pink'] {
+.ln-app[data-ln-flame='pink'],
+.ln-app[data-ln-flame='pink-starfire'] {
   --ln-glow: 244, 114, 182;
   --ln-glow-deep: 190, 24, 93;
 }
-.ln-app[data-ln-flame='teal'] {
+.ln-app[data-ln-flame='teal'],
+.ln-app[data-ln-flame='teal-starfire'] {
   --ln-glow: 45, 212, 191;
   --ln-glow-deep: 15, 118, 110;
 }
-.ln-app[data-ln-flame='copper'] {
+.ln-app[data-ln-flame='copper'],
+.ln-app[data-ln-flame='copper-starfire'] {
   --ln-glow: 244, 98, 42;
   --ln-glow-deep: 154, 52, 18;
 }
-.ln-app[data-ln-flame='ice'] {
+.ln-app[data-ln-flame='ice'],
+.ln-app[data-ln-flame='ice-starfire'] {
   --ln-glow: 165, 243, 252;
   --ln-glow-deep: 34, 163, 184;
 }
-.ln-app[data-ln-flame='white'] {
+.ln-app[data-ln-flame='rainbow'],
+.ln-app[data-ln-flame='rainbow-starfire'] {
+  --ln-glow: 232, 121, 249;
+  --ln-glow-deep: 124, 58, 237;
+}
+.ln-app[data-ln-flame='starfire'] {
+  --ln-glow: 167, 139, 250;
+  --ln-glow-deep: 67, 56, 202;
+}
+.ln-app[data-ln-flame='white'],
+.ln-app[data-ln-flame='white-starfire'] {
   --ln-glow: 241, 245, 249;
   --ln-glow-deep: 148, 163, 184;
 }
 /* Black burns over a colour (2026-12-22): that colour's light, dimmer, with a dark heart to
    the aura; gold over gold, over white a white one */
-.ln-app[data-ln-flame='gold-black'] {
+.ln-app[data-ln-flame='gold-black'],
+.ln-app[data-ln-flame='gold-starfire-black'] {
   --ln-glow: 214, 150, 40;
   --ln-glow-deep: 11, 11, 15;
 }
-.ln-app[data-ln-flame='white-black'] {
+.ln-app[data-ln-flame='white-black'],
+.ln-app[data-ln-flame='white-starfire-black'] {
   --ln-glow: 200, 206, 216;
   --ln-glow-deep: 11, 11, 15;
 }
-.ln-app[data-ln-flame='red-black'] {
+.ln-app[data-ln-flame='red-black'],
+.ln-app[data-ln-flame='red-starfire-black'] {
   --ln-glow: 196, 84, 84;
   --ln-glow-deep: 11, 11, 15;
 }
-.ln-app[data-ln-flame='blue-black'] {
+.ln-app[data-ln-flame='blue-black'],
+.ln-app[data-ln-flame='blue-starfire-black'] {
   --ln-glow: 40, 140, 190;
   --ln-glow-deep: 11, 11, 15;
 }
-.ln-app[data-ln-flame='green-black'] {
+.ln-app[data-ln-flame='green-black'],
+.ln-app[data-ln-flame='green-starfire-black'] {
   --ln-glow: 52, 165, 92;
   --ln-glow-deep: 11, 11, 15;
 }
-.ln-app[data-ln-flame='violet-black'] {
+.ln-app[data-ln-flame='violet-black'],
+.ln-app[data-ln-flame='violet-starfire-black'] {
   --ln-glow: 146, 96, 196;
   --ln-glow-deep: 11, 11, 15;
 }
-.ln-app[data-ln-flame='pink-black'] {
+.ln-app[data-ln-flame='pink-black'],
+.ln-app[data-ln-flame='pink-starfire-black'] {
   --ln-glow: 188, 88, 140;
   --ln-glow-deep: 11, 11, 15;
 }
-.ln-app[data-ln-flame='teal-black'] {
+.ln-app[data-ln-flame='teal-black'],
+.ln-app[data-ln-flame='teal-starfire-black'] {
   --ln-glow: 35, 163, 147;
   --ln-glow-deep: 11, 11, 15;
 }
-.ln-app[data-ln-flame='copper-black'] {
+.ln-app[data-ln-flame='copper-black'],
+.ln-app[data-ln-flame='copper-starfire-black'] {
   --ln-glow: 188, 75, 32;
   --ln-glow-deep: 11, 11, 15;
 }
-.ln-app[data-ln-flame='ice-black'] {
+.ln-app[data-ln-flame='ice-black'],
+.ln-app[data-ln-flame='ice-starfire-black'] {
   --ln-glow: 127, 187, 194;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='rainbow-black'],
+.ln-app[data-ln-flame='rainbow-starfire-black'] {
+  --ln-glow: 179, 93, 192;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='starfire-black'] {
+  --ln-glow: 129, 107, 192;
   --ln-glow-deep: 11, 11, 15;
 }
 /* The shop's flame colours: a swatch each */
@@ -3027,11 +3803,115 @@
   width: 12px;
   height: 12px;
 }
+/* The rainbow's swatch: a wheel of its colours round a pale heart */
+.ln-flame-dot.is-rainbow {
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0%, rgba(255, 255, 255, 0) 45%),
+    conic-gradient(#f87171, #fbbf24, #4ade80, #2dd4bf, #38bdf8, #a78bfa, #f472b6, #f87171);
+}
+/* Ember styles: each swatch's mark, and the "match my flame" switch under them. The switch is
+   a wide bar in the accent colour so it can't be missed (owner, 2026-12-26: off unless they
+   turn it on, "but extremely easy to notice") */
+.ln-ember-mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.ln-ember-mark.is-sprite {
+  background: 0 0 / auto 100% no-repeat;
+}
+.ln-ember-mark.ln-pick-art {
+  width: 52px;
+  height: 52px;
+  font-size: 2rem;
+}
+.ln-ember-match {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color) 12%, var(--surface-card));
+  color: var(--text-main);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ln-ember-match:hover {
+  background: color-mix(in srgb, var(--accent-color) 20%, var(--surface-card));
+}
+.ln-ember-match:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.ln-ember-match:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.ln-ember-match-knob {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  border: 2px solid var(--text-muted);
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+.ln-ember-match-knob::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.15s ease;
+}
+.ln-ember-match[aria-checked='true'] .ln-ember-match-knob {
+  border-color: var(--accent-color);
+  background: var(--accent-color);
+}
+.ln-ember-match[aria-checked='true'] .ln-ember-match-knob::after {
+  transform: translateX(20px);
+  background: var(--surface-card);
+}
+.ln-ember-match-text {
+  display: grid;
+  gap: 2px;
+}
+.ln-ember-match-text span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-ember-match-knob,
+  .ln-ember-match-knob::after {
+    transition: none;
+  }
+}
 /* Black's swatch is a switch, not one of the row's colours: set a little apart */
 .ln-flame-dark {
   margin-left: 6px;
   padding-left: 12px;
   border-left: 1px solid var(--border-color);
+}
+/* Starfire's sits beside Black's, behind the same divider */
+.ln-flame-dark + .ln-flame-star {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 0;
+}
+.ln-star-match[hidden] {
+  display: none;
 }
 .ln-pick-text {
   display: grid;
@@ -3141,11 +4021,135 @@
     margin: -30.9% 15.5% -27%;
     column-gap: 0;
   }
-  .ln-app[data-ln-cover='fire'] .ln-page:first-child {
-    padding-right: 8px;
-  }
+  .ln-app[data-ln-cover='fire'] .ln-page:first-child,
   .ln-app[data-ln-cover='fire'] .ln-page + .ln-page {
-    padding-left: 8px;
+    padding-inline: 10px;
+  }
+}
+/* The fire shapes' frames and books (owner, 2026-12-28), from the picture store in the player's
+   own look: js/lantern.js drawLooks gives their addresses (--ln-look-*). The frames are wider for
+   their hole than the Ring of Fire (it is 49% of the phoenix's, 58% of the others'), so the
+   picture is smaller in them; the books are cut in three as the Burning Tome is, each where its
+   own middle repeats without a line. Shares of the book's width: 1788 px, 1472 on a phone. */
+.ln-app[data-ln-frame='phoenix'] .ln-avatar,
+.ln-app[data-ln-frame='frostfire'] .ln-avatar,
+.ln-app[data-ln-frame='storm'] .ln-avatar {
+  width: 70px;
+  height: 70px;
+  margin: 17px;
+  border: 0;
+}
+.ln-app[data-ln-frame='phoenix'] .ln-avatar {
+  width: 62px;
+  height: 62px;
+  margin: 24px;
+}
+.ln-app[data-ln-frame='phoenix'] .ln-avatar::after,
+.ln-app[data-ln-frame='frostfire'] .ln-avatar::after,
+.ln-app[data-ln-frame='storm'] .ln-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -35.6%;
+  pointer-events: none;
+  background: var(--ln-look-frame) center / contain no-repeat;
+}
+.ln-app[data-ln-frame='phoenix'] .ln-avatar::after {
+  inset: -52.2%;
+}
+.ln-app[data-ln-cover='phoenix'] .ln-cover,
+.ln-app[data-ln-cover='frostfire'] .ln-cover,
+.ln-app[data-ln-cover='storm'] .ln-cover {
+  box-sizing: border-box;
+  /* At least the top and the bottom */
+  aspect-ratio: 1788 / 1158;
+  border: 0;
+  border-radius: 6px;
+  background:
+    var(--ln-look-top) center top / 100% auto no-repeat border-box,
+    var(--ln-look-bot) center bottom / 100% auto no-repeat border-box,
+    var(--ln-look-mid) center top / 100% auto no-repeat round content-box content-box;
+}
+.ln-app[data-ln-cover='phoenix'] .ln-spread,
+.ln-app[data-ln-cover='frostfire'] .ln-spread,
+.ln-app[data-ln-cover='storm'] .ln-spread {
+  column-gap: 16.4%;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.ln-app[data-ln-cover='phoenix'] .ln-spread::after,
+.ln-app[data-ln-cover='frostfire'] .ln-spread::after,
+.ln-app[data-ln-cover='storm'] .ln-spread::after {
+  display: none;
+}
+.ln-app[data-ln-cover='phoenix'] .ln-page:first-child,
+.ln-app[data-ln-cover='frostfire'] .ln-page:first-child,
+.ln-app[data-ln-cover='storm'] .ln-page:first-child {
+  padding-right: 6px;
+}
+.ln-app[data-ln-cover='phoenix'] .ln-page + .ln-page,
+.ln-app[data-ln-cover='frostfire'] .ln-page + .ln-page,
+.ln-app[data-ln-cover='storm'] .ln-page + .ln-page {
+  padding-left: 6px;
+}
+.ln-app[data-ln-cover='phoenix'] .ln-cover {
+  padding: 26.23% 0 38.53%;
+}
+.ln-app[data-ln-cover='phoenix'] .ln-spread {
+  margin: -18.06% 12.9% -27.57% 12.5%;
+}
+.ln-app[data-ln-cover='frostfire'] .ln-cover {
+  padding: 26.73% 0 38.03%;
+}
+.ln-app[data-ln-cover='frostfire'] .ln-spread {
+  margin: -16.67% 12.9% -26.17% 12.5%;
+}
+.ln-app[data-ln-cover='storm'] .ln-cover {
+  padding: 28.58% 0 36.19%;
+}
+.ln-app[data-ln-cover='storm'] .ln-spread {
+  margin: -19.74% 12.9% -25.22% 12.5%;
+}
+@media (max-width: 640px) {
+  .ln-app[data-ln-cover='phoenix'] .ln-cover,
+  .ln-app[data-ln-cover='frostfire'] .ln-cover,
+  .ln-app[data-ln-cover='storm'] .ln-cover {
+    aspect-ratio: 1472 / 1158;
+    background:
+      var(--ln-look-page-top) center top / 100% auto no-repeat border-box,
+      var(--ln-look-page-bot) center bottom / 100% auto no-repeat border-box,
+      var(--ln-look-page-mid) center top / 100% auto no-repeat round content-box content-box;
+  }
+  .ln-app[data-ln-cover='phoenix'] .ln-spread,
+  .ln-app[data-ln-cover='frostfire'] .ln-spread,
+  .ln-app[data-ln-cover='storm'] .ln-spread {
+    column-gap: 0;
+  }
+  .ln-app[data-ln-cover='phoenix'] .ln-page:first-child,
+  .ln-app[data-ln-cover='frostfire'] .ln-page:first-child,
+  .ln-app[data-ln-cover='storm'] .ln-page:first-child,
+  .ln-app[data-ln-cover='phoenix'] .ln-page + .ln-page,
+  .ln-app[data-ln-cover='frostfire'] .ln-page + .ln-page,
+  .ln-app[data-ln-cover='storm'] .ln-page + .ln-page {
+    padding-inline: 10px;
+  }
+  .ln-app[data-ln-cover='phoenix'] .ln-cover {
+    padding: 31.86% 0 46.81%;
+  }
+  .ln-app[data-ln-cover='phoenix'] .ln-spread {
+    margin: -21.67% 15.2% -33.22%;
+  }
+  .ln-app[data-ln-cover='frostfire'] .ln-cover {
+    padding: 32.47% 0 46.20%;
+  }
+  .ln-app[data-ln-cover='frostfire'] .ln-spread {
+    margin: -19.97% 15.2% -30.43%;
+  }
+  .ln-app[data-ln-cover='storm'] .ln-cover {
+    padding: 34.71% 0 43.95%;
+  }
+  .ln-app[data-ln-cover='storm'] .ln-spread {
+    margin: -23.71% 15.2% -30.37%;
   }
 }
 /* The ring and the book in the player's own flame colour (owner, 2026-12-18: "the ring and
@@ -3303,7 +4307,345 @@
     url('/images/lantern/looks/ice-black/cover-fire-top.webp'), url('/images/lantern/looks/ice-black/cover-fire-bot.webp'),
     url('/images/lantern/looks/ice-black/cover-fire-mid.webp');
 }
+.ln-app[data-ln-look-flame='rainbow'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/rainbow/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='rainbow'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/rainbow/cover-fire-top.webp'), url('/images/lantern/looks/rainbow/cover-fire-bot.webp'),
+    url('/images/lantern/looks/rainbow/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='rainbow-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/rainbow-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='rainbow-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/rainbow-black/cover-fire-top.webp'), url('/images/lantern/looks/rainbow-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/rainbow-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='starfire'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/starfire/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='starfire'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/starfire/cover-fire-top.webp'), url('/images/lantern/looks/starfire/cover-fire-bot.webp'),
+    url('/images/lantern/looks/starfire/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='starfire-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/starfire-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='starfire-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/starfire-black/cover-fire-top.webp'), url('/images/lantern/looks/starfire-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/starfire-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='red-starfire'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/red-starfire/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='red-starfire'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/red-starfire/cover-fire-top.webp'), url('/images/lantern/looks/red-starfire/cover-fire-bot.webp'),
+    url('/images/lantern/looks/red-starfire/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='red-starfire-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/red-starfire-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='red-starfire-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/red-starfire-black/cover-fire-top.webp'), url('/images/lantern/looks/red-starfire-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/red-starfire-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='blue-starfire'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/blue-starfire/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='blue-starfire'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/blue-starfire/cover-fire-top.webp'), url('/images/lantern/looks/blue-starfire/cover-fire-bot.webp'),
+    url('/images/lantern/looks/blue-starfire/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='blue-starfire-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/blue-starfire-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='blue-starfire-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/blue-starfire-black/cover-fire-top.webp'), url('/images/lantern/looks/blue-starfire-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/blue-starfire-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='green-starfire'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/green-starfire/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='green-starfire'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/green-starfire/cover-fire-top.webp'), url('/images/lantern/looks/green-starfire/cover-fire-bot.webp'),
+    url('/images/lantern/looks/green-starfire/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='green-starfire-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/green-starfire-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='green-starfire-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/green-starfire-black/cover-fire-top.webp'), url('/images/lantern/looks/green-starfire-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/green-starfire-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='violet-starfire'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/violet-starfire/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='violet-starfire'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/violet-starfire/cover-fire-top.webp'), url('/images/lantern/looks/violet-starfire/cover-fire-bot.webp'),
+    url('/images/lantern/looks/violet-starfire/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='violet-starfire-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/violet-starfire-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='violet-starfire-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/violet-starfire-black/cover-fire-top.webp'), url('/images/lantern/looks/violet-starfire-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/violet-starfire-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='pink-starfire'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/pink-starfire/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='pink-starfire'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/pink-starfire/cover-fire-top.webp'), url('/images/lantern/looks/pink-starfire/cover-fire-bot.webp'),
+    url('/images/lantern/looks/pink-starfire/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='pink-starfire-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/pink-starfire-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='pink-starfire-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/pink-starfire-black/cover-fire-top.webp'), url('/images/lantern/looks/pink-starfire-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/pink-starfire-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='teal-starfire'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/teal-starfire/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='teal-starfire'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/teal-starfire/cover-fire-top.webp'), url('/images/lantern/looks/teal-starfire/cover-fire-bot.webp'),
+    url('/images/lantern/looks/teal-starfire/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='teal-starfire-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/teal-starfire-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='teal-starfire-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/teal-starfire-black/cover-fire-top.webp'), url('/images/lantern/looks/teal-starfire-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/teal-starfire-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='copper-starfire'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/copper-starfire/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='copper-starfire'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/copper-starfire/cover-fire-top.webp'), url('/images/lantern/looks/copper-starfire/cover-fire-bot.webp'),
+    url('/images/lantern/looks/copper-starfire/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='copper-starfire-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/copper-starfire-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='copper-starfire-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/copper-starfire-black/cover-fire-top.webp'), url('/images/lantern/looks/copper-starfire-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/copper-starfire-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='gold-starfire'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/gold-starfire/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='gold-starfire'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/gold-starfire/cover-fire-top.webp'), url('/images/lantern/looks/gold-starfire/cover-fire-bot.webp'),
+    url('/images/lantern/looks/gold-starfire/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='gold-starfire-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/gold-starfire-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='gold-starfire-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/gold-starfire-black/cover-fire-top.webp'), url('/images/lantern/looks/gold-starfire-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/gold-starfire-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='ice-starfire'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/ice-starfire/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='ice-starfire'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/ice-starfire/cover-fire-top.webp'), url('/images/lantern/looks/ice-starfire/cover-fire-bot.webp'),
+    url('/images/lantern/looks/ice-starfire/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='ice-starfire-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/ice-starfire-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='ice-starfire-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/ice-starfire-black/cover-fire-top.webp'), url('/images/lantern/looks/ice-starfire-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/ice-starfire-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='rainbow-starfire'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/rainbow-starfire/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='rainbow-starfire'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/rainbow-starfire/cover-fire-top.webp'), url('/images/lantern/looks/rainbow-starfire/cover-fire-bot.webp'),
+    url('/images/lantern/looks/rainbow-starfire/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='rainbow-starfire-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/rainbow-starfire-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='rainbow-starfire-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/rainbow-starfire-black/cover-fire-top.webp'), url('/images/lantern/looks/rainbow-starfire-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/rainbow-starfire-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='white-starfire'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/white-starfire/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='white-starfire'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/white-starfire/cover-fire-top.webp'), url('/images/lantern/looks/white-starfire/cover-fire-bot.webp'),
+    url('/images/lantern/looks/white-starfire/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='white-starfire-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/white-starfire-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='white-starfire-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/white-starfire-black/cover-fire-top.webp'), url('/images/lantern/looks/white-starfire-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/white-starfire-black/cover-fire-mid.webp');
+}
 @media (max-width: 640px) {
+  .ln-app[data-ln-look-flame='rainbow'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/rainbow/cover-fire-page-top.webp'), url('/images/lantern/looks/rainbow/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/rainbow/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='rainbow-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/rainbow-black/cover-fire-page-top.webp'), url('/images/lantern/looks/rainbow-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/rainbow-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='starfire'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/starfire/cover-fire-page-top.webp'), url('/images/lantern/looks/starfire/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/starfire/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='starfire-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/starfire-black/cover-fire-page-top.webp'), url('/images/lantern/looks/starfire-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/starfire-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='red-starfire'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/red-starfire/cover-fire-page-top.webp'), url('/images/lantern/looks/red-starfire/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/red-starfire/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='red-starfire-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/red-starfire-black/cover-fire-page-top.webp'), url('/images/lantern/looks/red-starfire-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/red-starfire-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='blue-starfire'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/blue-starfire/cover-fire-page-top.webp'), url('/images/lantern/looks/blue-starfire/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/blue-starfire/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='blue-starfire-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/blue-starfire-black/cover-fire-page-top.webp'), url('/images/lantern/looks/blue-starfire-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/blue-starfire-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='green-starfire'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/green-starfire/cover-fire-page-top.webp'), url('/images/lantern/looks/green-starfire/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/green-starfire/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='green-starfire-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/green-starfire-black/cover-fire-page-top.webp'), url('/images/lantern/looks/green-starfire-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/green-starfire-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='violet-starfire'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/violet-starfire/cover-fire-page-top.webp'), url('/images/lantern/looks/violet-starfire/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/violet-starfire/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='violet-starfire-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/violet-starfire-black/cover-fire-page-top.webp'), url('/images/lantern/looks/violet-starfire-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/violet-starfire-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='pink-starfire'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/pink-starfire/cover-fire-page-top.webp'), url('/images/lantern/looks/pink-starfire/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/pink-starfire/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='pink-starfire-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/pink-starfire-black/cover-fire-page-top.webp'), url('/images/lantern/looks/pink-starfire-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/pink-starfire-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='teal-starfire'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/teal-starfire/cover-fire-page-top.webp'), url('/images/lantern/looks/teal-starfire/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/teal-starfire/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='teal-starfire-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/teal-starfire-black/cover-fire-page-top.webp'), url('/images/lantern/looks/teal-starfire-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/teal-starfire-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='copper-starfire'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/copper-starfire/cover-fire-page-top.webp'), url('/images/lantern/looks/copper-starfire/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/copper-starfire/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='copper-starfire-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/copper-starfire-black/cover-fire-page-top.webp'), url('/images/lantern/looks/copper-starfire-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/copper-starfire-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='gold-starfire'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/gold-starfire/cover-fire-page-top.webp'), url('/images/lantern/looks/gold-starfire/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/gold-starfire/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='gold-starfire-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/gold-starfire-black/cover-fire-page-top.webp'), url('/images/lantern/looks/gold-starfire-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/gold-starfire-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='ice-starfire'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/ice-starfire/cover-fire-page-top.webp'), url('/images/lantern/looks/ice-starfire/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/ice-starfire/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='ice-starfire-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/ice-starfire-black/cover-fire-page-top.webp'), url('/images/lantern/looks/ice-starfire-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/ice-starfire-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='rainbow-starfire'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/rainbow-starfire/cover-fire-page-top.webp'), url('/images/lantern/looks/rainbow-starfire/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/rainbow-starfire/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='rainbow-starfire-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/rainbow-starfire-black/cover-fire-page-top.webp'), url('/images/lantern/looks/rainbow-starfire-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/rainbow-starfire-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='white-starfire'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/white-starfire/cover-fire-page-top.webp'), url('/images/lantern/looks/white-starfire/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/white-starfire/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='white-starfire-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/white-starfire-black/cover-fire-page-top.webp'), url('/images/lantern/looks/white-starfire-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/white-starfire-black/cover-fire-page-mid.webp');
+  }
   .ln-app[data-ln-look-flame='pink'][data-ln-cover='fire'] .ln-cover {
     background-image:
       url('/images/lantern/looks/pink/cover-fire-page-top.webp'), url('/images/lantern/looks/pink/cover-fire-page-bot.webp'),
@@ -3673,4 +5015,188 @@
   .ln-inspect-art.is-back > * {
     animation: none;
   }
+}
+
+/* The signal lanterns (an event, 2026-12-27): five hung over the fire, each a button, burning
+   or dark. In a scene across its top (as Discord's picture, api/_lantern_eventpic.js); with no
+   scene, in a row above the brazier. */
+.ln-signal {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0 0 4px;
+}
+.ln-signal[hidden],
+.ln-app.is-round .ln-signal {
+  display: none;
+}
+.ln-app.has-scene .ln-signal {
+  position: absolute;
+  top: 0;
+  left: 9%;
+  right: 9%;
+  z-index: 3;
+  margin: 0;
+}
+.ln-sig {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* (hung a little lower towards the middle) */
+.ln-sig:nth-child(2),
+.ln-sig:nth-child(4) {
+  margin-top: 10%;
+}
+.ln-sig:nth-child(3) {
+  margin-top: 14%;
+}
+.ln-sig img {
+  grid-area: 1 / 1;
+  width: min(56%, 62px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+}
+.ln-sig .ln-sig-lit,
+.ln-sig.is-lit .ln-sig-dark {
+  visibility: hidden;
+}
+.ln-sig.is-lit .ln-sig-lit {
+  visibility: visible;
+  filter: drop-shadow(0 0 10px rgba(255, 179, 71, 0.75));
+}
+.ln-sig-n {
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  border: 2px solid #8a8f98;
+  background: rgba(15, 20, 28, 0.85);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.ln-sig.is-lit .ln-sig-n {
+  border-color: #f59e0b;
+}
+.ln-sig:hover:not([aria-disabled='true']) .ln-sig-n {
+  border-color: var(--accent-color);
+}
+.ln-sig:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: -3px;
+}
+.ln-sig[aria-disabled='true'] {
+  cursor: default;
+}
+
+/* The sealed chest (an event, 2026-12-27): the tries so far, three dials of four symbols, and
+   the button that tries the setting */
+.ln-chest {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+.ln-chest-tries {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-chest-tries li {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-card) 70%, transparent);
+  border: 1px solid var(--border-color);
+}
+.ln-chest-code {
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+.ln-chest-right {
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+.ln-chest-who {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--text-muted);
+}
+.ln-chest-none {
+  margin: 0;
+  color: var(--text-muted);
+}
+.ln-chest-dials {
+  display: grid;
+  gap: 6px;
+  justify-content: center;
+}
+.ln-chest-dial {
+  display: grid;
+  grid-template-columns: 1.2em repeat(4, 48px);
+  gap: 6px;
+  align-items: center;
+}
+/* (which dial: 1, 2, 3, as the tries read left to right) */
+.ln-chest-dial::before {
+  content: attr(data-n);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+}
+.ln-dial-btn {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--surface-card);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.ln-dial-btn:hover {
+  border-color: var(--accent-color);
+}
+.ln-dial-btn[aria-pressed='true'] {
+  border-color: var(--ln-brass, #b08d57);
+  background: color-mix(in srgb, var(--ln-brass, #b08d57) 28%, var(--surface-card));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ln-brass, #b08d57) 45%, transparent);
+}
+.ln-dial-btn:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.ln-chest > .ln-ev-btn {
+  justify-self: center;
+}
+/* (the symbols' names, for a screen reader: the emoji themselves are hidden from it) */
+.ln-chest-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

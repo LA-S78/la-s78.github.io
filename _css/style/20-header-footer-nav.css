@@ -161,7 +161,7 @@ html.kb-open footer {
   max-width: 72px;
   min-width: 0;
   height: 46px;
-  padding: 4px 4px;
+  padding: 2px 1px; /* "Calendario", "Календарь" just fit a 360px phone */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -178,6 +178,7 @@ html.kb-open footer {
 }
 .nav-item span {
   max-width: 100%;
+  line-height: 1.3; /* room for the tail of a "g", which overflow would cut */
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

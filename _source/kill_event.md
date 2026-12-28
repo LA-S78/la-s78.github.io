@@ -89,7 +89,7 @@ Every player on the map has a coloured marker. The banner at the top shows which
 ---
 layout: guides
 title: "Kill-Event"
-subtitle: "Überfall auf deinen Allianz-Duell-Gegner"
+subtitle: "Überfall auf deinen Gegner im Allianz-Duell"
 active_nav: guides
 guide_id: "kill_event"
 nav_links:
@@ -103,22 +103,22 @@ nav_links:
 
 === pane--de--events--kill_event--01--travel ===
 ---
-title: "Ankunft"
+title: "Hinreise"
 nav_id: "travel"
 parent_guide: "kill_event"
 lang: "de"
 order: 1
 ---
 
-Das Kill Event wird auf dem Server deines **Allianz-Duell**-Gegners ausgetragen. So gelangst du dorthin:
+Das Kill-Event wird auf dem Server deines Gegners im **Allianz-Duell** ausgetragen. So gelangst du dorthin:
 
 1. Öffne das **Allianz-Duell**-Event: Das Symbol befindet sich auf der rechten Seite deiner Stadtansicht.
 2. Gehe zum Tab **Überfall**.
 3. Tippe auf **Los**. Du wirst zum Server deines Gegners teleportiert.
 
 <div class="guide-shots">
-<img src="/images/guides/kill-event-travel-map.webp" alt="Das Allianz-Duell-Event-Symbol in der Stadtansicht" class="blueprint-img" width="302" height="304" loading="lazy">
-<img src="/images/guides/kill-event-travel-raid.webp" alt="Der Reiter für Überfälle im Allianz-Duell mit der Los-Schaltfläche" class="blueprint-img" width="161" height="304" loading="lazy">
+<img src="/images/guides/kill-event-travel-map.webp" alt="Das Symbol des Allianz-Duells in der Stadtansicht" class="blueprint-img" width="302" height="304" loading="lazy">
+<img src="/images/guides/kill-event-travel-raid.webp" alt="Der Tab „Überfall“ im Allianz-Duell mit der Schaltfläche „Los“" class="blueprint-img" width="161" height="304" loading="lazy">
 </div>
 
 === pane--de--events--kill_event--02--home ===
@@ -141,7 +141,7 @@ Der **blaue Pfeil** neben dem **!** oben auf dem Bildschirm teleportiert dich zu
 
 === pane--de--events--kill_event--03--targets ===
 ---
-title: "Wen man angreifen sollte"
+title: "Wen angreifen"
 nav_id: "targets"
 parent_guide: "kill_event"
 lang: "de"
@@ -152,11 +152,11 @@ Jeder Spieler auf der Karte hat eine farbige Markierung. Das Banner oben zeigt a
 
 #### Auf dem Server deines Gegners
 
-* <span class="map-pin is-bright-red" aria-hidden="true"></span> **Hellrot:** dein Gegner. Greife ihn an.
-* <span class="map-pin is-light-red" aria-hidden="true"></span> **Lichtrot:** ein Spieler vom Server deines Gegners, aber nicht dein Gegner.
+* <span class="map-pin is-bright-red" aria-hidden="true"></span> **Leuchtend rot:** dein Gegner. Greife ihn an.
+* <span class="map-pin is-light-red" aria-hidden="true"></span> **Hellrot:** ein Spieler vom Server deines Gegners, aber nicht dein Gegner.
 
 <div class="guide-shots">
-<img src="/images/guides/kill-event-targets-enemy.webp" alt="Hellrote und leuchtend rote Markierungen auf dem gegnerischen Server" class="blueprint-img" width="192" height="257" loading="lazy">
+<img src="/images/guides/kill-event-targets-enemy.webp" alt="Leuchtend rote und hellrote Markierungen auf dem gegnerischen Server" class="blueprint-img" width="192" height="257" loading="lazy">
 </div>
 
 #### Auf deinem Heimatserver
@@ -164,7 +164,7 @@ Jeder Spieler auf der Karte hat eine farbige Markierung. Das Banner oben zeigt a
 * <span class="map-pin is-blue" aria-hidden="true"></span> **Blau:** deine eigene Allianz. Du kannst sie nicht angreifen.
 * <span class="map-pin is-white" aria-hidden="true"></span> **Weiß:** Mitglieder deines Servers. Greife sie **nicht** an.
 * <span class="map-pin is-red" aria-hidden="true"></span> **Rot:** dein Gegner. Greife ihn an.
-* <span class="map-pin is-yellow" aria-hidden="true"></span> **Gelb:** dringt in deinen Server ein. Greife sie an, wenn ihr Standort geteilt wird.
+* <span class="map-pin is-yellow" aria-hidden="true"></span> **Gelb:** Eindringlinge auf deinem Server. Greife sie an, wenn ihr Standort geteilt wird.
 
 <div class="guide-shots">
 <img src="/images/guides/kill-event-targets-home.webp" alt="Blaue und rote Markierungen auf deinem Heimatserver" class="blueprint-img" width="200" height="257" loading="lazy">
@@ -175,7 +175,7 @@ Jeder Spieler auf der Karte hat eine farbige Markierung. Das Banner oben zeigt a
 ---
 layout: guides
 title: "Evento de Kills"
-subtitle: "Atacando a tu oponente en el Duelo de Alianzas"
+subtitle: "Ataques a tu rival del Duelo de Alianzas"
 active_nav: guides
 guide_id: "kill_event"
 nav_links:
@@ -234,34 +234,34 @@ lang: "es"
 order: 3
 ---
 
-Cada jugador en el mapa tiene un marcador de color. El estandarte superior muestra qué servidor estás viendo.
+Cada jugador del mapa tiene un marcador de color. La barra superior muestra qué servidor estás viendo.
 
 #### En el servidor de tu oponente
 
-* <span class="map-pin is-bright-red" aria-hidden="true"></span> **Rojo brillante:** tu oponente. Atácalos.
+* <span class="map-pin is-bright-red" aria-hidden="true"></span> **Rojo brillante:** tu oponente. Atácalo.
 * <span class="map-pin is-light-red" aria-hidden="true"></span> **Rojo claro:** un jugador del servidor de tu oponente, pero no es tu oponente.
 
 <div class="guide-shots">
 <img src="/images/guides/kill-event-targets-enemy.webp" alt="Marcadores rojo brillante y rojo claro en el servidor del oponente" class="blueprint-img" width="192" height="257" loading="lazy">
 </div>
 
-#### En tu servidor local
+#### En tu propio servidor
 
 * <span class="map-pin is-blue" aria-hidden="true"></span> **Azul:** tu propia alianza. No puedes atacarlos.
 * <span class="map-pin is-white" aria-hidden="true"></span> **Blanco:** miembros de tu servidor. **No** los ataques.
-* <span class="map-pin is-red" aria-hidden="true"></span> **Rojo:** tu oponente. Atácalos.
-* <span class="map-pin is-yellow" aria-hidden="true"></span> **Amarillo:** invadiendo tu servidor. Atácalos si su ubicación está compartida.
+* <span class="map-pin is-red" aria-hidden="true"></span> **Rojo:** tu oponente. Atácalo.
+* <span class="map-pin is-yellow" aria-hidden="true"></span> **Amarillo:** invasores de tu servidor. Atácalos si alguien comparte su ubicación.
 
 <div class="guide-shots">
-<img src="/images/guides/kill-event-targets-home.webp" alt="Marcadores azules y rojos en tu servidor local" class="blueprint-img" width="200" height="257" loading="lazy">
-<img src="/images/guides/kill-event-targets-home-2.webp" alt="Marcadores blancos y amarillos en tu servidor local" class="blueprint-img" width="206" height="257" loading="lazy">
+<img src="/images/guides/kill-event-targets-home.webp" alt="Marcadores azules y rojos en tu propio servidor" class="blueprint-img" width="200" height="257" loading="lazy">
+<img src="/images/guides/kill-event-targets-home-2.webp" alt="Marcadores blancos y amarillos en tu propio servidor" class="blueprint-img" width="206" height="257" loading="lazy">
 </div>
 
 === guide--fr--events--kill_event ===
 ---
 layout: guides
-title: "Événement de mise à mort"
-subtitle: "Piller votre adversaire du Duel d'Alliances"
+title: "Événement de Kills"
+subtitle: "Attaquer votre adversaire du Duel d'Alliances"
 active_nav: guides
 guide_id: "kill_event"
 nav_links:
@@ -282,7 +282,7 @@ lang: "fr"
 order: 1
 ---
 
-L'événement de mise à mort se déroule sur le serveur de votre adversaire du **Duel d'Alliances**. Pour vous y rendre :
+L'Événement de Kills se déroule sur le serveur de votre adversaire du **Duel d'Alliances**. Pour vous y rendre :
 
 1. Ouvrez l'événement **Duel d'Alliances** : son icône se trouve sur la droite de votre vue de ville.
 2. Allez dans l'onglet **Raid**.
@@ -336,7 +336,7 @@ Chaque joueur sur la carte possède un marqueur coloré. La bannière en haut in
 * <span class="map-pin is-blue" aria-hidden="true"></span> **Bleu :** votre propre alliance. Vous ne pouvez pas les attaquer.
 * <span class="map-pin is-white" aria-hidden="true"></span> **Blanc :** membres de votre serveur. Ne les attaquez **pas**.
 * <span class="map-pin is-red" aria-hidden="true"></span> **Rouge :** votre adversaire. Attaquez-le.
-* <span class="map-pin is-yellow" aria-hidden="true"></span> **Jaune :** envahisseur sur votre serveur. Attaquez-le si sa position est partagée.
+* <span class="map-pin is-yellow" aria-hidden="true"></span> **Jaune :** envahisseurs sur votre serveur. Attaquez-les si leur position est partagée.
 
 <div class="guide-shots">
 <img src="/images/guides/kill-event-targets-home.webp" alt="Marqueurs bleu et rouge sur votre serveur d'origine" class="blueprint-img" width="200" height="257" loading="lazy">
@@ -346,8 +346,8 @@ Chaque joueur sur la carte possède un marqueur coloré. La bannière en haut in
 === guide--ru--events--kill_event ===
 ---
 layout: guides
-title: "Событие на убийство"
-subtitle: "Нападение на противника в Дуэли Альянсов"
+title: "Событие убийств"
+subtitle: "Набеги на противника по Дуэли Альянсов"
 active_nav: guides
 guide_id: "kill_event"
 nav_links:
@@ -361,22 +361,22 @@ nav_links:
 
 === pane--ru--events--kill_event--01--travel ===
 ---
-title: "Как попасть на сервер врага"
+title: "Как добраться"
 nav_id: "travel"
 parent_guide: "kill_event"
 lang: "ru"
 order: 1
 ---
 
-Событие «Kill Event» проходит на сервере вашего противника по **Дуэли Альянсов**. Чтобы попасть туда:
+Событие убийств проходит на сервере вашего противника по **Дуэли Альянсов**. Чтобы попасть туда:
 
-1. Откройте событие **Дуэль Альянсов**: его иконка находится справа в режиме обзора города.
+1. Откройте событие **Дуэль Альянсов**: его значок находится справа на экране города.
 2. Перейдите во вкладку **Рейд**.
 3. Нажмите **Перейти**. Вы будете телепортированы на сервер, где находится ваш противник.
 
 <div class="guide-shots">
-<img src="/images/guides/kill-event-travel-map.webp" alt="Иконка события Дуэль Альянсов в режиме обзора города" class="blueprint-img" width="302" height="304" loading="lazy">
-<img src="/images/guides/kill-event-travel-raid.webp" alt="Вкладка Рейд в Дуэли Альянсов с кнопкой Перейти" class="blueprint-img" width="161" height="304" loading="lazy">
+<img src="/images/guides/kill-event-travel-map.webp" alt="Значок события Дуэль Альянсов на экране города" class="blueprint-img" width="302" height="304" loading="lazy">
+<img src="/images/guides/kill-event-travel-raid.webp" alt="Вкладка «Рейд» в Дуэли Альянсов с кнопкой «Перейти»" class="blueprint-img" width="161" height="304" loading="lazy">
 </div>
 
 === pane--ru--events--kill_event--02--home ===
@@ -388,7 +388,7 @@ lang: "ru"
 order: 2
 ---
 
-**Синяя стрелка** рядом с символом **!** в верхней части экрана телепортирует вас обратно на ваш родной сервер.
+**Синяя стрелка** рядом со знаком **!** в верхней части экрана телепортирует вас обратно на ваш сервер.
 
 <div class="guide-shots">
 <img src="/images/guides/kill-event-home-bar.webp" alt="Панель сервера с синей стрелкой рядом с восклицательным знаком" class="blueprint-img" width="375" height="53" loading="lazy">
@@ -406,34 +406,34 @@ lang: "ru"
 order: 3
 ---
 
-Каждый игрок на карте имеет цветной маркер. Баннер в верхней части экрана показывает, сервер какого противника вы просматриваете.
+У каждого игрока на карте есть цветной маркер. Баннер вверху показывает, какой сервер вы просматриваете.
 
 #### На сервере противника
 
 * <span class="map-pin is-bright-red" aria-hidden="true"></span> **Ярко-красный:** ваш противник. Атакуйте его.
-* <span class="map-pin is-light-red" aria-hidden="true"></span> **Светло-красный:** игрок с сервера вашего противника, но не ваша цель.
+* <span class="map-pin is-light-red" aria-hidden="true"></span> **Светло-красный:** игрок с сервера вашего противника, но не ваш противник.
 
 <div class="guide-shots">
 <img src="/images/guides/kill-event-targets-enemy.webp" alt="Ярко-красные и светло-красные маркеры на сервере противника" class="blueprint-img" width="192" height="257" loading="lazy">
 </div>
 
-#### На вашем родном сервере
+#### На вашем сервере
 
 * <span class="map-pin is-blue" aria-hidden="true"></span> **Синий:** ваш альянс. Вы не можете атаковать их.
-* <span class="map-pin is-white" aria-hidden="true"></span> **Белый:** участники вашего сервера. **Не** атакуйте их.
+* <span class="map-pin is-white" aria-hidden="true"></span> **Белый:** игроки вашего сервера. **Не** атакуйте их.
 * <span class="map-pin is-red" aria-hidden="true"></span> **Красный:** ваш противник. Атакуйте его.
-* <span class="map-pin is-yellow" aria-hidden="true"></span> **Желтый:** захватчики вашего сервера. Атакуйте их, если их местоположение раскрыто.
+* <span class="map-pin is-yellow" aria-hidden="true"></span> **Желтый:** захватчики на вашем сервере. Атакуйте их, если кто-то поделился их координатами.
 
 <div class="guide-shots">
-<img src="/images/guides/kill-event-targets-home.webp" alt="Синие и красные маркеры на вашем родном сервере" class="blueprint-img" width="200" height="257" loading="lazy">
-<img src="/images/guides/kill-event-targets-home-2.webp" alt="Белые и желтые маркеры на вашем родном сервере" class="blueprint-img" width="206" height="257" loading="lazy">
+<img src="/images/guides/kill-event-targets-home.webp" alt="Синие и красные маркеры на вашем сервере" class="blueprint-img" width="200" height="257" loading="lazy">
+<img src="/images/guides/kill-event-targets-home-2.webp" alt="Белые и желтые маркеры на вашем сервере" class="blueprint-img" width="206" height="257" loading="lazy">
 </div>
 
 === guide--tr--events--kill_event ===
 ---
 layout: guides
 title: "Öldürme Etkinliği"
-subtitle: "İttifak Düellosu rakibine baskın yapmak"
+subtitle: "İttifak Düellosu rakibinize baskın"
 active_nav: guides
 guide_id: "kill_event"
 nav_links:
@@ -485,7 +485,7 @@ Ekranın üst kısmındaki **!** işaretinin yanındaki **mavi ok**, sizi kendi 
 
 === pane--tr--events--kill_event--03--targets ===
 ---
-title: "Kimi Vurmalı"
+title: "Kime Saldırmalı"
 nav_id: "targets"
 parent_guide: "kill_event"
 lang: "tr"
@@ -496,7 +496,7 @@ Haritadaki her oyuncunun renkli bir işaretçisi vardır. Üstteki başlık, han
 
 #### Rakibinizin sunucusunda
 
-* <span class="map-pin is-bright-red" aria-hidden="true"></span> **Parlak kırmızı:** rakibiniz. Onları vurun.
+* <span class="map-pin is-bright-red" aria-hidden="true"></span> **Parlak kırmızı:** rakibiniz. Ona saldırın.
 * <span class="map-pin is-light-red" aria-hidden="true"></span> **Açık kırmızı:** rakibinizin sunucusundan bir oyuncu, ancak rakibiniz değil.
 
 <div class="guide-shots">
@@ -505,10 +505,10 @@ Haritadaki her oyuncunun renkli bir işaretçisi vardır. Üstteki başlık, han
 
 #### Kendi sunucunuzda
 
-* <span class="map-pin is-blue" aria-hidden="true"></span> **Mavi:** kendi ittifakınız. Onları vuramazsınız.
-* <span class="map-pin is-white" aria-hidden="true"></span> **Beyaz:** sunucunuzdaki üyeler. Onları **vurmayın**.
-* <span class="map-pin is-red" aria-hidden="true"></span> **Kırmızı:** rakibiniz. Onları vurun.
-* <span class="map-pin is-yellow" aria-hidden="true"></span> **Sarı:** sunucunuzu istila edenler. Konumları paylaşılmışsa onları vurun.
+* <span class="map-pin is-blue" aria-hidden="true"></span> **Mavi:** kendi ittifakınız. Onlara saldıramazsınız.
+* <span class="map-pin is-white" aria-hidden="true"></span> **Beyaz:** sunucunuzun üyeleri. Onlara **saldırmayın**.
+* <span class="map-pin is-red" aria-hidden="true"></span> **Kırmızı:** rakibiniz. Ona saldırın.
+* <span class="map-pin is-yellow" aria-hidden="true"></span> **Sarı:** sunucunuzu istila edenler. Konumları paylaşılırsa onlara saldırın.
 
 <div class="guide-shots">
 <img src="/images/guides/kill-event-targets-home.webp" alt="Kendi sunucunuzda mavi ve kırmızı işaretçiler" class="blueprint-img" width="200" height="257" loading="lazy">
@@ -519,7 +519,7 @@ Haritadaki her oyuncunun renkli bir işaretçisi vardır. Üstteki başlık, han
 ---
 layout: guides
 title: "Подія вбивств"
-subtitle: "Рейди на вашого супротивника по Дуелі Альянсів"
+subtitle: "Рейди на суперника в Дуелі Альянсів"
 active_nav: guides
 guide_id: "kill_event"
 nav_links:
@@ -540,15 +540,15 @@ lang: "uk"
 order: 1
 ---
 
-Kill Event (Подія вбивства) відбувається на сервері вашого суперника по **Дуелі Альянсів**. Щоб потрапити туди:
+Подія вбивств відбувається на сервері вашого суперника в **Дуелі Альянсів**. Щоб потрапити туди:
 
-1. Відкрийте подію **Дуель Альянсів**: її іконка знаходиться праворуч від вигляду вашого міста.
+1. Відкрийте подію **Дуель Альянсів**: її значок розташований праворуч на екрані міста.
 2. Перейдіть на вкладку **Рейд**.
 3. Натисніть **Йти**. Вас буде телепортовано на сервер, де знаходиться ваш суперник.
 
 <div class="guide-shots">
-<img src="/images/guides/kill-event-travel-map.webp" alt="Іконка події Дуель Альянсів на екрані міста" class="blueprint-img" width="302" height="304" loading="lazy">
-<img src="/images/guides/kill-event-travel-raid.webp" alt="Вкладка Рейд у Дуелі Альянсів з кнопкою Йти" class="blueprint-img" width="161" height="304" loading="lazy">
+<img src="/images/guides/kill-event-travel-map.webp" alt="Значок події Дуель Альянсів на екрані міста" class="blueprint-img" width="302" height="304" loading="lazy">
+<img src="/images/guides/kill-event-travel-raid.webp" alt="Вкладка «Рейд» у Дуелі Альянсів з кнопкою «Йти»" class="blueprint-img" width="161" height="304" loading="lazy">
 </div>
 
 === pane--uk--events--kill_event--02--home ===
@@ -560,7 +560,7 @@ lang: "uk"
 order: 2
 ---
 
-**Синя стрілка** поруч із символом **!** у верхній частині екрана телепортує вас назад на ваш власний сервер.
+**Синя стрілка** поруч зі знаком **!** у верхній частині екрана телепортує вас назад на ваш сервер.
 
 <div class="guide-shots">
 <img src="/images/guides/kill-event-home-bar.webp" alt="Панель сервера з синьою стрілкою поруч із знаком оклику" class="blueprint-img" width="375" height="53" loading="lazy">
@@ -578,34 +578,34 @@ lang: "uk"
 order: 3
 ---
 
-Кожен гравець на карті має кольорову позначку. Банер у верхній частині показує, який сервер ви зараз переглядаєте.
+Кожен гравець на карті має кольорову позначку. Банер угорі показує, який сервер ви переглядаєте.
 
 #### На сервері вашого суперника
 
 * <span class="map-pin is-bright-red" aria-hidden="true"></span> **Яскраво-червоний:** ваш суперник. Атакуйте його.
-* <span class="map-pin is-light-red" aria-hidden="true"></span> **Світло-червоний:** гравець із сервера вашого суперника, але не ваш безпосередній опонент.
+* <span class="map-pin is-light-red" aria-hidden="true"></span> **Світло-червоний:** гравець із сервера вашого суперника, але не ваш суперник.
 
 <div class="guide-shots">
 <img src="/images/guides/kill-event-targets-enemy.webp" alt="Яскраво-червоні та світло-червоні позначки на сервері суперника" class="blueprint-img" width="192" height="257" loading="lazy">
 </div>
 
-#### На вашому домашньому сервері
+#### На вашому сервері
 
 * <span class="map-pin is-blue" aria-hidden="true"></span> **Синій:** ваш власний альянс. Ви не можете їх атакувати.
-* <span class="map-pin is-white" aria-hidden="true"></span> **Білий:** учасники вашого сервера. **Не** атакуйте їх.
+* <span class="map-pin is-white" aria-hidden="true"></span> **Білий:** гравці вашого сервера. **Не** атакуйте їх.
 * <span class="map-pin is-red" aria-hidden="true"></span> **Червоний:** ваш суперник. Атакуйте його.
-* <span class="map-pin is-yellow" aria-hidden="true"></span> **Жовтий:** загарбники на вашому сервері. Атакуйте їх, якщо їхнє місцезнаходження відкрите.
+* <span class="map-pin is-yellow" aria-hidden="true"></span> **Жовтий:** загарбники на вашому сервері. Атакуйте їх, якщо хтось поділився їхніми координатами.
 
 <div class="guide-shots">
-<img src="/images/guides/kill-event-targets-home.webp" alt="Сині та червоні позначки на вашому домашньому сервері" class="blueprint-img" width="200" height="257" loading="lazy">
-<img src="/images/guides/kill-event-targets-home-2.webp" alt="Білі та жовті позначки на вашому домашньому сервері" class="blueprint-img" width="206" height="257" loading="lazy">
+<img src="/images/guides/kill-event-targets-home.webp" alt="Сині та червоні позначки на вашому сервері" class="blueprint-img" width="200" height="257" loading="lazy">
+<img src="/images/guides/kill-event-targets-home-2.webp" alt="Білі та жовті позначки на вашому сервері" class="blueprint-img" width="206" height="257" loading="lazy">
 </div>
 
 === guide--it--events--kill_event ===
 ---
 layout: guides
 title: "Evento Uccisioni"
-subtitle: "Attaccare l'avversario del Duello tra Alleanze"
+subtitle: "Attaccare il tuo avversario nel Duello tra Alleanze"
 active_nav: guides
 guide_id: "kill_event"
 nav_links:
@@ -646,7 +646,7 @@ lang: "it"
 order: 2
 ---
 
-La **freccia blu** accanto al punto esclamativo **!** in cima allo schermo ti teletrasporta indietro al tuo server.
+La **freccia blu** accanto al **!** in cima allo schermo ti riporta sul tuo server.
 
 <div class="guide-shots">
 <img src="/images/guides/kill-event-home-bar.webp" alt="La barra del server, con la freccia blu accanto al punto esclamativo" class="blueprint-img" width="375" height="53" loading="lazy">
@@ -664,7 +664,7 @@ lang: "it"
 order: 3
 ---
 
-Ogni giocatore sulla mappa ha un indicatore colorato. Il banner in alto mostra su quale server ti trovi.
+Ogni giocatore sulla mappa ha un indicatore colorato. La barra in alto mostra quale server stai guardando.
 
 #### Sul server del tuo avversario
 
@@ -680,7 +680,7 @@ Ogni giocatore sulla mappa ha un indicatore colorato. Il banner in alto mostra s
 * <span class="map-pin is-blue" aria-hidden="true"></span> **Blu:** la tua alleanza. Non puoi attaccarli.
 * <span class="map-pin is-white" aria-hidden="true"></span> **Bianco:** membri del tuo server. **Non** attaccarli.
 * <span class="map-pin is-red" aria-hidden="true"></span> **Rosso:** il tuo avversario. Attaccalo.
-* <span class="map-pin is-yellow" aria-hidden="true"></span> **Giallo:** invasori del tuo server. Attaccali se la loro posizione è condivisa.
+* <span class="map-pin is-yellow" aria-hidden="true"></span> **Giallo:** invasori del tuo server. Attaccali se la loro posizione viene condivisa.
 
 <div class="guide-shots">
 <img src="/images/guides/kill-event-targets-home.webp" alt="Indicatori blu e rossi sul tuo server" class="blueprint-img" width="200" height="257" loading="lazy">

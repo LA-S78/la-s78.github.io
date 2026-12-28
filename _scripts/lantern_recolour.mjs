@@ -110,8 +110,17 @@ export function amount(mask, data, cold, i) {
   return k;
 }
 
-/** One frame (raw RGBA, w × h) in a colour that is a hue. */
-export function hueFrame(data, w, h, { hue, sat, rich = 0 }, cold) {
+/**
+ * The rainbow's hue at a pixel of a frame or cover: round the picture's middle, once (red at the
+ * top, turning clockwise), so a ring of fire runs through every colour and a book's edges do.
+ */
+export const rainbowAt = (w, h) => (i) => {
+  const a = Math.atan2((i % w) - w / 2, h / 2 - Math.floor(i / w));
+  return ((a / (2 * Math.PI)) * 360 + 360) % 360;
+};
+
+/** One frame (raw RGBA, w × h) in a colour that is a hue (`hueAt`: the hue at pixel i, for the rainbow). */
+export function hueFrame(data, w, h, { hue, sat, rich = 0, hueAt }, cold) {
   const mask = flameMask(data, w, h, false);
   const out = Buffer.from(data);
   for (let i = 0; i < w * h; i++) {
@@ -119,7 +128,11 @@ export function hueFrame(data, w, h, { hue, sat, rich = 0 }, cold) {
     if (k <= 0.01) continue;
     const [ph, s, v] = hsv(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
     // `rich` (red): the flame's pale heart made deeper, or it reads as pink
-    const c = rgb(turn(hue, ph), Math.min(1, (s + (1 - s) * rich) * sat), v * (1 - 0.1 * rich));
+    const c = rgb(
+      turn(hueAt ? hueAt(i) : hue, ph),
+      Math.min(1, (s + (1 - s) * rich) * sat),
+      v * (1 - 0.1 * rich),
+    );
     for (let j = 0; j < 3; j++) out[i * 4 + j] = Math.round(data[i * 4 + j] * (1 - k) + c[j] * k);
   }
   return out;
@@ -183,15 +196,19 @@ export function blackFrame(data, w, h, cold, rim = RIM) {
  * flame turns black, its tongues the colour, and its hottest licks pale. Only what the colours
  * change (hueFrame's mask) is touched, so metal and parchment stay as painted.
  */
-export function inkyFrame(data, w, h, { hue, sat }, cold) {
+export function inkyFrame(data, w, h, { hue, sat, hueAt }, cold) {
   const mask = flameMask(data, w, h, false);
   const out = Buffer.from(data);
-  const bright = rgb(hue, Math.min(1, sat * 0.95), 1);
-  const pale = rgb(hue, sat * 0.3, 1);
+  let bright = rgb(hue, Math.min(1, sat * 0.95), 1);
+  let pale = rgb(hue, sat * 0.3, 1);
   for (let i = 0; i < w * h; i++) {
     const k = amount(mask, data, cold, i);
     if (k <= 0.01) continue;
     const [, s, v] = hsv(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
+    if (hueAt) {
+      bright = rgb(hueAt(i), Math.min(1, sat * 0.95), 1);
+      pale = rgb(hueAt(i), sat * 0.3, 1);
+    }
     // Heat: bright and yellow-white is hottest; deep orange and red, the flame's dim body
     const heat = v * (1 - 0.35 * s);
     const lit = smooth(0.5, 0.74, heat);

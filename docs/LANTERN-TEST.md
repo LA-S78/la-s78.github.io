@@ -40,7 +40,7 @@ There are two places to test:
       next rewarded stoke is (**My rewards now** in the panel clears it). The drop chance follows
       the oil (**Oil 95%**: 20% and "Best drop odds"; **Oil 30%**: 5%). Let it go cold: level 1,
       the best streak kept. In Discord the message reads "Level n · lit … · best n".
-- [ ] **Events:** test panel **A gale now**: a box above the Stoke button and a line and a
+- [ ] **Events:** test panel **A gale now**: a box under the Stoke button and a line and a
       🛡️ button on the Discord message; the oil falls three times as fast. Four players shield
       it (each +10 XP, +4 coins): "held off by …". **An oil thief now**: five barrels; each player
       searches one (the searched ones grey out); the finder gets +20 XP, +10 coins and the stolen
@@ -70,9 +70,16 @@ There are two places to test:
       booster, beacon level, a sticker fell out), "⭐ Level n · x/y XP" and "⏳ Next stoke in 1
       minute (someone else's) · your rewards again in 10 minutes". The page's toast shows the
       same lines (the first coloured, sticker names bold); a claim and each event button too.
-- [ ] **Caravan and damp wood:** test panel **A caravan now** (it works on a cold beacon too):
-      🪙 Chip in 10 (n/60), with too few coins "That takes 10 coins". At 60 the barrel goes in
-      (+40%); on a cold beacon it's lit again at 40% back at the level it had when it went cold.
+- [ ] **Rescue caravan:** let a fire of level 5 or more go cold (or test panel **A caravan
+      now** at a cold beacon, any level): "A rescue caravan!", the level it brings back, its
+      price (50 + 5 a level), 🪙 Chip in and 👋 Send it away (0/4). A player with fewer coins
+      than a chip gives what they have; with none, "You have no coins to chip in". Paid: the
+      fire is back at that level at 40%. Out again within the hour: half as much again. Four
+      players sending it away: it leaves, coins back at once, nobody gets a sticker. Relight a
+      cold fire before the check: the caravan still comes and still brings the level back.
+- [ ] **Caravan and damp wood:** test panel **A caravan now** at a lit beacon:
+      🪙 Chip in 10 (n/60); with fewer coins a press gives what the player has. At 60 the barrel
+      goes in (+40%). 👋 Send it away works here too (4 players).
       **End the event** before it's paid: at the next 5-minute check everyone's coins come back
       ("left unpaid: the coins went back"). **Damp wood now**: the Stoke button says +6%, a stoke
       says the wood is damp; 🪵 Dry the wood (3 players, each +10 XP, +4 coins) or 🔥 Dry kindling
@@ -80,6 +87,10 @@ There are two places to test:
       caravan waits, rolling the barrel over once it's paid (in Discord too); damp wood: rain,
       wet logs at the brazier's foot and steam rising over the flames (in Discord the rain holds
       still); a coin pouch and a bundle of kindling on their buttons.
+- [ ] **Shooting star:** test panel **Shooting star now**: the star crosses the top of the scene every
+      few seconds, 🌠 Make a wish works once a player and says what it brought (coins, XP or a
+      sticker). The Stoke button works all the while. After 5 minutes (or **End the event**) the
+      outcome says how many wishes were made and who found a sticker, in Discord too.
 - [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
       and **Wipe stickers** each clear only that. **Wipe the test game**: everything.
 
@@ -208,18 +219,25 @@ Pick 3 to 5 players, ideally in different time zones.
       it: "Approved: joins with the next update". Send another and reject it (press twice): it
       disappears. After the next update the approved one says "In the game"; clear it.
 - [ ] **Tabs (page, 2026-12-18):** on a phone, the game is at the top and a row of six tabs
-      under it (Album, Profile, Shop, Trader, Style, Fire; Trader only while the trader is
-      there), all in one row with no sideways scrolling. Only one part shows at a time, so the
-      page is much shorter. Each tab works: buying in the Shop, the trader's goal, flame
-      colours and titles in Style (the "bought" message shows just under the tabs), and the
-      fire's numbers in Fire (Stewards: the Theme menu there; on the test site the Test panel
-      too). Reload: the same tab is open. With a keyboard, the arrow keys move between tabs.
-      Also try it in the Discord Activity.
+      under it (Album, Profile, Ranking, Shop, Style, Fire), all in one row with no sideways scrolling.
+      Only one part shows at a time, so the page is much shorter. Each tab works: buying in the
+      Shop, its Shop / Trader switch (reload: the same side is open) and the trader's goal,
+      flame colours and titles in Style (the "bought" message shows just under the tabs), and
+      the fire's numbers in Fire (Stewards: the Theme menu there; on the test site the Test
+      panel too). Reload: the same tab is open. With a keyboard, the arrow keys move between
+      tabs. Also try it in the Discord Activity.
+- [ ] **Ranking (page):** the Ranking tab shows the same ten, in the same order, as
+      `/fire-stats` for the same board and time. Your row is outlined; outside the ten, your
+      place is under the list. Each board and time range loads when picked.
 - [ ] **Duplicates (page album):** next to By rank / By rarity, **Duplicates** with how many
       stickers have a spare copy. On: only those stickers show (with either sort, guests
       too); a sticker with one plain and one Shiny copy is not a duplicate (neither can go).
       Burn or reroll the spare in its view and it drops out. With no spares: a line says so.
       Off again (or reload): the whole album.
+- [ ] **The album folds (page, on a phone):** Officers is open, every other section is one
+      line with how many you hold. Tap a heading: it opens; reload: it's still open. Find a
+      sticker for a folded section: a red dot on its heading until you open it. Duplicates,
+      Owned or a part chosen in Show: everything with a match is open.
 - [ ] **Burn animation (page):** open a sticker with a spare and burn it (press twice): the
       sticker burns away from the bottom up (flames, a scorched edge, embers), the coins pop
       up, the sticker comes back and the toast says what you got. The buttons can't be
@@ -279,10 +297,16 @@ Pick 3 to 5 players, ideally in different time zones.
       only you). Both menus redraw it: each stat and each time range. Claim a sticker and have
       someone else press Claim on the same one within a minute: "Most stickers snatched" shows
       you with 1. Stokes show under "Most stokes" for today, the week and the month.
+- [ ] **Monday's recap**: on a Monday, soon after 08:00 UTC, one card in the game's channel with
+      last week's top three for each board, pinging nobody. It matches what `/fire-stats` showed
+      for **This week** late on Sunday.
 - [ ] `/lantern` is gone from Discord's command list; `/fire` does everything it did.
 - [ ] **📖** (My album) and `/fire action:📖 My album` show each player their own stickers,
-      as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages
-      (four spreads); the missing stickers are silhouettes. Check it on a phone too.
+      as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages.
+      Only stickers the player has are in it; each heading counts its section ("Heroes · 5/31"),
+      and the achievements at the end are all there, missing ones as silhouettes. **Jump to…**
+      opens a section, in a shared album too. A player with none sees one empty spread, then the
+      achievements. Check it on a phone too.
 - [ ] **Spark rounds on the page:** a Steward presses the test panel's **Start a spark round**
       (or a stoke starts one). On the page (several players, phones too, and in the Activity):
       five lanterns hanging from a rope over the beacon, swaying a little, sparks rising to

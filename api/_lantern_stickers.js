@@ -27,6 +27,12 @@
 //           Puppet's keeps its outlined bar and still strings, her Shiny's bar tilts and
 //           its strings sway; Bocephus's keeps its drawn lightning, his Shiny's crackles
 //           over a figure with the lightning taken off)
+//   shinyBase a Shiny copy has a picture of its own (owner, 2026-12-25: "shiny bases for
+//           sticker variants that have a unique scene"; sent from the Sticker editor):
+//           images/lantern/stickers/shiny/<id>-base.webp (its raw in raw/shiny/), any size up
+//           to 480 px. The value is when it was sent (the picture's address carries it). Until
+//           the Shiny is animated (`shinyFx`), a Shiny copy shows this still picture on the
+//           page and in Discord; regular copies keep the sticker's own picture
 //   alt     the sticker has alt art (owner, 2026-12-18): images/lantern/stickers/alt/<id>.webp
 //           (`altEdited: <at>`: its picture was replaced from Steward Tools, the one before
 //           kept as old/<id>-alt-<at>.webp)
@@ -48,6 +54,14 @@
 //           characters"): one of the game's own heroes, on a page of its own, "Heroes", after
 //           the guests and before Odds & ends; no player, no rank, and its rarity is the file's
 //           (Epic unless chosen otherwise)
+//   era     not a player either (owner, 2026-12-26: '"era 1" and "era 2" sticker categories',
+//           for things from the game that aren't heroes): 1 or 2, the era of the game it's
+//           from; each era has a page of its own, "Era 1" and "Era 2", after Heroes and before
+//           Odds & ends; no player, no rank, and its rarity is the file's
+//   fire    not a player either (owner, 2026-12-26: 'a "fire game" category'): something from
+//           this game itself (the brazier, the trader, the thief…), on a page of its own,
+//           "Fire game", after the eras and before Odds & ends; no player, no rank, and its
+//           rarity is the file's
 //   tool    made by Steward Tools' New stickers card, not by hand (owner, 2026-12-19: "a
 //           separate flag … so we can review tool-made ones for errors later"); written by
 //           _scripts/add_stickers.py; Sticker art shows a badge and a "Tool-made" filter.
@@ -68,16 +82,33 @@ export const isHero = (s) => Boolean(s.hero);
  * Not a player: a thing worth keeping, on "Odds & ends" (its own page, after the guests), or
  * a hero. No rank, nobody to look up, and its rarity stays the file's.
  */
-export const isExtra = (s) => Boolean(s.extra) || isHero(s);
+/** The eras a sticker can be from (owner, 2026-12-26), and the era of one that is (else 0). */
+export const ERAS = [1, 2];
+export const eraOf = (s) => (ERAS.includes(Number(s.era)) ? Number(s.era) : 0);
+/** From this game itself: on "Fire game" (its own page). */
+export const isFire = (s) => Boolean(s.fire);
+export const isExtra = (s) => Boolean(s.extra) || isHero(s) || eraOf(s) > 0 || isFire(s);
 export const isGuest = (s) =>
   isExtra(s) || Boolean(s.server) || stickerAlliance(s) !== LANTERN_SET.alliance;
 /** A guest from another server (their own page, "Guests from afar"). */
 export const isAfar = (s) => Boolean(s.server);
-/** The group a sticker off the set's pages is shown in: an alliance's tag, 'afar', 'heroes' or 'extras'. */
+/** The group a sticker off the set's pages is shown in: an alliance's tag, 'afar', 'heroes', 'era1', 'era2', 'fire' or 'extras'. */
 export const guestGroup = (s) =>
-  isHero(s) ? 'heroes' : isExtra(s) ? 'extras' : isAfar(s) ? 'afar' : stickerAlliance(s);
-/** Those groups' order: alliance tags alphabetically, then 'afar' (other servers), 'heroes', 'extras'. */
-const LAST = { afar: 1, heroes: 2, extras: 3 };
+  isHero(s)
+    ? 'heroes'
+    : eraOf(s)
+      ? `era${eraOf(s)}`
+      : isFire(s)
+        ? 'fire'
+        : isExtra(s)
+          ? 'extras'
+          : isAfar(s)
+            ? 'afar'
+            : stickerAlliance(s);
+/** An era's group ('era1') to its number, else 0. */
+export const eraOfGroup = (tag) => Number(/^era(\d)$/.exec(String(tag))?.[1]) || 0;
+/** Those groups' order: alliance tags alphabetically, then 'afar' (other servers), 'heroes', the eras, 'fire', 'extras'. */
+const LAST = { afar: 1, heroes: 2, era1: 3, era2: 4, fire: 5, extras: 6 };
 export const afarLast = (a, b) => (LAST[a] || 0) - (LAST[b] || 0) || a.localeCompare(b);
 /** Which member list a sticker's player is looked up in: 'WLO', or '80:7TH' on another server. */
 export const memberList = (s) =>
@@ -86,11 +117,11 @@ export const memberList = (s) =>
 // prettier-ignore
 export const STICKERS = [
   // JJosh's picture in the mock-up was a placeholder (owner): none until the real one comes
-  { id: 'jjosh', name: 'JJosh', player: 'ArchaicJJ', rank: 'R5', rarity: 'relic', image: true, shinyFx: true },
+  { id: 'jjosh', name: 'JJosh', player: 'ArchaicJJ', rank: 'R5', rarity: 'relic', image: true, shinyFx: true, alt: true },
   { id: 'rin', name: 'Rin', player: '린Rin~Arch', rank: 'R4', rarity: 'common', image: true, shinyFx: true },
   { id: 'scotty', name: 'Scotty', player: 'BeamMeUpScotty', rank: 'R4', rarity: 'rare', image: true, shinyFx: true },
-  { id: 'kek', name: 'Kek', player: 'KekkersaurusArch', rank: 'R4', rarity: 'relic', image: true },
-  { id: 'aedan', name: 'Aedan', player: 'Call17ModAedan', rank: 'R4', rarity: 'epic', image: true },
+  { id: 'kek', name: 'Kek', player: 'KekkersaurusArch', rank: 'R4', rarity: 'relic', image: true, shinyBase: 1798156800000 },
+  { id: 'aedan', name: 'Aedan', player: 'Call17ModAedan', rank: 'R4', rarity: 'epic', image: true, shinyBase: 1798160400000 },
   { id: 'raph', name: 'Raph', player: '라파Raphalami', rank: 'R4', rarity: 'uncommon', image: true },
   { id: 'spartan', name: 'Spartan', player: 'SpartanDoctor', rank: 'R4', rarity: 'epic', image: true, shinyFx: true, alt: true },
   { id: 'zagoburin', name: 'zaGoburin', player: 'zaGoburin', rank: 'R3', rarity: 'rare', image: true },
@@ -103,7 +134,7 @@ export const STICKERS = [
   { id: 'rose', name: 'Rose Ritonya', player: 'ArchaicRose', rank: 'R3', rarity: 'common', image: true },
   { id: 'complacency', name: 'Complacency', player: 'CompIacency', rank: 'R3', rarity: 'rare', image: true },
   { id: 'ehlikeyif', name: 'EhLikeyif', player: 'EhLikeyif-Arch', rank: 'R1', rarity: 'uncommon', image: true },
-  { id: 'bunny', name: 'bunny-Попрыгайчик', player: 'Bunny-Попрыгайчик', rank: 'R2', rarity: 'common', image: true },
+  { id: 'bunny', name: 'Bunny-Попрыгайчик', player: 'Bunny-Попрыгайчик', rank: 'R2', rarity: 'common', image: true },
   { id: 'ramrod', name: 'RamRod', player: 'RamRod', rank: 'R3', rarity: 'rare', image: true },
   { id: 'barkiyo', name: 'Barkiyo', player: 'Barkiyo', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'setsumeii', name: 'Setsumeii', player: 'Setsumeii', rank: 'R3', rarity: 'uncommon', image: true },
@@ -118,7 +149,7 @@ export const STICKERS = [
   { id: 'banina', name: 'Banina', player: 'Banina', rank: 'R3', rarity: 'common', image: true },
   { id: 'jaja', name: 'Jaja', player: 'ArchaJA25', rank: 'R3', rarity: 'rare', image: true },
   { id: 'skyemperor', name: 'SkyEmperor', player: 'SkyEmperor', rank: 'R3', rarity: 'common', image: true },
-  { id: 'adfff', name: 'Adfff', player: 'Adfff', rank: 'R3', rarity: 'epic', image: true },
+  { id: 'adfff', name: 'Adfff', player: 'Adfff', rank: 'R3', rarity: 'epic', image: true, shinyBase: 1798160400000 },
   { id: 'babyboss', name: 'Babyboss', player: 'BabybossArch', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'squash', name: 'Squash', player: 'Squash9', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'mafi', name: 'Mafi', player: 'Mafí', rank: 'R3', rarity: 'rare', image: true },
@@ -137,7 +168,7 @@ export const STICKERS = [
   { id: 'archie', name: 'Archie', player: 'Archie11', rank: 'R3', rarity: 'rare', image: true, shinyFx: true },
   // A guest from another server (owner, 2026-12-15): on "Guests from afar"
   { id: 'puppet', name: 'Puppet', player: 'Mariønette', alliance: '7TH', server: 80, rank: 'R4', rarity: 'epic', image: true, shinyFx: true },
-  { id: 'kaspakopf', name: 'Kaspakopf', player: 'KaspaKopf', alliance: 'WPP', server: 75, rank: 'R4', rarity: 'relic', image: true, shinyFx: true },
+  { id: 'kaspakopf', name: 'KaspaKopf', player: 'KaspaKopf', alliance: 'WPP', server: 75, rank: 'R4', rarity: 'relic', image: true, shinyFx: true },
   // Odds & ends (owner, 2026-12-16): not players; their rarity stays as set here
   { id: 'brick', name: 'Brick', extra: true, rarity: 'rare', image: true, shinyFx: true },
   { id: 'pineapplepizza', name: 'Pineapple Pizza', extra: true, rarity: 'rare', image: true, shinyFx: true },
@@ -193,7 +224,7 @@ export const STICKERS = [
   { id: 'kingofcanada', name: 'KingOfCanada', player: 'KingofCanada4Arch', alliance: 'Луфи', server: 79, rank: 'R4', rarity: 'relic', image: true, shinyFx: true },
   { id: 'leblanc', name: 'Leblanc', player: 'Lebłanc', alliance: 'WHO', server: 80, rank: 'R3', rarity: 'rare', image: true, shinyFx: true },
   // Odds & ends (owner, 2026-12-18): Rare, like Brick and Pineapple Pizza
-  { id: 'workinprogress', name: 'Work In Progress', extra: true, rarity: 'rare', image: true },
+  { id: 'workinprogress', name: 'Work in Progress', extra: true, rarity: 'rare', image: true },
   { id: 'wlo', name: 'WLO', extra: true, rarity: 'rare', image: true },
   { id: 'modsweeklydues', name: "Mod's Weekly Dues", extra: true, rarity: 'rare', image: true },
   // Odds & ends (owner, 2026-12-19): Rare, like the others there
@@ -204,7 +235,7 @@ export const STICKERS = [
   { id: 'bubbleorgetfucked', name: 'Bubble or Get Fucked', extra: true, rarity: 'rare', image: true, tool: true },
   { id: 'kinkira', name: 'KinKira', player: 'KinKira', alliance: 'BOTS', rank: 'R4', rarity: 'common', image: true, tool: true },
   { id: 'babygang', name: 'Baby Gang', extra: true, rarity: 'rare', image: true, tool: true },
-  { id: 'rallyseventy', name: 'Rally Seventy', extra: true, rarity: 'rare', image: true, tool: true },
+  { id: 'rallyseventy', name: 'Rally Seventy', extra: true, rarity: 'rare', image: true, tool: true, alt: true },
   { id: 'kingsmail', name: 'King’s Mail', extra: true, rarity: 'rare', image: true, tool: true },
   { id: 'whysleepwhensticker', name: 'Why Sleep When Sticker', extra: true, rarity: 'rare', image: true, tool: true },
   { id: 'bocephus', name: 'Bocephus', rank: 'R3', rarity: 'common', image: true, tool: true, shinyFx: true },
@@ -212,7 +243,7 @@ export const STICKERS = [
   { id: 'goldeneggie', name: 'Golden Eggie', extra: true, rarity: 'rare', image: true, tool: true },
   // Added 2026-12-23 from Steward Tools' New stickers
   { id: 'laecaon', name: 'Laecaon', player: 'LaecaonAFK', alliance: 'HOT', server: 87, rank: 'R4', rarity: 'common', image: true, tool: true },
-  { id: 'ladydynamt', name: 'LadyDynamt', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true },
+  { id: 'ladydynamt', name: 'LadyDynamyt', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true },
   { id: 'asha', name: 'Asha', player: 'ArchaicAsha', rank: 'R3', rarity: 'common', image: true, tool: true },
   { id: 'fen', name: 'Fen', player: '•FENRIR•', alliance: 'RÂVN', rank: 'R5', rarity: 'common', image: true, tool: true },
   { id: 'modeerf', name: 'Modeerf', player: 'Modeerf', rank: 'R4', rarity: 'relic', image: true, tool: true },
@@ -222,7 +253,7 @@ export const STICKERS = [
   // Added 2026-12-24 from Steward Tools' New stickers
   { id: 'spartanhug', name: 'Spartan Hug', extra: true, rarity: 'rare', image: true, tool: true },
   { id: 'warlockmommynicole', name: 'Warlock Mommy Nicole', hero: true, rarity: 'epic', image: true, tool: true },
-  { id: 'altbaddiezoya', name: 'Alt Baddie Zoya', hero: true, rarity: 'epic', image: true, tool: true },
+  { id: 'altbaddiezoya', name: 'Alt Baddie Zoya', hero: true, rarity: 'epic', image: true, tool: true, shinyBase: 1798160400000 },
   { id: 'musclemommymarlena', name: 'Muscle Mommy Marlena', hero: true, rarity: 'epic', image: true, tool: true },
   { id: 'moonmommycynthia', name: 'Moon Mommy Cynthia', hero: true, rarity: 'epic', image: true, tool: true },
   { id: 'claire', name: 'Claire', hero: true, rarity: 'rare', image: true, tool: true },
@@ -232,12 +263,12 @@ export const STICKERS = [
   { id: 'baddiebella', name: 'Baddie Bella', hero: true, rarity: 'rare', image: true, tool: true },
   { id: 'celia', name: 'Celia', hero: true, rarity: 'rare', image: true, tool: true },
   { id: 'stellar', name: 'Stellar', hero: true, rarity: 'rare', image: true, tool: true },
-  { id: 'ash', name: 'Ash', hero: true, rarity: 'rare', image: true, tool: true },
+  { id: 'ash', name: 'Ash', hero: true, rarity: 'rare', image: true, tool: true, shinyBase: 1798487106569 },
   { id: 'sivir', name: 'Sivir', hero: true, rarity: 'rare', image: true, tool: true },
   { id: 'bestar', name: 'Bestar', hero: true, rarity: 'rare', image: true, tool: true },
   { id: 'coffeekafa', name: 'Coffee Kafa', hero: true, rarity: 'uncommon', image: true, tool: true },
   { id: 'daskal', name: 'Daskal', hero: true, rarity: 'epic', image: true, tool: true },
-  { id: 'arthur', name: 'Arthur', hero: true, rarity: 'epic', image: true, tool: true },
+  { id: 'arthur', name: 'Arthur', hero: true, rarity: 'epic', image: true, tool: true, shinyBase: 1798486946557 },
   // Added 2026-12-24 from Steward Tools' New stickers
   { id: 'ulfrid', name: 'Ulfrid', hero: true, rarity: 'epic', image: true, tool: true },
   { id: 'billy', name: 'Billy', hero: true, rarity: 'epic', image: true, tool: true },
@@ -253,4 +284,52 @@ export const STICKERS = [
   { id: 'durant', name: 'Durant', hero: true, rarity: 'uncommon', image: true, tool: true },
   { id: 'william', name: 'William', hero: true, rarity: 'uncommon', image: true, tool: true },
   { id: 'robin', name: 'Robin', hero: true, rarity: 'uncommon', image: true, tool: true },
+  // Added 2026-12-25 from Steward Tools' New stickers
+  { id: 'noonabloom', name: 'NoonaBloom', player: 'NoonaBloomツ', alliance: 'RÂVN', rank: 'R4', rarity: 'common', image: true, tool: true },
+  { id: 'sakkurity', name: 'Sakkurity', player: 'Sakkurity', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true },
+  // Added 2026-12-26 from Steward Tools' New stickers
+  { id: 'poppy', name: 'Poppy', player: '☆POPPY☆', alliance: '7TH', server: 80, rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'knuckles', name: 'Knuckles', player: 'Knuckles~50', alliance: '7TH', server: 80, rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'thod', name: 'Thød', player: 'Thød', alliance: '7TH', server: 80, rank: 'R5', rarity: 'common', image: true, tool: true },
+  // Added 2026-12-26 from Steward Tools' New stickers
+  { id: 'blizzardpuppy', name: 'Blizzard Puppy', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'blizzardlizard', name: 'Blizzard Lizard', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'blizzardvulture', name: 'Blizzard Vulture', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'blizzardbear', name: 'Blizzard Bear', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'blizzardmammoth', name: 'Blizzard Mammoth', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'blizzardyeti', name: 'Blizzard Yeti', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'rascalthebanditraccoon', name: 'Rascal the Bandit Raccoon', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'charlesandcadethecaravan', name: 'Charles and Cade the Caravan Camel', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'delula', name: 'Delula', player: 'Delula333', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true },
+  // Added 2026-12-27 from Steward Tools' New stickers
+  { id: 'voodooballs', name: 'Voodoo Balls', player: 'JollyBalls', alliance: 'CoRe', server: 67, rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'sassy', name: 'Sassy', player: '~Sassy~', alliance: 'PHNX', rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'qotd', name: 'QotD', player: 'QotD', alliance: 'PHNX', rank: 'R4', rarity: 'common', image: true, tool: true },
+  { id: 'goldenfreddy', name: 'Golden Freddy', player: 'GoldenFreddy', alliance: 'PHNX', rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'purrrcifer', name: 'Purrrcifer', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'flarethefirefox', name: 'Flare the Fire Fox', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'bramblethesleepingpuppy', name: 'Bramble the Sleeping Pup', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'moose', name: 'Moose', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'samanthathesouplady', name: 'Samantha the Soup Lady', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'dennytheimaginarydestroy', name: 'Denny the Imaginary Destroyer', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'farmerfrancis', name: 'Farmer Francis', fire: true, rarity: 'epic', image: true, tool: true },
+  // Added 2026-12-28 from Steward Tools' New stickers
+  { id: 'oldladyflora', name: 'Old Lady Flora', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'travisthetraveler', name: 'Travis the Traveler', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'sarahthesinger', name: 'Sarah the Singer', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'lewisthelibrarian', name: 'Lewis the Librarian', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'anastasiathearcher', name: 'Anastasia the Archer', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'albertthealcoholic', name: 'Albert the Alcoholic', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'tonythetimberman', name: 'Tony the Timber Man', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'harveythehunter', name: 'Harvey the Hunter', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'bettytheboozbringer', name: 'Betty the Booze Bringer', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'crazytownconspiracisttom', name: 'Crazy Town Conspiracist Tom', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'nightmarefuelnatalie', name: 'Nightmare Fuel Natalie', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'spearingsally', name: 'Spearing Sally', fire: true, rarity: 'epic', image: true, tool: true },
+  // Added 2026-12-28 from Steward Tools' New stickers
+  { id: 'greatshovelblight', name: 'Greatshovel Blight', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'steelforkblight', name: 'Steel Fork Blight', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'gravelblight', name: 'Gravel Blight', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'berryblight', name: 'Berry Blight', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'wanderingbigboy', name: 'Wandering Big Boy', era: 1, rarity: 'rare', image: true, tool: true },
 ];

@@ -6,6 +6,11 @@ This cuts each out (the green keyed away, its spill taken off the edges) and wri
 images/lantern/villagers/<n>.webp (1 to 16) and a face crop each (face-<n>.webp), all HEIGHT tall at the tallest, feet on the
 bottom edge, so the page can stand any of them on the scene's floor at one scale.
 
+Four animals too (owner, 2026-12-26: a St Bernard, a sheepdog, a fox and a cat, for players to
+choose; _art/lantern-villagers/animals.jpg): numbers 17 to 20, cut the same way, sized among
+themselves as Gemini drew them with the St Bernard ANIMAL tall (the larger of two sizes the
+owner was shown: about chest-high on an adult, so the cat still reads on a phone).
+
     python3 -I _scripts/lantern_villagers.py
 """
 import os
@@ -18,6 +23,7 @@ SRC = os.path.join(ROOT, '_art', 'lantern-villagers')
 OUT = os.path.join(ROOT, 'images', 'lantern', 'villagers')
 FACE = 96  # the picker's face crops (face-<n>.webp)
 HEIGHT = 300  # the tallest figure's height in the files (shown at most ~130 px, twice over)
+ANIMAL = 190  # the largest animal's height, on the same scale
 
 
 def cut(path):
@@ -60,12 +66,17 @@ def main():
     for n in (1, 2, 3, 4):
         figs += cut(os.path.join(SRC, f'villagers-{n}.jpg'))
     assert len(figs) == 16, len(figs)
+    animals = cut(os.path.join(SRC, 'animals.jpg'))
+    assert len(animals) == 4, len(animals)
+    figs += animals
+    big = max(h for _, h in animals)
     # One scale for all: the first eight's tallest is HEIGHT (so later pictures don't resize them)
     tallest = max(h for _, h in figs[:8])
     heights = []
     for i, (arr, _) in enumerate(figs, start=1):
         img = Image.fromarray(arr, 'RGBA')
-        scale = HEIGHT / tallest
+        animal = i > 16
+        scale = ANIMAL / big if animal else HEIGHT / tallest
         img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
         box = img.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox()
         img = img.crop(box)
@@ -80,7 +91,8 @@ def main():
         mid = int(np.median(legs))
         band = al[:, max(0, mid - img.width // 12) : mid + img.width // 12].any(axis=1)
         top = int(np.argmax(band))
-        side = round((img.height - top) * 0.36)
+        # (an animal's head is more of it)
+        side = round((img.height - top) * (0.56 if animal else 0.36))
         head = np.where(al[top : top + side // 2, max(0, mid - side // 2) : mid + side // 2].any(axis=0))[0]
         mid = max(0, mid - side // 2) + int(np.median(head))
         left = max(0, min(img.width - side, mid - side // 2))

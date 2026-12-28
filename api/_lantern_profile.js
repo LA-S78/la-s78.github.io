@@ -12,6 +12,7 @@ import { FONT_FILES } from './_calendar_cards.js';
 import { PREP, picture, pictureBytes, prepName } from './_lantern_book.js';
 import { titleKey, titleList } from './_lantern_titles.js';
 import { wornPicture } from './_lantern_looks.js';
+import { shapeOfLook } from './_lantern_book.js';
 
 const W = 1000;
 const H = 640;
@@ -19,6 +20,13 @@ const INK = '#2b1a0c';
 // A frame picture's side, drawn so its hole (356 of 1024 across the middle) meets the
 // picture's rim (82)
 const FRAME = Math.round((82 * 1024) / 356);
+// The fire shapes' frames are wider for their hole (the storm's cloud, the phoenix's wings), so
+// the picture is smaller in them: its radius and centre, and the frame's width on the card
+const SHAPE_FACES = {
+  phoenix: { r: 55, y: 443, size: 225 },
+  frostfire: { r: 70, y: 440, size: 240 },
+  storm: { r: 64, y: 438, size: 219 },
+};
 const BROWN = '#6b4e2e';
 
 const esc = (s) =>
@@ -97,7 +105,14 @@ const ICONS = {
 export async function profileImage({ player, name, avatarUrl, place, site, say }) {
   // Their frame (api/_lantern_looks.js): around the picture, its hole the picture's rim
   const framePath = wornPicture(player, 'frame');
-  const [base, face] = await Promise.all([cardBase(site, framePath), avatar(avatarUrl)]);
+  // (a fire shape's lies over the picture's edge, from the picture store; without it, no frame)
+  const shape = shapeOfLook(framePath);
+  const [base, face, over] = await Promise.all([
+    cardBase(site, shape ? '' : framePath),
+    avatar(avatarUrl),
+    shape ? picture(site, framePath, 512) : null,
+  ]);
+  const at = (over && SHAPE_FACES[shape]) || { r: 76, y: 440 };
   const p = player;
   const share = p.need ? Math.min(1, Math.max(0, p.into / p.need)) : 0;
   const bar = { x: 24, y: 282, w: 952, h: 46 };
@@ -131,18 +146,19 @@ export async function profileImage({ player, name, avatarUrl, place, site, say }
   // Over the card's fixed layer (cardBase: the card, banner, the bar's track and their frame)
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
-    <clipPath id="faceClip"><circle cx="242" cy="440" r="76"/></clipPath>
+    <clipPath id="faceClip"><circle cx="242" cy="${at.y}" r="${at.r}"/></clipPath>
     <linearGradient id="ember" x1="0" x2="1"><stop offset="0" stop-color="#f6c453"/><stop offset="1" stop-color="#e2711d"/></linearGradient>
   </defs>
   <rect x="${bar.x}" y="${bar.y}" width="${fill}" height="${bar.h}" rx="${bar.h / 2}" fill="url(#ember)"/>
   <text x="${bar.x + 26}" y="${bar.y + 32}" font-size="26" font-weight="700" fill="${INK}">${esc(say('bot_lantern.profile_level', { level: p.level }))}</text>
   <text x="${bar.x + bar.w - 26}" y="${bar.y + 32}" font-size="24" font-weight="700" fill="${INK}" text-anchor="end">${esc(say('bot_lantern.profile_xp', { into: p.into, need: p.need }))}</text>
-  <circle cx="242" cy="440" r="82" fill="#b8975a"/>
+  ${over ? '' : '<circle cx="242" cy="440" r="82" fill="#b8975a"/>'}
   ${
     face
-      ? `<image href="${face}" x="166" y="364" width="152" height="152" clip-path="url(#faceClip)"/>`
-      : `<circle cx="242" cy="440" r="76" fill="#6b4e2e"/><text x="242" y="466" font-size="72" font-weight="700" fill="#f4e8cc" text-anchor="middle">${esc(initial)}</text>`
+      ? `<image href="${face}" x="${242 - at.r}" y="${at.y - at.r}" width="${at.r * 2}" height="${at.r * 2}" clip-path="url(#faceClip)"/>`
+      : `<circle cx="242" cy="${at.y}" r="${at.r}" fill="#6b4e2e"/><text x="242" y="${at.y + Math.round(at.r * 0.34)}" font-size="${Math.round(at.r * 0.95)}" font-weight="700" fill="#f4e8cc" text-anchor="middle">${esc(initial)}</text>`
   }
+  ${over ? `<image href="${over}" x="${242 - at.size / 2}" y="${at.y - at.size / 2}" width="${at.size}" height="${at.size}"/>` : ''}
   <text x="242" y="568" font-size="34" font-weight="700" fill="${INK}" text-anchor="middle" letter-spacing="1">${esc(fit(who.toUpperCase(), 34, 420))}</text>
   <text x="242" y="606" font-size="24" font-weight="700" fill="#8a6939" text-anchor="middle" letter-spacing="2">${esc(fit(plain(title).toUpperCase(), 24, 420))}</text>
   <line x1="484" x2="484" y1="356" y2="612" stroke="${BROWN}" stroke-opacity="0.35" stroke-width="2"/>

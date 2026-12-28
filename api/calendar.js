@@ -1,6 +1,7 @@
 // api/calendar.js
 // GET: the calendar page's data. Also hosts: POST check-reminders, the 5-minute timed job
-// (reminders, Top 4 race, Stats snapshot, Sanctuary skins, renamed alliances, Lantern colour).
+// (reminders, Top 4 race, Stats snapshot, Sanctuary skins, renamed alliances, Lantern colour),
+// check-lantern (every minute) and save-costs (once a day, the costs card).
 // Map of every endpoint: docs/API-MAP.md.
 import { describeRotation, getCycleState, DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { isGistConfigured, readGist, gistJson } from './_gist.js';
@@ -13,7 +14,7 @@ import { getRoleColors } from './_role_colors.js';
 import { describeRewardPeriod, getRewardPeriod } from './_reward_period.js';
 import { checkReminders } from './_reminders.js';
 import { projectEvents, visibleEvents } from './_calendar_events.js';
-import { kwBattleFields, kwBattleSettings } from './_kw_battle.js';
+import { kwBattleFields, kwBattleSettings, kwBattleStarts } from './_kw_battle.js';
 import { optinAllowed, optinFor } from './_event_optins.js';
 import { checkAscension, latestRace } from './_ascension.js';
 import { checkStatsSnapshot } from './_stats.js';
@@ -25,6 +26,7 @@ import { updateRegister } from './_alliance_register.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { timingSafeEqual } from 'node:crypto';
 import { setPart, withUsage } from './_usage.js';
+import { phoneAlliance } from './_phone_widgets.js';
 
 /** True when the request carries the reminder schedule's secret (compared in constant time). */
 function fromReminderSchedule(req) {
@@ -162,9 +164,36 @@ async function handler(req, res) {
     }
   }
 
+  // The costs card's daily totals (api/_costs.js), from .github/workflows/costs.yml: the live
+  // site only, as the test site reads the same figures and must not change them
+  if (req.method === 'POST' && req.body?.action === 'save-costs') {
+    if (!process.env.REMINDER_SECRET) {
+      return res.status(503).json({ error: 'REMINDER_SECRET is not set on this deployment.' });
+    }
+    if (!fromReminderSchedule(req)) return res.status(401).json({ error: 'Not allowed.' });
+    if (process.env.VERCEL_ENV === 'preview') {
+      return res.status(403).json({ error: 'The live site only.' });
+    }
+    try {
+      const { saveCosts } = await import('./_costs.js');
+      await saveCosts(req.body.costs);
+      return res.status(200).json({ saved: true });
+    } catch (err) {
+      if (err.message === 'bad costs') return res.status(400).json({ error: 'bad costs' });
+      console.error('Costs not saved:', err);
+      return res.status(500).json({ error: 'Costs not saved.' });
+    }
+  }
+
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+
+  // The Android widgets app, signed in: its alliance comes from its access token, never from
+  // the address (api/_phone_widgets.js). Refused before anything is read.
+  const phoneToken = req.headers?.['x-phone-access'];
+  const phoneTag = phoneToken ? phoneAlliance(phoneToken) : null;
+  if (phoneToken && !phoneTag) return res.status(401).json({ error: 'Sign in again.' });
 
   let calConfig = DEFAULT_CALENDAR_CONFIG;
   let mapState = { alliances: {} };
@@ -184,6 +213,11 @@ async function handler(req, res) {
 
   const now = new Date();
   const currentStatus = getCycleState(now, calConfig);
+  // On the Sunday after a battle, the week's own is past: the next one on the calendar (ms, or
+  // null when none is planned), for "Next KW battle" in the hero card
+  if (currentStatus.isKW && currentStatus.dayOfWeekNumber === 7) {
+    currentStatus.nextKwBattleAt = kwBattleStarts(now.getTime(), calConfig)[0] ?? null;
+  }
   // This week's reward period (api/_reward_period.js): the hero card shows it
   const rewardPeriod = getRewardPeriod(now.getTime(), calConfig);
   currentStatus.rewards = describeRewardPeriod(rewardPeriod, rewardsState);
@@ -398,7 +432,7 @@ async function handler(req, res) {
 
   // 2. Strict Privacy Filtering for Custom Events
   // Letter case counts (RâvN and RÂVN are two alliances); accents don't (sameScope)
-  const requestedAlliance = req.query?.alliance?.trim() || null;
+  const requestedAlliance = phoneTag || req.query?.alliance?.trim() || null;
   const customEvents = calConfig.custom_events || [];
 
   const sanitizedCustomEvents = visibleEvents(customEvents, { alliance: requestedAlliance });

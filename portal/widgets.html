@@ -1,0 +1,121 @@
+---
+layout: portal
+footer: true
+title: Connect Your Widgets
+title_key: "phone_widgets.page_title"
+permalink: /widgets.html
+lang: "en"
+strings: [phone_widgets]
+---
+
+<!-- Opened by the Android widgets app (android/) with ?connect=<challenge>. Pressing Connect
+     gives the app a one-time code; the sign-in here never goes to it (api/_phone_widgets.js). -->
+<div class="content-pane portal-pane-sm" id="phone-widgets-app">
+  <div class="portal-header">
+    <h2 class="portal-title">{% include ui-icon.html name="calendar" %}{{ "phone_widgets.page_title" | t }}</h2>
+    <div class="sub-text">{{ "phone_widgets.for_the_app" | t }}</div>
+  </div>
+
+  <div id="pw-message" class="status-banner" role="status" hidden></div>
+  <p class="pw-note" id="pw-about" hidden>{{ "phone_widgets.about" | t }}</p>
+  <div class="pw-actions">
+    <button type="button" class="btn btn-primary" id="pw-sign-in" hidden>{{ "phone_widgets.sign_in" | t }}</button>
+    <button type="button" class="btn btn-primary" id="pw-connect" hidden>{{ "phone_widgets.connect" | t }}</button>
+    <a class="btn btn-primary" id="pw-open" hidden>{{ "phone_widgets.open_app" | t }}</a>
+  </div>
+
+  <div class="pw-disconnect" id="pw-disconnect-part" hidden>
+    <button type="button" class="btn btn-secondary" id="pw-disconnect">{{ "phone_widgets.disconnect" | t }}</button>
+    <p class="pw-note">{{ "phone_widgets.disconnect_note" | t }}</p>
+  </div>
+</div>
+
+<style>
+  .pw-note { margin: 0; text-align: center; font-size: 0.95rem; color: var(--text-muted); }
+  #pw-about { margin-top: 16px; }
+  .pw-actions, .pw-disconnect { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 16px; }
+  .pw-disconnect { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border-color); }
+  .pw-actions [hidden], .pw-disconnect[hidden] { display: none; }
+</style>
+
+<script>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const challenge = new URLSearchParams(location.search).get('connect') || '';
+    const pass = () => localStorage.getItem('auth-session') || '';
+    const show = (text, kind = '') => {
+      const m = $('pw-message');
+      m.hidden = false;
+      m.className = `status-banner${kind ? ` ${kind}` : ''}`;
+      m.textContent = text;
+    };
+    const ask = async (body) => {
+      const res = await fetch('/api/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${pass()}` },
+        body: JSON.stringify(body),
+      });
+      return { status: res.status, data: await res.json().catch(() => ({})) };
+    };
+    const signedOut = () => {
+      show(t('phone_widgets.sign_in_needed'));
+      $('pw-sign-in').hidden = false;
+      $('pw-connect').hidden = $('pw-about').hidden = $('pw-disconnect-part').hidden = true;
+    };
+
+    function start() {
+      if (!pass()) return signedOut();
+      $('pw-disconnect-part').hidden = false;
+      if (!/^[A-Za-z0-9_-]{43}$/.test(challenge)) return show(t('phone_widgets.how_to_connect'));
+      const alliance = localStorage.getItem('auth-alliance') || '';
+      if (!alliance || alliance === 'Independent') return show(t('phone_widgets.no_alliance'), 'warning');
+      const name = localStorage.getItem('auth-username') || '';
+      show(t('phone_widgets.connect_as', { name, alliance }));
+      $('pw-about').hidden = $('pw-connect').hidden = false;
+    }
+
+    $('pw-sign-in').addEventListener('click', () => window.triggerDiscordLogin?.());
+
+    $('pw-connect').addEventListener('click', async () => {
+      const button = $('pw-connect');
+      button.disabled = true;
+      try {
+        const { status, data } = await ask({ phone: 'link', challenge });
+        if (status === 401) return signedOut();
+        if (status === 403) {
+          button.hidden = $('pw-about').hidden = true;
+          return show(t('phone_widgets.no_alliance'), 'warning');
+        }
+        if (!data.code) throw new Error(data.error || status);
+        const back = `las78widgets://connect?code=${encodeURIComponent(data.code)}`;
+        // Some browsers open an app only from a tap of its own: the button stays for those
+        $('pw-open').href = back;
+        $('pw-open').hidden = false;
+        button.hidden = $('pw-about').hidden = true;
+        show(t('phone_widgets.connected'), 'status-success');
+        location.href = back;
+      } catch {
+        show(t('phone_widgets.failed'), 'error');
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $('pw-disconnect').addEventListener('click', async () => {
+      const button = $('pw-disconnect');
+      button.disabled = true;
+      try {
+        const { status, data } = await ask({ phone: 'cancel-all' });
+        if (status === 401) return signedOut();
+        if (status !== 200) throw new Error(data.error || status);
+        show(t('phone_widgets.disconnected'), 'status-success');
+      } catch {
+        show(t('phone_widgets.failed'), 'error');
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    start();
+  })();
+</script>

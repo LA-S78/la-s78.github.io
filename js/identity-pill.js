@@ -95,6 +95,17 @@
     return img;
   }
 
+  /** Also for the home page's tiles (js/home-tiles.js). */
+  window.siteIdentity = readIdentity;
+
+  /** Whether the Lantern's link is shown: WLO's members, Stewards and the game's testers. */
+  window.canSeeLantern = (id) => {
+    const wlo = String(id.alliance || '').toUpperCase() === 'WLO';
+    // Its testers, whatever their alliance (a login pass marked for it)
+    const tester = stored('auth-lantern-tester') === 'true' && Boolean(stored('auth-session'));
+    return (((wlo || id.steward) && id.tier !== 'guest') || tester) && id.tier !== 'expired';
+  };
+
   /** A rank badge. iconOnly: just the icon (the Steward crown beside the rank on the pill). */
   function badge(tier, t, { officer, iconOnly } = {}) {
     const [icon, key] = BADGES[tier];
@@ -226,12 +237,17 @@
     mine.setAttribute('data-turbo', 'false'); // a portal page, loaded in full like the others
     pop.append(mine);
 
+    // Inside the Android app (js/main.js): its own screen for the Home screen widgets
+    if (window.inAndroidApp) {
+      const widgets = el('a', 'id-pop-link');
+      widgets.innerHTML = withIcon('calendar', t.phone_widgets || 'Phone Widgets');
+      widgets.href = 'las78widgets://settings';
+      pop.append(widgets);
+    }
+
     // Keep the Lantern Lit (portal/lantern.html; docs/LANTERN-PLAN.md): WLO's game, for its
-    // members and Stewards
-    const wlo = String(id.alliance || '').toUpperCase() === 'WLO';
-    // and its testers, whatever their alliance (a login pass marked for it)
-    const tester = stored('auth-lantern-tester') === 'true' && Boolean(stored('auth-session'));
-    if ((((wlo || id.steward) && id.tier !== 'guest') || tester) && id.tier !== 'expired') {
+    // members and Stewards, and its testers
+    if (window.canSeeLantern(id)) {
       const game = el('a', 'id-pop-link');
       game.innerHTML = withIcon('flame', t.lantern || 'Keep the Lantern Lit');
       game.href = '/lantern.html';

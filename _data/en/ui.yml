@@ -244,7 +244,6 @@ status:
 
 search:
   guides: "Search guides..."
-  home: "Search guides and rules..."
   placeholder: "Search..."
   # Results from every guide and the Rules and Alliance pages, under the search box
   results_label: "Search results"
@@ -277,6 +276,7 @@ identity:
   dashboard: "Alliance Dashboard"
   steward_tools: "Steward Tools"
   user_dashboard: "User Dashboard"
+  phone_widgets: "Phone Widgets"
   lantern: "Keep the Lantern Lit"
   close: "Close"
   role_steward: "Steward"

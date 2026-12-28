@@ -2,6 +2,7 @@
 // Keep the Lantern Lit on the site (docs/LANTERN-PLAN.md, step L2): the page /lantern.html, in
 // the Discord Activity and on the website, through /api/dashboard (no new Vercel function).
 //
+//   GET  ?lantern=board&stat=&range=     a leaderboard's top ten, and the player's own place
 //   GET  ?lantern=1[&place=1]            the beacon, the set and the player's own album and
 //                                        numbers (place=1: also their place in WLO by XP), and
 //                                        the spark round running now, if any (step S4b)
@@ -15,19 +16,30 @@
 //                                        days; set: resume or pause it (paused by default)
 //                                        (api/_lantern_engage.js; the page sends `via`:
 //                                        activity in Discord's Activity, else the website)
-//   POST { action: 'lantern-device', sub, drops, lang, path | off }   phone alerts: this device
+//   POST { action: 'lantern-device', sub, drops, quiet, lang, path | off }   phone alerts: this device
 //                                        saved or forgotten (api/_lantern_alerts.js)
 //   POST { action: 'lantern-catch', round, col }   a lantern pressed in a spark round
 //   POST { action: 'lantern-stoke' }     a stoke, as Discord's Stoke button
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
 //   POST { action: 'lantern-shield' }    🛡️ against a gale (api/_lantern_events.js)
 //   POST { action: 'lantern-search', spot }   a barrel searched for the oil thief (0–4)
+//   POST { action: 'lantern-torch', spot }    a signal torch pressed (0–4)
+//   POST { action: 'lantern-chest', guess }   a try at the sealed chest's lock ('012': a symbol a dial)
 //   POST { action: 'lantern-chip' }      🪙 coins chipped in for the supply caravan
+//   POST { action: 'lantern-skip' }      👋 a press to send the caravan away (no reward)
 //   POST { action: 'lantern-dry' }       🪵 the damp wood dried by hand
+//   POST { action: 'lantern-wish' }      🌠 a wish on the shooting star
 //   POST { action: 'lantern-kindling' }  🔥 dry kindling bought for the damp wood
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
-//   POST { action: 'lantern-flame', flame }   stoke in a flame colour ('' = gold), bought first if new
+//   POST { action: 'lantern-flame', flame, shape }   stoke in a flame colour ('' = gold), bought first if new
+//                                        (shape: the fire shape it was chosen for, if any)
+//   POST { action: 'lantern-shape', shape }   stoke in a fire shape ('' = the brazier's own fire), bought
+//                                        first if it's the trader's this week
+//   POST { action: 'lantern-starmatch', on }  "match my flame colour" for Starfire, on or off
+//   POST { action: 'lantern-trial', value }   Stewards: stoke in a fire shape not in the game yet ('' = off)
+//   POST { action: 'lantern-ember', ember }   an ember style ('' = sparks), bought first if new
+//   POST { action: 'lantern-embermatch', on } "match my flame" for their ember style, on or off
 //   POST { action: 'lantern-achshiny', achievement }   an achievement's Shiny bought (held ones with one)
 //   POST { action: 'lantern-look', kind, look }   show a frame or album cover ('' = plain), bought first if new
 //   POST { action: 'lantern-goal', amount }   coins to the Wandering Trader's weekly goal
@@ -60,8 +72,12 @@ import {
   chipIn,
   dry,
   kindling,
+  wish,
   search,
+  torch,
+  chest,
   shield,
+  skipCaravan,
   stewardEvent,
   testEvent,
 } from './_lantern_events.js';
@@ -74,6 +90,7 @@ import {
   lanternPrefix,
   lanternReady,
   readBeacon,
+  playerOf,
   readPlayer,
   REROLL_COST,
   rerollOn,
@@ -99,6 +116,7 @@ import {
   saveTheme,
   THEME_MODES,
   VILLAGERS,
+  TOWNSFOLK,
   chooseVillager,
 } from './_lantern.js';
 import { LANTERN_SET } from './_lantern_stickers.js';
@@ -123,7 +141,7 @@ const UPGRADE_STEP = { bellows: BELLOWS_STEP, reserve: RESERVE_STEP, lucky: LUCK
 
 /**
  * The shop as the page shows it: the Hearth's progress, the boosters, the reroll prices, and
- * the Wandering Trader (the title of the week and the alliance's weekly goal).
+ * the Wandering Trader (the fire shape and title of the week, and the alliance's weekly goal).
  */
 const shopView = (given, goal, me, now) => ({
   hearth: HEARTH.map((u) => ({
@@ -140,6 +158,9 @@ const shopView = (given, goal, me, now) => ({
   merge: { need: MERGE_NEED, up: MERGE_UP },
   altCost: ALT_COST,
   trader: {
+    shape: shapeOffer(me, now),
+    // (the shape's own frame and book, 2026-12-28)
+    looks: lookOffers(me, now),
     title: {
       id: traderTitle(now),
       name: say(titleKey(traderTitle(now))),
@@ -151,6 +172,7 @@ const shopView = (given, goal, me, now) => ({
 });
 import { getWaitUntil } from './_after_response.js';
 import {
+  boardTitle,
   bumpPost,
   moveForRound,
   refreshPost,
@@ -173,6 +195,7 @@ import {
   pushConfig,
   pushKeyInfo,
 } from './_board_push.js';
+import { RANGES, STATS, leaderboard } from './_lantern_stats.js';
 import { engagement, readDropLog, setTracking, track, viaOf } from './_lantern_engage.js';
 import { listWloRoles, mayPlayWith, readAccess, saveAccess, MAX_ROLES } from './_lantern_access.js';
 import { say } from './_messages.js';
@@ -187,17 +210,31 @@ import {
   titleList,
   traderTitle,
 } from './_lantern_titles.js';
-import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
-import { LOOK_KINDS, chooseLook, lookList } from './_lantern_looks.js';
+import {
+  FLAMES,
+  chooseFlame,
+  chooseShape,
+  flameList,
+  setStarMatch,
+  setTrial,
+  shapesToCome,
+  shapeList,
+  shapeOffer,
+} from './_lantern_flames.js';
+import { chooseEmber, emberList, setEmberMatch } from './_lantern_embers.js';
+import { LOOK_KINDS, chooseLook, lookList, lookOffers } from './_lantern_looks.js';
 
 /** The shop's flame colours for the page: each with its price and its embers' colours. */
-function flamesView(me) {
-  const { list, worn, dark, look } = flameList(me);
+function flamesView(me, steward = false) {
+  const { list, worn, dark, star, look } = flameList(me, { steward });
   return {
     worn,
-    // Black burns over the colour worn (a switch); `look` is what the two make
+    // Black and Starfire burn over the colour worn (switches); `look` is what they make
     dark,
+    star,
     look,
+    // The fire shapes they own, and the one worn
+    shapes: shapeList(me),
     list: list.map((f) => ({ ...f, ember: FLAMES.find((x) => x.id === f.id)?.ember || null })),
   };
 }
@@ -235,16 +272,16 @@ export async function mayPlay(session, steward, { env = process.env } = {}) {
 
 async function view(
   uid,
-  { test = false, place = false, name = '', steward = false } = {},
+  { test = false, place = false, name = '', steward = false, viewer = null } = {},
   now = Date.now(),
 ) {
   // The place in WLO reads every player, so only when asked (the page's first look, and
   // after the player's own stokes and claims), not on its 30-second checks
   const [{ beacon }, me, stickers, standing, theme, hearth, round] = await Promise.all([
     readBeacon(),
-    readPlayer(uid),
+    viewer || readPlayer(uid),
     currentStickers(),
-    place ? xpPlace(uid) : null,
+    place && !viewer ? xpPlace(uid) : null,
     readTheme({ now }),
     readHearth({ goal: true, now }),
     roundForPage({ now }),
@@ -266,8 +303,11 @@ async function view(
         alliance,
         server,
         shinyFx,
+        shinyBase,
         extra,
         hero,
+        era,
+        fire,
         raw,
         alt,
         tool,
@@ -279,27 +319,34 @@ async function view(
         rarity,
         image: image !== false,
         ...(shinyFx ? { shinyFx: true } : {}),
+        // A Shiny copy's own still picture (when it was sent: its address carries it)
+        ...(shinyBase ? { shinyBase } : {}),
         ...(alt ? { alt: true } : {}),
         ...(raw === false ? { raw: false } : {}),
         // Made by the New stickers card: Stewards only (Sticker art's badge and filter)
         ...(tool && steward ? { tool: true } : {}),
         // Edited from Steward Tools (its last edit, to undo): Stewards only
         ...(edited && steward ? { edited } : {}),
+        // ('era1', 'era2': from that era of the game, owner 2026-12-26)
         ...(hero
           ? { guest: 'heroes' }
-          : extra
-            ? { guest: 'extras' }
-            : server
-              ? { guest: 'afar' }
-              : alliance && alliance !== LANTERN_SET.alliance
-                ? { guest: alliance }
-                : {}),
+          : [1, 2].includes(Number(era))
+            ? { guest: `era${Number(era)}` }
+            : fire
+              ? { guest: 'fire' }
+              : extra
+                ? { guest: 'extras' }
+                : server
+                  ? { guest: 'afar' }
+                  : alliance && alliance !== LANTERN_SET.alliance
+                    ? { guest: alliance }
+                    : {}),
       }),
     ),
     beacon: beaconView(beacon, uid, now),
     // The theme (Classic, Christmas, New Year): by the site's season dates unless a Steward
     // chose one; Stewards get the picker
-    theme: { ...theme, ...(steward ? { canSet: true } : {}) },
+    theme: { ...theme, ...(steward ? { canSet: true, tries: shapesToCome() } : {}) },
     // The profile card (step R3): their name, the title their level earns, and their numbers
     // (and since 2026-12-18 the title they wear, chosen or their level's, named in their
     // language, and every title with what it takes: the shop's Titles)
@@ -314,9 +361,11 @@ async function view(
     // The achievements (api/_lantern_titles.js achievementList): one for each level title, held
     // from its level, and the earned titles' (with how far along), named in the player's language
     achievements: achievementList(me).map((a) => ({ ...a, name: say(titleKey(a.id)) })),
-    flames: flamesView(me),
+    flames: flamesView(me, steward),
+    // Ember styles (api/_lantern_embers.js): each with its price, the one worn, the switch
+    embers: emberList(me),
     // The one of the townsfolk who stands for them at the fire (0: chosen for them), of how many
-    villager: { worn: me.villager || 0, count: VILLAGERS },
+    villager: { worn: me.villager || 0, count: VILLAGERS, people: TOWNSFOLK },
     // Frames and album covers (api/_lantern_looks.js): each kind's list and the one worn
     looks: Object.fromEntries(LOOK_KINDS.map((k) => [k, lookList(me, k)])),
     // Coins' uses (steps S3, S4a): the Hearth, the Ember Market and rerolls
@@ -324,9 +373,9 @@ async function view(
     // The spark round running now (step S4b): the page draws it from the seed; `push`: the
     // page can hear its news through Ably (else it asks every 2 s while one runs)
     round,
-    push: Boolean(pushConfig()),
+    push: !viewer && Boolean(pushConfig()),
     // Phone alerts (api/_lantern_alerts.js): the key a device subscribes with (null: off)
-    devicePush: vapidConfig()?.publicKey || null,
+    devicePush: (!viewer && vapidConfig()?.publicKey) || null,
     ...(test ? { test } : {}),
   };
 }
@@ -364,6 +413,43 @@ async function refreshDiscord(
   } else await Promise.all([edit, shown]);
 }
 
+/** A leaderboard's top ten and the player's own place: names and titles only, never IDs. */
+async function boardView({ stat, range, uid }) {
+  const { rows, mine } = await leaderboard(lanternPrefix(), { stat, range, uid });
+  const row = (r) => ({
+    name: r.name,
+    title: boardTitle(r),
+    n: r.n,
+    place: r.place,
+    ...(uid && r.uid === String(uid) ? { me: true } : {}),
+  });
+  return { rows: rows.map(row), mine: mine && row(mine) };
+}
+
+/**
+ * The page and its leaderboards for the view-only player (api/_live_viewer.js, which decides
+ * who that is): the live fire with a made-up record. Reads only: nothing here may write to the
+ * store, count a visit or tell Discord. Anything but these two answers is refused.
+ */
+export async function lanternViewerPage(req, res, { uid, name, record }) {
+  const what = req.method === 'GET' ? req.query?.lantern : '';
+  if (!['1', 'board'].includes(what))
+    return res.status(403).json({ error: say('api_lantern.wlo_only'), code: 'view_only' });
+  if (!lanternReady())
+    return res.status(503).json({ error: say('api_lantern.not_ready'), code: 'not_ready' });
+  try {
+    if (what === '1')
+      return res.status(200).json(await view(uid, { name, viewer: playerOf(record) }));
+    const { stat, range } = req.query;
+    if (!STATS.includes(stat) || !RANGES.includes(range))
+      return res.status(400).json({ error: say('api_lantern.unknown') });
+    return res.status(200).json({ board: await boardView({ stat, range, uid: '' }) });
+  } catch (err) {
+    console.error('Lantern view-only page failed:', err.message);
+    return res.status(503).json({ error: say('api_lantern.failed'), code: 'failed' });
+  }
+}
+
 export async function lanternPage(req, res, { session, steward }) {
   // Turning this device's alerts off is for anyone signed in, also one who may no longer
   // play (2026-12-23: it sat behind the check below, so they couldn't stop them). Their own
@@ -394,6 +480,16 @@ export async function lanternPage(req, res, { session, steward }) {
       // With the last round's end (its stickers), for a page without Ably
       const [round, last] = await Promise.all([roundForPage(), lastRound()]);
       return res.status(200).json({ now: Date.now(), round, last });
+    }
+    if (req.method === 'GET' && req.query?.lantern === 'board') {
+      // The Ranking tab: /fire-stats' top tens (api/_lantern_stats.js), and the player's own
+      // place. Names and titles only: never IDs.
+      const { stat, range } = req.query;
+      if (!STATS.includes(stat) || !RANGES.includes(range))
+        return res.status(400).json({ error: say('api_lantern.unknown') });
+      const board = await boardView({ stat, range, uid });
+      await count('stats');
+      return res.status(200).json({ board });
     }
     if (req.method === 'POST' && req.body?.action === 'lantern-rarity') {
       // Stewards only, and not one of the game's switched-off tools: it changes nothing a
@@ -431,7 +527,8 @@ export async function lanternPage(req, res, { session, steward }) {
     }
     if (req.method === 'POST' && req.body?.action === 'lantern-device') {
       // Phone alerts: this device's subscription saved (refreshed on every visit), or
-      // forgotten (off); `drops`: stickers too (api/_lantern_alerts.js)
+      // forgotten (off); `drops`: stickers too; `quiet`: its quiet hours
+      // (api/_lantern_alerts.js)
       const b = req.body || {};
       if (b.off) {
         await forgetDevice(lanternPrefix(), uid, b.sub?.endpoint);
@@ -439,6 +536,7 @@ export async function lanternPage(req, res, { session, steward }) {
       }
       const out = await saveDevice(lanternPrefix(), uid, b.sub, {
         drops: b.drops === true,
+        quiet: b.quiet,
         lang: String(b.lang || ''),
         path: String(b.path || ''),
       });
@@ -506,7 +604,7 @@ export async function lanternPage(req, res, { session, steward }) {
     const avatar = String(req.body?.avatar || '').slice(0, 300);
     const tab = String(req.body?.tab || '').slice(0, 16);
     if (action === 'lantern-stoke') {
-      const out = await stoke({ uid, name, avatar, tab });
+      const out = await stoke({ uid, name, avatar, tab, steward: Boolean(steward) });
       if (out.wait) {
         const notice = waitNotice(out, { time: pageTime });
         return answer({ result: { wait: out.wait, until: out.until }, notice });
@@ -519,14 +617,18 @@ export async function lanternPage(req, res, { session, steward }) {
       const { beacon: _b, daily, held: _h, ...rest } = out;
       // The daily bonus's sticker by id (the page has the set)
       const result = daily ? { ...rest, daily: { ...daily, sticker: daily.sticker.id } } : rest;
-      return answer({ result, notice: stokeNotice(out, { time: pageTime }) }, true);
+      return answer({ result, notice: stokeNotice(out, { time: pageTime, brief: true }) }, true);
     }
     const helpers = {
       'lantern-shield': () => shield({ uid, name, avatar, tab }),
       'lantern-search': () => search({ uid, name, avatar, tab, spot: req.body?.spot }),
+      'lantern-torch': () => torch({ uid, name, avatar, tab, spot: req.body?.spot }),
+      'lantern-chest': () => chest({ uid, name, avatar, tab, guess: req.body?.guess }),
       'lantern-chip': () => chipIn({ uid, name, avatar, tab }),
+      'lantern-skip': () => skipCaravan({ uid, name }),
       'lantern-dry': () => dry({ uid, name, avatar, tab }),
       'lantern-kindling': () => kindling({ uid, name, avatar, tab }),
+      'lantern-wish': () => wish({ uid, name, avatar, tab }),
     };
     if (helpers[action]) {
       const out = await helpers[action]();
@@ -538,14 +640,19 @@ export async function lanternPage(req, res, { session, steward }) {
         'chipped',
         'bought',
         'dried',
+        'wished',
+        'pressed',
+        'wrong',
+        'opened',
+        'lit',
       ].includes(out?.result);
-      if (helped) {
-        await count('event');
-        await refreshDiscord(req, { winners: out, presser: uid });
-      }
+      // (sending a caravan away: Discord's message redrawn, but not counted as help)
+      const skipped = ['skipped', 'sent'].includes(out?.result);
+      if (helped) await count('event');
+      if (helped || skipped) await refreshDiscord(req, { winners: out, presser: uid });
       const kind = action.slice('lantern-'.length);
       const notice = eventNotice(kind, out, { spot: req.body?.spot });
-      return answer({ result: out || { result: 'none' }, notice }, helped);
+      return answer({ result: out || { result: 'none' }, notice }, helped || skipped);
     }
     if (action === 'lantern-claim') {
       const out = await claim({ uid, name, avatar, tab, page: true });
@@ -555,7 +662,7 @@ export async function lanternPage(req, res, { session, steward }) {
           ? count('late', { dropAt: out.lastClaim?.dropAt })
           : count('claim', { ms: out.after, dropAt: out.dropAt }));
       if (!out.gone) await refreshDiscord(req);
-      const notice = claimNotice(out, { time: pageTime });
+      const notice = claimNotice(out, { time: pageTime, brief: true });
       const result = out.gone
         ? { gone: true, lastClaim: out.lastClaim }
         : { ...out, sticker: out.sticker.id };
@@ -579,9 +686,54 @@ export async function lanternPage(req, res, { session, steward }) {
       const out = await chooseFlame({
         uid,
         id: String(req.body?.flame || ''),
+        shape: String(req.body?.shape || ''),
+        player: await readPlayer(uid),
+        steward: Boolean(steward),
+      });
+      if (out.bought) await count('buy');
+      return answer({ result: out });
+    }
+    if (action === 'lantern-shape') {
+      // Stoke in a fire shape, buying it first if it's the trader's this week
+      const out = await chooseShape({
+        uid,
+        id: String(req.body?.shape || ''),
         player: await readPlayer(uid),
       });
       if (out.bought) await count('buy');
+      return answer({ result: out });
+    }
+    if (action === 'lantern-starmatch') {
+      // Starfire's "match my flame colour" (api/_lantern_flames.js)
+      const out = await setStarMatch({
+        uid,
+        on: Boolean(req.body?.on),
+        player: await readPlayer(uid),
+      });
+      return answer({ result: out });
+    }
+    if (action === 'lantern-trial') {
+      // A Steward's own stokes in a fire shape that isn't in the game yet (owner, 2026-12-27)
+      if (!steward) return res.status(403).json({ error: say('api_lantern.test_denied') });
+      const out = await setTrial({ uid, value: req.body?.value, player: await readPlayer(uid) });
+      return answer({ result: out });
+    }
+    if (action === 'lantern-ember') {
+      // An ember style for the page, buying it first if it's new to them (api/_lantern_embers.js)
+      const out = await chooseEmber({
+        uid,
+        id: String(req.body?.ember || ''),
+        player: await readPlayer(uid),
+      });
+      if (out.bought) await count('buy');
+      return answer({ result: out });
+    }
+    if (action === 'lantern-embermatch') {
+      const out = await setEmberMatch({
+        uid,
+        on: Boolean(req.body?.on),
+        player: await readPlayer(uid),
+      });
       return answer({ result: out });
     }
     if (action === 'lantern-villager') {
@@ -730,7 +882,16 @@ export async function lanternPage(req, res, { session, steward }) {
         if (round) waitUntil(runRound(round, { restore: () => roundOver(site) }));
         return answer({ result: { test: what, started: Boolean(round) } });
       }
-      const isEvent = ['gale', 'thief', 'caravan', 'damp', 'end'].includes(what);
+      const isEvent = [
+        'gale',
+        'thief',
+        'caravan',
+        'damp',
+        'star',
+        'torches',
+        'chest',
+        'end',
+      ].includes(what);
       if (isEvent && test === 'live') {
         // The live site: as Discord's Steward event (no dice; the message moves down)
         const { result } = await stewardEvent(what);

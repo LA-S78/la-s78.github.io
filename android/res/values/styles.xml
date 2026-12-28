@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="App" parent="@android:style/Theme.Material.NoActionBar" />
+
+  <!-- The widgets' text: small capitals-style labels, the serif headings and plain lines -->
+  <style name="Label">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:ellipsize">end</item>
+    <item name="android:textSize">11sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:letterSpacing">0.05</item>
+    <item name="android:textAllCaps">true</item>
+  </style>
+  <style name="Heading">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:ellipsize">end</item>
+    <item name="android:textSize">19sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:fontFamily">serif</item>
+  </style>
+  <style name="Line">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:maxLines">1</item>
+    <item name="android:ellipsize">end</item>
+    <item name="android:textSize">13sp</item>
+  </style>
+</resources>

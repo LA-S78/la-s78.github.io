@@ -375,7 +375,7 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    The event is part of the beacon (`event`), saved with it, so it costs no store command to
    read; a press is one compare-and-set save plus the rewards. The message gets a second row of
    buttons while one runs (`lantern:shield`, `lantern:search:<0–4>`), and a 📜 message of its own
-   when it ends (2026-12-19); the page a box above the Stoke button while it runs
+   when it ends (2026-12-19); the page a box under the Stoke button while it runs (above it until 2026-12-27)
    (`lantern-shield`, `lantern-search`), and once it ends the outcome told once under the Stoke
    button, as a sticker win is (2026-12-20), and burns the oil down with the event's drain between checks. Test panel:
    "A gale now", "An oil thief now", "End the event". The engagement tracker counts presses
@@ -383,6 +383,8 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    **Events, step 3 (owner, 2026-12-18): the supply caravan and damp wood.** Now a quarter each
    of gales, thieves, caravans and damp wood while lit; on a cold beacon only a caravan can
    come (10% a check, the same 90-minute gap). First-guess numbers, in `api/_lantern_events.js`:
+   (2026-12-26: a cold beacon now gets the rescue caravan instead, with its own rising price;
+   see docs/DECISIONS.md, "The rescue caravan".)
    - 🐪 **Supply caravan**, 20 minutes: a barrel (+40% oil) for 60 coins, paid together with
      🪙 Chip in 10 (`lantern:chip`, `lantern-chip`; +10 XP each, no coins: they're paying). Paid
      off, the oil goes in; a cold beacon is lit with it **where it left off** (the streak it

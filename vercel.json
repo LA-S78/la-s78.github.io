@@ -9,6 +9,10 @@
       "destination": "/reset.html"
     },
     {
+      "source": "/.well-known/assetlinks.json",
+      "destination": "/assetlinks.json"
+    },
+    {
       "source": "/alliance-images/:file",
       "destination": "/api/proposal?alliance_image=:file"
     },
@@ -19,6 +23,10 @@
     {
       "source": "/lantern-pic/:file",
       "destination": "/api/proposal?lantern_pic=:file"
+    },
+    {
+      "source": "/lantern-fire/:file",
+      "destination": "/api/proposal?lantern_fire=:file"
     }
   ],
   "headers": [

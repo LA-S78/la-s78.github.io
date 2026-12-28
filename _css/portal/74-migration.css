@@ -8,7 +8,6 @@
   grid-column: 1 / -1;
 }
 
-.mg-tool-head,
 .mg-table-head {
   display: flex;
   align-items: center;
@@ -17,12 +16,8 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.mg-tool-head::-webkit-details-marker,
 .mg-table-head::-webkit-details-marker {
   display: none;
-}
-.mg-tool-head h3 {
-  margin: 0;
 }
 .mg-chev {
   display: inline-flex;
@@ -37,14 +32,10 @@
 details:not([open]) > summary > .mg-chev {
   transform: rotate(-90deg);
 }
-.mg-tool-head:focus-visible,
 .mg-table-head:focus-visible {
   outline: 2px solid var(--accent-color);
   outline-offset: 3px;
   border-radius: 6px;
-}
-.mg-tool[open] > .mg-tool-head {
-  margin-bottom: 0.4rem;
 }
 
 /* Each table: a group with a line round it (no box in a box: the card is the box) */

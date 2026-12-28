@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { FONT_FILES } from './_calendar_cards.js';
 import { ACHIEVEMENTS, RARITIES } from './_lantern.js';
+import STORE from './_flame_store_data.js';
 import { afarLast, guestGroup, isGuest } from './_lantern_stickers.js';
 
 export const PER_SPREAD = 8;
@@ -33,11 +34,23 @@ const COVER_PAGES = {
     { x: 110, y: 65, w: 278, h: 421 },
     { x: 495, y: 69, w: 285, h: 417 },
   ],
+  frostfire: [
+    { x: 144, y: 92, w: 242, h: 388 },
+    { x: 506, y: 92, w: 242, h: 388 },
+  ],
+  storm: [
+    { x: 132, y: 84, w: 252, h: 392 },
+    { x: 504, y: 84, w: 252, h: 392 },
+  ],
 };
+COVER_PAGES.phoenix = COVER_PAGES['/images/lantern/looks/cover-fire.webp'];
 /** How a page's content is moved and shrunk to fit a cover's parchment (null: as it is). */
 function pageFit(cover, i) {
   // The same in every flame colour (images/lantern/looks/<colour>/)
-  const area = COVER_PAGES[String(cover || '').replace(/\/looks\/[a-z-]+\//, '/looks/')]?.[i];
+  const area =
+    COVER_PAGES[
+      shapeOfLook(cover) || String(cover || '').replace(/\/looks\/[a-z-]+\//, '/looks/')
+    ]?.[i];
   if (!area) return null;
   const page = PAGES[i];
   const h = CONTENT.bottom - CONTENT.top;
@@ -120,10 +133,23 @@ export const spreadCount = (stickers) => albumSpreads(stickers).length;
 
 // The pictures, as PNG data URLs resvg can read, kept for this server copy (they rarely change)
 const pictures = new Map();
+// (a look's folder has up to three words: Starfire in a colour under black is
+// '<colour>-starfire-black', 2026-12-27)
 /** Whether a path is one of the game's pictures a server may fetch (and so can draw). */
 export const isPicture = (path) => PICTURE.test(String(path));
 const PICTURE =
-  /^\/images\/lantern\/((stickers\/(alt\/)?[a-z0-9-]+|achievements\/[a-z0-9_]+|book|banner|looks\/([a-z]+(-[a-z]+)?\/)?(frame|cover)-[a-z0-9-]+)\.webp|prep\/[a-z]+\/[a-z0-9_-]+\.png)$/;
+  /^\/images\/lantern\/((stickers\/(alt\/|shiny\/)?[a-z0-9-]+|achievements\/[a-z0-9_]+|book|banner|looks\/([a-z]+(-[a-z]+){0,2}\/)?(frame|cover)-[a-z0-9-]+)\.webp|prep\/[a-z]+\/[a-z0-9_-]+\.png)$/;
+
+// The fire shapes' frames and books are in the picture store (api/_lantern_looks.js
+// shapeLookPicture), a book at the spread's own size (1200 x 777)
+const STORED =
+  /^https:\/\/[a-z0-9.-]+\/lantern\/looks\/([a-z]+)\/v\d+\/[a-z-]+\/(frame|book)\.webp$/;
+/** The fire shape a stored frame or book is of, or '' for any other picture. */
+export const shapeOfLook = (url) =>
+  (STORE &&
+    String(url || '').startsWith(`${new URL(STORE).origin}/`) &&
+    String(url).match(STORED)?.[1]) ||
+  '';
 
 // --- Parts the build prepares (owner, 2026-12-19: CPU cuts, "offload" the work) ---
 // The build (_scripts/lantern_prep.mjs, in GitHub Actions, whose CPU is free) makes the parts
@@ -139,9 +165,15 @@ export const prepName = (path) =>
     .replace(/^\/images\/lantern\//, '')
     .replace(/\.webp$/, '')
     .replace(/\//g, '-');
-/** A sticker's prepared layer (`owned`: in colour with its shadow; else its silhouette). */
+/**
+ * A sticker's prepared layer (`owned`: in colour with its shadow; else its silhouette). `alt`:
+ * true for its alt art, 'shiny' for its Shiny base.
+ */
 export const prepSticker = (id, owned, alt = false, achieve = false) =>
-  `${PREP}/${achieve ? 'a' : 's'}/${id}${alt ? '-alt' : ''}-${owned ? 'lift' : 'ink'}.png`;
+  `${PREP}/${achieve ? 'a' : 's'}/${id}${alt === 'shiny' ? '-shiny' : alt ? '-alt' : ''}-${owned ? 'lift' : 'ink'}.png`;
+/** Which of a sticker's pictures an album shows: true its alt art, 'shiny' its Shiny base, false its own. */
+export const shownArt = (s, got) =>
+  s.alt && got?.alt === 'shown' ? true : s.shinyBase && !s.shinyFx && got?.shiny ? 'shiny' : false;
 /** The book in a cover ('' the plain one), at the spread's size. */
 export const prepBook = (cover = '') => `${PREP}/book/${cover ? prepName(cover) : 'plain'}.png`;
 
@@ -167,10 +199,15 @@ async function fetchPicture(site, path) {
 const fetched = new Map();
 /** A picture's bytes (WebP), or null if unreadable; failures aren't kept. */
 export async function pictureBytes(site, path) {
-  const key = `${site}${path}`;
+  const stored = !!shapeOfLook(path);
+  const key = stored ? path : `${site}${path}`;
   if (fetched.has(key)) return fetched.get(key);
-  if (!PICTURE.test(path)) return null;
-  const job = fetchPicture(site, path)
+  if (!stored && !PICTURE.test(path)) return null;
+  const job = (
+    stored
+      ? fetch(path, { signal: AbortSignal.timeout(4000) }).then((res) => (res.ok ? res : null))
+      : fetchPicture(site, path)
+  )
     .then(async (res) => (res ? Buffer.from(await res.arrayBuffer()) : null))
     .catch(() => null);
   fetched.set(key, job);
@@ -240,7 +277,7 @@ function tinted({ data, info }, colour, opacity) {
 /** The open book at the spread's size, as raw pixels (null without its picture). */
 const bookBase = (site, cover = '') =>
   once(`${site}|book|${cover}`, async () => {
-    const ready = await pictureBytes(site, prepBook(cover));
+    const ready = shapeOfLook(cover) ? null : await pictureBytes(site, prepBook(cover));
     if (ready) return sharp(ready).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     // Its cover (api/_lantern_looks.js: the same shape as the plain book), or the plain one
     const bytes = await pictureBytes(site, cover || '/images/lantern/book.webp');
@@ -259,11 +296,11 @@ export const makeBook = (bytes) =>
 /**
  * A sticker's picture ready to lay on: `owned` in colour over its soft shadow (as the old
  * "lift" filter), else its ink silhouette (42% #5a3d1f), as on the page. `alt`: its alt art
- * (unlocked and shown by the album's owner).
+ * (unlocked and shown by the album's owner), or 'shiny': its Shiny base (they have a Shiny).
  */
 const stickerLayer = (site, id, owned, alt = false, achieve = false) =>
   once(
-    `${site}|${id}|${owned ? 'lift' : 'ink'}${alt ? '|alt' : ''}${achieve ? '|ach' : ''}`,
+    `${site}|${id}|${owned ? 'lift' : 'ink'}${alt ? `|${alt === 'shiny' ? 'shiny' : 'alt'}` : ''}${achieve ? '|ach' : ''}`,
     async () => {
       const ready = await pictureBytes(site, prepSticker(id, owned, alt, achieve));
       if (ready) return { input: ready, pad: owned ? PAD : 0 };
@@ -271,7 +308,9 @@ const stickerLayer = (site, id, owned, alt = false, achieve = false) =>
         site,
         achieve
           ? `/images/lantern/achievements/${id}.webp`
-          : `/images/lantern/stickers/${alt ? 'alt/' : ''}${id}.webp`,
+          : alt === 'shiny'
+            ? `/images/lantern/stickers/shiny/${id}-base.webp`
+            : `/images/lantern/stickers/${alt ? 'alt/' : ''}${id}.webp`,
       );
       if (!bytes) throw new Error('no picture');
       return makeSticker(bytes, owned);
@@ -382,6 +421,9 @@ function slot(s, got, art, x, y, rarityName) {
  * `owned`: { id: { n, shiny, alt? } }, `site`: where the pictures are, `rarityName`: r → its word
  * in the player's language, `title` / `subtitle`: the two pages' headings, `guestTitle(tag)`:
  * the first page's heading on a guest alliance's spread (marked in ember, as a separate part),
+ * `counted(tag)` (null the set): what follows a section's heading, such as "17/88" (never cut
+ * short, as a long heading is), `section`: a section's tag to open at its first spread, instead
+ * of `spread` ('set' for the set). The answer's `sections`: [{ tag, spread }], where each begins.
  * `cover`: the album's cover picture (api/_lantern_looks.js; '' the plain book). The
  * achievements' spreads: `achieved` the player's (api/_lantern_titles.js achievementList, each
  * with `word`, its pill: "Level 6", "12/25 relights"), or else those up to `level` held;
@@ -391,11 +433,13 @@ export async function bookImage({
   stickers,
   owned = {},
   spread = 0,
+  section = '',
   site,
   rarityName,
   title,
   subtitle,
   guestTitle = (tag) => `[${tag}]`,
+  counted = () => '',
   cover = '',
   level = 1,
   achieved = null,
@@ -404,7 +448,14 @@ export async function bookImage({
 }) {
   const spreads = albumSpreads(stickers);
   const total = spreads.length;
-  const at = Math.min(Math.max(0, spread), total - 1);
+  const sections = [];
+  spreads.forEach((s, i) => {
+    const tag = s.guest ?? 'set';
+    if (sections.at(-1)?.tag !== tag) sections.push({ tag, spread: i });
+  });
+  // (a section that is no longer there: the first spread)
+  const wanted = section ? (sections.find((s) => s.tag === section)?.spread ?? 0) : spread;
+  const at = Math.min(Math.max(0, wanted), total - 1);
   const { guest } = spreads[at];
   let shown = spreads[at].stickers;
   if (guest === 'achieve') {
@@ -429,7 +480,7 @@ export async function bookImage({
             site,
             s.id,
             Boolean(owned[s.id]),
-            s.alt && owned[s.id]?.alt === 'shown',
+            s.achieve ? false : shownArt(s, owned[s.id]),
             s.achieve,
           ),
     ),
@@ -479,7 +530,7 @@ export async function bookImage({
         input: shrunk[i].input,
         left: Math.round((one.art.x * f.s + f.tx) * SCALE) - shrunk[i].pad,
         top: Math.round((one.art.y * f.s + f.ty) * SCALE) - shrunk[i].pad,
-        id: `${s.achieve ? 'ach:' : ''}${s.id}:${owned[s.id] ? 1 : 0}${s.alt && owned[s.id]?.alt === 'shown' ? ':alt' : ''}`,
+        id: `${s.achieve ? 'ach:' : ''}${s.id}:${owned[s.id] ? 1 : 0}${s.achieve ? '' : `:${shownArt(s, owned[s.id]) || ''}`}`,
       });
   });
   // A guest alliance's spread: its own heading and ember rules, and a faint ember wash (night
@@ -487,6 +538,10 @@ export async function bookImage({
   // (and moss green for Odds & ends)
   // (and gold for the achievements, royal purple for the heroes)
   const heroes = guest === 'heroes';
+  // (and teal for the eras)
+  const era = /^era\d$/.test(String(guest));
+  // (and brick red for the fire game's own)
+  const fire = guest === 'fire';
   const afar = guest === 'afar';
   const extras = guest === 'extras';
   const achieve = guest === 'achieve';
@@ -494,21 +549,25 @@ export async function bookImage({
     ? '#78350f'
     : heroes
       ? '#581c87'
-      : extras
-        ? '#365314'
-        : afar
-          ? '#1e3a8a'
-          : guest
-            ? '#a8431a'
-            : '#6b4e2e';
-  const heading = (page, text, anchor = 'start') =>
-    `<text x="${anchor === 'start' ? page.x + 4 : page.x + page.w - 4}" y="${page.y + 16}" font-size="12" font-weight="700" fill="${ink}" text-anchor="${anchor}" letter-spacing="1">${esc(fit(String(text).toUpperCase(), 12, page.w - 8))}</text>
-     <line x1="${page.x}" x2="${page.x + page.w}" y1="${page.y + 25}" y2="${page.y + 25}" stroke="${achieve ? '#b45309' : heroes ? '#6b21a8' : extras ? '#4d7c0f' : afar ? '#1e3a8a' : guest ? '#c2410c' : '#5c3e1e'}" stroke-opacity="${guest ? 0.7 : 0.3}" stroke-width="${guest ? 2 : 1}"/>`;
+      : fire
+        ? '#7f1d1d'
+        : era
+          ? '#134e4a'
+          : extras
+            ? '#365314'
+            : afar
+              ? '#1e3a8a'
+              : guest
+                ? '#a8431a'
+                : '#6b4e2e';
+  const heading = (page, text, anchor = 'start', after = '') =>
+    `<text x="${anchor === 'start' ? page.x + 4 : page.x + page.w - 4}" y="${page.y + 16}" font-size="12" font-weight="700" fill="${ink}" text-anchor="${anchor}" letter-spacing="1">${esc(fit(String(text).toUpperCase(), 12, page.w - 8 - after.length * 7.2) + after)}</text>
+     <line x1="${page.x}" x2="${page.x + page.w}" y1="${page.y + 25}" y2="${page.y + 25}" stroke="${achieve ? '#b45309' : heroes ? '#6b21a8' : era ? '#0f766e' : fire ? '#b91c1c' : extras ? '#4d7c0f' : afar ? '#1e3a8a' : guest ? '#c2410c' : '#5c3e1e'}" stroke-opacity="${guest ? 0.7 : 0.3}" stroke-width="${guest ? 2 : 1}"/>`;
   const wash = guest
     ? PAGES.map((p, n) =>
         onPage(
           n,
-          `<rect x="${p.x - 10}" y="${p.y - 8}" width="${p.w + 20}" height="${BOOK.h - p.y - 50}" rx="10" fill="${achieve ? '#eab308' : heroes ? '#9333ea' : extras ? '#65a30d' : afar ? '#2563eb' : '#f97316'}" fill-opacity="0.07"/>`,
+          `<rect x="${p.x - 10}" y="${p.y - 8}" width="${p.w + 20}" height="${BOOK.h - p.y - 50}" rx="10" fill="${achieve ? '#eab308' : heroes ? '#9333ea' : era ? '#14b8a6' : fire ? '#ef4444' : extras ? '#65a30d' : afar ? '#2563eb' : '#f97316'}" fill-opacity="0.07"/>`,
         ),
       ).join('')
     : '';
@@ -528,9 +587,10 @@ export async function bookImage({
   ${wash}
   ${unders.map((u, n) => onPage(n, u.join(''))).join('')}`);
   // Over them: the words, pills and marks
+  const count = counted(guest);
   const above = svg(`${onPage(
     0,
-    heading(PAGES[0], guest ? guestTitle(guest) : title) +
+    heading(PAGES[0], guest ? guestTitle(guest) : title, 'start', count && ` · ${count}`) +
       parts[0].join('') +
       folio(PAGES[0], at * 2 + 1, 'start'),
   )}
@@ -544,7 +604,7 @@ export async function bookImage({
     const webp = drawnSpreads.get(key);
     drawnSpreads.delete(key);
     drawnSpreads.set(key, webp); // the most recent last
-    return { webp, spread: at, total };
+    return { webp, spread: at, total, sections };
   }
   const layer = (code) => {
     const r = new Resvg(code, {
@@ -580,5 +640,5 @@ export async function bookImage({
     .toBuffer();
   drawnSpreads.set(key, webp);
   if (drawnSpreads.size > KEEP_SPREADS) drawnSpreads.delete(drawnSpreads.keys().next().value);
-  return { webp, spread: at, total };
+  return { webp, spread: at, total, sections };
 }

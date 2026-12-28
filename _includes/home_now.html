@@ -1,0 +1,13 @@
+{%- comment -%}
+  The home page's "Now" card (owner, 2026-12-27): the Capitol, and today's events, filled in by
+  js/home-now.js from /api/calendar. It keeps its room while loading, so the tiles below don't
+  move under a thumb. Without JavaScript the stylesheet hides it, not a <noscript> style here:
+  Turbo reads each page it fetches with scripting off, so that style would hide the card for real.
+{%- endcomment -%}
+<section class="content-pane home-now" id="home-now" aria-label="{{ 'home_now.title' | t }}"></section>
+<script type="application/json" id="home-now-types">[
+{%- for type in site.data.event_types.types -%}
+  {%- assign type_name = type.id | append: "_title" -%}
+  {"id": {{ type.id | jsonify }}, "icon": {{ type.icon | jsonify }}, "guide": {{ type.guide | jsonify }}, "names": [{{ site.data.en.tools.event_presets[type_name] | jsonify }}, {{ site.data[site.active_lang].tools.event_presets[type_name] | jsonify }}{% for old in type.match %}, {{ old | jsonify }}{% endfor %}]}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]</script>

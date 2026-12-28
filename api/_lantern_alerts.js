@@ -9,7 +9,7 @@
 // told old news, and a topic, so a newer one replaces one still waiting.
 //
 // Devices: one hash, <prefix>push:subs, a field per device (a hash of its address) holding
-// { endpoint, p256dh, auth, uid, lang, path, drops, at }. At most MAX_DEVICES a player (the
+// { endpoint, p256dh, auth, uid, lang, path, drops, quiet, at }. At most MAX_DEVICES a player (the
 // oldest goes) and MAX_ALL in all; a device not seen for DEVICE_DAYS days is dropped, and one
 // its push service says has ended (404/410) at once. The page saves its device again on every
 // visit, which keeps it fresh. Off without the VAPID keys (api/_web_push.js).
@@ -25,8 +25,14 @@ export const MAX_ALL = 500;
 export const DEVICE_DAYS = 30;
 const DAY_MS = 24 * 3600 * 1000;
 export const KINDS = ['round', 'event', 'low', 'drop'];
-/** The fire is "nearly out" with this much oil left (and told once each time). */
+/**
+ * The fire is "nearly out" with this long left (and told once each time), but only once it
+ * smolders (under 40% oil, STEADY in api/_lantern.js): from level 27 a full fire lasts less than
+ * 15 minutes, so by time alone it was "nearly out" while full (owner, 2026-12-27). Up to level 20
+ * 15 minutes is under 40% anyway (but in a gale), so nothing changes there.
+ */
 export const LOW_MS = 15 * 60 * 1000;
+export const LOW_OIL = 40;
 
 const subsKey = (prefix) => `${prefix}push:subs`;
 const lowKey = (prefix) => `${prefix}push:low`;
@@ -47,6 +53,41 @@ function parse(raw) {
   return out;
 }
 
+/** The hour (0 to 23) it is in a time zone, or null for a zone this server doesn't know. */
+function hourIn(tz, now) {
+  try {
+    return Number(
+      new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: tz }).format(
+        now,
+      ),
+    );
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A device's quiet hours as the page sends them, { from, to, tz } (whole hours of the player's
+ * own day; from 23 to 7 goes over midnight), or null for none (or nonsense).
+ */
+export function cleanQuiet(q) {
+  if (!q || typeof q !== 'object') return null;
+  const { from, to } = q;
+  const tz = String(q.tz || '').slice(0, 60);
+  const hour = (h) => Number.isInteger(h) && h >= 0 && h <= 23;
+  if (!hour(from) || !hour(to) || from === to || !tz || hourIn(tz, 0) == null) return null;
+  return { from, to, tz };
+}
+
+/** Whether it's within those quiet hours now. */
+export function isQuiet(quiet, now = Date.now()) {
+  if (!quiet) return false;
+  const h = hourIn(quiet.tz, now);
+  if (h == null) return false;
+  const { from, to } = quiet;
+  return from < to ? h >= from && h < to : h >= from || h < to;
+}
+
 /**
  * Saves (or refreshes) a player's device. Returns { ok: true, drops } or { error } (a bad
  * subscription, or too many devices in all).
@@ -55,7 +96,7 @@ export async function saveDevice(
   prefix,
   uid,
   raw,
-  { drops = false, lang = 'en', path = '', env = process.env, now = Date.now() } = {},
+  { drops = false, quiet = null, lang = 'en', path = '', env = process.env, now = Date.now() } = {},
 ) {
   const sub = cleanSubscription(raw);
   if (!sub || !/^\d{1,25}$/.test(String(uid || ''))) return { error: 'bad' };
@@ -76,6 +117,7 @@ export async function saveDevice(
     lang: LANGUAGES.includes(lang) ? lang : 'en',
     path: PATH.test(path) ? path : '/lantern.html',
     drops: drops === true,
+    quiet: cleanQuiet(quiet),
     at: now,
   };
   await store(
@@ -134,7 +176,10 @@ export async function sendAlert(
       .map(([k]) => k);
     const to = devices.filter(
       ([k, d]) =>
-        !stale.includes(k) && (kind !== 'drop' || d.drops) && d.uid !== String(except || ''),
+        !stale.includes(k) &&
+        (kind !== 'drop' || d.drops) &&
+        !isQuiet(d.quiet, now) &&
+        d.uid !== String(except || ''),
     );
     const results = await Promise.all(
       to.map(([k, d]) => {
@@ -168,12 +213,18 @@ export async function alertLater(kind, opts) {
 }
 
 /**
- * The fire nearly out (the 1- and 5-minute checks): told once while it lasts. The store's key
- * is set only if missing, and lives until just after the fire would go cold, so the two checks
- * never both tell it, and a later low fire (after more stokes) is told again.
+ * The fire nearly out (the 1- and 5-minute checks; `oil`: % left): told once while it lasts. The
+ * store's key is set only if missing, and lives until just after the fire would go cold, so the
+ * two checks never both tell it, and a later low fire (after more stokes) is told again (no
+ * longer wait than that: owner, 2026-12-27, "no 16 minute delay").
  */
-export async function alertIfLow(prefix, coldAt, { env = process.env, now = Date.now() } = {}) {
-  if (!coldAt || coldAt <= now || coldAt - now > LOW_MS || !vapidConfig(env)) return false;
+export async function alertIfLow(
+  prefix,
+  coldAt,
+  { oil = 0, env = process.env, now = Date.now() } = {},
+) {
+  if (!coldAt || coldAt <= now || coldAt - now > LOW_MS || oil >= LOW_OIL || !vapidConfig(env))
+    return false;
   const [set] = await store(
     [['SET', lowKey(prefix), String(coldAt), 'NX', 'PX', Math.ceil(coldAt - now) + 60000]],
     { env },
@@ -197,7 +248,7 @@ export async function alertEvent(prefix, ev, { env = process.env, now = Date.now
     env,
     now,
     ttl: Math.floor((ev.until - now) / 1000),
-    vars: { event: ev.kind },
+    vars: { event: ev.rescue ? 'rescue' : ev.kind },
   });
 }
 

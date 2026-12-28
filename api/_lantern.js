@@ -69,9 +69,10 @@
 // one before it), by the first 5-minute check (api/calendar.js) of the day, so players'
 // collections survive the store.
 
+import { SANDBOX_PREFIX, inSandbox } from './_sandbox.js';
 import SEASONS from './_seasons_data.js';
 import { STICKERS } from './_lantern_stickers.js';
-import { memoOn, store } from './_map_session.js';
+import { forgetMemo, memoOn, store } from './_map_session.js';
 import { countCmds, countSnatch, statOfKey } from './_lantern_stats.js';
 import { getWaitUntil } from './_after_response.js';
 import { logDrop } from './_lantern_engage.js';
@@ -85,7 +86,8 @@ import {
   boosted,
   hearthNow,
 } from './_lantern_shop.js';
-import { flameOf, wornFlame } from './_lantern_flames.js';
+import { flameOf, shapeLook, trialOf, wornFlame, wornShape } from './_lantern_flames.js';
+import { emberOf, wornEmber } from './_lantern_embers.js';
 // (A cycle: the events use the oil's rules here; only functions cross it, called later)
 import { dampOn, eventView, relitEvent } from './_lantern_events.js';
 
@@ -257,6 +259,22 @@ export function bestLevel(b, now) {
   return Math.max(Number(b.best) || 0, reached);
 }
 
+/** The lowest level a lost fire's rescue caravan comes for (api/_lantern_events.js). */
+export const RESCUE_MIN_LEVEL = 5;
+/**
+ * A cold fire that a rescue caravan is still owed for (pure; api/_lantern_events.js): { fell:
+ * { kept, went } } (how long it had been lit, when it went out), or {} when it never reached
+ * level RESCUE_MIN_LEVEL or its caravan came already (`offered`). Spread into the beacon by a plain
+ * relight, so the caravan still comes at the next 5-minute check.
+ */
+export function lostFire(b) {
+  const went = whenCold(b);
+  if (!went || !b.litSince) return {};
+  if (b.offered && Math.abs(b.offered - went) < 1000) return {};
+  const kept = Math.max(0, went - b.litSince);
+  return levelFor(kept) >= RESCUE_MIN_LEVEL ? { fell: { kept, went } } : {};
+}
+
 /** roaring (90%+), steady (40%+), smoldering, or cold. */
 export function beaconState(fuel) {
   if (fuel <= 0) return 'cold';
@@ -309,6 +327,8 @@ export function applyStoke(
     stickers = STICKERS,
     hearth = {},
     flame = '',
+    shape = '',
+    ember = null,
     rewardAt = 0,
     fig = 0,
   },
@@ -348,11 +368,24 @@ export function applyStoke(
       // The best streak: a relight closes the last one
       best: bestLevel(b, now),
       // The stoker's flame colour (api/_lantern_flames.js), the beacon's until the next stoke
-      last: { uid, name, at: now, ...(flameOf(flame) ? { flame: flameOf(flame) } : {}) },
+      // and their ember style on the page (api/_lantern_embers.js: sparks aren't written)
+      last: {
+        uid,
+        name,
+        at: now,
+        ...(flameOf(flame) ? { flame: flameOf(flame) } : {}),
+        // (a fire shape: `flame`, the nearest look, stands in where it can't be shown)
+        ...(shapeLook(shape) ? { shape } : {}),
+        ...(emberOf(ember?.style)
+          ? { ember: emberOf(ember.style), ...(ember.match ? { match: 1 } : {}) }
+          : {}),
+      },
       crowd: crowdWith(b.crowd, { uid, name, fig }, now),
       drop,
       // The Oil Reserve burns from now on at the Hearth's level
       reserve: hearth.reserve || 0,
+      // A relight of a fire worth a rescue caravan: it still comes (api/_lantern_events.js)
+      ...(relit ? lostFire(b) : {}),
       // A relight under an event: its drain follows the new fire (api/_lantern_events.js)
       ...(relit && b.event
         ? { event: relitEvent(b.event, { level, reserve: hearth.reserve || 0 }, now) }
@@ -382,8 +415,12 @@ export function applyStoke(
 export const CROWD_MS = 15 * MIN;
 export const CROWD_KEEP = 12; // kept on the beacon
 export const CROWD_SHOWN = 6; // the scene's standing places
-export const VILLAGERS = 16;
-/** A player's chosen one of the townsfolk (1 to VILLAGERS), or 0: chosen for them. */
+// The figures a player can choose: the townsfolk (1 to TOWNSFOLK), then the animals (owner,
+// 2026-12-26: a St Bernard, a sheepdog, a fox and a cat). The game itself only ever gives one
+// of the townsfolk to a player who hasn't chosen, so nobody's figure changed when the animals came.
+export const TOWNSFOLK = 16;
+export const VILLAGERS = 20;
+/** A player's chosen figure (1 to VILLAGERS), or 0: chosen for them. */
 export const villagerPick = (v) => {
   const n = Number(v);
   return Number.isInteger(n) && n >= 1 && n <= VILLAGERS ? n : 0;
@@ -418,7 +455,7 @@ export async function chooseVillager({ uid, id, env = process.env }) {
 export function villagerOf(uid) {
   let h = 0;
   for (const ch of String(uid)) h = (h * 31 + ch.charCodeAt(0)) % 9973;
-  return (h % VILLAGERS) + 1;
+  return (h % TOWNSFOLK) + 1;
 }
 
 /** A sticker falling: which one (by rarity odds), and Shiny (by the level, the Hearth's luck). */
@@ -475,6 +512,8 @@ export function applyClaim(b0, { now, name, uid = null, fig = 0 }) {
 
 /** The start of every key: the deployment, so the test site never touches live's game. */
 export function lanternPrefix(env = process.env) {
+  // The test player's own game (api/_sandbox.js; the test site only)
+  if (inSandbox(env)) return SANDBOX_PREFIX;
   if (env.VERCEL_ENV === 'production') return 'ln:live:';
   if (env.VERCEL_ENV === 'preview') return 'ln:dev:';
   return 'ln:local:';
@@ -695,15 +734,6 @@ export async function readPlayer(uid, { env = process.env } = {}) {
   const [flat] = await store([['HGETALL', keys(env, uid).player]], { env });
   const h = {};
   for (let i = 0; i + 1 < (flat || []).length; i += 2) h[flat[i]] = flat[i + 1];
-  const stickers = {};
-  for (const s of STICKERS) {
-    const n = Number(h[`c:${s.id}`]) || 0;
-    if (!n) continue;
-    stickers[s.id] = { n, shiny: Number(h[`s:${s.id}`]) || 0 };
-    // Alt art unlocked (unlockAlt): '1' shown in their album, '0' the original shown
-    const alt = h[`a:${s.id}`];
-    if (s.alt && alt != null) stickers[s.id].alt = alt === '1' ? 'shown' : 'hidden';
-  }
   // Titles retired 2026-12-18: refunded once, then read as they are now
   const hasRetired = (id) => Object.hasOwn(RETIRED_TITLES, id);
   if (
@@ -733,6 +763,20 @@ export async function readPlayer(uid, { env = process.env } = {}) {
       .join(',');
     if (hasRetired(h.title || '')) h.title = '';
   }
+  return playerOf(h);
+}
+
+/** A player as the game reads them, from their record's stored fields. */
+export function playerOf(h) {
+  const stickers = {};
+  for (const s of STICKERS) {
+    const n = Number(h[`c:${s.id}`]) || 0;
+    if (!n) continue;
+    stickers[s.id] = { n, shiny: Number(h[`s:${s.id}`]) || 0 };
+    // Alt art unlocked (unlockAlt): '1' shown in their album, '0' the original shown
+    const alt = h[`a:${s.id}`];
+    if (s.alt && alt != null) stickers[s.id].alt = alt === '1' ? 'shown' : 'hidden';
+  }
   const xp = Number(h.xp) || 0;
   return {
     xp,
@@ -759,8 +803,26 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     flames: String(h.flames || '')
       .split(',')
       .filter(Boolean),
+    // Ember styles (api/_lantern_embers.js): the one worn ('' = sparks), those bought, the switch
+    ember: h.ember || '',
+    embers: String(h.embers || '')
+      .split(',')
+      .filter(Boolean),
+    emberMatch: h.emberMatch || '',
     // Black over the colour (non-empty: on; never set: as `flame` says, see _lantern_flames.js)
     ...(h.dark === undefined ? {} : { dark: h.dark }),
+    // Starfire over the colour, likewise, and its "match my flame colour" switch
+    ...(h.star === undefined ? {} : { star: h.star }),
+    starMatch: h.starMatch || '',
+    // Fire shapes (api/_lantern_flames.js): the one worn ('' = the brazier's own fire), those
+    // bought, and whether one with a colour of its own burns in it ('0': no)
+    shape: h.shape || '',
+    shapes: String(h.shapes || '')
+      .split(',')
+      .filter(Boolean),
+    shapeOwn: h.shapeOwn || '',
+    // A Steward's trial of a fire shape (setTrial, api/_lantern_flames.js; '' : off)
+    ...(trialOf(h.trial) ? { trial: h.trial } : {}),
     // Frames and album covers (api/_lantern_looks.js): the ones worn ('' = plain) and bought
     frame: h.frame || '',
     frames: String(h.frames || '')
@@ -772,6 +834,8 @@ export async function readPlayer(uid, { env = process.env } = {}) {
       .filter(Boolean),
     // When their stokes earn rewards again (0: now)
     rewardAt: Number(h.rewardAt) || 0,
+    // The UTC day they last had their daily sticker (dailyState)
+    daily: h.daily || '',
     // Earned-title achievements they've been told of (noteAchievements), and those still to tell
     ach: String(h.ach || '')
       .split(',')
@@ -905,6 +969,8 @@ export const spares = (player, stickers = STICKERS) =>
         burn: { plain: burnValue(s.rarity), shiny: burnValue(s.rarity, true) },
         reroll: stickers.some((o) => o.id !== s.id && o.rarity === s.rarity),
         spare: { plain: spare(got, false), shiny: spare(got, true) },
+        // (trading or burning one of that kind would use a copy kept for its alt art)
+        alt: { plain: altNeeds(s, got, false), shiny: altNeeds(s, got, true) },
       };
     });
 
@@ -1085,7 +1151,8 @@ export async function burn({ uid, name, sticker: id, shiny = false, env = proces
  * Merging (owner, 2026-12-19: 5 → random, "better too much scarcity than too little"; Shiny 3 →
  * random Shiny, so the most dedicated finish a Shiny book in about a year): MERGE_NEED[kind]
  * spare copies of one kind (plain or Shiny) and one rarity (today's; any stickers of it, the
- * last plain copy and the last Shiny of each always kept) become one sticker of the next rarity
+ * last plain copy and the last Shiny of each always kept, and the copies kept for alt art not
+ * yet unlocked, altHeld) become one sticker of the next rarity
  * up, at random among that rarity's (it may be one the player has), Shiny from Shiny copies.
  * Relics don't merge. A duplicate's way forward besides burning it for coins.
  */
@@ -1099,6 +1166,37 @@ const spareCopies = (got, shiny) => {
 };
 
 /**
+ * The spare copies kept back for a sticker's alt art until the player unlocks it (owner,
+ * 2026-12-27: "prevent burn/merging pulling cards that could be used for alt art"):
+ * { plain, shiny }, up to ALT_COST.copies in all, regular spares first as the unlock takes
+ * them. None for a sticker without alt art, or once it's unlocked. A merge never takes them
+ * (it picks the copies itself); burning or trading one is the player's own choice of that
+ * sticker, so it is allowed and warned of (altNeeds).
+ */
+export const altHeld = (sticker, got) => {
+  if (!sticker?.alt || !got || got.alt) return { plain: 0, shiny: 0 };
+  const plain = Math.min(spareCopies(got, false), ALT_COST.copies);
+  return { plain, shiny: Math.min(spareCopies(got, true), ALT_COST.copies - plain) };
+};
+/**
+ * What giving up one spare of that kind (burned or traded) would cost the alt art: '' nothing
+ * (it isn't one of the kept ones), 'kept' the alt art couldn't be unlocked any more, or 'shiny'
+ * it still could, but with a Shiny copy in the regular one's place (owner, 2026-12-27: "using
+ * shinies for alt art is more expensive than using the regular": so that is warned of too, in
+ * its own words, and never as if the alt art were lost).
+ */
+export const altNeeds = (sticker, got, shiny) => {
+  const held = altHeld(sticker, got);
+  const mine = held[shiny ? 'shiny' : 'plain'];
+  if (!mine || spareCopies(got, shiny) > mine) return '';
+  const left = spareCopies(got, false) + spareCopies(got, true) - 1;
+  return left >= ALT_COST.copies ? 'shiny' : 'kept';
+};
+/** A player's spare copies of a sticker a merge may take: none of those kept for alt art. */
+const mergeable = (sticker, got, shiny) =>
+  spareCopies(got, shiny) - altHeld(sticker, got)[shiny ? 'shiny' : 'plain'];
+
+/**
  * Which spare copies a merge of this rarity and kind would use (pure): [{ sticker, n }] adding
  * up to MERGE_NEED[kind], or null if the player hasn't enough. `first`: a sticker to take from
  * first (the page's open sticker); then the stickers with the most spare copies, in set order.
@@ -1106,7 +1204,7 @@ const spareCopies = (got, shiny) => {
 export function mergePlan(player, stickers, rarity, { shiny = false, first = '' } = {}) {
   if (!MERGE_UP[rarity]) return null;
   const pool = stickers
-    .map((s, i) => ({ s, spare: spareCopies(player.stickers?.[s.id], shiny), i }))
+    .map((s, i) => ({ s, spare: mergeable(s, player.stickers?.[s.id], shiny), i }))
     .filter((x) => x.s.rarity === rarity && x.spare > 0)
     .sort((a, b) => (b.s.id === first) - (a.s.id === first) || b.spare - a.spare || a.i - b.i);
   const plan = [];
@@ -1127,25 +1225,35 @@ export function mergeSpares(player, stickers) {
   for (const s of stickers) {
     if (!MERGE_UP[s.rarity]) continue;
     const got = player.stickers?.[s.id];
-    out.plain[s.rarity] += spareCopies(got, false);
-    out.shiny[s.rarity] += spareCopies(got, true);
+    out.plain[s.rarity] += mergeable(s, got, false);
+    out.shiny[s.rarity] += mergeable(s, got, true);
   }
   return out;
 }
 
 // Takes the planned spare copies, if the player still has every one, and gives the new sticker
 // (KEYS[1] the player; ARGV[1] 1 for Shiny copies, then the new sticker's id and GIVE's four,
-// then pairs of sticker id and copies): GIVE's answer done, -1 a copy no longer spare (nothing
-// taken). A Shiny copy taken lowers both counts (c: is every copy, s: the Shiny ones).
+// then threes of sticker id, copies, and the copies its alt art keeps (0 if it has none)):
+// GIVE's answer done, -1 a copy no longer spare (nothing taken). A Shiny copy taken lowers both
+// counts (c: is every copy, s: the Shiny ones). The alt art's copies are counted here too, as
+// altHeld does (regular spares first; none once a: says it's unlocked): the plan is made from
+// what was read a moment before, and two merges at once, or a burn between, would else have
+// taken them (2026-12-27).
 const MERGE_SCRIPT = `${GIVE_LUA}
 local shiny = ARGV[1] == '1'
-for i = 7, #ARGV, 2 do
+for i = 7, #ARGV, 3 do
   local n = tonumber(redis.call('HGET', KEYS[1], 'c:' .. ARGV[i]) or '0')
   local s = tonumber(redis.call('HGET', KEYS[1], 's:' .. ARGV[i]) or '0')
-  local spare = (shiny and s or n - s) - 1
+  local plain = math.max(0, n - s - 1)
+  local shinies = math.max(0, s - 1)
+  local keep = tonumber(ARGV[i + 2])
+  if keep > 0 and redis.call('HEXISTS', KEYS[1], 'a:' .. ARGV[i]) == 1 then keep = 0 end
+  local keptPlain = math.min(plain, keep)
+  local keptShiny = math.min(shinies, keep - keptPlain)
+  local spare = shiny and (shinies - keptShiny) or (plain - keptPlain)
   if spare < tonumber(ARGV[i + 1]) then return -1 end
 end
-for i = 7, #ARGV, 2 do
+for i = 7, #ARGV, 3 do
   redis.call('HINCRBY', KEYS[1], 'c:' .. ARGV[i], -tonumber(ARGV[i + 1]))
   if shiny then redis.call('HINCRBY', KEYS[1], 's:' .. ARGV[i], -tonumber(ARGV[i + 1])) end
 end
@@ -1187,7 +1295,7 @@ export async function merge({
         shiny ? '1' : '0',
         sticker.id,
         ...giveArgs(up, shiny, name, now),
-        ...plan.flatMap((x) => [x.sticker.id, x.n]),
+        ...plan.flatMap((x) => [x.sticker.id, x.n, x.sticker.alt ? ALT_COST.copies : 0]),
       ],
     ],
     { env },
@@ -1353,7 +1461,7 @@ function crowdView(b, uid, now) {
   const figOf = (c) => {
     if (villagerPick(c.fig)) return villagerPick(c.fig);
     let fig = villagerOf(c.uid);
-    for (let i = 0; i < VILLAGERS && taken.has(fig); i += 1) fig = (fig % VILLAGERS) + 1;
+    for (let i = 0; i < TOWNSFOLK && taken.has(fig); i += 1) fig = (fig % TOWNSFOLK) + 1;
     taken.add(fig);
     return fig;
   };
@@ -1413,6 +1521,11 @@ export function beaconView(b, uid, now, { reveal = false } = {}) {
           mine: Boolean(uid) && b.last.uid === uid,
           // The last stoker's flame colour: the brazier burns in it
           ...(flameOf(b.last.flame) ? { flame: flameOf(b.last.flame) } : {}),
+          ...(shapeLook(b.last.shape) ? { shape: b.last.shape } : {}),
+          // and their ember style, with whether it takes their flame's colours
+          ...(emberOf(b.last.ember)
+            ? { ember: emberOf(b.last.ember), ...(b.last.match ? { emberMatch: true } : {}) }
+            : {}),
         }
       : null,
     stokeFuel: STOKE_FUEL,
@@ -1584,6 +1697,17 @@ if ARGV[3] == '1' then redis.call('HINCRBY', KEYS[1], 's:' .. ARGV[2], 1) end
 return count`;
 export const utcDay = (now) => new Date(now).toISOString().slice(0, 10);
 
+/**
+ * Where a player (readPlayer) stands with today's sticker (pure; owner, 2026-12-27): 'ready' (the
+ * next stoke gives it), 'wait' (once their stokes earn rewards again, at `at`) or 'done' (the
+ * next one's day starts at `at`). The page works it out the same way (js/lantern.js drawDaily).
+ */
+export function dailyState(p, now) {
+  if (p.daily === utcDay(now))
+    return { state: 'done', at: Date.parse(`${p.daily}T00:00:00Z`) + 24 * HOUR };
+  return p.rewardAt > now ? { state: 'wait', at: p.rewardAt } : { state: 'ready', at: now };
+}
+
 /** The daily bonus, if today's is still owed: { sticker, rarity, shiny, duplicate, xp } or null. */
 async function dailyBonus({ k, stickers, hearth, level, now, rand, boost, last, env }) {
   // Off only for older tests that count every sticker a stoke gives (as LANTERN_REROLL_ON)
@@ -1614,13 +1738,15 @@ async function dailyBonus({ k, stickers, hearth, level, now, rand, boost, last, 
  * A player stokes. Returns { wait: 'cooldown' | 'twice', until } when they can't (the shared
  * cooldown runs, or they stoked last), else the stoke's outcome (applyStoke) with the
  * player's XP after it ({ xpTotal }) and the daily bonus's sticker if it was today's first
- * rewarded stoke ({ daily }).
+ * rewarded stoke ({ daily }). `steward`: they are one now, so a fire shape they are trying
+ * counts (`trial`, api/_lantern_flames.js).
  */
 export async function stoke({
   uid,
   name,
   avatar = '',
   tab = '',
+  steward = false,
   now = Date.now(),
   rand = Math.random,
   env = process.env,
@@ -1645,6 +1771,15 @@ export async function stoke({
           'dark',
           'villager',
           'daily',
+          'ember',
+          'embers',
+          'emberMatch',
+          'star',
+          'starMatch',
+          'trial',
+          'shape',
+          'shapes',
+          'shapeOwn',
         ],
         ['GET', k.dropHold],
       ],
@@ -1654,6 +1789,19 @@ export async function stoke({
     if (blocked) return blocked;
     const stickers = withRarities(rarity);
     const hearthAt = hearthNow(flatHash(hearth), now);
+    const trial = steward ? trialOf(mine?.[15], now) : null;
+    const wears = {
+      flame: mine?.[2],
+      flames: String(mine?.[6] || '').split(','),
+      dark: mine?.[7],
+      star: mine?.[13],
+      starMatch: mine?.[14],
+      shape: mine?.[16],
+      shapes: String(mine?.[17] || '').split(','),
+      shapeOwn: mine?.[18],
+    };
+    // (a Steward trying a fire shape: that; else the shape they wear, if any)
+    const shape = trial || shapeLook(wornShape(wears).look);
     const out = applyStoke(parse(raw), {
       now,
       uid,
@@ -1661,12 +1809,11 @@ export async function stoke({
       rand,
       stickers,
       hearth: hearthAt,
-      // The look they stoke in: their colour, with black over it if that is on
-      flame: wornFlame({
-        flame: mine?.[2],
-        flames: String(mine?.[6] || '').split(','),
-        dark: mine?.[7],
-      }).look,
+      // The look they stoke in: their colour, with black or Starfire over it if those are on
+      // (in a fire shape: that, and the look nearest to it)
+      flame: shape ? shape.flame : wornFlame(wears).look,
+      shape: shape?.shape,
+      ember: wornEmber({ ember: mine?.[10], embers: mine?.[11], emberMatch: mine?.[12] }),
       rewardAt: mine?.[3],
       fig: mine?.[8],
     });
@@ -1778,7 +1925,10 @@ export async function wildDrop({
   await announceBeacon(b, { env, now, hold: held });
   const event = b.event && b.event !== before.event ? b.event : null;
   if (event) await alertEvent(lanternPrefix(env), event, { env, now }); // phone alerts
-  return { held, drop: fell ? b.drop : null, event };
+  // An event that waited at a cold fire, now replaced (by the rescue caravan): over for good
+  const was = before.event;
+  const over = event && was && !was.end && now < was.until ? was : null;
+  return { held, drop: fell ? b.drop : null, event, over };
 }
 
 /**
@@ -1943,8 +2093,26 @@ export function readiness(b, now) {
  * the everyday one; Christmas and New Year follow the site's own season dates
  * (js/theme-init.js, read by the build into api/_seasons_data.js), unless a Steward chose one.
  */
-export const THEMES = ['classic', 'christmas', 'newyear'];
+export const THEMES = ['classic', 'courtyard', 'christmas', 'newyear'];
 export const THEME_MODES = ['auto', ...THEMES];
+
+/**
+ * The themes with a scene: how wide the brazier stands in it (of the scene's width) and how far
+ * its picture's bottom is above the scene's (of the scene's height), so the plinth's widest
+ * point (row 337 of 391 in every brazier picture) is on the middle of the scene's round floor;
+ * and whose brazier pictures it uses ('' for Classic's plain ones). One place for the Discord
+ * pictures (_scripts/lantern_flames.mjs); the page has the same two numbers as --ln-brazier-w
+ * and --ln-floor (_css/portal/77-lantern.css), and a check in the build keeps them alike.
+ * Courtyard (owner, 2026-12-25): the everyday scene, a Last Asylum style Sanctuary courtyard;
+ * its brazier a little smaller (40%: at 46% it "feels too close"), and the plain brazier.
+ */
+export const SCENES = {
+  courtyard: { width: 0.4, floor: 0.113, braziers: '' },
+  christmas: { width: 0.46, floor: 0.098, braziers: 'christmas/' },
+  newyear: { width: 0.46, floor: 0.095, braziers: 'newyear/' },
+};
+/** The everyday theme, when no season is on (it was Classic until Courtyard, 2026-12-25). */
+export const EVERYDAY_THEME = 'courtyard';
 
 /** The theme the date gives (UTC): New Year over Christmas, as the site layers them. */
 export function seasonTheme(now = Date.now()) {
@@ -1956,7 +2124,7 @@ export function seasonTheme(now = Date.now()) {
     const season = SEASONS.find((s) => s.id === id);
     if (season && on(season)) return id;
   }
-  return 'classic';
+  return EVERYDAY_THEME;
 }
 
 /** The theme now: { id, mode } (mode 'auto' follows the dates, else a Steward's choice). */
@@ -2009,22 +2177,24 @@ export async function saveTheme(mode, { env = process.env } = {}) {
  * flame colour (images/lantern/flames/<colour>/; gold: the painted ones).
  */
 export const brazierPicture = (theme, state, flame = '') =>
-  `/images/lantern/${flameOf(flame) ? `flames/${flameOf(flame)}/` : ''}${THEMES.includes(theme) && theme !== 'classic' ? `${theme}/` : ''}brazier-${state}.webp`;
+  `/images/lantern/${flameOf(flame) ? `flames/${flameOf(flame)}/` : ''}${SCENES[theme]?.braziers || ''}brazier-${state}.webp`;
 
 /**
  * Added to the fire's pictures' addresses in Discord (?v=): Discord keeps a picture by its
  * address, so a repainted one under the same name stayed old there (2026-12-23: the black
  * mixes' pool). Raise it whenever the pictures under images/lantern/flames, or the braziers and
- * post-*.webp, are repainted (and VERSION in api/_lantern_eventpic.js with it).
+ * post-*.webp, are repainted (and VERSION in api/_lantern_eventpic.js with it). A coloured flame
+ * from the picture store (api/_lantern_store.js) goes without: its folder's name changes instead.
  */
-export const PICTURE_V = 2;
+// (3, 2026-12-25: the rainbow's Christmas and New Year braziers repainted with jewel coals)
+export const PICTURE_V = 3;
 
 /**
  * The Discord message's picture: a seasonal theme's brazier already standing in its scene
  * (one picture, the sides cropped; made by `_scripts/lantern_flames.mjs`), Classic's alone.
  */
 export const postPicture = (theme, state, flame = '') =>
-  THEMES.includes(theme) && theme !== 'classic'
+  SCENES[theme]
     ? `/images/lantern/${flameOf(flame) ? `flames/${flameOf(flame)}/` : ''}${theme}/post-${state}.webp`
     : brazierPicture('classic', state, flame);
 
@@ -2049,8 +2219,18 @@ export async function firstRecap(tag, { env = process.env } = {}) {
   return ok === 'OK';
 }
 
-/** Where the game's message is in Discord ({ channel, message }), or null. */
-export async function readPost({ env = process.env } = {}) {
+/** A recap Discord refused: `firstRecap` says yes to it again, so the next check retries. */
+export async function forgetRecap(tag, { env = process.env } = {}) {
+  await store([['DEL', `${lanternPrefix(env)}recap:${tag}`]], { env });
+}
+
+/**
+ * Where the game's message is in Discord ({ channel, message }), or null. Answered from this
+ * server's memory for up to a minute (api/_map_session.js MEMO); `fresh` asks the store, for
+ * when another server may just have moved it.
+ */
+export async function readPost({ env = process.env, fresh = false } = {}) {
+  if (fresh) forgetMemo(keys(env).post);
   const [raw] = await store([['GET', keys(env).post]], { env });
   return parse(raw);
 }
@@ -2256,7 +2436,18 @@ export const testAllowed = (env = process.env) => lanternPrefix(env) !== 'ln:liv
  */
 export const stewardToolsOn = (env = process.env) =>
   String(env.LANTERN_STEWARD_TOOLS || '').toLowerCase() === 'on';
-export const LIVE_TESTS = ['sparks', 'gale', 'thief', 'caravan', 'damp', 'end', 'wipe'];
+export const LIVE_TESTS = [
+  'sparks',
+  'gale',
+  'thief',
+  'caravan',
+  'damp',
+  'star',
+  'torches',
+  'chest',
+  'end',
+  'wipe',
+];
 /** What the page's Test panel offers a Steward: 'full', 'live' (LIVE_TESTS only) or false. */
 export const testMode = (steward, env = process.env) =>
   !steward || !stewardToolsOn(env) ? false : testAllowed(env) ? 'full' : 'live';

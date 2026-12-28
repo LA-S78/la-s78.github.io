@@ -4,7 +4,7 @@ rules_page:
     text: "Les directives suivantes sont obligatoires pour garantir le fair-play et la stabilité du serveur."
   rotation:
     title: "Rotation du Capitole"
-    text: "Les rangs du PNA sont décidés par la Puissance : chaque alliance du PNA, académies comprises, est classée selon le total de sa Puissance sur les jours 3, 4 et 5 du Duel d'Alliances de la Semaine 1 de la Guerre des Royaumes. Les quatre plus élevées occupent les places du Top 4 dès le cycle suivant. Les nouveaux rangs s'appliquent après confirmation d'un Steward."
+    text: "Les rangs du NAP sont décidés par la Puissance : chaque alliance du NAP, académies comprises, est classée selon le total de sa Puissance sur les jours 3, 4 et 5 du Duel d'Alliances de la Semaine 1 de la Guerre des Royaumes. Les quatre plus élevées occupent les places du Top 4 dès le cycle suivant. Les nouveaux rangs s'appliquent une fois confirmés par un Intendant."
     note: "*Remarque : la Puissance est mesurée automatiquement 10 minutes avant la réinitialisation (23:50 GT) chacun des trois jours.*"
   rewards:
     title: "Récompenses du Capitole"
@@ -21,9 +21,11 @@ alliance_page:
     title: "Territoire NAP"
   blacklist:
     title: "Liste Noire"
-    text: "Les joueurs suivants sont bannis des alliances NAP et doivent être attaqués à vue :"
+    text: "Les joueurs suivants sont bannis des alliances NAP et sont à attaquer à vue :"
     text2: "Les alliances suivantes doivent être attaquées à vue :"
 guides_page:
+  schedule:
+    time: "Heure"
   strategy:
     title: "Stratégie de Jeu"
   events:
@@ -38,20 +40,6 @@ guides_page:
 home_page:
   pinned:
     title: "Pages épinglées"
-  directories:
-    title: "Répertoires"
-    rules:
-      title: "Règles du Serveur"
-      sub: "Règles, routines et punitions"
-    guides:
-      title: "Guides de Jeu"
-      sub: "Mécaniques, stratégies & builds"
-    alliance:
-      title: "Alliance & Diplomatie"
-      sub: "Rangs, statut diplomatique & accords territoriaux"
-    calendar:
-      title: "Calendrier des événements"
-      sub: "Événements d'alliance et du serveur, et la rotation du Capitole"
 writers_page:
   usage:
     title: "Utilisation de Markdown"
@@ -68,7 +56,7 @@ writers_page:
     text: "Les guides peuvent être rédigés en texte brut ou en markdown, soumettez-les à @JJosh sur le Discord S78."
   splitview:
     title_source: "Source Markdown"
-    title_rendered: "Résultat Rendu"
+    title_rendered: "Résultat final"
     btn_expand: "Développer"
     btn_collapse: "Réduire"
     markdown_sample: |

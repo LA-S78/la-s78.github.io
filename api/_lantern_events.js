@@ -9,13 +9,28 @@
 //     THIEF_SPOTS barrels. Each player may search one barrel (the searched ones show), and the
 //     one who finds it gets the reward and the stolen oil back into the beacon.
 //   - 🐪 A supply caravan (step 3): a barrel of oil for sale for CARAVAN_MS. Players chip in
-//     CARAVAN_CHIP coins at a time until CARAVAN_COST is paid: then CARAVAN_OIL goes into the
-//     beacon, and a cold one is relit with it where it left off (its streak and level kept: a
-//     plain relight starts again at level 1). The only event that comes to a cold beacon too. If
-//     it leaves unpaid, everyone's coins are given back (settleEvents, at the 5-minute check).
-//   - 🌧️ Damp wood (step 3): for DAMP_MS a stoke adds half its oil (api/_lantern.js applyStoke),
-//     until DAMP_NEED different players press 🪵 Dry the wood, or one buys dry kindling for
-//     KINDLING_COST coins.
+//     CARAVAN_CHIP coins at a time (or what they have, if less) until CARAVAN_COST is paid: then
+//     CARAVAN_OIL goes into the beacon. If it leaves unpaid, everyone's coins are given back
+//     (settleEvents, at the 5-minute check).
+//   - 🐪 The rescue caravan (owner, 2026-12-26): when a fire of RESCUE_MIN_LEVEL or more goes
+//     out, one comes at the next 5-minute check, once for that fire, for RESCUE_MS. Paid, its
+//     barrel brings the fire back at the level it had (its streak kept: a plain relight starts
+//     again at level 1), whether or not someone relit it meanwhile. Its price follows the
+//     level it saves (rescueCost), half as much again for each one paid before it; that count
+//     starts again once the fire has gained a level since, after RESCUE_EASE_MS a step at a
+//     time, and when one leaves unpaid or is sent away (the level is then lost). The only
+//     event that comes to a cold beacon.
+//   Either caravan is sent away by CARAVAN_SKIP players (no reward, no sticker): its coins go
+//   back at once, and the next event needn't wait EVENT_GAP.
+//   - 🔥 The signal torches (owner, 2026-12-27: "events with interesting mechanics"): a puzzle,
+//     not a threat. TORCH_N torches in a ring, some dark; lighting or dousing one also turns
+//     the one on each side (the first and the last are neighbours). Each player has one press (a second once TORCH_AGAIN different
+//     players have pressed), every press shows to all, and the start can always be solved in
+//     TORCH_MOVES presses. All lit within TORCH_MS: TORCH_OIL of oil, and stickers shared among
+//     those who pressed. Nothing is lost if they stay dark.
+//   - 🌠 A shooting star (owner, 2026-12-27): for STAR_MS every player has one wish, and each
+//     wish comes true at once: a little XP, and one of WISHES by chance (coins, more XP or a
+//     sticker). No race, nothing to solve, no need of others, and the oil is left alone.
 // Failing costs only the oil lost meanwhile. One event at a time, none for EVENT_GAP after the
 // last, and none on a cold beacon but the caravan.
 //
@@ -27,7 +42,13 @@
 //          the burn: api/_lantern.js fuelAt), need, by: [{ uid, name }] (shields),
 //          spot (the thief's barrel, never shown), searched: [{ uid, name, spot }], caught:
 //          { name, at, stolen }, paid: [{ uid, name, n }] (the caravan's coins), refunded
-//          (its coins given back), kindling: { name } (who bought the damp wood dry) }
+//          (its coins given back), kindling: { name } (who bought the damp wood dry);
+//          a caravan's skip: [{ uid, name }], skipped (sent away); a rescue caravan's: rescue: true,
+//          chip, step (how many were paid before it), kept (ms the lost fire had been lit) }
+// On the beacon for the rescue: fell { kept, went } (a fire lost to a plain relight, its
+// caravan still to come: api/_lantern.js lostFire), offered (when the fire the last rescue
+// caravan came for went out), rescues, rescueAt and rescueLevel (the last one paid: its step
+// + 1, when, and the level it brought back).
 
 import {
   bestLevel,
@@ -38,6 +59,8 @@ import {
   changeBeacon,
   fuelAt,
   drained,
+  lostFire,
+  readBeacon,
   playerKey,
   lanternPrefix,
   rollSticker,
@@ -71,11 +94,48 @@ export const CARAVAN_MS = 20 * MIN;
 export const CARAVAN_COST = 60;
 export const CARAVAN_CHIP = 10;
 export const CARAVAN_OIL = 40;
-/** A cold beacon's 5-minute check: the chance of a caravan (after EVENT_GAP, as lit). */
-export const CARAVAN_COLD_CHANCE = 0.3;
+/**
+ * The rescue caravan (owner, 2026-12-26; docs/DECISIONS.md): how long it waits, how long
+ * without one takes a step off its price, and the most it ever costs. (The lowest level
+ * worth one: api/_lantern.js RESCUE_MIN_LEVEL.)
+ */
+export const RESCUE_MS = 30 * MIN;
+export const RESCUE_EASE_MS = 48 * 60 * MIN;
+export const RESCUE_MAX = 600;
+/** How many different players send a caravan away (either kind). */
+export const CARAVAN_SKIP = 4;
+/**
+ * A rescue's price: 50 coins and 5 a level saved, half as much again for each one paid before
+ * it (`step`), to the nearest 5, RESCUE_MAX at most.
+ */
+export const rescueCost = (level, step = 0) =>
+  Math.min(RESCUE_MAX, Math.round(((50 + 5 * level) * 1.5 ** Math.max(0, step)) / 5) * 5);
+/** A press's coins for a price: a twelfth, to the nearest 5 (so about 12 presses, whatever it costs). */
+export const chipFor = (need) => Math.max(5, Math.round(need / 12 / 5) * 5);
+/**
+ * The shooting star (owner, 2026-12-27: "Keep it at 5 minutes"): how long it stays, and what a
+ * wish brings on top of REWARD.wish, each with its chance (they add up to 1).
+ */
+export const STAR_MS = 5 * MIN;
+export const WISHES = [
+  { chance: 0.5, coins: 5 },
+  { chance: 0.25, coins: 12 },
+  { chance: 0.15, xp: 30 },
+  { chance: 0.1, sticker: true },
+];
 export const DAMP_MS = 20 * MIN;
 export const DAMP_NEED = 3;
 export const KINDLING_COST = 20;
+/**
+ * The signal torches: how long they wait, how many there are, the fewest presses the start
+ * takes, how many different players it takes before everyone has a second press, and the oil
+ * (%) all of them lit adds.
+ */
+export const TORCH_MS = 15 * MIN;
+export const TORCH_N = 5;
+export const TORCH_MOVES = 3;
+export const TORCH_AGAIN = 4;
+export const TORCH_OIL = 20;
 /**
  * Rewards: each shield; finding the thief; each chip-in to the caravan (XP only: they pay);
  * drying the wood by hand; buying the kindling. Not limited by the stoke's 10 minutes.
@@ -86,6 +146,9 @@ export const REWARD = {
   chip: { xp: 10, coins: 0 },
   dry: { xp: 10, coins: 4 },
   kindling: { xp: 15, coins: 0 },
+  torch: { xp: 10, coins: 4 },
+  chest: { xp: 10, coins: 4 },
+  wish: { xp: 10, coins: 0 },
 };
 /**
  * A solved event's stickers (owner, 2026-12-19): 100% shared among its helpers, each rolling
@@ -99,7 +162,150 @@ export const GIFT_MAX = 0.5;
 export const giftChance = (share) => Math.min(GIFT_MAX, Math.max(GIFT_MIN, share));
 /** How long after an event ended the message and page still say how it went. */
 const TOLD_MS = 30 * MIN;
-export const EVENT_KINDS = ['gale', 'thief', 'caravan', 'damp'];
+export const EVENT_KINDS = ['gale', 'thief', 'caravan', 'damp', 'star', 'torches', 'chest'];
+/**
+ * The kinds the dice may bring. The signal lanterns and the sealed chest are not among them yet (owner,
+ * 2026-12-27: "start outside of the event pool, only able to be started by a steward command,
+ * and giving no rewards when ran from the steward command"): a Steward's start is a trial
+ * (event.trial), which gives no oil, XP, coins or stickers, and sends no phone alert.
+ */
+export const EVENT_POOL = ['gale', 'thief', 'caravan', 'damp', 'star'];
+/**
+ * Events on hold (owner, 2026-12-27: "disable them and their Discord commands"): the signal
+ * lanterns and the sealed chest, tried as trials and put away with known faults unfixed (the
+ * list is in todo.md). They can't be started from Discord (/fire's choices are hidden and
+ * answer "on hold") nor by stewardEvent; the dice never brought them (EVENT_POOL). Their code
+ * and pictures stay. To bring one back: fix its faults, take it out of this list, and show its
+ * choice again in .github/discord.json.
+ */
+export const EVENT_HOLD = ['torches', 'chest'];
+
+const asTrial = (b, kind) =>
+  EVENT_POOL.includes(kind) ? b : { ...b, event: { ...b.event, trial: true } };
+
+/**
+ * The torches after one is pressed (pure): it and the one on each side turn. They stand in a
+ * ring, so the first and the last are neighbours: five in a ring can be lit from any pattern,
+ * in one way only (in a row, half the patterns can't be, and only three take three presses).
+ */
+export const pressTorch = (lit, i) =>
+  lit.map((on, k) => ([0, 1, lit.length - 1].includes(Math.abs(k - i)) ? !on : on));
+/** The fewest presses that light them all (every set of torches tried: 2^TORCH_N), or Infinity. */
+export function torchMoves(lit) {
+  let best = Infinity;
+  for (let set = 0; set < 1 << lit.length; set++) {
+    let now = lit;
+    let n = 0;
+    for (let i = 0; i < lit.length; i++)
+      if (set & (1 << i)) {
+        now = pressTorch(now, i);
+        n++;
+      }
+    if (n < best && now.every(Boolean)) best = n;
+  }
+  return best;
+}
+/**
+ * The starts an event may have: every pattern that takes exactly TORCH_MOVES presses (ten of
+ * them: any three of the five torches).
+ */
+export const TORCH_STARTS = Array.from({ length: 1 << TORCH_N }, (_, set) =>
+  Array.from({ length: TORCH_N }, (_, i) => Boolean(set & (1 << i))),
+).filter((lit) => torchMoves(lit) === TORCH_MOVES);
+/**
+ * The sealed chest (owner, 2026-12-27: "events with interesting mechanics, which the chest
+ * provides"): a lock of CHEST_DIALS dials, each set to one of CHEST_SYMBOLS symbols, the code
+ * hidden. A try sets all the dials and is told how many are right (not which); every try and
+ * its answer shows to everyone, so the code is worked out together. Each player has one try (a
+ * second once CHEST_AGAIN different players have tried). Opened within CHEST_MS: CHEST_COINS
+ * to everyone who tried, and stickers shared among them. It threatens nothing.
+ */
+export const CHEST_MS = 15 * MIN;
+export const CHEST_DIALS = 3;
+export const CHEST_SYMBOLS = 4;
+export const CHEST_AGAIN = 4;
+export const CHEST_COINS = 20;
+/** A try as the dials' numbers ('012' or [0, 1, 2]), or null if it isn't one. */
+export function chestGuess(guess) {
+  const list = Array.isArray(guess) ? guess : typeof guess === 'string' ? [...guess] : null;
+  if (!list || list.length !== CHEST_DIALS) return null;
+  const out = list.map((x) => (/^\d$/.test(String(x)) && typeof x !== 'boolean' ? Number(x) : NaN));
+  return out.every((n) => Number.isInteger(n) && n >= 0 && n < CHEST_SYMBOLS) ? out : null;
+}
+/** How many tries a player has left: one, and a second once enough different players tried. */
+export function chestLeft(ev, uid) {
+  const tries = ev?.tries || [];
+  const all = new Set(tries.map((x) => x.uid)).size >= CHEST_AGAIN ? 2 : 1;
+  return Math.max(0, all - tries.filter((x) => x.uid === uid).length);
+}
+/**
+ * A try at the chest's lock (pure): { beacon, result: 'wrong', right } or { beacon, result:
+ * 'opened' }, or with no beacon { result: 'none' | 'spent' | 'tried' } (no event or no such
+ * setting; this player has no try left; that setting was tried already, which costs nothing).
+ */
+export function applyChest(b, { uid, name, guess, now, rand = Math.random, stickers = STICKERS }) {
+  if (!eventOn(b, now) || b.event.kind !== 'chest') return { result: 'none' };
+  const ev = b.event;
+  const dials = chestGuess(guess);
+  if (!dials) return { result: 'none' };
+  if (chestLeft(ev, uid) < 1) return { result: 'spent' };
+  if (ev.tries.some((x) => x.guess.join('') === dials.join(''))) return { result: 'tried' };
+  const right = dials.filter((d, i) => d === ev.code[i]).length;
+  const tries = [...ev.tries, { uid, name: String(name).slice(0, 60), guess: dials, right }];
+  const trial = ev.trial ? { trial: true } : {};
+  if (right < ev.code.length) {
+    return {
+      beacon: { ...b, event: { ...ev, tries } },
+      result: 'wrong',
+      right,
+      need: ev.code.length,
+      ...trial,
+    };
+  }
+  return {
+    beacon: {
+      ...b,
+      // (a Steward's trial: it opens, and that's all)
+      event: { ...ev, tries, end: now, ...(ev.trial ? {} : giftsOf(tries, { rand, stickers })) },
+    },
+    result: 'opened',
+    each: ev.trial ? 0 : CHEST_COINS,
+    ...trial,
+  };
+}
+
+/**
+ * A wish on the shooting star (pure): { beacon, result: 'wished', xp, coins, gift } (gift: the
+ * sticker found, or null; saved with the wish, so the ending can tell it), or { result: 'none' |
+ * 'already' } with no beacon. `rand`: which of WISHES, then the sticker.
+ */
+export function applyWish(b, { uid, name, now, rand = Math.random, stickers = STICKERS }) {
+  if (!eventOn(b, now) || b.event.kind !== 'star') return { result: 'none' };
+  const ev = b.event;
+  if (ev.by.some((x) => x.uid === uid)) return { result: 'already' };
+  const who = { uid, name: String(name).slice(0, 60) };
+  let left = rand();
+  const got = WISHES.find((w) => (left -= w.chance) < 0) || WISHES[0];
+  const s = got.sticker ? rollSticker(rand, stickers) : null;
+  const gift = s ? { ...who, sticker: s.id, rarity: s.rarity } : null;
+  return {
+    beacon: {
+      ...b,
+      event: { ...ev, by: [...ev.by, who], ...(gift ? { gifts: [...giftsIn(ev), gift] } : {}) },
+    },
+    result: 'wished',
+    xp: REWARD.wish.xp + (got.xp || 0),
+    coins: REWARD.wish.coins + (got.coins || 0),
+    gift,
+  };
+}
+
+/** How many presses a player has left: one, and a second once enough different players pressed. */
+export function torchLeft(ev, uid) {
+  const presses = ev?.presses || [];
+  const all = new Set(presses.map((x) => x.uid)).size >= TORCH_AGAIN ? 2 : 1;
+  return Math.max(0, all - presses.filter((x) => x.uid === uid).length);
+}
 
 /**
  * Whether the beacon's event is running now (not solved, not run out, the fire still lit: the
@@ -163,9 +369,20 @@ export function relitEvent(ev, b, now) {
   return ev;
 }
 
-/** A new event of this kind on the beacon (pure). `rand`: the thief's barrel. */
+/** A new event of this kind on the beacon (pure). `rand`: the thief's barrel, the torches' start. */
 export function startEvent(b, kind, { now, rand = Math.random }) {
   const base = { kind, at: now };
+  if (kind === 'chest') {
+    const code = Array.from({ length: CHEST_DIALS }, () =>
+      Math.min(CHEST_SYMBOLS - 1, Math.floor(rand() * CHEST_SYMBOLS)),
+    );
+    return { ...base, until: now + CHEST_MS, code, tries: [] };
+  }
+  if (kind === 'torches') {
+    const lit =
+      TORCH_STARTS[Math.min(TORCH_STARTS.length - 1, Math.floor(rand() * TORCH_STARTS.length))];
+    return { ...base, until: now + TORCH_MS, lit, presses: [] };
+  }
   if (kind === 'gale') {
     return {
       ...base,
@@ -178,6 +395,7 @@ export function startEvent(b, kind, { now, rand = Math.random }) {
   if (kind === 'caravan') {
     return { ...base, until: now + CARAVAN_MS, need: CARAVAN_COST, paid: [] };
   }
+  if (kind === 'star') return { ...base, until: now + STAR_MS, by: [] };
   if (kind === 'damp') return { ...base, until: now + DAMP_MS, need: DAMP_NEED, by: [] };
   return {
     ...base,
@@ -189,18 +407,79 @@ export function startEvent(b, kind, { now, rand = Math.random }) {
 }
 
 /**
+ * A cold beacon as it went, without the event whose drain put it out (pure): the same moment
+ * of going cold, kept when that event is replaced by a caravan (else the oil counted without
+ * the drain could show it lit again).
+ */
+function coldAs(b) {
+  const went = whenCold(b);
+  if (!went || !b.event?.drain) return b;
+  return { ...b, fuel: 1, at: went - 1 / burnOf(b) };
+}
+
+/**
+ * How many rescues count against the next one's price (pure), for a lost fire of this level: 0
+ * after one that went unpaid, or once the fire has gained a level since the last one paid
+ * (owner, 2026-12-26; never at the top level, so that one stays the hardest to keep); else
+ * those paid, less one for every RESCUE_EASE_MS since.
+ */
+export function rescueStep(b, now, level) {
+  const paidAt = Number(b?.rescueAt) || 0;
+  // (`offered` is when that fire went out: later than the last payment, nobody paid for it)
+  if (!paidAt || (Number(b.offered) || 0) > paidAt) return 0;
+  if (level > (Number(b.rescueLevel) || 0)) return 0;
+  return Math.max(0, (Number(b.rescues) || 0) - Math.floor((now - paidAt) / RESCUE_EASE_MS));
+}
+
+/**
+ * The fire a rescue caravan is owed for now (pure): { kept, went }, or null. A cold one that
+ * had reached RESCUE_MIN_LEVEL and has had none yet; or one lost to a plain relight since the
+ * last check (`fell`).
+ */
+export function rescueDue(b, now) {
+  if (fuelAt(b, now) > 0) return b.fell || null;
+  const lost = lostFire(b);
+  return lost.fell || null;
+}
+
+/** The beacon with a rescue caravan for that fire (pure). */
+function withRescue(b, { kept, went }, now) {
+  const step = rescueStep(b, now, levelFor(kept));
+  const need = rescueCost(levelFor(kept), step);
+  const { fell: _fell, ...rest } = fuelAt(b, now) > 0 ? b : coldAs(b);
+  return {
+    ...rest,
+    offered: went,
+    event: {
+      kind: 'caravan',
+      at: now,
+      until: now + RESCUE_MS,
+      need,
+      chip: chipFor(need),
+      paid: [],
+      rescue: true,
+      step,
+      kept,
+      skip: [],
+    },
+  };
+}
+
+/**
  * The 5-minute check's roll (pure, for `wildDrop`'s `also`): the beacon with a new event, or
- * null. With none running (nor a caravan's coins still to give back) and EVENT_GAP since the
- * last; while lit any kind, while cold only a caravan. `rand`: chance, kind, barrel.
+ * null. With none running (nor a caravan's coins still to give back): a rescue caravan if one
+ * is owed (no dice, no EVENT_GAP); else, while lit and EVENT_GAP since the last, any kind by
+ * chance. `rand`: chance, kind, barrel.
  */
 export function rollEvent(b, { now, rand = Math.random }) {
   if (eventOn(b, now) || unsettled(b, now)) return null;
-  if (b.event && now - endedAt(b.event) < EVENT_GAP) return null;
-  const lit = fuelAt(b, now) > 0;
-  if (!(rand() < (lit ? EVENT_CHANCE : CARAVAN_COLD_CHANCE))) return null;
-  const kind = lit
-    ? EVENT_KINDS[Math.min(EVENT_KINDS.length - 1, Math.floor(rand() * EVENT_KINDS.length))]
-    : 'caravan';
+  const due = rescueDue(b, now);
+  if (due) return withRescue(b, due, now);
+  if (!(fuelAt(b, now) > 0)) return null;
+  // (a caravan sent away: no wait, that's what sending it away is for)
+  if (b.event && !b.event.skipped && now - endedAt(b.event) < EVENT_GAP) return null;
+  if (!(rand() < EVENT_CHANCE)) return null;
+  const kind = EVENT_POOL[Math.min(EVENT_POOL.length - 1, Math.floor(rand() * EVENT_POOL.length))];
   return { ...b, event: startEvent(b, kind, { now, rand }) };
 }
 
@@ -225,6 +504,50 @@ export function applyShield(
     result: calmed ? 'calmed' : 'shielded',
     have: by.length,
     need: ev.need,
+  };
+}
+
+/**
+ * A torch pressed (pure): { beacon, result: 'pressed', lit (how many burn) } or { beacon,
+ * result: 'lit', fuel } (all of them: TORCH_OIL goes in), or { result: 'none' | 'spent' } (no
+ * event or no such torch; this player has no press left) with no beacon.
+ */
+export function applyTorch(b, { uid, name, spot, now, rand = Math.random, stickers = STICKERS }) {
+  if (!eventOn(b, now) || b.event.kind !== 'torches') return { result: 'none' };
+  const ev = b.event;
+  const n = /^\d+$/.test(String(spot)) && typeof spot !== 'boolean' ? Number(spot) : NaN;
+  if (!Number.isInteger(n) || n < 0 || n >= ev.lit.length) return { result: 'none' };
+  if (torchLeft(ev, uid) < 1) return { result: 'spent' };
+  const lit = pressTorch(ev.lit, n);
+  const presses = [...ev.presses, { uid, name: String(name).slice(0, 60), spot: n }];
+  if (!lit.every(Boolean)) {
+    return {
+      beacon: { ...b, event: { ...ev, lit, presses } },
+      result: 'pressed',
+      lit: lit.filter(Boolean).length,
+      need: lit.length,
+      ...(ev.trial ? { trial: true } : {}),
+    };
+  }
+  // A Steward's trial: they all burn, and that's all
+  if (ev.trial) {
+    return {
+      beacon: { ...b, event: { ...ev, lit, presses, end: now } },
+      result: 'lit',
+      fuel: Math.round(fuelAt(b, now)),
+      trial: true,
+    };
+  }
+  const fuel = Math.min(100, fuelAt(b, now) + TORCH_OIL);
+  return {
+    beacon: {
+      ...b,
+      fuel,
+      at: now,
+      event: { ...ev, lit, presses, end: now, ...giftsOf(presses, { rand, stickers }) },
+    },
+    result: 'lit',
+    fuel: Math.round(fuel),
   };
 }
 
@@ -291,8 +614,9 @@ export function applyKindling(b, { uid, name, now, rand = Math.random, stickers 
 
 /**
  * Coins chipped in to the caravan (pure, `n` paid already): { beacon, result: 'chipped' |
- * 'bought', used, back, have, need, relit, fuel } (back: coins beyond what it still needed, to
- * give back; bought: this paid it off, the oil is in), or { result: 'none', back: n }.
+ * 'bought', used, back, have, need, relit, fuel, level, rescue } (back: coins beyond what it
+ * still needed, to give back; bought: this paid it off, the oil is in; rescue: the lost fire's
+ * level is back), or { result: 'none', back: n }.
  */
 export function applyChip(b, { uid, name, n, now, rand = Math.random, stickers = STICKERS }) {
   // (refunded: the 5-minute check gave everyone's coins back a moment before this chip landed)
@@ -306,21 +630,41 @@ export function applyChip(b, { uid, name, n, now, rand = Math.random, stickers =
   const have = had + used;
   const out = { result: 'chipped', used, back: n - used, have, need: ev.need };
   if (have < ev.need) return { ...out, beacon: { ...b, event: { ...ev, paid } } };
-  // Paid off: the barrel goes in. A cold beacon is lit with it where it left off (a relight is
-  // free, so the caravan's is better: the streak it had when it went cold, and its level, are
-  // kept)
+  // Paid off: the barrel goes in, and a cold beacon is lit with it
   const before = fuelAt(b, now);
   const relit = before <= 0;
   const fuel = relit ? CARAVAN_OIL : Math.min(100, before + CARAVAN_OIL);
-  const went = relit ? whenCold(b) : null;
-  const kept = went && b.litSince ? Math.max(0, went - b.litSince) : 0;
-  const beacon = {
-    ...b,
-    fuel,
-    at: now,
-    ...(relit ? { litSince: now - kept, level: levelFor(kept), best: bestLevel(b, now) } : {}),
-    event: { ...ev, paid, end: now, ...giftsOf(paid, { rand, stickers }) },
-  };
+  const event = { ...ev, paid, end: now, ...giftsOf(paid, { rand, stickers }) };
+  let beacon;
+  if (ev.rescue) {
+    // The rescue: the lost fire's streak again, whoever relit it meanwhile (a streak begun
+    // since is never shortened), and the next one dearer
+    const kept = Math.max(0, Number(ev.kept) || 0);
+    const litSince = Math.min(now - kept, relit ? now : b.litSince || now);
+    const { fell: _fell, ...rest } = b;
+    beacon = {
+      ...rest,
+      fuel,
+      at: now,
+      litSince,
+      level: levelFor(now - litSince),
+      best: Math.max(bestLevel(b, now), levelFor(now - litSince)),
+      rescues: (Number(ev.step) || 0) + 1,
+      rescueAt: now,
+      rescueLevel: levelFor(kept),
+      event,
+    };
+  } else {
+    // The everyday caravan at a beacon that went cold while it waited: a plain relight, at
+    // level 1 (was: its level kept, for 60 coins; the rescue caravan's now, and it follows)
+    beacon = {
+      ...b,
+      fuel,
+      at: now,
+      ...(relit ? { litSince: now, level: 1, best: bestLevel(b, now), ...lostFire(b) } : {}),
+      event,
+    };
+  }
   return {
     ...out,
     beacon,
@@ -328,25 +672,49 @@ export function applyChip(b, { uid, name, n, now, rand = Math.random, stickers =
     relit,
     fuel: Math.round(fuel),
     level: levelFor(now - beacon.litSince),
+    ...(ev.rescue ? { rescue: true } : {}),
+  };
+}
+
+/**
+ * A press to send the caravan away (pure; either kind): { beacon, result: 'skipped' | 'sent',
+ * have, need } (sent: this one was the last needed; it leaves now, as if its time ran out), or
+ * { result: 'none' | 'already' } with no beacon. Never a reward nor a sticker (owner,
+ * 2026-12-26): nothing is rolled here, and a caravan that left has no gifts.
+ */
+export function applySkip(b, { uid, name, now }) {
+  const ev = b?.event;
+  if (!eventOn(b, now) || ev.kind !== 'caravan' || ev.refunded) return { result: 'none' };
+  const skip = ev.skip || [];
+  if (skip.some((x) => x.uid === uid)) return { result: 'already' };
+  const by = [...skip, { uid, name: String(name).slice(0, 60) }];
+  const sent = by.length >= CARAVAN_SKIP;
+  return {
+    beacon: { ...b, event: { ...ev, skip: by, ...(sent ? { until: now, skipped: true } : {}) } },
+    result: sent ? 'sent' : 'skipped',
+    have: by.length,
+    need: CARAVAN_SKIP,
   };
 }
 
 /**
  * The event as the page and the message show it: names only, never IDs or the thief's barrel.
  * { kind, on, until, need, have, names, mine, searched: [spots], mySearch, result, caught } —
- * or null when there's none, or it ended more than TOLD_MS ago.
+ * or null when there's none, it ended more than TOLD_MS ago, or it waits at a cold fire: a
+ * relight before its time is up carries it on, so it isn't over yet (2026-12-27: it was told as
+ * failed at once, and its real ending never was).
  */
 export function eventView(b, uid, now) {
   const ev = b?.event;
   if (!ev || !EVENT_KINDS.includes(ev.kind)) return null;
   const on = eventOn(b, now);
-  if (!on && now - endedAt(ev) > TOLD_MS) return null;
+  if (!on && (now < endedAt(ev) || now - endedAt(ev) > TOLD_MS)) return null;
   const view = {
     kind: ev.kind,
     on,
     at: ev.at,
     until: ev.until,
-    // How it ended: solved, or it ran its course (or the fire went out meanwhile)
+    // How it ended: solved, or its time ran out
     result: on ? null : ev.end ? 'solved' : 'failed',
     // When it ended (the page tells a fresh ending once, as a notice)
     ended: on ? null : endedAt(ev),
@@ -365,6 +733,16 @@ export function eventView(b, uid, now) {
       names: ev.by.map((x) => x.name),
       mine: Boolean(uid) && ev.by.some((x) => x.uid === uid),
     });
+  } else if (ev.kind === 'star') {
+    const have = ev.by.length;
+    Object.assign(view, {
+      // Nothing to solve: it went well if anyone wished
+      result: on ? null : have ? 'solved' : 'failed',
+      have,
+      mine: Boolean(uid) && ev.by.some((x) => x.uid === uid),
+      // (each finder is told at once; everyone else once it's over)
+      gifts: on ? [] : view.gifts,
+    });
   } else if (ev.kind === 'damp') {
     Object.assign(view, {
       need: ev.need,
@@ -374,17 +752,49 @@ export function eventView(b, uid, now) {
       cost: KINDLING_COST,
       kindling: ev.kindling?.name || null,
     });
+  } else if (ev.kind === 'chest') {
+    Object.assign(view, {
+      // Every try and its answer, for everyone; the code only once it's over
+      dials: CHEST_DIALS,
+      symbols: CHEST_SYMBOLS,
+      tries: ev.tries.map((x) => ({ name: x.name, guess: x.guess, right: x.right })),
+      names: [...new Set(ev.tries.map((x) => x.name))],
+      left: uid ? chestLeft(ev, uid) : 0,
+      again: CHEST_AGAIN,
+      coins: CHEST_COINS,
+      trial: Boolean(ev.trial),
+      code: on ? null : ev.code,
+    });
+  } else if (ev.kind === 'torches') {
+    Object.assign(view, {
+      // Nothing is hidden: which burn, how few presses the start took, who has pressed
+      lit: ev.lit,
+      moves: TORCH_MOVES,
+      presses: ev.presses.length,
+      names: [...new Set(ev.presses.map((x) => x.name))],
+      left: uid ? torchLeft(ev, uid) : 0,
+      again: TORCH_AGAIN,
+      oil: TORCH_OIL,
+      trial: Boolean(ev.trial),
+    });
   } else if (ev.kind === 'caravan') {
     // Each payer once, in the order they first chipped in
     const names = [...new Set(ev.paid.map((x) => x.name))];
     Object.assign(view, {
       need: ev.need,
       have: ev.paid.reduce((t, x) => t + x.n, 0),
-      chip: CARAVAN_CHIP,
+      chip: ev.chip || CARAVAN_CHIP,
       oil: CARAVAN_OIL,
       names,
       mine: uid ? ev.paid.filter((x) => x.uid === uid).reduce((t, x) => t + x.n, 0) : 0,
       refunded: Boolean(ev.refunded),
+      // Who would send it away (each once)
+      skip: (ev.skip || []).length,
+      skipNeed: CARAVAN_SKIP,
+      mySkip: Boolean(uid) && (ev.skip || []).some((x) => x.uid === uid),
+      skipped: Boolean(ev.skipped),
+      // The rescue caravan: the level it brings back
+      ...(ev.rescue ? { rescue: true, level: levelFor(ev.kept) } : {}),
     });
   } else {
     Object.assign(view, {
@@ -419,6 +829,21 @@ local coins = tonumber(redis.call('HGET', KEYS[1], 'coins') or '0')
 if coins < tonumber(ARGV[1]) then return {0, coins} end
 redis.call('HINCRBY', KEYS[1], 'coins', -tonumber(ARGV[1]))
 return {1, coins - tonumber(ARGV[1])}`;
+
+// Takes up to ARGV[1] coins from a player (KEYS[1]): what they have, if less. {taken, left}.
+const PAY_UP_TO_SCRIPT = `
+local coins = tonumber(redis.call('HGET', KEYS[1], 'coins') or '0')
+local n = math.max(0, math.min(coins, tonumber(ARGV[1])))
+if n > 0 then redis.call('HINCRBY', KEYS[1], 'coins', -n) end
+return {n, coins - n}`;
+
+/** Up to `n` coins paid (owner, 2026-12-26: "give what you have"): { n, coins } (taken, left). */
+async function payUpTo(uid, n, env) {
+  const [[took, coins]] = await store([['EVAL', PAY_UP_TO_SCRIPT, 1, playerKey(uid, env), n]], {
+    env,
+  });
+  return { n: Number(took) || 0, coins: Number(coins) || 0 };
+}
 
 /** Coins paid for an event: { paid, coins } (coins: what they have after, or have if poor). */
 async function pay(uid, n, env) {
@@ -467,6 +892,34 @@ async function giveGifts(ev, uid, env, now) {
 async function payBack(uid, n, env) {
   if (!(n > 0)) return;
   await store([['HINCRBY', playerKey(uid, env), 'coins', n]], { env });
+}
+
+/**
+ * A player's wish on the shooting star (applyWish), theirs at once: { result: 'none' | 'already' }
+ * or { result: 'wished', ...the reward, gift }.
+ */
+export async function wish({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
+  const stickers = await currentStickers({ env });
+  const out = await changeBeacon((b) => applyWish(b, { uid, name, now, rand, stickers }), {
+    env,
+    now,
+    act: actOf('wish', { name, avatar, uid, tab }),
+  });
+  if (!out?.beacon) return out || { result: 'none' };
+  return {
+    result: out.result,
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+    // (theirs only: the event holds everyone's so far)
+    ...(await giveGifts({ gifts: out.gift ? [out.gift] : [] }, uid, env, now)),
+  };
 }
 
 /** A player shields the flame from the gale (applyShield), rewarded when it counts. */
@@ -520,6 +973,76 @@ export async function search({
         ...(await giveGifts(beacon.event, uid, env, now)),
       }
     : rest;
+}
+
+/** A player presses a signal torch (applyTorch): rewarded each press, the stickers when all burn. */
+export async function torch({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  spot,
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
+  const stickers = await currentStickers({ env });
+  const out = await changeBeacon((b) => applyTorch(b, { uid, name, spot, now, rand, stickers }), {
+    env,
+    now,
+    act: (o) => actOf(o.result === 'lit' ? 'torchlit' : 'torch', { name, avatar, uid, tab }),
+  });
+  if (!out?.beacon) return out;
+  const { beacon, ...rest } = out;
+  if (rest.trial) return rest; // (a Steward's trial: nothing earned)
+  return {
+    ...rest,
+    ...(await reward(uid, name, REWARD.torch, env)),
+    ...(rest.result === 'lit' ? await giveGifts(beacon.event, uid, env, now) : {}),
+  };
+}
+
+/**
+ * A player tries the chest's lock (applyChest): rewarded each try; opened, CHEST_COINS to
+ * everyone who tried and the stickers. Nothing in a Steward's trial.
+ */
+export async function chest({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  guess,
+  spot,
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
+  const stickers = await currentStickers({ env });
+  const out = await changeBeacon(
+    (b) => applyChest(b, { uid, name, guess: guess ?? spot, now, rand, stickers }),
+    {
+      env,
+      now,
+      act: (o) => actOf(o.result === 'opened' ? 'chestopen' : 'chest', { name, avatar, uid, tab }),
+    },
+  );
+  if (!out?.beacon) return out;
+  const { beacon, ...rest } = out;
+  if (rest.trial) return rest;
+  const earned = await reward(uid, name, REWARD.chest, env);
+  if (rest.result !== 'opened') return { ...rest, ...earned };
+  // The chest's coins, to each who tried (the opener too)
+  const who = [...new Set(beacon.event.tries.map((x) => x.uid))];
+  await store(
+    who.map((id) => ['HINCRBY', playerKey(id, env), 'coins', CHEST_COINS]),
+    { env },
+  );
+  return {
+    ...rest,
+    ...earned,
+    coinsTotal: earned.coinsTotal + CHEST_COINS,
+    ...(await giveGifts(beacon.event, uid, env, now)),
+  };
 }
 
 /** A player helps dry the damp wood (applyDry), rewarded when it counts. */
@@ -585,9 +1108,10 @@ export async function kindling({
 }
 
 /**
- * A player chips CARAVAN_CHIP coins in to the caravan (applyChip; any beyond what it still
- * needs come back). { result: 'poor', coins, cost } | { result: 'none' } | { result: 'chipped'
- * | 'bought', used, have, need, relit, fuel, ...the reward }.
+ * A player chips in to the caravan: its chip (CARAVAN_CHIP, a rescue caravan's own), or all
+ * they have if that's less (applyChip; any beyond what it still needs come back). { result:
+ * 'poor', coins, cost } (no coins at all) | { result: 'none' } | { result: 'chipped' |
+ * 'bought', used, have, need, relit, fuel, ...the reward }.
  */
 export async function chipIn({
   uid,
@@ -598,14 +1122,17 @@ export async function chipIn({
   env = process.env,
   rand,
 }) {
-  const paid = await pay(uid, CARAVAN_CHIP, env);
-  if (!paid.paid) return { result: 'poor', coins: paid.coins, cost: CARAVAN_CHIP };
+  const { beacon: seen } = await readBeacon({ env });
+  if (!eventOn(seen, now) || seen.event.kind !== 'caravan') return { result: 'none' };
+  const chip = seen.event.chip || CARAVAN_CHIP;
+  const paid = await payUpTo(uid, chip, env);
+  if (!paid.n) return { result: 'poor', coins: paid.coins, cost: chip };
   const stickers = await currentStickers({ env });
   let out;
   try {
     out = await changeBeacon(
       (b) => {
-        const o = applyChip(b, { uid, name, n: CARAVAN_CHIP, now, rand, stickers });
+        const o = applyChip(b, { uid, name, n: paid.n, now, rand, stickers });
         // (no beacon: nothing saved, `back` still told)
         return o.beacon ? o : { ...o, beacon: null };
       },
@@ -616,10 +1143,10 @@ export async function chipIn({
       },
     );
   } catch (err) {
-    await payBack(uid, CARAVAN_CHIP, env);
+    await payBack(uid, paid.n, env);
     throw err;
   }
-  await payBack(uid, out?.back ?? CARAVAN_CHIP, env);
+  await payBack(uid, out?.back ?? paid.n, env);
   if (!out?.beacon) return { result: 'none' };
   const { beacon, back: _back, ...rest } = out;
   return {
@@ -627,6 +1154,18 @@ export async function chipIn({
     ...(await reward(uid, name, REWARD.chip, env)),
     ...(rest.result === 'bought' ? await giveGifts(beacon.event, uid, env, now) : {}),
   };
+}
+
+/**
+ * A player presses to send the caravan away (applySkip): no reward, no sticker. With the last press needed it
+ * leaves, and the coins chipped in go back at once (settleEvents).
+ */
+export async function skipCaravan({ uid, name, now = Date.now(), env = process.env }) {
+  const out = await changeBeacon((b) => applySkip(b, { uid, name, now }), { env, now });
+  if (!out?.beacon) return out || { result: 'none' };
+  const { beacon: _beacon, ...rest } = out;
+  if (rest.result === 'sent') await settleEvents({ now: now + 1, env });
+  return rest;
 }
 
 // Takes ARGV[1] XP back from a player (KEYS[1]), down to 0 at the lowest.
@@ -666,8 +1205,20 @@ export async function settleEvents({ now = Date.now(), env = process.env } = {})
 
 /** The beacon with a new event of this kind, its oil measured now (pure; a cold one as it was). */
 function withEvent(b, kind, now, rand) {
+  // A caravan at a cold beacon is the rescue caravan, whatever level the fire had; at a lit
+  // one that a plain relight just lost too
+  if (kind === 'caravan') {
+    const cold = !(fuelAt(b, now) > 0);
+    const went = cold ? whenCold(b) : null;
+    const due =
+      rescueDue(b, now) ||
+      (cold
+        ? { kept: went && b.litSince ? Math.max(0, went - b.litSince) : 0, went: went || now }
+        : null);
+    if (due) return withRescue(b, due, now);
+  }
   // The oil measured now, so the new drain counts from here (a cold one left as it went)
-  const lit = fuelAt(b, now) > 0 ? { ...b, fuel: fuelAt(b, now), at: now } : b;
+  const lit = fuelAt(b, now) > 0 ? { ...b, fuel: fuelAt(b, now), at: now } : coldAs(b);
   return { ...lit, event: startEvent(lit, kind, { now, rand }) };
 }
 
@@ -692,12 +1243,12 @@ export async function testEvent(
       // "ensure events don't collide") nor a caravan's coins still to give back
       if (kind !== 'caravan' && fuelAt(b, now) <= 0) return null;
       if (eventOn(b, now) || unsettled(b, now)) return null;
-      return { beacon: withEvent(b, kind, now, rand) };
+      return { beacon: asTrial(withEvent(b, kind, now, rand), kind) };
     },
     { env, now },
   );
-  // Phone alerts, as for any event (so they can be tried on the test site)
-  if (kind !== 'end' && out?.beacon)
+  // Phone alerts, as for any event (so they can be tried on the test site); none for a trial
+  if (kind !== 'end' && out?.beacon && !out.beacon.event.trial)
     await alertEvent(lanternPrefix(env), out.beacon.event, { env, now });
   return out;
 }
@@ -713,6 +1264,7 @@ export async function stewardEvent(
   { env = process.env, now = Date.now(), rand = Math.random } = {},
 ) {
   if (kind !== 'end' && !EVENT_KINDS.includes(kind)) throw new Error(`Unknown event: ${kind}`);
+  if (EVENT_HOLD.includes(kind)) return { result: 'hold' };
   let why = null;
   const out = await changeBeacon(
     (b) => {
@@ -722,11 +1274,11 @@ export async function stewardEvent(
       }
       if (eventOn(b, now) || unsettled(b, now)) return (why = 'busy'), null;
       if (kind !== 'caravan' && fuelAt(b, now) <= 0) return (why = 'cold'), null;
-      return { beacon: withEvent(b, kind, now, rand) };
+      return { beacon: asTrial(withEvent(b, kind, now, rand), kind) };
     },
     { env, now },
   );
-  if (kind !== 'end' && out?.beacon)
+  if (kind !== 'end' && out?.beacon && !out.beacon.event.trial)
     await alertEvent(lanternPrefix(env), out.beacon.event, { env, now });
   return { result: out?.beacon ? (kind === 'end' ? 'ended' : 'started') : why };
 }
