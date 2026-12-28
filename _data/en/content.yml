@@ -24,6 +24,8 @@ alliance_page:
     text: "The following players are banned from NAP alliances and are kill-on-sight:"
     text2: "The following alliances are kill-on-sight:"
 guides_page:
+  schedule:
+    time: "Time"
   strategy:
     title: "Game Strategy"
   events:

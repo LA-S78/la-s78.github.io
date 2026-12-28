@@ -4,7 +4,7 @@ rules_page:
     text: "Las siguientes pautas son obligatorias para garantizar el juego limpio y la estabilidad del servidor."
   rotation:
     title: "Rotación del Capitolio"
-    text: "Los rangos del NAP se deciden por Poder: cada alianza del NAP, academias incluidas, se clasifica por el total de su Poder durante los días 3, 4 y 5 del Duelo de Alianzas de la Semana 1 de la Guerra de Reinos. Las cuatro más altas ocupan los puestos del Top 4 desde el siguiente ciclo. Los nuevos rangos se aplican cuando un Steward lo confirma."
+    text: "Los rangos del NAP se deciden por Poder: cada alianza del NAP, academias incluidas, se clasifica por el total de su Poder durante los días 3, 4 y 5 del Duelo de Alianzas de la Semana 1 de la Guerra de Reinos. Las cuatro más altas ocupan los puestos del Top 4 desde el siguiente ciclo. Los nuevos rangos se aplican cuando un Administrador los confirma."
     note: "*Nota: el Poder se mide automáticamente 10 minutos antes del reinicio (23:50 GT) en cada uno de los tres días.*"
   rewards:
     title: "Recompensas del Capitolio"
@@ -16,14 +16,16 @@ alliance_page:
     text: "Academia de "
   nap_ranks:
     title: "Rangos NAP"
-    text: "La jerarquía actual de las Top 4 alianzas dentro del NAP:"
+    text: "La jerarquía actual de las 4 mejores alianzas dentro del NAP:"
   nap_territory:
     title: "Territorio NAP"
   blacklist:
     title: "Lista Negra"
-    text: "Los siguientes jugadores están prohibidos en las alianzas NAP y son objetivo de ataque:"
-    text2: "Las siguientes alianzas son objetivo de ataque:"
+    text: "Los siguientes jugadores están vetados en las alianzas NAP y se les ataca nada más verlos:"
+    text2: "A las siguientes alianzas se las ataca nada más verlas:"
 guides_page:
+  schedule:
+    time: "Hora"
   strategy:
     title: "Estrategia de Juego"
   events:
@@ -33,7 +35,7 @@ guides_page:
   writers:
     title: "Autores de Guías"
     text: "¡Se necesitan autores de guías! Haz clic "
-    text2: "aquí!"
+    text2: "aquí"
     link_url: "/guides/writers.html"
 home_page:
   pinned:
@@ -53,8 +55,8 @@ writers_page:
     title: "Envío de Guías"
     text: "Las guías pueden escribirse en texto sin formato o en markdown, envíalas a @JJosh en el Discord de S78."
   splitview:
-    title_source: "Fuente Markdown"
-    title_rendered: "Resultado Renderizado"
+    title_source: "Código Markdown"
+    title_rendered: "Resultado final"
     btn_expand: "Expandir"
     btn_collapse: "Contraer"
     markdown_sample: |
