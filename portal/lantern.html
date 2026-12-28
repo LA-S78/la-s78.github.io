@@ -274,10 +274,11 @@ strings: [lantern]
             <h2 id="ln-trader-head">{% include ui-icon.html name="caravan" %}{{ "lantern.trader_title" | t }}</h2>
             <span class="ln-shop-coins"></span>
           </div>
-          <!-- The Wandering Trader (2026-12-18; as Discord's 🧳): new each Monday, the title of
-               the week and the alliance's weekly goal -->
+          <!-- The Wandering Trader (2026-12-18; as Discord's 🧳): new each Monday, the fire
+               shape (2026-12-28) and title of the week and the alliance's weekly goal -->
           <div class="ln-shop-part ln-trader" id="ln-trader" hidden>
-            <p class="ln-shop-note">{{ "lantern.trader_note" | t }} <span class="ln-trader-ends" id="ln-trader-ends"></span></p>
+            <p class="ln-shop-note">{{ "lantern.trader_note2" | t }} <span class="ln-trader-ends" id="ln-trader-ends"></span></p>
+            <div class="ln-trader-shape" id="ln-trader-shape" hidden></div>
             <div class="ln-trader-cols">
               <div class="ln-trader-title" id="ln-trader-title"></div>
               <div class="ln-trader-goal" id="ln-trader-goal"></div>
@@ -295,6 +296,12 @@ strings: [lantern]
           <div class="ln-shop-part ln-flames-part" id="ln-flames-part" hidden>
             <h3>{% include ui-icon.html name="flame" %}{{ "lantern.flames_title" | t }}</h3>
             <p class="ln-shop-note">{{ "lantern.flames_note" | t }}</p>
+            <!-- Fire shapes from the trader (2026-12-28): there once the player owns one -->
+            <div id="ln-shapes-part" hidden>
+              <h4 class="ln-row-head">{{ "lantern.shapes_head" | t }}</h4>
+              <ul class="ln-flames" id="ln-shapes"></ul>
+              <h4 class="ln-row-head">{{ "lantern.colours_head" | t }}</h4>
+            </div>
             <ul class="ln-flames" id="ln-flames"></ul>
             <div class="ln-pick" id="ln-flame-pick"></div>
             <!-- Starfire's "match my flame colour" (2026-12-27): shown once a colour's pictures are made -->
@@ -345,15 +352,16 @@ strings: [lantern]
           <section class="ln-stew is-test" id="ln-stew-test" aria-labelledby="ln-stew-test-title" hidden>
             <h3 class="ln-stew-title" id="ln-stew-test-title">{% include ui-icon.html name="flask" %}{{ "lantern.stew_test" | t }}</h3>
 
-            <!-- A fire shape that isn't in the game yet, in any colour and mix (owner, 2026-12-27;
-                 js/lantern.js, FIRE_SHAPES): on the Steward's own screen, or with the switch on in
-                 their real stokes. A small copy of the fire is in the box, as on a phone
+            <!-- Any fire shape, in any colour and mix (owner, 2026-12-27; js/lantern.js,
+                 FIRE_SHAPES): on the Steward's own screen, or, for one the trader doesn't sell yet,
+                 with the switch on in their real stokes. A small copy of the fire is in the box, as on a phone
                  the fire itself is out of view above it. Its pictures are in the picture store, so it's there once _config.yml has the address -->
             <div class="ln-theme-row ln-shape-row" id="ln-far-row" data-host="{{ site.picture_host | escape }}" hidden>
               <select id="ln-shape" data-site-select aria-label="{{ "lantern.shape_label" | t | escape }}">
                 <option value="">{{ "lantern.shape_none" | t }}</option>
                 <option value="storm">{{ "lantern.shape_storm" | t }}</option>
                 <option value="phoenix">{{ "lantern.shape_phoenix" | t }}</option>
+                <option value="frostfire">{{ "lantern.shape_frostfire" | t }}</option>
               </select>
               <div class="ln-shape-mix" id="ln-shape-mix" hidden>
                 <img class="ln-shape-look" id="ln-shape-look" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
@@ -366,7 +374,7 @@ strings: [lantern]
                 <div class="ln-shape-over">
                   <label class="site-switch"><input type="checkbox" role="switch" id="ln-shape-dark"> {{ "lantern.flame_black" | t }}</label>
                   <label class="site-switch"><input type="checkbox" role="switch" id="ln-shape-star"> {{ "lantern.flame_starfire" | t }}</label>
-                  <label class="site-switch"><input type="checkbox" role="switch" id="ln-shape-live"> {{ "lantern.shape_live" | t }}</label>
+                  <label class="site-switch" id="ln-shape-live-row"><input type="checkbox" role="switch" id="ln-shape-live"> {{ "lantern.shape_live" | t }}</label>
                 </div>
                 <p class="ln-theme-note" id="ln-shape-note" role="status"></p>
               </div>

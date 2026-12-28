@@ -2764,7 +2764,6 @@ lantern:
   titles_locked: Non hai ancora guadagnato {name}.
   titles_from_trader: Dal Mercante Vagabondo
   trader_title: Il Mercante Vagabondo
-  trader_note: 'Nuova merce ogni lunedì (UTC): un titolo venduto solo quella settimana e un obiettivo a cui l''intera alleanza contribuisce con monete.'
   trader_ends: Parte {when}
   trader_title_note: 'Titolo della settimana: venduto solo questa settimana, torna raramente.'
   trader_owned: Tuo
