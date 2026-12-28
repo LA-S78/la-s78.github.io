@@ -313,4 +313,17 @@ export const STICKERS = [
   { id: 'samanthathesouplady', name: 'Samantha the Soup Lady', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'dennytheimaginarydestroy', name: 'Denny the Imaginary Destroyer', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'farmerfrancis', name: 'Farmer Francis', fire: true, rarity: 'epic', image: true, tool: true },
+  // Added 2026-12-28 from Steward Tools' New stickers
+  { id: 'oldladyflora', name: 'Old Lady Flora', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'travisthetraveler', name: 'Travis the Traveler', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'sarahthesinger', name: 'Sarah the Singer', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'lewisthelibrarian', name: 'Lewis the Librarian', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'anastasiathearcher', name: 'Anastasia the Archer', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'albertthealcoholic', name: 'Albert the Alcoholic', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'tonythetimberman', name: 'Tony the Timber Man', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'harveythehunter', name: 'Harvey the Hunter', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'bettytheboozbringer', name: 'Betty the Booze Bringer', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'crazytownconspiracisttom', name: 'Crazy Town Conspiracist Tom', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'nightmarefuelnatalie', name: 'Nightmare Fuel Natalie', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'spearingsally', name: 'Spearing Sally', fire: true, rarity: 'epic', image: true, tool: true },
 ];
