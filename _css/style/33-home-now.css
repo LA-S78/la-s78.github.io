@@ -6,6 +6,12 @@
 .home-now[hidden] {
   display: none;
 }
+/* Nothing can fill it without JavaScript */
+@media (scripting: none) {
+  .home-now {
+    display: none;
+  }
+}
 .home-now a {
   border-bottom: none;
   color: inherit;
