@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.use_as_origin"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.las78.widgets",
+      "sha256_cert_fingerprints": [
+        "AA:FF:DF:CC:28:4B:8C:A7:A2:53:1B:A3:1B:D6:44:F4:D1:61:FF:73:C1:28:7F:11:31:20:05:36:6E:B3:A1:AC"
+      ]
+    }
+  }
+]

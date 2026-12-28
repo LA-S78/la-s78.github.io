@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown when the app's icon is held -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut
+      android:shortcutId="widgets"
+      android:icon="@drawable/app_icon"
+      android:shortcutShortLabel="@string/widgets">
+    <intent
+        android:action="android.intent.action.VIEW"
+        android:targetClass="app.las78.widgets.SettingsActivity"
+        android:targetPackage="app.las78.widgets" />
+  </shortcut>
+</shortcuts>

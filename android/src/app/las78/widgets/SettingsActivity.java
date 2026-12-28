@@ -2,7 +2,6 @@ package app.las78.widgets;
 
 import android.app.Activity;
 import android.appwidget.AppWidgetManager;
-import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -24,7 +23,7 @@ import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
-/** The app's one screen: the widgets as they look now, the theme and the alliance. */
+/** The widgets' own screen: how they look now, the theme and the alliance. */
 public class SettingsActivity extends Activity {
   private Settings settings;
   private Theme theme;
@@ -38,6 +37,10 @@ public class SettingsActivity extends Activity {
   @Override
   protected void onCreate(Bundle saved) {
     super.onCreate(saved);
+    // Opened from a widget (held, then its settings): keeps the widget
+    int id = getIntent().getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0);
+    if (id != 0)
+      setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id));
     settings = new Settings(this);
     scroll = new ScrollView(this);
     scroll.setFitsSystemWindows(true); // clear of the phone's own bars
@@ -71,9 +74,19 @@ public class SettingsActivity extends Activity {
     page.removeAllViews();
     CalendarData data = Store.load(this);
 
-    TextView title = words("LA-S78 Widgets", 24, theme.heading);
+    TextView title = words("Widgets", 24, theme.heading);
     title.setTypeface(Typeface.create("serif", Typeface.BOLD));
     page.addView(title);
+    page.addView(
+        button(
+            "Open the site",
+            false,
+            new View.OnClickListener() {
+              @Override
+              public void onClick(View v) {
+                startActivity(SiteActivity.at(SettingsActivity.this, ""));
+              }
+            }));
     page.addView(words("Tap Add to put a widget on your Home screen.", 14, theme.muted));
 
     int full = Math.min(364, getResources().getConfiguration().screenWidthDp - 36);
@@ -81,7 +94,32 @@ public class SettingsActivity extends Activity {
     widget(Widgets.DUEL, data, now, full, 168);
     widget(Widgets.KW, data, now, 168, 168);
 
+    theme(now);
+    alliance();
+    page.addView(words(status, 13, theme.muted));
+    page.addView(
+        words(
+            "The widgets only read the site's calendar and collect nothing. Fan-made: not an"
+                + " official 37Games app.",
+            13, theme.muted));
+  }
+
+  private void theme(long now) {
     heading("Theme");
+    LinearLayout row = new LinearLayout(this);
+    page.addView(row);
+    boolean follow = settings.follow();
+    half(row, true, follow("Same as the site", follow, true));
+    half(row, false, follow("Choose here", !follow, false));
+    if (follow) {
+      page.addView(
+          words(
+              settings.heardSite()
+                  ? "Your widgets change when you change the site's theme."
+                  : "Open the site from this app once, and your widgets take its theme.",
+              14, theme.muted));
+      return;
+    }
     choices(Settings.EVERYDAY, settings.everyday(), "theme");
     Switch season = new Switch(this);
     season.setText("Seasonal themes, as on the site");
@@ -103,14 +141,26 @@ public class SettingsActivity extends Activity {
       page.addView(words("This season's (used until it ends):", 14, theme.muted));
       choices(running, theme.id, "season_theme");
     }
+  }
 
-    alliance();
-    page.addView(words(status, 13, theme.muted));
-    page.addView(
-        words(
-            "The app only reads the site's calendar and collects nothing. Fan-made: not an"
-                + " official 37Games app.",
-            13, theme.muted));
+  private Button follow(String name, boolean chosen, final boolean follow) {
+    return button(
+        name,
+        chosen,
+        new View.OnClickListener() {
+          @Override
+          public void onClick(View v) {
+            change(settings.prefs.edit().putBoolean("follow", follow));
+          }
+        });
+  }
+
+  /** A button filling half of its row. */
+  private void half(LinearLayout row, boolean left, Button b) {
+    LinearLayout.LayoutParams half = new LinearLayout.LayoutParams(0, dp(48), 1);
+    half.topMargin = dp(8);
+    if (left) half.rightMargin = dp(8);
+    row.addView(b, half);
   }
 
   private void alliance() {
@@ -120,8 +170,8 @@ public class SettingsActivity extends Activity {
       page.addView(
           words(
               me.note().isEmpty()
-                  ? "Sign in with Discord to add your alliance's own events. It opens the site in"
-                      + " your browser, and this app can only read the calendar."
+                  ? "Sign in with Discord to add your alliance's own events. It opens the site, and"
+                      + " the widgets can only read the calendar."
                   : me.note(),
               14, theme.muted));
       page.addView(
@@ -131,12 +181,8 @@ public class SettingsActivity extends Activity {
               new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                  try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, me.begin()));
-                  } catch (ActivityNotFoundException e) {
-                    status = "No browser was found to sign in with.";
-                    redraw();
-                  }
+                  startActivity(
+                      new Intent(SettingsActivity.this, SiteActivity.class).setData(me.begin()));
                 }
               }));
       return;
@@ -241,10 +287,7 @@ public class SettingsActivity extends Activity {
                   change(settings.prefs.edit().putString(key, id));
                 }
               });
-      LinearLayout.LayoutParams half = new LinearLayout.LayoutParams(0, dp(48), 1);
-      half.topMargin = dp(8);
-      if (i % 2 == 0) half.rightMargin = dp(8);
-      row.addView(b, half);
+      half(row, i % 2 == 0, b);
     }
     if (ids.length % 2 == 1) row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
   }

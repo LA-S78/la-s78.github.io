@@ -6,7 +6,6 @@ import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.text.format.DateFormat;
@@ -298,14 +297,12 @@ final class Widgets {
     return d.getDayOfWeek().getDisplayName(TextStyle.SHORT, Locale.ENGLISH) + " " + time;
   }
 
-  /** A tap opens the site's page (in its installed app, where the phone has it). */
+  /** A tap opens the site's page in the app. */
   private static void open(Context context, RemoteViews v, int kind, String page) {
-    Intent go =
-        new Intent(Intent.ACTION_VIEW, Uri.parse(Settings.page(page)))
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     v.setOnClickPendingIntent(
         android.R.id.background,
         PendingIntent.getActivity(
-            context, kind, go, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+            context, kind, SiteActivity.at(context, page),
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
   }
 }

@@ -13,7 +13,7 @@ strings: [phone_widgets]
 <div class="content-pane portal-pane-sm" id="phone-widgets-app">
   <div class="portal-header">
     <h2 class="portal-title">{% include ui-icon.html name="calendar" %}{{ "phone_widgets.page_title" | t }}</h2>
-    <div class="sub-text">{{ "phone_widgets.intro" | t }}</div>
+    <div class="sub-text">{{ "phone_widgets.for_the_app" | t }}</div>
   </div>
 
   <div id="pw-message" class="status-banner" role="status" hidden></div>
@@ -66,7 +66,7 @@ strings: [phone_widgets]
     function start() {
       if (!pass()) return signedOut();
       $('pw-disconnect-part').hidden = false;
-      if (!/^[A-Za-z0-9_-]{43}$/.test(challenge)) return show(t('phone_widgets.from_app'));
+      if (!/^[A-Za-z0-9_-]{43}$/.test(challenge)) return show(t('phone_widgets.how_to_connect'));
       const alliance = localStorage.getItem('auth-alliance') || '';
       if (!alliance || alliance === 'Independent') return show(t('phone_widgets.no_alliance'), 'warning');
       const name = localStorage.getItem('auth-username') || '';

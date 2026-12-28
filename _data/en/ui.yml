@@ -276,6 +276,7 @@ identity:
   dashboard: "Alliance Dashboard"
   steward_tools: "Steward Tools"
   user_dashboard: "User Dashboard"
+  phone_widgets: "Phone Widgets"
   lantern: "Keep the Lantern Lit"
   close: "Close"
   role_steward: "Steward"
