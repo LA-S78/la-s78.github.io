@@ -271,7 +271,7 @@ export const shapeEmoji = (id) => (Object.hasOwn(SHAPES, id) ? SHAPES[id].emoji 
  * should then take), so the week under way never changes. A shape in no line isn't in the game
  * yet: Stewards alone may stoke in it (setTrial).
  */
-const SHAPE_TURNS = [{ from: '2026-12-28', shapes: ['frostfire', 'storm', 'phoenix'] }];
+const SHAPE_TURNS = [{ from: '2026-12-28', shapes: ['phoenix', 'frostfire', 'storm'] }];
 const sold = (id) => SHAPE_TURNS.some((l) => l.shapes.includes(id));
 
 /** The trader's shape this week ('' before the first). */
