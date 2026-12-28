@@ -1039,8 +1039,9 @@ delete the token in Cloudflare (**R2 → API Tokens → Manage**).
 
 The coloured fires on the Lantern page and in Discord's messages come from the store (2026-12-27).
 `images/lantern/flames/` keeps the originals in the repository, but the published site goes without
-them. When the store's address fails, the page and the server ask for the picture through the site
-(`/images/lantern/flames/…`, passed on to the store), and the page then falls back to the gold fire.
+them. When the store's address fails, the page asks for the picture through the site
+(`/lantern-fire/…`, which `api/_lantern_store.js` passes on to the store), and the page then falls back to the gold fire until
+the real one arrives. The fire shapes have the same way through the site.
 Discord fetches the message's plain fire itself, so that one has no stand-in.
 
 After changing any picture in that folder: run `node _scripts/store_flames.mjs --upload`, then put the

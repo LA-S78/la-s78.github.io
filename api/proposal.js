@@ -92,6 +92,12 @@ async function respond(req, res) {
     }
   }
 
+  // The Lantern's stored fires through the site (/lantern-fire/*, api/_lantern_store.js)
+  if (req.method === 'GET' && req.query?.lantern_fire) {
+    const { passStoredFire } = await import('./_lantern_store.js');
+    return passStoredFire(String(req.query.lantern_fire), res);
+  }
+
   // The tip jar (api/_tip_jar.js): the lantern's total, and Ko-fi's webhook for each tip
   if ((req.method === 'GET' && req.query?.tip_jar) || (req.method === 'POST' && req.query?.kofi)) {
     const { handleTipJar } = await import('./_tip_jar.js');

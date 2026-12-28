@@ -4,6 +4,8 @@
 // page (js/lantern.js flamesBase). The build writes the folder's address from picture_host and
 // picture_flames in _config.yml ('' : no store, the site's own copies).
 
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import STORE from './_flame_store_data.js';
 import { shapeLook } from './_lantern_flames.js';
 import { SCENES } from './_lantern.js';
@@ -26,7 +28,7 @@ export const storedShape = (theme, state, shape, store = STORE) => {
 };
 
 /** A coloured flame's bytes from the store, or null (then the caller asks the site, which has
- * its own copy or passes the request on to the store). */
+ * its own copies when there's no store). */
 export async function fetchStored(
   path,
   { fetchImpl = fetch, store = STORE, timeoutMs = 4000 } = {},
@@ -41,4 +43,45 @@ export async function fetchStored(
     console.warn(`Lantern: the picture store gave no ${path}:`, err.message);
   }
   return null;
+}
+
+// '<folder>.<look>[.<theme>].brazier-<state>.webp': a brazier's address in the store with dots
+// for slashes, so the site's address for it is one name (as /lantern-pic/*)
+const FIRE_NAME =
+  /^(?:flames\.[0-9a-f]{10}|[a-z]+\.v\d+)\.[a-z-]+\.(?:[a-z]+\.)?brazier-(?:roaring|steady|smoldering)\.webp$/;
+
+/**
+ * GET /lantern-fire/<name>: a coloured or shaped brazier from the store through the site, for a
+ * network that blocks the store's own address (js/lantern.js siteCopy). Passed on as it comes:
+ * some are 4 MB. Browsers and Vercel keep them, as a changed picture gets a new name.
+ */
+export async function passStoredFire(
+  name,
+  res,
+  { fetchImpl = fetch, store = STORE, timeoutMs = 20000 } = {},
+) {
+  const fail = (status) => {
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(status).json({ error: 'Picture unavailable' });
+  };
+  if (!store || !FIRE_NAME.test(name)) return fail(404);
+  const path = name.replace(/\.(?!webp$)/g, '/');
+  try {
+    const got = await fetchImpl(`${new URL(store).origin}/lantern/${path}`, {
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!got.ok) {
+      console.warn(`Lantern: the picture store answered ${got.status} to ${path}`);
+      return fail(got.status === 404 ? 404 : 502);
+    }
+    res.setHeader('Content-Type', 'image/webp');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.setHeader('Vercel-CDN-Cache-Control', 'public, max-age=31536000');
+    res.status(200);
+    await pipeline(Readable.fromWeb(got.body), res);
+  } catch (err) {
+    console.warn(`Lantern: the picture store gave no ${path}:`, err.message);
+    if (!res.headersSent) return fail(502);
+  }
 }
