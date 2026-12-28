@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">LA-S78 Widgets</string>
+  <string name="widget_today">Today</string>
+  <string name="widget_today_help">Who holds the Capitol and today\'s events</string>
+  <string name="widget_duel">Duel day</string>
+  <string name="widget_duel_help">Today\'s Alliance Duel theme and tasks</string>
+  <string name="widget_kw">Kingdom War</string>
+  <string name="widget_kw_help">Time to the next battle and reward deadline</string>
+</resources>

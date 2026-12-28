@@ -1,7 +1,9 @@
 // api/verify.js (Vercel Serverless Function)
-// Sign-in with Discord: the 30-day login pass. Map of every endpoint: docs/API-MAP.md.
+// Sign-in with Discord: the 30-day login pass. Also hosts the Android widgets app's own key
+// (api/_phone_widgets.js). Map of every endpoint: docs/API-MAP.md.
 import { createSessionToken } from './_tokens.js';
 import { memberSettings, resolveMember } from './_member.js';
+import { phoneWidgets } from './_phone_widgets.js';
 import { withUsage } from './_usage.js';
 
 async function handler(req, res) {
@@ -11,6 +13,19 @@ async function handler(req, res) {
 
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method Not Allowed' });
+
+  // The Android widgets app: its own read-only key (api/_phone_widgets.js)
+  if (req.body?.phone) {
+    res.setHeader('Cache-Control', 'no-store');
+    const pass = /^Bearer (.+)$/.exec(req.headers?.authorization || '')?.[1] || '';
+    try {
+      const { status, body } = await phoneWidgets(req.body, pass);
+      return res.status(status).json(body);
+    } catch (error) {
+      console.error('Phone widgets:', error.message);
+      return res.status(503).json({ error: 'unavailable' });
+    }
+  }
 
   // The site's login sends the page it came back to (redirectUri); the Discord Activity
   // (js/activity.js) has no page to come back to: its code is swapped without one, and the

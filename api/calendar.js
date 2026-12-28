@@ -26,6 +26,7 @@ import { updateRegister } from './_alliance_register.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { timingSafeEqual } from 'node:crypto';
 import { setPart, withUsage } from './_usage.js';
+import { phoneAlliance } from './_phone_widgets.js';
 
 /** True when the request carries the reminder schedule's secret (compared in constant time). */
 function fromReminderSchedule(req) {
@@ -187,6 +188,12 @@ async function handler(req, res) {
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+
+  // The Android widgets app, signed in: its alliance comes from its access token, never from
+  // the address (api/_phone_widgets.js). Refused before anything is read.
+  const phoneToken = req.headers?.['x-phone-access'];
+  const phoneTag = phoneToken ? phoneAlliance(phoneToken) : null;
+  if (phoneToken && !phoneTag) return res.status(401).json({ error: 'Sign in again.' });
 
   let calConfig = DEFAULT_CALENDAR_CONFIG;
   let mapState = { alliances: {} };
@@ -425,7 +432,7 @@ async function handler(req, res) {
 
   // 2. Strict Privacy Filtering for Custom Events
   // Letter case counts (RâvN and RÂVN are two alliances); accents don't (sameScope)
-  const requestedAlliance = req.query?.alliance?.trim() || null;
+  const requestedAlliance = phoneTag || req.query?.alliance?.trim() || null;
   const customEvents = calConfig.custom_events || [];
 
   const sanitizedCustomEvents = visibleEvents(customEvents, { alliance: requestedAlliance });

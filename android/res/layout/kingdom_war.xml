@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToOutline="true">
+  <ImageView android:id="@+id/backdrop" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="12dp" android:paddingTop="13dp" android:paddingBottom="12dp">
+    <TextView android:id="@+id/label" style="@style/Label" />
+    <TextView android:id="@+id/big" style="@style/Line" android:textSize="28sp" android:textStyle="bold" />
+    <Chronometer android:id="@+id/ticking" style="@style/Line" android:textSize="28sp" android:textStyle="bold" android:visibility="gone" />
+    <TextView android:id="@+id/when" style="@style/Line" android:textSize="12sp" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <LinearLayout android:id="@+id/rewards" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+      <ImageView android:id="@+id/line" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginBottom="6dp" android:importantForAccessibility="no" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <ImageView android:id="@+id/rewards_icon" android:layout_width="16dp" android:layout_height="16dp" android:layout_marginEnd="6dp" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/rewards_name" style="@style/Line" />
+      </LinearLayout>
+      <TextView android:id="@+id/rewards_when" style="@style/Line" android:textSize="12sp" />
+    </LinearLayout>
+  </LinearLayout>
+</FrameLayout>
