@@ -2888,13 +2888,13 @@ lantern:
   looks_title: Рамки и обложки
   looks_note: Рамка вокруг вашего фото в профиле и обложка для альбома. Остальные тоже их видят. Купленные остаются навсегда.
   look_frame_fire: Кольцо огня
-  look_cover_fire: Горящий том
+  look_cover_fire: Горящая книга
   look_frame_phoenix: Кольцо Феникса
-  look_cover_phoenix: Том Феникса
+  look_cover_phoenix: Книга Феникса
   look_frame_frostfire: Кольцо Морозного огня
-  look_cover_frostfire: Том Морозного огня
+  look_cover_frostfire: Книга Морозного огня
   look_frame_storm: Кольцо Шторма
-  look_cover_storm: Том Шторма
+  look_cover_storm: Книга Шторма
   look_frame_none: Обычная рамка
   look_cover_none: Обычная книга
   look_use: Показать

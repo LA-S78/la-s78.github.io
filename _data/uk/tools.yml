@@ -2557,7 +2557,7 @@ lantern:
   shape_none: Справжній вогонь
   shape_storm: Шторм
   shape_phoenix: Фенікс
-  shape_frostfire: Крижане полум'я
+  shape_frostfire: Морозне полум'я
   shape_colour: Колір
   shape_indigo: Індиго
   shape_state: Сила
@@ -2891,8 +2891,8 @@ lantern:
   look_cover_fire: Палаюча книга
   look_frame_phoenix: Кільце Фенікса
   look_cover_phoenix: Книга Фенікса
-  look_frame_frostfire: Кільце Крижаного полум'я
-  look_cover_frostfire: Книга Крижаного полум'я
+  look_frame_frostfire: Кільце Морозного полум'я
+  look_cover_frostfire: Книга Морозного полум'я
   look_frame_storm: Кільце Шторму
   look_cover_storm: Книга Шторму
   look_frame_none: Звичайна рамка

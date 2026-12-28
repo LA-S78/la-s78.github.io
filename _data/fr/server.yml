@@ -745,23 +745,23 @@ bot_lantern:
   flame_green: Vert
   flame_violet: Violet
   flame_pink: Rose
-  flame_teal: Canard
+  flame_teal: Sarcelle
   flame_copper: Cuivre
   flame_ice: Glace
   flame_rainbow: Arc-en-ciel
-  flame_starfire: Feu d'étoile
+  flame_starfire: Feu stellaire
   flame_white: Blanc
   flame_black: Noir
   flame_indigo: Indigo
-  shape_plain: Feu de brasier
+  shape_plain: Feu du brasero
   shape_storm: Tempête
   shape_phoenix: Phénix
   shape_frostfire: Feu de givre
   shop_flames_worn_shape: "**En forme de :** {emoji} {name}"
   shop_shape_wear_opt: 'Forme de flamme : {name}'
-  shop_shape_plain_opt: 'Forme de flamme : retour au feu de brasier'
+  shop_shape_plain_opt: 'Forme de flamme : retour au feu du brasero'
   shop_shape_now: "{emoji} Vos alimentations brûlent maintenant avec cette forme : **{name}**."
-  shop_shape_plain_now: "🔥 Vos alimentations sont de retour au feu de brasier."
+  shop_shape_plain_now: "🔥 Vos alimentations sont de retour au feu du brasero."
   shop_shape_bought_now: "{emoji} **{name}** est à vous : vos alimentations brûlent maintenant avec cette forme. Il vous reste {coins} 🪙."
   shop_shape_away: "{emoji} **{name}** est reparti avec le marchand. Il sera de retour dans une semaine."
   shop_title_flames: "🔥 Couleurs de flamme"
@@ -782,23 +782,23 @@ bot_lantern:
   shop_dark_on: "🖤 Vos alimentations brûlent maintenant en **Noir** par-dessus votre couleur."
   shop_dark_off: "🖤 Vos alimentations ne brûlent plus en Noir."
   shop_dark_bought: "🖤 **Noir** est à vous : vos alimentations le brûlent maintenant par-dessus votre couleur. Il vous reste {coins} 🪙."
-  shop_flames_worn_star: "🌌 Feu d'étoile brûle par-dessus, avec son propre ciel nocturne"
-  shop_flames_worn_star_match: "🌌 Feu d'étoile brûle par-dessus, dans la couleur de votre flamme"
-  shop_flame_star_line: "{mark} 🌌 Feu d'étoile · {cost} 🪙 · un ciel nocturne par-dessus la couleur avec laquelle vous alimentez"
-  shop_flame_star_line_steward: "{mark} 🌌 Feu d'étoile · {cost} 🪙 · un ciel nocturne par-dessus la couleur avec laquelle vous alimentez · Intendants seulement pour l'instant"
-  shop_star_on_opt: Brûler Feu d'étoile par-dessus ma couleur
-  shop_star_off_opt: Arrêter de brûler Feu d'étoile
-  shop_star_buy_opt: Acheter Feu d'étoile et le brûler par-dessus ma couleur
-  shop_star_match_on_opt: 'Feu d''étoile : assortir ma couleur'
-  shop_star_match_off_opt: 'Feu d''étoile : garder son propre ciel nocturne'
-  shop_star_on: "🌌 Vos alimentations brûlent maintenant en **Feu d'étoile** par-dessus votre couleur."
-  shop_star_off: "🌌 Vos alimentations ne brûlent plus en Feu d'étoile."
-  shop_star_bought: "🌌 **Feu d'étoile** est à vous : vos alimentations le brûlent maintenant par-dessus votre couleur. Il vous reste {coins} 🪙."
-  shop_star_match_on: "🌌 Feu d'étoile prendra la couleur de votre flamme à partir de votre prochaine alimentation."
-  shop_star_match_off: "🌌 Feu d'étoile gardera son ciel nocturne à partir de votre prochaine alimentation."
+  shop_flames_worn_star: "🌌 Le feu stellaire brûle par-dessus, avec son propre ciel nocturne"
+  shop_flames_worn_star_match: "🌌 Le feu stellaire brûle par-dessus, dans la couleur de votre flamme"
+  shop_flame_star_line: "{mark} 🌌 Feu stellaire · {cost} 🪙 · un ciel nocturne par-dessus la couleur avec laquelle vous alimentez"
+  shop_flame_star_line_steward: "{mark} 🌌 Feu stellaire · {cost} 🪙 · un ciel nocturne par-dessus la couleur avec laquelle vous alimentez · Intendants seulement pour l'instant"
+  shop_star_on_opt: Allumer le feu stellaire par-dessus ma couleur
+  shop_star_off_opt: Éteindre le feu stellaire
+  shop_star_buy_opt: Acheter le feu stellaire et le brûler par-dessus ma couleur
+  shop_star_match_on_opt: 'Feu stellaire : assortir ma couleur'
+  shop_star_match_off_opt: 'Feu stellaire : garder son propre ciel nocturne'
+  shop_star_on: "🌌 Vos alimentations brûlent maintenant en **feu stellaire** par-dessus votre couleur."
+  shop_star_off: "🌌 Vos alimentations ne brûlent plus en feu stellaire."
+  shop_star_bought: "🌌 Le **feu stellaire** est à vous : vos alimentations le brûlent maintenant par-dessus votre couleur. Il vous reste {coins} 🪙."
+  shop_star_match_on: "🌌 Le feu stellaire prendra la couleur de votre flamme à partir de votre prochaine alimentation."
+  shop_star_match_off: "🌌 Le feu stellaire gardera son ciel nocturne à partir de votre prochaine alimentation."
   shop_flame_bought_now: "{emoji} **{name}** est à vous : vos alimentations brûlent maintenant avec. Il vous reste {coins} 🪙."
   look_frame_fire: Anneau de feu
-  look_cover_fire: Tome ardent
+  look_cover_fire: Tome brûlant
   look_frame_phoenix: Anneau du Phénix
   look_cover_phoenix: Tome du Phénix
   look_frame_frostfire: Anneau de Feu de givre

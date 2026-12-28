@@ -749,12 +749,12 @@ bot_lantern:
   flame_teal: Бірюзове
   flame_copper: Мідне
   flame_ice: Крижане
-  flame_rainbow: Веселкове
-  flame_starfire: Зоряне
+  flame_rainbow: Райдужне
+  flame_starfire: Зоряне полум'я
   flame_white: Біле
   flame_black: Чорне
   flame_indigo: Індигове
-  shape_plain: Вогнище жаровні
+  shape_plain: Вогонь жаровні
   shape_storm: Шторм
   shape_phoenix: Фенікс
   shape_frostfire: Морозне полум'я
@@ -785,27 +785,27 @@ bot_lantern:
   shop_dark_bought: "🖤 **Чорне** ваше: ваші підкидання горять ним поверх кольору. 🪙 {coins} залишилося."
   shop_flames_worn_star: "🌌 Зоряне полум'я горить поверх, зі своїм нічним небом"
   shop_flames_worn_star_match: "🌌 Зоряне полум'я горить поверх, у кольорі вашого полум'я"
-  shop_flame_star_line: "{mark} 🌌 Зоряне · {cost} 🪙 · нічне небо поверх кольору підкидання"
-  shop_flame_star_line_steward: "{mark} 🌌 Зоряне · {cost} 🪙 · нічне небо поверх кольору підкидання · поки що тільки для Стюардів"
-  shop_star_on_opt: Палити Зоряним поверх свого кольору
+  shop_flame_star_line: "{mark} 🌌 Зоряне полум'я · {cost} 🪙 · нічне небо поверх кольору підкидання"
+  shop_flame_star_line_steward: "{mark} 🌌 Зоряне полум'я · {cost} 🪙 · нічне небо поверх кольору підкидання · поки що тільки для Стюардів"
+  shop_star_on_opt: Палити Зоряним полум'ям поверх свого кольору
   shop_star_off_opt: Вимкнути зоряне полум'я
-  shop_star_buy_opt: Купити Зоряне та палити поверх свого кольору
-  shop_star_match_on_opt: 'Зоряне: підлаштувати під колір полум''я'
-  shop_star_match_off_opt: 'Зоряне: лишити власне нічне небо'
-  shop_star_on: "🌌 Ваші підкидання тепер горять **Зоряним** поверх кольору."
-  shop_star_off: "🌌 Ваші підкидання більше не горять Зоряним."
-  shop_star_bought: "🌌 **Зоряне** ваше: ваші підкидання горять ним поверх кольору. 🪙 {coins} залишилося."
-  shop_star_match_on: "🌌 Зоряне набуде кольору вашого полум'я, починаючи з наступного підкидання."
-  shop_star_match_off: "🌌 Зоряне залишить власне нічне небо, починаючи з наступного підкидання."
+  shop_star_buy_opt: Купити Зоряне полум'я та палити поверх свого кольору
+  shop_star_match_on_opt: 'Зоряне полум''я: підлаштувати під колір полум''я'
+  shop_star_match_off_opt: 'Зоряне полум''я: лишити власне нічне небо'
+  shop_star_on: "🌌 Ваші підкидання тепер горять **Зоряним полум'ям** поверх кольору."
+  shop_star_off: "🌌 Ваші підкидання більше не горять Зоряним полум'ям."
+  shop_star_bought: "🌌 **Зоряне полум'я** ваше: ваші підкидання горять ним поверх кольору. 🪙 {coins} залишилося."
+  shop_star_match_on: "🌌 Зоряне полум'я набуде кольору вашого полум'я, починаючи з наступного підкидання."
+  shop_star_match_off: "🌌 Зоряне полум'я залишить власне нічне небо, починаючи з наступного підкидання."
   shop_flame_bought_now: "{emoji} **{name}** ваш: ваші підкидання горять ним. 🪙 {coins} залишилося."
-  look_frame_fire: Кільце вогню
-  look_cover_fire: Палаючий фоліант
+  look_frame_fire: Вогняне кільце
+  look_cover_fire: Палаюча книга
   look_frame_phoenix: Кільце Фенікса
-  look_cover_phoenix: Фоліант Фенікса
+  look_cover_phoenix: Книга Фенікса
   look_frame_frostfire: Кільце Морозного полум'я
-  look_cover_frostfire: Фоліант Морозного полум'я
+  look_cover_frostfire: Книга Морозного полум'я
   look_frame_storm: Кільце Шторму
-  look_cover_storm: Фоліант Шторму
+  look_cover_storm: Книга Шторму
   look_frame_none: Звичайна рамка
   look_cover_none: Звичайна книга
   shop_title_looks: "🖼️ Рамки та обкладинки"

@@ -2538,7 +2538,7 @@ lantern:
   shape_none: Il fuoco reale
   shape_storm: Tempesta
   shape_phoenix: Fenice
-  shape_frostfire: Frostfire
+  shape_frostfire: Fuoco gelido
   shape_colour: Colore
   shape_indigo: Indaco
   shape_state: Forza
@@ -2872,8 +2872,8 @@ lantern:
   look_cover_fire: Tomo ardente
   look_frame_phoenix: Anello della Fenice
   look_cover_phoenix: Tomo della Fenice
-  look_frame_frostfire: Anello Frostfire
-  look_cover_frostfire: Tomo Frostfire
+  look_frame_frostfire: Anello del Fuoco gelido
+  look_cover_frostfire: Tomo del Fuoco gelido
   look_frame_storm: Anello della Tempesta
   look_cover_storm: Tomo della Tempesta
   look_frame_none: Cornice semplice

@@ -2538,7 +2538,7 @@ lantern:
   shape_none: Gerçek ateş
   shape_storm: Fırtına
   shape_phoenix: Anka Kuşu
-  shape_frostfire: Buz Ateşi
+  shape_frostfire: Don Ateşi
   shape_colour: Renk
   shape_indigo: Çivit mavisi
   shape_state: Güç
@@ -2869,13 +2869,13 @@ lantern:
   looks_title: Çerçeveler ve kapaklar
   looks_note: Profilinizdeki resminizin etrafında bir çerçeve ve albümünüz için bir kapak. Başkaları da görür. Satın alınanlar kalıcıdır.
   look_frame_fire: Ateş Çemberi
-  look_cover_fire: Yanan Cilt
+  look_cover_fire: Yanan Kitap
   look_frame_phoenix: Anka Kuşu Çemberi
-  look_cover_phoenix: Anka Kuşu Cildi
-  look_frame_frostfire: Buz Ateşi Çemberi
-  look_cover_frostfire: Buz Ateşi Cildi
+  look_cover_phoenix: Anka Kuşu Kitabı
+  look_frame_frostfire: Don Ateşi Çemberi
+  look_cover_frostfire: Don Ateşi Kitabı
   look_frame_storm: Fırtına Çemberi
-  look_cover_storm: Fırtına Cildi
+  look_cover_storm: Fırtına Kitabı
   look_frame_none: Düz çerçeve
   look_cover_none: Düz kitap
   look_use: Göster
