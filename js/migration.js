@@ -5,7 +5,8 @@
  * Stewards keep, with every player's game details from the Last Asylum Tracker beside the
  * sheet's own columns. The server does the reading and keeps the rows (api/_migration.js).
  *
- *   MigrationTool.mount(el, { post, get })   the Steward page's tool: link a sheet (the sheet
+ *   MigrationTool.mount(el, { post, get, folds })
+ *                                            the Steward page's tool: link a sheet (the sheet
  *                                            picker, js/sheet-list.js), arrange the columns,
  *                                            refresh, search and sort
  *   MigrationTool.card(el, tables)           the dashboard's read-only card, for officers of
@@ -480,21 +481,7 @@
     return L('shared_none');
   }
 
-  function mount(el, { post, get }) {
-    const FOLD_KEY = 'st-migration-open';
-    let open = {};
-    try {
-      open = JSON.parse(localStorage.getItem(FOLD_KEY) || '{}') || {};
-    } catch {
-      open = {};
-    }
-    const keepOpen = () => {
-      try {
-        localStorage.setItem(FOLD_KEY, JSON.stringify(open));
-      } catch {
-        /* private mode: folds aren't remembered */
-      }
-    };
+  function mount(el, { post, get, folds }) {
     let data = null;
     const view = {}; // per table: { sort, filter, settings, picker, draft, busy, note }
     TABLES.forEach(
@@ -502,21 +489,22 @@
     );
 
     el.innerHTML = `
-      <details class="mg-tool" data-fold="tool"${open.tool === false ? '' : ' open'}>
-        <summary class="mg-tool-head"><h3>${ic('users')}${esc(L('title'))}</h3><span class="mg-chev" aria-hidden="true">${ic('chevron')}</span></summary>
+      <h3>${ic('users')}${esc(L('title'))}</h3>
         <p class="sub-text">${esc(L('intro'))}</p>
         <p class="st-small mg-usage"></p>
         ${TABLES.map(
-          (tb) => `<details class="mg-table" data-fold="${tb}"${open[tb] === false ? '' : ' open'}>
+          (
+            tb,
+          ) => `<details class="mg-table" data-fold="${tb}"${folds.isOpen(`migration-${tb}`, true) ? ' open' : ''}>
             <summary class="mg-table-head"><span class="mg-table-title">${esc(L(`table_${tb}`))}</span><small class="mg-count"></small><span class="mg-chev" aria-hidden="true">${ic('chevron')}</span></summary>
             <div class="mg-body" data-table="${tb}"><p class="sub-text">${esc(L('loading'))}</p></div>
           </details>`,
-        ).join('')}
-      </details>`;
+        ).join('')}`;
     el.querySelectorAll('details[data-fold]').forEach((d) =>
       d.addEventListener('toggle', () => {
-        open[d.dataset.fold] = d.open;
-        keepOpen();
+        // (a <details> drawn open says so too: only a real change is kept)
+        const id = `migration-${d.dataset.fold}`;
+        if (d.open !== folds.isOpen(id, true)) folds.set(id, d.open);
       }),
     );
     const bodyOf = (tb) => el.querySelector(`.mg-body[data-table="${tb}"]`);

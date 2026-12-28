@@ -44,13 +44,15 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       <button type="button" class="st-tab" role="tab" id="st-tab-stickers" data-tab="stickers" aria-controls="st-panel-stickers" aria-selected="false" tabindex="-1">{% include ui-icon.html name="image" %}<span>{{ "steward.tab_stickers" | t }}</span><span class="st-tab-dot" id="st-dot-stickers" hidden></span></button>
       <button type="button" class="st-tab" role="tab" id="st-tab-site" data-tab="site" aria-controls="st-panel-site" aria-selected="false" tabindex="-1">{% include ui-icon.html name="bar_chart" %}<span>{{ "steward.tab_site" | t }}</span><span class="st-tab-dot" id="st-dot-site" hidden></span></button>
     </div>
+    <!-- Every card (data-fold) folds under its title; each Steward's choices are kept on their
+         account (js/steward-folds.js; owner, 2026-12-28) -->
     <div class="st-panel" role="tabpanel" id="st-panel-alliances" aria-labelledby="st-tab-alliances" hidden>
     <!-- Alliance settings: tag, name, swap, pictures, retire (Stewards only; step 7 and 2026-11-23) -->
-    <section id="st-roster" class="st-card" hidden></section>
+    <section id="st-roster" class="st-card" data-fold="roster" hidden></section>
       <div class="st-grid">
       <!-- Waiting for a Steward: alliance pictures sent for review -->
-      <section class="st-card">
-        <h3>{% include ui-icon.html name="image" %}{{ "steward.pending_title" | t }}</h3>
+      <section class="st-card" data-fold="pending">
+        <h3>{% include ui-icon.html name="image" %}<span>{{ "steward.pending_title" | t }}</span><span class="st-tab-dot" id="st-pending-n" hidden></span></h3>
         <div id="st-pending"></div>
       </section>
       </div>
@@ -58,24 +60,24 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
     <div class="st-panel" role="tabpanel" id="st-panel-kingdom" aria-labelledby="st-tab-kingdom" hidden>
       <div class="st-grid">
       <!-- Season pauses (js/season-pauses.js): KvK on hold and the King frozen between seasons -->
-      <section class="st-card st-pauses" id="st-pauses"></section>
+      <section class="st-card st-pauses" id="st-pauses" data-fold="pauses"></section>
       <!-- The Capitol rotation's coming weeks and corrections (js/season-pauses.js) -->
-      <section class="st-card st-pauses" id="st-rotation"></section>
+      <section class="st-card st-pauses" id="st-rotation" data-fold="rotation"></section>
       <!-- The Top 4 race this cycle -->
-      <section class="st-card">
+      <section class="st-card" data-fold="race">
         <h3>{% include ui-icon.html name="crown" %}{{ "steward.race_title" | t }}</h3>
         <div id="st-race"></div>
       </section>
       <!-- Which servers are on Season 2's map (js/map-seasons.js) -->
-      <section class="st-card st-map-seasons" id="st-map-seasons"></section>
+      <section class="st-card st-map-seasons" id="st-map-seasons" data-fold="map-seasons"></section>
       <!-- The planning board's turn pings: the NAP server's planning channel (js/board-pings.js) -->
-      <section class="st-card st-map-seasons" id="st-board-pings"></section>
+      <section class="st-card st-map-seasons" id="st-board-pings" data-fold="board-pings"></section>
       </div>
     </div>
     <div class="st-panel" role="tabpanel" id="st-panel-players" aria-labelledby="st-tab-players" hidden>
       <div class="st-grid">
       <!-- Player lookup: live from the game, any player -->
-      <section class="st-card st-lookup">
+      <section class="st-card st-lookup" data-fold="lookup">
         <h3>{% include ui-icon.html name="user" %}{{ "steward.lookup_title" | t }}</h3>
         <p class="sub-text">{{ "steward.lookup_help" | t }}</p>
         <form id="st-lookup-form" class="st-lookup-form" autocomplete="off">
@@ -87,29 +89,29 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
         <div id="st-player"></div>
       </section>
       <!-- The server migration tool (js/migration.js): Applications and Blacklist -->
-      <section class="st-card st-migration" id="st-migration"></section>
+      <section class="st-card st-migration" id="st-migration" data-fold="migration"></section>
       </div>
     </div>
     <div class="st-panel" role="tabpanel" id="st-panel-stickers" aria-labelledby="st-tab-stickers" hidden>
       <div class="st-grid">
       <!-- Keep the Lantern Lit's sticker art: raw, regular and Shiny for each (js/sticker-check.js) -->
-      <section class="st-card st-stickers" id="st-stickers"></section>
+      <section class="st-card st-stickers" id="st-stickers" data-fold="stickers"></section>
       <!-- The Sticker editor: new stickers from a raw picture, and edits of ones in the game, approved, then added with the next update (js/sticker-new.js) -->
-      <section class="st-card st-sticker-new" id="st-sticker-new"></section>
+      <section class="st-card st-sticker-new" id="st-sticker-new" data-fold="sticker-new"></section>
       <!-- Keep the Lantern Lit: who may play on the website, by WLO server role (js/lantern-access.js) -->
-      <section class="st-card st-stickers" id="st-lantern-access"></section>
+      <section class="st-card st-stickers" id="st-lantern-access" data-fold="lantern-access"></section>
       <!-- Keep the Lantern Lit's engagement tracker: what players do, where (js/lantern-engage.js) -->
-      <section class="st-card st-stickers" id="st-engage"></section>
+      <section class="st-card st-stickers" id="st-engage" data-fold="engage"></section>
       </div>
     </div>
     <div class="st-panel" role="tabpanel" id="st-panel-site" aria-labelledby="st-tab-site" hidden>
       <div class="st-grid">
       <!-- What the site's services cost this month (js/usage-card.js) -->
-      <section class="st-card st-stickers" id="st-plan-usage"></section>
+      <section class="st-card st-stickers" id="st-plan-usage" data-fold="costs"></section>
       <!-- Keys and secrets for Vercel, made in the browser (js/key-maker.js) -->
-      <section class="st-card st-stickers" id="st-key-maker"></section>
+      <section class="st-card st-stickers" id="st-key-maker" data-fold="key-maker"></section>
       <!-- The tracker's requests used today -->
-      <section class="st-card">
+      <section class="st-card" data-fold="quota">
         <h3>{% include ui-icon.html name="bar_chart" %}{{ "steward.quota_title" | t }}</h3>
         <p class="sub-text">{{ "steward.quota_help" | t }}</p>
         <div id="st-quota"></div>
@@ -125,6 +127,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
 <script type="module" src="/js/player-portrait.js"></script>
 <script src="/js/alliance-images.js"></script>
 <script src="/js/sheet-list.js"></script>
+<script src="/js/steward-folds.js"></script>
 <script src="/js/migration.js"></script>
 <script src="/js/season-pauses.js"></script>
 <script src="/js/map-seasons.js"></script>
@@ -238,6 +241,9 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
     };
 
     function pending(list) {
+      // How many wait, on the title too: seen while the card is folded
+      $('st-pending-n').hidden = !list.length;
+      $('st-pending-n').textContent = list.length ? String(list.length) : '';
       $('st-pending').innerHTML = list.length
         ? `<ul class="st-list">${list
             .map(
@@ -763,6 +769,21 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       if (res.status === 403) return show(t('steward.stewards_only'), 'error');
       if (!res.ok) return show(data.error || res.statusText, 'error');
       show('');
+      // The cards' folds, before they show (not kept on the account for the test Steward)
+      if (!folds) {
+        folds = window.StewardFolds.mount($('st-tools'), {
+          saved: data.folds || null,
+          save: data.testSteward
+            ? null
+            : async (changes) => {
+                const r = await fetch(
+                  `/api/dashboard?steward=folds-save&data=${encodeURIComponent(JSON.stringify(changes))}`,
+                  { headers: { Authorization: `Bearer ${pass()}` }, cache: 'no-store', keepalive: true },
+                );
+                if (!r.ok) throw new Error(r.statusText);
+              },
+        });
+      }
       $('st-tools').hidden = false;
       lookups = data.lookups;
       showLeft();
@@ -809,6 +830,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       // The migration tool loads its own data (its rows can be long)
       if (!migration) {
         migration = window.MigrationTool.mount($('st-migration'), {
+          folds,
           get: async () => {
             const r = await ask('steward=migration');
             const out = await r.json().catch(() => ({}));
@@ -828,6 +850,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
         });
       }
     }
+    let folds = null;
     let migration = null;
     let pauses = null;
     let mapSeasons = null;

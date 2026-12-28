@@ -581,6 +581,7 @@
       $('sn-edit-cancel').querySelector('span').textContent = L('edit_cancel');
       clearReview();
       $('sn-make').hidden = true;
+      window.StewardFolds?.reveal(el);
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       say(L('edit_loading', { name }));
       ready();
@@ -644,6 +645,7 @@
       );
       clearReview();
       $('sn-make').hidden = true;
+      window.StewardFolds?.reveal(el);
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       say('');
       ready();
@@ -667,6 +669,7 @@
         ok: false,
         json: {},
       }));
+      window.StewardFolds?.reveal(el);
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (!ok) say(errorText(json.error, true), 'bad');
       else say(L('undo_sent', { name }), 'ok');
