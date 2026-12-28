@@ -9,6 +9,10 @@
       "destination": "/reset.html"
     },
     {
+      "source": "/.well-known/assetlinks.json",
+      "destination": "/assetlinks.json"
+    },
+    {
       "source": "/alliance-images/:file",
       "destination": "/api/proposal?alliance_image=:file"
     },

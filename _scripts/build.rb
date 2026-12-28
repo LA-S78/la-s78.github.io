@@ -184,6 +184,9 @@ FileUtils.cp('site.webmanifest', SITE)
 FileUtils.cp('_deploy/redirect.html', File.join(SITE, 'index.html'))
 # /reset (vercel.json): a plain page, so it needs no serverless function (Hobby plan: 12 at most)
 FileUtils.cp('_deploy/reset.html', File.join(SITE, 'reset.html'))
+# The Android app and this site belong together (android/README.md). Served as
+# /.well-known/assetlinks.json (vercel.json): the deploy leaves out names starting with a dot.
+FileUtils.cp('_deploy/assetlinks.json', SITE)
 
 # Quick single-language builds skip the root build, which normally produces /sw.js.
 if options[:lang] && !File.exist?(File.join(SITE, 'sw.js'))

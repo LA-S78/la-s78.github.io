@@ -237,6 +237,14 @@
     mine.setAttribute('data-turbo', 'false'); // a portal page, loaded in full like the others
     pop.append(mine);
 
+    // Inside the Android app (js/main.js): its own screen for the Home screen widgets
+    if (window.inAndroidApp) {
+      const widgets = el('a', 'id-pop-link');
+      widgets.innerHTML = withIcon('calendar', t.phone_widgets || 'Phone Widgets');
+      widgets.href = 'las78widgets://settings';
+      pop.append(widgets);
+    }
+
     // Keep the Lantern Lit (portal/lantern.html; docs/LANTERN-PLAN.md): WLO's game, for its
     // members and Stewards, and its testers
     if (window.canSeeLantern(id)) {

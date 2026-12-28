@@ -1,14 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="app.las78.widgets"
-    android:versionCode="2"
-    android:versionName="0.2">
+    android:versionCode="3"
+    android:versionName="0.3">
 
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
   <!-- The calendar, and starting the half-hourly refresh again after a restart. Nothing else. -->
   <uses-permission android:name="android.permission.INTERNET" />
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+  <!-- To find a browser that can show the site inside the app -->
+  <queries>
+    <intent>
+      <action android:name="android.support.customtabs.action.CustomTabsService" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW" />
+      <category android:name="android.intent.category.BROWSABLE" />
+      <data android:scheme="https" />
+    </intent>
+  </queries>
 
   <application
       android:allowBackup="false"
@@ -19,20 +31,29 @@
       android:usesCleartextTraffic="false">
 
     <activity
-        android:name=".SettingsActivity"
+        android:name=".SiteActivity"
+        android:alwaysRetainTaskState="true"
         android:exported="true"
-        android:label="@string/app_name"
-        android:launchMode="singleTask">
+        android:label="@string/app_name">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
-      <!-- Back from the site's sign-in (/widgets.html) -->
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+    </activity>
+
+    <activity
+        android:name=".SettingsActivity"
+        android:exported="true"
+        android:label="@string/widgets"
+        android:launchMode="singleTask">
+      <!-- From the site: its account menu (settings) and its sign-in, /widgets.html (connect) -->
       <intent-filter>
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
         <data android:scheme="las78widgets" android:host="connect" />
+        <data android:scheme="las78widgets" android:host="settings" />
       </intent-filter>
     </activity>
 
@@ -78,6 +99,10 @@
       </intent-filter>
     </receiver>
 
+    <!-- The site's messages, handed over by the browser (its theme) -->
+    <service
+        android:name="androidx.browser.customtabs.PostMessageService"
+        android:exported="true" />
     <service
         android:name=".RefreshJob"
         android:exported="false"

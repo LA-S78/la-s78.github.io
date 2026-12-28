@@ -1646,7 +1646,7 @@ sheet_list:
 
 phone_widgets:
   page_title: "Connect Your Widgets"
-  intro: "For the LA-S78 Widgets app on Android phones."
+  for_the_app: "For the LA Hub app on Android phones."
   sign_in_needed: "Sign in with Discord to show your alliance's own events in your widgets."
   sign_in: "Sign In With Discord"
   connect_as: "Signed in as {name}, [{alliance}]."
@@ -1655,7 +1655,7 @@ phone_widgets:
   connected: "Done. Your phone should go back to the app now."
   open_app: "Open the App"
   no_alliance: "No alliance was found for your Discord account, so there are no alliance events to show. The app works without them."
-  from_app: "To connect a phone, press Sign In in the LA-S78 Widgets app. It brings you back here."
+  how_to_connect: "To connect a phone, open Widgets in the LA Hub app and press Sign In. It brings you back here."
   disconnect: "Disconnect All My Phones"
   disconnect_note: "For a lost or sold phone. Within a day, no phone shows your alliance's events until you connect it again."
   disconnected: "All your phones are disconnected."
