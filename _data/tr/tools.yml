@@ -1568,6 +1568,22 @@ sheet_list:
   extras_full: En fazla {max} başka sütun.
   change: Listenin tablonuzdaki yeri
   linked: "{tab}, hücreler {range}"
+phone_widgets:
+  page_title: Widget'larınızı Bağlayın
+  intro: Android telefonlardaki LA-S78 Widgets uygulaması içindir.
+  sign_in_needed: Widget'larınızda ittifakınızın kendi etkinliklerini göstermek için Discord ile giriş yapın.
+  sign_in: Discord ile Giriş Yap
+  connect_as: "{name}, [{alliance}] olarak giriş yapıldı."
+  about: Uygulama, ittifakınızın etkinliklerini içeren takvimi okuyabilecektir. Hiçbir şeyi değiştiremez veya sizin adınıza işlem yapamaz.
+  connect: Bu Telefonu Bağla
+  connected: Tamamlandı. Telefonunuz şimdi uygulamaya geri dönmeli.
+  open_app: Uygulamayı Aç
+  no_alliance: Discord hesabınız için herhangi bir ittifak bulunamadı, bu yüzden gösterilecek ittifak etkinliği yok. Uygulama onlar olmadan da çalışır.
+  from_app: Bir telefon bağlamak için LA-S78 Widgets uygulamasında Giriş Yap'a basın. Sizi buraya yönlendirecektir.
+  disconnect: Tüm Telefonlarımın Bağlantısını Kes
+  disconnect_note: Kaybolan veya satılan bir telefon içindir. Bir gün içinde, tekrar bağlayana kadar hiçbir telefon ittifakınızın etkinliklerini göstermez.
+  disconnected: Tüm telefonlarınızın bağlantısı kesildi.
+  failed: İşlem gerçekleşmedi. Bağlantınızı kontrol edin ve tekrar deneyin.
 user_dashboard:
   text_size: Metin boyutu
   text_normal: Normal
