@@ -1086,6 +1086,23 @@ site). Discord commands themselves always use live data.
 
 ---
 
+## Let Claude look at the live game (once)
+
+The view-only player (`api/_live_viewer.js`) opens Keep the Lantern Lit on the live site
+without a Discord sign-in. It can look, and change nothing.
+
+1. **Make a key:** a password manager's generator is fine. 32 or more letters and numbers.
+   Never paste it into a chat.
+2. **Vercel** (project → Settings → Environment Variables): add `LIVE_VIEWER_KEY` with that
+   key, for **Production only**, marked **Sensitive**. It works from the next update of the
+   live site.
+3. **Claude's cloud environment** → Network secrets: the same key, for the site `la-s78.app`,
+   sent as the header `X-Live-Viewer-Key`.
+
+To switch it off, delete the key in Vercel and redeploy.
+
+---
+
 ## Get a change onto the live site
 
 1. Make your edits on a new branch, not directly on `main`.
