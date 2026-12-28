@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { FONT_FILES } from './_calendar_cards.js';
 import { ACHIEVEMENTS, RARITIES } from './_lantern.js';
+import STORE from './_flame_store_data.js';
 import { afarLast, guestGroup, isGuest } from './_lantern_stickers.js';
 
 export const PER_SPREAD = 8;
@@ -33,11 +34,23 @@ const COVER_PAGES = {
     { x: 110, y: 65, w: 278, h: 421 },
     { x: 495, y: 69, w: 285, h: 417 },
   ],
+  frostfire: [
+    { x: 144, y: 92, w: 242, h: 388 },
+    { x: 506, y: 92, w: 242, h: 388 },
+  ],
+  storm: [
+    { x: 132, y: 84, w: 252, h: 392 },
+    { x: 504, y: 84, w: 252, h: 392 },
+  ],
 };
+COVER_PAGES.phoenix = COVER_PAGES['/images/lantern/looks/cover-fire.webp'];
 /** How a page's content is moved and shrunk to fit a cover's parchment (null: as it is). */
 function pageFit(cover, i) {
   // The same in every flame colour (images/lantern/looks/<colour>/)
-  const area = COVER_PAGES[String(cover || '').replace(/\/looks\/[a-z-]+\//, '/looks/')]?.[i];
+  const area =
+    COVER_PAGES[
+      shapeOfLook(cover) || String(cover || '').replace(/\/looks\/[a-z-]+\//, '/looks/')
+    ]?.[i];
   if (!area) return null;
   const page = PAGES[i];
   const h = CONTENT.bottom - CONTENT.top;
@@ -127,6 +140,17 @@ export const isPicture = (path) => PICTURE.test(String(path));
 const PICTURE =
   /^\/images\/lantern\/((stickers\/(alt\/|shiny\/)?[a-z0-9-]+|achievements\/[a-z0-9_]+|book|banner|looks\/([a-z]+(-[a-z]+){0,2}\/)?(frame|cover)-[a-z0-9-]+)\.webp|prep\/[a-z]+\/[a-z0-9_-]+\.png)$/;
 
+// The fire shapes' frames and books are in the picture store (api/_lantern_looks.js
+// shapeLookPicture), a book at the spread's own size (1200 x 777)
+const STORED =
+  /^https:\/\/[a-z0-9.-]+\/lantern\/looks\/([a-z]+)\/v\d+\/[a-z-]+\/(frame|book)\.webp$/;
+/** The fire shape a stored frame or book is of, or '' for any other picture. */
+export const shapeOfLook = (url) =>
+  (STORE &&
+    String(url || '').startsWith(`${new URL(STORE).origin}/`) &&
+    String(url).match(STORED)?.[1]) ||
+  '';
+
 // --- Parts the build prepares (owner, 2026-12-19: CPU cuts, "offload" the work) ---
 // The build (_scripts/lantern_prep.mjs, in GitHub Actions, whose CPU is free) makes the parts
 // every server used to make for itself before its first drawing: each sticker at the spread's
@@ -175,10 +199,15 @@ async function fetchPicture(site, path) {
 const fetched = new Map();
 /** A picture's bytes (WebP), or null if unreadable; failures aren't kept. */
 export async function pictureBytes(site, path) {
-  const key = `${site}${path}`;
+  const stored = !!shapeOfLook(path);
+  const key = stored ? path : `${site}${path}`;
   if (fetched.has(key)) return fetched.get(key);
-  if (!PICTURE.test(path)) return null;
-  const job = fetchPicture(site, path)
+  if (!stored && !PICTURE.test(path)) return null;
+  const job = (
+    stored
+      ? fetch(path, { signal: AbortSignal.timeout(4000) }).then((res) => (res.ok ? res : null))
+      : fetchPicture(site, path)
+  )
     .then(async (res) => (res ? Buffer.from(await res.arrayBuffer()) : null))
     .catch(() => null);
   fetched.set(key, job);
@@ -248,7 +277,7 @@ function tinted({ data, info }, colour, opacity) {
 /** The open book at the spread's size, as raw pixels (null without its picture). */
 const bookBase = (site, cover = '') =>
   once(`${site}|book|${cover}`, async () => {
-    const ready = await pictureBytes(site, prepBook(cover));
+    const ready = shapeOfLook(cover) ? null : await pictureBytes(site, prepBook(cover));
     if (ready) return sharp(ready).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     // Its cover (api/_lantern_looks.js: the same shape as the plain book), or the plain one
     const bytes = await pictureBytes(site, cover || '/images/lantern/book.webp');

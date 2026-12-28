@@ -2765,7 +2765,6 @@ lantern:
   titles_locked: Vous n'avez pas encore gagné {name}.
   titles_from_trader: Du Marchand Itinérant
   trader_title: Le Marchand Itinérant
-  trader_note2: 'De nouvelles marchandises chaque lundi (UTC) : une forme de flamme et un titre vendus uniquement cette semaine-là, ainsi qu''un objectif auquel toute l''alliance contribue en pièces.'
   trader_ends: Part {when}
   trader_title_note: 'Titre de la semaine : vendu uniquement cette semaine, et il revient rarement.'
   trader_owned: Le vôtre

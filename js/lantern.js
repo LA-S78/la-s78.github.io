@@ -1676,6 +1676,24 @@ function drawTraderShape(x, coins) {
     : `<button type="button" class="btn ln-flame-btn ln-shape-btn" data-shape="${esc(x.id)}"${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: num(x.cost) }))}</button>`;
 }
 
+/** The shape's own frame and album book, in the player's colours, sold beside it. */
+function drawTraderLooks(looks, coins) {
+  const box = $('ln-trader-looks');
+  const html = looks
+    .map((x) => {
+      const src = shapeLookSrc(x.kind, x.id, wornMix(x.id));
+      if (!src) return '';
+      const act = x.owned
+        ? `<span class="ln-title-worn">${esc(t('trader_owned'))}</span>`
+        : `<button type="button" class="btn ln-flame-btn ln-look-btn" data-kind="${x.kind}" data-look="${esc(x.id)}"${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: x.cost }))}</button>`;
+      return `<div class="ln-trader-look"><img src="${src}" alt="" width="120" height="78" loading="lazy" decoding="async" referrerpolicy="no-referrer"><strong>${esc(t(`look_${x.kind}_${x.id}`))}</strong><span class="ln-title-how">${esc(t(`trader_${x.kind}_note`))}</span>${act}</div>`;
+    })
+    .join('');
+  box.hidden = !html;
+  // (drawn again only when something in it changes, so its pictures don't start over)
+  if (drawTraderLooks.html !== html) box.innerHTML = drawTraderLooks.html = html;
+}
+
 /** The Wandering Trader: the fire shape and title of the week and the alliance's weekly goal. */
 function drawTrader() {
   const d = state.data;
@@ -1687,6 +1705,7 @@ function drawTrader() {
   const pct = Math.round(g.favour * 100);
   $('ln-trader-ends').textContent = t('trader_ends', { when: relative(g.ends) });
   drawTraderShape(tr.shape, coins);
+  drawTraderLooks(tr.looks || [], coins);
   const title = tr.title;
   $('ln-trader-title').innerHTML =
     `<div><strong>${esc(title.name)}</strong><span class="ln-booster-line">${esc(t('trader_title_note'))}</span></div>${
@@ -1942,6 +1961,54 @@ async function toggleStarMatch() {
 }
 
 /**
+ * A fire shape's frame or book in the picture store (as shapeLookPicture, api/_lantern_looks.js),
+ * `file` one of its other pictures; '' for any other look, or without a store.
+ */
+const SHAPE_LOOKS = ['phoenix', 'frostfire', 'storm'];
+const shapeLookSrc = (kind, id, mix, file = kind === 'frame' ? 'frame' : 'book-small') =>
+  SHAPE_LOOKS.includes(id) && storeBase()
+    ? `${storeBase()}/lantern/looks/${id}/v1/${mix}/${file}.webp`
+    : '';
+const mixOf = (colour, star, dark) =>
+  `${colour || 'gold'}${star ? '-starfire' : ''}${dark ? '-black' : ''}`;
+/** The colours a fire shape's frame and book have for this player: its own (the storm's indigo)
+ * only while they stoke in that. */
+function wornMix(id) {
+  const fl = state.data.flames;
+  if (!fl) return 'gold';
+  const own = fl.shapes.worn === id && fl.shapes.own && FIRE_SHAPES[id]?.own;
+  return mixOf(own || fl.worn, fl.star?.on, fl.dark?.on);
+}
+/** The same for the flame picked in the Style tab, worn or not. */
+function pickedMix(id) {
+  const fl = state.data.flames;
+  if (!fl) return 'gold';
+  const own = FIRE_SHAPES[picked.shape]?.own;
+  const theirs = own && picked.flame === own && picked.shape !== id ? fl.worn : picked.flame;
+  return mixOf(theirs, picked.star, picked.dark);
+}
+/**
+ * A look the page can wear: a fire shape's comes from the store, so it is put on once its first
+ * picture is here (its others follow), and the plain one stays if it can't be had.
+ */
+const lookReady = new Map(); // address -> true, false (failed), or null (on its way)
+function wearable(kind, id) {
+  const src = shapeLookSrc(kind, id, wornMix(id), kind === 'frame' ? 'frame' : 'top');
+  if (!src) return SHAPE_LOOKS.includes(id) ? '' : id;
+  if (!lookReady.has(src)) {
+    lookReady.set(src, null);
+    const img = new Image();
+    img.referrerPolicy = 'no-referrer';
+    img.onload = img.onerror = (e) => {
+      lookReady.set(src, e.type === 'load');
+      if (state.data) drawLooks();
+    };
+    img.src = src;
+  }
+  return lookReady.get(src) ? id : '';
+}
+
+/**
  * The frames and album covers: a picture of each (the plain ones too, to go back), and the
  * picked one's line. The page wears the player's own (data-ln-frame, data-ln-cover).
  */
@@ -1949,8 +2016,18 @@ function drawLooks() {
   const d = state.data;
   const looks = d.looks;
   const app = $('ln-app');
-  app.dataset.lnFrame = looks?.frame?.worn || '';
-  app.dataset.lnCover = looks?.cover?.worn || '';
+  app.dataset.lnFrame = wearable('frame', looks?.frame?.worn || '');
+  app.dataset.lnCover = wearable('cover', looks?.cover?.worn || '');
+  // (the fire shapes' pictures, for their rules in _css/portal/77-lantern.css)
+  const put = (name, kind, file) => {
+    const id = looks?.[kind]?.worn;
+    const src = shapeLookSrc(kind, id, SHAPE_LOOKS.includes(id) ? wornMix(id) : '', file);
+    if (src) app.style.setProperty(`--ln-look-${name}`, `url('${src}')`);
+    else app.style.removeProperty(`--ln-look-${name}`);
+  };
+  put('frame', 'frame', 'frame');
+  for (const part of ['top', 'mid', 'bot', 'page-top', 'page-mid', 'page-bot'])
+    put(part, 'cover', part);
   // In the player's own flame (not the brazier's, data-ln-flame: the last stoker's)
   // (black over any colour but white: a black ring and book edged in it; over white the black ones)
   const lookFlame = (look) =>
@@ -1973,7 +2050,7 @@ function drawLooks() {
   if (!all.some((x) => x.key === picked.look)) picked.look = all.find((x) => x.worn)?.key;
   const pic = (x, cls = 'ln-look-pic') =>
     x.id
-      ? `<img class="${cls}" src="/images/lantern/looks/${flame ? `${esc(flame)}/` : ''}${x.kind}-${esc(x.id)}.webp" alt="" loading="lazy">`
+      ? `<img class="${cls}" src="${SHAPE_LOOKS.includes(x.id) ? shapeLookSrc(x.kind, x.id, pickedMix(x.id)) : `/images/lantern/looks/${flame ? `${esc(flame)}/` : ''}${x.kind}-${esc(x.id)}.webp`}" alt="" loading="lazy" referrerpolicy="no-referrer">`
       : `<span class="${cls} ln-look-plain is-${x.kind}"></span>`;
   const name = (x) => t(`look_${x.kind}_${x.id || 'none'}`);
   $('ln-looks').innerHTML = all
@@ -2082,6 +2159,7 @@ async function useLook(btn) {
   if (!out) return;
   if (out.result === 'poor')
     return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
+  if (out.result === 'away') return say([t('shape_away', { name })], 'bad', 'ln-shop-toast');
   if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
   say([t(out.bought ? 'look_bought' : 'look_now', { name })], 'ok', 'ln-shop-toast');
 }

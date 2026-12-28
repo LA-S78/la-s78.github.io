@@ -106,6 +106,7 @@ for (const flame of flames)
       for (const p of [brazierPicture(theme, state, flame), postPicture(theme, state, flame)])
         if (!local(p)) throw new Error(`missing picture: ${p}`);
 const looks = (kind) =>
+  // (the fire shapes' are in the picture store, not here: lookPicture gives '' for them)
   [...new Set(LOOKS[kind].flatMap((x) => flames.map((f) => lookPicture(kind, x.id, f))))].filter(
     Boolean,
   );

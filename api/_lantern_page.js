@@ -158,6 +158,8 @@ const shopView = (given, goal, me, now) => ({
   altCost: ALT_COST,
   trader: {
     shape: shapeOffer(me, now),
+    // (the shape's own frame and book, 2026-12-28)
+    looks: lookOffers(me, now),
     title: {
       id: traderTitle(now),
       name: say(titleKey(traderTitle(now))),
@@ -219,7 +221,7 @@ import {
   shapeOffer,
 } from './_lantern_flames.js';
 import { chooseEmber, emberList, setEmberMatch } from './_lantern_embers.js';
-import { LOOK_KINDS, chooseLook, lookList } from './_lantern_looks.js';
+import { LOOK_KINDS, chooseLook, lookList, lookOffers } from './_lantern_looks.js';
 
 /** The shop's flame colours for the page: each with its price and its embers' colours. */
 function flamesView(me, steward = false) {
