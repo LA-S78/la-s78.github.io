@@ -145,8 +145,11 @@ function writtenKeys([name, ...args]) {
   if (cmd === 'DEL' || cmd === 'UNLINK') return args.map(String);
   return [String(args[0])];
 }
-/** Forgets everything remembered (tests). */
-export const forgetMemo = () => memo.clear();
+/** Forgets one key, so its next read asks the store; without one, everything (tests). */
+export const forgetMemo = (key = null) => {
+  if (key === null) memo.clear();
+  else for (const r of MEMO_READS) memo.delete(`${r} ${key}`);
+};
 
 /** Runs store commands in one request; returns their results in order (throws on any error). */
 export async function store(commands, { env = process.env, now = Date.now() } = {}) {
