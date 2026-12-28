@@ -25,86 +25,31 @@
   will-change: transform;
 }
 
-html:has(.portal-body) {
-  height: auto;
-  min-height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  /* No pull-to-refresh (and no rubber-band bounce), as on the rest of the site: portal
-     pages scroll the whole document, which is where the phone's refresh gesture lives. */
-  overscroll-behavior-y: none;
-  -webkit-overflow-scrolling: touch !important;
-  touch-action: pan-y;
-}
-
-body.portal-body {
-  height: auto;
-  min-height: 100vh !important;
-  min-height: 100lvh !important;
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-  position: relative;
+/* Portal pages scroll inside <main>, as the rest of the site does (_css/style/10-app-shell.css;
+   owner report, 2026-12-28: they scrolled the whole document, so the browser drew their scroll
+   bar over the header and the navigation, and some browsers added a button of their own). */
+body.portal-body,
+body.portal-body #mobile-container,
+body.portal-body main {
   background: transparent;
-  touch-action: pan-y;
-  -webkit-overflow-scrolling: touch !important;
-  overscroll-behavior-y: none;
 }
 
-body.portal-body #mobile-container {
-  position: relative;
-  height: auto;
-  min-height: 100vh !important;
-  min-height: 100lvh !important;
-  box-sizing: border-box;
-  overflow: visible;
-  background: transparent !important;
-  background-color: transparent !important;
-  touch-action: pan-y;
-  padding-bottom: 2rem;
+body.portal-body #main-content {
+  display: contents;
 }
 
-body.portal-body #main-content,
-body.portal-body main {
-  height: auto;
-  overflow: visible;
-  background: transparent !important;
-  background-color: transparent !important;
-  touch-action: pan-y;
-}
-
-/* With the bottom navigation (front matter footer: true): room so it never covers the end
-   of the page. The footer is 60px, plus the phone's safe area on newer phones. */
-body.portal-body.has-footer #mobile-container {
-  /* Just the footer's height, as the main site leaves (the disclaimer's own margin then gives
-     the same 8px above the navigation; was 2rem more, owner 2026-11-23) */
-  padding-bottom: calc(60px + env(safe-area-inset-bottom));
-}
-
-/* The room for the bottom navigation is the container's (above), so the page's own `main`
-   keeps none: the main site's rule (60px under main, where main scrolls) doubled it here,
-   leaving a wide gap under the disclaimer (owner, 2026-11-23) */
-body.portal-body main {
-  padding-bottom: 0;
-}
-
-body.portal-body.has-no-header #mobile-container,
-body.portal-body.has-no-header #main-content {
-  padding-top: 0;
-  margin-top: 0;
+/* Without the bottom navigation, no room is kept for it (the Activity's Portal button has its
+   own: _css/style/20-header-footer-nav.css) */
+body.portal-body:not(.has-footer, :has(> .act-back)) main {
+  padding-bottom: calc(2rem + env(safe-area-inset-bottom));
 }
 
 body.portal-body.has-no-header main {
   padding-top: 1.2rem;
-  margin-top: 0;
 }
 
 body.portal-body.has-no-header .lantern-glow-bleed {
   display: none !important;
-}
-
-body.portal-body.has-header #main-content {
-  position: relative;
 }
 
 body.portal-body .content-pane {

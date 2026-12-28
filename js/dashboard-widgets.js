@@ -876,7 +876,8 @@
     const card = el.closest('.dash-widget') || el;
     const top = card.getBoundingClientRect().top;
     const header = 80;
-    if (top < header) window.scrollTo({ top: window.scrollY + top - header, behavior: 'smooth' });
+    if (top < header)
+      document.querySelector('main').scrollBy({ top: top - header, behavior: 'smooth' });
   }
   /** The "Show all" button as the list is now: open (the chart's box has dw-show-all) or not. */
   function syncShowAll(el) {
