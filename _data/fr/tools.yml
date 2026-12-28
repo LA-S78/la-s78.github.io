@@ -2765,10 +2765,13 @@ lantern:
   titles_locked: Vous n'avez pas encore gagné {name}.
   titles_from_trader: Du Marchand Itinérant
   trader_title: Le Marchand Itinérant
+  trader_note3: 'Nouveaux articles chaque lundi (UTC) : une forme de flamme avec un cadre et un livre d''album assortis, ainsi qu''un titre, vendus uniquement cette semaine, et un objectif auquel toute l''alliance donne des pièces.'
   trader_ends: Part {when}
   trader_title_note: 'Titre de la semaine : vendu uniquement cette semaine, et il revient rarement.'
   trader_owned: Le vôtre
   trader_shape: Forme de flamme de la semaine
+  trader_frame_note: Un cadre pour votre photo de profil, aux couleurs de votre flamme.
+  trader_cover_note: Un livre pour votre album, aux couleurs de votre flamme.
   shape_storm_about: La foudre sous un nuage sombre. Elle brûle dans votre propre couleur, ou dans son propre indigo. À vous pour toujours une fois achetée.
   shape_phoenix_about: Un oiseau de feu vivant. Il brûle dans votre propre couleur. À vous pour toujours une fois acheté.
   shape_frostfire_about: Du feu piégé dans une carapace de glace. Il brûle dans votre propre couleur. À vous pour toujours une fois acheté.
@@ -2867,6 +2870,9 @@ lantern:
   looks_note: Un cadre autour de votre image sur votre profil, et une couverture pour votre album. Les autres les voient aussi. Ceux achetés sont à vous pour de bon.
   look_frame_fire: Anneau de feu
   look_cover_fire: Tome brûlant
+  look_frame_phoenix: Anneau Phénix
+  look_cover_phoenix: Tome Phénix
+  look_frame_frostfire: Anneau Frostfire
   look_frame_none: Cadre simple
   look_cover_none: Livre simple
   look_use: L'afficher

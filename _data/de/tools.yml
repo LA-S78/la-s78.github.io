@@ -2765,10 +2765,12 @@ lantern:
   titles_locked: Du hast {name} noch nicht verdient.
   titles_from_trader: Vom wandernden Händler
   trader_title: Der wandernde Händler
+  trader_note3: 'Jeden Montag (UTC) neue Waren: eine Flammenform mit passendem Rahmen und Album-Einband sowie ein Titel, die nur in dieser Woche verkauft werden, dazu ein Ziel, für das die gesamte Allianz Münzen spendet.'
   trader_ends: Geht {when}
   trader_title_note: 'Titel der Woche: wird nur diese Woche verkauft und kehrt selten zurück.'
   trader_owned: Dein
   trader_shape: Flammenform der Woche
+  trader_frame_note: Ein Rahmen für dein Profilbild, in den Farben deiner Flamme.
   shape_storm_about: Blitze unter einer dunklen Wolke. Es brennt in deiner eigenen Farbe oder in seinem eigenen Indigo. Nach dem Kauf dauerhaft dein.
   shape_phoenix_about: Ein Vogel aus lebendigem Feuer. Er brennt in deiner eigenen Farbe. Nach dem Kauf dauerhaft dein.
   shape_frostfire_about: Feuer, eingeschlossen in einer Eishülle. Es brennt in deiner eigenen Farbe. Nach dem Kauf dauerhaft dein.

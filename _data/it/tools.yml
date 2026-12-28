@@ -2765,10 +2765,13 @@ lantern:
   titles_locked: Non hai ancora guadagnato {name}.
   titles_from_trader: Dal Mercante Vagabondo
   trader_title: Il Mercante Vagabondo
+  trader_note3: 'Nuovi articoli ogni lunedì (UTC): una forma di fiamma con cornice e libro dell''album abbinati, e un titolo, venduti solo quella settimana, oltre a un obiettivo a cui l''intera alleanza dona monete.'
   trader_ends: Parte {when}
   trader_title_note: 'Titolo della settimana: venduto solo questa settimana, torna raramente.'
   trader_owned: Tuo
   trader_shape: Forma della fiamma della settimana
+  trader_frame_note: Una cornice per la tua immagine del profilo, nei colori della tua fiamma.
+  trader_cover_note: Un libro per il tuo album, nei colori della tua fiamma.
   shape_storm_about: Fulmine sotto una nuvola scura. Brucia con il tuo colore o nel suo indaco. È tuo per sempre una volta acquistato.
   shape_phoenix_about: Un uccello di fuoco vivente. Brucia con il tuo colore. È tuo per sempre una volta acquistato.
   shape_frostfire_about: Fuoco intrappolato in un guscio di ghiaccio. Brucia con il tuo colore. È tuo per sempre una volta acquistato.
@@ -2867,6 +2870,7 @@ lantern:
   looks_note: Una cornice attorno alla tua immagine sul profilo e una copertina per il tuo album. Anche gli altri le vedono. Quelle acquistate sono tue per sempre.
   look_frame_fire: Anello di fuoco
   look_cover_fire: Tomo ardente
+  look_frame_phoenix: Anello della Fenice
   look_frame_none: Cornice semplice
   look_cover_none: Libro semplice
   look_use: Mostralo
