@@ -5511,3 +5511,422 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* The oil and Stoke in the fire's look (owner, 2026-12-29). Layers in both (portal/lantern.html,
+   .ln-fx), the livelier the rarer: a colour only glows, softly, as firelight does; Black is
+   coal with thin cracks of the colour lit in patches; Starfire has its drifting night sky
+   and stars, and with Black near-black with thin streams of that sky. A flame burns at the
+   end of the oil (js/lantern.js drawTip). The pictures are made by _scripts/lantern_bar.py. */
+.ln-app {
+  --ln-fire: var(--ln-glow, 245, 158, 11);
+  --ln-fire-deep: var(--ln-glow-deep, 154, 52, 18);
+  /* the button: its ground, its words, its edge; the bar's oil */
+  /* (the fire's deep shade, darker: its light is far too bright on so large a button) */
+  --ln-ground: rgb(var(--ln-fire-deep));
+  --ln-btn: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ln-ground) 74%, #000),
+    color-mix(in srgb, var(--ln-ground) 56%, #000)
+  );
+  --ln-btn-ink: #fff;
+  --ln-btn-shade: 0 1px 3px rgba(0, 0, 0, 0.6);
+  --ln-btn-edge: linear-gradient(rgba(var(--ln-fire), 0.85) 0 0);
+  --ln-oil-fill: linear-gradient(
+    90deg,
+    rgb(var(--ln-fire-deep)),
+    color-mix(in srgb, rgb(var(--ln-fire)) 60%, rgb(var(--ln-fire-deep)))
+  );
+  --ln-frame-edge: linear-gradient(
+    color-mix(in srgb, rgb(var(--ln-fire)) 55%, var(--border-color)) 0 0
+  );
+}
+/* Gold's deep shade is a brown red, white's and ice's are pale */
+.ln-app:is([data-ln-flame=''], [data-ln-flame='gold']) {
+  --ln-ground: #b8690f;
+}
+.ln-app[data-ln-flame='white'] {
+  --ln-ground: #7d8898;
+}
+.ln-app[data-ln-flame='ice'] {
+  --ln-ground: #2b8b9d;
+}
+.ln-app[data-ln-flame^='rainbow'] {
+  --ln-hues: #fbbf24, #fb7185, #e879f9, #a78bfa, #60a5fa, #2dd4bf;
+  --ln-btn: linear-gradient(rgba(8, 6, 16, 0.5), rgba(8, 6, 16, 0.62)), linear-gradient(90deg, var(--ln-hues));
+  --ln-btn-edge: linear-gradient(90deg, var(--ln-hues));
+  --ln-oil-fill: linear-gradient(rgba(8, 6, 16, 0.24) 0 0), linear-gradient(270deg, var(--ln-hues));
+  --ln-frame-edge: linear-gradient(120deg, var(--ln-hues));
+}
+/* (Starfire's rainbow runs yellow, green, teal, blue, as its flame does) */
+.ln-app[data-ln-flame^='rainbow-starfire'] {
+  --ln-fire: 94, 214, 150;
+  --ln-hues: #facc15, #a3e635, #4ade80, #2dd4bf, #38bdf8, #818cf8;
+  --ln-btn-edge: linear-gradient(90deg, var(--ln-hues));
+}
+.ln-app[data-ln-flame*='starfire'] {
+  --ln-btn-ink: #fff;
+  --ln-btn-shade: 0 1px 4px #000, 0 0 8px #000;
+  --ln-sky: url('/images/lantern/bar/sky-starfire.webp');
+}
+.ln-app[data-ln-flame$='-black'] {
+  --ln-btn: linear-gradient(180deg, #09090d, #0c0b11);
+  --ln-btn-ink: #fff;
+  --ln-btn-shade: 0 1px 4px #000, 0 0 8px #000;
+  --ln-btn-edge: linear-gradient(rgb(var(--ln-fire)) 0 0);
+  --ln-oil-fill: linear-gradient(180deg, #09090d, #0c0b11);
+  --ln-crack: rgb(var(--ln-fire));
+  --ln-rim: var(--ln-fire);
+}
+.ln-app[data-ln-flame='rainbow-black'] {
+  --ln-crack: linear-gradient(90deg, var(--ln-hues));
+  --ln-rim: 226, 72, 120;
+}
+.ln-app[data-ln-flame='copper-black'] {
+  --ln-rim: 206, 44, 22;
+}
+.ln-app[data-ln-flame^='rainbow'][data-ln-flame$='-black'] {
+  --ln-btn-edge: linear-gradient(90deg, var(--ln-hues));
+}
+.ln-app[data-ln-flame='rainbow-starfire-black'] {
+  --ln-rim: 190, 220, 90;
+}
+.ln-app[data-ln-flame^='gold-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-gold.webp');
+}
+.ln-app[data-ln-flame^='red-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-red.webp');
+}
+.ln-app[data-ln-flame^='blue-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-blue.webp');
+}
+.ln-app[data-ln-flame^='green-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-green.webp');
+}
+.ln-app[data-ln-flame^='violet-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-violet.webp');
+}
+.ln-app[data-ln-flame^='pink-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-pink.webp');
+}
+.ln-app[data-ln-flame^='teal-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-teal.webp');
+}
+.ln-app[data-ln-flame^='copper-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-copper.webp');
+}
+.ln-app[data-ln-flame^='ice-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-ice.webp');
+}
+.ln-app[data-ln-flame^='white-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-white.webp');
+}
+.ln-app[data-ln-flame^='rainbow-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-rainbow.webp');
+}
+
+/* The layers */
+.ln-fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ln-fx i {
+  position: absolute;
+  inset: 0;
+}
+.ln-fx-sky,
+.ln-fx-star,
+.ln-fx-rim,
+.ln-fx-wait {
+  display: none;
+}
+.ln-app[data-ln-flame*='starfire']:not([data-ln-flame$='-black']) .ln-fx-sky {
+  display: block;
+  inset: 0 -22%;
+  background: var(--ln-sky) center / 100% 100% no-repeat;
+  animation: ln-fx-drift 26s ease-in-out infinite alternate;
+}
+/* The glow: firelight on it, two breaths of it out of step */
+.ln-fx-glow {
+  background: radial-gradient(
+    ellipse 90% 170% at 40% 125%,
+    rgba(var(--ln-fire), 0.5),
+    34%,
+    transparent
+  );
+  animation: ln-fx-flicker 6.1s ease-in-out infinite;
+}
+.ln-fx-glow.is-2 {
+  background: radial-gradient(
+    ellipse 80% 150% at 76% -20%,
+    rgba(var(--ln-fire), 0.3),
+    34%,
+    transparent
+  );
+  animation-duration: 8.3s;
+  animation-delay: -3.7s;
+}
+.ln-app .ln-fill .ln-fx-glow {
+  background: linear-gradient(90deg, transparent 40%, rgba(255, 255, 255, 0.22));
+}
+.ln-app .ln-fill .ln-fx-glow.is-2 {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12) 45%, transparent 90%);
+}
+/* Black's: coal, with thin cracks of the colour lit in patches, two sets that glow in turn */
+.ln-app[data-ln-flame$='-black'] .ln-fx-glow {
+  background: var(--ln-crack);
+  -webkit-mask: url('/images/lantern/bar/coal-0.webp') center / auto 100%;
+  mask: url('/images/lantern/bar/coal-0.webp') center / auto 100%;
+  animation-duration: 7.3s;
+  animation-delay: 0s;
+}
+.ln-app[data-ln-flame$='-black'] .ln-fx-glow.is-2 {
+  background: var(--ln-crack);
+  -webkit-mask-image: url('/images/lantern/bar/coal-1.webp');
+  mask-image: url('/images/lantern/bar/coal-1.webp');
+  animation-delay: -3.6s;
+}
+.ln-app[data-ln-flame$='-black'] .ln-fill .ln-fx-glow {
+  -webkit-mask-size: auto 260%;
+  mask-size: auto 260%;
+}
+.ln-app[data-ln-flame*='starfire'] .ln-fill:not(.is-low) .ln-fx-glow,
+.ln-app[data-ln-flame*='starfire'] .ln-stoke .ln-fx-glow {
+  display: none;
+}
+@keyframes ln-fx-flicker {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  24% {
+    opacity: 0.78;
+  }
+  40% {
+    opacity: 0.62;
+  }
+  66% {
+    opacity: 1;
+  }
+}
+.ln-app[data-ln-flame*='starfire'] .ln-fx-star {
+  display: block;
+  background: url('/images/lantern/bar/stars-0.webp') center / auto 100% repeat-x;
+  animation: ln-fx-twinkle 3.4s ease-in-out infinite;
+}
+.ln-app[data-ln-flame*='starfire'] .ln-fx-star.is-2 {
+  background-image: url('/images/lantern/bar/stars-1.webp');
+  animation-delay: -1.7s;
+}
+/* A grain too fine to see, over the glows: a screen shows so slow a fade in dark colours as
+   bands without it */
+.ln-fx::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url('/images/lantern/bar/grain.webp') 0 0 / 64px 64px;
+}
+/* (darker behind the button's words) */
+.ln-app[data-ln-flame*='starfire'] .ln-stoke > .ln-fx::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 42% 95% at 50% 50%, rgba(5, 5, 14, 0.6), transparent);
+}
+.ln-app .ln-fill .ln-fx-star {
+  background-position: 20% 40%;
+  background-size: auto 420%;
+}
+.ln-fx-str {
+  display: none;
+  overflow: hidden;
+  opacity: 0.95;
+}
+.ln-app[data-ln-flame*='starfire'][data-ln-flame$='-black'] .ln-fx-str {
+  display: block;
+}
+.ln-fx-str.is-2 {
+  opacity: 0.71;
+}
+.ln-fx-str b {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 300%;
+  background: var(--ln-sky) 0 0 / 33.3333% 100%;
+  -webkit-mask: url('/images/lantern/bar/streams-0.webp') 0 0 / 33.3333% 100%;
+  mask: url('/images/lantern/bar/streams-0.webp') 0 0 / 33.3333% 100%;
+  animation: ln-fx-run 34s linear infinite;
+}
+.ln-fx-str.is-2 b {
+  -webkit-mask-image: url('/images/lantern/bar/streams-1.webp');
+  mask-image: url('/images/lantern/bar/streams-1.webp');
+  animation-duration: 52s;
+  animation-direction: reverse;
+}
+@keyframes ln-fx-drift {
+  from {
+    transform: translateX(-14%);
+  }
+  to {
+    transform: translateX(14%);
+  }
+}
+@keyframes ln-fx-run {
+  to {
+    transform: translateX(-33.3333%);
+  }
+}
+@keyframes ln-fx-twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+.ln-app.is-fx-off .ln-fx :is(i, b) {
+  animation-play-state: paused;
+}
+
+/* Stoke. (!important: a player's own button style for the site, and the themes', are too) */
+#ln-app .ln-stoke {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: none;
+  min-height: 52px;
+  font-size: 1rem;
+  color: var(--ln-btn-ink) !important;
+  text-shadow: var(--ln-btn-shade);
+  background: var(--ln-btn-edge) border-box !important;
+  border: 2px solid transparent !important;
+  box-shadow: 0 0 22px rgba(var(--ln-fire), 0.45);
+  opacity: 1;
+}
+#ln-app .ln-stoke::before,
+#ln-app .ln-stoke::after {
+  display: none;
+}
+#ln-app .ln-stoke > * {
+  position: relative;
+}
+#ln-app .ln-stoke .ui-ic {
+  color: inherit;
+  filter: none;
+}
+#ln-app .ln-stoke > .ln-fx {
+  position: absolute;
+  border-radius: 5px;
+  background: var(--ln-btn);
+}
+/* The wait: the button fills as it passes */
+#ln-app .ln-stoke:disabled {
+  --ln-btn-ink: #fff;
+  --ln-btn-shade: 0 1px 4px #000, 0 0 8px #000;
+  box-shadow: none;
+}
+.ln-stoke:disabled .ln-fx-wait {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 16, 24, 0.5) var(--ln-over, 0%),
+    rgba(9, 16, 24, 0.86) var(--ln-over, 0%)
+  );
+}
+/* (over near-black the part gone by is lit instead) */
+.ln-app[data-ln-flame$='-black'] .ln-stoke:disabled .ln-fx-wait {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--ln-fire), 0.3) var(--ln-over, 0%),
+    rgba(5, 5, 9, 0.72) var(--ln-over, 0%)
+  );
+}
+
+/* The oil */
+.ln-app .ln-track {
+  position: relative;
+  height: 14px;
+  overflow: visible;
+}
+.ln-app .ln-fill {
+  position: relative;
+  border-radius: 999px;
+}
+.ln-app .ln-fill:not(.is-low) {
+  background: var(--ln-oil-fill);
+  box-shadow: 0 0 12px rgba(var(--ln-fire), 0.5);
+}
+.ln-app[data-ln-flame] .ln-fill.is-low :is(.ln-fx-sky, .ln-fx-str, .ln-fx-star, .ln-fx-rim) {
+  display: none;
+}
+.ln-app[data-ln-flame] .ln-fill.is-low .ln-fx-glow {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
+  -webkit-mask: none;
+  mask: none;
+}
+/* (Black's flame is edged with colour: so is the oil as it reaches it) */
+.ln-app[data-ln-flame$='-black'] .ln-fill:not(.is-low) .ln-fx-rim {
+  display: block;
+  left: auto;
+  width: min(100%, 90px);
+  background: linear-gradient(
+    180deg,
+    rgb(var(--ln-rim)) 4%,
+    transparent 42%,
+    transparent 58%,
+    rgb(var(--ln-rim)) 96%
+  );
+  -webkit-mask: linear-gradient(90deg, transparent, #000);
+  mask: linear-gradient(90deg, transparent, #000);
+}
+.ln-tip {
+  position: absolute;
+  top: 50%;
+  /* its foot over the oil's end; kept by the bar when that's nearly full */
+  left: clamp(-3px, calc(var(--at, 0%) - 13px), calc(100% - 38px));
+  z-index: 1;
+  width: auto;
+  height: 32px;
+  max-width: none;
+  transform: translateY(-50%);
+  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.ln-tip[hidden] {
+  display: none;
+}
+/* (square where the flame joins it) */
+.ln-app .ln-fill:has(+ .ln-tip:not([hidden])) {
+  border-radius: 999px 0 0 999px;
+  max-width: calc(100% - 25px);
+}
+
+/* The state's badge and the page's frame, while it burns */
+.ln-app:not([data-state='cold']) .ln-badge {
+  color: color-mix(in srgb, rgb(var(--ln-fire)) 60%, #fff);
+  border-color: rgba(var(--ln-fire), 0.6);
+  background: rgba(var(--ln-fire), 0.12);
+}
+.ln-app:not([data-state='cold']) .ln-frame {
+  background:
+    radial-gradient(circle 420px at 50% 34%, rgba(var(--ln-fire), 0.2), transparent 74%) padding-box,
+    linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--card-bg-solid, var(--surface-card)) 94%, #000) 0%,
+        color-mix(in srgb, var(--card-bg-solid, var(--surface-card)) 96%, #000) 100%
+      )
+      padding-box,
+    var(--ln-frame-edge) border-box;
+  border-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-app .ln-fx :is(i, b) {
+    animation: none;
+  }
+  .ln-app .ln-fx-glow {
+    opacity: 0.55;
+  }
+  .ln-tip {
+    display: none;
+  }
+}
