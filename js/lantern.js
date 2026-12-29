@@ -1028,6 +1028,9 @@ const num = (n) => new Intl.NumberFormat(lang()).format(n);
 const boosterName = (id) => t(`booster_${id}`);
 const upgradeName = (id) => t(`hearth_${id}`);
 const coinsBtn = (text) => `${ic('coins')}<span>${esc(text)}</span>`;
+/** On a button that buys something for good: its price, so its first press asks (asksFirst). */
+const forSale = (cost) =>
+  ` data-cost="${esc(num(cost))}" data-label="${esc(t('buy', { cost: num(cost) }))}"`;
 
 /**
  * Who's been at the fire lately (owner, 2026-12-23): one of the townsfolk on a scene's floor
@@ -1786,7 +1789,7 @@ function drawTraderShape(x, coins) {
   }
   $('ln-trader-shape-act').innerHTML = x.owned
     ? `<span class="ln-title-worn">${esc(t('trader_owned'))}</span>`
-    : `<button type="button" class="btn ln-flame-btn ln-shape-btn" data-shape="${esc(x.id)}"${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: num(x.cost) }))}</button>`;
+    : `<button type="button" class="btn ln-flame-btn ln-shape-btn" data-shape="${esc(x.id)}"${forSale(x.cost)}${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: num(x.cost) }))}</button>`;
 }
 
 /** The shape's own frame and album book, in the player's colours, sold beside it. */
@@ -1798,7 +1801,7 @@ function drawTraderLooks(looks, coins) {
       if (!src) return '';
       const act = x.owned
         ? `<span class="ln-title-worn">${esc(t('trader_owned'))}</span>`
-        : `<button type="button" class="btn ln-flame-btn ln-look-btn" data-kind="${x.kind}" data-look="${esc(x.id)}"${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: x.cost }))}</button>`;
+        : `<button type="button" class="btn ln-flame-btn ln-look-btn" data-kind="${x.kind}" data-look="${esc(x.id)}"${forSale(x.cost)}${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: x.cost }))}</button>`;
       return `<div class="ln-trader-look"><img src="${src}" alt="" width="120" height="78" loading="lazy" decoding="async" referrerpolicy="no-referrer"><strong>${esc(t(`look_${x.kind}_${x.id}`))}</strong><span class="ln-title-how">${esc(t(`trader_${x.kind}_note`))}</span>${act}</div>`;
     })
     .join('');
@@ -1824,7 +1827,7 @@ function drawTrader() {
     `<div><strong>${esc(title.name)}</strong><span class="ln-booster-line">${esc(t('trader_title_note'))}</span></div>${
       title.owned
         ? `<span class="ln-title-worn">${esc(t('trader_owned'))}</span>`
-        : `<button type="button" class="btn ln-wear" data-title="${esc(title.id)}"${coins >= title.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: title.cost }))}</button>`
+        : `<button type="button" class="btn ln-wear" data-title="${esc(title.id)}"${forSale(title.cost)}${coins >= title.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: title.cost }))}</button>`
     }`;
   const gifts = g.done
     ? ''
@@ -1993,7 +1996,7 @@ function drawFlames() {
     acts.push(
       f.owned
         ? `<button type="button" class="btn ln-flame-btn" data-flame="${esc(id)}"${state.busy ? ' disabled' : ''}>${esc(t('flame_use'))}</button>`
-        : `<button type="button" class="btn ln-flame-btn" data-flame="${esc(id)}"${coins >= f.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: f.cost }))}</button>`,
+        : `<button type="button" class="btn ln-flame-btn" data-flame="${esc(id)}"${forSale(f.cost)}${coins >= f.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: f.cost }))}</button>`,
     );
   // Black's own button, when the line differs from what's worn: on (bought first), or off
   if (dark && picked.dark !== dark.on) {
@@ -2004,7 +2007,7 @@ function drawFlames() {
         : `${dot('black')}${coinsBtn(t('buy', { cost: dark.cost }))}`;
     const ok = (dark.owned || coins >= dark.cost) && !state.busy;
     acts.push(
-      `<button type="button" class="btn ln-flame-btn" data-flame="black" aria-pressed="${dark.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`,
+      `<button type="button" class="btn ln-flame-btn" data-flame="black"${dark.owned ? '' : forSale(dark.cost)} aria-pressed="${dark.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`,
     );
   }
   // Starfire's own button, the same way
@@ -2016,7 +2019,7 @@ function drawFlames() {
         : `${dot('starfire')}${coinsBtn(t('buy', { cost: star.cost }))}`;
     const ok = (star.owned || coins >= star.cost) && !state.busy;
     acts.push(
-      `<button type="button" class="btn ln-flame-btn" data-flame="starfire" aria-pressed="${star.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`,
+      `<button type="button" class="btn ln-flame-btn" data-flame="starfire"${star.owned ? '' : forSale(star.cost)} aria-pressed="${star.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`,
     );
   }
   // (one still locked isn't "your flame": its line says what unlocks it, and has no button)
@@ -2185,7 +2188,7 @@ function drawLooks() {
   const x = all.find((y) => y.key === picked.look);
   if (!x) return void ($('ln-look-pick').innerHTML = '');
   const btn = (label, ok) =>
-    `<button type="button" class="btn ln-flame-btn ln-look-btn" data-kind="${x.kind}" data-look="${esc(x.id)}"${ok && !state.busy ? '' : ' disabled'}>${label}</button>`;
+    `<button type="button" class="btn ln-flame-btn ln-look-btn" data-kind="${x.kind}" data-look="${esc(x.id)}"${x.owned ? '' : forSale(x.cost)}${ok && !state.busy ? '' : ' disabled'}>${label}</button>`;
   const action = x.worn
     ? `<span class="ln-title-worn">${esc(t('look_in_use'))}</span>`
     : x.owned
@@ -2224,7 +2227,7 @@ function drawEmberStyles() {
     .join('');
   const x = em.list.find((y) => y.id === picked.ember);
   const btn = (label, ok) =>
-    `<button type="button" class="btn ln-flame-btn ln-ember-btn" data-ember="${esc(x.id)}"${ok && !state.busy ? '' : ' disabled'}>${label}</button>`;
+    `<button type="button" class="btn ln-flame-btn ln-ember-btn" data-ember="${esc(x.id)}"${x.owned ? '' : forSale(x.cost)}${ok && !state.busy ? '' : ' disabled'}>${label}</button>`;
   $('ln-ember-pick').innerHTML = x
     ? pickLine(
         mark(x.id, ' ln-pick-art'),
@@ -2245,6 +2248,7 @@ function drawEmberStyles() {
 
 /** An ember style: used from now on, bought first if it's new to the player. */
 async function useEmber(btn) {
+  if (asksFirst(btn)) return;
   const id = btn.dataset.ember || '';
   const name = t(`ember_${id || 'sparks'}`);
   const out = await shopAction({ action: 'lantern-ember', ember: id });
@@ -2266,6 +2270,7 @@ async function toggleEmberMatch() {
 
 /** A frame or cover: shown from now on, bought first if it's new to the player. */
 async function useLook(btn) {
+  if (asksFirst(btn)) return;
   const { kind, look } = btn.dataset;
   const name = t(`look_${kind}_${look || 'none'}`);
   const out = await shopAction({ action: 'lantern-look', kind, look });
@@ -2325,6 +2330,7 @@ async function useVillager(btn) {
 
 /** A fire shape ('' : the brazier's own fire): stoked in from now on, or bought from the trader. */
 async function useShape(btn) {
+  if (asksFirst(btn)) return;
   const id = btn.dataset.shape;
   const name = t(`shape_${id || 'plain'}`);
   const out = await shopAction({ action: 'lantern-shape', shape: id });
@@ -2344,6 +2350,7 @@ async function useShape(btn) {
 
 /** A flame colour: stoked in from now on, bought first if it's new to the player. */
 async function useFlame(btn) {
+  if (asksFirst(btn)) return;
   const id = btn.dataset.flame;
   const own = FIRE_SHAPES[picked.shape]?.own;
   const name = t(own && id === own ? `shape_${own}` : `flame_${id || 'gold'}`);
@@ -2429,7 +2436,7 @@ function drawTitles() {
       return `<button type="button" class="btn ln-wear" data-title="${esc(x.id)}"${off}>${esc(t('titles_wear'))}</button>`;
     }
     if (x.kind === 'bought') {
-      return `<button type="button" class="btn ln-wear" data-title="${esc(x.id)}"${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: x.cost }))}</button>`;
+      return `<button type="button" class="btn ln-wear" data-title="${esc(x.id)}"${forSale(x.cost)}${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: x.cost }))}</button>`;
     }
     return '';
   };
@@ -2456,6 +2463,7 @@ function drawTitles() {
 
 /** Wearing a title, buying it first if it's for sale ('' = their level's). */
 async function wear(btn) {
+  if (asksFirst(btn)) return;
   const id = btn.dataset.title;
   const x = state.data.titles?.list.find((y) => y.id === id);
   const out = await shopAction({ action: 'lantern-title', title: id });
@@ -2772,6 +2780,8 @@ function mergeFx(out) {
  * orange, for 4 seconds), the second goes ahead. True when it's the second press.
  */
 let armedTimer = null;
+/** A button's words (Black's and Starfire's have a dot of their colour before them). */
+const wordsOf = (btn) => btn.querySelector('span:not(.ln-flame-dot)');
 function pressedTwice(btn, asking) {
   if (btn.classList.contains('is-sure')) {
     clearTimeout(armedTimer);
@@ -2782,11 +2792,18 @@ function pressedTwice(btn, asking) {
   }
   document.querySelectorAll('.is-sure').forEach((b) => disarm(b));
   btn.classList.add('is-sure');
-  btn.querySelector('span').textContent = asking;
+  wordsOf(btn).textContent = asking;
   clearTimeout(armedTimer);
   armedTimer = setTimeout(() => disarm(btn), 4000);
   return false;
 }
+/**
+ * Something bought for good (a shape, frame, book, colour, ember style or title: 100 coins and
+ * up) asks before it takes the coins (owner, 2026-12-29). True when this press only asked.
+ */
+const asksFirst = (btn) =>
+  Boolean(btn.dataset.cost) &&
+  !pressedTwice(btn, t('achieve_shiny_sure', { cost: btn.dataset.cost }));
 
 /** 🔥 A spare copy burned: the first press asks, the second burns it. */
 async function doBurn(btn) {
@@ -2964,7 +2981,7 @@ async function doShowAlt(btn) {
 
 function disarm(btn) {
   btn.classList.remove('is-sure');
-  const span = btn.querySelector('span');
+  const span = wordsOf(btn);
   if (span) span.textContent = btn.dataset.label;
 }
 
