@@ -1824,6 +1824,48 @@
 #ln-app .ln-tab-card > .ln-shop-head + .ln-shop-part {
   margin-top: 10px;
 }
+/* The Style tab: each part in a box of its own (owner, 2026-12-29; a part's title touched the
+   box above it), and what is in it without a frame inside the frame */
+#ln-panel-style .ln-shop-part {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.16);
+}
+#ln-panel-style .ln-pick {
+  border-color: transparent;
+  background: rgba(0, 0, 0, 0.2);
+}
+#ln-panel-style .ln-ember-match {
+  border: 1px solid var(--border-color);
+  background: none;
+}
+#ln-panel-style .ln-title-group ul {
+  gap: 0;
+  border: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+  border-radius: 10px;
+}
+#ln-panel-style .ln-tt-row {
+  border-color: transparent;
+  background: none;
+}
+#ln-panel-style .ln-tt-row + .ln-tt-row {
+  border-radius: 0;
+  border-top-color: color-mix(in srgb, var(--border-color) 35%, transparent);
+}
+#ln-panel-style .ln-tt-row.is-worn {
+  border-color: transparent;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ln-coin) 12%, transparent);
+}
+/* The Fire tab's numbers, a tile each */
+.ln-fire-card .ln-facts > div {
+  padding: 10px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.16);
+}
 .ln-fire-card .ln-facts {
   margin-top: 0;
   padding-top: 0;
