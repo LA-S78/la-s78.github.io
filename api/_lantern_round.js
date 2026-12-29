@@ -627,6 +627,7 @@ export async function catchSpark({
   page = false,
   now = Date.now(),
   at = now,
+  where = '??',
   rand = Math.random,
   env = process.env,
 }) {
@@ -665,7 +666,14 @@ export async function catchSpark({
     return { result: 'none' };
   }
   // The earliest press of those that arrive within RACE_MS catches it, wherever its player is
-  const race = await pressRace(`${round.id}:${index}`, { uid, name: cleanName, at, env });
+  const race = await pressRace(`${round.id}:${index}`, {
+    uid,
+    name: cleanName,
+    at,
+    kind: 'spark',
+    where,
+    env,
+  });
   if (!race.won) return { result: 'taken' };
   const [won] = await store([['HSETNX', k.state, `c:${index}`, uid]], { env });
   if (Number(won) !== 1) return { result: 'taken' };
