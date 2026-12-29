@@ -2683,11 +2683,16 @@ lantern:
   mallow_brown: Marrone
   mallow_better: Più è marrone, meglio è.
   mallow_mine: 'Ne hai preso uno. Giocatori che ne hanno uno finora: {have}.'
+  mallow_btn: Afferralo
+  mallow_burned: Il marshmallow ha preso fuoco!
+  mallow_none: Il marshmallow ha preso fuoco prima che qualcuno lo afferrasse.
+  feed_grab: "{name} ha afferrato un marshmallow"
   event_gift: "🎁 {name} ha trovato un adesivo: {sticker} ({rarity})."
   event_gift_mine: "🎁 Hai trovato un adesivo: {sticker} ({rarity})."
   test_caravan: Una carovana ora
   test_damp: Legna umida ora
   test_star: Stella cadente ora
+  test_mallow: Marshmallow ora
   test_torches: Lanterne di segnalazione ora
   test_chest: Scrigno sigillato ora
   test_wipe: Azzera il gioco di test

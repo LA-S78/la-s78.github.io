@@ -4368,32 +4368,5 @@
       "coming_soon": "dea484ab"
     }
   },
-  "pending": {
-    "it/api_lantern": [
-      "push_mallow"
-    ],
-    "it/bot_commands": [
-      "lantern_event_mallow"
-    ],
-    "it/bot_lantern": [
-      "mallow_on",
-      "mallow_better",
-      "mallow_btn",
-      "mallow_burned",
-      "mallow_none",
-      "mallow_burnt",
-      "mallow_already",
-      "n_grab_pale",
-      "n_grab_golden",
-      "n_grab_brown",
-      "n_grab_sticker"
-    ],
-    "it/lantern": [
-      "mallow_btn",
-      "mallow_burned",
-      "mallow_none",
-      "feed_grab",
-      "test_mallow"
-    ]
-  }
+  "pending": {}
 }

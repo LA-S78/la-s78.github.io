@@ -137,6 +137,7 @@ api_lantern:
   push_torches: Le lanterne di segnalazione sono spente! Aiuta ad accenderle tutte.
   push_chest: Uno scrigno sigillato! Aiuta ad aprire la serratura.
   push_star: Una stella cadente! Esprimi il tuo desiderio prima che svanisca.
+  push_mallow: Un marshmallow si sta tostando! Prendilo prima che bruci.
   push_low: "🔥 Il fuoco sta per spegnersi: circa {n} min di olio rimasti. Alimentalo!"
   push_drop: È caduto un adesivo! Reclamalo prima di qualcun altro.
   push_bad: Impossibile configurare questo dispositivo per gli avvisi.
@@ -481,6 +482,13 @@ bot_lantern:
   star_faded: "🌠 La stella cadente è svanita. Desideri espressi: {have}."
   star_missed: "🌠 La stella cadente è svanita prima che qualcuno esprimesse un desiderio."
   star_already: "🌠 Hai già espresso il tuo desiderio su questa stella."
+  mallow_on: "🍡 **Afferralo prima che bruci!**"
+  mallow_better: Più è marrone, meglio è.
+  mallow_btn: Afferralo
+  mallow_burned: "🔥 Il marshmallow ha preso fuoco!"
+  mallow_none: "🔥 Il marshmallow ha preso fuoco prima che qualcuno lo afferrasse."
+  mallow_burnt: "🔥 Troppo tardi: è bruciato!"
+  mallow_already: "🍡 Hai già afferrato il tuo."
   event_poor: "🪙 Questo richiede {cost} monete, e tu ne hai {coins}."
   shiny_word: ", Brillante"
   too_late: 'Troppo tardi: **{name}** l''ha reclamato {when}.'
@@ -869,6 +877,10 @@ bot_lantern:
   n_dry: "🪵 Aiuti ad asciugare la legna ({have}/{need}) · +{xp} XP · 🪙 +{coins}"
   n_dried: "🪵 Aiuti ad asciugare la legna: è asciutta! · +{xp} XP · 🪙 +{coins}"
   n_kindling: "🔥 Legna secca comprata (🪙 {cost}): la legna è asciutta! · +{xp} XP · 🪙 {total} rimanenti"
+  n_grab_pale: "🍡 Ancora pallido, ma è tuo: 🪙 +{coins} · +{xp} XP"
+  n_grab_golden: "🍡 Dorato! 🪙 +{coins} · +{xp} XP"
+  n_grab_brown: "🍡 Perfettamente tostato! 🪙 +{coins} · +{xp} XP"
+  n_grab_sticker: "🍡 Perfettamente tostato, con un adesivo! 🪙 +{coins} · +{xp} XP"
   n_wish_coins: "🌠 Il tuo desiderio si è avverato: 🪙 +{coins} · +{xp} XP"
   n_wish_xp: "🌠 Il tuo desiderio si è avverato: +{xp} XP"
   n_wish_sticker: "🌠 Il tuo desiderio si è avverato: un adesivo! · +{xp} XP"
@@ -1111,6 +1123,7 @@ bot_commands:
   lantern_event_caravan: "🐪 Fai arrivare una carovana di rifornimenti ora (Steward)"
   lantern_event_damp: "🌧️ Rendi la legna umida ora (Steward)"
   lantern_event_star: "🌠 Manda una stella cadente ora (Steward)"
+  lantern_event_mallow: "🍡 Tosta un marshmallow ora (Steward)"
   lantern_event_torches: "🏮 Lanterne di segnalazione ora: una prova, senza ricompense (Steward)"
   lantern_event_chest: "🔐 Scrigno sigillato ora: una prova, senza ricompense (Steward)"
   lantern_event_end: "⏹️ Termina l'evento in corso ora (Steward)"
