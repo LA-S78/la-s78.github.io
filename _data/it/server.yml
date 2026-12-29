@@ -127,6 +127,7 @@ api_lantern:
   test_denied: Il pannello di test è riservato solo agli Steward sul sito di test.
   steward_tools_off: Gli strumenti dello Steward sono disattivati durante il test del gioco (LANTERN_STEWARD_TOOLS in Vercel).
   theme_denied: Solo gli Steward possono cambiare il tema.
+  pool_denied: Solo gli Steward possono attivare o disattivare gli eventi.
   push_title: Mantieni accesa la lanterna
   push_round: "✨ Le scintille si levano dal faro! Prendile ora."
   push_gale: Sta soffiando una burrasca! Aiuta a proteggere la fiamma.

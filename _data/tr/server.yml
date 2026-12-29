@@ -127,6 +127,7 @@ api_lantern:
   test_denied: Test paneli yalnızca test sitesindeki Görevliler içindir.
   steward_tools_off: Oyun test edilirken oyunun Görevli araçları kapatılmıştır (Vercel'de LANTERN_STEWARD_TOOLS).
   theme_denied: Temayı yalnızca Görevliler değiştirebilir.
+  pool_denied: Etkinlikleri yalnızca Görevliler açıp kapatabilir.
   push_title: Feneri Yanık Tut
   push_round: "✨ Fenerden kıvılcımlar yükseliyor! Hemen yakalayın."
   push_gale: Fırtına esiyor! Alevi korumaya yardım edin.
