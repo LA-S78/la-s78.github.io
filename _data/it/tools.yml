@@ -2553,6 +2553,7 @@ lantern:
   pool_seasonal_off: Ogni evento attivo può apparire in qualsiasi scena.
   pool_split: Suddiviso tra le categorie
   pool_split_on: Ogni categoria riceve una quota uguale di probabilità, indipendentemente da quanti pochi eventi contenga.
+  pool_split_off: Ogni evento ha la stessa probabilità, qualunque sia la sua categoria.
   pool_everyday: Quotidiano
   pool_everyday_note: In qualsiasi scena
   pool_gale: Burrasca
@@ -2561,6 +2562,18 @@ lantern:
   pool_damp: Legna umida
   pool_star: Stella cadente
   pool_mallow: Marshmallow
+  pool_dragon: Drago addormentato
+  pool_cat: Gatto nascosto
+  rider_label: Chi è Kek?
+  rider_note: Kek può cavalcare il drago. Scegli il giocatore una volta sola; se cambia nome non importa.
+  rider_none: Nessuno
+  rider_saved: Salvato.
+  pool_winter: Inverno
+  pool_winter_note: Nelle scene di Natale e Capodanno
+  pool_imps: Battaglia a palle di neve
+  pool_newyear: Capodanno
+  pool_newyear_note: Nella scena di Capodanno
+  pool_works: Fuochi d'artificio
   live_title: Avvia eventi o azzera
   live_note: Questi agiscono sul gioco reale. I round e gli eventi iniziano subito, per tutti. Un azzeramento non può essere annullato.
   live_wipe: Azzera tutto
@@ -2722,12 +2735,78 @@ lantern:
   mallow_burned: Il marshmallow ha preso fuoco!
   mallow_none: Il marshmallow ha preso fuoco prima che qualcuno lo afferrasse.
   feed_grab: "{name} ha afferrato un marshmallow"
+  works_title: Scegli un colore per il cielo!
+  works_text: Tutti i razzi partono {when}. Il colore preferito vale {coins} monete in più.
+  works_mine: Il tuo razzo è pronto. Partono tutti {when}.
+  works_fly: Eccoli che partono!
+  works_gold: Oro
+  works_red: Rosso
+  works_blue: Blu
+  works_green: Verde
+  works_purple: Viola
+  works_picked: "{colour}: scelto da {n}"
+  works_over: 'Il preferito del cielo: {colours}! +{coins} monete ciascuno per {names}.'
+  works_none: 'Nessun razzo è partito: nessuno ha scelto un colore.'
+  feed_rocket: "{name} ha scelto un colore per il cielo"
+  dragon_title: Shhh… un drago sta dormendo
+  dragon_title_1: Ha un occhio aperto…
+  dragon_title_2: È quasi sveglio. Chi osa?
+  dragon_title_3: È sveglio!
+  dragon_text: Ogni manciata è più grande, ma chi lo sveglia non prende nulla.
+  dragon_btn: Prendi {n}
+  dragon_took: Hai preso {n}
+  dragon_ride: Cavalca il drago
+  dragon_rode: "{name} è volato via sul drago!"
+  dragon_rode_text: 'L''oro è vostro: una manciata sicura a testa.'
+  dragon_ok: Non si è svegliato!
+  dragon_woke: "{name} ha svegliato il drago!"
+  dragon_caught: Hai svegliato il drago! Niente oro per te.
+  dragon_slept: Il drago ha continuato a dormire.
+  dragon_gone: Il drago è volato via.
+  dragon_gold: 'Oro: {names}.'
+  feed_hoard: "{name} ha preso un po' dell'oro del drago"
+  feed_woke: "{name} ha svegliato il drago"
+  feed_rode: "{name} ha cavalcato il drago"
+  cat_title: Dov'è il gatto?
+  cat_text: La coda spunta più spesso dove si nasconde. Un solo tentativo!
+  cat_mine: Hai fatto la tua scelta. Il gatto esce {when}.
+  cat_out: Eccolo!
+  cat_barrel: Barile
+  cat_sack: Sacco
+  cat_crate: Cassa
+  cat_basket: Cesto
+  cat_was_barrel: Il gatto era dietro il barile!
+  cat_was_sack: Il gatto era dietro il sacco!
+  cat_was_crate: Il gatto era dietro la cassa!
+  cat_was_basket: Il gatto era dietro il cesto!
+  cat_right: 'Hanno indovinato: {names}. +{coins} monete ciascuno.'
+  cat_nobody: Stavolta non ha indovinato nessuno.
+  feed_guess: "{name} ha cercato il gatto"
+  feed_handful: "{name} ha preso una manciata d'oro"
+  imps_title: Battaglia a palle di neve!
+  imps_text: Colpisci i folletti del gelo prima che lancino palle di neve sul fuoco {when}.
+  imps_mine: Hai lanciato tutte le tue palle di neve. I folletti lanciano le loro {when}.
+  imps_fly: Attenzione!
+  imps_hit: Colpito!
+  imps_sent: Ne hai scacciato uno!
+  imps_left: 'Palle di neve rimaste: {n}'
+  imps_need: "{colour}: colpi necessari: {n}"
+  imps_gone: "{colour}: scacciato"
+  imps_all: Tutti i folletti del gelo sono stati scacciati! +{coins} monete ciascuno per {names}.
+  imps_some: 'Folletti del gelo scacciati: {sent} su {all}. +{coins} monete ciascuno per {names}.'
+  imps_none: Nessuno ha scacciato i folletti del gelo.
+  imps_oil: 'Quelli rimasti hanno colpito il fuoco: -{oil}% di olio.'
+  feed_snowball: "{name} ha lanciato una palla di neve"
   event_gift: "🎁 {name} ha trovato un adesivo: {sticker} ({rarity})."
   event_gift_mine: "🎁 Hai trovato un adesivo: {sticker} ({rarity})."
   test_caravan: Una carovana ora
   test_damp: Legna umida ora
   test_star: Stella cadente ora
   test_mallow: Marshmallow ora
+  test_works: Fuochi d'artificio ora
+  test_dragon: Drago addormentato ora
+  test_cat: Gatto nascosto ora
+  test_imps: Battaglia a palle di neve ora
   test_torches: Lanterne di segnalazione ora
   test_chest: Scrigno sigillato ora
   test_wipe: Azzera il gioco di test
@@ -2862,11 +2941,18 @@ lantern:
   flame_steward_note: 'Solo per Stewards al momento: ancora in lavorazione.'
   flames_note: 'Alimenta col tuo colore: il faro brucia con esso, qui e nell''immagine di gioco su Discord, finché qualcuno non alimenta di nuovo. I colori acquistati sono tuoi per sempre.'
   char_title: Il tuo personaggio
+  char_note3: Chi sta accanto al fuoco al posto tuo dopo che alimenti il fuoco o reclami un adesivo. Cambiare è gratis. Quelli con un prezzo costano monete una volta sola, poi sono tuoi per sempre. Un solo prezzo vale per entrambi i medici della peste.
   char_animals: Animali
   char_stbernard: San Bernardo
   char_sheepdog: Cane da pastore
   char_fox: Volpe
   char_cat: Gatto
+  char_raven: Corvo
+  char_dragon: Cucciolo di drago
+  char_owl: Civetta delle nevi
+  char_plague_m: Medico della peste (uomo)
+  char_plague_f: Medico della peste (donna)
+  char_bought: Tuo per sempre, e già accanto al fuoco. Gli altri lo vedranno dalla tua prossima alimentazione.
   char_yours: Il tuo personaggio
   char_auto_on: Scelto per te
   char_change: Tocca per scegliere

@@ -2563,6 +2563,11 @@ lantern:
   pool_star: Kayan yıldız
   pool_mallow: Marşmelov
   pool_dragon: Uyuyan ejderha
+  pool_cat: Saklanan kedi
+  rider_label: Kek kim?
+  rider_note: Kek ejderhaya binebilir. Oyuncuyu bir kez seçin; isim değişikliği fark etmez.
+  rider_none: Hiç kimse
+  rider_saved: Kaydedildi.
   pool_winter: Kış
   pool_winter_note: Noel ve Yeni Yıl sahnelerinde
   pool_imps: Kartopu savaşı
@@ -2743,8 +2748,43 @@ lantern:
   works_over: 'Gökyüzünün favorisi: {colours}! {names} için kişi başı +{coins} jeton.'
   works_none: 'Roketler yükselmedi: kimse bir renk seçmedi.'
   feed_rocket: "{name} gökyüzü için bir renk seçti"
+  dragon_title: Şşş… bir ejderha uyuyor
+  dragon_title_1: Bir gözü açık…
+  dragon_title_2: Neredeyse uyandı. Kim cesaret eder?
+  dragon_title_3: Uyandı!
+  dragon_text: Her avuç bir öncekinden büyük, ama onu uyandıran hiçbir şey alamaz.
+  dragon_btn: "{n} al"
+  dragon_took: "{n} aldınız"
+  dragon_ride: Ejderhaya bin
+  dragon_rode: "{name} ejderhaya binip uçtu!"
+  dragon_rode_text: 'Altın sizin: herkese risksiz bir avuç.'
+  dragon_ok: Uyanmadı!
+  dragon_woke: "{name} ejderhayı uyandırdı!"
+  dragon_caught: Ejderhayı uyandırdınız! Size altın yok.
+  dragon_slept: Ejderha uyumaya devam etti.
+  dragon_gone: Ejderha uçup gitti.
+  dragon_gold: 'Altın: {names}.'
+  feed_hoard: "{name} ejderhanın altınından biraz aldı"
+  feed_woke: "{name} ejderhayı uyandırdı"
+  feed_rode: "{name} ejderhaya bindi"
+  cat_title: Kedi nerede?
+  cat_text: Kuyruğu en çok saklandığı yerde görünür. Tek tahmin hakkı!
+  cat_mine: Tahmininizi yaptınız. Kedi {when} ortaya çıkacak.
+  cat_out: İşte orada!
+  cat_barrel: Fıçı
+  cat_sack: Çuval
+  cat_crate: Kasa
+  cat_basket: Sepet
+  cat_was_barrel: Kedi fıçının arkasındaydı!
+  cat_was_sack: Kedi çuvalın arkasındaydı!
+  cat_was_crate: Kedi kasanın arkasındaydı!
+  cat_was_basket: Kedi sepetin arkasındaydı!
+  cat_right: 'Doğru tahmin edenler: {names}. Kişi başı +{coins} jeton.'
+  cat_nobody: Bu sefer kimse doğru tahmin edemedi.
+  feed_guess: "{name} kediyi aradı"
+  feed_handful: "{name} bir avuç altın aldı"
   imps_title: Kartopu savaşı!
-  imps_text: Feneri kartopu yağmuruna tutmadan önce don cücelerini vurun {when}.
+  imps_text: Don cüceleri {when} ateşi kartopuna tutmadan önce onları vurun.
   imps_mine: Tüm kartoplarınızı attınız. Cüceler kendininkileri {when} atacak.
   imps_fly: Dikkat!
   imps_hit: Vuruldu!
@@ -2764,6 +2804,8 @@ lantern:
   test_star: Şimdi kayan bir yıldız
   test_mallow: Şimdi bir marşmelov
   test_works: Havai Fişekler şimdi
+  test_dragon: Şimdi uyuyan ejderha
+  test_cat: Şimdi saklanan kedi
   test_imps: Şimdi kartopu savaşı
   test_torches: Şimdi sinyal fenerleri
   test_chest: Şimdi mühürlü sandık
@@ -2905,6 +2947,12 @@ lantern:
   char_sheepdog: Çoban Köpeği
   char_fox: Tilki
   char_cat: Kedi
+  char_raven: Kuzgun
+  char_dragon: Yavru ejderha
+  char_owl: Kar baykuşu
+  char_plague_m: Veba doktoru (erkek)
+  char_plague_f: Veba doktoru (kadın)
+  char_bought: Artık kalıcı olarak sizin ve şu an ateşin başında. Diğerleri bir sonraki körüklemenizden itibaren görecek.
   char_yours: Karakteriniz
   char_auto_on: Sizin için seçildi
   char_change: Seçmek için dokun

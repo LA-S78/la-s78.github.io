@@ -140,6 +140,8 @@ api_lantern:
   push_star: Une étoile filante ! Faites un vœu avant qu'elle ne disparaisse.
   push_mallow: Une guimauve grille ! Attrapez-la avant qu'elle ne brûle.
   push_works: Feux d'artifice ! Choisissez une couleur avant qu'ils ne soient lancés.
+  push_dragon: Un dragon dort près du feu. Prenez un peu d'or avant qu'il ne se réveille !
+  push_cat: Un chat se cache près du feu. Saurez-vous le trouver ?
   push_imps: Des diablotins de givre ! Frappez-les avant qu'ils ne recouvrent le feu de neige.
   push_low: "🔥 Le feu est presque éteint : il reste environ {n} min d'huile. Alimentez-le !"
   push_drop: Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse.
@@ -500,6 +502,30 @@ bot_lantern:
   works_purple: Violet
   works_over: "🎆 Le favori du ciel : {colours} ! 🪙 +{coins} chacun pour {names}."
   works_none: "🎆 Aucune fusée n'a été lancée : personne n'a choisi de couleur."
+  dragon_0: "🐉 **Chut… un dragon dort.** Prenez un peu d'or : chaque poignée est plus grosse, mais celui qui le réveille n'a rien."
+  dragon_1: "🐉 **Il a un œil ouvert…** Chaque poignée est plus grosse, mais celui qui le réveille n'a rien."
+  dragon_2: "🐉 **Il est presque réveillé !** Qui ose ? Celui qui le réveille n'a rien."
+  dragon_btn: Prendre {n}
+  dragon_already: "🐉 Vous avez déjà pris votre part. Ne tentez pas le diable !"
+  dragon_caught: "🐉 Il s'est réveillé et vous a surpris ! Pas d'or pour vous."
+  dragon_ride: "🐉 Vous avez sauté sur le dragon et vous êtes envolé avec lui ! Son or est maintenant à tout le monde : appuyez encore pour prendre votre poignée."
+  dragon_rode: "🐉 **{name} s'est envolé sur le dragon !** L'or est à vous : une poignée sans risque chacun."
+  dragon_woke: "🐉 {name} a réveillé le dragon !"
+  dragon_slept: "🐉 Le dragon a continué à dormir."
+  dragon_gone: "🐉 Le dragon s'est envolé."
+  dragon_gold: 'Or : {names}.'
+  cat_on: "🐈 **Où est le chat ?** Sa queue dépasse le plus souvent là où il se cache. Un seul essai chacun ! Il sort {when}."
+  cat_barrel: Tonneau
+  cat_sack: Sac
+  cat_crate: Caisse
+  cat_basket: Panier
+  cat_was_barrel: "🐈 Le chat était derrière le tonneau !"
+  cat_was_sack: "🐈 Le chat était derrière le sac !"
+  cat_was_crate: "🐈 Le chat était derrière la caisse !"
+  cat_was_basket: "🐈 Le chat était derrière le panier !"
+  cat_right: "Bien deviné : {names}. 🪙 +{coins} chacun."
+  cat_nobody: Personne n'a deviné cette fois.
+  cat_already: "🐈 Vous avez fait votre choix. Attendez maintenant que le chat sorte !"
   imps_on: "❄️ **Bataille de boules de neige !** Touchez les diablotins de givre avant qu'ils ne lancent des boules de neige sur le feu {when}. Vous avez {balls} boules de neige."
   imps_all: "❄️ Tous les diablotins de givre ont été renvoyés ! 🪙 +{coins} chacun pour {names}."
   imps_some: "❄️ Diablotins de givre renvoyés : {sent} sur {all}. 🪙 +{coins} chacun pour {names}."
@@ -904,6 +930,13 @@ bot_lantern:
   n_wish_coins: "🌠 Votre vœu a été exaucé : 🪙 +{coins} · +{xp} XP"
   n_wish_xp: "🌠 Votre vœu a été exaucé : +{xp} XP"
   n_wish_sticker: "🌠 Votre vœu a été exaucé : un autocollant ! · +{xp} XP"
+  n_hoard: "🐉 Il ne s'est pas réveillé : 🪙 +{coins} · +{xp} XP"
+  n_hoard_sticker: "🐉 Il ne s'est pas réveillé, et il y avait un autocollant dans l'or ! 🪙 +{coins} · +{xp} XP"
+  n_cat_barrel: "🐈 Vous avez choisi le tonneau. Le chat se montrera si vous avez raison ! +{xp} XP"
+  n_cat_sack: "🐈 Vous avez choisi le sac. Le chat se montrera si vous avez raison ! +{xp} XP"
+  n_cat_crate: "🐈 Vous avez choisi la caisse. Le chat se montrera si vous avez raison ! +{xp} XP"
+  n_cat_basket: "🐈 Vous avez choisi le panier. Le chat se montrera si vous avez raison ! +{xp} XP"
+  n_handful: "🐉 Une poignée sans risque : 🪙 +{coins} · +{xp} XP"
   n_snow_hit: "❄️ Touché ! Boules de neige restantes : {left}"
   n_snow_sent: "❄️ Vous en avez renvoyé un ! Boules de neige restantes : {left}"
   n_snow_cleared: "❄️ Vous avez renvoyé le dernier ! 🪙 +{coins} · +{xp} XP"
@@ -1153,6 +1186,8 @@ bot_commands:
   lantern_event_damp: "🌧️ Rendre le bois humide maintenant (Intendants)"
   lantern_event_star: "🌠 Envoyer une étoile filante maintenant (Intendants)"
   lantern_event_mallow: "🍡 Faire griller une guimauve maintenant (Intendants)"
+  lantern_event_dragon: "🐉 Faire venir le dragon endormi maintenant (Intendants)"
+  lantern_event_cat: "🐈 Cacher le chat maintenant (Intendants)"
   lantern_event_imps: "❄️ Lancer une bataille de boules de neige maintenant (Intendants)"
   lantern_event_works: "🎆 Installer les feux d'artifice du Nouvel An maintenant (Intendants)"
   lantern_event_torches: "🏮 Lanternes de signalisation maintenant : un essai, sans récompenses (Intendants)"
@@ -1161,6 +1196,7 @@ bot_commands:
   stickers: Voir un album d'autocollants de « Gardez la lanterne allumée »
   stickers_user: 'L''album de qui (vide : le vôtre)'
   stickers_hidden: Vous seul le voyez (activé, sauf si vous le désactivez)
+  fire_demo: 'Entraînez-vous aux événements de la lanterne : ramenez ici le feu d''entraînement (Intendants)'
   fire_stats: Les classements de « Gardez la lanterne allumée »
   fire_stats_hidden: Vous seul les voyez (désactivé, sauf si vous l'activez)
   devupdate: Copier les vraies données vers le site de test (Intendants ; vous seul voyez la réponse)
@@ -1172,3 +1208,29 @@ bot_commands:
   suggest_nap: "👑 Proposition pour le Royaume / NAP (règle ou idée d'événement pour tout le serveur)"
   suggest_alliance: "🛡️ Problème interne à l'alliance (traité en privé par vos R4/R5)"
   suggest_status: "📋 Voir l'état de mes tickets (en cours et récents)"
+bot_practice:
+  title: Feu d'entraînement
+  intro: 'Découvrez ici les événements de la lanterne. Rien ne compte : ni pièces, ni XP, ni autocollants, et le vrai feu ne risque rien.'
+  intro_how: "Choisissez quelque chose à essayer. Tout le monde ici peut participer, et des joueurs fictifs (🎭) terminent quelques secondes après le dernier appui."
+  choose: Choisissez un entraînement
+  again: "🎓 Choisissez-en un autre ci-dessous, ou le même à nouveau."
+  busy: "🎓 Quelqu'un s'entraîne. Participez, ou choisissez autre chose dans quelques secondes."
+  denied: Le feu d'entraînement n'est pas ici. Un Intendant peut le lancer avec /fire-demo ; ensuite, tout le monde peut le ramener en bas.
+  busy_move: "🎓 Quelqu'un s'entraîne. Ramenez-le en bas une fois l'entraînement terminé."
+  nothing_added: "🎓 Ce n'est qu'un entraînement : rien n'a vraiment été ajouté."
+  sticker_wait: "✨ Surveillez les braises : un autocollant va tomber d'un instant à l'autre. Appuyez sur ✨ dès que vous voyez le bouton !"
+  sticker_claimed: "✨ **{name}** a réclamé l'autocollant : **{sticker}**."
+  sticker_yours: "✨ Vous l'avez réclamé en premier !"
+  sparks_caught: "✨ Les étincelles se sont éteintes. Étincelles attrapées : {n}."
+  kind_gale: Tempête
+  kind_thief: Voleur d'huile
+  kind_caravan: Caravane
+  kind_damp: Bois humide
+  kind_star: Étoile filante
+  kind_mallow: Guimauve
+  kind_dragon: Dragon endormi
+  kind_cat: Chat caché
+  kind_imps: Bataille de boules de neige
+  kind_works: Feux d'artifice
+  kind_sticker: Autocollant tombé
+  kind_sparks: Round d'étincelles

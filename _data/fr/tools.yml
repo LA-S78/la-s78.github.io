@@ -2749,6 +2749,40 @@ lantern:
   works_none: 'Aucune fusée n''est partie : personne n''a choisi de couleur.'
   feed_rocket: "{name} a choisi une couleur pour le ciel"
   dragon_title: Chut… un dragon dort
+  dragon_title_1: Il a un œil ouvert…
+  dragon_title_2: Il est presque réveillé. Qui ose ?
+  dragon_title_3: Il est réveillé !
+  dragon_text: Chaque poignée est plus grosse, mais celui qui le réveille n'a rien.
+  dragon_btn: Prendre {n}
+  dragon_took: Vous avez pris {n}
+  dragon_ride: Chevaucher le dragon
+  dragon_rode: "{name} s'est envolé sur le dragon !"
+  dragon_rode_text: 'L''or est à vous : une poignée sans risque chacun.'
+  dragon_ok: Il ne s'est pas réveillé !
+  dragon_woke: "{name} a réveillé le dragon !"
+  dragon_caught: Vous avez réveillé le dragon ! Pas d'or pour vous.
+  dragon_slept: Le dragon a continué à dormir.
+  dragon_gone: Le dragon s'est envolé.
+  dragon_gold: 'Or : {names}.'
+  feed_hoard: "{name} a pris un peu de l'or du dragon"
+  feed_woke: "{name} a réveillé le dragon"
+  feed_rode: "{name} a chevauché le dragon"
+  cat_title: Où est le chat ?
+  cat_text: Sa queue dépasse le plus souvent là où il se cache. Un seul essai !
+  cat_mine: Vous avez fait votre choix. Le chat sort {when}.
+  cat_out: Le voilà !
+  cat_barrel: Tonneau
+  cat_sack: Sac
+  cat_crate: Caisse
+  cat_basket: Panier
+  cat_was_barrel: Le chat était derrière le tonneau !
+  cat_was_sack: Le chat était derrière le sac !
+  cat_was_crate: Le chat était derrière la caisse !
+  cat_was_basket: Le chat était derrière le panier !
+  cat_right: 'Bien deviné : {names}. +{coins} pièces chacun.'
+  cat_nobody: Personne n'a deviné cette fois.
+  feed_guess: "{name} a cherché le chat"
+  feed_handful: "{name} a pris une poignée d'or"
   imps_title: Bataille de boules de neige !
   imps_text: Frappez les diablotins du givre avant qu'ils ne lancent des boules de neige sur le feu {when}.
   imps_mine: Toutes vos boules de neige sont lancées. Les diablotins lancent les leurs {when}.
@@ -2770,6 +2804,8 @@ lantern:
   test_star: Étoile filante maintenant
   test_mallow: Guimauve maintenant
   test_works: Feux d'artifice maintenant
+  test_dragon: Dragon endormi maintenant
+  test_cat: Chat caché maintenant
   test_imps: Bataille de boules de neige maintenant
   test_torches: Lanternes de signalisation maintenant
   test_chest: Coffre scellé maintenant
@@ -2912,6 +2948,11 @@ lantern:
   char_fox: Renard
   char_cat: Chat
   char_raven: Corbeau
+  char_dragon: Bébé dragon
+  char_owl: Harfang des neiges
+  char_plague_m: Médecin de la peste (homme)
+  char_plague_f: Médecin de la peste (femme)
+  char_bought: À vous pour toujours, et déjà près du feu. Les autres le verront dès votre prochaine alimentation du feu.
   char_yours: Votre personnage
   char_auto_on: Choisi pour vous
   char_change: Appuyez pour choisir

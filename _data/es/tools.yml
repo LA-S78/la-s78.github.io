@@ -2750,6 +2750,39 @@ lantern:
   feed_rocket: "{name} eligió un color para el cielo"
   dragon_title: Shhh… un dragón está dormido
   dragon_title_1: Un ojo está abierto…
+  dragon_title_2: Está a punto de despertar. ¿Quién se atreve?
+  dragon_title_3: "¡Está despierto!"
+  dragon_text: Cada puñado es mayor, pero quien lo despierte no se lleva nada.
+  dragon_btn: Tomar {n}
+  dragon_took: Has tomado {n}
+  dragon_ride: Montar al dragón
+  dragon_rode: "¡{name} se fue volando en el dragón!"
+  dragon_rode_text: 'El oro es de todos: un puñado seguro para cada uno.'
+  dragon_ok: "¡No se despertó!"
+  dragon_woke: "¡{name} despertó al dragón!"
+  dragon_caught: "¡Has despertado al dragón! Te quedas sin oro."
+  dragon_slept: El dragón siguió durmiendo.
+  dragon_gone: El dragón se fue volando.
+  dragon_gold: 'Oro: {names}.'
+  feed_hoard: "{name} tomó parte del oro del dragón"
+  feed_woke: "{name} despertó al dragón"
+  feed_rode: "{name} montó al dragón"
+  cat_title: "¿Dónde está el gato?"
+  cat_text: Su cola asoma más donde está escondido. ¡Solo un intento!
+  cat_mine: Ya has elegido. El gato sale {when}.
+  cat_out: "¡Ahí está!"
+  cat_barrel: Barril
+  cat_sack: Saco
+  cat_crate: Caja
+  cat_basket: Cesta
+  cat_was_barrel: "¡El gato estaba detrás del barril!"
+  cat_was_sack: "¡El gato estaba detrás del saco!"
+  cat_was_crate: "¡El gato estaba detrás de la caja!"
+  cat_was_basket: "¡El gato estaba detrás de la cesta!"
+  cat_right: 'Acertaron: {names}. +{coins} monedas para cada uno.'
+  cat_nobody: Esta vez no acertó nadie.
+  feed_guess: "{name} buscó al gato"
+  feed_handful: "{name} tomó un puñado de oro"
   imps_title: "¡Batalla de bolas de nieve!"
   imps_text: Golpea a los duendes de escarcha antes de que lancen bolas de nieve al fuego {when}.
   imps_mine: Has lanzado todas tus bolas de nieve. Los duendes lanzan las suyas {when}.
@@ -2771,6 +2804,8 @@ lantern:
   test_star: Estrella fugaz ahora
   test_mallow: Malvavisco ahora
   test_works: Fuegos artificiales ahora
+  test_dragon: Dragón durmiente ahora
+  test_cat: Gato escondido ahora
   test_imps: Batalla de bolas de nieve ahora
   test_torches: Linternas de señal ahora
   test_chest: Cofre sellado ahora
@@ -2913,6 +2948,11 @@ lantern:
   char_fox: Zorro
   char_cat: Gato
   char_raven: Cuervo
+  char_dragon: Cría de dragón
+  char_owl: Búho nival
+  char_plague_m: Médico de la peste (hombre)
+  char_plague_f: Médica de la peste (mujer)
+  char_bought: Tuyo para siempre, y ya está junto al fuego. Los demás lo verán la próxima vez que avives el fuego.
   char_yours: Tu personaje
   char_auto_on: Elegido para ti
   char_change: Toca para elegir

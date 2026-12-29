@@ -2567,6 +2567,7 @@ lantern:
   rider_label: Wer ist Kek?
   rider_note: Kek kann auf dem Drachen reiten. Wähle den Spieler einmal aus; eine Namensänderung spielt keine Rolle.
   rider_none: Niemand
+  rider_saved: Gespeichert.
   pool_winter: Winter
   pool_winter_note: In der Weihnachts- und Neujahrsszene
   pool_imps: Schneeballschlacht
@@ -2747,18 +2748,53 @@ lantern:
   works_over: 'Der Favorit des Himmels: {colours}! +{coins} Münzen für {names}.'
   works_none: 'Keine Raketen sind hochgegangen: niemand hat eine Farbe gewählt.'
   feed_rocket: "{name} hat eine Farbe für den Himmel gewählt"
+  dragon_title: Psst … ein Drache schläft
+  dragon_title_1: Ein Auge ist offen …
+  dragon_title_2: Er ist fast wach. Wer traut sich?
+  dragon_title_3: Er ist wach!
+  dragon_text: Jede Handvoll ist größer, aber wer ihn weckt, geht leer aus.
+  dragon_btn: "{n} nehmen"
+  dragon_took: Du hast {n} genommen
+  dragon_ride: Auf dem Drachen reiten
+  dragon_rode: "{name} ist auf dem Drachen davongeflogen!"
+  dragon_rode_text: 'Das Gold gehört euch: eine sichere Handvoll für jeden.'
+  dragon_ok: Er ist nicht aufgewacht!
+  dragon_woke: "{name} hat den Drachen geweckt!"
+  dragon_caught: Du hast den Drachen geweckt! Kein Gold für dich.
+  dragon_slept: Der Drache hat weitergeschlafen.
+  dragon_gone: Der Drache ist davongeflogen.
+  dragon_gold: 'Gold: {names}.'
+  feed_hoard: "{name} hat etwas vom Drachengold genommen"
+  feed_woke: "{name} hat den Drachen geweckt"
+  feed_rode: "{name} ist auf dem Drachen geritten"
+  cat_title: Wo ist die Katze?
+  cat_text: Ihr Schwanz taucht dort am häufigsten auf, wo sie sich versteckt. Du kannst einmal raten!
+  cat_mine: Du hast geraten. Die Katze kommt {when} heraus.
+  cat_out: Da ist sie!
+  cat_barrel: Fass
+  cat_sack: Sack
+  cat_crate: Kiste
+  cat_basket: Korb
+  cat_was_barrel: Die Katze war hinter dem Fass!
+  cat_was_sack: Die Katze war hinter dem Sack!
+  cat_was_crate: Die Katze war hinter der Kiste!
+  cat_was_basket: Die Katze war hinter dem Korb!
+  cat_right: 'Richtig geraten: {names}. Je +{coins} Münzen.'
+  cat_nobody: Diesmal hat niemand richtig geraten.
+  feed_guess: "{name} hat nach der Katze gesucht"
+  feed_handful: "{name} hat eine Handvoll Gold genommen"
   imps_title: Schneeballschlacht!
-  imps_text: Triff die Frost-Imps, bevor sie das Feuer {when} mit Schneebällen bewerfen.
-  imps_mine: All deine Schneebälle sind geworfen. Die Imps werfen ihre {when}.
+  imps_text: Triff die Frostkobolde, bevor sie das Feuer {when} mit Schneebällen bewerfen.
+  imps_mine: All deine Schneebälle sind geworfen. Die Kobolde werfen ihre {when}.
   imps_fly: Pass auf!
   imps_hit: Treffer!
   imps_sent: Du hast einen weggeschickt!
   imps_left: 'Deine verbleibenden Schneebälle: {n}'
   imps_need: "{colour}: benötigte Treffer: {n}"
   imps_gone: "{colour}: weggeschickt"
-  imps_all: Alle Frost-Imps wurden weggeschickt! +{coins} Münzen für jeden für {names}.
-  imps_some: 'Frost-Imps weggeschickt: {sent} von {all}. +{coins} Münzen für jeden für {names}.'
-  imps_none: Niemand hat die Frost-Imps weggeschickt.
+  imps_all: Alle Frostkobolde wurden weggeschickt! +{coins} Münzen für jeden für {names}.
+  imps_some: 'Frostkobolde weggeschickt: {sent} von {all}. +{coins} Münzen für jeden für {names}.'
+  imps_none: Niemand hat die Frostkobolde weggeschickt.
   imps_oil: 'Die verbleibenden treffen das Feuer: -{oil}% Öl.'
   feed_snowball: "{name} hat einen Schneeball geworfen"
   event_gift: "🎁 {name} hat einen Sticker gefunden: {sticker} ({rarity})."
@@ -2768,6 +2804,8 @@ lantern:
   test_star: Sternschnuppe jetzt
   test_mallow: Marshmallow jetzt
   test_works: Feuerwerk jetzt
+  test_dragon: Schlafender Drache jetzt
+  test_cat: Versteckte Katze jetzt
   test_imps: Schneeballschlacht jetzt
   test_torches: Signallaternen jetzt
   test_chest: Versiegelte Truhe jetzt
@@ -2913,6 +2951,8 @@ lantern:
   char_dragon: Baby-Drache
   char_owl: Schnee-Eule
   char_plague_m: Pestarzt (Mann)
+  char_plague_f: Pestärztin
+  char_bought: Gehört jetzt dir und steht am Feuer. Die anderen sehen die Figur ab deinem nächsten Schüren.
   char_yours: Dein Charakter
   char_auto_on: Für dich gewählt
   char_change: Zum Wählen tippen

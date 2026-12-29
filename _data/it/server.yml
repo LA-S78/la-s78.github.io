@@ -139,6 +139,10 @@ api_lantern:
   push_chest: Uno scrigno sigillato! Aiuta ad aprire la serratura.
   push_star: Una stella cadente! Esprimi il tuo desiderio prima che svanisca.
   push_mallow: Un marshmallow si sta tostando! Prendilo prima che bruci.
+  push_works: Fuochi d'artificio! Scegli un colore prima che partano.
+  push_dragon: Un drago dorme accanto al fuoco. Prendi un po' d'oro prima che si svegli!
+  push_cat: Un gatto si nasconde accanto al fuoco. Riesci a trovarlo?
+  push_imps: Folletti del gelo! Colpiscili prima che lancino palle di neve sul fuoco.
   push_low: "🔥 Il fuoco sta per spegnersi: circa {n} min di olio rimasti. Alimentalo!"
   push_drop: È caduto un adesivo! Reclamalo prima di qualcun altro.
   push_bad: Impossibile configurare questo dispositivo per gli avvisi.
@@ -490,6 +494,46 @@ bot_lantern:
   mallow_none: "🔥 Il marshmallow ha preso fuoco prima che qualcuno lo afferrasse."
   mallow_burnt: "🔥 Troppo tardi: è bruciato!"
   mallow_already: "🍡 Hai già afferrato il tuo."
+  works_on: "🎆 **Scegli un colore per il cielo!** Tutti i razzi partono {when}, e il colore preferito vale di più."
+  works_gold: Oro
+  works_red: Rosso
+  works_blue: Blu
+  works_green: Verde
+  works_purple: Viola
+  works_over: "🎆 Il preferito del cielo: {colours}! 🪙 +{coins} ciascuno per {names}."
+  works_none: "🎆 Nessun razzo è partito: nessuno ha scelto un colore."
+  dragon_0: "🐉 **Shhh… un drago sta dormendo.** Prendi un po' d'oro: ogni manciata è più grande, ma chi lo sveglia non prende nulla."
+  dragon_1: "🐉 **Ha un occhio aperto…** Ogni manciata è più grande, ma chi lo sveglia non prende nulla."
+  dragon_2: "🐉 **È quasi sveglio!** Chi osa? Chi lo sveglia non prende nulla."
+  dragon_btn: Prendi {n}
+  dragon_already: "🐉 Hai già preso la tua parte. Non sfidare la fortuna!"
+  dragon_caught: "🐉 Si è svegliato e ti ha scoperto! Niente oro per te."
+  dragon_ride: "🐉 Sei saltato in groppa al drago e sei volato via! Il suo oro ora è di tutti: premi ancora per la tua manciata."
+  dragon_rode: "🐉 **{name} è volato via sul drago!** L'oro è vostro: una manciata sicura a testa."
+  dragon_woke: "🐉 {name} ha svegliato il drago!"
+  dragon_slept: "🐉 Il drago ha continuato a dormire."
+  dragon_gone: "🐉 Il drago è volato via."
+  dragon_gold: 'Oro: {names}.'
+  cat_on: "🐈 **Dov'è il gatto?** La coda spunta più spesso dove si nasconde. Un solo tentativo a testa! Esce {when}."
+  cat_barrel: Barile
+  cat_sack: Sacco
+  cat_crate: Cassa
+  cat_basket: Cesto
+  cat_was_barrel: "🐈 Il gatto era dietro il barile!"
+  cat_was_sack: "🐈 Il gatto era dietro il sacco!"
+  cat_was_crate: "🐈 Il gatto era dietro la cassa!"
+  cat_was_basket: "🐈 Il gatto era dietro il cesto!"
+  cat_right: "Hanno indovinato: {names}. 🪙 +{coins} ciascuno."
+  cat_nobody: Stavolta non ha indovinato nessuno.
+  cat_already: "🐈 Hai fatto la tua scelta. Ora aspetta che il gatto esca!"
+  imps_on: "❄️ **Battaglia a palle di neve!** Colpisci i folletti del gelo prima che lancino palle di neve sul fuoco {when}. Hai {balls} palle di neve."
+  imps_all: "❄️ Tutti i folletti del gelo sono stati scacciati! 🪙 +{coins} ciascuno per {names}."
+  imps_some: "❄️ Folletti del gelo scacciati: {sent} su {all}. 🪙 +{coins} ciascuno per {names}."
+  imps_none: "❄️ Nessuno ha scacciato i folletti del gelo."
+  imps_oil: "Quelli rimasti hanno colpito il fuoco: 🛢️ -{oil}%."
+  imps_spent: "❄️ Hai lanciato tutte le tue palle di neve."
+  imps_away: "❄️ Quello è già scappato. Scegline un altro!"
+  works_already: "🎆 Hai scelto il tuo colore. Ora guarda il cielo!"
   event_poor: "🪙 Questo richiede {cost} monete, e tu ne hai {coins}."
   shiny_word: ", Brillante"
   too_late: 'Troppo tardi: **{name}** l''ha reclamato {when}.'
@@ -886,6 +930,22 @@ bot_lantern:
   n_wish_coins: "🌠 Il tuo desiderio si è avverato: 🪙 +{coins} · +{xp} XP"
   n_wish_xp: "🌠 Il tuo desiderio si è avverato: +{xp} XP"
   n_wish_sticker: "🌠 Il tuo desiderio si è avverato: un adesivo! · +{xp} XP"
+  n_hoard: "🐉 Non si è svegliato: 🪙 +{coins} · +{xp} XP"
+  n_hoard_sticker: "🐉 Non si è svegliato, e tra l'oro c'era un adesivo! 🪙 +{coins} · +{xp} XP"
+  n_cat_barrel: "🐈 Hai scelto il barile. Il gatto si mostrerà se hai ragione! +{xp} XP"
+  n_cat_sack: "🐈 Hai scelto il sacco. Il gatto si mostrerà se hai ragione! +{xp} XP"
+  n_cat_crate: "🐈 Hai scelto la cassa. Il gatto si mostrerà se hai ragione! +{xp} XP"
+  n_cat_basket: "🐈 Hai scelto il cesto. Il gatto si mostrerà se hai ragione! +{xp} XP"
+  n_handful: "🐉 Una manciata sicura: 🪙 +{coins} · +{xp} XP"
+  n_snow_hit: "❄️ Colpito! Palle di neve rimaste: {left}"
+  n_snow_sent: "❄️ Ne hai scacciato uno! Palle di neve rimaste: {left}"
+  n_snow_cleared: "❄️ Hai scacciato l'ultimo! 🪙 +{coins} · +{xp} XP"
+  n_snow_xp: "+{xp} XP"
+  n_rocket_gold: "🎆 Il tuo razzo dorato è pronto nella neve: 🪙 +{coins} · +{xp} XP"
+  n_rocket_red: "🎆 Il tuo razzo rosso è pronto nella neve: 🪙 +{coins} · +{xp} XP"
+  n_rocket_blue: "🎆 Il tuo razzo blu è pronto nella neve: 🪙 +{coins} · +{xp} XP"
+  n_rocket_green: "🎆 Il tuo razzo verde è pronto nella neve: 🪙 +{coins} · +{xp} XP"
+  n_rocket_purple: "🎆 Il tuo razzo viola è pronto nella neve: 🪙 +{coins} · +{xp} XP"
   n_chip: "🪙 Contribuisci con {n} ({have}/{need}) · +{xp} XP · 🪙 {total} rimanenti"
   n_caravan_bought: "🐪 Contribuisci con {n}: il barile è pagato, olio al {fuel}%! · +{xp} XP · 🪙 {total} rimanenti"
   n_caravan_relit2: "🐪 Contribuisci con {n}: il barile è pagato, il faro è riacceso al {fuel}%! · +{xp} XP · 🪙 {total} rimanenti"
@@ -1126,12 +1186,17 @@ bot_commands:
   lantern_event_damp: "🌧️ Rendi la legna umida ora (Steward)"
   lantern_event_star: "🌠 Manda una stella cadente ora (Steward)"
   lantern_event_mallow: "🍡 Tosta un marshmallow ora (Steward)"
+  lantern_event_dragon: "🐉 Fai arrivare ora il drago addormentato (Steward)"
+  lantern_event_cat: "🐈 Nascondi ora il gatto (Steward)"
+  lantern_event_imps: "❄️ Avvia ora una battaglia a palle di neve (Steward)"
+  lantern_event_works: "🎆 Prepara ora i fuochi d'artificio di Capodanno (Steward)"
   lantern_event_torches: "🏮 Lanterne di segnalazione ora: una prova, senza ricompense (Steward)"
   lantern_event_chest: "🔐 Scrigno sigillato ora: una prova, senza ricompense (Steward)"
   lantern_event_end: "⏹️ Termina l'evento in corso ora (Steward)"
   stickers: Guarda un album di adesivi di “Mantieni accesa la lanterna”
   stickers_user: 'Di chi è l''album (vuoto: il tuo)'
   stickers_hidden: Lo vedi solo tu (attivo, se non lo disattivi)
+  fire_demo: 'Prova gli eventi della lanterna: porta qui in fondo il fuoco di prova (lo avviano gli Steward)'
   fire_stats: Le classifiche di “Mantieni accesa la lanterna”
   fire_stats_hidden: Le vedi solo tu (disattivato, se non lo attivi)
   devupdate: Copia i dati reali nel sito di prova (solo Steward; la risposta la vedi solo tu)
@@ -1143,3 +1208,29 @@ bot_commands:
   suggest_nap: "👑 Proposta per il Regno / NAP (regola o idea di evento per tutto il server)"
   suggest_alliance: "🛡️ Problema interno dell'alleanza (gestito in privato dai tuoi R4/R5)"
   suggest_status: "📋 Vedi lo stato dei miei ticket (in corso e recenti)"
+bot_practice:
+  title: Fuoco di prova
+  intro: 'Impara qui gli eventi della lanterna. Niente conta: né monete, né XP, né adesivi, e il fuoco vero è al sicuro.'
+  intro_how: "Scegli qualcosa da provare. Chiunque qui può partecipare, e dei giocatori finti (🎭) lo concludono pochi secondi dopo l'ultima pressione."
+  choose: Scegli cosa provare
+  again: "🎓 Scegline un altro qui sotto, o di nuovo lo stesso."
+  busy: "🎓 Qualcuno si sta esercitando. Partecipa, o scegline un altro tra qualche secondo."
+  denied: Il fuoco di prova non è qui. Uno Steward può avviarlo con /fire-demo; dopo, chiunque può portarlo in fondo.
+  busy_move: "🎓 Qualcuno si sta esercitando. Portalo in fondo quando ha finito."
+  nothing_added: "🎓 È solo una prova: non è stato aggiunto nulla davvero."
+  sticker_wait: "✨ Osserva le braci: un adesivo cadrà da un momento all'altro. Premi ✨ appena vedi il pulsante!"
+  sticker_claimed: "✨ **{name}** ha reclamato l'adesivo: **{sticker}**."
+  sticker_yours: "✨ L'hai reclamato per primo!"
+  sparks_caught: "✨ Le scintille si sono spente. Scintille che hai preso: {n}."
+  kind_gale: Burrasca
+  kind_thief: Ladro d'olio
+  kind_caravan: Carovana
+  kind_damp: Legna umida
+  kind_star: Stella cadente
+  kind_mallow: Marshmallow
+  kind_dragon: Drago addormentato
+  kind_cat: Gatto nascosto
+  kind_imps: Battaglia a palle di neve
+  kind_works: Fuochi d'artificio
+  kind_sticker: Adesivo caduto
+  kind_sparks: Round di scintille
