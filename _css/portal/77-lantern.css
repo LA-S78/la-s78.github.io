@@ -5,6 +5,8 @@
 
 .ln-app {
   --ln-brass: color-mix(in srgb, var(--gold, #b8975a) 70%, var(--accent-color));
+  /* Coins are gold on every site theme (mixed with a blue accent, brass is a grey green) */
+  --ln-coin: #f5c451;
   padding-top: 16px;
 }
 .ln-gate {
@@ -1020,6 +1022,10 @@
   background: color-mix(in srgb, var(--ln-brass) 30%, var(--surface-card));
   border-color: var(--ln-brass);
   opacity: 1;
+}
+/* A button doesn't take the page's font by itself: these were in the browser's own */
+:where(.ln-app .btn) {
+  font-family: inherit;
 }
 .ln-app .btn:disabled {
   opacity: 0.45;
@@ -3060,8 +3066,9 @@
   font-size: 0.9rem;
   font-weight: 600;
 }
-.ln-purse .ui-ic {
-  color: var(--ln-brass);
+.ln-purse .ui-ic,
+#ln-shop-title .ui-ic {
+  color: var(--ln-coin);
 }
 .ln-purse-boost {
   padding: 2px 8px;
@@ -3106,7 +3113,7 @@
 }
 .ln-shop-coins {
   font-weight: 700;
-  color: var(--ln-brass);
+  color: var(--ln-coin);
 }
 /* Kept on the right, also when a long title pushes them onto the next line */
 .ln-shop-head .ln-shop-coins {
@@ -3185,10 +3192,10 @@
   white-space: nowrap;
 }
 .ln-upgrade-track {
-  height: 8px;
+  height: 10px;
   border-radius: 999px;
   overflow: hidden;
-  background: color-mix(in srgb, var(--border-color) 70%, transparent);
+  background: rgba(0, 0, 0, 0.35);
 }
 .ln-upgrade-fill {
   height: 100%;
@@ -3204,34 +3211,41 @@
   display: inline-flex;
   gap: 6px;
 }
-/* A Hearth upgrade, tighter: the bar and its count on the left, the Give buttons beside them */
+/* A Hearth upgrade: the bar across it, then its count with the Give buttons beside (owner,
+   2026-12-29; beside the buttons too, the bar was a stub on a phone) */
 .ln-upgrade {
   display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
   align-items: center;
 }
 .ln-upgrade > .ln-upgrade-head,
 .ln-upgrade > .ln-upgrade-effect {
   grid-column: 1 / -1;
+  margin: 0;
 }
 .ln-upgrade > .ln-upgrade-foot {
   display: contents;
 }
 .ln-upgrade > .ln-upgrade-track {
-  grid-column: 1;
+  grid-column: 1 / -1;
   grid-row: 3;
 }
 .ln-upgrade > .ln-upgrade-foot > :first-child {
   grid-column: 1;
   grid-row: 4;
-  margin-top: 3px;
-  font-size: 0.78rem;
+  text-wrap: balance;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 .ln-upgrade > .ln-upgrade-foot > .ln-gifts {
   grid-column: 2;
-  grid-row: 3 / span 2;
+  grid-row: 4;
+}
+/* Narrow enough to leave the count its line on a phone */
+#ln-app .ln-give {
+  padding-inline: 6px;
+  gap: 2px;
 }
 .ln-give,
 .ln-buy,
@@ -3253,7 +3267,6 @@
 /* Large and Larger text on a phone (js/theme-init.js): the Give buttons get their own row
    under the bar, and a long description sits above its Buy button, not squeezed beside it */
 @media (max-width: 767px) {
-  html[data-text-size] .ln-upgrade > .ln-upgrade-track,
   html[data-text-size] .ln-upgrade > .ln-upgrade-foot > :first-child {
     grid-column: 1 / -1;
   }
@@ -3261,7 +3274,6 @@
     grid-column: 1 / -1;
     grid-row: 5;
     justify-self: end;
-    margin-top: 6px;
   }
   html[data-text-size] .ln-trader-title {
     flex-wrap: wrap;
@@ -3272,7 +3284,15 @@
   }
 }
 .ln-give .ui-ic,
-.ln-buy .ui-ic,
+.ln-buy .ui-ic {
+  width: 15px;
+  height: 15px;
+  color: var(--ln-coin);
+}
+/* What coins buy, and giving them: a gold edge while the player can */
+.ln-app :is(.ln-give, .ln-buy, .ln-goal-give):not(:disabled) {
+  border-color: color-mix(in srgb, var(--ln-coin) 60%, transparent);
+}
 .ln-reroll-btn .ui-ic,
 .ln-burn-btn .ui-ic,
 .ln-merge-btn .ui-ic {
@@ -3708,7 +3728,7 @@
 .ln-flame-btn .ui-ic {
   width: 15px;
   height: 15px;
-  color: var(--ln-brass);
+  color: var(--ln-coin);
 }
 .ln-title-back {
   margin-top: 8px;
@@ -3830,7 +3850,7 @@
 .ln-goal-give .ui-ic {
   width: 15px;
   height: 15px;
-  color: var(--ln-brass);
+  color: var(--ln-coin);
 }
 
 /* Flame colours (2026-12-18): the brazier's glow in the last stoker's colour (its pictures and
