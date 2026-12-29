@@ -679,6 +679,10 @@
               "value": "shop"
             },
             {
+              "name": "🎓 Post the practice fire (R5s and Stewards)",
+              "value": "practice"
+            },
+            {
               "name": "🎨 Change the theme (Stewards)",
               "value": "theme",
               "disabled": true

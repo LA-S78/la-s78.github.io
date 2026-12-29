@@ -748,6 +748,12 @@ outcome is posted the same way when it ends; the game's message shows only runni
 Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood, a shooting star, a marshmallow, the New Year fireworks, a snowball fight, a sleeping dragon, a hiding cat) or
 end the running one, from the page's Test panel.
 
+**The practice fire (for new players).** In a thread or channel on WLO's server, an R5 or a Steward
+types `/fire action:🎓 Post the practice fire`. Its menu starts any event, a fallen sticker or a
+spark round, for whoever is there; pretend players (🎭) help, and nothing counts. Pin the post, or
+link to it from the game's channel: Discord hides a quiet thread after a while. To remove it, delete
+the message. The bot needs no extra permission in the thread.
+
 **A flame colour for Stewards only.** In `api/_lantern_flames.js`, add `steward: true` to a
 colour's entry in `FLAMES` to offer it to Stewards alone (page and Discord); everyone still
 sees it on the fire when a Steward stokes in it. Take the mark off to release it to all.
