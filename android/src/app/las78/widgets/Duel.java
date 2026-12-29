@@ -14,6 +14,7 @@ final class Duel {
   final int day; // 1 Monday ... 6 Saturday, 7 Sunday (no Duel)
   final String name, title, main;
   final String[] tasks; // after `main`
+  final String save; // for this day, the day before
   final long until;
   final int picture;
 
@@ -31,7 +32,17 @@ final class Duel {
     {"Invasion", "Invasion Day", "Kill enemies",
       "UR Caravans", "UR Covert Ops", "Healing speed-ups", "Training speed-ups", "Other speed-ups"},
     {"Get ready", "Get ready for Monday", "Don't collect Falcons",
-      "Finish them today", "Send gatherers out", "Save speed-ups", "Save tickets", "Save shards"},
+      "Finish Falcon Quests", "Send gatherers out", "Save speed-ups", "Save tickets", "Save shards"},
+  };
+  /** What to keep for each day, shown the day before it. */
+  private static final String[] SAVE = {
+    "Save Falcons, Raven Fruit, Stamina",
+    "Save UR Caravans, building speed-ups",
+    "Save Falcons, research speed-ups",
+    "Save hero shards, Skill Badges",
+    "Save Falcons, training speed-ups",
+    "Save UR Caravans, healing speed-ups",
+    "No Duel: save up for the week",
   };
   private static final int[] PICTURES = {
     R.drawable.duel_day1, R.drawable.duel_day2, R.drawable.duel_day3,
@@ -48,6 +59,20 @@ final class Duel {
     main = d[2];
     tasks = java.util.Arrays.copyOfRange(d, 3, d.length);
     picture = PICTURES[day - 1];
+    save = SAVE[day - 1];
+  }
+
+  Duel tomorrow() {
+    return new Duel(until);
+  }
+
+  String dayName() {
+    return day == 7 ? "Sunday" : "Day " + day;
+  }
+
+  /** For the day's main line: a tick, or a "no" sign for "Don't ...". */
+  static int icon(String main) {
+    return main.startsWith("Don't") ? R.drawable.ui_ban : R.drawable.ui_check;
   }
 
   static boolean sameGameDay(long a, long b) {

@@ -105,6 +105,12 @@ public class SiteActivity extends Activity {
   /** The page asked for, if it is the site's (any app may start this one), else the front page. */
   private Uri address() {
     Uri at = getIntent().getData();
+    if (at != null && "las78page".equals(at.getScheme())) { // res/xml/shortcuts.xml
+      String part = at.getFragment();
+      at =
+          Uri.parse(
+              Settings.page(at.getSchemeSpecificPart()) + (part == null ? "" : "#" + part));
+    }
     if (at == null || !"https".equals(at.getScheme()) || !"la-s78.app".equals(at.getAuthority()))
       at = Uri.parse(Settings.page(""));
     return at.buildUpon().appendQueryParameter("app", "android").build(); // js/main.js

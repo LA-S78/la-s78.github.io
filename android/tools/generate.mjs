@@ -14,6 +14,15 @@ fs.rmSync(out, { recursive: true, force: true });
 for (const d of ['res/drawable', 'res/drawable-nodpi', 'src/app/las78/widgets'])
   fs.mkdirSync(path.join(out, d), { recursive: true });
 
+// The site tells older versions about this one (_deploy/android-app.json)
+const manifest = fs.readFileSync(path.join(android, 'AndroidManifest.xml'), 'utf8');
+const latest = JSON.parse(read('_deploy/android-app.json'));
+if (
+  !manifest.includes(`versionCode="${latest.code}"`) ||
+  !manifest.includes(`versionName="${latest.version}"`)
+)
+  throw new Error('_deploy/android-app.json and AndroidManifest.xml name different versions');
+
 // --- Themes ---
 const NAMES = {
   default: 'Plague',
@@ -74,10 +83,10 @@ function shapePath(tag) {
   }
   throw new Error(`An icon shape the app can't draw: ${tag}`);
 }
-function vector(name, svg) {
+function vector(name, svg, colour = '#FFFFFFFF') {
   const paths = (svg.match(/<[a-z][^>]*>/g) || []).map(
     (tag) =>
-      `  <path android:pathData="${shapePath(tag)}" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round"/>`,
+      `  <path android:pathData="${shapePath(tag)}" android:strokeColor="${colour}" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round"/>`,
   );
   fs.writeFileSync(
     path.join(out, `res/drawable/${name}.xml`),
@@ -85,11 +94,42 @@ function vector(name, svg) {
   );
 }
 const ui = read('_data/ui_icons.yml');
-for (const n of ['calendar', 'gift', 'check', 'ban']) {
+const icon = (n) => {
   const svg = ui.match(new RegExp(`^${n}: '(.*)'`, 'm'))?.[1];
   if (!svg) throw new Error(`No icon "${n}" in ui_icons.yml`);
-  vector(`ui_${n}`, svg);
-}
+  return svg;
+};
+for (const n of [
+  'calendar',
+  'gift',
+  'check',
+  'ban',
+  'castle',
+  'crown',
+  'target',
+  'swords',
+  'map',
+  'flame',
+])
+  vector(`ui_${n}`, icon(n));
+// Names for the small Today widget; a new event type goes by its first word until it's added
+const BRIEF = {
+  survival_battle: 'Survival',
+  kill_event: 'Kill Event',
+  kvk_battle: 'War',
+  rewards_open: 'Rewards',
+  rewards_close: 'Claim by',
+};
+// The shortcuts shown when the app's icon is held, in the site's first theme
+const plague = css.match(/\[data-theme-card="default"\] \{([^}]*)\}/)[1];
+const hex = (v) => plague.match(new RegExp(`--${v}: (#[0-9a-f]{6});`, 'i'))[1];
+for (const n of ['map', 'calendar', 'flame', 'castle'])
+  vector(`ui_${n}_gold`, icon(n), hex('accent-text'));
+fs.mkdirSync(path.join(out, 'res/values'), { recursive: true });
+fs.writeFileSync(
+  path.join(out, 'res/values/icons.xml'),
+  `<resources><color name="icon_back">${hex('surface-dark')}</color></resources>\n`,
+);
 const copyPicture = (from, name) => {
   fs.copyFileSync(
     path.join(site, 'images', from),
@@ -109,10 +149,12 @@ const types = read('_data/event_types.yml')
     // Events from before types were stored are known by their name
     const title = names.match(new RegExp(`^ {2}${id}_title: "([^"]*)"`, 'm'))?.[1];
     if (title) match.push(title);
+    const brief = BRIEF[id] || id.replace(/_.*/, '').replace(/^./, (c) => c.toUpperCase());
     if (icon) vector(`ev_${id}`, icon);
     if (picture) copyPicture(`events/${picture}`, `scene_${id}`);
-    return `    new EventType("${id}", ${icon ? `R.drawable.ev_${id}` : 'R.drawable.ui_calendar'}, ${picture ? `R.drawable.scene_${id}` : 0}, new String[] {${match.map((m) => JSON.stringify(m)).join(', ')}})`;
+    return `    new EventType("${id}", "${brief}", ${icon ? `R.drawable.ev_${id}` : 'R.drawable.ui_calendar'}, ${picture ? `R.drawable.scene_${id}` : 0}, new String[] {${match.map((m) => JSON.stringify(m)).join(', ')}})`;
   });
+copyPicture('background.webp', 'scene_site');
 copyPicture('events/alliance_duel.webp', 'scene_duel');
 for (let d = 1; d <= 6; d++) copyPicture(`guides/duel-day${d}.webp`, `duel_day${d}`);
 fs.copyFileSync(

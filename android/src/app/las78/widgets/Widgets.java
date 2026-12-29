@@ -6,9 +6,13 @@ import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 import android.text.format.DateFormat;
+import android.text.style.ForegroundColorSpan;
 import android.view.View;
 import android.widget.RemoteViews;
 import java.time.Instant;
@@ -20,16 +24,23 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Draws the three widgets. Times are given as clock times rather than "in 20 minutes": Android
+ * Draws the four widgets, each in the layout that fits its size. Times are given as clock times rather than "in 20 minutes": Android
  * redraws a widget about twice an hour, and a clock time stays right in between. The last day
  * before a battle uses Android's own counter, which ticks by itself.
  */
 final class Widgets {
-  static final int TODAY = 0, DUEL = 1, KW = 2;
-  static final Class<?>[] CLASSES = {TodayWidget.class, DuelWidget.class, KingdomWarWidget.class};
+  static final int TODAY = 0, DUEL = 1, KW = 2, OVERVIEW = 3;
+  static final Class<?>[] CLASSES = {
+    TodayWidget.class, DuelWidget.class, KingdomWarWidget.class, OverviewWidget.class
+  };
+  /** From these on, in dp, a widget has room for two columns, and for the overview's tabs. */
+  static final int WIDE = 230, TABS = 200;
+  /** What the tabs take from the height. */
+  private static final int TAB_ROW = 56;
   private static final long HOUR = 3600000L, DAY = 24 * HOUR;
   /** Older than this, the calendar's age is shown. */
   private static final long OLD = 3 * HOUR;
+  private static final int LIVE = 0xFF4ADE80;
 
   private Widgets() {}
 
@@ -50,15 +61,30 @@ final class Widgets {
     for (int kind = 0; kind < CLASSES.length; kind++)
       for (int id : manager.getAppWidgetIds(new ComponentName(context, CLASSES[kind]))) {
         any = true;
-        Bundle o = manager.getAppWidgetOptions(id);
-        // Upright, a widget is its least width and greatest height
-        int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
-        int h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);
-        manager.updateAppWidget(
-            id, draw(context, kind, data, now, w > 0 ? w : kind == TODAY ? 330 : 160,
-                h > 0 ? h : 160));
+        draw(context, manager, kind, id, data, now);
       }
     if (any) wakeAt(context, nextChange(data, now));
+  }
+
+  /** An overview whose tab was tapped. */
+  static void drawOne(Context context, int id) {
+    AppWidgetManager manager = AppWidgetManager.getInstance(context);
+    if (manager == null || id == 0) return;
+    draw(context, manager, OVERVIEW, id, Store.load(context), System.currentTimeMillis());
+  }
+
+  private static void draw(
+      Context context, AppWidgetManager manager, int kind, int id, CalendarData data, long now) {
+    Bundle o = manager.getAppWidgetOptions(id);
+    // Upright, a widget is its least width and greatest height
+    int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
+    int h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);
+    boolean large = kind == TODAY || kind == OVERVIEW;
+    manager.updateAppWidget(
+        id,
+        draw(
+            context, kind, id, OverviewWidget.tab(context, id), data, now,
+            w > 0 ? w : large ? 330 : 160, h > 0 ? h : kind == OVERVIEW ? 270 : 160));
   }
 
   /** The next moment something shown starts or ends. */
@@ -87,23 +113,223 @@ final class Widgets {
         .setWindow(AlarmManager.RTC, at + 1000, 10 * 60000L, wake);
   }
 
+  /** A layout filled in, and the scene to put behind it. */
+  private static final class Page {
+    final RemoteViews v;
+    int scene;
+    float strength, at = 1f;
+
+    Page(Context context, int layout) {
+      v = new RemoteViews(context.getPackageName(), layout);
+    }
+  }
+
+  /** `id`: the widget's, or 0 for a picture of one; `tab`: the overview's page. */
   static RemoteViews draw(
-      Context context, int kind, CalendarData data, long now, int widthDp, int heightDp) {
+      Context context, int kind, int id, int tab, CalendarData data, long now, int w, int h) {
     Theme t = new Settings(context).theme(day(now));
-    if (kind == TODAY) return today(context, t, data, now, widthDp, heightDp);
-    if (kind == DUEL) return duel(context, t, now, widthDp, heightDp);
-    return kingdomWar(context, t, data, now, widthDp, heightDp);
+    // Larger text on the phone fills a widget as a smaller widget would
+    float scale = Math.max(1f, context.getResources().getConfiguration().fontScale);
+    int across = Math.round(w / scale), down = Math.round(h / scale);
+    Page p =
+        kind == OVERVIEW
+            ? overview(context, t, id, tab, data, now, across, down)
+            : page(context, kind, t, data, now, across, down);
+    p.v.setImageViewBitmap(
+        R.id.backdrop, Backdrop.backdrop(context, t, w, h, p.scene, p.strength, p.at));
+    return p.v;
+  }
+
+  private static Page page(
+      Context context, int kind, Theme t, CalendarData data, long now, int w, int h) {
+    if (kind == TODAY) return today(context, t, data, now, w, h);
+    if (kind == DUEL) return duel(context, t, now, w, h);
+    return kingdomWar(context, t, data, now, w, h);
+  }
+
+  // --- Overview ---
+
+  private static final int[][] TAB_VIEWS = {
+    {R.id.tab0, R.id.tab0_fill, R.id.tab0_line, R.id.tab0_icon, R.id.tab0_name},
+    {R.id.tab1, R.id.tab1_fill, R.id.tab1_line, R.id.tab1_icon, R.id.tab1_name},
+    {R.id.tab2, R.id.tab2_fill, R.id.tab2_line, R.id.tab2_icon, R.id.tab2_name},
+    {R.id.tab3, R.id.tab3_fill, R.id.tab3_line, R.id.tab3_icon, R.id.tab3_name},
+  };
+  private static final int[] TAB_ICONS = {
+    R.drawable.ui_castle, R.drawable.ui_calendar, R.drawable.ui_target, R.drawable.ui_swords,
+  };
+  private static final String[] TAB_NAMES = {"Overview", "Today", "Duel", "War"};
+
+  static int tabView(int tab) {
+    return TAB_VIEWS[tab][0];
+  }
+
+  private static Page overview(
+      Context context, Theme t, int id, int tab, CalendarData data, long now, int w, int h) {
+    if (w < WIDE) return overviewSmall(context, t, data, now, h);
+    if (h < TABS) return overviewPage(context, t, data, now, h);
+    Page p = new Page(context, R.layout.overview);
+    for (int i = 0; i < TAB_VIEWS.length; i++) {
+      boolean on = i == tab;
+      int[] view = TAB_VIEWS[i];
+      p.v.setInt(view[1], "setColorFilter", on ? t.dark : t.card);
+      p.v.setInt(view[1], "setImageAlpha", on ? 255 : 190);
+      p.v.setInt(view[2], "setColorFilter", on ? t.accent : t.border);
+      p.v.setInt(view[2], "setImageAlpha", on ? 255 : 115);
+      p.v.setImageViewResource(view[3], TAB_ICONS[i]);
+      p.v.setInt(view[3], "setColorFilter", t.accent);
+      text(p.v, view[4], TAB_NAMES[i], on ? t.text : t.muted);
+      p.v.setContentDescription(view[0], TAB_NAMES[i] + (on ? ", chosen" : ""));
+      if (id == 0) continue; // the widgets' screen listens to its own
+      Intent tap =
+          new Intent(context, OverviewWidget.class)
+              .setAction(OverviewWidget.TAB)
+              .setData(Uri.fromParts("tab", id + "/" + i, null)) // one of its own for each
+              .addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
+              .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+              .putExtra(OverviewWidget.TAB, i);
+      p.v.setOnClickPendingIntent(
+          view[0],
+          PendingIntent.getBroadcast(
+              context, 0, tap, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+    }
+    int room = h - TAB_ROW;
+    Page inside =
+        tab == 0
+            ? overviewPage(context, t, data, now, room)
+            : page(context, tab == 1 ? TODAY : tab == 2 ? DUEL : KW, t, data, now, w, room);
+    p.v.removeAllViews(R.id.page);
+    p.v.addView(R.id.page, inside.v);
+    p.scene = inside.scene;
+    p.strength = inside.strength;
+    p.at = inside.at;
+    return p;
+  }
+
+  /** A line each: the Capitol, what's on, the Duel's day and the next battle. */
+  private static Page overviewPage(
+      Context context, Theme t, CalendarData data, long now, int h) {
+    Page p = new Page(context, R.layout.overview_page);
+    p.scene = R.drawable.scene_site;
+    p.strength = .3f;
+    open(context, p.v, android.R.id.background, "");
+    p.v.removeAllViews(R.id.rows);
+    boolean labels = h >= 145;
+    boolean seats = data != null && !data.seats.isEmpty();
+
+    if (seats) {
+      CalendarData.Seat s = data.seats.get(0);
+      CharSequence next = s.when;
+      if (data.seats.size() > 1) {
+        CalendarData.Seat n = data.seats.get(1);
+        next =
+            new SpannableStringBuilder("Next ")
+                .append(colored(n, t)).append(" ").append(n.when.replace("Friday", "Fri"));
+      }
+      RemoteViews r =
+          overviewRow(context, t, labels, R.drawable.ui_crown, s.label, s.who, next, t.muted);
+      r.setTextColor(R.id.row_name, color(s, t));
+      r.setViewVisibility(R.id.row_line, View.INVISIBLE); // nothing above it
+      add(context, p.v, r, "calendar.html");
+    }
+
+    CalendarData.Event e = data == null ? null : current(data, now);
+    RemoteViews event =
+        e == null
+            ? overviewRow(
+                context, t, labels, R.drawable.ui_calendar, "Events",
+                data == null ? "Waiting for the calendar" : "Nothing on the calendar", "", t.muted)
+            : overviewRow(
+                context, t, labels, icon(e), e.live(now) ? "On now" : "Next", e.title,
+                when(context, e, now, false), e.live(now) ? LIVE : t.muted);
+    if (!seats) event.setViewVisibility(R.id.row_line, View.INVISIBLE);
+    add(context, p.v, event, "calendar.html");
+
+    Duel d = new Duel(now);
+    add(
+        context, p.v,
+        overviewRow(
+            context, t, labels, R.drawable.ui_target, "Duel · " + d.dayName(), d.name, d.main,
+            t.muted),
+        "guides/duel.html");
+
+    War war = new War(context, data, now);
+    RemoteViews r =
+        overviewRow(
+            context, t, labels, R.drawable.ui_swords, "Kingdom War", war.big, war.when, t.muted);
+    war.show(r, R.id.row_name, R.id.ticking, t);
+    add(context, p.v, r, "guides/kingdom.html");
+    return p;
+  }
+
+  private static RemoteViews overviewRow(
+      Context context, Theme t, boolean labels, int icon, String label, String name,
+      CharSequence when, int color) {
+    RemoteViews r = new RemoteViews(context.getPackageName(), R.layout.overview_row);
+    line(r, R.id.row_line, t);
+    r.setImageViewResource(R.id.row_icon, icon);
+    r.setInt(R.id.row_icon, "setColorFilter", t.accent);
+    r.setViewVisibility(R.id.row_label, labels ? View.VISIBLE : View.GONE);
+    text(r, R.id.row_label, label, t.accent);
+    text(r, R.id.row_name, name, t.text);
+    text(r, R.id.row_when, when, color);
+    return r;
+  }
+
+  private static void add(Context context, RemoteViews v, RemoteViews row, String page) {
+    open(context, row, R.id.row, page);
+    v.addView(R.id.rows, row);
+  }
+
+  /** What's on (or what's next), and what follows it. */
+  private static Page overviewSmall(
+      Context context, Theme t, CalendarData data, long now, int h) {
+    Page p = new Page(context, R.layout.overview_small);
+    p.strength = .45f;
+    open(context, p.v, android.R.id.background, "calendar.html");
+    CalendarData.Event e = data == null ? null : current(data, now), then = null;
+    if (e != null)
+      for (CalendarData.Event x : data.events)
+        if (then == null && x != e && x.start > now && x.start >= e.start) then = x;
+    boolean live = e != null && e.live(now);
+    text(p.v, R.id.label, live ? "On now" : "Next", t.accent);
+    text(
+        p.v, R.id.title,
+        data == null ? "Waiting for the calendar" : e == null ? "Nothing yet" : e.title, t.heading);
+    text(p.v, R.id.when, e == null ? "" : when(context, e, now, false), live ? LIVE : t.muted);
+    if (e != null) p.scene = scene(e);
+    p.v.setViewVisibility(R.id.after, then == null || h < 145 ? View.GONE : View.VISIBLE);
+    line(p.v, R.id.line, t);
+    text(p.v, R.id.after_name, then == null ? "" : (live ? "Next: " : "Then: ") + then.title, t.muted);
+    text(p.v, R.id.after_when, then == null ? "" : when(context, then, now, false), t.muted);
+    Duel d = new Duel(now);
+    p.v.setViewVisibility(R.id.duel, h < 230 ? View.GONE : View.VISIBLE);
+    line(p.v, R.id.duel_line, t);
+    text(p.v, R.id.duel_label, "Duel · " + d.dayName(), t.accent);
+    text(p.v, R.id.duel_name, d.name, t.text);
+    text(p.v, R.id.duel_main, d.main, t.muted);
+    return p;
+  }
+
+  /** The first event under way, else the next. The rewards' last hour is a deadline, not one. */
+  private static CalendarData.Event current(CalendarData data, long now) {
+    for (CalendarData.Event e : data.events)
+      if (e.live(now) && !deadline(e)) return e;
+    return data.next(now, null);
   }
 
   // --- Today ---
 
-  private static RemoteViews today(
+  private static Page today(
       Context context, Theme t, CalendarData data, long now, int w, int h) {
-    RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.today);
+    Page p = new Page(context, R.layout.today);
+    p.strength = .4f;
+    RemoteViews v = p.v;
+    boolean small = w < WIDE;
     v.removeAllViews(R.id.rows);
-    open(context, v, TODAY, "calendar.html");
+    open(context, v, android.R.id.background, "calendar.html");
     List<CalendarData.Seat> seats = data == null ? null : data.seats;
-    int shown = seats == null ? 0 : seats.size();
+    int shown = seats == null || small ? 0 : seats.size();
     v.setViewVisibility(R.id.seats, shown > 0 ? View.VISIBLE : View.GONE);
     v.setViewVisibility(R.id.seat2, shown > 1 ? View.VISIBLE : View.GONE);
     v.setViewVisibility(R.id.seat_line, shown > 1 ? View.VISIBLE : View.GONE);
@@ -113,62 +339,99 @@ final class Widgets {
     if (shown > 1)
       seat(v, seats.get(1), t, R.id.seat2_label, R.id.seat2_who, R.id.seat2_when);
 
-    String note = null;
-    int scene = 0;
+    v.setViewVisibility(R.id.label, small ? View.VISIBLE : View.GONE);
+    String note = null, label = "Today";
     if (data == null) {
-      row(context, v, t, R.drawable.ui_calendar, "Waiting for the calendar", "", t.muted);
+      row(
+          context, v, t, small, R.drawable.ui_calendar,
+          small ? "Waiting…" : "Waiting for the calendar", "", t.muted);
     } else {
       List<CalendarData.Event> list = data.today(now);
-      int room = Math.max(1, Math.min(6, (h - 20 - (shown > 0 ? 50 : 0)) / 28));
+      int room = Math.max(1, Math.min(6, (h - 20 - (small ? 20 : shown > 0 ? 50 : 0)) / 28));
       if (list.isEmpty()) {
         CalendarData.Event next = data.next(now, null);
         if (next == null) note = "Nothing on the calendar";
         else {
-          row(context, v, t, next, "Next: " + next.title, now);
-          scene = scene(next);
+          label = "Next";
+          if (!small) row(context, v, t, false, next, "Next: " + next.title, now);
+          int left = small ? Math.min(3, room) : 0;
+          for (CalendarData.Event e : data.events)
+            if (e.end > now && left-- > 0) row(context, v, t, true, e, e.title, now);
+          p.scene = scene(next);
         }
       } else {
         int n = Math.min(room, list.size());
         if (list.size() > n && n > 1) n--; // its line says how many more
-        for (int i = 0; i < n; i++) row(context, v, t, list.get(i), list.get(i).title, now);
-        scene = scene(list.get(0));
+        for (int i = 0; i < n; i++) row(context, v, t, small, list.get(i), list.get(i).title, now);
+        p.scene = scene(list.get(0));
         if (list.size() > n) note = (list.size() - n) + " more today";
       }
       long at = Store.fetchedAt(context);
-      if (now - at > OLD) note = "Last updated " + clock(context, at, now);
+      if (now - at > OLD) note = (small ? "Updated " : "Last updated ") + clock(context, at, now);
     }
     v.setViewVisibility(R.id.note, note == null ? View.GONE : View.VISIBLE);
     text(v, R.id.note, note == null ? "" : note, t.muted);
-    v.setImageViewBitmap(
-        R.id.backdrop, Backdrop.backdrop(context, t, w, h, scene, .4f, 1f));
-    return v;
+    text(v, R.id.label, label, t.accent);
+    return p;
   }
 
   private static void seat(
       RemoteViews v, CalendarData.Seat s, Theme t, int label, int who, int when) {
     text(v, label, s.label, t.accent);
-    text(v, who, s.who, s.color == 0 ? t.text : Backdrop.readable(s.color));
+    text(v, who, s.who, color(s, t));
     text(v, when, s.when, t.muted);
+  }
+
+  private static int color(CalendarData.Seat s, Theme t) {
+    return s.color == 0 ? t.text : Backdrop.readable(s.color);
+  }
+
+  /** Whose seat it is, in their colour, for the middle of a line. */
+  private static CharSequence colored(CalendarData.Seat s, Theme t) {
+    SpannableStringBuilder who = new SpannableStringBuilder(s.who);
+    who.setSpan(
+        new ForegroundColorSpan(color(s, t)), 0, who.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    return who;
   }
 
   private static int scene(CalendarData.Event e) {
     return e.type == null ? 0 : e.type.scene;
   }
 
-  private static void row(
-      Context context, RemoteViews v, Theme t, CalendarData.Event e, String name, long now) {
-    boolean live = e.live(now);
-    // The rewards' closing event is the hour before: its end is the deadline
-    boolean deadline = e.typeId.equals("rewards_close");
-    String when = clock(context, live || deadline ? e.end : e.start, now);
-    row(
-        context, v, t, e.type == null ? R.drawable.ui_calendar : e.type.icon, name,
-        live && !deadline ? "● until " + when : when, live ? 0xFF4ADE80 : t.muted);
+  private static int icon(CalendarData.Event e) {
+    return e.type == null ? R.drawable.ui_calendar : e.type.icon;
+  }
+
+  /** The rewards' closing event is the hour before: its end is the deadline. */
+  private static boolean deadline(CalendarData.Event e) {
+    return e.typeId.equals("rewards_close");
+  }
+
+  /** `small`: no "until", and the time within a day, else the weekday alone. */
+  private static String when(Context context, CalendarData.Event e, long now, boolean small) {
+    boolean live = e.live(now) && !deadline(e);
+    if (live && small) return "● now";
+    long at = live || deadline(e) ? e.end : e.start;
+    if (small && at - now >= DAY)
+      return day(at).getDayOfWeek().getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
+    String when = clock(context, at, small ? at : now);
+    return live ? "● until " + when : when;
   }
 
   private static void row(
-      Context context, RemoteViews v, Theme t, int icon, String name, String when, int color) {
-    RemoteViews r = new RemoteViews(context.getPackageName(), R.layout.event_row);
+      Context context, RemoteViews v, Theme t, boolean small, CalendarData.Event e, String name,
+      long now) {
+    row(
+        context, v, t, small, icon(e), small && e.type != null ? e.type.brief(name) : name,
+        when(context, e, now, small), e.live(now) && !deadline(e) ? LIVE : t.muted);
+  }
+
+  private static void row(
+      Context context, RemoteViews v, Theme t, boolean small, int icon, String name, String when,
+      int color) {
+    RemoteViews r =
+        new RemoteViews(
+            context.getPackageName(), small ? R.layout.event_row_small : R.layout.event_row);
     line(r, R.id.row_line, t);
     r.setImageViewResource(R.id.row_icon, icon);
     r.setInt(R.id.row_icon, "setColorFilter", t.accent);
@@ -179,43 +442,55 @@ final class Widgets {
 
   // --- Duel day ---
 
-  private static RemoteViews duel(Context context, Theme t, long now, int w, int h) {
-    Duel d = new Duel(now);
-    boolean wide = w >= 230;
-    RemoteViews v =
-        new RemoteViews(context.getPackageName(), wide ? R.layout.duel_wide : R.layout.duel_small);
-    open(context, v, DUEL, "guides/duel.html");
-    String day = d.day == 7 ? "Sunday" : "Day " + d.day;
-    text(v, R.id.label, (wide ? "Alliance Duel · " : "Duel · ") + day, t.accent);
+  private static Page duel(Context context, Theme t, long now, int w, int h) {
+    Duel d = new Duel(now), next = d.tomorrow();
+    boolean wide = w >= WIDE;
+    Page p = new Page(context, wide ? R.layout.duel_wide : R.layout.duel_small);
+    RemoteViews v = p.v;
+    open(context, v, android.R.id.background, "guides/duel.html");
+    text(v, R.id.label, (wide ? "Alliance Duel · " : "Duel · ") + d.dayName(), t.accent);
     text(v, R.id.title, wide ? d.title : d.name, t.heading);
     text(v, R.id.until, "Until " + clock(context, d.until, d.until), t.muted);
+    v.removeAllViews(R.id.tasks1);
+    boolean tomorrow = h >= (wide ? 200 : 240);
+    v.setViewVisibility(R.id.tomorrow, tomorrow ? View.VISIBLE : View.GONE);
+    line(v, R.id.line, t);
+    text(v, R.id.tomorrow_label, wide ? "Tomorrow · " + next.title : "Tomorrow", t.accent);
+    text(v, R.id.tomorrow_name, next.name, t.text);
+    v.setViewVisibility(R.id.tomorrow_name, wide ? View.GONE : View.VISIBLE);
+    text(v, R.id.tomorrow_save, next.save, wide ? t.text : t.muted);
     if (wide) {
-      v.removeAllViews(R.id.tasks1);
       v.removeAllViews(R.id.tasks2);
       task(context, v, R.id.tasks1, t, d.main, true);
       for (int i = 0; i < 5; i++)
         task(
             context, v, i % 2 == 0 ? R.id.tasks2 : R.id.tasks1, t,
             i < d.tasks.length ? d.tasks[i] : "", false);
-      v.setImageViewBitmap(
-          R.id.backdrop,
-          Backdrop.backdrop(context, t, w, h, R.drawable.scene_duel, .45f, 1f));
+      p.scene = R.drawable.scene_duel;
+      p.strength = .45f;
     } else {
       text(v, R.id.main, d.main, t.text);
-      boolean picture = d.picture != 0 && h >= 145;
+      v.setImageViewResource(R.id.main_icon, Duel.icon(d.main));
+      v.setInt(R.id.main_icon, "setColorFilter", t.accent);
+      boolean picture = d.picture != 0 && h >= 120 && w >= 140;
       v.setViewVisibility(R.id.picture, picture ? View.VISIBLE : View.GONE);
-      if (picture) v.setImageViewBitmap(R.id.picture, Backdrop.tile(context, d.picture, 56));
-      v.setImageViewBitmap(R.id.backdrop, Backdrop.backdrop(context, t, w, h, 0, 0, 0));
+      if (picture) v.setImageViewBitmap(R.id.picture, Backdrop.tile(context, d.picture, 42));
+      int room = (h - 112 - (tomorrow ? 94 : 0)) / 20;
+      for (int i = 0; i < Math.min(room, d.tasks.length); i++) {
+        RemoteViews r = new RemoteViews(context.getPackageName(), R.layout.duel_task);
+        r.setInt(R.id.task_icon, "setColorFilter", t.accent);
+        text(r, R.id.task, d.tasks[i], t.text);
+        v.addView(R.id.tasks1, r);
+      }
     }
-    return v;
+    return p;
   }
 
   private static void task(
       Context context, RemoteViews v, int list, Theme t, String words, boolean main) {
     RemoteViews r = new RemoteViews(context.getPackageName(), R.layout.task_row);
-    boolean warn = words.startsWith("Don't");
     r.setImageViewResource(
-        R.id.task_icon, !main ? R.drawable.dot : warn ? R.drawable.ui_ban : R.drawable.ui_check);
+        R.id.task_icon, main ? Duel.icon(words) : R.drawable.dot);
     r.setInt(R.id.task_icon, "setColorFilter", t.accent);
     r.setViewVisibility(R.id.task_icon, words.isEmpty() ? View.INVISIBLE : View.VISIBLE);
     text(r, R.id.task, words, main ? t.heading : t.text);
@@ -224,59 +499,98 @@ final class Widgets {
 
   // --- Kingdom War ---
 
-  private static RemoteViews kingdomWar(
-      Context context, Theme t, CalendarData data, long now, int w, int h) {
-    RemoteViews v = new RemoteViews(context.getPackageName(), R.layout.kingdom_war);
-    open(context, v, KW, "guides/kingdom.html");
-    text(v, R.id.label, "Kingdom War", t.accent);
-    CalendarData.Event battle = data == null ? null : data.next(now, "kvk_battle");
-    String big, when;
-    boolean ticking = false;
-    if (data == null) {
-      big = "…";
-      when = "Waiting for the calendar";
-    } else if (battle == null) {
-      big = "None yet";
-      when = "No battle on the calendar";
-    } else if (battle.live(now)) {
-      big = "Now";
-      when = "Until about " + clock(context, battle.end, now);
-    } else {
-      long left = battle.start - now;
-      ticking = left <= DAY;
-      big = left / DAY + "d " + (left % DAY) / HOUR + "h";
-      when = clock(context, battle.start, now);
-      if (ticking)
-        v.setChronometer(R.id.ticking, SystemClock.elapsedRealtime() + left, null, true);
-    }
-    v.setChronometerCountDown(R.id.ticking, true);
-    v.setViewVisibility(R.id.ticking, ticking ? View.VISIBLE : View.GONE);
-    v.setViewVisibility(R.id.big, ticking ? View.GONE : View.VISIBLE);
-    v.setTextColor(R.id.ticking, t.text);
-    text(v, R.id.big, big, t.text);
-    text(v, R.id.when, when, t.muted);
+  /** The next battle: how long until it, and when. */
+  private static final class War {
+    final String big, when;
+    final boolean ticking;
+    final long left;
 
-    // The reward chests: when they close if they're open, else when they open. The closing
-    // event is the hour before, so its end is the deadline.
+    War(Context context, CalendarData data, long now) {
+      CalendarData.Event battle = data == null ? null : data.next(now, "kvk_battle");
+      left = battle == null || battle.live(now) ? 0 : battle.start - now;
+      ticking = left > 0 && left <= DAY;
+      if (data == null) {
+        big = "…";
+        when = "Waiting for the calendar";
+      } else if (battle == null) {
+        big = "None yet";
+        when = "No battle on the calendar";
+      } else if (left == 0) {
+        big = "Now";
+        when = "Until about " + clock(context, battle.end, now);
+      } else {
+        big = left / DAY + "d " + (left % DAY) / HOUR + "h";
+        when = clock(context, battle.start, now);
+      }
+    }
+
+    /** In words, or by Android's own counter on the last day. */
+    void show(RemoteViews v, int words, int counter, Theme t) {
+      if (ticking)
+        v.setChronometer(counter, SystemClock.elapsedRealtime() + left, null, true);
+      v.setChronometerCountDown(counter, true);
+      v.setViewVisibility(counter, ticking ? View.VISIBLE : View.GONE);
+      v.setViewVisibility(words, ticking ? View.GONE : View.VISIBLE);
+      v.setTextColor(counter, t.text);
+      text(v, words, big, t.text);
+    }
+  }
+
+  private static Page kingdomWar(
+      Context context, Theme t, CalendarData data, long now, int w, int h) {
+    boolean wide = w >= WIDE + 40; // its two columns are words, not a list
+    Page p = new Page(context, wide ? R.layout.kingdom_war_wide : R.layout.kingdom_war);
+    p.scene = R.drawable.scene_kvk_battle;
+    p.strength = .5f;
+    p.at = .78f;
+    RemoteViews v = p.v;
+    open(context, v, android.R.id.background, "guides/kingdom.html");
+    text(v, R.id.label, "Kingdom War", t.accent);
+    War war = new War(context, data, now);
+    war.show(v, R.id.big, R.id.ticking, t);
+    text(v, R.id.when, war.when, t.muted);
+
+    // The reward chests: when they close if they're open, else when they open
     CalendarData.Event open = data == null ? null : data.next(now, "rewards_open");
     CalendarData.Event close = data == null ? null : data.next(now, "rewards_close");
     boolean opens = open != null && open.start > now && (close == null || open.start < close.end);
     long at = opens ? open.start : close != null ? close.end : 0;
-    v.setViewVisibility(R.id.rewards, at > 0 && h >= 120 ? View.VISIBLE : View.GONE);
+    boolean rewards = at > 0 && (wide || h >= 120);
+    v.setViewVisibility(R.id.rewards, rewards ? View.VISIBLE : View.GONE);
     line(v, R.id.line, t);
-    v.setImageViewResource(R.id.rewards_icon, R.drawable.ui_gift);
-    v.setInt(R.id.rewards_icon, "setColorFilter", t.accent);
-    text(v, R.id.rewards_name, opens ? "Rewards open" : "Rewards close", t.text);
-    text(v, R.id.rewards_when, at > 0 ? clock(context, at, now) : "", t.muted);
-    v.setImageViewBitmap(
-        R.id.backdrop,
-        Backdrop.backdrop(context, t, w, h, R.drawable.scene_kvk_battle, .5f, .78f));
-    return v;
+    text(v, R.id.rewards_name, opens ? "Rewards open" : "Rewards close", wide ? t.accent : t.text);
+    text(v, R.id.rewards_when, at > 0 ? clock(context, at, now) : "", wide ? t.text : t.muted);
+    if (!wide) {
+      v.setImageViewResource(R.id.rewards_icon, R.drawable.ui_gift);
+      v.setInt(R.id.rewards_icon, "setColorFilter", t.accent);
+      return p;
+    }
+
+    // Who takes the Capitol next, else who has it
+    int seats = data == null ? 0 : data.seats.size();
+    boolean capitol = seats > 0 && (!rewards || h >= 130);
+    v.setViewVisibility(R.id.capitol, capitol ? View.VISIBLE : View.GONE);
+    v.setViewVisibility(R.id.capitol_line, rewards ? View.VISIBLE : View.GONE);
+    line(v, R.id.capitol_line, t);
+    if (capitol) {
+      CalendarData.Seat s = data.seats.get(seats - 1);
+      boolean next = s.label.equals("Next");
+      text(v, R.id.capitol_name, next ? "Capitol" : s.label, t.accent);
+      text(
+          v, R.id.capitol_when,
+          new SpannableStringBuilder(colored(s, t))
+              .append(
+                  !next ? "" : s.when.equals("Today") ? " takes it today" : " takes it Fri"),
+          t.text);
+    }
+    v.setViewVisibility(R.id.line, rewards || capitol ? View.VISIBLE : View.GONE);
+    v.setViewVisibility(R.id.dates, rewards || capitol ? View.VISIBLE : View.GONE);
+    return p;
   }
 
   // --- Shared ---
 
-  private static void text(RemoteViews v, int id, String words, int color) {
+  private static void text(RemoteViews v, int id, CharSequence words, int color) {
     v.setTextViewText(id, words);
     v.setTextColor(id, color);
   }
@@ -297,12 +611,12 @@ final class Widgets {
     return d.getDayOfWeek().getDisplayName(TextStyle.SHORT, Locale.ENGLISH) + " " + time;
   }
 
-  /** A tap opens the site's page in the app. */
-  private static void open(Context context, RemoteViews v, int kind, String page) {
+  /** A tap on `view` opens the site's page in the app. */
+  private static void open(Context context, RemoteViews v, int view, String page) {
     v.setOnClickPendingIntent(
-        android.R.id.background,
+        view,
         PendingIntent.getActivity(
-            context, kind, SiteActivity.at(context, page),
+            context, 0, SiteActivity.at(context, page),
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
   }
 }

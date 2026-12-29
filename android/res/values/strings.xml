@@ -2,6 +2,11 @@
 <resources>
   <string name="app_name">LA Hub</string>
   <string name="widgets">Widgets</string>
+  <string name="map">Map</string>
+  <string name="calendar">Calendar</string>
+  <string name="lantern">Lantern</string>
+  <string name="widget_overview">Overview</string>
+  <string name="widget_overview_help">Everything at a glance, with tabs for today, the Duel and Kingdom War</string>
   <string name="widget_today">Today</string>
   <string name="widget_today_help">Who holds the Capitol and today\'s events</string>
   <string name="widget_duel">Duel day</string>

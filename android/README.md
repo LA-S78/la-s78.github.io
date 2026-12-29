@@ -1,7 +1,8 @@
 # LA Hub (Android)
 
-The site and three Home screen widgets in one app: **Today** (who holds the Capitol and today's
-events), **Duel day** and **Kingdom War**. It is not part of the website's build.
+The site and four Home screen widgets in one app: **Today** (who holds the Capitol and today's
+events), **Duel day**, **Kingdom War**, and **Overview**, which has the three as tabs and a page
+with a line from each. It is not part of the website's build.
 
 ## The site in the app
 
@@ -14,7 +15,7 @@ events), **Duel day** and **Kingdom War**. It is not part of the website's build
   SHA-256 added there first.** Google Play signs with a key of its own, so that one too.
 - The app opens its first page with `?app=android`; `js/main.js` keeps that for the visit and shows
   **Phone Widgets** in the account menu, which opens the widgets' screen. Holding the app's icon
-  opens it too.
+  opens it too, or the map, calendar or Lantern (`res/xml/shortcuts.xml`).
 - Each page sends the theme's colours to the app (`js/android-app.js`), a person's own palettes
   included. A site opened in an ordinary browser tab can't do this.
 
@@ -33,6 +34,9 @@ events), **Duel day** and **Kingdom War**. It is not part of the website's build
 - They take the theme the site last sent, or one chosen on the widgets' screen. A season's theme ends
   with the season even if the site isn't opened. A theme changed in a browser tab reaches them the
   next time the app is opened.
+- Each picks its layout by its size (`Widgets.java`); larger text on the phone counts as a smaller
+  widget. The overview needs three rows for its tabs. Tabs are taps, as sideways swipes belong to the
+  Home screen, and each widget remembers its own.
 - Android redraws widgets about twice an hour and may be some minutes late, so times are clock times. The
   last day before a battle uses Android's own ticking counter.
 
@@ -43,5 +47,8 @@ Gradle and no outside library. Two traps:
 
 - `ANDROID_JAR` must be Android 12.1's (API 32): Ubuntu's `aapt2` can't read Android 15's.
 - The signing key is **never** in this repository (it is public). A build signed with another key
-  won't install over the app; it has to be removed first. Raise `versionCode` in
-  `AndroidManifest.xml` for every update.
+  won't install over the app; it has to be removed first.
+
+For every update, raise the version in `AndroidManifest.xml` and in `_deploy/android-app.json` (the
+build checks they agree). The site serves the second one, and the widgets' screen of an older app
+then says a new version is available: merge it only once people can get the new app.
