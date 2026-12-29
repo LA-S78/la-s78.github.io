@@ -46,6 +46,18 @@ import {
   trailAt,
 } from './lantern-fireworks.js';
 import {
+  LEAP,
+  OUT,
+  PEEK_FOR,
+  PLACES,
+  PLACES_NEAR,
+  outAt,
+  paintCat,
+  paintTail,
+  peekAt,
+  rustleAt,
+} from './lantern-cat.js';
+import {
   AWAKE,
   DRAGON,
   DRAGON_NEAR,
@@ -102,6 +114,7 @@ const LIVE_TESTS = [
   'works',
   'imps',
   'dragon',
+  'cat',
   'torches',
   'chest',
   'end',
@@ -326,7 +339,7 @@ async function api(method, body, { place = false, what = '1' } = {}) {
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)
     const shown =
-      /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab|rocket|snowball|hoard)$/.test(
+      /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab|rocket|snowball|hoard|cat)$/.test(
         body?.action || '',
       );
     init.body = JSON.stringify({
@@ -1596,6 +1609,7 @@ const eventTitle = (ev) =>
           works: 'works_title',
           imps: 'imps_title',
           dragon: 'dragon_title',
+          cat: 'cat_title',
           torches: 'torches_title',
           chest: 'chest_title',
         }[ev.kind] || 'thief_title',
@@ -1622,10 +1636,12 @@ function drawEvent() {
   tellEnded(ev);
   drawEventArt(ev);
   // (the fireworks' stays while they're in the sky, the imps' until their last
-  // snowball lands: its outcome takes its place)
-  const open = Boolean(ev?.on || worksUp(ev) || (ev?.kind === 'imps' && impsBusy(ev)));
+  // snowball lands, the cat's until it's out: its outcome takes its place)
+  const open = Boolean(
+    ev?.on || worksUp(ev) || (ev?.kind === 'imps' && impsBusy(ev)) || catLeaping(ev),
+  );
   box.hidden = !open;
-  if (!['imps', 'dragon'].includes(ev?.kind) || !open) {
+  if (!['imps', 'dragon', 'cat'].includes(ev?.kind) || !open) {
     $('ln-event-said').textContent = '';
     for (const el of [$('ln-event-title'), $('ln-event-text'), box]) el.style.minHeight = '';
   }
@@ -1736,6 +1752,21 @@ function drawEvent() {
         })
         .join('') +
       `<span class="ln-balls" role="img" aria-label="${esc(t('imps_left', { n: ev.left }))}">${Array.from({ length: ev.balls }, (_, i) => `<i${i < ev.left ? '' : ' class="is-thrown"'}></i>`).join('')}</span>`;
+    holdBox(box, ev);
+  } else if (ev.kind === 'cat') {
+    // A button a place, by its picture (the places themselves can be pressed too: pressCat)
+    const over = !ev.on || catTime(ev) >= 0;
+    $('ln-event-title').textContent = ev.on ? eventTitle(ev) : t('cat_out');
+    $('ln-event-text').textContent = !ev.on
+      ? ''
+      : t(ev.mine ? 'cat_mine' : 'cat_text', { when: until });
+    acts.innerHTML = ev.places
+      .map((id, i) => {
+        const cls = `${ev.mine === i + 1 ? ' is-mine' : ''}${ev.home === i ? ' is-home' : ''}`;
+        const name = esc(t(`cat_${id}`));
+        return `<button type="button" class="btn ln-ev-btn ln-hide${cls}" data-ev="cat" data-spot="${i}" aria-label="${name}" title="${name}" aria-pressed="${ev.mine === i + 1}"${ev.mine || over ? ' disabled' : ''}><img src="${EVENT_ART}hide-${i}.webp" alt="" width="300" height="${[390, 350, 303, 333][i]}"></button>`;
+      })
+      .join('');
     holdBox(box, ev);
   } else if (ev.kind === 'dragon') {
     // One button: what the next handful brings, or what this player has; Kek's is the ride
@@ -1869,19 +1900,21 @@ function eventOutcome(ev) {
                 ? impsOutcome(ev, names)
                 : ev.kind === 'dragon'
                   ? dragonOutcome(ev)
-                  : ev.kind === 'torches'
-                    ? solved
-                      ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
-                      : t('torches_dark')
-                    : ev.kind === 'chest'
-                      ? chestOutcome(ev, solved, names)
-                      : ev.kind === 'gale'
-                        ? solved
-                          ? t('gale_calmed', { names })
-                          : t('gale_passed')
-                        : ev.caught
-                          ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-                          : t('thief_escaped');
+                  : ev.kind === 'cat'
+                    ? catOutcome(ev, names)
+                    : ev.kind === 'torches'
+                      ? solved
+                        ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
+                        : t('torches_dark')
+                      : ev.kind === 'chest'
+                        ? chestOutcome(ev, solved, names)
+                        : ev.kind === 'gale'
+                          ? solved
+                            ? t('gale_calmed', { names })
+                            : t('gale_passed')
+                          : ev.caught
+                            ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+                            : t('thief_escaped');
   // (a wish's or a grab's own sticker was told with it: again here, it would read as a second one)
   const gifts = (ev.gifts || [])
     .filter((g) => !(OWN_GIFTS.includes(ev.kind) && g.mine))
@@ -1926,6 +1959,8 @@ function tellEnded(ev) {
   if (worksUp(ev) && worksTime(ev) < worksPlan(ev).finale) return;
   // (nor how the snowball fight did before its last snowball has landed)
   if (ev?.kind === 'imps' && !ev.on && impsBusy(ev)) return;
+  // (nor where the cat was before it's out)
+  if (catLeaping(ev)) return;
   if (!ev || ev.on || state.toldEnd === ev.at || stored(TOLD_END_KEY) === String(ev.at)) return;
   toldEnd(ev.at);
   if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
@@ -1944,6 +1979,10 @@ const EVENT_ART = '/images/lantern/events/';
 /** A small event picture on a button (the barrel, the coin pouch, the kindling). */
 const icon = (name, w, h) =>
   `<img class="ln-barrel" src="${EVENT_ART}${name}.webp" alt="" width="${Math.round((w * 24) / h)}" height="24">`;
+
+/** Where the cat was, and who guessed right. */
+const catOutcome = (ev, names) =>
+  `${t(`cat_was_${ev.places[ev.home]}`)} ${names ? t('cat_right', { names, coins: ev.bonus }) : t('cat_nobody')}`;
 
 /** How the dragon's visit ended, and who has gold from it. */
 function dragonOutcome(ev) {
@@ -2707,6 +2746,144 @@ function pressDragon(e) {
   if (btn && !btn.disabled) helpEvent(btn);
 }
 
+// The hiding cat (api/_lantern_events.js 'cat'; js/lantern-cat.js): what's drawn of the event begun `at`;
+// `out`: when this page saw it come out (0: not yet)
+const cat = { at: 0, raf: 0, drew: 0, out: 0, asked: false, told: false };
+const catPlaces = () => ($('ln-app').classList.contains('has-scene') ? PLACES : PLACES_NEAR);
+/** Seconds since its time was up (before: below 0). */
+const catTime = (ev) => (serverNow() - ev.until) / 1000;
+/** Whether it's on its way out: how it went is told once it's there. */
+const catLeaping = (ev) =>
+  ev?.kind === 'cat' &&
+  !ev.on &&
+  cat.at === ev.at &&
+  (cat.out ? since(cat.out) < LEAP + 0.5 : !cat.told);
+
+/** The four places on the scene, the cat's tail behind one now and then, and at the end the cat. */
+function drawCat(ev = state.data?.beacon.event) {
+  const box = $('ln-hiding');
+  const mine = ev?.kind === 'cat';
+  if (mine && cat.at !== ev.at)
+    // (out a while ago, before this page came: not shown again)
+    Object.assign(cat, { at: ev.at, out: 0, asked: false, told: !ev.on });
+  if (mine && !ev.on && !cat.out && !cat.told) {
+    cat.out = Date.now();
+    drawEvent(); // (its words change, and its box stays till the cat is out)
+  }
+  const shown = mine && Boolean(ev.on || (cat.out && since(cat.out) < OUT));
+  $('ln-app').classList.toggle('has-cat', shown);
+  if (box.hidden !== !shown) box.hidden = !shown;
+  if (shown && !cat.raf) cat.raf = requestAnimationFrame(catFrame);
+}
+
+function catFrame(time) {
+  cat.raf = 0;
+  const ev = state.data?.beacon.event;
+  const box = $('ln-hiding');
+  if (box.hidden || ev?.kind !== 'cat') return;
+  const s = catTime(ev);
+  // Where it was, from the server: asked once its time is up
+  if (ev.on && s > 0.3 && !cat.asked) {
+    cat.asked = true;
+    drawEvent(); // (its buttons go off)
+    check();
+  }
+  if (!ev.on && !cat.told && !catLeaping(ev)) {
+    cat.told = true;
+    drawEvent();
+  }
+  if (!ev.on && !(cat.out && since(cat.out) < OUT)) return drawCat();
+  if (time - cat.drew > (ev.on ? 30 : 14)) {
+    cat.drew = time;
+    paintHiding(box, ev);
+  }
+  // (with less motion asked for the tail still shows and goes, so this goes on, more slowly)
+  if (!cat.raf && !document.hidden) cat.raf = requestAnimationFrame(catFrame);
+}
+
+function paintHiding(box, ev) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.round(box.clientWidth * dpr);
+  const h = Math.round(box.clientHeight * dpr);
+  // (every picture is fetched from the start, so no moment waits for its own)
+  const spots = catPlaces();
+  const places = spots.map((_, i) => snowPic(`${EVENT_ART}hide-${i}.webp`, drawCat));
+  const tail = snowPic(`${EVENT_ART}cat-tail.webp`, drawCat);
+  const whole = snowPic(`${EVENT_ART}cat.webp`, drawCat);
+  if (!w || !places.every(Boolean)) return;
+  if (box.width !== w || box.height !== h) Object.assign(box, { width: w, height: h });
+  const g = box.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, w, h);
+  g.scale(w / SCENE_W, h / SCENE_H);
+  g.fillStyle = 'rgba(8, 6, 10, 0.45)';
+  for (const p of spots) oval(g, p.x, p.y - 6, p.w * 0.55, 13);
+  const t = (Date.now() % 3600000) / 1000;
+  const peek = ev.on && catTime(ev) < 0 ? peekAt(serverNow() - ev.at) : null;
+  const at = peek && ev.peeks[peek.n] !== undefined ? Number(ev.peeks[peek.n]) : -1;
+  const out = cat.out ? since(cat.out) : -1;
+  if (tail && at >= 0 && peek.up > 0)
+    paintTail(g, tail, spots[at], calm() ? 1 : peek.up, calm() ? null : t);
+  if (whole && out >= 0) {
+    const up = calm() ? 1 : outAt(out);
+    if (up > 0) paintCat(g, whole, spots[ev.home], up, calm() ? null : t);
+  }
+  spots.forEach((p, i) => {
+    // It shakes as the tail comes up and goes down behind it, and as the cat jumps out
+    const stir =
+      i === at
+        ? rustleAt(peek.t) + rustleAt(peek.t - PEEK_FOR / 1000 + 0.2)
+        : i === ev.home && out >= 0
+          ? rustleAt(out) * 1.6
+          : 0;
+    g.save();
+    g.translate(p.x, p.y);
+    if (stir && !calm()) g.rotate((stir * Math.PI) / 180);
+    g.drawImage(places[i], -p.w / 2, -p.h, p.w, p.h);
+    g.restore();
+  });
+  if (out > LEAP && !calm()) paintHearts(g, spots[ev.home], out - LEAP);
+}
+/** Little hearts rising from the cat, `t` seconds after it sat down. */
+function paintHearts(g, p, t) {
+  for (let j = 0; j < 9; j++) {
+    const u = (t - 0.2 - j * 0.55) / 1.7;
+    if (u <= 0 || u >= 1) continue;
+    const x = p.x + [-70, 62, -18, 88, -96, 30, -50, 74, 4][j] + Math.sin(u * 7 + j) * 9;
+    const y = p.y - p.h * 0.72 - 190 - 105 * u;
+    const r = 13 * Math.min(1, u * 6);
+    g.globalAlpha = 1 - smooth(0.55, 1, u);
+    g.beginPath();
+    g.moveTo(x, y + r);
+    g.bezierCurveTo(x - r * 1.9, y - r * 0.3, x - r * 0.9, y - r * 1.5, x, y - r * 0.5);
+    g.bezierCurveTo(x + r * 0.9, y - r * 1.5, x + r * 1.9, y - r * 0.3, x, y + r);
+    g.fillStyle = 'rgb(255, 105, 125)';
+    g.fill();
+    g.lineWidth = 2;
+    g.strokeStyle = 'rgb(120, 20, 40)';
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+}
+/** A press on a place is a press on its button. */
+function pressCat(e) {
+  const box = $('ln-hiding');
+  const ev = state.data?.beacon.event;
+  if (box.hidden || ev?.kind !== 'cat' || !ev.on) return;
+  if (e.target.closest('button, a, input')?.matches(':not(.ln-brazier)')) return;
+  const at = box.getBoundingClientRect();
+  const x = ((e.clientX - at.left) / at.width) * SCENE_W;
+  const y = ((e.clientY - at.top) / at.height) * SCENE_H;
+  const i = catPlaces().findIndex(
+    (p) => Math.abs(x - p.x) < p.w / 2 && y < p.y + 6 && y > p.y - p.h - 90,
+  );
+  if (i < 0) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const btn = $('ln-event-acts').querySelector(`[data-ev="cat"][data-spot="${i}"]`);
+  if (btn && !btn.disabled) helpEvent(btn);
+}
+
 /** How the sealed chest ended: opened (by whom, what each got) or still sealed; its code told. */
 function chestOutcome(ev, solved, names) {
   const code = (ev.code || []).map((d) => CHEST_SYMS[d]).join(' ');
@@ -2762,6 +2939,7 @@ function drawEventArt(ev) {
   drawWorks(ev);
   drawImps(ev);
   drawDragon(ev);
+  drawCat(ev);
   // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
   const caravan = $('ln-caravan');
   const stop =
@@ -2796,6 +2974,7 @@ function drawEventArt(ev) {
  * or why it didn't count.
  */
 function eventSaid(r, lines) {
+  if (r.result === 'guessed') return void ($('ln-event-said').textContent = `+${r.xp} XP`);
   const did = { snowed: 'imps_hit', routed: 'imps_sent', took: 'dragon_ok' }[r.result];
   const got = [r.coins ? `+${r.coins} 🪙` : '', r.xp ? `+${r.xp} XP` : ''];
   // (the ride is told by the box's own words, for everyone)
@@ -2820,7 +2999,7 @@ async function helpEvent(btn) {
     if (kind === 'snowball') snow.mine = Number(btn.dataset.spot);
     const { ok, json } = await api(
       'POST',
-      ['search', 'torch', 'rocket', 'snowball'].includes(kind)
+      ['search', 'torch', 'rocket', 'snowball', 'cat'].includes(kind)
         ? { action: `lantern-${kind}`, spot: Number(btn.dataset.spot) }
         : kind === 'chest'
           ? { action: 'lantern-chest', guess: chestPicked.picks.join('') }
@@ -2848,6 +3027,7 @@ async function helpEvent(btn) {
       'took',
       'rode',
       'handful',
+      'guessed',
       'skipped',
       'opened',
     ].includes(r.result);
@@ -2858,7 +3038,7 @@ async function helpEvent(btn) {
     }
     // A snowball's or a handful's result goes in the event's own line: as a card it came and went
     // between one line and two, and the page moved with it (owner, 2026-12-29). A sticker keeps its card
-    if (['snowball', 'hoard'].includes(kind) && state.data.beacon.event?.on && !r.gift?.mine)
+    if (['snowball', 'hoard', 'cat'].includes(kind) && state.data.beacon.event?.on && !r.gift?.mine)
       return eventSaid(r, json.notice);
     if (r.gift?.mine) state.toldGift = state.data.beacon.event?.at;
     if (!state.data.beacon.event?.on) toldEnd(state.data.beacon.event?.at);
@@ -5084,6 +5264,7 @@ const FEED_KINDS = [
   'woke',
   'rode',
   'handful',
+  'guess',
   'chip',
   'bought',
 ];
@@ -6414,6 +6595,7 @@ function start() {
   // Classic they stand beside the stage)
   document.querySelector('.ln-frame').addEventListener('click', pressImp, true);
   document.querySelector('.ln-frame').addEventListener('click', pressDragon, true);
+  document.querySelector('.ln-frame').addEventListener('click', pressCat, true);
   $('ln-signal').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-ev-btn');
     if (btn) helpEvent(btn);

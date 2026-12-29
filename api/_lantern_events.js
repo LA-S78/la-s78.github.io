@@ -52,6 +52,10 @@
 //     that one gets nothing, and it's over. The owner's idea for one player, Kek: their press
 //     is a ride (readRider, a Steward's setting). The dragon flies off with them, and everyone may
 //     take one safe handful of what it leaves (DRAGON_HANDFUL). The oil is left alone.
+//   - 🐈 The hiding cat (owner, 2026-12-29): for CAT_MS a cat hides behind one of four things, and
+//     its tail pops up now here, now there, but most behind the one it likes (catPeeks). One guess
+//     each (REWARD.cat). Then it comes out, and those who guessed right get CAT_BONUS and a chance
+//     of a sticker (settleEvents, once). The oil is left alone.
 // Failing costs only the oil lost meanwhile. One event at a time, none for EVENT_GAP after the
 // last, and none on a cold beacon but the caravan.
 //
@@ -66,7 +70,9 @@
 //          settled: the favourite's pickers paid), (the snowball fight's by: { uid, name, n }: n
 //          thrown; hits and gone: a number and true or false an imp; settled and oil: paid, and
 //          what the fire lost), (the dragon's by: { uid, name, n }: n coins taken; woke: { uid, name };
-//          rode: { name, at }; safe: [{ uid, name }], who took a handful since), paid: [{ uid, name, n }] (the caravan's coins), refunded
+//          rode: { name, at }; safe: [{ uid, name }], who took a handful since), (the cat's by: { uid, name, s }: s the
+//          place guessed; home: where it is; peeks: a place for each time its tail pops up; settled),
+//          paid: [{ uid, name, n }] (the caravan's coins), refunded
 //          (its coins given back), kindling: { name } (who bought the damp wood dry);
 //          a caravan's skip: [{ uid, name }], skipped (sent away); a rescue caravan's: rescue: true,
 //          chip, step (how many were paid before it), kept (ms the lost fire had been lit) }
@@ -98,6 +104,7 @@ import { countCmds } from './_lantern_stats.js';
 import { store } from './_map_session.js';
 import { alertEvent } from './_lantern_alerts.js';
 import { isRider, readRider } from './_lantern_rider.js';
+import { PEEK_EVERY, PEEK_FIRST, PEEK_FOR, PLACES } from '../js/lantern-cat.js';
 
 const MIN = 60 * 1000;
 /**
@@ -185,8 +192,8 @@ export function worksCount(ev) {
   return { counts, faves: most ? counts.flatMap((n, c) => (n === most ? [c] : [])) : [] };
 }
 /** Events whose rewards come at their end (settleEvents), told and recapped only then. */
-export const PAID_AFTER = ['works', 'imps'];
-/** When such an event ends (the fireworks go up, the last imps throw), or 0 if none is on. */
+export const PAID_AFTER = ['works', 'imps', 'cat'];
+/** When such an event ends (the fireworks go up, the last imps throw, the cat comes out), or 0 if none is on. */
 export const settlesAt = (b, now) =>
   PAID_AFTER.includes(b?.event?.kind) && !b.event.end && now < b.event.until ? b.event.until : 0;
 /**
@@ -226,6 +233,47 @@ const AWAKE_MS = 2 * MIN; // (how long Discord shows it awake)
 export const dragonStage = (n) => (n < 2 ? 0 : n < 4 ? 1 : 2);
 /** What the next take brings after `n`. */
 export const dragonPay = (n) => DRAGON_PAYS[Math.min(n, DRAGON_PAYS.length - 1)];
+/**
+ * The hiding cat: how long it hides, its places in their buttons' order (PLACES, js/lantern-cat.js),
+ * what a right guess gets once it's out (`sticker`: each one's chance), and how long Discord
+ * shows it.
+ */
+export const CAT_MS = 3 * MIN;
+export const CAT_PLACES = PLACES.map((p) => p.id);
+export const CAT_BONUS = { coins: 10, sticker: 0.1 };
+const CAT_SHOW_MS = 2 * MIN;
+/**
+ * Where its tail pops up each time, a digit each: of every five, three where it is (`home`) and two
+ * elsewhere, mixed. So the first one seen is right more often than not, and a few of them tell.
+ */
+export function catPeeks(home, rand = Math.random) {
+  const times = Math.floor((CAT_MS - PEEK_FIRST - PEEK_FOR) / PEEK_EVERY) + 1;
+  const mixed = (list) => {
+    const out = [...list];
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  };
+  const others = PLACES.flatMap((_, i) => (i === home ? [] : [i]));
+  let peeks = [];
+  while (peeks.length < times)
+    peeks = [...peeks, ...mixed([home, home, home, ...mixed(others).slice(0, 2)])];
+  return peeks.slice(0, times).join('');
+}
+/** The place its tail was last seen at (before the first time: where that will be). */
+export const catSeen = (ev, now) => {
+  const n = Math.floor((now - ev.at - PEEK_FIRST) / PEEK_EVERY);
+  return Number(ev.peeks[Math.min(ev.peeks.length - 1, Math.max(0, n))]);
+};
+/** Those paid at the end of the fireworks (the favourite's pickers) or of the cat's hiding (right guesses). */
+const wonBy = (ev) => {
+  if (ev.kind === 'cat') return ev.by.filter((x) => x.s === ev.home);
+  const { faves } = worksCount(ev);
+  return ev.by.filter((x) => faves.includes(x.c));
+};
+const bonusOf = (ev) => (ev.kind === 'cat' ? CAT_BONUS : WORKS_BONUS);
 /** The stage it's at (0 pale, 1 golden, 2 brown), burnt or not. */
 export const mallowStage = (ev, now) =>
   Math.max(0, ev.turns.filter((ms) => now >= ev.at + ms).length - 1);
@@ -265,6 +313,7 @@ export const REWARD = {
   grab: { xp: 10, coins: 0 },
   rocket: { xp: 10, coins: 5 },
   hoard: { xp: 10, coins: 0 },
+  cat: { xp: 10, coins: 0 },
   snowball: { xp: 10, coins: 0 }, // (the first one; the rest comes at the end)
 };
 /**
@@ -289,6 +338,7 @@ export const EVENT_KINDS = [
   'works',
   'imps',
   'dragon',
+  'cat',
   'torches',
   'chest',
 ];
@@ -302,7 +352,10 @@ export const EVENT_KINDS = [
  * words are pool_<id> and pool_<id>_note, an event's pool_<kind> (_data/en/tools.yml).
  */
 export const EVENT_GROUPS = [
-  { id: 'everyday', kinds: ['gale', 'thief', 'caravan', 'damp', 'star', 'mallow', 'dragon'] },
+  {
+    id: 'everyday',
+    kinds: ['gale', 'thief', 'caravan', 'damp', 'star', 'mallow', 'dragon', 'cat'],
+  },
   { id: 'winter', scenes: ['christmas', 'newyear'], kinds: ['imps'] },
   { id: 'newyear', scenes: ['newyear'], kinds: ['works'] },
 ];
@@ -499,6 +552,25 @@ export function applyRocket(b, { uid, name, spot, now }) {
 }
 
 /**
+ * A guess at where the cat is (pure): { beacon, result: 'guessed', place, xp, coins }, or
+ * { result: 'none' | 'already' } with no beacon. `spot`: the place in CAT_PLACES.
+ */
+export function applyGuess(b, { uid, name, spot, now }) {
+  if (!eventOn(b, now) || b.event.kind !== 'cat') return { result: 'none' };
+  const s = /^\d$/.test(String(spot)) ? Number(spot) : -1;
+  if (!CAT_PLACES[s]) return { result: 'none' };
+  const ev = b.event;
+  if (ev.by.some((x) => x.uid === uid)) return { result: 'already' };
+  const by = [...ev.by, { uid, name: String(name).slice(0, 60), s }];
+  return {
+    beacon: { ...b, event: { ...ev, by } },
+    result: 'guessed',
+    place: CAT_PLACES[s],
+    ...REWARD.cat,
+  };
+}
+
+/**
  * Gold taken from under the dragon (pure): { beacon, result: 'took', coins, xp, gift } (gift: as
  * a wish's), { beacon, result: 'woke' } (nothing for them, and it's over), { beacon, result:
  * 'rode' } (`rider`: this player is Kek; the dragon is gone, and the gold is everyone's), or
@@ -614,13 +686,13 @@ export const dampOn = (b, now) => b?.event?.kind === 'damp' && eventOn(b, now);
 
 /**
  * A caravan that left unpaid with coins still to give back, fireworks whose favourite's pickers
- * are still to be paid, or a snowball fight still to be told and paid (waiting at a cold fire
+ * are still to be paid, or a cat's hiding or a snowball fight still to be told and paid (waiting at a cold fire
  * too, so nothing takes their place).
  */
 export const unsettled = (b, now) => {
   const ev = b?.event;
   if (ev?.kind === 'works') return Boolean(ev.by.length && !ev.settled && !eventOn(b, now));
-  if (ev?.kind === 'imps') return !ev.settled && !eventOn(b, now);
+  if (['imps', 'cat'].includes(ev?.kind)) return !ev.settled && !eventOn(b, now);
   return Boolean(
     ev?.kind === 'caravan' && !ev.end && !ev.refunded && ev.paid?.length && !eventOn(b, now),
   );
@@ -698,6 +770,10 @@ export function startEvent(b, kind, { now, rand = Math.random }) {
   if (kind === 'star') return { ...base, until: now + STAR_MS, by: [] };
   if (kind === 'works') return { ...base, until: now + WORKS_MS, by: [] };
   if (kind === 'dragon') return { ...base, until: now + DRAGON_MS, by: [] };
+  if (kind === 'cat') {
+    const home = Math.floor(rand() * CAT_PLACES.length);
+    return { ...base, until: now + CAT_MS, home, peeks: catPeeks(home, rand), by: [] };
+  }
   if (kind === 'imps') {
     const each = (v) => IMPS_COLOURS.map(() => v);
     return { ...base, until: now + IMPS_MS, by: [], hits: each(0), gone: each(false) };
@@ -1110,6 +1186,24 @@ export function eventView(b, uid, now) {
       names: on ? [] : ev.by.filter((x) => faves.includes(x.c)).map((x) => x.name),
       flying: !on && ev.by.length > 0 && now - ev.until < WORKS_SHOW_MS,
     });
+  } else if (ev.kind === 'cat') {
+    const got = uid ? ev.by.find((x) => x.uid === uid) : null;
+    const right = wonBy(ev);
+    Object.assign(view, {
+      result: on ? null : right.length ? 'solved' : 'failed',
+      have: ev.by.length,
+      places: CAT_PLACES,
+      peeks: ev.peeks,
+      // Where its tail was last seen: Discord's picture
+      seen: catSeen(ev, now),
+      // The place this player guessed, counted from 1 (0: not yet)
+      mine: got ? got.s + 1 : 0,
+      bonus: CAT_BONUS.coins,
+      // Once it's out: where it was, and who guessed right
+      home: on ? null : ev.home,
+      names: on ? [] : right.map((x) => x.name),
+      out: !on && now - endedAt(ev) < CAT_SHOW_MS,
+    });
   } else if (ev.kind === 'imps') {
     const need = impsNeed(ev.by.length);
     const sent = ev.gone.filter(Boolean).length;
@@ -1378,6 +1472,32 @@ export async function rocket({
   return {
     result: out.result,
     colour: out.colour,
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+  };
+}
+
+/**
+ * A player's guess at where the cat is (applyGuess): { result: 'none' | 'already' } or
+ * { result: 'guessed', place, ...the reward }.
+ */
+export async function guess({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  spot,
+  now = Date.now(),
+  env = process.env,
+}) {
+  const out = await changeBeacon((b) => applyGuess(b, { uid, name, spot, now }), {
+    env,
+    now,
+    act: actOf('guess', { name, avatar, uid, tab }),
+  });
+  if (!out?.beacon) return out || { result: 'none' };
+  return {
+    result: out.result,
+    place: out.place,
     ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
   };
 }
@@ -1702,32 +1822,32 @@ redis.call('HSET', KEYS[1], 'xp', left)
 return left`;
 
 /**
- * The fireworks once they've flown (pure): the beacon marked settled, with the stickers the
- * favourite's pickers found, or null (not flown yet, nobody picked, or settled already).
+ * The fireworks once they've flown, or the cat once it's out (pure): the beacon marked settled,
+ * with the stickers the favourite's pickers, or the right guesses, found; or null (not yet, no
+ * fireworks picked, or settled already).
  */
 export function flownWorks(b, now, { rand = Math.random, stickers = STICKERS } = {}) {
   const ev = b?.event;
-  if (ev?.kind !== 'works' || now < ev.until || !unsettled(b, now)) return null;
-  const { faves } = worksCount(ev);
+  if (!['works', 'cat'].includes(ev?.kind) || now < ev.until || !unsettled(b, now)) return null;
   const gifts = [];
-  for (const who of ev.by.filter((x) => faves.includes(x.c))) {
-    if (!(rand() < WORKS_BONUS.sticker)) continue;
+  for (const who of wonBy(ev)) {
+    if (!(rand() < bonusOf(ev).sticker)) continue;
     const s = rollSticker(rand, stickers);
     gifts.push({ uid: who.uid, name: who.name, sticker: s.id, rarity: s.rarity });
   }
   return { ...b, event: { ...ev, settled: true, gifts } };
 }
 
-/** The favourite's pickers paid, the event marked settled already. How many were. */
+/** The favourite's pickers, or the right guesses, paid, the event marked settled already. How many were (at least 1: told even so). */
 async function payWorks(ev, { now, env }) {
-  const { faves } = worksCount(ev);
-  const won = ev.by.filter((x) => faves.includes(x.c));
-  await store(
-    won.map((x) => ['HINCRBY', playerKey(x.uid, env), 'coins', WORKS_BONUS.coins]),
-    { env },
-  );
+  const won = wonBy(ev);
+  if (won.length)
+    await store(
+      won.map((x) => ['HINCRBY', playerKey(x.uid, env), 'coins', bonusOf(ev).coins]),
+      { env },
+    );
   await giveGifts(ev, null, env, now);
-  return won.length;
+  return Math.max(1, won.length);
 }
 
 /**
@@ -1761,19 +1881,19 @@ export async function settleEvents({ now = Date.now(), env = process.env, rand }
     (b) => {
       if (!unsettled(b, now)) return null;
       // (a fire gone cold may be relit before the fight's time is up: it goes on then)
-      if (b.event.kind === 'imps' && now < b.event.until) return null;
-      const beacon =
-        b.event.kind === 'works'
-          ? flownWorks(b, now, { rand, stickers })
-          : b.event.kind === 'imps'
-            ? overImps(b, now, { rand, stickers })
-            : { ...b, event: { ...b.event, refunded: true } };
+      if (['imps', 'cat'].includes(b.event.kind) && now < b.event.until) return null;
+      const beacon = ['works', 'cat'].includes(b.event.kind)
+        ? flownWorks(b, now, { rand, stickers })
+        : b.event.kind === 'imps'
+          ? overImps(b, now, { rand, stickers })
+          : { ...b, event: { ...b.event, refunded: true } };
       return beacon && { beacon };
     },
     { env, now },
   );
   if (!out?.beacon) return 0;
-  if (out.beacon.event.kind === 'works') return payWorks(out.beacon.event, { now, env });
+  if (['works', 'cat'].includes(out.beacon.event.kind))
+    return payWorks(out.beacon.event, { now, env });
   if (out.beacon.event.kind === 'imps') {
     await payImps(out.beacon.event, { now, env });
     return 1; // (told even when nobody threw: the fire lost oil)

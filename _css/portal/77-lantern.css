@@ -782,7 +782,7 @@
 .ln-app:not(.has-scene).has-works .ln-stage {
   margin-top: 70px;
 }
-.ln-app:not(.has-scene):is(.has-snow, .has-dragon) .ln-stage {
+.ln-app:not(.has-scene):is(.has-snow, .has-dragon, .has-cat) .ln-stage {
   margin-bottom: 34px;
 }
 /* The snowball fight (an event, 2026-12-29; the frost imps are the owner's art, by Gemini): a canvas over the
@@ -799,9 +799,9 @@
 .ln-app.is-round .ln-snow {
   display: none;
 }
-/* The rockets, the imps and the dragon are where the townsfolk stand */
-:is(.has-works, .has-snow, .has-dragon) .ln-villager,
-:is(.has-works, .has-snow, .has-dragon) .ln-villager-name {
+/* The rockets, the imps, the dragon and the cat's places are where the townsfolk stand */
+:is(.has-works, .has-snow, .has-dragon, .has-cat) .ln-villager,
+:is(.has-works, .has-snow, .has-dragon, .has-cat) .ln-villager-name {
   display: none;
 }
 @keyframes ln-mallow-hold {
@@ -1175,6 +1175,34 @@
 .ln-imp b:empty {
   display: none;
 }
+/* The cat's hiding places: a picture each, this player's guess marked, and where it was */
+.ln-event-acts .ln-hide {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 5px 2px;
+  border: 2px solid color-mix(in srgb, #d8a45c 40%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, #d8a45c 8%, var(--surface-card));
+}
+.ln-event-acts .ln-hide:is(:hover:not(:disabled), :focus-visible) {
+  border-color: #d8a45c;
+  background: color-mix(in srgb, #d8a45c 20%, var(--surface-card));
+}
+.ln-hide img {
+  width: auto;
+  height: 46px;
+}
+.ln-event-acts .ln-hide:disabled {
+  opacity: 0.45;
+}
+.ln-event-acts .ln-hide:is(.is-mine, .is-home) {
+  border-color: #ffce7a;
+  background: color-mix(in srgb, #d8a45c 28%, var(--surface-card));
+  opacity: 1;
+}
 /* What the last snowball did: its line is there from the start, so the page never moves */
 .ln-event-said {
   display: none;
@@ -1186,7 +1214,7 @@
   text-align: center;
   color: var(--text-main);
 }
-.ln-event:is([data-kind='imps'], [data-kind='dragon']) .ln-event-said {
+.ln-event:is([data-kind='imps'], [data-kind='dragon'], [data-kind='cat']) .ln-event-said {
   display: block;
 }
 /* This player's snowballs, those thrown only a ring */

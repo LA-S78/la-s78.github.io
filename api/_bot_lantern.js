@@ -78,6 +78,7 @@ import {
   PAID_AFTER,
   snowball,
   hoard,
+  guess,
   rollEvent,
   stewardEvent,
   search,
@@ -366,6 +367,8 @@ function buttons(b, now = Date.now()) {
 const MALLOW_MARKS = ['⚪', '🟡', '🟤'];
 // The fireworks' colours, as WORKS_COLOURS (api/_lantern_events.js)
 const WORKS_MARKS = ['🟡', '🔴', '🔵', '🟢', '🟣'];
+// The cat's hiding places, as PLACES (js/lantern-cat.js)
+const CAT_MARKS = ['🛢️', '💰', '📦', '🧺'];
 // The frost imps' hats, as IMPS_COLOURS
 const IMP_MARKS = ['🔴', '🔵', '🟢', '🟡', '🟣'];
 
@@ -458,6 +461,8 @@ function eventArt(ev) {
   // The dragon as awake as it is; ridden off, its gold with the two of them over it
   if (ev.kind === 'dragon')
     return ev.on ? (ev.rode ? 'dragon4' : `dragon${ev.stage}`) : ev.awake ? 'dragon3' : null;
+  // Its tail where it was last seen; then the cat itself, out from behind its place
+  if (ev.kind === 'cat') return ev.on ? `cat${ev.seen}` : ev.out ? `cat${4 + ev.home}` : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
@@ -589,6 +594,15 @@ function eventText(ev) {
     ]
       .filter(Boolean)
       .join(' ');
+  }
+  if (ev.kind === 'cat') {
+    if (ev.on) return say('bot_lantern.cat_on', { when: ts(ev.until) });
+    return [
+      say(`bot_lantern.cat_was_${ev.places[ev.home]}`),
+      ev.names.length
+        ? say('bot_lantern.cat_right', { coins: ev.bonus, names: ev.names.map(plain).join(', ') })
+        : say('bot_lantern.cat_nobody'),
+    ].join(' ');
   }
   if (ev.kind === 'chest') {
     if (ev.on) {
@@ -800,6 +814,18 @@ function eventRow(ev) {
           label: say('bot_lantern.dragon_btn', { n: ev.pay }),
         },
       ],
+    };
+  }
+  if (ev.kind === 'cat') {
+    return {
+      type: 1,
+      components: ev.places.map((id, i) => ({
+        type: 2,
+        style: 2,
+        custom_id: `lantern:cat:${i}`,
+        emoji: { name: CAT_MARKS[i] },
+        label: say(`bot_lantern.cat_${id}`),
+      })),
     };
   }
   if (ev.kind === 'works') {
@@ -1208,7 +1234,13 @@ const shownAs = (b, now, theme) => {
         ? '-flying'
         : ev?.awake
           ? '-awake'
-          : '';
+          : ev?.kind === 'cat'
+            ? ev.on
+              ? ev.seen // (redrawn by the next check once its tail has moved)
+              : ev.out
+                ? '-out'
+                : ''
+            : '';
   const told = ev ? `:${ev.kind}${ev.on ? '' : '-over'}${step}` : '';
   return `${readiness(b, now)}:${theme}${b.drop ? ':drop' : ''}${told}`;
 };
@@ -1690,6 +1722,7 @@ const HELP = {
   rocket,
   snowball,
   hoard,
+  cat: guess,
 };
 const HELPED = [
   'shielded',
