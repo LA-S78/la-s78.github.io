@@ -523,6 +523,14 @@ function drawFire() {
 
 // --- The album ---
 
+// How long a name's longest word is, in small letters (a capital or a Cyrillic letter is about
+// 1.35 of one): its size in the album goes by it (.ln-name)
+const longestWord = (name) =>
+  Math.max(
+    ...name
+      .split(/[\s-]+/)
+      .map((w) => w.length + 0.35 * (w.match(/[\p{Lu}\p{Script=Cyrillic}]/gu) || []).length),
+  );
 const crown =
   '<svg class="ln-crown" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 14h20l-2-10-5 5-3-7-3 7-5-5z" fill="currentColor"/></svg>';
 const shield =
@@ -762,7 +770,7 @@ function drawAlbum() {
       <button type="button" class="ln-slot-btn" data-id="${esc(s.id)}" aria-label="${esc(label)}"${got ? '' : ' disabled'}>
         <span class="ln-art">${pic}${got?.n > 1 ? `<span class="ln-count">${esc(t('owned_count', { n: got.n }))}</span>` : ''}${got?.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}${fresh ? `<span class="ln-new">${esc(t('new_word'))}</span>` : ''}</span>
         <span class="ln-crown-row">${s.rank === 'R5' ? crown : ''}</span>
-        <span class="ln-name${s.name.length > 12 ? ' is-long' : ''}">${name}</span>
+        <span class="ln-name" style="--n:${got ? longestWord(s.name) : 3}">${name}</span>
         <span class="ln-rarity ln-r-${esc(s.rarity)}">${esc(rarityName(s.rarity))}</span>
       </button>
     </li>`;
@@ -960,7 +968,7 @@ function drawAchievements() {
                 : `${outline(src)}`
             }</span>
             <span class="ln-crown-row"></span>
-            <span class="ln-name${a.name.length > 12 ? ' is-long' : ''}">${esc(a.name)}</span>
+            <span class="ln-name" style="--n:${longestWord(a.name)}">${esc(a.name)}</span>
             <span class="ln-rarity ln-achieve-level">${esc(level)}</span>
           </${a.owned ? 'button' : 'div'}>
           ${buy}
