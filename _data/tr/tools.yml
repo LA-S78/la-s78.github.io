@@ -2184,6 +2184,25 @@ lantern_engage:
   busiest: 'En yoğun saatler (UTC): {hours}'
   busiest_none: Henüz bir veri sayılmadı.
   days_title: Günlük oyuncu sayısı
+  races_title: Yakın yarışlar
+  races_help: İki veya daha fazla oyuncunun, aynı dönem içerisinde ve bulundukları konuma göre, birbirine çok yakın anlarda bastığı düşen çıkartmalar, kıvılcımlar ve körüklemeler. Zamanlama adilse, kazanılan yarışlar adil paya yakın kalır. Küçük sayılar çok dalgalanır. Bu sayaç duraklatılmış olsa bile her zaman sayılır.
+  races_none: Henüz yarış kaydedilmedi.
+  races_sum: "{kind}: toplam {all}, {close} tanesi yakın. {turned} tanesi, geç ulaşan ancak daha önce basılan bir işleme gitti."
+  race_sticker: Çıkartmalar
+  race_spark: Kıvılcımlar
+  race_stoke: Körüklemeler
+  where_eu: Avrupa
+  where_na: Kuzey Amerika
+  where_as: Asya
+  where_sa: Güney Amerika
+  where_oc: Okyanusya
+  where_af: Afrika
+  where_unknown: Bilinmiyor
+  where_discord: Discord (konum bilinmiyor)
+  col_race: Yarış
+  col_pressed: 'Oyuncular:'
+  col_races_won: Kazanılan
+  col_fair: Adil pay
   drops_title: Çıkartma zamanlama günlüğü
   drops_help: 'Çıkartma zamanlamasını ayarlamak için sayım açıkken düşen son 50 çıkartma (7 gün saklanır): Discord''un her birini göstermesi ne kadar sürdü, web sitesi ne zaman öğrendi ve nerede alındı. Süreler çıkartmanın düşmesinden itibarendir.'
   drops_none: Henüz kaydedilen çıkartma yok. Çıkartmalar sadece sayım açıkken kaydedilir.
@@ -2526,6 +2545,21 @@ lantern:
   stew_all: Herkesi etkiler
   stew_all_note: 'Sadece Görevliler için. Burada yaptığınız değişiklikler gerçektir: hem sayfada hem de Discord''da her oyuncu için oyunu değiştirir.'
   stew_test: Sadece test için
+  stew_title: Görevli araçları
+  stew_sub: Test etme, tema ve etkinlikler. Bunu sadece Görevliler görür.
+  pool_title: Çıkabilecek etkinlikler
+  pool_count: "{total} üzerinden {n} açık"
+  pool_seasonal: Sezonluk mod
+  pool_seasonal_on: Sezonluk etkinlikler kendi sahnelerini bekler.
+  pool_seasonal_off: Açık olan her etkinlik herhangi bir sahnede ortaya çıkabilir.
+  pool_everyday: Her gün
+  pool_everyday_note: Herhangi bir sahnede
+  pool_gale: Fırtına
+  pool_thief: Yağ hırsızı
+  pool_caravan: Kervan
+  pool_damp: Nemli odun
+  pool_star: Kayan yıldız
+  pool_mallow: Marşmelov
   live_title: Etkinlikleri başlat veya sıfırla
   live_note: Bunlar gerçek oyun üzerinde etkilidir. Turlar ve etkinlikler herkes için anında başlar. Bir sıfırlama işlemi geri alınamaz.
   live_wipe: Her şeyi sıfırla

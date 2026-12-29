@@ -2184,6 +2184,25 @@ lantern_engage:
   busiest: 'Stärkste Stunden (UTC): {hours}'
   busiest_none: Noch nichts gezählt.
   days_title: Spieler pro Tag
+  races_title: Knappe Rennen
+  races_help: Gefallene Sticker, Funken und Schür-Aktionen, die zwei oder mehr Spieler innerhalb eines Augenblicks nacheinander ausgelöst haben, über denselben Zeitraum, basierend auf ihrem Standort. Wenn das Timing fair ist, bleibt die Anzahl der gewonnenen Rennen nahe am fairen Anteil. Kleine Zahlen schwanken stark. Wird durchgehend gezählt, auch wenn dieser Tracker pausiert ist.
+  races_none: Noch keine Rennen gezählt.
+  races_sum: "{kind}: {all} insgesamt, {close} davon knapp. {turned} gingen an einen Klick, der später ankam, aber früher getätigt wurde."
+  race_sticker: Sticker
+  race_spark: Funken
+  race_stoke: Schüren
+  where_eu: Europa
+  where_na: Nordamerika
+  where_as: Asien
+  where_sa: Südamerika
+  where_oc: Ozeanien
+  where_af: Afrika
+  where_unknown: Unbekannt
+  where_discord: Discord (Ort unbekannt)
+  col_race: Rennen
+  col_pressed: Spieler in
+  col_races_won: Gewonnen
+  col_fair: Fairer Anteil
   drops_title: Sticker-Timing-Protokoll
   drops_help: 'Die letzten 50 Sticker, die bei laufender Zählung gefallen sind (7 Tage aufbewahrt), zum Einstellen des Sticker-Timings: wie lange Discord brauchte, um jeden anzuzeigen, wann die Website davon erfuhr und wo er gesammelt wurde. Die Zeiten zählen ab dem Fallen des Stickers.'
   drops_none: Noch keine Sticker protokolliert. Sticker werden nur protokolliert, während die Zählung aktiv ist.
@@ -2526,6 +2545,21 @@ lantern:
   stew_all: Betrifft jeden
   stew_all_note: 'Nur für Stewards. Was du hier änderst, ist echt: es verändert das Spiel für jeden Spieler, auf der Seite und in Discord.'
   stew_test: Nur zum Testen
+  stew_title: Steward-Tools
+  stew_sub: Tests, das Design und Events. Nur Stewards sehen dies.
+  pool_title: Events, die auftreten können
+  pool_count: "{n} von {total} an"
+  pool_seasonal: Saisonaler Modus
+  pool_seasonal_on: Saisonale Events warten auf ihre eigene Szene.
+  pool_seasonal_off: Jedes aktivierte Event kann in jeder Szene auftreten.
+  pool_everyday: Alltäglich
+  pool_everyday_note: In jeder Szene
+  pool_gale: Sturm
+  pool_thief: Öldieb
+  pool_caravan: Karawane
+  pool_damp: Feuchtes Holz
+  pool_star: Sternschnuppe
+  pool_mallow: Marshmallow
   live_title: Events starten oder zurücksetzen
   live_note: Diese wirken sich auf das echte Spiel aus. Runden und Events starten sofort für alle. Ein Zurücksetzen kann nicht rückgängig gemacht werden.
   live_wipe: Alles zurücksetzen
