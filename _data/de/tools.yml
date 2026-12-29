@@ -197,7 +197,7 @@ caravan:
   add_players: Füge unten Spieler hinzu.
   no_players: Noch keine Spieler.
   flexible: flexibel
-  pick: "Auswählen"
+  pick: Auswählen
   back_to_available: Zurück zu „Verfügbar“
   name: Name
   from: Von (Game Time)
@@ -2149,6 +2149,7 @@ lantern_engage:
   push_off: 'Live-Updates: aus. Kein verwendbarer Ably-Schlüssel (ABLY_API_KEY in Vercel), daher prüfen Seiten nur alle 30 Sekunden und zeigen Sticker verspätet an.'
   device_on: 'Handy-Benachrichtigungen: an, mit Schlüssel …{key}. {n} Geräte angemeldet.'
   device_off: 'Handy-Benachrichtigungen: aus. VAPID_PUBLIC_KEY und VAPID_PRIVATE_KEY sind in Vercel nicht festgelegt (Tab „Seite“ → „Schlüssel-Ersteller“).'
+  hold_wait_together: 'Sticker-Timing: an. Ein Sticker erscheint auf jeder offenen Seite zur gleichen Zeit, etwa eine Viertelsekunde nachdem Discord ihn hat, da Discord einen Moment braucht, um ihn seinen Spielern anzuzeigen.'
   hold_off: 'Sticker-Timing: aus. Ein Sticker erscheint auf der Website, sobald er fällt, kurz bevor Discord ihn hat.'
   hold_turn_off: Ausschalten
   hold_turn_on: Einschalten

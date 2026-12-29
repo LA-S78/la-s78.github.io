@@ -197,7 +197,7 @@ caravan:
   add_players: Aşağıdan oyuncu ekleyin.
   no_players: Henüz oyuncu yok.
   flexible: esnek
-  pick: "Seç"
+  pick: Seç
   back_to_available: Müsait olanlara geri al
   name: İsim
   from: Başlangıç (Game Time)
@@ -2149,6 +2149,7 @@ lantern_engage:
   push_off: 'Canlı güncellemeler: kapalı. Kullanılabilir Ably anahtarı yok (Vercel''de ABLY_API_KEY), bu yüzden sayfalar sadece 30 saniyede bir kontrol eder ve çıkartmaları geç gösterir.'
   device_on: 'Telefon bildirimleri: açık, anahtar …{key} ile. {n} cihaz kayıtlı.'
   device_off: 'Telefon bildirimleri: kapalı. VAPID_PUBLIC_KEY ve VAPID_PRIVATE_KEY, Vercel''de ayarlanmamış (Site sekmesi → Anahtar oluşturucu).'
+  hold_wait_together: 'Çıkartma zamanlaması: açık. Bir çıkartma, Discord''da göründükten yaklaşık çeyrek saniye sonra her açık sayfada aynı anda belirir, çünkü Discord''un onu oyuncularına göstermesi biraz zaman alır.'
   hold_off: 'Çıkartma zamanlaması: kapalı. Bir çıkartma düştüğü anda, Discord''dan biraz önce web sitesinde görünür.'
   hold_turn_off: Kapat
   hold_turn_on: Aç
