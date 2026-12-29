@@ -243,6 +243,7 @@ export function eventNotice(kind, out, { spot } = {}) {
         grab: 'mallow',
         rocket: 'works',
         hoard: 'dragon',
+        cat: 'cat',
       }[kind] || 'gale';
     return [say(`bot_lantern.${who}_already`)];
   }
@@ -283,6 +284,7 @@ export function eventNotice(kind, out, { spot } = {}) {
         : ['n_grab_pale', 'n_grab_golden', 'n_grab_brown'][out.stage],
       hoard: r === 'handful' ? 'n_handful' : out.gift ? 'n_hoard_sticker' : 'n_hoard',
       rocket: `n_rocket_${out.colour}`,
+      cat: `n_cat_${out.place}`,
       snowball: `n_snow_${{ snowed: 'hit', routed: 'sent' }[r] || r}`,
       wish: out.gift ? 'n_wish_sticker' : out.coins ? 'n_wish_coins' : 'n_wish_xp',
       chip:

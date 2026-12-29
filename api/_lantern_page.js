@@ -33,6 +33,7 @@
 //   POST { action: 'lantern-rocket', spot }  🎆 a colour picked for the fireworks (0-4)
 //   POST { action: 'lantern-snowball', spot }  ❄️ a snowball thrown at a frost imp (0-4)
 //   POST { action: 'lantern-hoard' }     🐉 gold taken from the sleeping dragon (Kek: a ride)
+//   POST { action: 'lantern-cat', spot }  🐈 a guess at where the cat hides (0-3)
 //   POST { action: 'lantern-rider', name, n }   Stewards: which player rides it (GET ?lantern=rider lists them)
 //   POST { action: 'lantern-kindling' }  🔥 dry kindling bought for the damp wood
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
@@ -84,6 +85,7 @@ import {
   rocket,
   snowball,
   hoard,
+  guess,
   settleEvents,
   unsettled,
   PAID_AFTER,
@@ -701,6 +703,7 @@ export async function lanternPage(req, res, { session, steward }) {
       'lantern-wish': () => wish({ uid, name, avatar, tab }),
       'lantern-grab': () => grab({ uid, name, avatar, tab }),
       'lantern-rocket': () => rocket({ uid, name, avatar, tab, spot: req.body?.spot }),
+      'lantern-cat': () => guess({ uid, name, avatar, tab, spot: req.body?.spot }),
       'lantern-hoard': () => hoard({ uid, name, avatar, tab }),
       'lantern-snowball': () => snowball({ uid, name, avatar, tab, spot: req.body?.spot }),
     };
@@ -999,6 +1002,7 @@ export async function lanternPage(req, res, { session, steward }) {
         'works',
         'imps',
         'dragon',
+        'cat',
         'torches',
         'chest',
         'end',
