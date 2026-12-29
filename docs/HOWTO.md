@@ -232,6 +232,8 @@ translated automatically when your change reaches `main`.
    (`caravan:` here) so each line keeps its context, saves `_data/<lang>/tools.yml` and builds. Until then, and if a translation
    fails, that line shows in English
    (or keeps its earlier translation) and is asked for again on the next push.
+   When Gemini refuses or can't answer, Claude translates the rest
+   ([Turn on Claude as the translator's backup](#turn-on-claude-as-the-translators-backup-once)).
 
 To fix one translation by hand, correct its line in `_data/<lang>/tools.yml` (or `ui.yml`,
 `server.yml`), keeping the same `{placeholders}`. It stays until the English line changes; then
@@ -891,6 +893,29 @@ Discord or a chat).
    (User Settings → Language).
 
 If the key is ever shared by mistake, delete it in the Console and make a new one.
+
+## Turn on Claude as the translator's backup (once)
+
+New text is translated by Gemini. When Gemini refuses (its free requests for the day are used up,
+or it is too busy or too slow), Claude translates the rest of that update, from the same
+instructions, game words and lines around it. Without the key below, those lines wait for the
+next push, as before. The guides are still translated by Gemini alone.
+
+1. At platform.claude.com, make a new key just for this (**API Keys → Create Key**) and check the
+   **spend limit** there: the hard stop.
+2. On GitHub: the repository → **Settings → Secrets and variables → Actions → New repository
+   secret**. Name: `ANTHROPIC_API_KEY`. Paste the key as its value. Never paste it in a chat.
+3. Nothing else: the next update that Gemini refuses uses it.
+
+Claude rests once a calendar month's translations have cost about $10 (`CLAUDE_TRANSLATE_MONTHLY_USD`
+in `_scripts/claude_client.rb`); then lines wait for Gemini again. `main` and `dev` count apart.
+
+**What happened, and which lines are Claude's:** `_scripts/translation_log.json` gets an entry for
+every update in which Gemini gave no answer, Claude stepped in or lines were left waiting: when,
+the update's page on GitHub, Google's reason, each line Claude translated, what it cost, and how
+many lines still wait. An update without any of these adds nothing. The last 150 entries are kept.
+To check Claude's lines, look them up in `_data/<lang>/tools.yml`, `ui.yml` or `server.yml` and
+correct them there.
 
 ## Open the tip jar (once)
 
