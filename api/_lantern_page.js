@@ -199,6 +199,7 @@ import {
 } from './_board_push.js';
 import { RANGES, STATS, leaderboard } from './_lantern_stats.js';
 import { pagePressAt } from './_press_stamp.js';
+import { pageWhere, readRaces } from './_lantern_races.js';
 import { engagement, readDropLog, setTracking, track, viaOf } from './_lantern_engage.js';
 import { listWloRoles, mayPlayWith, readAccess, saveAccess, MAX_ROLES } from './_lantern_access.js';
 import { say } from './_messages.js';
@@ -554,10 +555,11 @@ export async function lanternPage(req, res, { session, steward }) {
         await setTracking(lanternPrefix(), req.query.set === 'on');
       // &hold=on|off: the sticker-timing balance (revealDrop), to compare with and without
       if (['on', 'off'].includes(req.query?.hold)) await saveDropHold(req.query.hold === 'on');
-      const [out, dropHold, drops] = await Promise.all([
+      const [out, dropHold, drops, races] = await Promise.all([
         engagement({ prefix: lanternPrefix(), days: req.query?.days }),
         readDropHold(),
         readDropLog(lanternPrefix()), // the drop timing log (owner, 2026-12-20)
+        readRaces(lanternPrefix(), { days: req.query?.days }), // how close races go
       ]);
       // push: whether live updates (Ably) are on, so a missing key doesn't go unnoticed
       return res.status(200).json({
@@ -567,6 +569,7 @@ export async function lanternPage(req, res, { session, steward }) {
         pushKey: pushKeyInfo(),
         dropHold,
         drops,
+        races,
         // Phone alerts (api/_lantern_alerts.js): on with the keys, and how many devices
         devicePush: await deviceStatus(lanternPrefix()),
       });
@@ -587,6 +590,7 @@ export async function lanternPage(req, res, { session, steward }) {
         uid,
         name,
         at: pagePressAt(req),
+        where: pageWhere(req),
         page: true,
       });
       if (out.result === 'caught') await count('catch');
@@ -609,7 +613,15 @@ export async function lanternPage(req, res, { session, steward }) {
     const avatar = String(req.body?.avatar || '').slice(0, 300);
     const tab = String(req.body?.tab || '').slice(0, 16);
     if (action === 'lantern-stoke') {
-      const out = await stoke({ uid, name, avatar, tab, steward: Boolean(steward) });
+      const out = await stoke({
+        uid,
+        name,
+        avatar,
+        tab,
+        steward: Boolean(steward),
+        at: pagePressAt(req),
+        where: pageWhere(req),
+      });
       if (out.wait) {
         const notice = waitNotice(out, { time: pageTime });
         return answer({ result: { wait: out.wait, until: out.until }, notice });
@@ -662,7 +674,15 @@ export async function lanternPage(req, res, { session, steward }) {
       return answer({ result: out || { result: 'none' }, notice }, helped || skipped);
     }
     if (action === 'lantern-claim') {
-      const out = await claim({ uid, name, avatar, tab, page: true, at: pagePressAt(req) });
+      const out = await claim({
+        uid,
+        name,
+        avatar,
+        tab,
+        page: true,
+        at: pagePressAt(req),
+        where: pageWhere(req),
+      });
       // (`early`: before the sticker was shown, or straight after a miss; not a late press)
       if (!out.early)
         await (out.gone

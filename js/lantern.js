@@ -37,6 +37,7 @@ import { COLS, ROWS, STEP_MS, sparks as roundSparks } from './lantern-sparks.js'
 const API = '/api/dashboard';
 // The same, by way of the stamp that says when a press was made (middleware.js): for races
 const PRESS_API = '/api/press';
+const RACED = ['lantern-claim', 'lantern-catch', 'lantern-stoke'];
 // How often the page asks the server: every 30 seconds without the live news, every 5 minutes
 // with it (the news brings stokes, drops and rounds as they happen: the check only catches
 // anything missed). After 30 minutes with no touch, key or mouse it stops asking until the
@@ -270,7 +271,7 @@ async function api(method, body, { place = false, what = '1' } = {}) {
   const via = document.documentElement.classList.contains('in-discord') ? 'activity' : 'web';
   let url = `${API}?lantern=${what}${place ? '&place=1' : ''}&via=${via}`;
   if (method === 'POST') {
-    url = ['lantern-claim', 'lantern-catch'].includes(body?.action) ? PRESS_API : API;
+    url = RACED.includes(body?.action) ? PRESS_API : API;
     init.headers['Content-Type'] = 'application/json';
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)
@@ -310,6 +311,15 @@ function setClock(now, sent) {
   clock.trips = clock.trips.slice(-CLOCK_TRIPS);
   clock.off = clock.trips.reduce((a, b) => (b.took < a.took ? b : a)).off;
 }
+
+/**
+ * The server's time by that clock. The plain one until it has an answer to go by, or when they
+ * are far apart (the device's own clock was changed since those trips).
+ */
+const exactNow = () =>
+  clock.trips.length && Math.abs(clock.off - state.skew) < 2000
+    ? Date.now() + clock.off
+    : serverNow();
 
 /** "in 3 minutes" / "5 minutes ago", in the page's language. */
 function relative(ms) {
@@ -397,7 +407,10 @@ function tick() {
   // The button: stoke, or when the next stoke opens (one cooldown for everyone, and never the
   // same player twice in a row, unless the beacon has gone cold)
   const lit = fuel > 0;
-  const until = lit && b.next > serverNow() ? b.next : 0;
+  const until = lit && b.next > exactNow() ? b.next : 0;
+  // (the button opens then, not at the next of the ticks a second apart)
+  clearTimeout(state.opens);
+  if (until && until - exactNow() < 1500) state.opens = setTimeout(tick, until - exactNow() + 1);
   const twice = lit && Boolean(b.last?.mine);
   const wait = Boolean(until) || twice;
   const stokeBtn = $('ln-stoke');
