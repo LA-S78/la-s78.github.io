@@ -28,7 +28,8 @@ import { fetchStored } from './_lantern_store.js';
 // so pictures drawn that day kept the old art. Raise it whenever images/lantern/flames changes.
 // v6 (2026-12-25): the rainbow's Christmas and New Year braziers repainted (jewel coals).
 // v7 (2026-12-27): the signal lanterns' numbers drawn as strokes (they were empty boxes).
-export const VERSION = 'v7';
+// v8 (2026-12-29): the rainbow under black redrawn with a black core.
+export const VERSION = 'v8';
 /**
  * The signal lanterns (api/_lantern_events.js, 'torches'): one picture a pattern of the five,
  * e.g. sig10100 (the first and third burn). 32 of them a theme, flame and state, each made
