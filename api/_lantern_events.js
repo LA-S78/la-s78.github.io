@@ -247,14 +247,12 @@ export const EVENT_GROUPS = [
   { id: 'newyear', scenes: ['newyear'], kinds: ['works'] },
 ];
 export const EVENT_POOL = EVENT_GROUPS.flatMap((g) => g.kinds);
-/** Those that belong to no scene: what may come when the scene and the switches aren't known. */
-const ANYWHERE = EVENT_GROUPS.filter((g) => !g.scenes).flatMap((g) => g.kinds);
 /**
- * In a season, the dice first pick the category (owner, 2026-12-29: "have seasonal categories
- * fire more often than the everyday category … rather than tuning each event"): seasonal this
- * often, else everyday. Then any event in it, all equally likely.
+ * Switched on until a Steward switches one off. Any other event, so any added later, starts
+ * switched OFF until a Steward switches it on (owner, 2026-12-29: "future added events, and
+ * this one, start disabled"): don't add to this list.
  */
-export const SEASONAL_SHARE = 0.6;
+export const STARTS_ON = ['gale', 'thief', 'caravan', 'damp', 'star', 'mallow'];
 /**
  * Events on hold (owner, 2026-12-27: "disable them and their Discord commands"): the signal
  * lanterns and the sealed chest, tried as trials and put away with known faults unfixed (the
@@ -621,22 +619,21 @@ function withRescue(b, { kept, went }, now) {
 /**
  * The 5-minute check's roll (pure, for `wildDrop`'s `also`): the beacon with a new event, or
  * null. With none running (nor a caravan's coins still to give back): a rescue caravan if one
- * is owed (no dice, no EVENT_GAP); else, while lit and EVENT_GAP since the last, any kind by
- * chance. `rand`: chance, (category,) kind, barrel. `kinds`: those switched on, and in a season
- * `seasonal`: its own events among them (api/_lantern_pool.js).
+ * is owed (no dice, no EVENT_GAP); else, while lit and EVENT_GAP since the last, one by
+ * chance. `rand`: chance, (group, if several,) kind, barrel. `groups`: the kinds that may come,
+ * a list per group (`groupsFor`, api/_lantern_pool.js): each group is as likely as the next, then
+ * each event in it (owner, 2026-12-29: "evenly split the dice roll between active categories").
  */
-export function rollEvent(b, { now, rand = Math.random, kinds = ANYWHERE, seasonal = [] }) {
+export function rollEvent(b, { now, rand = Math.random, groups = [STARTS_ON] }) {
   if (eventOn(b, now) || unsettled(b, now)) return null;
   const due = rescueDue(b, now);
   if (due) return withRescue(b, due, now);
   if (!(fuelAt(b, now) > 0)) return null;
   // (a caravan sent away: no wait, that's what sending it away is for)
   if (b.event && !b.event.skipped && now - endedAt(b.event) < EVENT_GAP) return null;
-  if (!kinds.length || !(rand() < EVENT_CHANCE)) return null;
-  const everyday = kinds.filter((k) => !seasonal.includes(k));
-  const both = seasonal.length && everyday.length;
-  const from = both ? (rand() < SEASONAL_SHARE ? seasonal : everyday) : kinds;
-  const kind = from[Math.min(from.length - 1, Math.floor(rand() * from.length))];
+  if (!groups.length || !(rand() < EVENT_CHANCE)) return null;
+  const pick = (list) => list[Math.min(list.length - 1, Math.floor(rand() * list.length))];
+  const kind = pick(groups.length > 1 ? pick(groups) : groups[0]);
   return { ...b, event: startEvent(b, kind, { now, rand }) };
 }
 

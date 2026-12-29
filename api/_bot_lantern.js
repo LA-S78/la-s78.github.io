@@ -92,7 +92,7 @@ import {
   CHEST_DIALS,
   WINNERS,
 } from './_lantern_events.js';
-import { kindsFor, readPool, seasonalFor } from './_lantern_pool.js';
+import { groupsFor, readPool } from './_lantern_pool.js';
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
 import { eventPicture, flyArt, signalArt } from './_lantern_eventpic.js';
@@ -1126,13 +1126,12 @@ const shownAs = (b, now, theme) => {
   return `${readiness(b, now)}:${theme}${b.drop ? ':drop' : ''}${told}`;
 };
 
-/** The event roll with the kinds switched on for the scene shown; those of no scene if that's unread. */
+/** The event roll with the kinds switched on for the scene shown; those that start on if that's unread. */
 async function rollOf(env) {
   try {
     const [pool, theme] = await Promise.all([readPool({ env }), readTheme({ env })]);
-    const kinds = kindsFor(pool, theme.id);
-    const seasonal = seasonalFor(pool, theme.id);
-    return (b, o) => rollEvent(b, { ...o, kinds, seasonal });
+    const groups = groupsFor(pool, theme.id);
+    return (b, o) => rollEvent(b, { ...o, groups });
   } catch (err) {
     console.error('Lantern: the event switches were not read:', err.message);
     return rollEvent;

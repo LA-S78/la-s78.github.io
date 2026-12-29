@@ -568,8 +568,9 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    still comes. Seasonal mode (its switch shows once a group has scenes of its own) keeps seasonal
    events to their scene. A wipe leaves the switches alone. To add an event: its kind goes in a group in
    `EVENT_GROUPS` (`api/_lantern_events.js`), its name in `pool_<kind>` (`_data/en/tools.yml`).
-   A group's `scenes` are the only ones its events come in while seasonal mode is on. In a season
-   the dice pick seasonal or everyday first (`SEASONAL_SHARE`), then any event in it, equally.
+   A group's `scenes` are the only ones its events come in while seasonal mode is on. A new
+   event starts switched off until a Steward switches it on. The dice pick a group
+   first, evenly between those with an event that may come, then any event in it, equally.
 
 **Starfire in a colour ("match my flame colour").** Starfire is a switch over the colour worn.
 To let it take a colour: make that colour's pictures under `images/lantern/flames/<colour>-starfire/`
