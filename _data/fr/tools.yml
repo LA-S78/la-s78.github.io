@@ -2552,6 +2552,9 @@ lantern:
   pool_seasonal: Mode saisonnier
   pool_seasonal_on: Les événements saisonniers attendent leur propre scène.
   pool_seasonal_off: Chaque événement activé peut survenir dans n'importe quelle scène.
+  pool_split: Réparti entre les catégories
+  pool_split_on: Chaque catégorie obtient une part égale du tirage, quel que soit le nombre réduit d'événements qu'elle possède.
+  pool_split_off: Chaque événement a la même probabilité d'arriver, quelle que soit sa catégorie.
   pool_everyday: Quotidien
   pool_everyday_note: Dans n'importe quelle scène
   pool_gale: Tempête
@@ -2560,6 +2563,9 @@ lantern:
   pool_damp: Bois humide
   pool_star: Étoile filante
   pool_mallow: Guimauve
+  pool_newyear: Nouvel An
+  pool_newyear_note: Dans la scène du Nouvel An
+  pool_works: Feux d'artifice
   live_title: Démarrer des événements, ou effacer
   live_note: Ceci agit sur le vrai jeu. Les rounds et événements commencent immédiatement, pour tout le monde. Un effacement ne peut pas être annulé.
   live_wipe: Tout effacer
@@ -2721,12 +2727,26 @@ lantern:
   mallow_burned: La guimauve a pris feu !
   mallow_none: La guimauve a pris feu avant que quelqu'un ne l'attrape.
   feed_grab: "{name} a attrapé une guimauve"
+  works_title: Choisissez une couleur pour le ciel !
+  works_text: Toutes les fusées partent {when}. La couleur préférée rapporte {coins} pièces supplémentaires.
+  works_mine: Votre fusée est prête. Elles partent toutes {when}.
+  works_fly: C'est parti !
+  works_gold: Or
+  works_red: Rouge
+  works_blue: Bleu
+  works_green: Vert
+  works_purple: Violet
+  works_picked: "{colour} : {n} l'ont choisi"
+  works_over: 'Le favori du ciel : {colours} ! +{coins} pièces chacun pour {names}.'
+  works_none: 'Aucune fusée n''est partie : personne n''a choisi de couleur.'
+  feed_rocket: "{name} a choisi une couleur pour le ciel"
   event_gift: "🎁 {name} a trouvé un autocollant : {sticker} ({rarity})."
   event_gift_mine: "🎁 Vous avez trouvé un autocollant : {sticker} ({rarity})."
   test_caravan: Une caravane maintenant
   test_damp: Bois humide maintenant
   test_star: Étoile filante maintenant
   test_mallow: Guimauve maintenant
+  test_works: Feux d'artifice maintenant
   test_torches: Lanternes de signalisation maintenant
   test_chest: Coffre scellé maintenant
   test_wipe: Effacer le jeu de test

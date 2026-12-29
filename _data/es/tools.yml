@@ -2552,6 +2552,9 @@ lantern:
   pool_seasonal: Modo de temporada
   pool_seasonal_on: Los eventos de temporada esperan a su propia escena.
   pool_seasonal_off: Cada evento activado puede aparecer en cualquier escena.
+  pool_split: Dividido entre categorías
+  pool_split_on: Cada categoría recibe una parte igual de los dados, sin importar cuántos eventos tenga.
+  pool_split_off: Cada evento es tan probable como el siguiente, sin importar su categoría.
   pool_everyday: Diario
   pool_everyday_note: En cualquier escena
   pool_gale: Vendaval
@@ -2560,6 +2563,9 @@ lantern:
   pool_damp: Madera húmeda
   pool_star: Estrella fugaz
   pool_mallow: Malvavisco
+  pool_newyear: Año Nuevo
+  pool_newyear_note: En la escena de Año Nuevo
+  pool_works: Fuegos artificiales
   live_title: Iniciar eventos, o limpiar
   live_note: Esto afecta al juego real. Las rondas y eventos comienzan de inmediato para todos. Una limpieza no se puede deshacer.
   live_wipe: Limpiar todo
@@ -2721,12 +2727,26 @@ lantern:
   mallow_burned: "¡El malvavisco se incendió!"
   mallow_none: El malvavisco se incendió antes de que alguien lo atrapara.
   feed_grab: "{name} atrapó un malvavisco"
+  works_title: "¡Elige un color para el cielo!"
+  works_text: Todos los cohetes suben {when}. El color favorito paga {coins} monedas extra.
+  works_mine: Tu cohete está listo. Todos subirán {when}.
+  works_fly: "¡Allá van!"
+  works_gold: Oro
+  works_red: Rojo
+  works_blue: Azul
+  works_green: Verde
+  works_purple: Morado
+  works_picked: "{colour}: {n} lo eligieron"
+  works_over: 'El favorito del cielo: {colours}! +{coins} monedas para cada uno de {names}.'
+  works_none: 'Ningún cohete subió: nadie eligió un color.'
+  feed_rocket: "{name} eligió un color para el cielo"
   event_gift: "🎁 {name} encontró una pegatina: {sticker} ({rarity})."
   event_gift_mine: "🎁 Encontraste una pegatina: {sticker} ({rarity})."
   test_caravan: Una caravana ahora
   test_damp: Madera húmeda ahora
   test_star: Estrella fugaz ahora
   test_mallow: Malvavisco ahora
+  test_works: Fuegos artificiales ahora
   test_torches: Linternas de señal ahora
   test_chest: Cofre sellado ahora
   test_wipe: Limpiar el juego de prueba

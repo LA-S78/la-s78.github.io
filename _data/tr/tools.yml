@@ -2552,6 +2552,9 @@ lantern:
   pool_seasonal: Sezonluk mod
   pool_seasonal_on: Sezonluk etkinlikler kendi sahnelerini bekler.
   pool_seasonal_off: Açık olan her etkinlik herhangi bir sahnede ortaya çıkabilir.
+  pool_split: Kategoriler arasında bölüştür
+  pool_split_on: Her kategori, ne kadar az etkinliği olursa olsun, zarlardan eşit pay alır.
+  pool_split_off: Her etkinlik, kategorisi ne olursa olsun, bir diğeriyle aynı ihtimale sahiptir.
   pool_everyday: Her gün
   pool_everyday_note: Herhangi bir sahnede
   pool_gale: Fırtına
@@ -2560,6 +2563,9 @@ lantern:
   pool_damp: Nemli odun
   pool_star: Kayan yıldız
   pool_mallow: Marşmelov
+  pool_newyear: Yeni Yıl
+  pool_newyear_note: Yeni Yıl sahnesinde
+  pool_works: Havai Fişekler
   live_title: Etkinlikleri başlat veya sıfırla
   live_note: Bunlar gerçek oyun üzerinde etkilidir. Turlar ve etkinlikler herkes için anında başlar. Bir sıfırlama işlemi geri alınamaz.
   live_wipe: Her şeyi sıfırla
@@ -2721,6 +2727,19 @@ lantern:
   mallow_burned: Marşmelov alev aldı!
   mallow_none: Marşmelov, kimse kapamadan alev aldı.
   feed_grab: "{name} bir marşmelov kaptı"
+  works_title: Gökyüzü için bir renk seçin!
+  works_text: Tüm roketler {when} yükselir. Favori renk {coins} ekstra jeton kazandırır.
+  works_mine: Roketiniz hazır. Hepsi {when} yükselecek.
+  works_fly: Roketler yükseliyor!
+  works_gold: Altın
+  works_red: Kırmızı
+  works_blue: Mavi
+  works_green: Yeşil
+  works_purple: Mor
+  works_picked: "{colour}: {n} kişi seçti"
+  works_over: 'Gökyüzünün favorisi: {colours}! {names} için kişi başı +{coins} jeton.'
+  works_none: 'Roketler yükselmedi: kimse bir renk seçmedi.'
+  feed_rocket: "{name} gökyüzü için bir renk seçti"
   event_gift: "🎁 {name} bir çıkartma buldu: {sticker} ({rarity})."
   event_gift_mine: "🎁 Bir çıkartma buldunuz: {sticker} ({rarity})."
   test_caravan: Şimdi bir kervan
