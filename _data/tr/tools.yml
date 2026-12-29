@@ -2684,15 +2684,15 @@ lantern:
   mallow_better: Ne kadar kahverengi, o kadar iyi.
   mallow_mine: 'Sizinkini kaptınız. Şimdiye kadar alan oyuncu sayısı: {have}.'
   mallow_btn: Kap
-  mallow_burned: Lokum alev aldı!
-  mallow_none: Lokum, kimse kapamadan alev aldı.
-  feed_grab: "{name} bir lokum kaptı"
+  mallow_burned: Marşmelov alev aldı!
+  mallow_none: Marşmelov, kimse kapamadan alev aldı.
+  feed_grab: "{name} bir marşmelov kaptı"
   event_gift: "🎁 {name} bir çıkartma buldu: {sticker} ({rarity})."
   event_gift_mine: "🎁 Bir çıkartma buldunuz: {sticker} ({rarity})."
   test_caravan: Şimdi bir kervan
   test_damp: Şimdi nemli odun
   test_star: Şimdi kayan bir yıldız
-  test_mallow: Şimdi bir lokum
+  test_mallow: Şimdi bir marşmelov
   test_torches: Şimdi sinyal fenerleri
   test_chest: Şimdi mühürlü sandık
   test_wipe: Test oyununu sil
