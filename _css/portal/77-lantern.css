@@ -647,18 +647,24 @@
 .ln-mallow.is-new img {
   transition: none;
 }
+/* Burnt: the black spreads down from its top, along its slant (a tall mask slid over it) */
 .ln-mallow .ln-mallow-burnt {
-  transition-duration: 0.6s;
+  -webkit-mask: linear-gradient(156deg, #000 45%, transparent 55%) 0 0 / 100% 300% no-repeat;
+  mask: linear-gradient(156deg, #000 45%, transparent 55%) 0 0 / 100% 300% no-repeat;
+  transition: none;
 }
 .ln-mallow.is-burnt .ln-mallow-burnt {
   opacity: 1;
 }
-/* (the ones under it go once it's there: the brown one's drip is its own) */
-.ln-mallow.is-burnt img:not(.ln-mallow-burnt) {
-  opacity: 0 !important;
-  transition: opacity 0.3s linear 0.6s;
+.ln-mallow.is-catching .ln-mallow-burnt {
+  animation: ln-mallow-char 1.8s ease-in-out 0.3s both;
 }
-/* The fire's light on it from below, and the burnt one's glowing cracks: in the fire's colour */
+/* (the ones under it go once it's there: the brown one's drip is its own) */
+.ln-mallow.is-burnt img:not(.ln-mallow-burnt, .ln-mallow-fire) {
+  opacity: 0 !important;
+  transition: opacity 0.3s linear 1.8s;
+}
+/* The fire's light on it from below, and the burnt one's hot top and cracks: in the fire's colour */
 .ln-mallow i {
   background: rgb(var(--ln-glow, 251, 146, 60));
   mix-blend-mode: screen;
@@ -668,39 +674,65 @@
   mask: url('/images/lantern/events/mallow-light.webp') center / 100% 100% no-repeat;
   animation: ln-mallow-light 1.7s ease-in-out infinite;
 }
-.ln-mallow-embers {
-  -webkit-mask: url('/images/lantern/events/mallow-embers.webp') center / 100% 100% no-repeat;
-  mask: url('/images/lantern/events/mallow-embers.webp') center / 100% 100% no-repeat;
+.ln-mallow-hot {
+  -webkit-mask: url('/images/lantern/events/mallow-hot.webp') center / 100% 100% no-repeat;
+  mask: url('/images/lantern/events/mallow-hot.webp') center / 100% 100% no-repeat;
 }
-.ln-mallow:not(.is-burnt) .ln-mallow-embers,
+.ln-mallow:not(.is-burnt) .ln-mallow-hot,
 .ln-mallow.is-burnt .ln-mallow-light {
   display: none;
 }
-/* Burning: the fire leaps up behind it. The roaring brazier's own picture in the same colour, only
-   its flames (the mask), larger and rooted in the bowl, so there's no seam */
-.ln-blaze {
-  position: absolute;
-  top: 7.24%;
-  left: 16.14%;
-  z-index: 2;
-  width: 67.28%;
-  max-width: none;
-  height: 103.56%;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  -webkit-mask: url('/images/lantern/events/mallow-flames.webp') center / 100% 100% no-repeat;
-  mask: url('/images/lantern/events/mallow-flames.webp') center / 100% 100% no-repeat;
-  transform-origin: 50% 47.6%;
-  animation: ln-blaze 0.8s ease-out;
+/* Its own flame, seated on its top, and the glow round it. The rainbow's flame is pinker, and
+   its Starfire greener, than the light they give elsewhere (MALLOW_GLOW, api/_lantern_eventpic.js) */
+.ln-mallow .ln-mallow-fire {
+  top: -26.136%;
+  left: -30.565%;
+  width: 92.537%;
+  height: 49.773%;
+  visibility: hidden;
+  transform-origin: 51.4% 71.8%;
+  transition: none;
 }
-/* (a black flame is dark: on a screen it would vanish) */
-.ln-blaze.is-dark {
-  mix-blend-mode: normal;
+.ln-mallow.is-burnt .ln-mallow-fire {
+  opacity: 1;
+  visibility: visible;
+}
+.ln-mallow > div::before {
+  content: '';
+  position: absolute;
+  top: -46.6%;
+  left: -69.4%;
+  display: none;
+  width: 172.6%;
+  height: 92.8%;
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--ln-glow, 251, 146, 60), 0.5),
+    rgba(var(--ln-glow, 251, 146, 60), 0.3) 35%,
+    rgba(var(--ln-glow, 251, 146, 60), 0.09) 70%,
+    transparent
+  );
+  mix-blend-mode: screen;
+}
+.ln-mallow.is-burnt > div::before {
+  display: block;
+}
+.ln-app[data-ln-flame='rainbow'] .is-burnt.ln-mallow,
+.ln-app[data-ln-flame='rainbow-black'] .is-burnt.ln-mallow {
+  --ln-glow: 255, 104, 170;
+}
+.ln-app[data-ln-flame^='rainbow-starfire'] .is-burnt.ln-mallow {
+  --ln-glow: 190, 210, 110;
+}
+.ln-mallow.is-catching .ln-mallow-fire {
+  animation: ln-mallow-catch 0.9s ease-out both;
+}
+.ln-mallow.is-catching .ln-mallow-hot,
+.ln-mallow.is-catching > div::before {
+  animation: ln-mallow-warm 1.2s ease-out both;
 }
 .ln-mallow[hidden],
-.ln-blaze[hidden],
-.ln-app.is-round .ln-mallow,
-.ln-app.is-round .ln-blaze {
+.ln-app.is-round .ln-mallow {
   display: none;
 }
 /* Classic: the brazier stands alone, so the square is one round it, with room made above for the
@@ -711,12 +743,6 @@
   width: 191%;
   -webkit-mask: linear-gradient(#000 76%, transparent 90%);
   mask: linear-gradient(#000 76%, transparent 90%);
-}
-.ln-app:not(.has-scene) .ln-blaze {
-  top: -33.8%;
-  left: -36.2%;
-  width: 171.3%;
-  height: 166.9%;
 }
 .ln-app:not(.has-scene) .ln-stage:has(.ln-mallow:not([hidden])) {
   margin-top: 84px;
@@ -747,16 +773,30 @@
     opacity: 0.7;
   }
 }
-@keyframes ln-blaze {
+@keyframes ln-mallow-catch {
   from {
     opacity: 0;
-    transform: scale(0.75, 0.5);
+    transform: scale(0.45, 0.25);
+  }
+}
+@keyframes ln-mallow-warm {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ln-mallow-char {
+  from {
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .ln-mallow > div,
   .ln-mallow-light,
-  .ln-blaze {
+  .ln-mallow.is-catching .ln-mallow-burnt,
+  .ln-mallow.is-catching .ln-mallow-fire,
+  .ln-mallow.is-catching .ln-mallow-hot,
+  .ln-mallow.is-catching > div::before {
     animation: none;
   }
 }

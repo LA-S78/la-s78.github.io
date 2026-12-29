@@ -344,12 +344,9 @@ function tick() {
   const n = Math.round(fuel);
   const frame = $('ln-app');
   frame.dataset.state = now;
-  // (a marshmallow burning: the fire leaps up and roars; fetched ahead while there is one)
-  const fire = mallowBurning(b.event) ? 'roaring' : now;
-  const ahead = b.event?.on && b.event.kind === 'mallow' ? 'roaring' : '';
   document.querySelectorAll('.ln-layer').forEach((img) => {
-    const on = img.dataset.state === fire;
-    if ((on || img.dataset.state === ahead) && !img.getAttribute('src')) loadLayer(img);
+    const on = img.dataset.state === now;
+    if (on && !img.getAttribute('src')) loadLayer(img);
     img.classList.toggle('is-on', on);
   });
   $('ln-state').textContent = t(`state_${now}`);
@@ -1572,18 +1569,17 @@ const eased = (from, to) => {
 /**
  * The marshmallow held over the fire, each second: the golden picture fades in over the pale one
  * and the brown over that, each whole when its stage begins (what a grab brings is the server's
- * to say). Once it's over it burns for a moment, in flames from the fire's own picture.
+ * to say). Once it's over its top catches fire and the black spreads down it, for a moment: always
+ * the ordinary flame's shape, in the fire's colour (images/lantern/events/mallow-fire/<look>).
  */
 function drawMallow(ev = state.data?.beacon.event) {
   const box = $('ln-mallow');
   const mine = ev?.kind === 'mallow';
   const burning = mallowBurning(ev);
-  const blaze = $('ln-blaze');
   const shown = mine && (ev.on || burning);
-  blaze.hidden = !burning;
   if (box.hidden !== !shown) box.hidden = !shown;
   if (!shown) return;
-  // Its pictures and the flames', fetched when there's first a marshmallow
+  // Its pictures and its flame's, fetched when there's first a marshmallow
   for (const img of box.querySelectorAll('img[data-src]')) {
     img.src = img.dataset.src;
     delete img.dataset.src;
@@ -1594,14 +1590,15 @@ function drawMallow(ev = state.data?.beacon.event) {
     box.classList.add('is-new');
     setTimeout(() => box.classList.remove('is-new'), 100);
   }
-  box.classList.toggle('is-burnt', burning);
-  const look = $('ln-app').dataset.lnFlame || '';
-  const fire = brazierSrc('classic', 'roaring', look);
-  if (blaze.dataset.fire !== fire) {
-    blaze.dataset.fire = fire;
-    blaze.src = fire;
-    blaze.classList.toggle('is-dark', isDark(look));
+  // (caught while watched, it catches fire; otherwise it's already alight)
+  if (burning !== box.classList.contains('is-burnt')) {
+    box.classList.toggle('is-catching', burning && !box.classList.contains('is-new'));
+    box.classList.toggle('is-burnt', burning);
   }
+  const look = $('ln-app').dataset.lnFlame || '';
+  const flame = $('ln-mallow-fire');
+  const fire = `${EVENT_ART}mallow-fire/${look || 'fire'}.webp`;
+  if (flame.getAttribute('src') !== fire) flame.src = fire;
   const [golden, brown] = [eased(ev.warm, ev.turns[1]), eased(ev.turns[1], ev.turns[2])];
   const [, gold, dark] = box.querySelectorAll('img');
   gold.style.opacity = golden.toFixed(3);
