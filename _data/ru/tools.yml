@@ -2560,6 +2560,7 @@ lantern:
   shape_phoenix: Феникс
   shape_frostfire: Морозный огонь
   shape_lava: Лава
+  shape_crystal: Кристалл
   shape_colour: Цвет
   shape_indigo: Индиго
   shape_state: Сила
