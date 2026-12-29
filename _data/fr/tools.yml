@@ -2563,6 +2563,11 @@ lantern:
   pool_damp: Bois humide
   pool_star: Étoile filante
   pool_mallow: Guimauve
+  pool_dragon: Dragon endormi
+  pool_cat: Chat caché
+  rider_label: Qui est Kek ?
+  rider_note: Kek peut chevaucher le dragon. Choisissez le joueur une fois ; un changement de nom n'a pas d'importance.
+  rider_none: Personne
   pool_winter: Hiver
   pool_winter_note: Dans les scènes de Noël et du Nouvel An
   pool_imps: Bataille de boules de neige
@@ -2899,11 +2904,13 @@ lantern:
   flame_steward_note: 'Intendants seulement pour le moment : encore en cours de création.'
   flames_note: 'Alimentez dans votre propre couleur : la balise brûle ainsi, ici et dans l''image du jeu sur Discord, jusqu''à ce que quelqu''un alimente à nouveau. Les couleurs achetées sont à vous pour de bon.'
   char_title: Votre personnage
+  char_note3: La personne qui se tient au feu pour vous après avoir alimenté ou réclamé un autocollant. Changer de personnage est gratuit. Ceux ayant un prix coûtent des pièces une seule fois, puis ils sont à vous pour toujours. Un seul prix permet d'obtenir les deux médecins de la peste.
   char_animals: Animaux
   char_stbernard: Saint-Bernard
   char_sheepdog: Chien de berger
   char_fox: Renard
   char_cat: Chat
+  char_raven: Corbeau
   char_yours: Votre personnage
   char_auto_on: Choisi pour vous
   char_change: Appuyez pour choisir

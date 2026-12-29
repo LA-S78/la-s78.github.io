@@ -63,6 +63,7 @@
 //   rarity-job set while the rarities are being worked out (an hour at most)
 //   uids       hash { sticker: player's in-game ID }, learnt by the rarity job (private: never
 //              in the repo or sent to a page); kept by every wipe
+//   rider      the player who may ride the dragon (api/_lantern_rider.js: their ID, private)
 //   copied     set for a day once today's copy of the albums is in the Gist (step L3)
 //
 // The albums are copied to the Gist once a day (lantern-albums.json: the latest copy and the
@@ -2464,6 +2465,7 @@ export const WIPE_KEEPS = [
   'shown',
   'theme',
   'pool',
+  'rider',
   'access',
   'uids',
   'push:subs',
@@ -2654,6 +2656,8 @@ export const LIVE_TESTS = [
   'mallow',
   'works',
   'imps',
+  'dragon',
+  'cat',
   'torches',
   'chest',
   'end',

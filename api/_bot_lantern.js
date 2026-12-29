@@ -77,6 +77,8 @@ import {
   settlesAt,
   PAID_AFTER,
   snowball,
+  hoard,
+  guess,
   rollEvent,
   stewardEvent,
   search,
@@ -365,6 +367,8 @@ function buttons(b, now = Date.now()) {
 const MALLOW_MARKS = ['⚪', '🟡', '🟤'];
 // The fireworks' colours, as WORKS_COLOURS (api/_lantern_events.js)
 const WORKS_MARKS = ['🟡', '🔴', '🔵', '🟢', '🟣'];
+// The cat's hiding places, as PLACES (js/lantern-cat.js)
+const CAT_MARKS = ['🛢️', '💰', '📦', '🧺'];
 // The frost imps' hats, as IMPS_COLOURS
 const IMP_MARKS = ['🔴', '🔵', '🟢', '🟡', '🟣'];
 
@@ -454,6 +458,11 @@ function eventArt(ev) {
   if (ev.kind === 'works') return ev.on ? 'works' : ev.flying ? flyArt(ev.counts, ev.faves) : null;
   // The frost imps still standing (one picture for each set of them)
   if (ev.kind === 'imps') return ev.on ? impsArt(ev.need) : null;
+  // The dragon as awake as it is; ridden off, its gold with the two of them over it
+  if (ev.kind === 'dragon')
+    return ev.on ? (ev.rode ? 'dragon4' : `dragon${ev.stage}`) : ev.awake ? 'dragon3' : null;
+  // Its tail where it was last seen; then the cat itself, out from behind its place
+  if (ev.kind === 'cat') return ev.on ? `cat${ev.seen}` : ev.out ? `cat${4 + ev.home}` : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
@@ -570,6 +579,30 @@ function eventText(ev) {
     ]
       .filter(Boolean)
       .join(' ');
+  }
+  if (ev.kind === 'dragon') {
+    if (ev.on)
+      return ev.rode
+        ? say('bot_lantern.dragon_rode', { name: plain(ev.rode.name) })
+        : say(['bot_lantern.dragon_0', 'bot_lantern.dragon_1', 'bot_lantern.dragon_2'][ev.stage]);
+    const names = ev.takers.map((x) => `${plain(x.name)} +${x.coins}`).join(', ');
+    return [
+      ev.woke
+        ? say('bot_lantern.dragon_woke', { name: plain(ev.woke.name) })
+        : say(ev.rode ? 'bot_lantern.dragon_gone' : 'bot_lantern.dragon_slept'),
+      names ? say('bot_lantern.dragon_gold', { names }) : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+  }
+  if (ev.kind === 'cat') {
+    if (ev.on) return say('bot_lantern.cat_on', { when: ts(ev.until) });
+    return [
+      say(`bot_lantern.cat_was_${ev.places[ev.home]}`),
+      ev.names.length
+        ? say('bot_lantern.cat_right', { coins: ev.bonus, names: ev.names.map(plain).join(', ') })
+        : say('bot_lantern.cat_nobody'),
+    ].join(' ');
   }
   if (ev.kind === 'chest') {
     if (ev.on) {
@@ -766,6 +799,33 @@ function eventRow(ev) {
           label: say('bot_lantern.mallow_btn'),
         },
       ],
+    };
+  }
+  if (ev.kind === 'dragon') {
+    // The same button for everyone (Kek's press on it is the ride: applyHoard)
+    return {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 1,
+          custom_id: 'lantern:hoard',
+          emoji: { name: '🪙' },
+          label: say('bot_lantern.dragon_btn', { n: ev.pay }),
+        },
+      ],
+    };
+  }
+  if (ev.kind === 'cat') {
+    return {
+      type: 1,
+      components: ev.places.map((id, i) => ({
+        type: 2,
+        style: 2,
+        custom_id: `lantern:cat:${i}`,
+        emoji: { name: CAT_MARKS[i] },
+        label: say(`bot_lantern.cat_${id}`),
+      })),
     };
   }
   if (ev.kind === 'works') {
@@ -1172,7 +1232,15 @@ const shownAs = (b, now, theme) => {
           : ''
       : ev?.flying
         ? '-flying'
-        : '';
+        : ev?.awake
+          ? '-awake'
+          : ev?.kind === 'cat'
+            ? ev.on
+              ? ev.seen // (redrawn by the next check once its tail has moved)
+              : ev.out
+                ? '-out'
+                : ''
+            : '';
   const told = ev ? `:${ev.kind}${ev.on ? '' : '-over'}${step}` : '';
   return `${readiness(b, now)}:${theme}${b.drop ? ':drop' : ''}${told}`;
 };
@@ -1653,6 +1721,8 @@ const HELP = {
   grab,
   rocket,
   snowball,
+  hoard,
+  cat: guess,
 };
 const HELPED = [
   'shielded',
@@ -1672,6 +1742,10 @@ const HELPED = [
   'snowed',
   'routed',
   'cleared',
+  'took',
+  'woke',
+  'rode',
+  'handful',
 ];
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];

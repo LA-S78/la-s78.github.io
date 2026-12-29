@@ -2563,6 +2563,7 @@ lantern:
   pool_damp: Nemli odun
   pool_star: Kayan yıldız
   pool_mallow: Marşmelov
+  pool_dragon: Uyuyan ejderha
   pool_winter: Kış
   pool_winter_note: Noel ve Yeni Yıl sahnelerinde
   pool_imps: Kartopu savaşı
@@ -2899,6 +2900,7 @@ lantern:
   flame_steward_note: 'Şimdilik sadece Görevliler için: yapım aşamasında.'
   flames_note: 'Kendi renginizle körükleyin: fener burada ve Discord''daki oyun resminde biri tekrar körükleyene kadar o renkte yanar. Satın alınan renkler kalıcıdır.'
   char_title: Karakteriniz
+  char_note3: Körükleme yaptıktan veya çıkartma aldıktan sonra ateş başında kimin duracağı. Değiştirmek ücretsizdir. Fiyatı olanlar bir kez jeton ile alınır ve sonra kalıcı olarak sizin olur. Tek fiyat her iki veba doktorunu da kapsar.
   char_animals: Hayvanlar
   char_stbernard: St Bernard
   char_sheepdog: Çoban Köpeği

@@ -719,6 +719,16 @@
               "disabled": true
             },
             {
+              "name": "🐉 Bring the sleeping dragon now (Stewards)",
+              "value": "event-dragon",
+              "disabled": true
+            },
+            {
+              "name": "🐈 Hide the cat now (Stewards)",
+              "value": "event-cat",
+              "disabled": true
+            },
+            {
               "name": "❄️ Start a snowball fight now (Stewards)",
               "value": "event-imps",
               "disabled": true
