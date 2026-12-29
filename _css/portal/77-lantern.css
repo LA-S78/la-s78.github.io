@@ -3349,10 +3349,11 @@
   font-size: 0.85rem;
   text-decoration: none;
 }
+/* (dark: the sticker's view is cream in every theme, and the site's muted grey vanishes on it) */
 .ln-reroll-note {
   margin: 0 0 6px;
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: #543a1e;
 }
 .ln-reroll-row {
   display: flex;
