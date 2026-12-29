@@ -25,11 +25,11 @@ export function poolOf(flat) {
   return { seasonal: !off.includes(SEASONAL), off: off.filter((k) => k !== SEASONAL) };
 }
 
-/** The kinds the dice may bring in this scene (pure). */
+/** The kinds the dice may bring in this scene, each as many times as its group's weight (pure). */
 export function kindsFor({ seasonal, off }, theme, groups = EVENT_GROUPS) {
   return groups
     .filter((g) => !seasonal || !g.scenes || g.scenes.includes(theme))
-    .flatMap((g) => g.kinds)
+    .flatMap((g) => Array.from({ length: g.weight || 1 }, () => g.kinds).flat())
     .filter((k) => !off.includes(k));
 }
 

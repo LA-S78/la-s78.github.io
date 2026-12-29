@@ -33,6 +33,18 @@
 //   flashes the tab's title (and shows a notification, for players who turned "Alert me" on).
 
 import { COLS, ROWS, STEP_MS, sparks as roundSparks } from './lantern-sparks.js';
+import {
+  ROCKET_H,
+  ROCKET_SHOWN,
+  SCENE_H,
+  SCENE_W,
+  WORKS_RGB,
+  burstAt,
+  rocketAt,
+  show as worksShow,
+  standing,
+  trailAt,
+} from './lantern-fireworks.js';
 
 const API = '/api/dashboard';
 // The same, by way of the stamp that says when a press was made (middleware.js): for races
@@ -52,6 +64,7 @@ const LIVE_TESTS = [
   'damp',
   'star',
   'mallow',
+  'works',
   'torches',
   'chest',
   'end',
@@ -275,7 +288,7 @@ async function api(method, body, { place = false, what = '1' } = {}) {
     init.headers['Content-Type'] = 'application/json';
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)
-    const shown = /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab)$/.test(
+    const shown = /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab|rocket)$/.test(
       body?.action || '',
     );
     init.body = JSON.stringify({
@@ -381,6 +394,7 @@ function tick() {
   }
   drawNext(b, fuel);
   drawMallow();
+  drawWorks();
   $('ln-oil').textContent = t('oil', { n });
   const fill = $('ln-fill');
   fill.style.width = `${Math.min(100, fuel)}%`;
@@ -1423,6 +1437,7 @@ const eventTitle = (ev) =>
           gale: 'gale_title',
           star: 'star_title',
           mallow: 'mallow_title',
+          works: 'works_title',
           torches: 'torches_title',
           chest: 'chest_title',
         }[ev.kind] || 'thief_title',
@@ -1438,9 +1453,11 @@ function drawEvent() {
   const ev = state.data.beacon.event;
   tellEnded(ev);
   drawEventArt(ev);
-  box.hidden = !ev?.on;
-  if (!ev?.on) return void ($('ln-event-acts').innerHTML = '');
-  box.dataset.on = String(ev.on);
+  // (the fireworks' stays while they're in the sky)
+  const open = Boolean(ev?.on || worksUp(ev));
+  box.hidden = !open;
+  if (!open) return void ($('ln-event-acts').innerHTML = '');
+  box.dataset.on = 'true';
   box.dataset.kind = ev.kind;
   const acts = $('ln-event-acts');
   const until = relative(ev.until);
@@ -1513,6 +1530,21 @@ function drawEvent() {
           return `<li><img src="${EVENT_ART}mallow-${i}-small.webp" alt="${name}" title="${name}" width="96" height="136"><span>🪙 ${p.coins}${p.sticker ? ' 🎁' : ''}</span></li>`;
         })
         .join('')}</ol>` + (ev.mine ? '' : btn('grab', 'btn-primary', esc(t('mallow_btn'))));
+  } else if (ev.kind === 'works') {
+    // A button a colour: its rocket, and how many have picked it
+    const gone = worksTime(ev) >= 0;
+    $('ln-event-title').textContent = gone ? t('works_fly') : eventTitle(ev);
+    $('ln-event-text').textContent = gone
+      ? ''
+      : t(ev.mine ? 'works_mine' : 'works_text', { when: until, coins: ev.bonus });
+    const off = Boolean(ev.mine) || gone;
+    acts.innerHTML = ev.colours
+      .map((id, i) => {
+        const label = esc(t('works_picked', { colour: t(`works_${id}`), n: ev.counts[i] }));
+        const mine = ev.mine === i + 1 ? ' is-mine' : '';
+        return `<button type="button" class="btn ln-ev-btn ln-rocket${mine}" data-ev="rocket" data-spot="${i}" style="--c: rgb(${WORKS_RGB[id]})" aria-label="${label}" title="${esc(t(`works_${id}`))}"${off ? ' disabled' : ''}><img src="${EVENT_ART}rocket-${id}.webp" alt="" width="37" height="96"><b>${ev.counts[i] || ''}</b></button>`;
+      })
+      .join('');
   } else if (ev.kind === 'chest') {
     // The sealed chest: every try and its answer, the three dials, and the button that tries
     // the setting. What's picked is kept here between redraws (chestPicks), per event
@@ -1621,19 +1653,27 @@ function eventOutcome(ev) {
             : t('star_missed')
           : ev.kind === 'mallow'
             ? mallowOutcome(ev)
-            : ev.kind === 'torches'
+            : ev.kind === 'works'
               ? solved
-                ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
-                : t('torches_dark')
-              : ev.kind === 'chest'
-                ? chestOutcome(ev, solved, names)
-                : ev.kind === 'gale'
-                  ? solved
-                    ? t('gale_calmed', { names })
-                    : t('gale_passed')
-                  : ev.caught
-                    ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-                    : t('thief_escaped');
+                ? t('works_over', {
+                    colours: ev.faves.map((c) => t(`works_${ev.colours[c]}`)).join(', '),
+                    coins: ev.bonus,
+                    names,
+                  })
+                : t('works_none')
+              : ev.kind === 'torches'
+                ? solved
+                  ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
+                  : t('torches_dark')
+                : ev.kind === 'chest'
+                  ? chestOutcome(ev, solved, names)
+                  : ev.kind === 'gale'
+                    ? solved
+                      ? t('gale_calmed', { names })
+                      : t('gale_passed')
+                    : ev.caught
+                      ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+                      : t('thief_escaped');
   // (a wish's or a grab's own sticker was told with it: again here, it would read as a second one)
   const gifts = (ev.gifts || [])
     .filter((g) => !(OWN_GIFTS.includes(ev.kind) && g.mine))
@@ -1674,6 +1714,8 @@ const ENDED_TELL_MS = 5 * 60 * 1000;
  */
 function tellEnded(ev) {
   if (ev?.on) state.evRunning = ev.at;
+  // (how the fireworks went is told as the favourite fills the sky, not before)
+  if (worksUp(ev) && worksTime(ev) < worksPlan(ev).finale) return;
   if (!ev || ev.on || state.toldEnd === ev.at || stored(TOLD_END_KEY) === String(ev.at)) return;
   toldEnd(ev.at);
   if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
@@ -1763,6 +1805,225 @@ function drawMallow(ev = state.data?.beacon.event) {
   dark.style.opacity = brown.toFixed(3);
 }
 
+// The fireworks (api/_lantern_events.js, 'works'; js/lantern-fireworks.js): the rockets drawn, each with when it
+// was first seen, and what has been done for the event begun `at`
+const works = {
+  at: 0,
+  raf: 0,
+  seen: [],
+  key: '',
+  plan: null,
+  up: false,
+  told: false,
+  asked: false,
+};
+const DROP_IN_MS = 250; // a new rocket is set down in the snow
+/** Seconds since they went up (before: below 0). */
+const worksTime = (ev) => (serverNow() - ev.until) / 1000;
+/** The show of the rockets standing now: the favourites as counted here until the server says. */
+function worksPlan(ev) {
+  const most = Math.max(...ev.counts);
+  const faves = ev.faves.length
+    ? ev.faves
+    : ev.counts.flatMap((n, c) => (n && n === most ? [c] : []));
+  const key = `${ev.at}:${ev.rockets.join('')}:${faves.join('')}`;
+  if (works.key !== key) Object.assign(works, { key, plan: worksShow(ev.rockets, faves) });
+  return works.plan;
+}
+/** Whether they're in the sky now. */
+const worksUp = (ev) => {
+  if (ev?.kind !== 'works' || !ev.have) return false;
+  const s = worksTime(ev);
+  return s >= 0 && s < worksPlan(ev).end;
+};
+
+/**
+ * The fireworks on the scene: a rocket in the snow for each colour picked, then, at the moment
+ * the event ends, all of them up and the favourite colour filling the sky. Drawn once when a
+ * rocket comes, and every frame only while something moves. With less motion asked for, the
+ * favourite's bursts are shown still.
+ */
+function drawWorks(ev = state.data?.beacon.event) {
+  const box = $('ln-works');
+  const up = worksUp(ev);
+  const shown = ev?.kind === 'works' && (up || (ev.on && worksTime(ev) < 0));
+  $('ln-app').classList.toggle('has-works', shown);
+  if (box.hidden !== !shown) box.hidden = !shown;
+  if (ev?.kind === 'works' && works.at !== ev.at) {
+    // (those already there when the page opened stand there)
+    Object.assign(works, { at: ev.at, up: false, told: false, asked: false });
+    works.seen = ev.rockets.map(() => 0);
+  }
+  if (!shown) return;
+  while (works.seen.length < ev.rockets.length) works.seen.push(Date.now());
+  if (up && !works.up) {
+    works.up = true;
+    drawEvent(); // (its words change, its buttons go off)
+  }
+  if (!works.raf) works.raf = requestAnimationFrame(worksFrame);
+}
+
+function worksFrame() {
+  works.raf = 0;
+  const ev = state.data?.beacon.event;
+  const box = $('ln-works');
+  if (box.hidden || ev?.kind !== 'works') return;
+  const s = worksTime(ev);
+  paintWorks(box, ev, s);
+  if (s >= 0 && worksUp(ev)) {
+    // How it went, from the server (it may not have said yet), told as the finale begins
+    if (s > 1.5 && ev.on && !works.asked) {
+      works.asked = true;
+      check();
+    }
+    if (!ev.on && !works.told && s >= worksPlan(ev).finale) {
+      works.told = true;
+      tellEnded(ev);
+    }
+  } else if (s >= 0) return void drawEvent(); // over: the box and the canvas go
+  const moving = s > -1.2 || works.seen.some((at) => Date.now() - at < DROP_IN_MS + 50);
+  if (moving && !document.hidden) works.raf = requestAnimationFrame(worksFrame);
+}
+
+const rocketArt = {};
+/** A colour's rocket picture, fetched when first needed (the scene drawn again once it's here). */
+function rocketPic(id) {
+  if (!rocketArt[id]) {
+    rocketArt[id] = new Image();
+    rocketArt[id].onload = () => drawWorks();
+    rocketArt[id].src = `${EVENT_ART}rocket-${id}.webp`;
+  }
+  return rocketArt[id].naturalWidth ? rocketArt[id] : null;
+}
+
+function paintWorks(box, ev, s) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.round(box.clientWidth * dpr);
+  const h = Math.round(box.clientHeight * dpr);
+  if (!w) return;
+  if (box.width !== w || box.height !== h) Object.assign(box, { width: w, height: h });
+  const g = box.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, w, h);
+  g.scale(w / SCENE_W, h / SCENE_H);
+  const still = calm();
+  const plan = worksPlan(ev);
+  const rockets = s < -0.6 ? standing(ev.rockets) : still && s >= 0 ? [] : plan.rockets;
+  const order = rockets.map((r, i) => ({ ...r, i })).sort((a, b) => a.y - b.y);
+  for (const r of order) {
+    const p = r.go === undefined ? { ...r, turn: 0, size: 1, up: 0 } : rocketAt(r, s);
+    const pic = p && rocketPic(ev.colours[r.c]);
+    if (!pic) continue;
+    const inn = still ? 1 : Math.min(1, (Date.now() - (works.seen[r.i] || 0)) / DROP_IN_MS);
+    const part = p.up ? 1 : ROCKET_SHOWN;
+    const high = (p.up ? ROCKET_H / ROCKET_SHOWN : ROCKET_H) * p.size;
+    const wide = ((high / part) * pic.naturalWidth) / pic.naturalHeight;
+    g.save();
+    g.globalAlpha = inn;
+    if (!p.up) {
+      // Its shadow, and the snow heaped at its foot
+      g.fillStyle = 'rgba(8, 12, 26, 0.32)';
+      oval(g, p.x + 6, p.y + 2, 26, 7);
+    }
+    // (it trembles as its fuse burns)
+    const shake = !still && !p.up && s > r.go - 0.5 ? Math.sin(s * 60) * 1.6 : 0;
+    g.translate(p.x + shake, p.y - (1 - inn) * 70);
+    g.rotate((p.turn * Math.PI) / 180);
+    g.drawImage(
+      pic,
+      0,
+      0,
+      pic.naturalWidth,
+      pic.naturalHeight * part,
+      -wide / 2,
+      -high,
+      wide,
+      high,
+    );
+    g.restore();
+    if (!p.up) {
+      g.globalAlpha = inn;
+      g.fillStyle = 'rgb(188, 200, 222)';
+      oval(g, p.x, p.y + 1, 10, 4.5);
+      g.fillStyle = 'rgb(226, 233, 246)';
+      oval(g, p.x, p.y - 0.5, 7, 3.2);
+      g.globalAlpha = 1;
+    }
+  }
+  if (s < -0.6) return;
+  g.globalCompositeOperation = 'lighter';
+  g.lineCap = 'round';
+  if (!still) for (const r of plan.rockets) paintTrail(g, trailAt(r, s));
+  // (with less motion: the favourite's bursts, open)
+  for (const b of plan.bursts) {
+    if (!still) paintBurst(g, burstAt(b, s));
+    else if (s >= 0 && b.at >= plan.finale) paintBurst(g, burstAt(b, b.at + 0.75));
+  }
+  g.globalCompositeOperation = 'source-over';
+}
+
+const oval = (g, x, y, rx, ry) => {
+  g.beginPath();
+  g.ellipse(x, y, rx, ry, 0, 0, 7);
+  g.fill();
+};
+
+function paintTrail(g, trail) {
+  if (!trail) return;
+  for (const d of trail.dots) {
+    g.fillStyle = `rgba(255, 190, 90, ${(d.a * 0.8).toFixed(2)})`;
+    oval(g, d.x, d.y, d.r, d.r);
+  }
+  g.strokeStyle = `rgba(255, 215, 130, ${trail.a.toFixed(2)})`;
+  g.lineWidth = 2;
+  g.beginPath();
+  for (const [x1, y1, x2, y2] of trail.rays) {
+    g.moveTo(x1, y1);
+    g.lineTo(x2, y2);
+  }
+  g.stroke();
+}
+
+function paintBurst(g, b) {
+  if (!b) return;
+  const rgb = b.rgb.join(', ');
+  // Its light on the sky round it
+  const glow = g.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 2.6);
+  glow.addColorStop(0, `rgba(${rgb}, ${(0.34 * b.light).toFixed(3)})`);
+  glow.addColorStop(0.4, `rgba(${rgb}, ${(0.13 * b.light).toFixed(3)})`);
+  glow.addColorStop(1, `rgba(${rgb}, 0)`);
+  g.fillStyle = glow;
+  g.fillRect(b.x - b.r * 2.6, b.y - b.r * 2.6, b.r * 5.2, b.r * 5.2);
+  for (const l of b.lines) {
+    g.beginPath();
+    for (const [x1, y1, x2, y2] of l.d) {
+      g.moveTo(x1, y1);
+      g.lineTo(x2, y2);
+    }
+    // (a wide faint stroke under the thin one: its glow)
+    g.strokeStyle = `rgba(${rgb}, ${(l.a * 0.2).toFixed(2)})`;
+    g.lineWidth = l.w * 4;
+    g.stroke();
+    g.strokeStyle = `rgba(${rgb}, ${l.a.toFixed(2)})`;
+    g.lineWidth = l.w;
+    g.stroke();
+  }
+  const bright = b.rgb.map((v) => Math.round(v * 0.6 + 255 * 0.4)).join(', ');
+  for (const l of b.heads) {
+    g.fillStyle = `rgba(${bright}, ${l.a.toFixed(2)})`;
+    g.beginPath();
+    for (const [x, y] of l.d) {
+      g.moveTo(x + l.r, y);
+      g.arc(x, y, l.r, 0, 7);
+    }
+    g.fill();
+  }
+  if (b.flash) {
+    g.fillStyle = 'rgb(255, 250, 235)';
+    oval(g, b.x, b.y, b.flash, b.flash);
+  }
+}
+
 /** How the sealed chest ended: opened (by whom, what each got) or still sealed; its code told. */
 function chestOutcome(ev, solved, names) {
   const code = (ev.code || []).map((d) => CHEST_SYMS[d]).join(' ');
@@ -1815,6 +2076,7 @@ function drawEventArt(ev) {
   if (!star.hidden && !star.firstChild.getAttribute('src'))
     star.firstChild.src = `${EVENT_ART}star.webp`;
   drawMallow(ev);
+  drawWorks(ev);
   // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
   const caravan = $('ln-caravan');
   const stop =
@@ -1856,7 +2118,7 @@ async function helpEvent(btn) {
     const kind = btn.dataset.ev;
     const { ok, json } = await api(
       'POST',
-      kind === 'search' || kind === 'torch'
+      ['search', 'torch', 'rocket'].includes(kind)
         ? { action: `lantern-${kind}`, spot: Number(btn.dataset.spot) }
         : kind === 'chest'
           ? { action: 'lantern-chest', guess: chestPicked.picks.join('') }
@@ -1877,6 +2139,7 @@ async function helpEvent(btn) {
       'dried',
       'wished',
       'grabbed',
+      'planted',
       'skipped',
       'opened',
     ].includes(r.result);
@@ -4039,6 +4302,7 @@ const FEED_KINDS = [
   'kindling',
   'wish',
   'grab',
+  'rocket',
   'chip',
   'bought',
 ];

@@ -749,6 +749,42 @@
 .ln-app:not(.has-scene) .ln-stage:has(.ln-mallow:not([hidden])) {
   margin-top: 84px;
 }
+/* New Year's fireworks (an event, 2026-12-29; the rocket is the owner's art, by Gemini): a canvas over the
+   scene, behind the brazier. The New Year scene's painted ones, in its light, rest meanwhile */
+.ln-works {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ln-works[hidden],
+.ln-app.is-round .ln-works {
+  display: none;
+}
+.ln-app.has-works[data-ln-theme='newyear'] .ln-stage::before {
+  -webkit-mask: url('/images/lantern/events/works-hush.webp') center / 100% 100% no-repeat;
+  mask: url('/images/lantern/events/works-hush.webp') center / 100% 100% no-repeat;
+}
+/* (Classic: the brazier stands alone, so the scene is one laid round it, a little narrower so a
+   phone has room for it, and the sky's light fades out where there's no edge to cut it) */
+.ln-app:not(.has-scene) .ln-works {
+  inset: auto auto -13% -42%;
+  width: 184%;
+  height: auto;
+  aspect-ratio: 1.13;
+  -webkit-mask: linear-gradient(transparent, #000 22%);
+  mask: linear-gradient(transparent, #000 22%);
+}
+.ln-app:not(.has-scene).has-works .ln-stage {
+  margin-top: 70px;
+}
+/* The rockets stand where the townsfolk do */
+.has-works .ln-villager,
+.has-works .ln-villager-name {
+  display: none;
+}
 @keyframes ln-mallow-hold {
   from {
     transform: rotate(-0.6deg);
@@ -1043,6 +1079,37 @@
 .ln-event-acts .btn {
   flex: 1 1 auto;
   min-width: 0;
+}
+/* The fireworks' colours: a rocket each, with how many have picked it */
+.ln-event-acts .ln-rocket {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 4px 2px;
+  border: 2px solid color-mix(in srgb, var(--c) 45%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 9%, var(--surface-card));
+}
+.ln-event-acts .ln-rocket:is(:hover:not(:disabled), :focus-visible) {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 22%, var(--surface-card));
+}
+.ln-event-acts .ln-rocket.is-mine {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 26%, var(--surface-card));
+  opacity: 1;
+}
+.ln-rocket img {
+  width: 16px;
+  height: 39px;
+  object-fit: cover;
+  object-position: top;
+}
+.ln-rocket b:empty {
+  display: none;
 }
 /* The marshmallow's stages: a picture each, with what it brings */
 .ln-toasting {

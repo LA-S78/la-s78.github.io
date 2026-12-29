@@ -35,6 +35,11 @@
 //     it toasts over the fire, pale, golden, then brown, and catches fire at a secret moment
 //     (event.until, never sent to a browser while it runs). One grab each: the browner, the
 //     better (MALLOW_PAYS); nothing once it burns. The oil is left alone.
+//   - 🎆 New Year's fireworks (owner, 2026-12-29; the New Year scene's): for WORKS_MS each player
+//     may pick one of five colours (REWARD.rocket), and a rocket of it stands in the snow. At
+//     event.until they all go up, and the colour most players picked fills the sky: those who
+//     picked it get WORKS_BONUS and a chance of a sticker (settleEvents, once). A tie: all of
+//     the tied colours win. The oil is left alone.
 // Failing costs only the oil lost meanwhile. One event at a time, none for EVENT_GAP after the
 // last, and none on a cold beacon but the caravan.
 //
@@ -45,7 +50,8 @@
 //   event  { kind: 'gale' | 'thief', at, until, end (when solved), drain (oil per ms, beyond
 //          the burn: api/_lantern.js fuelAt), need, by: [{ uid, name }] (shields),
 //          spot (the thief's barrel, never shown), searched: [{ uid, name, spot }], caught:
-//          { name, at, stolen }, paid: [{ uid, name, n }] (the caravan's coins), refunded
+//          { name, at, stolen }, (the fireworks' by: { uid, name, c }: c their colour, and
+//          settled: the favourite's pickers paid), paid: [{ uid, name, n }] (the caravan's coins), refunded
 //          (its coins given back), kindling: { name } (who bought the damp wood dry);
 //          a caravan's skip: [{ uid, name }], skipped (sent away); a rescue caravan's: rescue: true,
 //          chip, step (how many were paid before it), kept (ms the lost fire had been lit) }
@@ -146,6 +152,25 @@ export const MALLOW_LATEST = MALLOW_WARM + MALLOW_GOLDEN[1] + MALLOW_BROWN[1] + 
 export const MALLOW_PAYS = [{ coins: 3 }, { coins: 8 }, { coins: 12, sticker: 0.1 }];
 /** How long it's shown burning, and a late grab is told it was too late. */
 const BURNING_MS = 2 * MIN;
+/**
+ * New Year's fireworks: how long colours can be picked, the colours in their buttons' order, what
+ * the favourite's pickers get once they've flown (`sticker`: each one's chance), how many
+ * rockets are drawn, and how long the show is on in Discord.
+ */
+export const WORKS_MS = 5 * MIN;
+export const WORKS_COLOURS = ['gold', 'red', 'blue', 'green', 'purple'];
+export const WORKS_BONUS = { coins: 10, sticker: 0.1 };
+export const WORKS_ROCKETS = 18;
+const WORKS_SHOW_MS = 2 * MIN;
+/** How many picked each colour, and the favourites: every colour with the most (none: []). */
+export function worksCount(ev) {
+  const counts = WORKS_COLOURS.map((_, c) => ev.by.filter((x) => x.c === c).length);
+  const most = Math.max(...counts);
+  return { counts, faves: most ? counts.flatMap((n, c) => (n === most ? [c] : [])) : [] };
+}
+/** When fireworks waiting to fly go up, or 0. */
+export const worksLaunch = (b, now) =>
+  b?.event?.kind === 'works' && now < b.event.until ? b.event.until : 0;
 /** The stage it's at (0 pale, 1 golden, 2 brown), burnt or not. */
 export const mallowStage = (ev, now) =>
   Math.max(0, ev.turns.filter((ms) => now >= ev.at + ms).length - 1);
@@ -183,6 +208,7 @@ export const REWARD = {
   chest: { xp: 10, coins: 4 },
   wish: { xp: 10, coins: 0 },
   grab: { xp: 10, coins: 0 },
+  rocket: { xp: 10, coins: 5 },
 };
 /**
  * A solved event's stickers (owner, 2026-12-19): 100% shared among its helpers, each rolling
@@ -203,6 +229,7 @@ export const EVENT_KINDS = [
   'damp',
   'star',
   'mallow',
+  'works',
   'torches',
   'chest',
 ];
@@ -213,12 +240,16 @@ export const EVENT_KINDS = [
  * (event.trial), which gives no oil, XP, coins or stickers, and sends no phone alert.
  * In groups (owner, 2026-12-29), which Stewards switch on and off (api/_lantern_pool.js). A
  * group with `scenes: ['newyear', …]` comes only in those scenes while seasonal mode is on; its
- * words are pool_<id> and pool_<id>_note, an event's pool_<kind> (_data/en/tools.yml).
+ * words are pool_<id> and pool_<id>_note, an event's pool_<kind> (_data/en/tools.yml). `weight`:
+ * each of its events comes that many times as often as an everyday one, as its scene is short.
  */
 export const EVENT_GROUPS = [
   { id: 'everyday', kinds: ['gale', 'thief', 'caravan', 'damp', 'star', 'mallow'] },
+  { id: 'newyear', scenes: ['newyear'], weight: 3, kinds: ['works'] },
 ];
 export const EVENT_POOL = EVENT_GROUPS.flatMap((g) => g.kinds);
+/** Those that belong to no scene: what may come when the scene and the switches aren't known. */
+const ANYWHERE = EVENT_GROUPS.filter((g) => !g.scenes).flatMap((g) => g.kinds);
 /**
  * Events on hold (owner, 2026-12-27: "disable them and their Discord commands"): the signal
  * lanterns and the sealed chest, tried as trials and put away with known faults unfixed (the
@@ -385,6 +416,25 @@ export function applyGrab(b, { uid, name, now, rand = Math.random, stickers = ST
   };
 }
 
+/**
+ * A colour picked for the fireworks (pure): { beacon, result: 'planted', colour, xp, coins }, or
+ * { result: 'none' | 'already' } with no beacon. `spot`: the colour's place in WORKS_COLOURS.
+ */
+export function applyRocket(b, { uid, name, spot, now }) {
+  if (!eventOn(b, now) || b.event.kind !== 'works') return { result: 'none' };
+  const c = /^\d$/.test(String(spot)) ? Number(spot) : -1;
+  if (!WORKS_COLOURS[c]) return { result: 'none' };
+  const ev = b.event;
+  if (ev.by.some((x) => x.uid === uid)) return { result: 'already' };
+  const by = [...ev.by, { uid, name: String(name).slice(0, 60), c }];
+  return {
+    beacon: { ...b, event: { ...ev, by } },
+    result: 'planted',
+    colour: WORKS_COLOURS[c],
+    ...REWARD.rocket,
+  };
+}
+
 /** How many presses a player has left: one, and a second once enough different players pressed. */
 export function torchLeft(ev, uid) {
   const presses = ev?.presses || [];
@@ -404,9 +454,13 @@ export function eventOn(b, now) {
 /** Whether damp wood halves the stokes now (api/_lantern.js applyStoke). */
 export const dampOn = (b, now) => b?.event?.kind === 'damp' && eventOn(b, now);
 
-/** A caravan that left unpaid with coins still to give back. */
-const unsettled = (b, now) => {
+/**
+ * A caravan that left unpaid with coins still to give back, or fireworks whose favourite's
+ * pickers are still to be paid (waiting at a cold fire too, so nothing takes their place).
+ */
+export const unsettled = (b, now) => {
   const ev = b?.event;
+  if (ev?.kind === 'works') return Boolean(ev.by.length && !ev.settled && !eventOn(b, now));
   return Boolean(
     ev?.kind === 'caravan' && !ev.end && !ev.refunded && ev.paid?.length && !eventOn(b, now),
   );
@@ -482,6 +536,7 @@ export function startEvent(b, kind, { now, rand = Math.random }) {
     return { ...base, until: now + CARAVAN_MS, need: CARAVAN_COST, paid: [] };
   }
   if (kind === 'star') return { ...base, until: now + STAR_MS, by: [] };
+  if (kind === 'works') return { ...base, until: now + WORKS_MS, by: [] };
   if (kind === 'mallow') {
     const within = ([from, to]) => Math.round(from + rand() * (to - from));
     const golden = MALLOW_WARM + within(MALLOW_GOLDEN);
@@ -564,7 +619,7 @@ function withRescue(b, { kept, went }, now) {
  * is owed (no dice, no EVENT_GAP); else, while lit and EVENT_GAP since the last, any kind by
  * chance. `rand`: chance, kind, barrel. `kinds`: those switched on (api/_lantern_pool.js).
  */
-export function rollEvent(b, { now, rand = Math.random, kinds = EVENT_POOL }) {
+export function rollEvent(b, { now, rand = Math.random, kinds = ANYWHERE }) {
   if (eventOn(b, now) || unsettled(b, now)) return null;
   const due = rescueDue(b, now);
   if (due) return withRescue(b, due, now);
@@ -859,6 +914,24 @@ export function eventView(b, uid, now) {
       burning: !on && now - ev.until < BURNING_MS && fuelAt(b, now) > 0,
       gifts: on ? [] : view.gifts,
     });
+  } else if (ev.kind === 'works') {
+    const { counts, faves } = worksCount(ev);
+    const got = uid ? ev.by.find((x) => x.uid === uid) : null;
+    Object.assign(view, {
+      result: on ? null : ev.by.length ? 'solved' : 'failed',
+      have: ev.by.length,
+      colours: WORKS_COLOURS,
+      counts,
+      // The rockets in the snow, in the order they were put there (each a colour's place)
+      rockets: ev.by.slice(0, WORKS_ROCKETS).map((x) => x.c),
+      // The colour this player picked, counted from 1 (0: not yet)
+      mine: got ? got.c + 1 : 0,
+      bonus: WORKS_BONUS.coins,
+      // Once they've flown: the favourites, and who picked them
+      faves: on ? [] : faves,
+      names: on ? [] : ev.by.filter((x) => faves.includes(x.c)).map((x) => x.name),
+      flying: !on && ev.by.length > 0 && now - ev.until < WORKS_SHOW_MS,
+    });
   } else if (ev.kind === 'damp') {
     Object.assign(view, {
       need: ev.need,
@@ -1063,6 +1136,32 @@ export async function grab({
     stage: out.stage,
     ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
     ...(await giveGifts({ gifts: out.gift ? [out.gift] : [] }, uid, env, now)),
+  };
+}
+
+/**
+ * A player's colour for the fireworks (applyRocket): { result: 'none' | 'already' } or
+ * { result: 'planted', colour, ...the reward }.
+ */
+export async function rocket({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  spot,
+  now = Date.now(),
+  env = process.env,
+}) {
+  const out = await changeBeacon((b) => applyRocket(b, { uid, name, spot, now }), {
+    env,
+    now,
+    act: actOf('rocket', { name, avatar, uid, tab }),
+  });
+  if (!out?.beacon) return out || { result: 'none' };
+  return {
+    result: out.result,
+    colour: out.colour,
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
   };
 }
 
@@ -1320,15 +1419,55 @@ redis.call('HSET', KEYS[1], 'xp', left)
 return left`;
 
 /**
- * The 5-minute check, before the roll: a caravan that left unpaid gives everyone's coins back
- * (marked first, so only once). Returns how many coins went back (0: none to give).
+ * The fireworks once they've flown (pure): the beacon marked settled, with the stickers the
+ * favourite's pickers found, or null (not flown yet, nobody picked, or settled already).
  */
-export async function settleEvents({ now = Date.now(), env = process.env } = {}) {
+export function flownWorks(b, now, { rand = Math.random, stickers = STICKERS } = {}) {
+  const ev = b?.event;
+  if (ev?.kind !== 'works' || now < ev.until || !unsettled(b, now)) return null;
+  const { faves } = worksCount(ev);
+  const gifts = [];
+  for (const who of ev.by.filter((x) => faves.includes(x.c))) {
+    if (!(rand() < WORKS_BONUS.sticker)) continue;
+    const s = rollSticker(rand, stickers);
+    gifts.push({ uid: who.uid, name: who.name, sticker: s.id, rarity: s.rarity });
+  }
+  return { ...b, event: { ...ev, settled: true, gifts } };
+}
+
+/** The favourite's pickers paid, the event marked settled already. How many were. */
+async function payWorks(ev, { now, env }) {
+  const { faves } = worksCount(ev);
+  const won = ev.by.filter((x) => faves.includes(x.c));
+  await store(
+    won.map((x) => ['HINCRBY', playerKey(x.uid, env), 'coins', WORKS_BONUS.coins]),
+    { env },
+  );
+  await giveGifts(ev, null, env, now);
+  return won.length;
+}
+
+/**
+ * The 5-minute check, before the roll, and the moment fireworks go up (api/_bot_lantern.js
+ * followEvent): the favourite's pickers are paid (payWorks), or a caravan that left unpaid
+ * gives everyone's coins back (marked first, so only once). Returns how many coins went back or
+ * players were paid (0: none).
+ */
+export async function settleEvents({ now = Date.now(), env = process.env, rand } = {}) {
+  const stickers = await currentStickers({ env });
   const out = await changeBeacon(
-    (b) => (unsettled(b, now) ? { beacon: { ...b, event: { ...b.event, refunded: true } } } : null),
+    (b) => {
+      if (!unsettled(b, now)) return null;
+      const beacon =
+        b.event.kind === 'works'
+          ? flownWorks(b, now, { rand, stickers })
+          : { ...b, event: { ...b.event, refunded: true } };
+      return beacon && { beacon };
+    },
     { env, now },
   );
   if (!out?.beacon) return 0;
+  if (out.beacon.event.kind === 'works') return payWorks(out.beacon.event, { now, env });
   const owed = new Map();
   const chips = new Map();
   for (const x of out.beacon.event.paid) {
