@@ -2899,11 +2899,13 @@ lantern:
   flame_steward_note: 'Solo para administradores por ahora: todavía en proceso.'
   flames_note: 'Aviva el fuego en tu propio color: la baliza arde en él, aquí y en la imagen del juego en Discord, hasta que alguien lo avive de nuevo. Los colores comprados son tuyos para siempre.'
   char_title: Tu personaje
+  char_note3: Quién está junto al fuego por ti después de que avives o reclames una pegatina. Cambiar es gratis. Aquellos con un precio cuestan monedas una vez, luego son tuyos para siempre. Un precio compra ambos médicos de la peste.
   char_animals: Animales
   char_stbernard: San Bernardo
   char_sheepdog: Perro pastor
   char_fox: Zorro
   char_cat: Gato
+  char_raven: Cuervo
   char_yours: Tu personaje
   char_auto_on: Elegido para ti
   char_change: Toca para elegir
