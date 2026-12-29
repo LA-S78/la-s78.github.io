@@ -3103,18 +3103,6 @@
   .ln-villager-name[data-side='l'] {
   display: none;
 }
-/* (not those up on the wall, out of its way) */
-.ln-app.has-scene .ln-stage .ln-villager[data-side='l'][data-perch='high'],
-.ln-app.has-scene .ln-stage .ln-villager-name[data-side='l'][data-perch='high'] {
-  display: block;
-}
-/* The lanterns of a spark round or a signal hang across the top, and the rockets fly there: then
-   those on the wall go */
-.ln-app.is-round.has-scene .ln-stage [data-perch='high'][data-side],
-.ln-app.has-scene .ln-stage:has(.ln-signal:not([hidden])) [data-perch='high'][data-side],
-.ln-app.has-works.has-scene .ln-stage [data-perch][data-side] {
-  display: none;
-}
 @keyframes ln-villager-in {
   from {
     opacity: 0;

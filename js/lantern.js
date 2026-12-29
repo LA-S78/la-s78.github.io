@@ -1250,28 +1250,22 @@ const crowdSpots = new Map(); // name → spot
  * and the cat sit on a scene's things while there's room, and stand on the floor with the others
  * when there isn't. `at`: the middle of their feet, on the middle of the thing's top (px of the
  * scene's 1400 × 1050, read off its picture); `size`: as the floor's, bigger the nearer the
- * thing stands (0.91 and 1.02 there), so a cat in front is never smaller than one behind; `high`: a raven's only
- * (a cat keeps to crates and barrels), and ravens take those first; `by`: the floor place
+ * thing stands (0.91 and 1.02 there), so a cat in front is never smaller than one behind. A raven has
+ * first pick, it being for coins: a cat makes way for one. `by`: the floor place
  * (SPOTS) partly behind it, which a newcomer takes last.
  */
 const PERCH_W = 1400;
 const PERCH_H = 1050;
 const PERCHES = {
   courtyard: [
-    { at: [1262, 367], size: 0.85, high: true }, // the tavern's sign
-    { at: [423, 170], size: 0.7, high: true }, // the wall over the banner
     { at: [314, 958], size: 1.12, by: 5 }, // the front barrel
     { at: [74, 826], size: 1.05, by: 3 }, // the crate
   ],
   christmas: [
-    { at: [907, 130], size: 0.7, high: true }, // the wall's gaps either side of the wreath
-    { at: [495, 130], size: 0.7, high: true },
     { at: [1314, 860], size: 1.12, by: 2 }, // the crates
     { at: [90, 860], size: 1.12, by: 3 },
   ],
   newyear: [
-    { at: [897, 165], size: 0.7, high: true }, // the wall either side of the arch
-    { at: [430, 165], size: 0.7, high: true },
     { at: [1122, 976], size: 1.12 }, // the crate by the table
     { at: [297, 975], size: 1.12, by: 5 }, // the crate with the bow
   ],
@@ -1302,10 +1296,8 @@ function spreadNames() {
   }
   const box = (l) => ({ x: l.offsetLeft - l.offsetWidth / 2, w: l.offsetWidth, h: l.offsetHeight });
   const placed = [];
-  const top = (b) => Math.min(b.y, H - b.h); // (a raven's on the wall: not cut off by the top)
   for (const l of labels.sort((p, q) => Number(p.dataset.bottom) - Number(q.dataset.bottom))) {
     const b = { ...box(l), y: (Number(l.dataset.bottom) / 100) * H };
-    b.y = top(b);
     // (y: its bottom edge, up from the stage's floor; raised past each one it would touch)
     for (let moved = true, n = 0; moved && n < 8; n++) {
       moved = false;
@@ -1334,24 +1326,33 @@ else window.addEventListener('resize', spreadNames);
 document.fonts?.ready.then(spreadNames);
 /**
  * Who sits where: a raven or a cat keeps its perch while it stays, and a newcomer takes a free
- * one (the newest first). Everyone else, and those left over, are for the floor.
+ * one (the newest first, ravens before cats). Everyone else, and those left over, are for the floor.
  */
 function takePerches(here, figOf) {
   const scene = PERCHES[$('ln-app').dataset.lnTheme] ? $('ln-app').dataset.lnTheme : '';
-  if (scene !== perchScene) crowdPerches.clear();
+  // (the first draw comes before the scene is known: places given then left one side empty)
+  if (scene !== perchScene) {
+    crowdPerches.clear();
+    crowdSpots.clear();
+  }
   perchScene = scene;
   const perches = PERCHES[scene] || [];
-  const fits = (fig, p) => fig === RAVEN || (fig === CAT && !p.high);
   for (const [name, i] of [...crowdPerches]) {
     const c = here.find((x) => x.name === name);
-    if (!c || !fits(figOf(c), perches[i])) crowdPerches.delete(name);
+    if (!c || !perches[i] || !PERCHERS[figOf(c)]) crowdPerches.delete(name);
   }
-  for (const c of [...here].reverse()) {
-    const fig = figOf(c);
-    if (crowdPerches.has(c.name) || !PERCHERS[fig]) continue;
-    const taken = new Set(crowdPerches.values());
-    const free = perches.findIndex((p, i) => !taken.has(i) && fits(fig, p));
-    if (free >= 0) crowdPerches.set(c.name, free);
+  const waiting = [...here].reverse().filter((c) => PERCHERS[figOf(c)]);
+  for (const bird of [true, false]) {
+    for (const c of waiting) {
+      if ((figOf(c) === RAVEN) !== bird || crowdPerches.has(c.name)) continue;
+      const on = new Map([...crowdPerches].map(([name, i]) => [i, name]));
+      let i = perches.findIndex((_, n) => !on.has(n));
+      if (i < 0 && bird) {
+        i = perches.findIndex((_, n) => figOf(here.find((x) => x.name === on.get(n))) === CAT);
+        if (i >= 0) crowdPerches.delete(on.get(i));
+      }
+      if (i >= 0) crowdPerches.set(c.name, i);
+    }
   }
   return perches;
 }
@@ -1436,7 +1437,6 @@ function drawCrowd() {
     el.style.zIndex = String(Math.round(y * 100));
     if (perch) {
       el.classList.add('is-perched');
-      el.dataset.perch = perch.high ? 'high' : 'low';
       // Its feet, not its picture's middle, are on the perch (the picture is turned on the right)
       const [across, down] = PERCHERS[fig];
       el.style.setProperty('--ln-feet-x', `${-(left ? across : 1 - across) * 100}%`);
@@ -1460,7 +1460,6 @@ function drawCrowd() {
       label.className = `ln-villager-name${el.classList.contains('is-mine') ? ' is-mine' : ''}`;
       label.textContent = el.dataset.name;
       label.dataset.side = el.dataset.side;
-      if (el.dataset.perch) label.dataset.perch = el.dataset.perch;
       label.dataset.left = String(parseFloat(el.style.left));
       label.style.left = el.style.left;
       label.dataset.bottom = String(parseFloat(el.style.bottom) + parseFloat(el.style.height));
