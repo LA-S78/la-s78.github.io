@@ -117,6 +117,44 @@ const RIVAL = { id: 'al_testtesttf', tag: 'RVL', name: 'Test Rivals' };
 
 const NAMES = 'Ash,Birch,Cedar,Dune,Ember,Flint,Gale,Hazel,Ivy,Juniper,Kestrel,Linden'.split(',');
 
+/** Its members' numbers: as long as a chart's IDs need (idOf, api/_chart_labels.js), no more. */
+const memberId = (i) => String(10001 + i);
+
+/** Its members, in the form the tracker's answer has (slim, api/_tracker.js); null for others. */
+export function rosterSeed(tag, now = Date.now()) {
+  if (tag !== ALLIANCE.tag) return null;
+  const members = NAMES.map((name, i) => ({
+    uid: memberId(i),
+    name,
+    power: 62000000 - i * 3700000,
+    rank: i === 0 ? 'R5' : i < 4 ? 'R4' : i < 9 ? 'R3' : 'R1',
+    level: 30 - (i % 6),
+    joinedAt: null,
+    avatar: null,
+    frame: null,
+    // (one gave nothing today, one reached the day's helps)
+    tech: i === 5 ? null : 12000 - i * 900,
+    help: i === 5 ? null : 1000 - Math.abs(i - 1) * 70,
+    kills: 900000 - i * 60000,
+    x: null,
+    y: null,
+  }));
+  return {
+    tag,
+    name: ALLIANCE.name,
+    aid: null,
+    power: members.reduce((sum, m) => sum + m.power, 0),
+    memberCount: members.length,
+    capacity: 100,
+    level: 12,
+    badge: null,
+    members,
+    ageSeconds: 60,
+    live: true,
+    at: now,
+  };
+}
+
 /** The sandbox Gist's files, whole: { name: data }. */
 export function gistSeed(now = Date.now(), info = {}) {
   const iso = new Date(now).toISOString();
@@ -194,6 +232,15 @@ export function gistSeed(now = Date.now(), info = {}) {
       {},
       'r4_only',
     ),
+    // Players by number: shown by name, from the invented roster (the last one isn't in it)
+    chart(
+      'w_testids',
+      'bar',
+      'Kills by player ID',
+      ['ID', 'Kills'],
+      [0, 1, 2, 3, 99].map((n, i) => [memberId(n), String(900 - i * 120)]),
+      { valueCols: [1], labelKind: 'player' },
+    ),
   ];
   const roster = NAMES.slice(0, 8).map((name, i) => ({
     id: `p_test${i + 1}`,
@@ -218,6 +265,22 @@ export function gistSeed(now = Date.now(), info = {}) {
         [ALLIANCE.id]: entry(ALLIANCE, '#3b82f6'),
         [RIVAL.id]: entry(RIVAL, '#ef4444'),
       },
+    },
+    // An invented split of the weekly chests, for the rewards card
+    'rewards-data.json': {
+      mode: 'standard',
+      distribution_tiers: [
+        {
+          min_rank: 1,
+          max_rank: 1,
+          chests: { commanders_will: 2, loyal_servant: 4, followers_heart: 8 },
+        },
+        {
+          min_rank: 2,
+          max_rank: 10,
+          chests: { commanders_will: 1, loyal_servant: 2, followers_heart: 4 },
+        },
+      ],
     },
     [`dashboard-${ALLIANCE.tag}.json`]: {
       alliance: ALLIANCE.tag,
