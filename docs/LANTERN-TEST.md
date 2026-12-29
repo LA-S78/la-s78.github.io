@@ -96,6 +96,12 @@ There are two places to test:
       minutes (or **End the event**) they all go up, the favourite colour fills the sky, and its
       pickers get 10 coins. In Discord: a rocket of each colour, five buttons with counts, then
       the launch as a moving picture for about 2 minutes, and a 📜 message with the favourite.
+- [ ] **Snowball fight:** test panel **Snowball fight now**, in the Christmas scene: five frost imps
+      stand round the fire. Each player has three snowballs; pressing an imp or its button throws
+      one, and a hit imp reels and runs off. With more players an imp takes more hits (the number
+      on its button). Send all five off: +15 coins and +10 XP for everyone who threw. Leave some
+      (or **End the event**): each throws at the fire and it loses 3% oil. In Discord: the imps
+      left in the picture, five buttons, and a 📜 message with how it went.
 - [ ] **Marshmallow:** test panel **Marshmallow now**: it's held over the fire, pale for
       30 seconds, then browns smoothly at its own speed (golden by 1:10 to 1:50, brown by 2:10 to
       3:50; Discord's picture in steps, a few seconds after each), and catches fire at a secret moment, 1:25

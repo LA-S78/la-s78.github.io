@@ -45,6 +45,25 @@ import {
   standing,
   trailAt,
 } from './lantern-fireworks.js';
+import {
+  DEEP,
+  FLAME,
+  FLIGHT,
+  IMPS,
+  IMP_H,
+  IMP_W,
+  LEAVE,
+  READY,
+  REEL,
+  ballAt,
+  boxOf,
+  headOf,
+  hopAt,
+  lastThrows,
+  leanAt,
+  leaveAt,
+  reelAt,
+} from './lantern-snow.js';
 
 const API = '/api/dashboard';
 // The same, by way of the stamp that says when a press was made (middleware.js): for races
@@ -66,6 +85,7 @@ const LIVE_TESTS = [
   'star',
   'mallow',
   'works',
+  'imps',
   'torches',
   'chest',
   'end',
@@ -289,9 +309,10 @@ async function api(method, body, { place = false, what = '1' } = {}) {
     init.headers['Content-Type'] = 'application/json';
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)
-    const shown = /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab|rocket)$/.test(
-      body?.action || '',
-    );
+    const shown =
+      /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab|rocket|snowball)$/.test(
+        body?.action || '',
+      );
     init.body = JSON.stringify({
       ...body,
       via,
@@ -1455,6 +1476,7 @@ const eventTitle = (ev) =>
           star: 'star_title',
           mallow: 'mallow_title',
           works: 'works_title',
+          imps: 'imps_title',
           torches: 'torches_title',
           chest: 'chest_title',
         }[ev.kind] || 'thief_title',
@@ -1470,9 +1492,15 @@ function drawEvent() {
   const ev = state.data.beacon.event;
   tellEnded(ev);
   drawEventArt(ev);
-  // (the fireworks' stays while they're in the sky)
-  const open = Boolean(ev?.on || worksUp(ev));
+  // (the fireworks' stays while they're in the sky, the imps' until their last
+  // snowball lands: its outcome takes its place)
+  const open = Boolean(ev?.on || worksUp(ev) || (ev?.kind === 'imps' && impsBusy(ev)));
   box.hidden = !open;
+  if (ev?.kind !== 'imps' || !open) {
+    $('ln-event-said').textContent = '';
+    $('ln-event-text').style.minHeight = '';
+    box.style.minHeight = '';
+  }
   if (!open) return void ($('ln-event-acts').innerHTML = '');
   box.dataset.on = 'true';
   box.dataset.kind = ev.kind;
@@ -1562,6 +1590,29 @@ function drawEvent() {
         return `<button type="button" class="btn ln-ev-btn ln-rocket${mine}" data-ev="rocket" data-spot="${i}" style="--c: rgb(${WORKS_RGB[id]})" aria-label="${label}" title="${esc(t(`works_${id}`))}"${off ? ' disabled' : ''}><img src="${EVENT_ART}rocket-${id}.webp" alt="" width="37" height="96"><b>${ev.counts[i] || ''}</b></button>`;
       })
       .join('');
+  } else if (ev.kind === 'imps') {
+    // A button an imp: its face, and the hits it still takes when more than one; then this
+    // player's snowballs. (The imps themselves can be pressed too: pressImp)
+    const gone = impsTime(ev) >= 0;
+    $('ln-event-title').textContent = gone ? t('imps_fly') : eventTitle(ev);
+    const text = $('ln-event-text');
+    if (gone) text.style.minHeight ||= `${text.offsetHeight}px`; // (the buttons stay where they were)
+    text.textContent = gone ? '' : t(ev.left ? 'imps_text' : 'imps_mine', { when: until });
+    acts.innerHTML =
+      ev.need
+        .map((n, i) => {
+          const colour = t(`works_${ev.colours[i]}`);
+          const label = esc(n ? t('imps_need', { colour, n }) : t('imps_gone', { colour }));
+          const off = !n || !ev.left || gone;
+          return `<button type="button" class="btn ln-ev-btn ln-imp${n ? '' : ' is-gone'}" data-ev="snowball" data-spot="${i}" style="--c: rgb(${IMPS[i].rgb}); --i: ${i}" aria-label="${label}"${off ? ' disabled' : ''}><i></i><b>${n > 1 ? n : n ? '' : '✓'}</b></button>`;
+        })
+        .join('') +
+      `<span class="ln-balls" role="img" aria-label="${esc(t('imps_left', { n: ev.left }))}">${Array.from({ length: ev.balls }, (_, i) => `<i${i < ev.left ? '' : ' class="is-thrown"'}></i>`).join('')}</span>`;
+    // The box never shrinks during a fight, so nothing under it moves (owner, 2026-12-29)
+    const high = `${innerWidth} ${ev.at}`;
+    if (box.dataset.high !== high) box.style.minHeight = '';
+    box.dataset.high = high;
+    box.style.minHeight = `${Math.ceil(box.getBoundingClientRect().height)}px`;
   } else if (ev.kind === 'chest') {
     // The sealed chest: every try and its answer, the three dials, and the button that tries
     // the setting. What's picked is kept here between redraws (chestPicks), per event
@@ -1678,19 +1729,21 @@ function eventOutcome(ev) {
                     names,
                   })
                 : t('works_none')
-              : ev.kind === 'torches'
-                ? solved
-                  ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
-                  : t('torches_dark')
-                : ev.kind === 'chest'
-                  ? chestOutcome(ev, solved, names)
-                  : ev.kind === 'gale'
-                    ? solved
-                      ? t('gale_calmed', { names })
-                      : t('gale_passed')
-                    : ev.caught
-                      ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-                      : t('thief_escaped');
+              : ev.kind === 'imps'
+                ? impsOutcome(ev, names)
+                : ev.kind === 'torches'
+                  ? solved
+                    ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
+                    : t('torches_dark')
+                  : ev.kind === 'chest'
+                    ? chestOutcome(ev, solved, names)
+                    : ev.kind === 'gale'
+                      ? solved
+                        ? t('gale_calmed', { names })
+                        : t('gale_passed')
+                      : ev.caught
+                        ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+                        : t('thief_escaped');
   // (a wish's or a grab's own sticker was told with it: again here, it would read as a second one)
   const gifts = (ev.gifts || [])
     .filter((g) => !(OWN_GIFTS.includes(ev.kind) && g.mine))
@@ -1733,6 +1786,8 @@ function tellEnded(ev) {
   if (ev?.on) state.evRunning = ev.at;
   // (how the fireworks went is told as the favourite fills the sky, not before)
   if (worksUp(ev) && worksTime(ev) < worksPlan(ev).finale) return;
+  // (nor how the snowball fight did before its last snowball has landed)
+  if (ev?.kind === 'imps' && !ev.on && impsBusy(ev)) return;
   if (!ev || ev.on || state.toldEnd === ev.at || stored(TOLD_END_KEY) === String(ev.at)) return;
   toldEnd(ev.at);
   if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
@@ -1751,6 +1806,17 @@ const EVENT_ART = '/images/lantern/events/';
 /** A small event picture on a button (the barrel, the coin pouch, the kindling). */
 const icon = (name, w, h) =>
   `<img class="ln-barrel" src="${EVENT_ART}${name}.webp" alt="" width="${Math.round((w * 24) / h)}" height="24">`;
+
+/** How the snowball fight ended: how many were sent off, and what the others cost the fire. */
+function impsOutcome(ev, names) {
+  const all = ev.colours.length;
+  const how = !ev.sent
+    ? t('imps_none')
+    : ev.sent === all
+      ? t('imps_all', { names, coins: ev.coins })
+      : t('imps_some', { sent: ev.sent, all, names, coins: ev.coins });
+  return ev.oil ? `${how} ${t('imps_oil', { oil: ev.oil })}` : how;
+}
 
 /** How the marshmallow ended: it burned, and who had grabbed theirs at each stage. */
 function mallowOutcome(ev) {
@@ -2041,6 +2107,229 @@ function paintBurst(g, b) {
   }
 }
 
+// The snowball fight (api/_lantern_events.js, 'imps'; js/lantern-snow.js): what's drawn of the event
+// begun `at`: the hits counted so far, and each snowball in the air (`fx`: { i, from, off (it
+// sends the imp off), mine })
+const snow = { at: 0, raf: 0, drew: 0, hits: [], gone: [], fx: [], asked: false, up: false };
+/** Seconds since the imps left threw at the fire (before: below 0). */
+const impsTime = (ev) => (serverNow() - (ev.on ? ev.until : ev.ended)) / 1000;
+const impsLeft = (ev) => ev.need.flatMap((n, i) => (n ? [i] : []));
+/** Whether the leftovers are throwing, or running off after it. */
+const impsThrowing = (ev) => {
+  if (ev?.kind !== 'imps' || calm()) return false;
+  const s = impsTime(ev);
+  return s >= 0 && s < lastThrows(impsLeft(ev)).end;
+};
+const fxAge = (f) => (Date.now() - f.from) / 1000;
+/** Whether a snowball is still to land (the outcome waits for it). */
+const impsBusy = (ev) =>
+  snow.fx.some((f) => fxAge(f) < FLIGHT + 0.3) ||
+  (impsThrowing(ev) && impsTime(ev) < lastThrows(impsLeft(ev)).throws.at(-1).hit);
+
+/**
+ * The frost imps on the scene, hopping about; a snowball for every hit, whoever threw it; at the
+ * end each one left throws at the fire and runs. With less motion asked for they stand still,
+ * and those sent off are just gone.
+ */
+function drawImps(ev = state.data?.beacon.event) {
+  const box = $('ln-snow');
+  const imps = ev?.kind === 'imps';
+  if (imps && snow.at !== ev.at) {
+    const gone = ev.need.map((n) => !n);
+    Object.assign(snow, { at: ev.at, hits: ev.hits, gone, fx: [], asked: false, up: false });
+  } else if (imps) {
+    ev.hits.forEach((n, i) => {
+      const more = Math.min(3, n - snow.hits[i]);
+      for (let k = 0; k < more && !calm(); k++) {
+        const off = k === more - 1 && !ev.need[i] && !snow.gone[i];
+        snow.fx.push({ i, from: Date.now() + k * 120, off, mine: k === 0 && snow.mine === i });
+      }
+      if (more > 0 && snow.mine === i) snow.mine = -1;
+    });
+    snow.hits = ev.hits;
+    snow.gone = ev.need.map((n) => !n);
+  }
+  snow.fx = snow.fx.filter((f) => fxAge(f) < FLIGHT + REEL + LEAVE);
+  const shown = imps && ((ev.on && impsTime(ev) < 0) || impsThrowing(ev) || snow.fx.length > 0);
+  $('ln-app').classList.toggle('has-snow', shown);
+  if (box.hidden !== !shown) box.hidden = !shown;
+  if (shown && !snow.raf) snow.raf = requestAnimationFrame(snowFrame);
+}
+
+function snowFrame(time) {
+  snow.raf = 0;
+  const ev = state.data?.beacon.event;
+  const box = $('ln-snow');
+  if (box.hidden || ev?.kind !== 'imps') return;
+  const s = impsTime(ev);
+  if (s >= 0 && !snow.up) {
+    snow.up = true;
+    if (impsLeft(ev).length) drawEvent(); // (its words change, its buttons go off)
+  }
+  // How it went, from the server: asked once, as the first snowball lands
+  if (s > 0.8 && ev.on && !snow.asked) {
+    snow.asked = true;
+    check();
+  }
+  // (only hopping: half the frames will do)
+  const busy = snow.fx.length > 0 || s >= 0;
+  if (busy || time - snow.drew > 30) {
+    snow.drew = time;
+    paintImps(box, ev, s);
+  }
+  const was = snow.fx.length;
+  snow.fx = snow.fx.filter((f) => fxAge(f) < FLIGHT + REEL + LEAVE);
+  // (told by drawEvent, which closes the box as its outcome comes)
+  if (!ev.on && !impsBusy(ev) && !$('ln-event').hidden) drawEvent();
+  if (s >= 0 && !impsThrowing(ev) && !snow.fx.length) return void drawEvent(); // over: all goes
+  if (was && !snow.fx.length && !ev.on) return void drawEvent();
+  // (still: drawn again only when something changes)
+  if (!snow.raf && !document.hidden && !(calm() && s < 0))
+    snow.raf = requestAnimationFrame(snowFrame);
+}
+
+const snowArt = {};
+/** A picture the fight needs, fetched when first needed (drawn again once it's here). */
+function snowPic(src) {
+  if (!snowArt[src]) {
+    snowArt[src] = new Image();
+    snowArt[src].onload = () => drawImps();
+    snowArt[src].src = src;
+  }
+  return snowArt[src].naturalWidth ? snowArt[src] : null;
+}
+
+/** What an imp is doing: { pose, dx, dy, turn }, or null when it isn't there. */
+function impNow(ev, i, s, plan) {
+  const imp = IMPS[i];
+  const landed = snow.fx.filter((f) => f.i === i).map((f) => ({ ...f, t: fxAge(f) - FLIGHT }));
+  const off = landed.find((f) => f.off);
+  if (off && off.t >= REEL) return leaveAt(imp, off.t - REEL);
+  const hit = landed.findLast((f) => f.t >= 0 && f.t < REEL);
+  if (hit) return { turn: 0, ...reelAt(imp, hit.t) };
+  if (!ev.need[i] && !off) return null;
+  const last = s >= 0 && plan.throws.find((x) => x.i === i);
+  if (last && s >= last.run) return leaveAt(imp, s - last.run);
+  if (last && s >= last.at) return { pose: READY, dx: 0, dy: 0, turn: leanAt(imp, s - last.at) };
+  if (s >= 0 && !last && !off) return null;
+  return { pose: READY, dx: 0, dy: calm() ? 0 : hopAt(i, (Date.now() % 3600000) / 1000), turn: 0 };
+}
+
+function paintImps(box, ev, s) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.round(box.clientWidth * dpr);
+  const h = Math.round(box.clientHeight * dpr);
+  const sheet = snowPic(`${EVENT_ART}imps.webp`);
+  if (!w || !sheet) return;
+  if (box.width !== w || box.height !== h) Object.assign(box, { width: w, height: h });
+  const g = box.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, w, h);
+  g.scale(w / SCENE_W, h / SCENE_H);
+  const plan = lastThrows(impsLeft(ev));
+  for (const i of DEEP) {
+    const p = impNow(ev, i, s, plan);
+    if (!p) continue;
+    const imp = IMPS[i];
+    const b = boxOf(imp);
+    g.fillStyle = 'rgba(8, 12, 26, 0.34)';
+    oval(g, imp.x + p.dx, imp.y - 4, imp.w * 0.34, imp.w * 0.06);
+    g.save();
+    g.translate(imp.x + p.dx, imp.y + p.dy);
+    g.rotate((p.turn * Math.PI) / 180);
+    if (imp.side > 0) g.scale(-1, 1);
+    const at = [i * IMP_W, p.pose * IMP_H, IMP_W, IMP_H];
+    g.drawImage(sheet, ...at, -b.w / 2, b.y - imp.y, b.w, b.h);
+    g.restore();
+  }
+  // The scene's nearest objects stand before them (the pictures under this canvas show there)
+  const theme = $('ln-app').dataset.lnTheme;
+  const front = theme !== 'classic' && snowPic(`/images/lantern/${theme}/scene-front.webp`);
+  if (front) {
+    g.globalCompositeOperation = 'destination-out';
+    g.drawImage(front, 0, 0, SCENE_W, SCENE_H);
+    g.globalCompositeOperation = 'source-over';
+  }
+  for (const f of snow.fx) {
+    const t = fxAge(f);
+    const to = headOf(IMPS[f.i]);
+    // (this player's comes from where they stand; the others' from further along)
+    const from = { x: f.mine ? 700 : 700 - IMPS[f.i].side * 420, y: 1120 };
+    const u = t / FLIGHT;
+    if (u >= 0 && u < 1) {
+      const p = ballAt(from, to, u);
+      paintBall(g, p.x, p.y, (f.mine ? 52 : 40) * (1 - u) + 15 * u);
+    }
+    paintPuff(g, to.x, to.y, (t - FLIGHT) / 0.7, f.i);
+  }
+  if (s < 0 || !plan.throws.length) return;
+  for (const x of plan.throws) {
+    const u = (s - x.go) / FLIGHT;
+    const from = headOf(IMPS[x.i]);
+    if (u >= 0 && u < 1) {
+      const p = ballAt(from, FLAME, u, 110);
+      paintBall(g, p.x, p.y, 18);
+    }
+    paintSteam(g, (s - x.hit) / 1.5, x.i);
+  }
+}
+
+function paintBall(g, x, y, r) {
+  g.fillStyle = 'rgb(120, 140, 175)';
+  oval(g, x, y, r + 2, r + 2);
+  g.fillStyle = 'rgb(222, 234, 248)';
+  oval(g, x, y, r, r);
+  g.fillStyle = 'rgb(250, 253, 255)';
+  oval(g, x - r * 0.15, y - r * 0.2, r * 0.68, r * 0.62);
+}
+/** Snow flying from where a snowball landed, `u` 0–1 through. */
+function paintPuff(g, x, y, u, seed) {
+  if (u < 0 || u > 1) return;
+  g.fillStyle = 'rgb(240, 247, 255)';
+  const out = 1 - (1 - u) ** 2;
+  for (let j = 0; j < 18; j++) {
+    const a = j * 2.4 + seed;
+    const far = (0.35 + ((j * 37 + seed * 11) % 65) / 100) * 95 * out;
+    const r = (4 + ((j * 13) % 7)) * (1 - u);
+    oval(g, x + Math.cos(a) * far, y + Math.sin(a) * far + 80 * u * u, r, r);
+  }
+}
+/** Steam off the fire where a snowball fell in it, `u` 0–1 through. */
+function paintSteam(g, u, seed) {
+  if (u < 0 || u > 1) return;
+  for (let j = 0; j < 9; j++) {
+    const x = FLAME.x + (((j * 53 + seed * 29) % 120) - 60) * (1 + u);
+    const y = FLAME.y - (30 + ((j * 71) % 190)) * u;
+    const r = (28 + ((j * 17) % 24)) * (0.6 + u);
+    const c = g.createRadialGradient(x, y, 0, x, y, r);
+    c.addColorStop(0, `rgba(228, 234, 242, ${(0.42 * (1 - u)).toFixed(3)})`);
+    c.addColorStop(1, 'rgba(228, 234, 242, 0)');
+    g.fillStyle = c;
+    oval(g, x, y, r, r);
+  }
+}
+
+/** A press on the scene: on an imp still there, it's a snowball at it, as its button's. */
+function pressImp(e) {
+  const box = $('ln-snow');
+  const ev = state.data?.beacon.event;
+  if (box.hidden || ev?.kind !== 'imps' || !ev.on) return;
+  // (not through another button: a waiting sticker, or what's under the scene)
+  if (e.target.closest('button, a, input')?.matches(':not(.ln-brazier)')) return;
+  const at = box.getBoundingClientRect();
+  const x = ((e.clientX - at.left) / at.width) * SCENE_W;
+  const y = ((e.clientY - at.top) / at.height) * SCENE_H;
+  const i = [...DEEP].reverse().find((n) => {
+    const b = boxOf(IMPS[n]);
+    return ev.need[n] && Math.abs(x - IMPS[n].x) < b.w * 0.36 && y > b.y && y < b.y + b.h;
+  });
+  if (i === undefined) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const btn = $('ln-event-acts').querySelector(`[data-ev="snowball"][data-spot="${i}"]`);
+  if (btn && !btn.disabled) helpEvent(btn);
+}
+
 /** How the sealed chest ended: opened (by whom, what each got) or still sealed; its code told. */
 function chestOutcome(ev, solved, names) {
   const code = (ev.code || []).map((d) => CHEST_SYMS[d]).join(' ');
@@ -2094,6 +2383,7 @@ function drawEventArt(ev) {
     star.firstChild.src = `${EVENT_ART}star.webp`;
   drawMallow(ev);
   drawWorks(ev);
+  drawImps(ev);
   // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
   const caravan = $('ln-caravan');
   const stop =
@@ -2123,6 +2413,14 @@ function drawEventArt(ev) {
   thief.height = pose === 'peek' ? 327 : 382;
 }
 
+/** What a snowball did (the snowballs left are drawn above it), or why it wasn't thrown. */
+function snowSaid(r, lines) {
+  const did = { snowed: 'imps_hit', routed: 'imps_sent' }[r.result];
+  $('ln-event-said').textContent = did
+    ? [t(did), r.xp ? `+${r.xp} XP` : ''].filter(Boolean).join(' · ')
+    : lines?.[0] || '';
+}
+
 /** A shield against the gale, a barrel searched, coins for the caravan, the damp wood dried. */
 async function helpEvent(btn) {
   if (state.busy || btn.getAttribute('aria-disabled') === 'true') return;
@@ -2133,9 +2431,10 @@ async function helpEvent(btn) {
   let done = false;
   try {
     const kind = btn.dataset.ev;
+    if (kind === 'snowball') snow.mine = Number(btn.dataset.spot);
     const { ok, json } = await api(
       'POST',
-      ['search', 'torch', 'rocket'].includes(kind)
+      ['search', 'torch', 'rocket', 'snowball'].includes(kind)
         ? { action: `lantern-${kind}`, spot: Number(btn.dataset.spot) }
         : kind === 'chest'
           ? { action: 'lantern-chest', guess: chestPicked.picks.join('') }
@@ -2146,7 +2445,7 @@ async function helpEvent(btn) {
     done = true;
     const r = json.result || {};
     // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
-    if (['calmed', 'caught', 'dried', 'bought', 'opened'].includes(r.result)) flare();
+    if (['calmed', 'caught', 'dried', 'bought', 'opened', 'cleared'].includes(r.result)) flare();
     const good = [
       'shielded',
       'calmed',
@@ -2157,6 +2456,9 @@ async function helpEvent(btn) {
       'wished',
       'grabbed',
       'planted',
+      'snowed',
+      'routed',
+      'cleared',
       'skipped',
       'opened',
     ].includes(r.result);
@@ -2165,6 +2467,9 @@ async function helpEvent(btn) {
       chestPicked = { at: 0, picks: [] };
       drawEvent();
     }
+    // A snowball's result goes in the event's own line: as a card it came and went between one
+    // line and two, and the page moved with it (owner, 2026-12-29)
+    if (kind === 'snowball' && state.data.beacon.event?.on) return snowSaid(r, json.notice);
     if (r.gift?.mine) state.toldGift = state.data.beacon.event?.at;
     if (!state.data.beacon.event?.on) toldEnd(state.data.beacon.event?.at);
     // (as the outcome itself when this press ended it: it takes the outcome's place, not a
@@ -4320,6 +4625,7 @@ const FEED_KINDS = [
   'wish',
   'grab',
   'rocket',
+  'snowball',
   'chip',
   'bought',
 ];
@@ -5646,6 +5952,9 @@ function start() {
   );
   $('ln-brazier').addEventListener('click', () => act('stoke'));
   $('ln-drop').addEventListener('click', () => act('claim'));
+  // (before the brazier's own press: an imp may stand in front of it; the whole frame, as on
+  // Classic they stand beside the stage)
+  document.querySelector('.ln-frame').addEventListener('click', pressImp, true);
   $('ln-signal').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-ev-btn');
     if (btn) helpEvent(btn);

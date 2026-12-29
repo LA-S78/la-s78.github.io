@@ -33,6 +33,7 @@ import {
   standing,
   trailAt,
 } from '../js/lantern-fireworks.js';
+import { DEEP, IMPS, IMP_H, IMP_W, boxOf } from '../js/lantern-snow.js';
 
 // v5 (2026-12-23): the white and black-mix flames were remade on 2026-12-22 after v4 was set,
 // so pictures drawn that day kept the old art. Raise it whenever images/lantern/flames changes.
@@ -50,6 +51,13 @@ const SIGNALS = Array.from({ length: 32 }, (_, set) =>
   signalArt(Array.from({ length: 5 }, (_, i) => Boolean(set & (1 << i)))),
 );
 const isSignal = (art) => String(art).startsWith('sig');
+/**
+ * The snowball fight (js/lantern-snow.js draws the page's too): the frost imps still standing, a
+ * picture for each set of them, e.g. imps10110. `need`: the hits each still takes (0: gone).
+ */
+export const impsArt = (need) => `imps${need.map((n) => (n ? 1 : 0)).join('')}`;
+export const IMPS_ALL = impsArt(IMPS.map(() => 1));
+const isImps = (art) => String(art).startsWith('imps');
 /** The numbers 1 to 5 as pen strokes in a 1 × 1 box. Drawn, not written: the server that makes
  *  the picture has no fonts, so text came out as empty boxes (owner, 2026-12-27). */
 const DIGITS = {
@@ -151,7 +159,7 @@ const FIRES = ['fire', ...FLAME_IDS.filter(Boolean)];
 // phoenix_v1_white-black
 const SHAPED = '[a-z]+_v\\d+_[a-z-]+';
 const NAME = new RegExp(
-  `^${VERSION}\\.(${THEMES.join('|')})\\.(${FIRES.join('|')}|${SHAPED})\\.(${STATES.join('|')})\\.(${ARTS.join('|')}|fly${FLY})\\.webp$`,
+  `^${VERSION}\\.(${THEMES.join('|')})\\.(${FIRES.join('|')}|${SHAPED})\\.(${STATES.join('|')})\\.(${ARTS.join('|')}|fly${FLY}|imps(?=0*1)[01]{5})\\.webp$`,
 );
 const ART = '/images/lantern/events/';
 const LIVE = 'https://la-s78.app';
@@ -437,6 +445,7 @@ export async function drawEventPicture(
   const signal = isSignal(art) ? SIGNAL[classic ? 'classic' : 'scene'] : null;
   const shooting = art === 'star' ? STAR[classic ? 'classic' : 'scene'] : null;
   const mallow = isMallow(art) ? MALLOW[classic ? 'classic' : 'scene'] : null;
+  const imps = isImps(art);
   const loops = damp && skip === 1 ? 2 : 1;
   const count = n * loops;
   // (in a shape's longer loop the wind or steam goes round more than once, to keep its speed)
@@ -444,12 +453,13 @@ export async function drawEventPicture(
 
   // The canvas: the base, with room on the left for a figure when it's the brazier alone
   const fig = FIGURES[art];
-  const room = classic && fig ? Math.round(w * fig.room) : 0;
-  const cw = w + room;
+  // (the imps stand on both sides, and nearer than a figure: room all round but above)
+  const room = classic && (fig || imps) ? Math.round(w * (imps ? IMPS_ROOM.side : fig.room)) : 0;
+  const cw = w + room * (imps ? 2 : 1);
   // (the signal lanterns, the shooting star and the marshmallow on Classic: a band of night
   // above the brazier)
   const up = Math.round(h * ((signal || shooting || mallow)?.band || 0));
-  const ch = h + up;
+  const ch = h + up + (classic && imps ? Math.round(h * IMPS_ROOM.below) : 0);
   const thiefW = fig ? Math.round(w * (classic ? fig.classic : fig.scene)) : 0;
   const thiefPng = fig ? await sharp(overlay).resize({ width: thiefW }).png().toBuffer() : null;
   const thiefH = fig ? (await sharp(thiefPng).metadata()).height : 0;
@@ -486,9 +496,10 @@ export async function drawEventPicture(
   const skyPng = wind ? sky(cw, h) : null;
   // The scenes cover their whole picture, so there's no see-through layer to keep; Classic's
   // brazier stands alone, and in a gale on the night's blue (the wind needs a sky to show on)
-  const opaque = !classic || art === 'gale' || damp || Boolean(signal || shooting || mallow);
+  const opaque =
+    !classic || art === 'gale' || damp || Boolean(signal || shooting || mallow || imps);
   const background =
-    classic && (art === 'gale' || damp || signal || shooting || mallow)
+    classic && (art === 'gale' || damp || signal || shooting || mallow || imps)
       ? { r: 20, g: 26, b: 42, alpha: 1 }
       : CLEAR;
   // The signal lanterns: each on its chain from the top, burning or dark, its number under it
@@ -585,6 +596,9 @@ export async function drawEventPicture(
     if (overlay.fire) blaze = await framesOf(overlay.fire, (img) => place(img, MALLOW.flame));
   }
 
+  // The imps, still (as the other figures, below), behind the scene's nearest objects
+  const line = imps ? await impsLayer(overlay, art, { cw, ch, w, h, room, front, classic }) : null;
+
   const raws = [];
   for (let i = 0; i < count; i++) {
     const t = i / count; // 0 → 1 over the loop
@@ -620,6 +634,8 @@ export async function drawEventPicture(
       layers.push(star);
     } else if (hung) {
       layers.push(...hung);
+    } else if (line) {
+      layers.push(line);
     } else {
       // The figure stands still (the page has the thief lean out): moving, every frame would
       // carry it and the flames together, four times the bytes
@@ -659,6 +675,60 @@ export async function drawEventPicture(
     });
   }
   return mux(frames, { width: cw, height: ch, delay, alpha: !opaque });
+}
+
+// --- The snowball fight ---
+
+/** Classic's room for the imps beside and below the brazier (of its picture). */
+const IMPS_ROOM = { side: 0.36, below: 0.08 };
+/**
+ * The imps still standing (`art`) as one see-through layer the size of the canvas: each cut from
+ * the sheet with a shadow at its feet, and the scene's nearest objects cut out of them.
+ */
+async function impsLayer(sheet, art, { cw, ch, w, h, room, front, classic }) {
+  const size = classic ? Math.round((w * SQUARE) / ALONE.w) : w;
+  // Where the scene's square is on the canvas
+  const left = classic ? room - Math.round((size * ALONE.left) / SQUARE) : 0;
+  const top = classic ? h - size + Math.round((size * ALONE.bottom) / SQUARE) : 0;
+  const k = size / SQUARE;
+  const parts = [];
+  const { width } = await sharp(sheet).metadata();
+  const cell = width / IMPS.length; // (the sheet's own size)
+  for (const i of DEEP.filter((n) => art[4 + n] === '1')) {
+    const imp = IMPS[i];
+    const box = boxOf(imp);
+    let pic = sharp(sheet).extract({
+      left: Math.round(i * cell),
+      top: 0,
+      width: Math.round(cell),
+      height: Math.round((cell * IMP_H) / IMP_W),
+    });
+    if (imp.side > 0) pic = pic.flop();
+    const href = `data:image/png;base64,${(await pic.png().toBuffer()).toString('base64')}`;
+    parts.push(
+      `<ellipse cx="${imp.x}" cy="${imp.y - 4}" rx="${imp.w * 0.34}" ry="${imp.w * 0.06}" fill="#080c1a" fill-opacity="0.36"/><image href="${href}" x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}"/>`,
+    );
+  }
+  const layers = [
+    {
+      input: Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}"><g transform="translate(${left} ${top}) scale(${k}) translate(${-SQUARE_X} 0)">${parts.join('')}</g></svg>`,
+      ),
+      left: 0,
+      top: 0,
+    },
+  ];
+  if (front && !classic) {
+    const input = await sharp(front).resize(w, h, { fit: 'cover' }).png().toBuffer();
+    layers.push({ input, left: 0, top: 0, blend: 'dest-out' });
+  }
+  const input = await sharp({
+    create: { width: cw, height: ch, channels: 4, background: CLEAR },
+  })
+    .composite(layers)
+    .png()
+    .toBuffer();
+  return { input, left: 0, top: 0 };
 }
 
 // --- New Year's fireworks ---
@@ -972,18 +1042,20 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
           : [`mallow-${want.art.slice(-1)}.webp`, 'mallow-light.webp']
         : isSignal(want.art)
           ? ['lantern-lit.webp', 'lantern-dark.webp']
-          : [
-              want.art === 'gale'
-                ? 'gale.webp'
-                : want.art === 'star'
-                  ? 'star.webp'
-                  : FIGURES[want.art].file,
-            ];
+          : isImps(want.art)
+            ? ['imps.webp']
+            : [
+                want.art === 'gale'
+                  ? 'gale.webp'
+                  : want.art === 'star'
+                    ? 'star.webp'
+                    : FIGURES[want.art].file,
+              ];
   const [base, front, ...arts] = await Promise.all([
     // (a fire shape's only from there: without it no picture is made, and Discord's message
     // keeps the shape without the event)
     want.shape ? fetchShape(want.theme, want.state, want.shape, { fetchImpl }) : stored(basePath),
-    !classic && (works || FIGURES[want.art])
+    !classic && (works || isImps(want.art) || FIGURES[want.art])
       ? fetchPicture(site, frontPicture(want.theme), fetchImpl)
       : null,
     ...files.map((f) => fetchPicture(site, `${ART}${f}`, fetchImpl)),
