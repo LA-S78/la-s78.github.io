@@ -133,6 +133,7 @@ api_lantern:
   test_denied: "The test panel is for Stewards on the test site only."
   steward_tools_off: "The game's Steward tools are turned off while the game is being tested (LANTERN_STEWARD_TOOLS in Vercel)."
   theme_denied: "Only Stewards can change the theme."
+  pool_denied: "Only Stewards can switch events on and off."
   push_title: "Keep the Lantern Lit"
   push_round: "✨ Sparks are rising from the beacon! Catch them now."
   push_gale: "A gale is blowing! Help shield the flame."

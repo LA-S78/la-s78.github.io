@@ -211,8 +211,14 @@ export const EVENT_KINDS = [
  * 2026-12-27: "start outside of the event pool, only able to be started by a steward command,
  * and giving no rewards when ran from the steward command"): a Steward's start is a trial
  * (event.trial), which gives no oil, XP, coins or stickers, and sends no phone alert.
+ * In groups (owner, 2026-12-29), which Stewards switch on and off (api/_lantern_pool.js). A
+ * group with `scenes: ['newyear', …]` comes only in those scenes while seasonal mode is on; its
+ * words are pool_<id> and pool_<id>_note, an event's pool_<kind> (_data/en/tools.yml).
  */
-export const EVENT_POOL = ['gale', 'thief', 'caravan', 'damp', 'star', 'mallow'];
+export const EVENT_GROUPS = [
+  { id: 'everyday', kinds: ['gale', 'thief', 'caravan', 'damp', 'star', 'mallow'] },
+];
+export const EVENT_POOL = EVENT_GROUPS.flatMap((g) => g.kinds);
 /**
  * Events on hold (owner, 2026-12-27: "disable them and their Discord commands"): the signal
  * lanterns and the sealed chest, tried as trials and put away with known faults unfixed (the
@@ -556,17 +562,17 @@ function withRescue(b, { kept, went }, now) {
  * The 5-minute check's roll (pure, for `wildDrop`'s `also`): the beacon with a new event, or
  * null. With none running (nor a caravan's coins still to give back): a rescue caravan if one
  * is owed (no dice, no EVENT_GAP); else, while lit and EVENT_GAP since the last, any kind by
- * chance. `rand`: chance, kind, barrel.
+ * chance. `rand`: chance, kind, barrel. `kinds`: those switched on (api/_lantern_pool.js).
  */
-export function rollEvent(b, { now, rand = Math.random }) {
+export function rollEvent(b, { now, rand = Math.random, kinds = EVENT_POOL }) {
   if (eventOn(b, now) || unsettled(b, now)) return null;
   const due = rescueDue(b, now);
   if (due) return withRescue(b, due, now);
   if (!(fuelAt(b, now) > 0)) return null;
   // (a caravan sent away: no wait, that's what sending it away is for)
   if (b.event && !b.event.skipped && now - endedAt(b.event) < EVENT_GAP) return null;
-  if (!(rand() < EVENT_CHANCE)) return null;
-  const kind = EVENT_POOL[Math.min(EVENT_POOL.length - 1, Math.floor(rand() * EVENT_POOL.length))];
+  if (!kinds.length || !(rand() < EVENT_CHANCE)) return null;
+  const kind = kinds[Math.min(kinds.length - 1, Math.floor(rand() * kinds.length))];
   return { ...b, event: startEvent(b, kind, { now, rand }) };
 }
 

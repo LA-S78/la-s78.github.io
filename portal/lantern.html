@@ -366,6 +366,14 @@ strings: [lantern]
       </div>
       <div class="ln-panel" role="tabpanel" id="ln-panel-fire" aria-labelledby="ln-tab-fire" hidden>
         <section class="ln-shop ln-tab-card ln-fire-card" aria-labelledby="ln-tab-fire">
+          <!-- The Stewards' tools fold into one card (owner, 2026-12-29: "maybe the fire tab should
+               have a collapsable steward card?"), closed until opened; the device remembers. -->
+          <details class="ln-steward" id="ln-steward" hidden>
+          <summary>
+            {% include ui-icon.html name="shield" %}
+            <span><b>{{ "lantern.stew_title" | t }}</b><small>{{ "lantern.stew_sub" | t }}</small></span>
+            {% include ui-icon.html name="chevron" %}
+          </summary>
           <!-- Stewards' part one: what no player sees. The testing tools come first, then what affects
                everyone, then the fire's numbers (owner, 2026-12-27) -->
           <section class="ln-stew is-test" id="ln-stew-test" aria-labelledby="ln-stew-test-title" hidden>
@@ -459,7 +467,17 @@ strings: [lantern]
                 <option value="newyear">{{ "lantern.theme_newyear" | t }}</option>
               </select>
             </div>
+            <!-- Which events may come by chance (owner, 2026-12-29; js/lantern.js drawPool) -->
+            <div class="ln-pool" id="ln-pool" hidden>
+              <h4 class="ln-pool-head"><span>{{ "lantern.pool_title" | t }}</span><small id="ln-pool-count"></small></h4>
+              <label class="ln-pool-season site-switch" id="ln-pool-season" hidden>
+                <span><b>{{ "lantern.pool_seasonal" | t }}</b><small id="ln-pool-season-note"></small></span>
+                <input type="checkbox" role="switch" data-pool="seasonal">
+              </label>
+              <div class="ln-pool-groups" id="ln-pool-groups"></div>
+            </div>
           </section>
+          </details>
 
           <dl class="ln-facts">
             <div><dt>{{ "lantern.fact_next" | t }}</dt><dd id="ln-next"></dd></div>

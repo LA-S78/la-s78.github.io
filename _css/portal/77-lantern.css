@@ -1376,6 +1376,141 @@
   border: 1px solid color-mix(in srgb, var(--stew) 45%, transparent);
 }
 
+/* The Stewards' card: both boxes, folded into one row (owner, 2026-12-29) */
+.ln-steward {
+  border: 1px solid color-mix(in srgb, var(--accent-color) 45%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-color) 5%, transparent);
+  text-align: start;
+}
+.ln-steward[hidden] {
+  display: none;
+}
+.ln-steward > summary,
+.ln-pool-group > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  list-style: none;
+  cursor: pointer;
+}
+.ln-steward summary::-webkit-details-marker {
+  display: none;
+}
+.ln-steward > summary > span,
+.ln-pool-name,
+.ln-pool-season > span {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+.ln-steward > summary small,
+.ln-pool small {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.ln-steward > summary > .ui-ic {
+  width: 20px;
+  height: 20px;
+  color: var(--accent-color);
+}
+.ln-steward > summary > .ui-ic:last-child,
+.ln-pool-arrow .ui-ic {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+.ln-steward[open] > summary > .ui-ic:last-child {
+  transform: rotate(180deg);
+}
+.ln-pool-arrow {
+  display: flex;
+}
+.ln-pool-group:not([open]) .ln-pool-arrow .ui-ic {
+  transform: rotate(-90deg);
+}
+.ln-steward > .ln-stew,
+.ln-steward > .ln-stew:first-of-type {
+  margin: 0 10px 10px;
+}
+/* (a label and its menu stay on one line in the narrower boxes on a phone) */
+.ln-steward .ln-theme-row > .site-select {
+  min-width: 6rem;
+}
+.ln-steward #ln-theme-row {
+  flex-wrap: nowrap;
+}
+/* The event switches (Stewards; js/lantern.js drawPool) */
+.ln-pool {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ln-pool[hidden],
+.ln-pool-season[hidden] {
+  display: none;
+}
+.ln-pool-head {
+  font-family: inherit;
+  color: var(--text-main);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.92rem;
+}
+.ln-pool .site-switch {
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+}
+.ln-pool-season {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--stew) 14%, transparent);
+}
+.ln-pool-groups {
+  display: grid;
+  gap: 8px;
+}
+.ln-pool-card {
+  position: relative;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+.ln-pool-group > summary {
+  padding: 8px 70px 8px 10px;
+}
+.ln-pool-card > .site-switch {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 10px;
+  min-height: 54px;
+}
+.ln-pool-n {
+  white-space: nowrap;
+}
+.ln-pool-group ul {
+  margin: 0;
+  padding: 0 10px 4px 36px;
+  list-style: none;
+}
+.ln-pool-group li {
+  border-top: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+}
+.ln-pool-group li .site-switch,
+.ln-pool-season.site-switch:not([hidden]) {
+  display: flex;
+}
+.ln-pool-group li .site-switch {
+  min-height: 42px;
+  font-size: 0.9rem;
+}
+
 /* The test panel (Stewards on the test site; the live site's events and wipes) */
 .ln-test {
   margin-top: 14px;
@@ -1885,8 +2020,8 @@
   border-top: 0;
   text-align: center;
 }
-/* Under the Stewards' parts, where they are there */
-.ln-fire-card .ln-stew:not([hidden]) ~ .ln-facts {
+/* Under the Stewards' card, where it is there */
+.ln-steward:not([hidden]) ~ .ln-facts {
   margin-top: 16px;
 }
 

@@ -54,6 +54,8 @@
 //   POST { action: 'lantern-altshow', sticker, shown }   which picture the album shows
 //   POST { action: 'lantern-theme', value }   a Steward picks the theme (auto, classic, christmas,
 //                                        newyear), for the page and the Discord message alike
+//   POST { action: 'lantern-pool', what, on }   Stewards: an event, a group of them or 'seasonal'
+//                                        switched on or off for the dice (api/_lantern_pool.js)
 //   POST { action: 'lantern-rarity' }   Stewards: today's rarities worked out again now, from
 //                                        Steward Tools' Sticker art (owner, 2026-12-23); answers
 //                                        only { players, unlinked (names), at }
@@ -224,6 +226,7 @@ import {
   shapeList,
   shapeOffer,
 } from './_lantern_flames.js';
+import { poolView, readPool, savePool } from './_lantern_pool.js';
 import { chooseEmber, emberList, setEmberMatch } from './_lantern_embers.js';
 import { LOOK_KINDS, chooseLook, lookList, lookOffers } from './_lantern_looks.js';
 
@@ -280,7 +283,7 @@ async function view(
 ) {
   // The place in WLO reads every player, so only when asked (the page's first look, and
   // after the player's own stokes and claims), not on its 30-second checks
-  const [{ beacon }, me, stickers, standing, theme, hearth, round] = await Promise.all([
+  const [{ beacon }, me, stickers, standing, theme, hearth, round, pool] = await Promise.all([
     readBeacon(),
     viewer || readPlayer(uid),
     currentStickers(),
@@ -288,6 +291,10 @@ async function view(
     readTheme({ now }),
     readHearth({ goal: true, now }),
     roundForPage({ now }),
+    // (a Steward's card alone: without it, the card has no event switches)
+    steward
+      ? readPool().catch((err) => console.error('Lantern: the event switches:', err.message))
+      : null,
   ]);
   return {
     now,
@@ -350,6 +357,8 @@ async function view(
     // The theme (Classic, Christmas, New Year): by the site's season dates unless a Steward
     // chose one; Stewards get the picker
     theme: { ...theme, ...(steward ? { canSet: true, tries: shapesToCome() } : {}) },
+    // Which events may come by chance (Stewards switch them: api/_lantern_pool.js)
+    ...(pool ? { pool: poolView(pool) } : {}),
     // The profile card (step R3): their name, the title their level earns, and their numbers
     // (and since 2026-12-18 the title they wear, chosen or their level's, named in their
     // language, and every title with what it takes: the shop's Titles)
@@ -862,6 +871,13 @@ export async function lanternPage(req, res, { session, steward }) {
       await saveTheme(mode);
       await refreshDiscord(req);
       return answer({ result: { theme: mode } });
+    }
+    if (action === 'lantern-pool') {
+      // A Steward's event switches: from the next roll on, nothing to redraw in Discord
+      if (!steward) return res.status(403).json({ error: say('api_lantern.pool_denied') });
+      if (!(await savePool(String(req.body?.what || ''), Boolean(req.body?.on))))
+        return res.status(400).json({ error: say('api_lantern.unknown') });
+      return answer({ result: { pool: true } });
     }
     if (action === 'lantern-test') {
       if (!test)
