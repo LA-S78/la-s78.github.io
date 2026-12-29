@@ -2539,6 +2539,7 @@ lantern:
   shape_storm: Tempête
   shape_phoenix: Phénix
   shape_frostfire: Feu de givre
+  shape_lava: Lave
   shape_colour: Couleur
   shape_indigo: Indigo
   shape_state: Intensité
