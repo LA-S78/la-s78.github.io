@@ -1123,7 +1123,7 @@ bot_commands:
   lantern_event_caravan: "🐪 Traer una caravana de suministros ahora (Administradores)"
   lantern_event_damp: "🌧️ Humedecer la leña ahora (Administradores)"
   lantern_event_star: "🌠 Enviar una estrella fugaz ahora (Administradores)"
-  lantern_event_mallow: "🍡 Tostar una nube de azúcar ahora (Administradores)"
+  lantern_event_mallow: "🍡 Tostar un malvavisco ahora (Administradores)"
   lantern_event_torches: "🏮 Linternas de señal ahora: una prueba, sin recompensas (Administradores)"
   lantern_event_chest: "🔐 Cofre sellado ahora: una prueba, sin recompensas (Administradores)"
   lantern_event_end: "⏹️ Terminar ahora el evento en curso (Administradores)"

@@ -2704,15 +2704,15 @@ lantern:
   mallow_better: Чем коричневее, тем лучше.
   mallow_mine: 'Вы уже получили свой. Игроков, получивших его на данный момент: {have}.'
   mallow_btn: Забрать
-  mallow_burned: Зефир загорелся!
-  mallow_none: Зефир загорелся, прежде чем кто-либо успел его забрать.
-  feed_grab: "{name} забрал(а) зефир"
+  mallow_burned: Маршмеллоу загорелся!
+  mallow_none: Маршмеллоу загорелся, прежде чем кто-либо успел его забрать.
+  feed_grab: "{name} забрал(а) маршмеллоу"
   event_gift: "🎁 {name} нашел наклейку: {sticker} ({rarity})."
   event_gift_mine: "🎁 Вы нашли наклейку: {sticker} ({rarity})."
   test_caravan: Караван сейчас
   test_damp: Сырое дерево сейчас
   test_star: Падающая звезда сейчас
-  test_mallow: Зефир сейчас
+  test_mallow: Маршмеллоу сейчас
   test_torches: Сигнальные фонари сейчас
   test_chest: Запечатанный сундук сейчас
   test_wipe: Сбросить тестовую игру
