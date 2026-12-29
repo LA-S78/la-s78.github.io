@@ -586,6 +586,8 @@ export async function lanternPage(req, res, { session, steward }) {
         col: Math.trunc(Number(req.body?.col)),
         uid,
         name,
+        at: pagePressAt(req),
+        page: true,
       });
       if (out.result === 'caught') await count('catch');
       const result =

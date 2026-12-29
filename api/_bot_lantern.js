@@ -3797,6 +3797,7 @@ async function doCatch(ctx, { uid, name, customId }) {
     col: Number(col),
     uid,
     name,
+    at: discordPressAt(ctx.interaction.id),
     reply: { lang: language(), app, token },
   });
   if (out?.result === 'caught') await count(uid, 'catch');

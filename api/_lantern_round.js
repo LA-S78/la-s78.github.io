@@ -12,8 +12,8 @@
 //     buttons come back (`restore`). While a round runs, nothing else redraws the message.
 //     Before its first step the message moves down to be the channel's newest (owner,
 //     2026-12-21), as for an event, so the round is in sight (`move`).
-//   - A lantern's button catches the spark at that lantern, then or a step before; the first
-//     press keeps it (HSETNX). A press with no spark there blocks that player for a moment, so
+//   - A lantern's button catches the spark at that lantern, then or a step before; the
+//     earliest press keeps it (pressRace, as for a fallen sticker; HSETNX). A press with no spark there blocks that player for a moment, so
 //     pressing every button doesn't pay. Presses get no reply (owner): at the end, everyone
 //     who pressed is told privately what they caught and any Shiny they found (through the
 //     token of their last press, good for 15 minutes).
@@ -54,7 +54,10 @@ import { STICKERS } from './_lantern_stickers.js';
 import {
   COINS,
   currentStickers,
+  DROP_REVEAL_MARGIN_MS,
+  RACE_MS,
   lanternPrefix,
+  pressRace,
   queueAchievements,
   readBeacon,
   rollSticker,
@@ -78,6 +81,14 @@ export const CATCH_XP = 5;
 export const SHINY_CHANCE = 0.04;
 /** A player's catches in a round that may find a Shiny (SHINY_CHANCE each, one at most). */
 export const SHINY_CATCHES = 5;
+// Discord draws each step about this long after the site asks (as it does a fallen sticker), so
+// the pages run a round shown in Discord this much later: the same spark is there for both
+const PAGE_LAG_MS = DROP_REVEAL_MARGIN_MS;
+const pageLag = (round) => (round.message ? PAGE_LAG_MS : 0);
+// A press made just before the end may arrive this long after it; the round is only counted up
+// once such a press has also had its race and been written down
+const LATE_MS = 300;
+const COUNT_UP_MS = PAGE_LAG_MS + LATE_MS + RACE_MS + 250;
 const MISS_MS = 1500;
 /** The least time between one player's presses (two fingers at once are one press). */
 export const PRESS_MS = 200;
@@ -287,7 +298,7 @@ export async function givePrizes(round, state, { rand = Math.random, env = proce
 export const roundFeed = (round, state, { over = false } = {}) => ({
   id: round.id,
   seed: round.seed,
-  start: round.start,
+  start: round.start + pageLag(round),
   steps: round.steps,
   caught: [...state.caught].sort((a, b) => a - b),
   scores: scoresOf(state),
@@ -321,7 +332,7 @@ export async function roundForPage({ env = process.env, now = Date.now() } = {})
   } catch {
     round = null;
   }
-  if (!round?.start || now >= round.start + round.steps * STEP_MS) return null;
+  if (!round?.start || now >= round.start + pageLag(round) + round.steps * STEP_MS) return null;
   return roundFeed(round, await roundState(round.id, { env }));
 }
 
@@ -555,7 +566,7 @@ export async function runRound(round, { restore, env = process.env } = {}) {
       console.warn('Spark round step:', step, err.message);
     }
   }
-  await sleep(round.start + round.steps * STEP_MS - Date.now());
+  await sleep(round.start + round.steps * STEP_MS + COUNT_UP_MS - Date.now());
   // Its catches stay on the game's message once it's restored (owner, 2026-12-16: "the
   // scores should get added there somewhere"), until 🔄 or the next round
   let state = await roundState(round.id, { env });
@@ -604,7 +615,8 @@ export async function runRound(round, { restore, env = process.env } = {}) {
  * A lantern pressed (lantern:catch:<round>:<col>). The press is remembered for the summary
  * (`reply`: { lang, app, token }). Returns { result }: 'over' (ended, or not the latest),
  * 'quick' (too soon after a miss), 'none' (no spark there; blocked for MISS_MS), 'taken'
- * (someone was first) or 'caught' ({ xp, shiny? }).
+ * (someone pressed first) or 'caught' ({ xp, shiny? }). `at`: when it was pressed
+ * (api/_press_stamp.js), which is what it's judged by; `page`: pressed on a page, not in Discord.
  */
 export async function catchSpark({
   roundId,
@@ -612,14 +624,18 @@ export async function catchSpark({
   uid,
   name,
   reply = null,
+  page = false,
   now = Date.now(),
+  at = now,
   rand = Math.random,
   env = process.env,
 }) {
   const round = await readRound({ env });
   if (!round || round.id !== roundId) return { result: 'over' };
-  const step = stepAt(round.start, now, round.steps);
+  const start = round.start + (page ? pageLag(round) : 0);
+  const step = stepAt(start, at, round.steps);
   if (step < 0 || step >= round.steps) return { result: 'over' };
+  if (now >= start + round.steps * STEP_MS + LATE_MS) return { result: 'over' }; // counted up
   const k = keys(env, round.id);
   const cleanName = String(name).slice(0, 60);
   const remember = [
@@ -648,6 +664,9 @@ export async function catchSpark({
     await store([['SET', missKey, '1', 'PX', MISS_MS]], { env });
     return { result: 'none' };
   }
+  // The earliest press of those that arrive within RACE_MS catches it, wherever its player is
+  const race = await pressRace(`${round.id}:${index}`, { uid, name: cleanName, at, env });
+  if (!race.won) return { result: 'taken' };
   const [won] = await store([['HSETNX', k.state, `c:${index}`, uid]], { env });
   if (Number(won) !== 1) return { result: 'taken' };
   const player = `${lanternPrefix(env)}p:${uid}`;
