@@ -236,6 +236,16 @@ export const LOOKS = [
 ];
 export const FLAME_IDS = LOOKS.map((f) => f.id);
 
+/** The light a look gives as a colour [r, g, b] (gold's for the beacon's own fire). */
+export function lightOf(look) {
+  const { hue, sat } = LOOKS.find((f) => f.id === look) || { hue: 29, sat: 0.95 };
+  const part = (n) => {
+    const k = (n + hue / 30) % 12;
+    return Math.round(255 * (0.62 - 0.38 * sat * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+  };
+  return [part(0), part(8), part(4)];
+}
+
 /** A look worth showing: one of LOOKS (gold, the beacon's own, is ''; 'black': as it was kept). */
 export const flameOf = (id) => {
   const look = String(id || '') === DARK ? darkLook('') : String(id || '');

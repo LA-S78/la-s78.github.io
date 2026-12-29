@@ -53,6 +53,20 @@ strings: [lantern]
         <div class="ln-gale" id="ln-gale" aria-hidden="true" hidden><span></span><span></span></div>
         <!-- The shooting star crossing over the fire -->
         <div class="ln-comet" id="ln-comet" aria-hidden="true" hidden><img alt="" width="900" height="248" decoding="async"></div>
+        <!-- The marshmallow held over the fire, each stage over the one before, its light in the
+             fire's colour; when it burns its top catches fire, in a flame of the same colour
+             (js/lantern.js drawMallow) -->
+        <div class="ln-mallow" id="ln-mallow" aria-hidden="true" hidden>
+          <div>
+            <img data-src="/images/lantern/events/mallow-0.webp" alt="" decoding="async">
+            <img data-src="/images/lantern/events/mallow-1.webp" alt="" decoding="async">
+            <img data-src="/images/lantern/events/mallow-2.webp" alt="" decoding="async">
+            <img class="ln-mallow-burnt" data-src="/images/lantern/events/mallow-3.webp" alt="" decoding="async">
+            <i class="ln-mallow-light"></i>
+            <i class="ln-mallow-hot"></i>
+            <img class="ln-mallow-fire" id="ln-mallow-fire" alt="" width="263" height="263" decoding="async">
+          </div>
+        </div>
         <img class="ln-thief" id="ln-thief" alt="" width="360" height="327" decoding="async" hidden>
         <!-- The supply caravan's merchant beside it; damp wood: rain, wet logs and steam over the flames -->
         <img class="ln-caravan" id="ln-caravan" alt="" width="480" height="447" decoding="async" hidden>
@@ -400,6 +414,7 @@ strings: [lantern]
                 <button type="button" class="btn" data-test="caravan">{{ "lantern.test_caravan" | t }}</button>
                 <button type="button" class="btn" data-test="damp">{{ "lantern.test_damp" | t }}</button>
                 <button type="button" class="btn" data-test="star">{{ "lantern.test_star" | t }}</button>
+                <button type="button" class="btn" data-test="mallow">{{ "lantern.test_mallow" | t }}</button>
                 {% comment %} On hold (owner, 2026-12-27; EVENT_HOLD, api/_lantern_events.js): not offered {% endcomment %}
                 <button type="button" class="btn" data-test="torches" hidden>{{ "lantern.test_torches" | t }}</button>
                 <button type="button" class="btn" data-test="chest" hidden>{{ "lantern.test_chest" | t }}</button>

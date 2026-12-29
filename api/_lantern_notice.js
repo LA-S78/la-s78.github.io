@@ -234,10 +234,17 @@ export function eventNotice(kind, out, { spot } = {}) {
   if (r === 'poor') return [say('bot_lantern.event_poor', { cost: out.cost, coins: out.coins })];
   if (r === 'already') {
     const who =
-      { shield: 'gale', dry: 'damp', search: 'thief', skip: 'rescue', wish: 'star' }[kind] ||
-      'gale';
+      {
+        shield: 'gale',
+        dry: 'damp',
+        search: 'thief',
+        skip: 'rescue',
+        wish: 'star',
+        grab: 'mallow',
+      }[kind] || 'gale';
     return [say(`bot_lantern.${who}_already`)];
   }
+  if (r === 'burnt') return [say('bot_lantern.mallow_burnt')];
   if (r === 'spent')
     return [say(kind === 'chest' ? 'bot_lantern.chest_spent' : 'bot_lantern.torches_spent')];
   if (r === 'tried') return [say('bot_lantern.chest_tried')];
@@ -264,6 +271,9 @@ export function eventNotice(kind, out, { spot } = {}) {
       chest: `${r === 'opened' ? 'n_chest_opened' : 'n_chest_wrong'}${out.trial ? '_trial' : ''}`,
       dry: r === 'dried' ? 'n_dried' : 'n_dry',
       kindling: 'n_kindling',
+      grab: out.gift
+        ? 'n_grab_sticker'
+        : ['n_grab_pale', 'n_grab_golden', 'n_grab_brown'][out.stage],
       wish: out.gift ? 'n_wish_sticker' : out.coins ? 'n_wish_coins' : 'n_wish_xp',
       chip:
         r !== 'bought'

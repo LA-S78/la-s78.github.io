@@ -31,6 +31,10 @@
 //   - 🌠 A shooting star (owner, 2026-12-27): for STAR_MS every player has one wish, and each
 //     wish comes true at once: a little XP, and one of WISHES by chance (coins, more XP or a
 //     sticker). No race, nothing to solve, no need of others, and the oil is left alone.
+//   - 🍡 A marshmallow (owner, 2026-12-29: "very little reading to comprehend and contribute"):
+//     it toasts over the fire, pale, golden, then brown, and catches fire at a secret moment
+//     (event.until, never sent to a browser while it runs). One grab each: the browner, the
+//     better (MALLOW_PAYS); nothing once it burns. The oil is left alone.
 // Failing costs only the oil lost meanwhile. One event at a time, none for EVENT_GAP after the
 // last, and none on a cold beacon but the caravan.
 //
@@ -123,6 +127,28 @@ export const WISHES = [
   { chance: 0.15, xp: 30 },
   { chance: 0.1, sticker: true },
 ];
+/**
+ * The marshmallow (owner, 2026-12-29: "Can the timer be hidden, relying on visuals and
+ * guesswork"; "a window that isn't predictable … with a 30 second start buffer"). It stays pale
+ * for MALLOW_WARM, then toasts at a speed of its own: golden after MALLOW_GOLDEN more, brown
+ * MALLOW_BROWN after that. It catches fire at any instant between MALLOW_BURNS[0] after it
+ * turned golden and MALLOW_BURNS[1] after it turned brown, so it's always golden first, and
+ * brown about six times in ten. Kept on the event: `turns` (when each stage begins, from `at`).
+ */
+const SEC = 1000;
+export const MALLOW_WARM = 30 * SEC;
+export const MALLOW_GOLDEN = [40 * SEC, 80 * SEC];
+export const MALLOW_BROWN = [60 * SEC, 120 * SEC];
+export const MALLOW_BURNS = [15 * SEC, 120 * SEC];
+/** The latest it can burn: all a page is told while it runs. */
+export const MALLOW_LATEST = MALLOW_WARM + MALLOW_GOLDEN[1] + MALLOW_BROWN[1] + MALLOW_BURNS[1];
+/** What a grab brings at each stage, on top of REWARD.grab (`sticker`: the chance of one). */
+export const MALLOW_PAYS = [{ coins: 3 }, { coins: 8 }, { coins: 12, sticker: 0.1 }];
+/** How long it's shown burning, and a late grab is told it was too late. */
+const BURNING_MS = 2 * MIN;
+/** The stage it's at (0 pale, 1 golden, 2 brown), burnt or not. */
+export const mallowStage = (ev, now) =>
+  Math.max(0, ev.turns.filter((ms) => now >= ev.at + ms).length - 1);
 export const DAMP_MS = 20 * MIN;
 export const DAMP_NEED = 3;
 export const KINDLING_COST = 20;
@@ -149,6 +175,7 @@ export const REWARD = {
   torch: { xp: 10, coins: 4 },
   chest: { xp: 10, coins: 4 },
   wish: { xp: 10, coins: 0 },
+  grab: { xp: 10, coins: 0 },
 };
 /**
  * A solved event's stickers (owner, 2026-12-19): 100% shared among its helpers, each rolling
@@ -162,14 +189,23 @@ export const GIFT_MAX = 0.5;
 export const giftChance = (share) => Math.min(GIFT_MAX, Math.max(GIFT_MIN, share));
 /** How long after an event ended the message and page still say how it went. */
 const TOLD_MS = 30 * MIN;
-export const EVENT_KINDS = ['gale', 'thief', 'caravan', 'damp', 'star', 'torches', 'chest'];
+export const EVENT_KINDS = [
+  'gale',
+  'thief',
+  'caravan',
+  'damp',
+  'star',
+  'mallow',
+  'torches',
+  'chest',
+];
 /**
  * The kinds the dice may bring. The signal lanterns and the sealed chest are not among them yet (owner,
  * 2026-12-27: "start outside of the event pool, only able to be started by a steward command,
  * and giving no rewards when ran from the steward command"): a Steward's start is a trial
  * (event.trial), which gives no oil, XP, coins or stickers, and sends no phone alert.
  */
-export const EVENT_POOL = ['gale', 'thief', 'caravan', 'damp', 'star'];
+export const EVENT_POOL = ['gale', 'thief', 'caravan', 'damp', 'star', 'mallow'];
 /**
  * Events on hold (owner, 2026-12-27: "disable them and their Discord commands"): the signal
  * lanterns and the sealed chest, tried as trials and put away with known faults unfixed (the
@@ -300,6 +336,42 @@ export function applyWish(b, { uid, name, now, rand = Math.random, stickers = ST
   };
 }
 
+/**
+ * A grab at the marshmallow (pure): { beacon, result: 'grabbed', stage, xp, coins, gift } (gift:
+ * as a wish's), or { result: 'none' | 'already' | 'burnt' } with no beacon ('burnt': it caught
+ * fire a moment ago). `rand`: whether a brown one brings a sticker, then which.
+ */
+export function applyGrab(b, { uid, name, now, rand = Math.random, stickers = STICKERS }) {
+  const ev = b?.event;
+  if (ev?.kind !== 'mallow') return { result: 'none' };
+  const mine = ev.by.some((x) => x.uid === uid);
+  if (!eventOn(b, now)) {
+    const late = now >= ev.until && now - ev.until < BURNING_MS;
+    return { result: late && !mine ? 'burnt' : 'none' };
+  }
+  if (mine) return { result: 'already' };
+  const stage = mallowStage(ev, now);
+  const pay = MALLOW_PAYS[stage];
+  const who = { uid, name: String(name).slice(0, 60) };
+  const s = pay.sticker && rand() < pay.sticker ? rollSticker(rand, stickers) : null;
+  const gift = s ? { ...who, sticker: s.id, rarity: s.rarity } : null;
+  return {
+    beacon: {
+      ...b,
+      event: {
+        ...ev,
+        by: [...ev.by, { ...who, stage }],
+        ...(gift ? { gifts: [...giftsIn(ev), gift] } : {}),
+      },
+    },
+    result: 'grabbed',
+    stage,
+    xp: REWARD.grab.xp,
+    coins: REWARD.grab.coins + pay.coins,
+    gift,
+  };
+}
+
 /** How many presses a player has left: one, and a second once enough different players pressed. */
 export function torchLeft(ev, uid) {
   const presses = ev?.presses || [];
@@ -369,7 +441,8 @@ export function relitEvent(ev, b, now) {
   return ev;
 }
 
-/** A new event of this kind on the beacon (pure). `rand`: the thief's barrel, the torches' start. */
+/** A new event of this kind on the beacon (pure). `rand`: the thief's barrel, the torches'
+ * start, when the marshmallow burns. */
 export function startEvent(b, kind, { now, rand = Math.random }) {
   const base = { kind, at: now };
   if (kind === 'chest') {
@@ -396,6 +469,13 @@ export function startEvent(b, kind, { now, rand = Math.random }) {
     return { ...base, until: now + CARAVAN_MS, need: CARAVAN_COST, paid: [] };
   }
   if (kind === 'star') return { ...base, until: now + STAR_MS, by: [] };
+  if (kind === 'mallow') {
+    const within = ([from, to]) => Math.round(from + rand() * (to - from));
+    const golden = MALLOW_WARM + within(MALLOW_GOLDEN);
+    const brown = golden + within(MALLOW_BROWN);
+    const burns = within([golden + MALLOW_BURNS[0], brown + MALLOW_BURNS[1]]);
+    return { ...base, until: now + burns, turns: [0, golden, brown], by: [] };
+  }
   if (kind === 'damp') return { ...base, until: now + DAMP_MS, need: DAMP_NEED, by: [] };
   return {
     ...base,
@@ -743,6 +823,29 @@ export function eventView(b, uid, now) {
       // (each finder is told at once; everyone else once it's over)
       gifts: on ? [] : view.gifts,
     });
+  } else if (ev.kind === 'mallow') {
+    const have = ev.by.length;
+    const got = uid ? ev.by.find((x) => x.uid === uid) : null;
+    Object.assign(view, {
+      // When it burns is a secret until it does: only the latest it could be is told
+      until: on ? ev.at + MALLOW_LATEST : ev.until,
+      result: on ? null : have ? 'solved' : 'failed',
+      have,
+      // When it starts toasting and when each stage begins (the page browns it by them, with no
+      // timer shown), and what a grab in each brings
+      warm: ev.at + MALLOW_WARM,
+      turns: ev.turns.map((ms) => ev.at + ms),
+      stage: mallowStage(ev, now),
+      pays: MALLOW_PAYS.map((p) => ({ coins: p.coins, sticker: Boolean(p.sticker) })),
+      // The stage this player grabbed theirs at, counted from 1 (0: not yet)
+      mine: got ? got.stage + 1 : 0,
+      // Who grabbed at each stage, once it's over
+      grabs: on
+        ? []
+        : MALLOW_PAYS.map((_, i) => ev.by.filter((x) => x.stage === i).map((x) => x.name)),
+      burning: !on && now - ev.until < BURNING_MS && fuelAt(b, now) > 0,
+      gifts: on ? [] : view.gifts,
+    });
   } else if (ev.kind === 'damp') {
     Object.assign(view, {
       need: ev.need,
@@ -918,6 +1021,34 @@ export async function wish({
     result: out.result,
     ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
     // (theirs only: the event holds everyone's so far)
+    ...(await giveGifts({ gifts: out.gift ? [out.gift] : [] }, uid, env, now)),
+  };
+}
+
+/**
+ * A player's grab at the marshmallow (applyGrab), theirs at once: { result: 'none' | 'already' |
+ * 'burnt' } or { result: 'grabbed', stage, ...the reward, gift }.
+ */
+export async function grab({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
+  const stickers = await currentStickers({ env });
+  const out = await changeBeacon((b) => applyGrab(b, { uid, name, now, rand, stickers }), {
+    env,
+    now,
+    act: actOf('grab', { name, avatar, uid, tab }),
+  });
+  if (!out?.beacon) return out || { result: 'none' };
+  return {
+    result: out.result,
+    stage: out.stage,
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
     ...(await giveGifts({ gifts: out.gift ? [out.gift] : [] }, uid, env, now)),
   };
 }
