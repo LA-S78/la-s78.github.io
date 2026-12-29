@@ -113,6 +113,11 @@ There are two places to test:
       One guess, by its button or the thing itself: 10 XP. After 3 minutes (or **End the event**) the
       cat comes out, and right guesses get 10 coins. In Discord: four buttons, the tail moves with
       each press or minute, and the recap says where it was.
+- [ ] **Practice fire (Discord, live only):** in a thread, a Steward types `/fire-demo`.
+      Pick each thing in its menu and press its buttons: the picture and words follow, the answer is
+      private and ends "Just practice", and pretend players (🎭) finish it a few seconds later. Your
+      coins, XP and stickers, and the real fire, are as before. A player who isn't a Steward can type
+      `/fire-demo` there to bring it down (the older post goes), but can't start it anywhere else.
 - [ ] **Marshmallow:** test panel **Marshmallow now**: it's held over the fire, pale for
       30 seconds, then browns smoothly at its own speed (golden by 1:10 to 1:50, brown by 2:10 to
       3:50; Discord's picture in steps, a few seconds after each), and catches fire at a secret moment, 1:25
