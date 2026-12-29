@@ -2563,6 +2563,9 @@ lantern:
   pool_damp: Bois humide
   pool_star: Étoile filante
   pool_mallow: Guimauve
+  pool_winter: Hiver
+  pool_winter_note: Dans les scènes de Noël et du Nouvel An
+  pool_imps: Bataille de boules de neige
   pool_newyear: Nouvel An
   pool_newyear_note: Dans la scène du Nouvel An
   pool_works: Feux d'artifice
@@ -2740,6 +2743,20 @@ lantern:
   works_over: 'Le favori du ciel : {colours} ! +{coins} pièces chacun pour {names}.'
   works_none: 'Aucune fusée n''est partie : personne n''a choisi de couleur.'
   feed_rocket: "{name} a choisi une couleur pour le ciel"
+  imps_title: Bataille de boules de neige !
+  imps_text: Frappez les diablotins du givre avant qu'ils ne lancent des boules de neige sur le feu {when}.
+  imps_mine: Toutes vos boules de neige sont lancées. Les diablotins lancent les leurs {when}.
+  imps_fly: Attention !
+  imps_hit: Touché !
+  imps_sent: Vous en avez renvoyé un !
+  imps_left: Il vous reste {n} boules de neige
+  imps_need: "{colour} : coups nécessaires : {n}"
+  imps_gone: "{colour} : renvoyé"
+  imps_all: Tous les diablotins du givre ont été renvoyés ! +{coins} pièces chacun pour {names}.
+  imps_some: 'Diablotins du givre renvoyés : {sent} sur {all}. +{coins} pièces chacun pour {names}.'
+  imps_none: Personne n'a renvoyé les diablotins du givre.
+  imps_oil: 'Ceux qui restent frappent le feu : -{oil}% d''huile.'
+  feed_snowball: "{name} a lancé une boule de neige"
   event_gift: "🎁 {name} a trouvé un autocollant : {sticker} ({rarity})."
   event_gift_mine: "🎁 Vous avez trouvé un autocollant : {sticker} ({rarity})."
   test_caravan: Une caravane maintenant
@@ -2747,6 +2764,7 @@ lantern:
   test_star: Étoile filante maintenant
   test_mallow: Guimauve maintenant
   test_works: Feux d'artifice maintenant
+  test_imps: Bataille de boules de neige maintenant
   test_torches: Lanternes de signalisation maintenant
   test_chest: Coffre scellé maintenant
   test_wipe: Effacer le jeu de test

@@ -139,6 +139,8 @@ api_lantern:
   push_chest: Mühürlü bir sandık! Kilidini açmaya yardım edin.
   push_star: Kayan bir yıldız! Sönmeden önce dileğinizi tutun.
   push_mallow: Bir marşmelov kızarıyor! Yanmadan önce kapın.
+  push_works: Havai fişekler! Göğe yükselmeden önce bir renk seçin.
+  push_imps: Don cini! Ateşi kar topuna tutmadan önce onlara vurun.
   push_low: "🔥 Ateş neredeyse söndü: yaklaşık {n} dakikalık yağ kaldı. Körükleyin!"
   push_drop: Bir çıkartma düştü! Başkası almadan önce siz alın.
   push_bad: Bu cihaz uyarılar için ayarlanamadı.
@@ -490,6 +492,14 @@ bot_lantern:
   mallow_none: "🔥 Marşmelov, kimse kapamadan alev aldı."
   mallow_burnt: "🔥 Çok geç: yandı!"
   mallow_already: "🍡 Seninkini zaten kaptın."
+  works_on: "🎆 **Gökyüzü için bir renk seç!** Tüm roketler {when} havalanacak ve favori renk fazladan ödeme yapacak."
+  works_gold: Altın
+  works_red: Kırmızı
+  works_blue: Mavi
+  works_green: Yeşil
+  works_purple: Mor
+  works_over: "🎆 Gökyüzünün favorisi: {colours}! {names} için kişi başı 🪙 +{coins}."
+  works_none: "🎆 Hiçbir roket havalanmadı: kimse renk seçmedi."
   event_poor: "🪙 Bu {cost} jeton tutar, sende ise {coins} var."
   shiny_word: ", Parlak"
   too_late: 'Çok geç: **{name}** {when} aldı.'

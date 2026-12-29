@@ -164,6 +164,7 @@
       "push_star": "774ff195",
       "push_mallow": "e1f01cd9",
       "push_works": "f6a4c33c",
+      "push_imps": "45fb5cd1",
       "push_low": "63a281e5",
       "push_drop": "ca4a3860",
       "push_bad": "19f8d9ce"
@@ -423,6 +424,7 @@
       "lantern_event_damp": "8e037a82",
       "lantern_event_star": "1a7387c1",
       "lantern_event_mallow": "52b3b08a",
+      "lantern_event_imps": "935fa624",
       "lantern_event_works": "214a5abb",
       "lantern_event_torches": "8d34162f",
       "lantern_event_chest": "27046c85",
@@ -578,6 +580,13 @@
       "works_purple": "00b8b82a",
       "works_over": "724eb1f4",
       "works_none": "0a207c9a",
+      "imps_on": "cf8bfec3",
+      "imps_all": "903fb976",
+      "imps_some": "08ec17e7",
+      "imps_none": "2debfd04",
+      "imps_oil": "ded416b3",
+      "imps_spent": "55f33689",
+      "imps_away": "a9141086",
       "works_already": "aed4e824",
       "event_poor": "03f06c8c",
       "shiny_word": "2a5e0181",
@@ -971,6 +980,10 @@
       "n_wish_coins": "817d3d58",
       "n_wish_xp": "7e8d3a52",
       "n_wish_sticker": "6ca70413",
+      "n_snow_hit": "738854f3",
+      "n_snow_sent": "3148ef33",
+      "n_snow_cleared": "1199d75f",
+      "n_snow_xp": "3b934254",
       "n_rocket_gold": "3a07067a",
       "n_rocket_red": "1fd6a442",
       "n_rocket_blue": "9170bbf1",
@@ -2328,6 +2341,9 @@
       "pool_damp": "7a96cd69",
       "pool_star": "fefed73c",
       "pool_mallow": "9402e6d3",
+      "pool_winter": "9da21b50",
+      "pool_winter_note": "77471bb4",
+      "pool_imps": "97e62447",
       "pool_newyear": "0d8aee3f",
       "pool_newyear_note": "57ba68a9",
       "pool_works": "d46b3de5",
@@ -2505,6 +2521,20 @@
       "works_over": "d4a291e9",
       "works_none": "6131f8e1",
       "feed_rocket": "fdc75f86",
+      "imps_title": "52ce4b56",
+      "imps_text": "54680f0b",
+      "imps_mine": "db70a6cb",
+      "imps_fly": "0fe6a3b2",
+      "imps_hit": "3a582307",
+      "imps_sent": "c5b1fb37",
+      "imps_left": "798315e7",
+      "imps_need": "1365b92e",
+      "imps_gone": "3c29856c",
+      "imps_all": "8d5b9367",
+      "imps_some": "cdd6045c",
+      "imps_none": "ca09eab4",
+      "imps_oil": "82225c87",
+      "feed_snowball": "5daf0ccc",
       "event_gift": "16bb7761",
       "event_gift_mine": "2572ad89",
       "test_caravan": "a04fa10f",
@@ -2512,6 +2542,7 @@
       "test_star": "d5e62b80",
       "test_mallow": "1430d5ea",
       "test_works": "29d2c836",
+      "test_imps": "a9018e80",
       "test_torches": "9ca73a93",
       "test_chest": "9b68773b",
       "test_wipe": "318fbda0",
@@ -4442,16 +4473,21 @@
     }
   },
   "pending": {
-    "fr/bot_commands": [
-      "lantern_event_works"
+    "de/bot_commands": [
+      "lantern_event_imps"
     ],
-    "fr/bot_lantern": [
-      "n_rocket_purple"
+    "de/bot_lantern": [
+      "n_snow_hit",
+      "n_snow_sent",
+      "n_snow_cleared",
+      "n_snow_xp"
     ],
     "it/api_lantern": [
-      "push_works"
+      "push_works",
+      "push_imps"
     ],
     "it/bot_commands": [
+      "lantern_event_imps",
       "lantern_event_works"
     ],
     "it/bot_lantern": [
@@ -4463,7 +4499,18 @@
       "works_purple",
       "works_over",
       "works_none",
+      "imps_on",
+      "imps_all",
+      "imps_some",
+      "imps_none",
+      "imps_oil",
+      "imps_spent",
+      "imps_away",
       "works_already",
+      "n_snow_hit",
+      "n_snow_sent",
+      "n_snow_cleared",
+      "n_snow_xp",
       "n_rocket_gold",
       "n_rocket_red",
       "n_rocket_blue",
@@ -4474,6 +4521,9 @@
       "pool_split",
       "pool_split_on",
       "pool_split_off",
+      "pool_winter",
+      "pool_winter_note",
+      "pool_imps",
       "pool_newyear",
       "pool_newyear_note",
       "pool_works",
@@ -4490,62 +4540,73 @@
       "works_over",
       "works_none",
       "feed_rocket",
-      "test_works"
-    ],
-    "ru/api_lantern": [
-      "push_works"
+      "imps_title",
+      "imps_text",
+      "imps_mine",
+      "imps_fly",
+      "imps_hit",
+      "imps_sent",
+      "imps_left",
+      "imps_need",
+      "imps_gone",
+      "imps_all",
+      "imps_some",
+      "imps_none",
+      "imps_oil",
+      "feed_snowball",
+      "test_works",
+      "test_imps"
     ],
     "ru/bot_commands": [
+      "lantern_event_imps",
       "lantern_event_works"
     ],
     "ru/bot_lantern": [
-      "works_on",
-      "works_gold",
-      "works_red",
-      "works_blue",
       "works_green",
-      "works_purple",
-      "works_over",
-      "works_none",
+      "imps_none",
+      "imps_oil",
+      "imps_spent",
+      "imps_away",
       "works_already",
+      "n_snow_hit",
+      "n_snow_sent",
+      "n_snow_cleared",
+      "n_snow_xp",
       "n_rocket_gold",
       "n_rocket_red",
       "n_rocket_blue",
       "n_rocket_green",
       "n_rocket_purple"
     ],
-    "ru/lantern": [
-      "test_works"
-    ],
-    "tr/api_lantern": [
-      "push_works"
-    ],
     "tr/bot_commands": [
+      "lantern_event_imps",
       "lantern_event_works"
     ],
     "tr/bot_lantern": [
-      "works_on",
-      "works_gold",
-      "works_red",
-      "works_blue",
-      "works_green",
-      "works_purple",
-      "works_over",
-      "works_none",
+      "imps_on",
+      "imps_all",
+      "imps_some",
+      "imps_none",
+      "imps_oil",
+      "imps_spent",
+      "imps_away",
       "works_already",
+      "n_snow_hit",
+      "n_snow_sent",
+      "n_snow_cleared",
+      "n_snow_xp",
       "n_rocket_gold",
       "n_rocket_red",
       "n_rocket_blue",
       "n_rocket_green",
       "n_rocket_purple"
     ],
-    "tr/lantern": [
-      "test_works"
-    ],
     "uk/api_lantern": [
-      "push_works"
+      "push_works",
+      "push_imps"
     ],
     "uk/bot_commands": [
+      "lantern_event_imps",
       "lantern_event_works"
     ],
     "uk/bot_lantern": [
@@ -4557,7 +4618,18 @@
       "works_purple",
       "works_over",
       "works_none",
+      "imps_on",
+      "imps_all",
+      "imps_some",
+      "imps_none",
+      "imps_oil",
+      "imps_spent",
+      "imps_away",
       "works_already",
+      "n_snow_hit",
+      "n_snow_sent",
+      "n_snow_cleared",
+      "n_snow_xp",
       "n_rocket_gold",
       "n_rocket_red",
       "n_rocket_blue",
@@ -4568,6 +4640,9 @@
       "pool_split",
       "pool_split_on",
       "pool_split_off",
+      "pool_winter",
+      "pool_winter_note",
+      "pool_imps",
       "pool_newyear",
       "pool_newyear_note",
       "pool_works",
@@ -4584,7 +4659,22 @@
       "works_over",
       "works_none",
       "feed_rocket",
-      "test_works"
+      "imps_title",
+      "imps_text",
+      "imps_mine",
+      "imps_fly",
+      "imps_hit",
+      "imps_sent",
+      "imps_left",
+      "imps_need",
+      "imps_gone",
+      "imps_all",
+      "imps_some",
+      "imps_none",
+      "imps_oil",
+      "feed_snowball",
+      "test_works",
+      "test_imps"
     ]
   }
 }

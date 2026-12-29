@@ -140,6 +140,7 @@ api_lantern:
   push_star: Eine Sternschnuppe! Wünsch dir etwas, bevor sie verblasst.
   push_mallow: Ein Marshmallow wird geröstet! Schnapp es dir, bevor es verbrennt.
   push_works: Feuerwerk! Wähle eine Farbe aus, bevor sie in die Luft gehen.
+  push_imps: Frost-Wichtel! Schlag sie, bevor sie die Flamme mit Schneebällen bewerfen.
   push_low: "🔥 Das Feuer ist fast aus: noch etwa {n} Min. Öl übrig. Schüre es!"
   push_drop: Ein Sticker ist gefallen! Hol ihn dir, bevor es jemand anderes tut.
   push_bad: Dieses Gerät konnte nicht für Benachrichtigungen eingerichtet werden.
@@ -499,6 +500,13 @@ bot_lantern:
   works_purple: Lila
   works_over: "🎆 Der Favorit des Himmels: {colours}! 🪙 +{coins} für jeden für {names}."
   works_none: "🎆 Keine Raketen sind aufgestiegen: Niemand hat eine Farbe gewählt."
+  imps_on: "❄️ **Schneeballschlacht!** Triff die Frostkobolde, bevor sie die Flamme {when} mit Schnee bewerfen. Du hast {balls} Schneebälle."
+  imps_all: "❄️ Alle Frostkobolde wurden verjagt! 🪙 +{coins} für jeden für {names}."
+  imps_some: "❄️ Frostkobolde verjagt: {sent} von {all}. 🪙 +{coins} für jeden für {names}."
+  imps_none: "❄️ Niemand hat die Frostkobolde verjagt."
+  imps_oil: "Die Übriggebliebenen treffen die Flamme: 🛢️ -{oil}%."
+  imps_spent: "❄️ Du hast alle deine Schneebälle geworfen."
+  imps_away: "❄️ Dieser ist bereits weggelaufen. Wähle einen anderen!"
   works_already: "🎆 Du hast deine Farbe gewählt. Schau jetzt in den Himmel!"
   event_poor: "🪙 Das kostet {cost} Münzen, und du hast {coins}."
   shiny_word: ", glänzend"
