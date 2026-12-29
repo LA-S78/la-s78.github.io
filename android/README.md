@@ -37,6 +37,8 @@ with a line from each. It is not part of the website's build.
 - Each picks its layout by its size (`Widgets.java`); larger text on the phone counts as a smaller
   widget. The overview needs three rows for its tabs. Tabs are taps, as sideways swipes belong to the
   Home screen, and each widget remembers its own.
+- The phone's own list of widgets shows `res/drawable-nodpi/preview_*.webp`: pictures of the real
+  widgets with example names. Make them again when a widget's look changes.
 - Android redraws widgets about twice an hour and may be some minutes late, so times are clock times. The
   last day before a battle uses Android's own ticking counter.
 
