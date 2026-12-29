@@ -70,6 +70,7 @@ import {
   dry,
   eventView,
   kindling,
+  mallowChanges,
   rollEvent,
   stewardEvent,
   search,
@@ -1179,9 +1180,35 @@ export async function checkLanternShown({ site, env = process.env, now = Date.no
   if (!post?.channel || !post?.message) return { skipped: 'no message' };
   if (round) return { skipped: 'spark round' }; // the round has the message; it restores it
   const nowShown = shownAs(beacon, now, theme.id);
-  if (nowShown === shown) return { shown };
-  await refreshPost(site, env, now);
-  return { shown: nowShown, was: shown, edited: true };
+  if (nowShown !== shown) await refreshPost(site, env, now);
+  followMallow({ beacon, site, theme: theme.id, env, now });
+  return nowShown === shown ? { shown } : { shown: nowShown, was: shown, edited: true };
+}
+
+/**
+ * The marshmallow changes at moments of its own, not on the minute, so the message and the pages
+ * ran up to a minute late (owner, 2026-12-29: "Yes, add all of the proposed changes"). So the
+ * check waits, behind its answer, for each change due before the next check, and redraws the
+ * message as it comes: that tells the pages too when it burns (`postRecaps`). The picture it
+ * will need is made meanwhile. Nothing says beforehand when that is: not the answer, not the log.
+ * Where a function can't go on after its answer, the next check redraws it, as before.
+ */
+const CHECK_EVERY_MS = 60 * 1000;
+const AFTER_MS = 150; // (just past the moment, so every clock agrees it has come)
+function followMallow({ beacon, site, theme, env, now }) {
+  const waitUntil = getWaitUntil();
+  if (!waitUntil) return;
+  const due = mallowChanges(beacon, now).filter((at) => at - now <= CHECK_EVERY_MS);
+  if (!due.length) return;
+  waitUntil(
+    (async () => {
+      for (const at of due) await artReady(beacon, at + AFTER_MS, site, theme, env);
+      for (const at of due) {
+        await new Promise((done) => setTimeout(done, Math.max(0, at + AFTER_MS - Date.now())));
+        await refreshPost(site, env);
+      }
+    })().catch((err) => console.error('Lantern: the marshmallow was not redrawn:', err.message)),
+  );
 }
 
 /** Runs the message's update after the answer where Vercel allows it, else before. */

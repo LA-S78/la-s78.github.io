@@ -149,6 +149,13 @@ const BURNING_MS = 2 * MIN;
 /** The stage it's at (0 pale, 1 golden, 2 brown), burnt or not. */
 export const mallowStage = (ev, now) =>
   Math.max(0, ev.turns.filter((ms) => now >= ev.at + ms).length - 1);
+/** When a marshmallow over the fire next changes, soonest first: golden, brown, burning. */
+export const mallowChanges = (b, now) =>
+  b?.event?.kind === 'mallow' && eventOn(b, now)
+    ? [...b.event.turns.map((ms) => b.event.at + ms), b.event.until].filter(
+        (at) => at > now && at <= b.event.until,
+      )
+    : [];
 export const DAMP_MS = 20 * MIN;
 export const DAMP_NEED = 3;
 export const KINDLING_COST = 20;
