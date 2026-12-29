@@ -3847,9 +3847,52 @@ async function postAnewNow(channel, site, env) {
       signal: AbortSignal.timeout(3000),
     }).catch(() => null);
   }
+  getWaitUntil()?.(pictureShown({ channel, message, site, env }));
   // Not pinned (owner, 2026-12-21): it comes back down with events and spark rounds, and each
   // pin left a "pinned a message" notice in the channel
   return { ok: true, message };
+}
+
+/**
+ * A message just posted has its picture (owner, 2026-12-29: "Sometimes when reposted in Discord
+ * using /fire, the gif doesn't appear until refreshed"). Discord fetches it after the message is
+ * up, and at times gives up and keeps it with no size (discord-api-docs issue 6694), which shows
+ * nothing until the message is edited. So it is looked at behind the answer, and redrawn while
+ * the picture is missing: twice at most. Never throws.
+ */
+const LOOK_AFTER_MS = [2500, 4000, 5000];
+async function pictureShown({ channel, message, site, env }) {
+  let missing = false;
+  let seen = 0;
+  try {
+    for (const [i, wait] of LOOK_AFTER_MS.entries()) {
+      await new Promise((done) => setTimeout(done, wait));
+      const res = await fetch(`${API}/channels/${channel}/messages/${message}`, {
+        headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}` },
+        signal: AbortSignal.timeout(3000),
+      });
+      // (404: posted anew since, and looked at there)
+      if (!res.ok) {
+        if (res.status !== 404) console.warn('Lantern: new message not looked at:', res.status);
+        return;
+      }
+      const image = (await res.json()).embeds?.find((e) => e.image)?.image;
+      // (none: a spark round has the message, with a picture of its own)
+      if (!image) return;
+      if (image.width && image.height) {
+        // (looked at twice: Discord may take the size away again a moment later)
+        if (missing) console.warn('Lantern: the picture shows after a redraw');
+        if (missing || ++seen === 2) return;
+        continue;
+      }
+      missing = true;
+      const last = i === LOOK_AFTER_MS.length - 1;
+      console.warn(`Lantern: new message without its picture${last ? ', given up' : ', redrawn'}`);
+      if (!last) await refreshPost(site, env);
+    }
+  } catch (err) {
+    console.warn('Lantern: new message not looked at:', err.message);
+  }
 }
 
 /**
