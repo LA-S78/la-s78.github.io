@@ -13,7 +13,7 @@
 // (posted: when the results reached Discord; posting: a check's claim on sending them, so two
 // checks never both post. A failed send drops the claim and the next check tries again.)
 
-import { sendMessage } from './_discord_send.js';
+import { leadershipChannel, sendMessage } from './_discord_send.js';
 import { gistJson, updateGist, isTestDeployment } from './_gist.js';
 import { getCycleState, DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { trackerConfigured } from './_tracker.js';
@@ -170,9 +170,7 @@ const RETRY_MS = 6 * 3600000;
 async function sendResults(runId, post, now) {
   const test = isTestDeployment();
   const live = !test && process.env.REMINDERS_LIVE === 'true';
-  const channelId = test
-    ? process.env.TEST_CHANNEL_ID
-    : process.env.DISCORD_CHANNEL_ID_NAP_LEADERSHIP || process.env.DISCORD_WEBHOOK_CHANNEL_ID;
+  const channelId = test ? process.env.TEST_CHANNEL_ID : leadershipChannel();
   const token = process.env.DISCORD_BOT_TOKEN;
   let outcome = 'not posted (reminders not live, or no channel)';
   let failed = false;

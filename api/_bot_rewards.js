@@ -2,7 +2,7 @@
 // Rewards: /nominate, /rewards and the Kingdom War Won/Lost buttons (see api/_reward_period.js).
 // Split out of api/interactions.js unchanged.
 
-import { sendMessage } from './_discord_send.js';
+import { leadershipChannel, sendMessage } from './_discord_send.js';
 import { InteractionResponseType } from 'discord-interactions';
 import {
   NOT_HANDLED,
@@ -682,12 +682,11 @@ export function kingdomWarResultButtons(periodId) {
  * failure is only logged: a Steward can always record it with /rewards.
  */
 export async function postKingdomWarResultPrompt(stored, botToken) {
-  const channelId =
-    process.env.DISCORD_CHANNEL_ID_NAP_LEADERSHIP || process.env.DISCORD_WEBHOOK_CHANNEL_ID;
+  const channelId = leadershipChannel();
   if (!channelId || !botToken) return;
   try {
     // (Through the shared sender: on the test site, the test channel and no pings)
-    await sendMessage(
+    const res = await sendMessage(
       channelId,
       {
         embeds: [
@@ -702,6 +701,7 @@ export async function postKingdomWarResultPrompt(stored, botToken) {
       },
       { token: botToken },
     );
+    if (!res.ok) throw new Error(`Discord error ${res.status}`);
   } catch (err) {
     console.warn('Kingdom War result prompt not sent:', err.message);
   }

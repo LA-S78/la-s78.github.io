@@ -21,6 +21,16 @@ export function outgoingChannel(channelId) {
   return test;
 }
 
+/**
+ * NAP Leadership's channel (the Top 4 race's results, the Kingdom War question): its own
+ * setting if there is one, else the channel proposals go to (owner, 2026-12-29: live had no
+ * setting of its own, so neither message was ever posted).
+ */
+export const leadershipChannel = (env = process.env) =>
+  env.DISCORD_CHANNEL_ID_NAP_LEADERSHIP ||
+  env.DISCORD_WEBHOOK_CHANNEL_ID ||
+  env.WAR_ROOM_CHANNEL_ID;
+
 /** A message body as it may be sent: pinging nobody on the test site. */
 export function outgoingBody(body = {}) {
   if (!isTestDeployment()) return body;
