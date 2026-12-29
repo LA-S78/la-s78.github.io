@@ -1,9 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shown when the app's icon is held -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- las78page: a page in the phone's language (SiteActivity) -->
+  <shortcut
+      android:shortcutId="map"
+      android:icon="@drawable/shortcut_map"
+      android:shortcutShortLabel="@string/map">
+    <intent
+        android:action="android.intent.action.VIEW"
+        android:data="las78page:alliance.html#nap-territory"
+        android:targetClass="app.las78.widgets.SiteActivity"
+        android:targetPackage="app.las78.widgets" />
+  </shortcut>
+  <shortcut
+      android:shortcutId="calendar"
+      android:icon="@drawable/shortcut_calendar"
+      android:shortcutShortLabel="@string/calendar">
+    <intent
+        android:action="android.intent.action.VIEW"
+        android:data="las78page:calendar.html"
+        android:targetClass="app.las78.widgets.SiteActivity"
+        android:targetPackage="app.las78.widgets" />
+  </shortcut>
+  <shortcut
+      android:shortcutId="lantern"
+      android:icon="@drawable/shortcut_lantern"
+      android:shortcutShortLabel="@string/lantern">
+    <intent
+        android:action="android.intent.action.VIEW"
+        android:data="las78page:lantern.html"
+        android:targetClass="app.las78.widgets.SiteActivity"
+        android:targetPackage="app.las78.widgets" />
+  </shortcut>
   <shortcut
       android:shortcutId="widgets"
-      android:icon="@drawable/app_icon"
+      android:icon="@drawable/shortcut_widgets"
       android:shortcutShortLabel="@string/widgets">
     <intent
         android:action="android.intent.action.VIEW"

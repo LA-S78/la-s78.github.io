@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToOutline="true">
+  <ImageView android:id="@+id/backdrop" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="12dp" android:paddingTop="13dp" android:paddingBottom="12dp">
+    <TextView android:id="@+id/label" style="@style/Label" />
+    <TextView android:id="@+id/title" style="@style/Heading" android:textSize="17sp" android:maxLines="2" />
+    <TextView android:id="@+id/when" style="@style/Line" android:textStyle="bold" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <LinearLayout android:id="@+id/duel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="7dp" android:orientation="vertical">
+      <ImageView android:id="@+id/duel_line" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginBottom="6dp" android:importantForAccessibility="no" />
+      <TextView android:id="@+id/duel_label" style="@style/Label" />
+      <TextView android:id="@+id/duel_name" style="@style/Line" android:textStyle="bold" />
+      <TextView android:id="@+id/duel_main" style="@style/Line" android:textSize="12sp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/after" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+      <ImageView android:id="@+id/line" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginBottom="6dp" android:importantForAccessibility="no" />
+      <TextView android:id="@+id/after_name" style="@style/Line" android:textSize="12sp" />
+      <TextView android:id="@+id/after_when" style="@style/Line" android:textSize="12sp" />
+    </LinearLayout>
+  </LinearLayout>
+</FrameLayout>

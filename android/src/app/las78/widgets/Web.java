@@ -28,6 +28,11 @@ final class Web {
     return answer(c);
   }
 
+  /** The app's newest version (the site's _deploy/android-app.json). */
+  static Answer newest() throws IOException {
+    return answer(open("/android-app.json"));
+  }
+
   static Answer post(JSONObject body) throws IOException {
     HttpURLConnection c = open("/api/verify");
     c.setDoOutput(true);

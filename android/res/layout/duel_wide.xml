@@ -15,5 +15,11 @@
       <LinearLayout android:id="@+id/tasks1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="8dp" android:orientation="vertical" />
       <LinearLayout android:id="@+id/tasks2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" />
     </LinearLayout>
+    <LinearLayout android:id="@+id/tomorrow" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" android:visibility="gone">
+      <ImageView android:id="@+id/line" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginBottom="7dp" android:importantForAccessibility="no" />
+      <TextView android:id="@+id/tomorrow_label" style="@style/Label" />
+      <TextView android:id="@+id/tomorrow_name" style="@style/Line" android:textStyle="bold" />
+      <TextView android:id="@+id/tomorrow_save" style="@style/Line"  />
+    </LinearLayout>
   </LinearLayout>
 </FrameLayout>
