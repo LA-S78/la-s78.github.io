@@ -2184,6 +2184,25 @@ lantern_engage:
   busiest: 'Horas con más actividad (UTC): {hours}'
   busiest_none: Aún no se ha contado nada.
   days_title: Jugadores cada día
+  races_title: Carreras ajustadas
+  races_help: Pegatinas, chispas y avivados caídos que dos o más jugadores presionaron casi al mismo tiempo, durante el mismo periodo, según donde estaban. Si la sincronización es justa, las carreras ganadas se mantienen cerca de la cuota justa. Los números pequeños fluctúan mucho. Se cuenta todo el tiempo, incluso mientras este registro está pausado.
+  races_none: Aún no se han contado carreras.
+  races_sum: "{kind}: {all} en total, {close} de ellas ajustadas. {turned} fueron para una pulsación que llegó más tarde pero se realizó antes."
+  race_sticker: Pegatinas
+  race_spark: Chispas
+  race_stoke: Avivados
+  where_eu: Europa
+  where_na: Norteamérica
+  where_as: Asia
+  where_sa: Sudamérica
+  where_oc: Oceanía
+  where_af: África
+  where_unknown: Desconocido
+  where_discord: Discord (lugar desconocido)
+  col_race: Carrera
+  col_pressed: Jugadores en
+  col_races_won: Ganadas
+  col_fair: Cuota justa
   drops_title: Registro de sincronización de pegatinas
   drops_help: 'Las últimas 50 pegatinas que cayeron con el conteo activo (conservadas 7 días), para ajustar la sincronización: cuánto tardó Discord en mostrar cada una, cuándo se enteró el sitio web y dónde se reclamó. Los tiempos se cuentan desde que cayó la pegatina.'
   drops_none: Aún no hay pegatinas registradas. Solo se registran mientras el conteo está activo.
