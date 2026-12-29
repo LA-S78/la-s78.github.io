@@ -49,11 +49,13 @@ import {
   AWAKE,
   DRAGON,
   DRAGON_NEAR,
+  DROPS,
   POCKET,
   RIDE,
-  RIDER,
+  RIDE_AFTER,
   breathAt,
-  flightAt,
+  dropAt,
+  paintRider,
   rideAt,
   smooth,
   startleAt,
@@ -2520,7 +2522,8 @@ function dragonFrame(time) {
   if (box.hidden || ev?.kind !== 'dragon') return;
   if (!ev.on && !(den.woke && since(den.woke) < AWAKE)) return drawDragon();
   den.fx = den.fx.filter((f) => Date.now() - f.from < POCKET_MS);
-  const busy = den.fx.length || since(den.since) < 2.5 || (den.rode && since(den.rode) < RIDE);
+  const busy =
+    den.fx.length || since(den.since) < 2.5 || (den.rode && since(den.rode) < RIDE + RIDE_AFTER);
   // (only breathing: half the frames will do)
   if (busy || time - den.drew > 30) {
     den.drew = time;
@@ -2536,7 +2539,7 @@ function paintDragon(box, ev) {
   // (every picture is fetched from the start, so no moment waits for its own)
   const pics = [0, 1, 2, 3].map((i) => snowPic(`${EVENT_ART}dragon-${i}.webp`, drawDragon));
   const gold = snowPic(`${EVENT_ART}hoard.webp`, drawDragon);
-  const kek = snowPic(`${EVENT_ART}dragon-kek.webp`, drawDragon);
+  const kek = snowPic(`${EVENT_ART}dragon-ride.webp`, drawDragon);
   if (!w || !pics[den.stage]) return;
   if (box.width !== w || box.height !== h) Object.assign(box, { width: w, height: h });
   const g = box.getContext('2d');
@@ -2552,23 +2555,13 @@ function paintDragon(box, ev) {
   if (ev.rode) {
     // Ridden off: it takes flight from its gold, and what's left shines
     if (gold) g.drawImage(gold, x, y, DRAGON.w, DRAGON.h);
-    if (ride < 0.25 && pics[3]) {
-      g.globalAlpha = 1 - ride / 0.25;
+    if (ride < 0.18 && pics[3]) {
+      g.globalAlpha = 1 - ride / 0.18;
       g.drawImage(pics[3], x, y, DRAGON.w, DRAGON.h);
       g.globalAlpha = 1;
     }
     if (!calm()) paintShine(g, x, y, t);
-    const r = kek && rideAt(ride);
-    if (r) {
-      paintDropped(g, r.u);
-      g.save();
-      g.globalAlpha = r.show;
-      g.translate(r.x, r.y);
-      g.rotate((r.turn * Math.PI) / 180);
-      const [kw, kh] = [RIDER.w * r.size, RIDER.h * r.size * r.flap];
-      g.drawImage(kek, -kw / 2, -kh / 2, kw, kh);
-      g.restore();
-    }
+    if (kek && ride < RIDE + RIDE_AFTER) paintRide(g, kek, ride, x - DRAGON.x);
   } else {
     const at = den.since ? since(den.since) : 9;
     const dx = calm() ? 0 : startleAt(den.stage === 3, at);
@@ -2639,16 +2632,42 @@ function paintHandful(g, x, y, f) {
     paintCoin(g, p.x, p.y, 12, u * 7 + j);
   }
 }
-/** Gold falling from its claws along the way it has flown (`u` 0–1). */
-function paintDropped(g, u) {
-  for (let j = 0; j < 26; j++) {
-    const a = (j / 26) * 0.8;
-    if (u <= a) continue;
-    const p = flightAt(a);
-    const t = (u - a) * RIDE;
-    const y = p.y + 90 + 650 * t * t;
-    if (y < 1000 + 40 * Math.sin(j * 3))
-      paintCoin(g, p.x - 30 + 45 * Math.sin(j * 5), y, 11, t * 10 + j);
+/** Kek riding it away, `t` seconds in; it starts `aside` further right where the dragon lay so. */
+function paintRide(g, sheet, t, aside) {
+  const shift = (at) => aside * (1 - smooth(0.4, 2.2, at));
+  const r = rideAt(t);
+  if (r) {
+    r.x += shift(t);
+    // Its shadow on the ground, fainter the higher it is
+    const high = Math.min(1, Math.max(0, (900 - r.y) / 650));
+    g.fillStyle = `rgba(8, 6, 10, ${(r.show * (0.38 - 0.24 * high)).toFixed(3)})`;
+    oval(g, r.x, 1000, 165 * r.size * (1 + 0.25 * high), 20 * r.size);
+  }
+  if (t < 0.9) paintDust(g, 350 + aside, t);
+  for (let j = 0; j < DROPS; j++) {
+    const c = dropAt(j, t);
+    if (!c) continue;
+    g.globalAlpha = c.show;
+    paintCoin(g, c.x + shift(t), c.y, 11, c.turn);
+  }
+  g.globalAlpha = 1;
+  if (r) paintRider(g, sheet, r);
+}
+/** Dust its first beats blow off the ground. */
+function paintDust(g, x, t) {
+  for (let j = 0; j < 12; j++) {
+    const u = Math.min(1, Math.max(0, (t - 0.12 - (j % 3) * 0.08) / 0.6));
+    if (!u || u === 1) continue;
+    const side = j % 2 ? 1 : -1;
+    g.fillStyle = `rgba(190, 172, 150, ${(0.22 * (1 - u)).toFixed(3)})`;
+    const r = 16 + 34 * u + (j % 4) * 5;
+    oval(
+      g,
+      x + side * (90 + (j % 5) * 22 + 170 * u),
+      1010 - (j % 4) * 9 - 30 * u,
+      r * 1.3,
+      r * 0.7,
+    );
   }
 }
 /** The gold with nobody watching it: glints here and there. */
