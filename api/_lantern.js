@@ -76,6 +76,7 @@ import { forgetMemo, memoOn, store } from './_map_session.js';
 import { countCmds, countSnatch, statOfKey } from './_lantern_stats.js';
 import { getWaitUntil } from './_after_response.js';
 import { logDrop } from './_lantern_engage.js';
+import { raceCmds } from './_lantern_races.js';
 import { alertEvent, alertLater } from './_lantern_alerts.js';
 import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
 import {
@@ -93,7 +94,7 @@ import { dampOn, eventView, relitEvent } from './_lantern_events.js';
 
 const MIN = 60 * 1000;
 const HOUR = 60 * MIN;
-/** The shared wait between stokes (anyone's): a minute, whatever the level. */
+/** The shared wait between stokes (anyone's): a minute (to the next whole second), whatever the level. */
 export const COOLDOWN = MIN;
 /** How often a player's stoke earns rewards (XP, coins, a drop's chance). */
 export const REWARD_EVERY = 10 * MIN;
@@ -363,7 +364,9 @@ export function applyStoke(
       // The level the burn follows until the next stoke
       level,
       stokes: (Number(b.stokes) || 0) + 1,
-      next: now + COOLDOWN,
+      // (on a whole second, which is all Discord's countdown knows: it ended up to a second
+      // before the stoke really opened; owner, 2026-12-29)
+      next: Math.ceil((now + COOLDOWN) / 1000) * 1000,
       litSince,
       // The best streak: a relight closes the last one
       best: bestLevel(b, now),
@@ -546,8 +549,9 @@ return { 1, count, before }`;
  * wins (each by its stamp, api/_press_stamp.js), so a press that had further to travel isn't
  * beaten by a later one from nearby. Long enough for a press from the other side of the world.
  * KEYS[1] the race (`race:<when the sticker fell>`), ARGV: the player, when they pressed, their
- * name, RACE_MS, how long it's kept after. A draw goes to either. { ms until it's decided } or
- * { -1 } when it already has been. By the store's own clock, so every server agrees.
+ * name, RACE_MS, how long it's kept after, where they are (api/_lantern_races.js), and '1' to
+ * join a race but not open one. A draw goes to either. { ms until it's decided }, { -1 } when it
+ * already has been, or { -2 } when there was none to join. By the store's own clock, so every server agrees.
  */
 export const RACE_MS = 300;
 // (if the winner's own request fails, the sticker is free again after this)
@@ -557,11 +561,14 @@ local t = redis.call('TIME')
 local now = t[1] * 1000 + math.floor(t[2] / 1000)
 local r = redis.call('HMGET', KEYS[1], 'until', 'at')
 if not r[1] then
-  redis.call('HSET', KEYS[1], 'until', now + ARGV[4], 'at', ARGV[2], 'uid', ARGV[1], 'name', ARGV[3])
+  if ARGV[7] == '1' then return { -2 } end
+  redis.call('HSET', KEYS[1], 'until', now + ARGV[4], 'at', ARGV[2], 'uid', ARGV[1], 'name', ARGV[3],
+    'first', ARGV[1], 'p:' .. ARGV[1], ARGV[6])
   redis.call('PEXPIRE', KEYS[1], ARGV[4] + ARGV[5])
   return { tonumber(ARGV[4]) }
 end
 if now >= tonumber(r[1]) then return { -1 } end
+redis.call('HSETNX', KEYS[1], 'p:' .. ARGV[1], ARGV[6])
 local at, best = tonumber(ARGV[2]), tonumber(r[2])
 if at < best or (at == best and t[2] % 2 == 0) then
   redis.call('HSET', KEYS[1], 'at', ARGV[2], 'uid', ARGV[1], 'name', ARGV[3])
@@ -1769,8 +1776,47 @@ async function dailyBonus({ k, stickers, hearth, level, now, rand, boost, last, 
   return { sticker, rarity: sticker.rarity, shiny, duplicate, xp };
 }
 
+// The race for a stoke (owner, 2026-12-29): one pressed within STOKE_RACE_MS of the button
+// opening waits for the others made then, as a claim does, and the earliest wins. Any later one
+// is the first to arrive, at once, unless such a race is still being decided: then it joins it.
+const STOKE_RACE_MS = 1000;
+// A page opens its button by its own idea of the server's clock, which can be a little out: a
+// press this early counts as made when it opened. Any earlier is refused, however long it took
+// to get here.
+const STOKE_EARLY_MS = 100;
+
 /**
- * A player stokes. Returns { wait: 'cooldown' | 'twice', until } when they can't (the shared
+ * A stoke's turn: whether it was pressed too early ({ early: true }), else, once any race for it
+ * is decided, { }. The loser of a race then finds the fire stoked (or, if the winner's own
+ * request failed, may stoke).
+ */
+async function stokeTurn(beacon, { uid, name, now, at, where, env }) {
+  const opened = beacon?.next || 0;
+  if (!opened || fuelAt(beacon, now) <= 0) return {};
+  if (at < opened - STOKE_EARLY_MS) return { early: true };
+  const since = at - opened;
+  if (since >= 2 * STOKE_RACE_MS + RACE_MS) return {};
+  if (now < opened) await wait(opened - now);
+  const race = await pressRace(`stoke:${opened}`, {
+    uid,
+    name,
+    at: Math.max(at, opened),
+    kind: 'stoke',
+    where,
+    join: since >= STOKE_RACE_MS,
+    env,
+  });
+  if (race.won || race.none) return {};
+  for (const until = Date.now() + BUSY_MS / 2; Date.now() < until; await pause()) {
+    const { beacon: b } = await readBeacon({ env });
+    if (b.next !== opened) break;
+  }
+  return {};
+}
+
+/**
+ * A player stokes (`at`: when it was pressed, api/_press_stamp.js; `where`: from where,
+ * api/_lantern_races.js). Returns { wait: 'cooldown' | 'twice', until } when they can't (the shared
  * cooldown runs, or they stoked last), else the stoke's outcome (applyStoke) with the
  * player's XP after it ({ xpTotal }) and the daily bonus's sticker if it was today's first
  * rewarded stoke ({ daily }). `steward`: they are one now, so a fire shape they are trying
@@ -1783,11 +1829,14 @@ export async function stoke({
   tab = '',
   steward = false,
   now = Date.now(),
+  at = now,
+  where = '??',
   rand = Math.random,
   env = process.env,
 }) {
   const k = keys(env, uid);
-  for (const until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
+  let turn = false; // whether they have had their turn (stokeTurn)
+  for (let until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
     const [raw, rarity, hearth, mine, holdOff] = await store(
       [
         ['GET', k.beacon],
@@ -1820,8 +1869,18 @@ export async function stoke({
       ],
       { env },
     );
-    const blocked = mayStoke(parse(raw), uid, now);
+    // (the wait's last moment is let through: stokeTurn says whether it was pressed too early)
+    const blocked = mayStoke(parse(raw), uid, turn ? now : now + STOKE_EARLY_MS);
     if (blocked) return blocked;
+    if (!turn) {
+      const from = Date.now();
+      const { early } = await stokeTurn(parse(raw), { uid, name, now, at, where, env });
+      if (early) return { wait: 'cooldown', until: parse(raw).next };
+      turn = true;
+      now += Date.now() - from;
+      until += Date.now() - from;
+      if (Date.now() - from > 1) continue; // the fire as it is now
+    }
     const stickers = withRarities(rarity);
     const hearthAt = hearthNow(flatHash(hearth), now);
     const trial = steward ? trialOf(mine?.[15], now) : null;
@@ -1997,19 +2056,33 @@ export const playerKey = (uid, env = process.env) => keys(env, uid).player;
 
 /**
  * A press put in a race (RACE_SCRIPT; `key`: `race:<what it's for>`), and its end waited for:
- * { won, best: the name of whoever is ahead }.
+ * { won, best: the name of whoever is ahead }, or { none: true } when `join` found none to join.
+ * The winner's request counts the race (`kind`, `where`: api/_lantern_races.js).
  */
-export async function pressRace(key, { uid, name, at, env = process.env }) {
+export async function pressRace(
+  key,
+  { uid, name, at, kind = '', where = '??', join = false, env = process.env },
+) {
   const full = `${lanternPrefix(env)}race:${key}`;
   const who = String(name).slice(0, 60);
-  const [entered] = await store(
-    [['EVAL', RACE_SCRIPT, 1, full, String(uid), Math.round(at), who, RACE_MS, RACE_KEEP_MS]],
-    { env },
-  );
+  const args = [String(uid), Math.round(at), who, RACE_MS, RACE_KEEP_MS, where, join ? '1' : '0'];
+  const [entered] = await store([['EVAL', RACE_SCRIPT, 1, full, ...args]], { env });
   const left = Number(entered?.[0]);
+  if (left === -2) return { won: false, none: true };
   if (left >= 0) await wait(left + 5);
-  const [best] = await store([['HMGET', full, 'uid', 'name']], { env });
-  return { won: left >= 0 && best?.[0] === String(uid), best: best?.[1] || '' };
+  const [flat] = await store([['HGETALL', full]], { env });
+  const race = flatHash(flat);
+  const won = left >= 0 && race.uid === String(uid);
+  if (won) {
+    const wheres = Object.keys(race)
+      .filter((f) => f.startsWith('p:'))
+      .map((f) => race[f]);
+    const turned = race.first !== race.uid;
+    await store(raceCmds(lanternPrefix(env), { kind, wheres, won: race[`p:${uid}`], turned }), {
+      env,
+    }).catch((err) => console.warn('Lantern: race not counted:', err.message));
+  }
+  return { won, best: race.name || '' };
 }
 
 /**
@@ -2017,8 +2090,15 @@ export async function pressRace(key, { uid, name, at, env = process.env }) {
  * { won: true }, or { won: false, lastClaim } once the winner's claim is saved (so what the
  * loser is then shown no longer has the sticker).
  */
-async function enterRace(drop, { uid, name, at, env }) {
-  const { won, best } = await pressRace(drop.at || 0, { uid, name, at, env });
+async function enterRace(drop, { uid, name, at, where, env }) {
+  const { won, best } = await pressRace(drop.at || 0, {
+    uid,
+    name,
+    at,
+    kind: 'sticker',
+    where,
+    env,
+  });
   if (won) return { won };
   for (const until = Date.now() + BUSY_MS / 2; Date.now() < until; await pause()) {
     const { beacon } = await readBeacon({ env });
@@ -2047,6 +2127,7 @@ export async function claim({
   page = false,
   now = Date.now(),
   at = now, // when they pressed (api/_press_stamp.js), which the race goes by
+  where = '??', // from where (api/_lantern_races.js)
   env = process.env,
 }) {
   const k = keys(env, uid);
@@ -2080,7 +2161,7 @@ export async function claim({
     let lost = null;
     if (drop && won !== drop.at) {
       const from = Date.now();
-      const race = await enterRace(drop, { uid, name, at, env });
+      const race = await enterRace(drop, { uid, name, at, where, env });
       now += Date.now() - from;
       until += Date.now() - from;
       if (race.won) {

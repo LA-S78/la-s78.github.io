@@ -1441,6 +1441,8 @@ async function doStoke(ctx, { uid, name, site }) {
     name,
     avatar: avatarUrl(ctx.interaction),
     steward: isSteward(uid),
+    at: discordPressAt(ctx.interaction.id),
+    where: 'discord',
   });
   if (out.wait) {
     // The message they pressed still shows the fire ready (its 🔥 blue) though it's been
@@ -1632,7 +1634,7 @@ function noteLateClaim(message, lastClaim) {
 
 async function doClaim(ctx, { uid, name, site }) {
   const at = discordPressAt(ctx.interaction.id);
-  const out = await claim({ uid, name, avatar: avatarUrl(ctx.interaction), at });
+  const out = await claim({ uid, name, avatar: avatarUrl(ctx.interaction), at, where: 'discord' });
   await (out.gone
     ? count(uid, 'late', { dropAt: out.lastClaim?.dropAt })
     : count(uid, 'claim', { ms: out.after, dropAt: out.dropAt }));
@@ -3811,6 +3813,7 @@ async function doCatch(ctx, { uid, name, customId }) {
     uid,
     name,
     at: discordPressAt(ctx.interaction.id),
+    where: 'discord',
     reply: { lang: language(), app, token },
   });
   if (out?.result === 'caught') await count(uid, 'catch');

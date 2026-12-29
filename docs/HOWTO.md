@@ -715,6 +715,11 @@ compare, and the website sees a sticker as soon as it falls, as before. Under th
 the timing on or off, how long Discord took to update the game message, when the website was
 told, where it was claimed and which side pressed too late, with a line per setting adding up
 who won. To compare, leave counting on for a while with the timing on, then a while with it off.
+**Close races** above it adds up the stickers, sparks and stokes that two or more players pressed
+within a moment of each other, by continent (Discord doesn't say where its players are): how many
+were in, how many they won, and the fair share, which is what equal chances would have given. If
+the timing is fair the last two stay close; judge it on dozens of races, not a few. It counts even
+while the tracker is paused.
 **Spark rounds** show on the page and in the Activity too: lanterns appear over the beacon and
 sparks rise to them; tap a lantern (or press 1–5) as a spark reaches it. Stokes from the page
 can start them, as stokes in Discord do. On the test site, the test panel's "Start a spark
