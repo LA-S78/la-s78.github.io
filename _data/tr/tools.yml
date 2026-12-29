@@ -1574,7 +1574,6 @@ phone_widgets:
   sign_in_needed: Widget'larınızda ittifakınızın kendi etkinliklerini göstermek için Discord ile giriş yapın.
   sign_in: Discord ile Giriş Yap
   connect_as: "{name}, [{alliance}] olarak giriş yapıldı."
-  about: Uygulama, ittifakınızın etkinliklerini içeren takvimi okuyabilecektir. Hiçbir şeyi değiştiremez veya sizin adınıza işlem yapamaz.
   connect: Bu Telefonu Bağla
   connected: Tamamlandı. Telefonunuz şimdi uygulamaya geri dönmeli.
   open_app: Uygulamayı Aç

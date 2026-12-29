@@ -1574,7 +1574,6 @@ phone_widgets:
   sign_in_needed: Connectez-vous avec Discord pour afficher les événements de votre alliance dans vos widgets.
   sign_in: Se connecter avec Discord
   connect_as: Connecté en tant que {name}, [{alliance}].
-  about: L'application pourra lire le calendrier des événements de votre alliance. Elle ne peut rien modifier ni agir en votre nom.
   connect: Connecter ce téléphone
   connected: Terminé. Votre téléphone devrait maintenant revenir à l'application.
   open_app: Ouvrir l'application

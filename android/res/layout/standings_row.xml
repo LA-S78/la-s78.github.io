@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
+  <ImageView android:id="@+id/row_line" android:layout_width="match_parent" android:layout_height="1dp" android:importantForAccessibility="no" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+    <TextView android:id="@+id/rank" style="@style/Line" android:layout_width="16dp" android:textStyle="bold" />
+    <TextView android:id="@+id/tag" style="@style/Line" android:minWidth="52sp" android:textStyle="bold" />
+    <ImageView android:id="@+id/bar" android:layout_width="0dp" android:layout_height="6dp" android:layout_weight="1" android:scaleType="fitXY" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/might" style="@style/Line" android:layout_marginStart="4dp" android:minWidth="46dp" android:gravity="end" />
+    <TextView android:id="@+id/change" style="@style/Line" android:layout_marginStart="4dp" android:minWidth="54dp" android:gravity="end" />
+  </LinearLayout>
+</LinearLayout>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="app.las78.widgets"
-    android:versionCode="7"
-    android:versionName="0.6.1">
+    android:versionCode="8"
+    android:versionName="0.7">
 
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
   <!-- The calendar, and starting the half-hourly refresh again after a restart. Nothing else. -->
@@ -92,6 +92,33 @@
         <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
       </intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_kw" />
+    </receiver>
+    <receiver
+        android:name=".OfficersWidget"
+        android:exported="false"
+        android:label="@string/widget_officers">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_officers" />
+    </receiver>
+    <receiver
+        android:name=".TerritoryWidget"
+        android:exported="false"
+        android:label="@string/widget_territory">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_territory" />
+    </receiver>
+    <receiver
+        android:name=".StandingsWidget"
+        android:exported="false"
+        android:label="@string/widget_standings">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_standings" />
     </receiver>
 
     <!-- Draws the widgets again when something they show starts or ends, and when the phone's

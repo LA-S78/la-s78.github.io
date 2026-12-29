@@ -105,13 +105,16 @@ public class SettingsActivity extends Activity {
     widget(Widgets.TODAY, data, now, full, 168);
     widget(Widgets.DUEL, data, now, full, 168);
     widget(Widgets.KW, data, now, 168, 168);
+    widget(Widgets.TERRITORY, data, now, full, 380);
+    widget(Widgets.STANDINGS, data, now, full, 270);
+    widget(Widgets.OFFICERS, data, now, full, 168);
 
     theme(now);
     alliance();
     page.addView(words(status, 13, theme.muted));
     page.addView(
         words(
-            "The widgets only read the site's calendar and collect nothing. Fan-made: not an"
+            "The widgets only read the site and collect nothing. Fan-made: not an"
                 + " official 37Games app. Version "
                 + version() + ".",
             13, theme.muted));
@@ -183,8 +186,9 @@ public class SettingsActivity extends Activity {
       page.addView(
           words(
               me.note().isEmpty()
-                  ? "Sign in with Discord to add your alliance's own events. It opens the site, and"
-                      + " the widgets can only read the calendar."
+                  ? "Sign in with Discord to add your alliance's own events, and for R4s and R5s"
+                      + " the officers' widget. It opens the site, and the widgets can only"
+                      + " read."
                   : me.note(),
               14, theme.muted));
       page.addView(
@@ -325,7 +329,9 @@ public class SettingsActivity extends Activity {
     }
     final AppWidgetManager manager = getSystemService(AppWidgetManager.class);
     if (manager == null || !manager.isRequestPinAppWidgetSupported()) return;
-    String[] names = {"Today", "Duel day", "Kingdom War", "Overview"};
+    String[] names = {
+      "Today", "Duel day", "Kingdom War", "Overview", "Officers", "Territory map", "NAP standings"
+    };
     page.addView(
         button(
             "Add " + names[kind],
@@ -394,11 +400,13 @@ public class SettingsActivity extends Activity {
         String said;
         try {
           boolean ok = finish == null || new SignIn(SettingsActivity.this).finish(finish);
-          Store.fetch(SettingsActivity.this);
+          boolean whole = Store.fetch(SettingsActivity.this, true);
           long now = System.currentTimeMillis();
           said =
               ok
-                  ? "Updated at " + Widgets.clock(SettingsActivity.this, now, now)
+                  ? "Updated at "
+                      + Widgets.clock(SettingsActivity.this, now, now)
+                      + (whole ? "" : ", but not every widget. It tries again by itself.")
                   : "That sign-in ran out. Tap Sign in to try again.";
         } catch (Exception e) {
           said = "The site couldn't be reached (" + e.getMessage() + ").";

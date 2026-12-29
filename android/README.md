@@ -1,8 +1,9 @@
 # LA Hub (Android)
 
-The site and four Home screen widgets in one app: **Today** (who holds the Capitol and today's
-events), **Duel day**, **Kingdom War**, and **Overview**, which has the three as tabs and a page
-with a line from each. It is not part of the website's build.
+The site and seven Home screen widgets in one app: **Today** (who holds the Capitol and today's
+events), **Duel day**, **Kingdom War**, **Overview** (the three as tabs, and a page with a line from
+each), **Territory map**, **NAP standings**, and **Officers** (this week's reward chests, for R4s and
+R5s). It is not part of the website's build.
 
 ## The site in the app
 
@@ -21,10 +22,12 @@ with a line from each. It is not part of the website's build.
 
 ## The widgets
 
-- They read one thing, `/api/calendar`, about every half hour while a widget is on the Home screen.
+- They read `/api/calendar` about every half hour while a widget is on the Home screen, and what the
+  last three show only while those are there: `/api/state?scope=map` hourly, `?scope=stats` every
+  three hours (it changes once a day), and the officers' summary each half hour (`Store.java`).
 - Signing in with Discord adds the person's alliance's own events. They sign in on the site
-  (`/widgets.html`, `portal/widgets.html`), which hands the app a key that can only read the
-  calendar (`SignIn.java`, the site's `api/_phone_widgets.js`). **Never put a website sign-in pass
+  (`/widgets.html`, `portal/widgets.html`), which hands the app a key that can only read
+  (`SignIn.java`, the site's `api/_phone_widgets.js`). **Never put a website sign-in pass
   in the app:** it can act as the person.
 - `/api/calendar` has no shared cache. Add one before giving the app to many people.
 - Colours, icons and pictures come from the site's own files when it is built
@@ -34,6 +37,10 @@ with a line from each. It is not part of the website's build.
 - They take the theme the site last sent, or one chosen on the widgets' screen. A season's theme ends
   with the season even if the site isn't opened. A theme changed in a browser tab reaches them the
   next time the app is opened.
+- The officers' summary is counts only, no names. The site checks the key and looks the person's
+  rank up each time it is asked.
+- The map's outlines come from the site's `_includes/map.svg` and `map-s2.svg` when the app is built;
+  which season's is shown follows the site. A redrawn map needs a new build.
 - Each picks its layout by its size (`Widgets.java`); larger text on the phone counts as a smaller
   widget. The overview needs three rows for its tabs. Tabs are taps, as sideways swipes belong to the
   Home screen, and each widget remembers its own.

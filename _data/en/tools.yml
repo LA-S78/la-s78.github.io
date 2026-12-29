@@ -1650,7 +1650,7 @@ phone_widgets:
   sign_in_needed: "Sign in with Discord to show your alliance's own events in your widgets."
   sign_in: "Sign In With Discord"
   connect_as: "Signed in as {name}, [{alliance}]."
-  about: "The app will be able to read the calendar with your alliance's events. It can't change anything or act as you."
+  about_read: "The app will be able to read your alliance's calendar events and, if you're an R4 or R5, your officers' dashboard. It can't change anything or act as you."
   connect: "Connect This Phone"
   connected: "Done. Your phone should go back to the app now."
   open_app: "Open the App"

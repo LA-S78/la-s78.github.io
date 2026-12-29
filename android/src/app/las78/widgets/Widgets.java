@@ -24,14 +24,16 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Draws the four widgets, each in the layout that fits its size. Times are given as clock times rather than "in 20 minutes": Android
+ * Draws the widgets, each in the layout that fits its size (Officers, Territory and Standings
+ * have files of their own). Times are given as clock times rather than "in 20 minutes": Android
  * redraws a widget about twice an hour, and a clock time stays right in between. The last day
  * before a battle uses Android's own counter, which ticks by itself.
  */
 final class Widgets {
-  static final int TODAY = 0, DUEL = 1, KW = 2, OVERVIEW = 3;
+  static final int TODAY = 0, DUEL = 1, KW = 2, OVERVIEW = 3, OFFICERS = 4, TERRITORY = 5, STANDINGS = 6;
   static final Class<?>[] CLASSES = {
-    TodayWidget.class, DuelWidget.class, KingdomWarWidget.class, OverviewWidget.class
+    TodayWidget.class, DuelWidget.class, KingdomWarWidget.class, OverviewWidget.class,
+    OfficersWidget.class, TerritoryWidget.class, StandingsWidget.class
   };
   /** From these on, in dp, a widget has room for two columns, and for the overview's tabs. */
   static final int WIDE = 230, TABS = 200;
@@ -45,10 +47,15 @@ final class Widgets {
   private Widgets() {}
 
   static boolean any(Context context) {
-    for (Class<?> c : CLASSES)
-      if (AppWidgetManager.getInstance(context).getAppWidgetIds(new ComponentName(context, c))
-          .length > 0) return true;
+    for (int kind = 0; kind < CLASSES.length; kind++) if (has(context, kind)) return true;
     return false;
+  }
+
+  /** Whether one of these is on the Home screen. */
+  static boolean has(Context context, int kind) {
+    AppWidgetManager manager = AppWidgetManager.getInstance(context);
+    return manager != null
+        && manager.getAppWidgetIds(new ComponentName(context, CLASSES[kind])).length > 0;
   }
 
   /** Every widget on the Home screen, and the time to draw them again. */
@@ -63,7 +70,10 @@ final class Widgets {
         any = true;
         draw(context, manager, kind, id, data, now);
       }
-    if (any) wakeAt(context, nextChange(data, now));
+    if (!any) return;
+    long at = nextChange(data, now);
+    long rewards = has(context, OFFICERS) ? Officers.until(context) : 0;
+    wakeAt(context, rewards > now ? Math.min(at, rewards) : at);
   }
 
   /** An overview whose tab was tapped. */
@@ -79,12 +89,13 @@ final class Widgets {
     // Upright, a widget is its least width and greatest height
     int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
     int h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);
-    boolean large = kind == TODAY || kind == OVERVIEW;
+    boolean large = kind == TODAY || kind >= OVERVIEW;
+    boolean tall = kind == OVERVIEW || kind == TERRITORY || kind == STANDINGS;
     manager.updateAppWidget(
         id,
         draw(
             context, kind, id, OverviewWidget.tab(context, id), data, now,
-            w > 0 ? w : large ? 330 : 160, h > 0 ? h : kind == OVERVIEW ? 270 : 160));
+            w > 0 ? w : large ? 330 : 160, h > 0 ? h : tall ? 270 : 160));
   }
 
   /** The next moment something shown starts or ends. */
@@ -114,7 +125,7 @@ final class Widgets {
   }
 
   /** A layout filled in, and the scene to put behind it. */
-  private static final class Page {
+  static final class Page {
     final RemoteViews v;
     int scene;
     float strength, at = 1f;
@@ -144,6 +155,9 @@ final class Widgets {
       Context context, int kind, Theme t, CalendarData data, long now, int w, int h) {
     if (kind == TODAY) return today(context, t, data, now, w, h);
     if (kind == DUEL) return duel(context, t, now, w, h);
+    if (kind == OFFICERS) return Officers.draw(context, t, now, w, h);
+    if (kind == TERRITORY) return Territory.draw(context, t, now, w, h);
+    if (kind == STANDINGS) return Standings.draw(context, t, w, h);
     return kingdomWar(context, t, data, now, w, h);
   }
 
@@ -262,7 +276,7 @@ final class Widgets {
     return p;
   }
 
-  private static RemoteViews overviewRow(
+  static RemoteViews overviewRow(
       Context context, Theme t, boolean labels, int icon, String label, String name,
       CharSequence when, int color) {
     RemoteViews r = new RemoteViews(context.getPackageName(), R.layout.overview_row);
@@ -590,12 +604,12 @@ final class Widgets {
 
   // --- Shared ---
 
-  private static void text(RemoteViews v, int id, CharSequence words, int color) {
+  static void text(RemoteViews v, int id, CharSequence words, int color) {
     v.setTextViewText(id, words);
     v.setTextColor(id, color);
   }
 
-  private static void line(RemoteViews v, int id, Theme t) {
+  static void line(RemoteViews v, int id, Theme t) {
     v.setInt(id, "setBackgroundColor", Backdrop.alpha(t.border, .45f));
   }
 
@@ -612,11 +626,21 @@ final class Widgets {
   }
 
   /** A tap on `view` opens the site's page in the app. */
-  private static void open(Context context, RemoteViews v, int view, String page) {
+  static void open(Context context, RemoteViews v, int view, String page) {
     v.setOnClickPendingIntent(
         view,
         PendingIntent.getActivity(
             context, 0, SiteActivity.at(context, page),
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+  }
+
+  /** A tap on `view` opens the widgets' own screen (to sign in). */
+  static void openScreen(Context context, RemoteViews v, int view) {
+    v.setOnClickPendingIntent(
+        view,
+        PendingIntent.getActivity(
+            context, 0,
+            new Intent(context, SettingsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
   }
 }
