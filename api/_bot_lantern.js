@@ -163,6 +163,7 @@ import {
   firstRecap,
   forgetRecap,
   readShown,
+  COOLDOWN,
   readForCheck,
   readTheme,
   saveTheme,
@@ -1183,7 +1184,7 @@ const lowAlert = (beacon, env, now) =>
  * often … doesn't re-run a ton of unnecessary functions every minute"): POST /api/calendar
  * `check-lantern`, its own cron-job.org job. One store request; the message is edited only when
  * what it shows has changed (the cooldown ended: green again; the fire went out; an event ended),
- * so the colour lags a minute at most, not five. No rolls (a wild sticker, an event: the
+ * so the colour lags a minute at most, not five (the end of a wait: not at all, followStoke). No rolls (a wild sticker, an event: the
  * 5-minute check's, so the odds are unchanged), no Gist, nothing else of the 5-minute check's;
  * its redraw every 5 minutes still keeps the message's times fresh.
  */
@@ -1196,6 +1197,7 @@ export async function checkLanternShown({ site, env = process.env, now = Date.no
   const nowShown = shownAs(beacon, now, theme.id);
   if (nowShown !== shown) await refreshPost(site, env, now);
   followMallow({ beacon, site, theme: theme.id, env, now });
+  followStoke({ beacon, env, site, now });
   return nowShown === shown ? { shown } : { shown: nowShown, was: shown, edited: true };
 }
 
@@ -1222,6 +1224,30 @@ function followMallow({ beacon, site, theme, env, now }) {
         await refreshPost(site, env);
       }
     })().catch((err) => console.error('Lantern: the marshmallow was not redrawn:', err.message)),
+  );
+}
+
+/**
+ * The Stoke button turns blue as the wait between stokes ends, not at the next check, up to a
+ * minute late (owner, 2026-12-29: "can anything be done to improve the responsiveness of
+ * Discord's game state, such as the cooldown or the stoke ready status?"). A wait is a minute at
+ * least and the checks a minute apart, so one falls in every wait: it stays, behind its answer,
+ * until the wait ends, and redraws the message then. Nothing is asked of the store meanwhile.
+ */
+const COOLDOWN_LEFT_MS = COOLDOWN + 1000; // (a wait ends on a whole second)
+function followStoke({ beacon, site, env, now }) {
+  const waitUntil = getWaitUntil();
+  if (!waitUntil || readiness(beacon, now) !== 'busy') return;
+  const { next } = beacon;
+  if (next - now > COOLDOWN_LEFT_MS) return;
+  waitUntil(
+    (async () => {
+      await new Promise((done) => setTimeout(done, Math.max(0, next + 20 - Date.now())));
+      // (already stoked again, or drawn as ready by someone else: nothing to do)
+      const { beacon: b, shown, theme } = await readForCheck({ env, now: Date.now() });
+      if (b.next !== next || shownAs(b, Date.now(), theme.id) === shown) return;
+      await refreshPost(site, env);
+    })().catch((err) => console.error('Lantern: the button was not redrawn:', err.message)),
   );
 }
 
