@@ -2552,6 +2552,8 @@ lantern:
   pool_seasonal: Modalità stagionale
   pool_seasonal_on: Gli eventi stagionali attendono la propria scena.
   pool_seasonal_off: Ogni evento attivo può apparire in qualsiasi scena.
+  pool_split: Suddiviso tra le categorie
+  pool_split_on: Ogni categoria riceve una quota uguale di probabilità, indipendentemente da quanti pochi eventi contenga.
   pool_everyday: Quotidiano
   pool_everyday_note: In qualsiasi scena
   pool_gale: Burrasca

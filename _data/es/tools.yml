@@ -2564,9 +2564,11 @@ lantern:
   pool_star: Estrella fugaz
   pool_mallow: Malvavisco
   pool_dragon: Dragón durmiente
+  pool_cat: Gato escondido
   rider_label: "¿Quién es Kek?"
   rider_note: Kek puede montar al dragón. Elige al jugador una vez; un cambio de nombre no importa.
   rider_none: Nadie
+  rider_saved: Guardado.
   pool_winter: Invierno
   pool_winter_note: En las escenas de Navidad y Año Nuevo
   pool_imps: Batalla de bolas de nieve
@@ -2747,6 +2749,8 @@ lantern:
   works_over: 'El favorito del cielo: {colours}! +{coins} monedas para cada uno de {names}.'
   works_none: 'Ningún cohete subió: nadie eligió un color.'
   feed_rocket: "{name} eligió un color para el cielo"
+  dragon_title: Shhh… un dragón está dormido
+  dragon_title_1: Un ojo está abierto…
   imps_title: "¡Batalla de bolas de nieve!"
   imps_text: Golpea a los duendes de escarcha antes de que lancen bolas de nieve al fuego {when}.
   imps_mine: Has lanzado todas tus bolas de nieve. Los duendes lanzan las suyas {when}.
