@@ -609,6 +609,7 @@ bot_lantern:
   alt_pick: "🎨 **Alt art**: a different picture of a sticker you have, for your album. Unlock it once with {copies} spare copies and {coins} 🪙 (your last regular copy and your last Shiny are kept), then show whichever picture you like."
   alt_placeholder: "Alt art"
   alt_kept: "-# 🎨 marks a copy kept for alt art you haven't unlocked ({copies} spare copies each). Merging never takes those; burning or rerolling one is your choice."
+  alt_kept_spares: "-# 🎨 marks a copy kept for alt art you haven't unlocked ({copies} spare copies each). Merging never takes those; burning one is your choice."
   alt_kept_opt: "🎨 Kept for alt art · {text}"
   alt_kept_opt_shiny: "🎨 Alt art would take a Shiny · {text}"
   alt_kept_burn_shiny: "🎨 This is one of the regular copies kept for its alt art. Burn it and unlocking the alt art will take a 🌟 Shiny copy in its place."

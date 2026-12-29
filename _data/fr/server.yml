@@ -586,6 +586,7 @@ bot_lantern:
   alt_pick: "🎨 **Illustration alternative** : une image différente d'un autocollant que vous possédez, pour votre album. Débloquez-la une fois avec {copies} exemplaires en double et {coins} 🪙 (votre dernier exemplaire normal et votre dernier Brillant sont conservés), puis affichez l'image que vous préférez."
   alt_placeholder: Illustration alternative
   alt_kept: "-# 🎨 marque un exemplaire conservé pour une illustration alternative que vous n'avez pas débloquée ({copies} exemplaires en double chacun). La fusion ne les prend jamais ; brûler ou relancer l'un d'eux est votre choix."
+  alt_kept_spares: "-# 🎨 marque un exemplaire conservé pour une illustration alternative que vous n'avez pas débloquée ({copies} exemplaires en double chacun). La fusion ne les prend jamais ; brûler l'un d'eux est votre choix."
   alt_kept_opt: "🎨 Conservé pour l'illustration alternative · {text}"
   alt_kept_opt_shiny: "🎨 L'illustration alternative prendrait un Brillant · {text}"
   alt_kept_burn_shiny: "🎨 Ceci est l'un des exemplaires normaux conservés pour son illustration alternative. Brûlez-le et le déblocage de l'illustration alternative prendra un exemplaire 🌟 Brillant à la place."

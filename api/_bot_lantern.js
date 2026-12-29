@@ -1688,7 +1688,10 @@ function rerollChoice(p, stickers) {
   if (alts.length) {
     text.push(say('bot_lantern.alt_pick', { copies: ALT_COST.copies, coins: ALT_COST.coins }));
   }
-  if (kinds(all).some(needed)) text.push(say('bot_lantern.alt_kept', { copies: ALT_COST.copies }));
+  if (kinds(all).some(needed)) {
+    const note = rerollOn() ? 'bot_lantern.alt_kept' : 'bot_lantern.alt_kept_spares';
+    text.push(say(note, { copies: ALT_COST.copies }));
+  }
   const menu = (id, placeholder, options) => ({
     type: 1,
     components: [{ type: 3, custom_id: id, placeholder, options: options.slice(0, 25) }],
