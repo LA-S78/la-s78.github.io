@@ -3407,7 +3407,27 @@ function setSide(side) {
   } catch {
     // (private windows: the choice lasts this visit)
   }
-  drawTabs();
+  holdTabs(drawTabs);
+}
+
+/**
+ * Draws a change of tab with the tabs' bar kept where it is on the screen. A short part under it
+ * would end the page sooner and pull the bar down, so the space it lacks is left under it.
+ */
+function holdTabs(draw) {
+  const panels = $('ln-panels');
+  const top = () => document.querySelector('.ln-tabs').getBoundingClientRect().top;
+  const was = top();
+  // (what scrolls: the site's <main>, or the whole page)
+  let box = panels.parentElement;
+  while (box && !(box.scrollTop > 0)) box = box.parentElement;
+  const at = box?.scrollTop;
+  panels.style.minHeight = '';
+  draw();
+  const moved = top() - was;
+  if (!box || moved < 1) return;
+  panels.style.minHeight = `${Math.ceil(panels.offsetHeight + moved) + 1}px`;
+  box.scrollTop = at;
 }
 
 /** A tab chosen: kept on this device. */
@@ -3419,7 +3439,7 @@ function setTab(id, { focus = false } = {}) {
   } catch {
     // (private windows: the choice lasts this visit)
   }
-  drawTabs();
+  holdTabs(drawTabs);
   if (id === 'ranking') loadBoard();
   if (focus) $(`ln-tab-${state.tab}`).focus();
 }
