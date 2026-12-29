@@ -17,6 +17,9 @@
 //                                            (PLAYER_SETS: a waiting sticker, the oil, …)
 //   the game, as any player's page asks for it: PLAYER_READS and PLAYER_ACTIONS. The
 //   X-Test-Player header says who plays (PLAYERS; 'mid' if absent)
+//   GET  (no lantern or player) and DASHBOARD_ACTIONS: the Alliance Dashboard of the made-up
+//   alliance (ALLIANCE, api/_sandbox_seed.js), as its page asks for it. The X-Test-Role header
+//   says as which rank (ROLES; 'R5' if absent)
 //
 // It plays by the game's own code, in a game nobody else is in: no message in Discord (none is
 // posted there, and _discord_send.js refuses besides), no phone alerts, never a Steward.
@@ -31,12 +34,13 @@
 
 import crypto from 'crypto';
 import { store } from './_map_session.js';
-import { isGistConfigured, readGist, writeGist } from './_gist.js';
+import { gistJson, isGistConfigured, readGist, writeGist } from './_gist.js';
 import { lanternPrefix, testChange } from './_lantern.js';
 import { EVENT_POOL, testEvent } from './_lantern_events.js';
 import { lanternPage } from './_lantern_page.js';
+import { viewerAccess } from './_dashboard.js';
 import { SANDBOX_FILE, SANDBOX_PREFIX, runInSandbox } from './_sandbox.js';
-import { PLAYERS, gistSeed, lanternSeed } from './_sandbox_seed.js';
+import { ALLIANCE, PLAYERS, gistSeed, lanternSeed } from './_sandbox_seed.js';
 import BUILD from './_build_stamp.js';
 
 /** What it may ask of the game (?lantern=…): what a player's page asks, and nothing else. */
@@ -54,8 +58,24 @@ const PLAYER_ACTIONS = new Set(
 /** What it may set up (testChange, api/_lantern.js): never a wipe, nor the tracker's rarities. */
 const PLAYER_SETS = ['cooldown', 'drop', 'drop-shiny', 'oil', 'level-up', 'level-down', 'reward'];
 
+/**
+ * What it may change on its dashboard: a leader's own edits. Not here: anything that reads a
+ * Google Sheet, a nomination link or a sheet key (both signed or kept for real use).
+ */
+const DASHBOARD_ACTIONS = new Set(
+  (
+    'save-widget delete-widget move-widget move-item resolve-ids roster-refresh caravan-add ' +
+    'caravan-edit caravan-remove caravan-pick caravan-unpick caravan-new-week caravan-visibility'
+  ).split(' '),
+);
+/** What its dashboard page may send in the address: whose dashboard (it's always its own). */
+const DASHBOARD_QUERY = new Set(['alliance', 'id']);
+/** The ranks it can look as: two that see the leaders' parts, and one that doesn't. */
+const ROLES = ['R5', 'R4', 'R3'];
+
 const HEADER = 'x-test-player-key';
 const WHO = 'x-test-player';
+const ROLE = 'x-test-role';
 const MIN_KEY = 24;
 const LOCK_S = 30;
 const WAIT_MS = 8000;
@@ -72,15 +92,22 @@ export function isTestPlayer(req, env = process.env) {
   return Boolean(sent) && crypto.timingSafeEqual(a, b);
 }
 
-/** What a request asks for: 'status', 'refill', 'set', 'play', or '' (not for the player). */
+/**
+ * What a request asks for: 'status', 'refill', 'set', 'play', 'dashboard', or '' (not for the
+ * player).
+ */
 function asked(req) {
   const { player, lantern } = req.query || {};
-  if (req.method === 'GET')
-    return player === 'status' ? 'status' : PLAYER_READS.has(lantern) ? 'play' : '';
+  if (req.method === 'GET') {
+    if (player === 'status') return 'status';
+    if (PLAYER_READS.has(lantern)) return 'play';
+    return Object.keys(req.query || {}).every((k) => DASHBOARD_QUERY.has(k)) ? 'dashboard' : '';
+  }
   const action = String(req.body?.action || '');
   if (req.method !== 'POST') return '';
   if (action === 'player-refill') return 'refill';
   if (action === 'player-set') return 'set';
+  if (DASHBOARD_ACTIONS.has(action)) return 'dashboard';
   return PLAYER_ACTIONS.has(action) ? 'play' : '';
 }
 
@@ -198,11 +225,25 @@ async function setUp(req, uid) {
   return what;
 }
 
-/** The test player's requests (api/dashboard.js, once isTestPlayer has said yes). */
-export async function testPlayerPage(req, res) {
+/** The made-up alliance's dashboard, by the dashboard's own code (`page`, api/dashboard.js). */
+async function showDashboard(req, res, { name, role, page }) {
+  const gist = await readGist({ timeoutMs: 5000 }).catch(() => null);
+  // Only from a Gist marked as the sandbox's: a wrong ID in Vercel must not open a real one
+  if (!gist || gistJson(gist, SANDBOX_FILE, null)?.sandbox !== true)
+    return res.status(503).json({ error: 'The sandbox Gist is not ready.', code: 'not_ready' });
+  const session = { name, role, alliance: ALLIANCE.tag, allianceId: ALLIANCE.id };
+  return page(req, res, { gist, session, steward: false, access: viewerAccess(session, false) });
+}
+
+/**
+ * The test player's requests (api/dashboard.js, once isTestPlayer has said yes). `dashboard`:
+ * the Alliance Dashboard's own page.
+ */
+export async function testPlayerPage(req, res, { dashboard }) {
   const what = asked(req);
   const who = String(req.headers?.[WHO] || 'mid');
-  if (!what || !Object.hasOwn(PLAYERS, who))
+  const role = String(req.headers?.[ROLE] || 'R5');
+  if (!what || !Object.hasOwn(PLAYERS, who) || !ROLES.includes(role))
     return res.status(403).json({ error: 'Not for the test player.', code: 'player_only' });
   const event = String(req.body?.event || EVENT);
   if (
@@ -224,6 +265,7 @@ export async function testPlayerPage(req, res) {
     // (in WLO, as the game asks; its own game, so no WLO player meets it)
     if (what === 'play')
       return lanternPage(req, res, { session: { uid, name, alliance: 'WLO' }, steward: false });
+    if (what === 'dashboard') return showDashboard(req, res, { name, role, page: dashboard });
     return res.status(200).json({
       sandbox,
       build: BUILD.id,

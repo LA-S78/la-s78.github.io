@@ -5,6 +5,7 @@
 // /api/state then show the same colour.
 
 import { ALLIANCE_ROLE_SETTINGS } from './_alliances.js';
+import { inSandbox } from './_sandbox.js';
 
 const TTL_MS = 10 * 60 * 1000; // role colours rarely change; Discord limits how often we ask
 const TIMEOUT_MS = 2500; // a slow Discord must not hold up the page's data
@@ -29,6 +30,7 @@ export async function getRoleColors({
   fetchImpl = fetch,
   now = Date.now(),
 } = {}) {
+  if (inSandbox(env)) return {}; // the test player's alliances are invented: no roles
   if (cache.colors && now - cache.at < TTL_MS) return cache.colors;
   const token = env.DISCORD_BOT_TOKEN || env.BOT_TOKEN;
   const guild = env.DISCORD_GUILD_ID || env.GUILD_ID;
