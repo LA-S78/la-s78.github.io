@@ -1552,15 +1552,20 @@ function mallowOutcome(ev) {
 const MALLOW_NAMES = ['mallow_pale', 'mallow_golden', 'mallow_brown'];
 const MALLOW_MARKS = ['⚪', '🟡', '🟤'];
 const MALLOW_BURN_MS = 20 * 1000; // how long the page shows it burning
-/** Whether the marshmallow has just caught fire (not at a cold beacon). */
-const mallowBurning = (ev) =>
-  Boolean(
-    ev?.kind === 'mallow' &&
-      !ev.on &&
-      ev.burning &&
-      serverNow() - ev.ended < MALLOW_BURN_MS &&
-      fuelNow() > 0,
-  );
+let mallowHeard = { at: 0, since: 0 }; // when this page heard that a marshmallow (`at`) burned
+/**
+ * Whether the marshmallow has just caught fire (not at a cold beacon). Counted from when this
+ * page hears of it, up to a minute after it happened: counted from the burning itself, most
+ * pages heard too late and never showed it (owner, 2026-12-29). The server says for how long
+ * it's still news (`burning`).
+ */
+const mallowBurning = (ev) => {
+  if (ev?.kind !== 'mallow' || ev.on || !ev.burning || !(fuelNow() > 0)) return false;
+  // (a spark round hides it: its moment waits until the round is over)
+  const hidden = Boolean(state.round && !state.round.over);
+  if (hidden || mallowHeard.at !== ev.at) mallowHeard = { at: ev.at, since: Date.now() };
+  return Date.now() - mallowHeard.since < MALLOW_BURN_MS;
+};
 /** How far it has gone from one moment to another, 0 to 1, starting and ending gently. */
 const eased = (from, to) => {
   const x = Math.min(1, Math.max(0, (serverNow() - from) / (to - from)));
