@@ -312,6 +312,7 @@ step 'Staging serverless functions and Vercel config'
 FileUtils.cp_r('api', SITE)
 Dir['package*.json'].each { |f| FileUtils.cp(f, SITE) }
 FileUtils.cp('vercel.json', SITE) if File.exist?('vercel.json')
+FileUtils.cp('middleware.js', SITE) # stamps the Lantern's race presses near the player
 
 # The coloured fires are in the picture store, so the published site goes without them (owner,
 # 2026-12-27: about 310 MB of every deploy). A network that blocks the store's own address gets
