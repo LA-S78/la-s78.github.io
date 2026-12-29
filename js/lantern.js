@@ -535,6 +535,10 @@ function drawPool() {
   $('ln-pool-season-note').textContent = t(
     pool.seasonal ? 'pool_seasonal_on' : 'pool_seasonal_off',
   );
+  const split = $('ln-pool-split');
+  split.hidden = pool.groups.length < 2;
+  split.querySelector('input').checked = pool.split;
+  $('ln-pool-split-note').textContent = t(pool.split ? 'pool_split_on' : 'pool_split_off');
 }
 
 /** One group of events in the Stewards' card. */
@@ -579,7 +583,7 @@ function poolGroup(g) {
   return wrap;
 }
 
-/** A Steward switches an event, a group or seasonal mode, for everyone. */
+/** A Steward switches an event, a group, seasonal mode or the split, for everyone. */
 async function setPool(box) {
   box.disabled = true;
   try {

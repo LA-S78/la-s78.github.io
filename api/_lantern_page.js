@@ -55,8 +55,8 @@
 //   POST { action: 'lantern-altshow', sticker, shown }   which picture the album shows
 //   POST { action: 'lantern-theme', value }   a Steward picks the theme (auto, classic, christmas,
 //                                        newyear), for the page and the Discord message alike
-//   POST { action: 'lantern-pool', what, on }   Stewards: an event, a group of them or 'seasonal'
-//                                        switched on or off for the dice (api/_lantern_pool.js)
+//   POST { action: 'lantern-pool', what, on }   Stewards: an event, a group of them, 'seasonal' or
+//                                        'split' switched on or off for the dice (api/_lantern_pool.js)
 //   POST { action: 'lantern-rarity' }   Stewards: today's rarities worked out again now, from
 //                                        Steward Tools' Sticker art (owner, 2026-12-23); answers
 //                                        only { players, unlinked (names), at }
