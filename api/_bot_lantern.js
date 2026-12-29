@@ -77,6 +77,7 @@ import {
   settlesAt,
   PAID_AFTER,
   snowball,
+  hoard,
   rollEvent,
   stewardEvent,
   search,
@@ -454,6 +455,9 @@ function eventArt(ev) {
   if (ev.kind === 'works') return ev.on ? 'works' : ev.flying ? flyArt(ev.counts, ev.faves) : null;
   // The frost imps still standing (one picture for each set of them)
   if (ev.kind === 'imps') return ev.on ? impsArt(ev.need) : null;
+  // The dragon as awake as it is; ridden off, its gold with the two of them over it
+  if (ev.kind === 'dragon')
+    return ev.on ? (ev.rode ? 'dragon4' : `dragon${ev.stage}`) : ev.awake ? 'dragon3' : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
@@ -567,6 +571,21 @@ function eventText(ev) {
           ? say('bot_lantern.imps_all', { names, coins: ev.coins })
           : say('bot_lantern.imps_some', { sent: ev.sent, all, names, coins: ev.coins }),
       ev.oil ? say('bot_lantern.imps_oil', { oil: ev.oil }) : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+  }
+  if (ev.kind === 'dragon') {
+    if (ev.on)
+      return ev.rode
+        ? say('bot_lantern.dragon_rode', { name: plain(ev.rode.name) })
+        : say(['bot_lantern.dragon_0', 'bot_lantern.dragon_1', 'bot_lantern.dragon_2'][ev.stage]);
+    const names = ev.takers.map((x) => `${plain(x.name)} +${x.coins}`).join(', ');
+    return [
+      ev.woke
+        ? say('bot_lantern.dragon_woke', { name: plain(ev.woke.name) })
+        : say(ev.rode ? 'bot_lantern.dragon_gone' : 'bot_lantern.dragon_slept'),
+      names ? say('bot_lantern.dragon_gold', { names }) : '',
     ]
       .filter(Boolean)
       .join(' ');
@@ -764,6 +783,21 @@ function eventRow(ev) {
           custom_id: 'lantern:grab',
           emoji: { name: '🍡' },
           label: say('bot_lantern.mallow_btn'),
+        },
+      ],
+    };
+  }
+  if (ev.kind === 'dragon') {
+    // The same button for everyone (Kek's press on it is the ride: applyHoard)
+    return {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 1,
+          custom_id: 'lantern:hoard',
+          emoji: { name: '🪙' },
+          label: say('bot_lantern.dragon_btn', { n: ev.pay }),
         },
       ],
     };
@@ -1172,7 +1206,9 @@ const shownAs = (b, now, theme) => {
           : ''
       : ev?.flying
         ? '-flying'
-        : '';
+        : ev?.awake
+          ? '-awake'
+          : '';
   const told = ev ? `:${ev.kind}${ev.on ? '' : '-over'}${step}` : '';
   return `${readiness(b, now)}:${theme}${b.drop ? ':drop' : ''}${told}`;
 };
@@ -1653,6 +1689,7 @@ const HELP = {
   grab,
   rocket,
   snowball,
+  hoard,
 };
 const HELPED = [
   'shielded',
@@ -1672,6 +1709,10 @@ const HELPED = [
   'snowed',
   'routed',
   'cleared',
+  'took',
+  'woke',
+  'rode',
+  'handful',
 ];
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];

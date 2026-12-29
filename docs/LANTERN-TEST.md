@@ -102,6 +102,12 @@ There are two places to test:
       on its button). Send all five off: +15 coins and +10 XP for everyone who threw. Leave some
       (or **End the event**): each throws at the fire and it loses 3% oil. In Discord: the imps
       left in the picture, five buttons, and a 📜 message with how it went.
+- [ ] **Sleeping dragon:** test panel **Sleeping dragon now**: a dragon asleep on gold at the front
+      left. Pressing it, or **Take 3**, gives 3 coins and 10 XP, once. After two players an eye opens,
+      after four both do; whoever wakes it gets nothing and it ends. Then pick yourself under **Who is
+      Kek?** in the Steward card and start another: your button is **Ride the dragon**, it flies off
+      over the fire, and everyone can take one safe handful of 8. In Discord: one button, the picture
+      follows, and Kek's press is the ride.
 - [ ] **Marshmallow:** test panel **Marshmallow now**: it's held over the fire, pale for
       30 seconds, then browns smoothly at its own speed (golden by 1:10 to 1:50, brown by 2:10 to
       3:50; Discord's picture in steps, a few seconds after each), and catches fire at a secret moment, 1:25

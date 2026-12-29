@@ -33,6 +33,7 @@ import {
   standing,
   trailAt,
 } from '../js/lantern-fireworks.js';
+import { DRAGON, DRAGON_NEAR, RIDER, RIDER_STILL } from '../js/lantern-dragon.js';
 import { DEEP, IMPS, IMP_H, IMP_W, boxOf } from '../js/lantern-snow.js';
 
 // v5 (2026-12-23): the white and black-mix flames were remade on 2026-12-22 after v4 was set,
@@ -58,6 +59,8 @@ const isSignal = (art) => String(art).startsWith('sig');
 export const impsArt = (need) => `imps${need.map((n) => (n ? 1 : 0)).join('')}`;
 export const IMPS_ALL = impsArt(IMPS.map(() => 1));
 const isImps = (art) => String(art).startsWith('imps');
+/** The dragon, 0 to 3 as awake as that; 4: its gold alone, with Kek riding it off above. */
+const isDragon = (art) => /^dragon\d$/.test(String(art));
 /** The numbers 1 to 5 as pen strokes in a 1 × 1 box. Drawn, not written: the server that makes
  *  the picture has no fonts, so text came out as empty boxes (owner, 2026-12-27). */
 const DIGITS = {
@@ -94,6 +97,11 @@ export const ARTS = [
   'mallow2',
   'mallow3',
   'works',
+  'dragon0',
+  'dragon1',
+  'dragon2',
+  'dragon3',
+  'dragon4',
   ...SIGNALS,
 ];
 /** Who stands beside the brazier: their picture, and their width (in a scene; on Classic). */
@@ -445,7 +453,8 @@ export async function drawEventPicture(
   const signal = isSignal(art) ? SIGNAL[classic ? 'classic' : 'scene'] : null;
   const shooting = art === 'star' ? STAR[classic ? 'classic' : 'scene'] : null;
   const mallow = isMallow(art) ? MALLOW[classic ? 'classic' : 'scene'] : null;
-  const imps = isImps(art);
+  const dragon = isDragon(art);
+  const imps = isImps(art) || dragon; // (laid out alike)
   const loops = damp && skip === 1 ? 2 : 1;
   const count = n * loops;
   // (in a shape's longer loop the wind or steam goes round more than once, to keep its speed)
@@ -459,7 +468,8 @@ export async function drawEventPicture(
   // (the signal lanterns, the shooting star and the marshmallow on Classic: a band of night
   // above the brazier)
   const up = Math.round(h * ((signal || shooting || mallow)?.band || 0));
-  const ch = h + up + (classic && imps ? Math.round(h * IMPS_ROOM.below) : 0);
+  const ch =
+    h + up + (classic && imps ? Math.round(h * (dragon ? DRAGON_ROOM : IMPS_ROOM.below)) : 0);
   const thiefW = fig ? Math.round(w * (classic ? fig.classic : fig.scene)) : 0;
   const thiefPng = fig ? await sharp(overlay).resize({ width: thiefW }).png().toBuffer() : null;
   const thiefH = fig ? (await sharp(thiefPng).metadata()).height : 0;
@@ -597,7 +607,12 @@ export async function drawEventPicture(
   }
 
   // The imps, still (as the other figures, below), behind the scene's nearest objects
-  const line = imps ? await impsLayer(overlay, art, { cw, ch, w, h, room, front, classic }) : null;
+  // (the dragon before them, on the near floor)
+  const line = dragon
+    ? await dragonLayer(overlay, { cw, ch, w, h, room, classic })
+    : imps
+      ? await impsLayer(overlay, art, { cw, ch, w, h, room, front, classic })
+      : null;
 
   const raws = [];
   for (let i = 0; i < count; i++) {
@@ -686,11 +701,6 @@ const IMPS_ROOM = { side: 0.36, below: 0.08 };
  * the sheet with a shadow at its feet, and the scene's nearest objects cut out of them.
  */
 async function impsLayer(sheet, art, { cw, ch, w, h, room, front, classic }) {
-  const size = classic ? Math.round((w * SQUARE) / ALONE.w) : w;
-  // Where the scene's square is on the canvas
-  const left = classic ? room - Math.round((size * ALONE.left) / SQUARE) : 0;
-  const top = classic ? h - size + Math.round((size * ALONE.bottom) / SQUARE) : 0;
-  const k = size / SQUARE;
   const parts = [];
   const { width } = await sharp(sheet).metadata();
   const cell = width / IMPS.length; // (the sheet's own size)
@@ -712,7 +722,7 @@ async function impsLayer(sheet, art, { cw, ch, w, h, room, front, classic }) {
   const layers = [
     {
       input: Buffer.from(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}"><g transform="translate(${left} ${top}) scale(${k}) translate(${-SQUARE_X} 0)">${parts.join('')}</g></svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}"><g transform="${sceneOn({ w, h, room, classic })}">${parts.join('')}</g></svg>`,
       ),
       left: 0,
       top: 0,
@@ -729,6 +739,41 @@ async function impsLayer(sheet, art, { cw, ch, w, h, room, front, classic }) {
     .png()
     .toBuffer();
   return { input, left: 0, top: 0 };
+}
+
+/** Classic's room below the brazier for the dragon, and how much lower the ride is drawn there. */
+const DRAGON_ROOM = 0.13;
+const RIDE_DOWN = 175;
+/** A scene's units on the canvas: an SVG group's transform. */
+function sceneOn({ w, h, room, classic }) {
+  const size = classic ? Math.round((w * SQUARE) / ALONE.w) : w;
+  const left = classic ? room - Math.round((size * ALONE.left) / SQUARE) : 0;
+  const top = classic ? h - size + Math.round((size * ALONE.bottom) / SQUARE) : 0;
+  return `translate(${left} ${top}) scale(${size / SQUARE}) translate(${-SQUARE_X} 0)`;
+}
+
+/** The sleeping dragon (`pics`: it on its gold; or the gold, and the two flying off), still. */
+async function dragonLayer(pics, { cw, ch, w, h, room, classic }) {
+  const at = [
+    { x: DRAGON_NEAR, y: DRAGON.y - DRAGON.h, w: DRAGON.w, h: DRAGON.h },
+    {
+      ...RIDER_STILL,
+      x: RIDER_STILL.x - RIDER.w / 2,
+      y: RIDER_STILL.y + (classic ? RIDE_DOWN : 0) - RIDER.h / 2,
+      w: RIDER.w,
+      h: RIDER.h,
+    },
+  ];
+  const parts = await Promise.all(
+    pics.map(async (pic, i) => {
+      const png = (await sharp(pic).png().toBuffer()).toString('base64');
+      const b = at[i];
+      return `<image href="data:image/png;base64,${png}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/>`;
+    }),
+  );
+  const floor = `<ellipse cx="${DRAGON_NEAR + DRAGON.w / 2}" cy="1022" rx="${DRAGON.w * 0.49}" ry="26" fill="#08060a" fill-opacity="0.4"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}"><g transform="${sceneOn({ w, h, room, classic })}">${floor}${parts.join('')}</g></svg>`;
+  return { input: await sharp(Buffer.from(svg)).png().toBuffer(), left: 0, top: 0 };
 }
 
 // --- New Year's fireworks ---
@@ -1042,15 +1087,19 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
           : [`mallow-${want.art.slice(-1)}.webp`, 'mallow-light.webp']
         : isSignal(want.art)
           ? ['lantern-lit.webp', 'lantern-dark.webp']
-          : isImps(want.art)
-            ? ['imps.webp']
-            : [
-                want.art === 'gale'
-                  ? 'gale.webp'
-                  : want.art === 'star'
-                    ? 'star.webp'
-                    : FIGURES[want.art].file,
-              ];
+          : isDragon(want.art)
+            ? want.art === 'dragon4'
+              ? ['hoard.webp', 'dragon-kek.webp']
+              : [`dragon-${want.art.slice(-1)}.webp`]
+            : isImps(want.art)
+              ? ['imps.webp']
+              : [
+                  want.art === 'gale'
+                    ? 'gale.webp'
+                    : want.art === 'star'
+                      ? 'star.webp'
+                      : FIGURES[want.art].file,
+                ];
   const [base, front, ...arts] = await Promise.all([
     // (a fire shape's only from there: without it no picture is made, and Discord's message
     // keeps the shape without the event)
@@ -1081,9 +1130,11 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
         ? { logs: arts[0], steam: arts[1] }
         : isSignal(want.art)
           ? { lit: arts[0], dark: arts[1] }
-          : isMallow(want.art)
-            ? { food: arts[0], light: arts[1], fire: arts[2] }
-            : arts[0];
+          : isDragon(want.art)
+            ? arts
+            : isMallow(want.art)
+              ? { food: arts[0], light: arts[1], fire: arts[2] }
+              : arts[0];
   if (!base) return { status: 502, json: { error: 'Picture unavailable' } };
   let out;
   try {

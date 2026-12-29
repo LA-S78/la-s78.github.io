@@ -46,6 +46,12 @@
 //     impsNeed times, more with a bigger crowd. All five gone, or IMPS_MS over: everyone who
 //     threw gets IMPS_PAY for each sent off, and a chance of a sticker if all were. Each one left
 //     throws at the fire (IMPS_OIL, never enough to put it out).
+//   - 🐉 The sleeping dragon (owner, 2026-12-29): asleep on its gold for DRAGON_MS. One take
+//     each, and every take is worth more than the last (DRAGON_PAYS); it stirs as gold goes
+//     (dragonStage), and the further awake, the likelier the next take wakes it (DRAGON_WAKES):
+//     that one gets nothing, and it's over. The owner's idea for one player, Kek: their press
+//     is a ride (readRider, a Steward's setting). The dragon flies off with them, and everyone may
+//     take one safe handful of what it leaves (DRAGON_HANDFUL). The oil is left alone.
 // Failing costs only the oil lost meanwhile. One event at a time, none for EVENT_GAP after the
 // last, and none on a cold beacon but the caravan.
 //
@@ -59,7 +65,8 @@
 //          { name, at, stolen }, (the fireworks' by: { uid, name, c }: c their colour, and
 //          settled: the favourite's pickers paid), (the snowball fight's by: { uid, name, n }: n
 //          thrown; hits and gone: a number and true or false an imp; settled and oil: paid, and
-//          what the fire lost), paid: [{ uid, name, n }] (the caravan's coins), refunded
+//          what the fire lost), (the dragon's by: { uid, name, n }: n coins taken; woke: { uid, name };
+//          rode: { name, at }; safe: [{ uid, name }], who took a handful since), paid: [{ uid, name, n }] (the caravan's coins), refunded
 //          (its coins given back), kindling: { name } (who bought the damp wood dry);
 //          a caravan's skip: [{ uid, name }], skipped (sent away); a rescue caravan's: rescue: true,
 //          chip, step (how many were paid before it), kept (ms the lost fire had been lit) }
@@ -90,6 +97,7 @@ import { STICKERS } from './_lantern_stickers.js';
 import { countCmds } from './_lantern_stats.js';
 import { store } from './_map_session.js';
 import { alertEvent } from './_lantern_alerts.js';
+import { isRider, readRider } from './_lantern_rider.js';
 
 const MIN = 60 * 1000;
 /**
@@ -201,6 +209,23 @@ export const IMPS_KEEP = 5;
 export const impsNeed = (players) => Math.max(1, Math.floor(players / 2));
 /** How many snowballs a player has left. */
 export const ballsLeft = (ev, uid) => IMPS_BALLS - (ev.by.find((x) => x.uid === uid)?.n || 0);
+/**
+ * The sleeping dragon: how long it sleeps, what the first, second… take brings (the last for any
+ * after it), and each one's chance of waking it: none while it's fast asleep (the first two),
+ * one in five with an eye open, one in two with both. With both open a take may bring a sticker
+ * too. Once Kek has ridden it off: a handful's coins, and the least time left to take one.
+ */
+export const DRAGON_MS = 5 * MIN;
+export const DRAGON_PAYS = [3, 5, 8, 12, 17];
+export const DRAGON_WAKES = [0, 0.2, 0.5];
+export const DRAGON_STICKER = 0.1;
+export const DRAGON_HANDFUL = 8;
+export const RIDE_MS = 3 * MIN;
+const AWAKE_MS = 2 * MIN; // (how long Discord shows it awake)
+/** How far awake it is after `n` takes: 0 asleep, 1 one eye open, 2 both. */
+export const dragonStage = (n) => (n < 2 ? 0 : n < 4 ? 1 : 2);
+/** What the next take brings after `n`. */
+export const dragonPay = (n) => DRAGON_PAYS[Math.min(n, DRAGON_PAYS.length - 1)];
 /** The stage it's at (0 pale, 1 golden, 2 brown), burnt or not. */
 export const mallowStage = (ev, now) =>
   Math.max(0, ev.turns.filter((ms) => now >= ev.at + ms).length - 1);
@@ -239,6 +264,7 @@ export const REWARD = {
   wish: { xp: 10, coins: 0 },
   grab: { xp: 10, coins: 0 },
   rocket: { xp: 10, coins: 5 },
+  hoard: { xp: 10, coins: 0 },
   snowball: { xp: 10, coins: 0 }, // (the first one; the rest comes at the end)
 };
 /**
@@ -262,6 +288,7 @@ export const EVENT_KINDS = [
   'mallow',
   'works',
   'imps',
+  'dragon',
   'torches',
   'chest',
 ];
@@ -275,7 +302,7 @@ export const EVENT_KINDS = [
  * words are pool_<id> and pool_<id>_note, an event's pool_<kind> (_data/en/tools.yml).
  */
 export const EVENT_GROUPS = [
-  { id: 'everyday', kinds: ['gale', 'thief', 'caravan', 'damp', 'star', 'mallow'] },
+  { id: 'everyday', kinds: ['gale', 'thief', 'caravan', 'damp', 'star', 'mallow', 'dragon'] },
   { id: 'winter', scenes: ['christmas', 'newyear'], kinds: ['imps'] },
   { id: 'newyear', scenes: ['newyear'], kinds: ['works'] },
 ];
@@ -472,6 +499,46 @@ export function applyRocket(b, { uid, name, spot, now }) {
 }
 
 /**
+ * Gold taken from under the dragon (pure): { beacon, result: 'took', coins, xp, gift } (gift: as
+ * a wish's), { beacon, result: 'woke' } (nothing for them, and it's over), { beacon, result:
+ * 'rode' } (`rider`: this player is Kek; the dragon is gone, and the gold is everyone's), or
+ * since that { beacon, result: 'handful', coins, xp }; or { result: 'none' | 'already' } with no
+ * beacon. `rand`: whether it wakes, whether a sticker comes with it, then which.
+ */
+export function applyHoard(
+  b,
+  { uid, name, rider = false, now, rand = Math.random, stickers = STICKERS },
+) {
+  if (!eventOn(b, now) || b.event.kind !== 'dragon') return { result: 'none' };
+  const ev = b.event;
+  const who = { uid, name: String(name).slice(0, 60) };
+  const { xp } = REWARD.hoard;
+  if (ev.rode) {
+    if (ev.safe.some((x) => x.uid === uid)) return { result: 'already' };
+    const event = { ...ev, safe: [...ev.safe, who] };
+    return { beacon: { ...b, event }, result: 'handful', coins: DRAGON_HANDFUL, xp };
+  }
+  if (rider) {
+    const until = Math.max(ev.until, now + RIDE_MS);
+    const event = { ...ev, until, rode: { name: who.name, at: now }, safe: [] };
+    return { beacon: { ...b, event }, result: 'rode' };
+  }
+  if (ev.by.some((x) => x.uid === uid)) return { result: 'already' };
+  const stage = dragonStage(ev.by.length);
+  if (rand() < DRAGON_WAKES[stage])
+    return { beacon: { ...b, event: { ...ev, end: now, woke: who } }, result: 'woke' };
+  const coins = dragonPay(ev.by.length);
+  const s = stage === 2 && rand() < DRAGON_STICKER ? rollSticker(rand, stickers) : null;
+  const gift = s ? { ...who, sticker: s.id, rarity: s.rarity } : null;
+  const event = {
+    ...ev,
+    by: [...ev.by, { ...who, n: coins }],
+    ...(gift ? { gifts: [...giftsIn(ev), gift] } : {}),
+  };
+  return { beacon: { ...b, event }, result: 'took', coins, xp, gift };
+}
+
+/**
  * A snowball thrown at an imp (pure): { beacon, result: 'snowed' | 'routed' | 'cleared', left (this
  * player's snowballs), first (their first), sent (imps sent off) } (snowed: hit; routed: sent off), cleared: that was the last
  * imp, so the fight is won and settled; or { result: 'none' | 'spent' | 'away' } with no beacon
@@ -630,6 +697,7 @@ export function startEvent(b, kind, { now, rand = Math.random }) {
   }
   if (kind === 'star') return { ...base, until: now + STAR_MS, by: [] };
   if (kind === 'works') return { ...base, until: now + WORKS_MS, by: [] };
+  if (kind === 'dragon') return { ...base, until: now + DRAGON_MS, by: [] };
   if (kind === 'imps') {
     const each = (v) => IMPS_COLOURS.map(() => v);
     return { ...base, until: now + IMPS_MS, by: [], hits: each(0), gone: each(false) };
@@ -945,6 +1013,16 @@ export function applySkip(b, { uid, name, now }) {
   };
 }
 
+/** Who has the dragon's gold: [{ name, coins }], a take and a safe handful added up (pure). */
+function hoardShares(ev) {
+  const all = new Map();
+  for (const x of [...ev.by, ...(ev.safe || []).map((s) => ({ ...s, n: DRAGON_HANDFUL }))]) {
+    const had = all.get(x.uid);
+    all.set(x.uid, { name: had?.name || x.name, coins: (had?.coins || 0) + x.n });
+  }
+  return [...all.values()];
+}
+
 /**
  * The event as the page and the message show it: names only, never IDs or the thief's barrel.
  * { kind, on, until, need, have, names, mine, searched: [spots], mySearch, result, caught } —
@@ -1050,6 +1128,26 @@ export function eventView(b, uid, now) {
       // Once it's over: who threw, and the oil the ones left cost the fire
       names: on ? [] : ev.by.map((x) => x.name),
       oil: on ? 0 : (ev.oil ?? 0),
+    });
+  } else if (ev.kind === 'dragon') {
+    const n = ev.by.length;
+    const safe = ev.safe || [];
+    Object.assign(view, {
+      // It went well if anyone has gold from it, unless it woke
+      result: on ? null : !ev.woke && n + safe.length ? 'solved' : 'failed',
+      have: n,
+      stage: dragonStage(n),
+      pay: ev.rode ? DRAGON_HANDFUL : dragonPay(n),
+      // What this player took (0: nothing yet), and whether they have their safe handful
+      mine: uid ? ev.by.find((x) => x.uid === uid)?.n || 0 : 0,
+      safe: safe.length,
+      mySafe: Boolean(uid) && safe.some((x) => x.uid === uid),
+      rode: ev.rode ? { name: ev.rode.name, at: ev.rode.at } : null,
+      woke: ev.woke ? { name: ev.woke.name, mine: Boolean(uid) && ev.woke.uid === uid } : null,
+      awake: !on && Boolean(ev.woke) && now - endedAt(ev) < AWAKE_MS,
+      // Once it's over: who has gold, and how much in all
+      takers: on ? [] : hoardShares(ev),
+      gifts: on ? [] : view.gifts,
     });
   } else if (ev.kind === 'damp') {
     Object.assign(view, {
@@ -1281,6 +1379,42 @@ export async function rocket({
     result: out.result,
     colour: out.colour,
     ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+  };
+}
+
+/**
+ * A player's press at the dragon's gold (applyHoard): { result: 'none' | 'already' | 'woke' |
+ * 'rode' } or { result: 'took' | 'handful', ...the reward, gift }.
+ */
+export async function hoard({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
+  const [stickers, rider] = await Promise.all([
+    currentStickers({ env }),
+    // (not known just now: they take gold as anyone does)
+    readRider({ env }).catch(() => ''),
+  ]);
+  const out = await changeBeacon(
+    (b) => applyHoard(b, { uid, name, rider: isRider(rider, uid), now, rand, stickers }),
+    {
+      env,
+      now,
+      act: (o) => actOf(o.result === 'took' ? 'hoard' : o.result, { name, avatar, uid, tab }),
+    },
+  );
+  if (!out?.beacon) return out || { result: 'none' };
+  const { result } = out;
+  if (result === 'woke' || result === 'rode') return { result };
+  return {
+    result,
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+    ...(await giveGifts({ gifts: out.gift ? [out.gift] : [] }, uid, env, now)),
   };
 }
 
