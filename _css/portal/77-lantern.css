@@ -1576,6 +1576,15 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* Room for its word in bold, as it is when chosen, so choosing one doesn't move the others */
+.ln-tab span::after {
+  content: attr(data-word);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: 700;
+  visibility: hidden;
+}
 .ln-tab:hover {
   color: var(--text-main);
 }
@@ -1807,6 +1816,11 @@
 }
 .ln-tabs-toast:empty {
   display: none;
+}
+/* A layer of their own: Style's sideways rows are layers on a phone, and opening it made the
+   browser rebuild the fire's too, a flash (owner, 2026-12-29) */
+.ln-panels {
+  will-change: transform;
 }
 .ln-panel[hidden] {
   display: none;

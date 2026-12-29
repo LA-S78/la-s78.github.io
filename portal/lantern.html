@@ -162,12 +162,12 @@ strings: [lantern]
     <!-- Tabs (owner, 2026-12-18): the game above, then one part at a time below it, so the
          page is much shorter on a phone. The tab chosen is kept on this device. -->
     <div class="ln-tabs" role="tablist" aria-label="{{ 'lantern.tabs_label' | t }}">
-      <button type="button" class="ln-tab" role="tab" id="ln-tab-album" data-tab="album" aria-controls="ln-panel-album" aria-selected="false" tabindex="-1">{% include ui-icon.html name="image" %}<span>{{ "lantern.tab_album" | t }}</span></button>
-      <button type="button" class="ln-tab" role="tab" id="ln-tab-me" data-tab="me" aria-controls="ln-panel-me" aria-selected="false" tabindex="-1">{% include ui-icon.html name="user" %}<span>{{ "lantern.tab_me" | t }}</span></button>
-      <button type="button" class="ln-tab" role="tab" id="ln-tab-ranking" data-tab="ranking" aria-controls="ln-panel-ranking" aria-selected="false" tabindex="-1">{% include ui-icon.html name="trophy" %}<span>{{ "lantern.tab_ranking" | t }}</span></button>
-      <button type="button" class="ln-tab" role="tab" id="ln-tab-shop" data-tab="shop" aria-controls="ln-panel-shop" aria-selected="false" tabindex="-1">{% include ui-icon.html name="coins" %}<span>{{ "lantern.tab_shop" | t }}</span></button>
-      <button type="button" class="ln-tab" role="tab" id="ln-tab-style" data-tab="style" aria-controls="ln-panel-style" aria-selected="false" tabindex="-1">{% include ui-icon.html name="palette" %}<span>{{ "lantern.tab_style" | t }}</span></button>
-      <button type="button" class="ln-tab" role="tab" id="ln-tab-fire" data-tab="fire" aria-controls="ln-panel-fire" aria-selected="false" tabindex="-1">{% include ui-icon.html name="flame" %}<span>{{ "lantern.tab_fire" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-album" data-tab="album" aria-controls="ln-panel-album" aria-selected="false" tabindex="-1">{% include ui-icon.html name="image" %}<span data-word="{{ "lantern.tab_album" | t | escape }}">{{ "lantern.tab_album" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-me" data-tab="me" aria-controls="ln-panel-me" aria-selected="false" tabindex="-1">{% include ui-icon.html name="user" %}<span data-word="{{ "lantern.tab_me" | t | escape }}">{{ "lantern.tab_me" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-ranking" data-tab="ranking" aria-controls="ln-panel-ranking" aria-selected="false" tabindex="-1">{% include ui-icon.html name="trophy" %}<span data-word="{{ "lantern.tab_ranking" | t | escape }}">{{ "lantern.tab_ranking" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-shop" data-tab="shop" aria-controls="ln-panel-shop" aria-selected="false" tabindex="-1">{% include ui-icon.html name="coins" %}<span data-word="{{ "lantern.tab_shop" | t | escape }}">{{ "lantern.tab_shop" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-style" data-tab="style" aria-controls="ln-panel-style" aria-selected="false" tabindex="-1">{% include ui-icon.html name="palette" %}<span data-word="{{ "lantern.tab_style" | t | escape }}">{{ "lantern.tab_style" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-fire" data-tab="fire" aria-controls="ln-panel-fire" aria-selected="false" tabindex="-1">{% include ui-icon.html name="flame" %}<span data-word="{{ "lantern.tab_fire" | t | escape }}">{{ "lantern.tab_fire" | t }}</span></button>
     </div>
     <div class="ln-toast ln-tabs-toast" id="ln-shop-toast" role="status" aria-live="polite"></div>
     <div class="ln-panels" id="ln-panels">
