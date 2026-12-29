@@ -246,6 +246,8 @@ export function eventNotice(kind, out, { spot } = {}) {
     return [say(`bot_lantern.${who}_already`)];
   }
   if (r === 'burnt') return [say('bot_lantern.mallow_burnt')];
+  if (r === 'away') return [say('bot_lantern.imps_away')];
+  if (r === 'spent' && kind === 'snowball') return [say('bot_lantern.imps_spent')];
   if (r === 'spent')
     return [say(kind === 'chest' ? 'bot_lantern.chest_spent' : 'bot_lantern.torches_spent')];
   if (r === 'tried') return [say('bot_lantern.chest_tried')];
@@ -263,6 +265,7 @@ export function eventNotice(kind, out, { spot } = {}) {
     cost: out.cost,
     fuel: out.fuel,
     level: out.level,
+    left: out.left,
   };
   const key =
     {
@@ -276,6 +279,7 @@ export function eventNotice(kind, out, { spot } = {}) {
         ? 'n_grab_sticker'
         : ['n_grab_pale', 'n_grab_golden', 'n_grab_brown'][out.stage],
       rocket: `n_rocket_${out.colour}`,
+      snowball: `n_snow_${{ snowed: 'hit', routed: 'sent' }[r] || r}`,
       wish: out.gift ? 'n_wish_sticker' : out.coins ? 'n_wish_coins' : 'n_wish_xp',
       chip:
         r !== 'bought'
@@ -289,6 +293,8 @@ export function eventNotice(kind, out, { spot } = {}) {
     }[kind] || 'n_gale_shield';
   return [
     say(`bot_lantern.${key}`, v),
+    // (the first snowball's; the last one's is in its own words)
+    kind === 'snowball' && r !== 'cleared' && out.xp ? say('bot_lantern.n_snow_xp', v) : '',
     giftLine(out.gift),
     ...(out.gifts || []).map(giftLine),
     levelUpLine(out.xpTotal + (out.gift?.mine ? out.gift.xp : 0), out.xp + (out.gift?.xp || 0)),
