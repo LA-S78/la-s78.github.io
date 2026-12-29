@@ -139,6 +139,7 @@ api_lantern:
   push_chest: Un coffre scellé ! Aidez à trouver sa combinaison.
   push_star: Une étoile filante ! Faites un vœu avant qu'elle ne disparaisse.
   push_mallow: Une guimauve grille ! Attrapez-la avant qu'elle ne brûle.
+  push_works: Feux d'artifice ! Choisissez une couleur avant qu'ils ne soient lancés.
   push_low: "🔥 Le feu est presque éteint : il reste environ {n} min d'huile. Alimentez-le !"
   push_drop: Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse.
   push_bad: Cet appareil n'a pas pu être configuré pour les alertes.
@@ -490,6 +491,15 @@ bot_lantern:
   mallow_none: "🔥 La guimauve a pris feu avant que quiconque ne l'attrape."
   mallow_burnt: "🔥 Trop tard : c'est brûlé !"
   mallow_already: "🍡 Vous avez déjà attrapé la vôtre."
+  works_on: "🎆 **Choisissez une couleur pour le ciel !** Toutes les fusées seront lancées {when}, et la couleur favorite rapportera plus."
+  works_gold: Or
+  works_red: Rouge
+  works_blue: Bleu
+  works_green: Vert
+  works_purple: Violet
+  works_over: "🎆 Le favori du ciel : {colours} ! 🪙 +{coins} chacun pour {names}."
+  works_none: "🎆 Aucune fusée n'a été lancée : personne n'a choisi de couleur."
+  works_already: "🎆 Vous avez choisi votre couleur. Maintenant, regardez le ciel !"
   event_poor: "🪙 Cela coûte {cost} pièces, et vous en avez {coins}."
   shiny_word: ", Brillant"
   too_late: 'Trop tard : **{name}** l''a réclamé {when}.'
@@ -886,6 +896,10 @@ bot_lantern:
   n_wish_coins: "🌠 Votre vœu a été exaucé : 🪙 +{coins} · +{xp} XP"
   n_wish_xp: "🌠 Votre vœu a été exaucé : +{xp} XP"
   n_wish_sticker: "🌠 Votre vœu a été exaucé : un autocollant ! · +{xp} XP"
+  n_rocket_gold: "🎆 Votre fusée dorée est prête dans la neige : 🪙 +{coins} · +{xp} XP"
+  n_rocket_red: "🎆 Votre fusée rouge est prête dans la neige : 🪙 +{coins} · +{xp} XP"
+  n_rocket_blue: "🎆 Votre fusée bleue est prête dans la neige : 🪙 +{coins} · +{xp} XP"
+  n_rocket_green: "🎆 Votre fusée verte est prête dans la neige : 🪙 +{coins} · +{xp} XP"
   n_chip: "🪙 Vous contribuez {n} ({have}/{need}) · +{xp} XP · 🪙 {total} restants"
   n_caravan_bought: "🐪 Vous contribuez {n} : le baril est payé, huile à {fuel}% ! · +{xp} XP · 🪙 {total} restants"
   n_caravan_relit2: "🐪 Vous contribuez {n} : le baril est payé, la balise est rallumée à {fuel}% ! · +{xp} XP · 🪙 {total} restants"

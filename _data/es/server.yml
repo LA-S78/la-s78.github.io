@@ -139,6 +139,7 @@ api_lantern:
   push_chest: "¡Un cofre sellado! Ayuda a descifrar su cerradura."
   push_star: "¡Una estrella fugaz! Pide tu deseo antes de que se desvanezca."
   push_mallow: "¡Un malvavisco se está tostando! Atrápalo antes de que se queme."
+  push_works: "¡Fuegos artificiales! Elige un color antes de que exploten."
   push_low: "🔥 El fuego casi se apaga: queda aproximadamente {n} min de aceite. ¡Avívalo!"
   push_drop: "¡Ha caído una pegatina! Reclámala antes de que alguien más lo haga."
   push_bad: Este dispositivo no pudo configurarse para recibir alertas.
@@ -490,6 +491,15 @@ bot_lantern:
   mallow_none: "🔥 El malvavisco se incendió antes de que nadie lo atrapara."
   mallow_burnt: "🔥 Demasiado tarde: ¡está quemado!"
   mallow_already: "🍡 Ya has atrapado la tuya."
+  works_on: "🎆 **¡Elige un color para el cielo!** Todos los cohetes suben {when}, y el color favorito paga extra."
+  works_gold: Oro
+  works_red: Rojo
+  works_blue: Azul
+  works_green: Verde
+  works_purple: Morado
+  works_over: "🎆 El favorito del cielo: {colours}! 🪙 +{coins} para cada uno para {names}."
+  works_none: "🎆 Ningún cohete subió: nadie eligió un color."
+  works_already: "🎆 Ya has elegido tu color. ¡Ahora observa el cielo!"
   event_poor: "🪙 Eso cuesta {cost} monedas, y tú tienes {coins}."
   shiny_word: ", Brillante"
   too_late: 'Demasiado tarde: **{name}** la reclamó {when}.'
@@ -886,6 +896,11 @@ bot_lantern:
   n_wish_coins: "🌠 Tu deseo se hizo realidad: 🪙 +{coins} · +{xp} XP"
   n_wish_xp: "🌠 Tu deseo se hizo realidad: +{xp} XP"
   n_wish_sticker: "🌠 Tu deseo se hizo realidad: ¡una pegatina! · +{xp} XP"
+  n_rocket_gold: "🎆 Tu cohete dorado está listo en la nieve: 🪙 +{coins} · +{xp} XP"
+  n_rocket_red: "🎆 Tu cohete rojo está listo en la nieve: 🪙 +{coins} · +{xp} XP"
+  n_rocket_blue: "🎆 Tu cohete azul está listo en la nieve: 🪙 +{coins} · +{xp} XP"
+  n_rocket_green: "🎆 Tu cohete verde está listo en la nieve: 🪙 +{coins} · +{xp} XP"
+  n_rocket_purple: "🎆 Tu cohete morado está listo en la nieve: 🪙 +{coins} · +{xp} XP"
   n_chip: "🪙 Contribuyes con {n} ({have}/{need}) · +{xp} XP · 🪙 {total} restantes"
   n_caravan_bought: "🐪 Contribuyes con {n}: el barril está pagado, ¡aceite al {fuel}%! · +{xp} XP · 🪙 {total} restantes"
   n_caravan_relit2: "🐪 Contribuyes con {n}: el barril está pagado, ¡la baliza reencendida al {fuel}%! · +{xp} XP · 🪙 {total} restantes"
@@ -1126,6 +1141,7 @@ bot_commands:
   lantern_event_damp: "🌧️ Humedecer la leña ahora (Administradores)"
   lantern_event_star: "🌠 Enviar una estrella fugaz ahora (Administradores)"
   lantern_event_mallow: "🍡 Tostar un malvavisco ahora (Administradores)"
+  lantern_event_works: "🎆 Preparar los fuegos artificiales de Año Nuevo ahora (Administradores)"
   lantern_event_torches: "🏮 Linternas de señal ahora: una prueba, sin recompensas (Administradores)"
   lantern_event_chest: "🔐 Cofre sellado ahora: una prueba, sin recompensas (Administradores)"
   lantern_event_end: "⏹️ Terminar ahora el evento en curso (Administradores)"

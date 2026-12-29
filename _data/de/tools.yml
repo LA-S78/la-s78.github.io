@@ -2552,6 +2552,9 @@ lantern:
   pool_seasonal: Saisonaler Modus
   pool_seasonal_on: Saisonale Events warten auf ihre eigene Szene.
   pool_seasonal_off: Jedes aktivierte Event kann in jeder Szene auftreten.
+  pool_split: Auf Kategorien aufteilen
+  pool_split_on: Jede Kategorie erhält einen gleichen Anteil beim Zufallsgenerator, unabhängig davon, wie wenige Events sie hat.
+  pool_split_off: Jedes Event ist gleich wahrscheinlich, egal in welcher Kategorie.
   pool_everyday: Alltäglich
   pool_everyday_note: In jeder Szene
   pool_gale: Sturm
@@ -2560,6 +2563,9 @@ lantern:
   pool_damp: Feuchtes Holz
   pool_star: Sternschnuppe
   pool_mallow: Marshmallow
+  pool_newyear: Neujahr
+  pool_newyear_note: In der Neujahrsszene
+  pool_works: Feuerwerk
   live_title: Events starten oder zurücksetzen
   live_note: Diese wirken sich auf das echte Spiel aus. Runden und Events starten sofort für alle. Ein Zurücksetzen kann nicht rückgängig gemacht werden.
   live_wipe: Alles zurücksetzen
@@ -2721,12 +2727,26 @@ lantern:
   mallow_burned: Das Marshmallow hat Feuer gefangen!
   mallow_none: Das Marshmallow hat Feuer gefangen, bevor es jemand geschnappt hat.
   feed_grab: "{name} hat sich ein Marshmallow geschnappt"
+  works_title: Wähle eine Farbe für den Himmel!
+  works_text: Alle Raketen gehen {when} hoch. Die Lieblingsfarbe zahlt {coins} zusätzliche Münzen.
+  works_mine: Deine Rakete ist bereit. Sie gehen alle {when} hoch.
+  works_fly: Sie fliegen los!
+  works_gold: Gold
+  works_red: Rot
+  works_blue: Blau
+  works_green: Grün
+  works_purple: Lila
+  works_picked: "{colour}: {n} haben es gewählt"
+  works_over: 'Der Favorit des Himmels: {colours}! +{coins} Münzen für {names}.'
+  works_none: 'Keine Raketen sind hochgegangen: niemand hat eine Farbe gewählt.'
+  feed_rocket: "{name} hat eine Farbe für den Himmel gewählt"
   event_gift: "🎁 {name} hat einen Sticker gefunden: {sticker} ({rarity})."
   event_gift_mine: "🎁 Du hast einen Sticker gefunden: {sticker} ({rarity})."
   test_caravan: Eine Karawane jetzt
   test_damp: Feuchtes Holz jetzt
   test_star: Sternschnuppe jetzt
   test_mallow: Marshmallow jetzt
+  test_works: Feuerwerk jetzt
   test_torches: Signallaternen jetzt
   test_chest: Versiegelte Truhe jetzt
   test_wipe: Test-Spiel löschen
