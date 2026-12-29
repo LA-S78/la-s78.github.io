@@ -13,6 +13,13 @@
 //   GET  ?player=status                      what the sandbox holds, and for which build
 //   POST { action: 'player-refill', event }  the invented data put back as new; `event`: the
 //                                            event running at the fire ('none': no event)
+//   POST { action: 'player-set', what, value }   the fire or the player set up for a test
+//                                            (PLAYER_SETS: a waiting sticker, the oil, …)
+//   the game, as any player's page asks for it: PLAYER_READS and PLAYER_ACTIONS. The
+//   X-Test-Player header says who plays (PLAYERS; 'mid' if absent)
+//
+// It plays by the game's own code, in a game nobody else is in: no message in Discord (none is
+// posted there, and _discord_send.js refuses besides), no phone alerts, never a Steward.
 //
 // The data refills itself: the first request after each update of the test site finds a new
 // build (api/_build_stamp.js) and fills the sandbox before anything else. An update whose
@@ -25,13 +32,30 @@
 import crypto from 'crypto';
 import { store } from './_map_session.js';
 import { isGistConfigured, readGist, writeGist } from './_gist.js';
-import { lanternPrefix } from './_lantern.js';
+import { lanternPrefix, testChange } from './_lantern.js';
 import { EVENT_POOL, testEvent } from './_lantern_events.js';
+import { lanternPage } from './_lantern_page.js';
 import { SANDBOX_FILE, SANDBOX_PREFIX, runInSandbox } from './_sandbox.js';
 import { PLAYERS, gistSeed, lanternSeed } from './_sandbox_seed.js';
 import BUILD from './_build_stamp.js';
 
+/** What it may ask of the game (?lantern=…): what a player's page asks, and nothing else. */
+const PLAYER_READS = new Set(['1', 'board', 'round', 'push']);
+/** What it may do in the game: what any player may, but for phone alerts (a real device's). */
+const PLAYER_ACTIONS = new Set(
+  (
+    'stoke claim catch shield search torch chest chip skip dry kindling wish give buy flame ' +
+    'shape starmatch ember embermatch villager achshiny look goal title reroll burn merge alt ' +
+    'altshow'
+  )
+    .split(' ')
+    .map((a) => `lantern-${a}`),
+);
+/** What it may set up (testChange, api/_lantern.js): never a wipe, nor the tracker's rarities. */
+const PLAYER_SETS = ['cooldown', 'drop', 'drop-shiny', 'oil', 'level-up', 'level-down', 'reward'];
+
 const HEADER = 'x-test-player-key';
+const WHO = 'x-test-player';
 const MIN_KEY = 24;
 const LOCK_S = 30;
 const WAIT_MS = 8000;
@@ -48,10 +72,17 @@ export function isTestPlayer(req, env = process.env) {
   return Boolean(sent) && crypto.timingSafeEqual(a, b);
 }
 
-/** Whether a request asks for the test player's own actions. */
-export const isPlayerRequest = (req) =>
-  (req.method === 'GET' && req.query?.player === 'status') ||
-  (req.method === 'POST' && req.body?.action === 'player-refill');
+/** What a request asks for: 'status', 'refill', 'set', 'play', or '' (not for the player). */
+function asked(req) {
+  const { player, lantern } = req.query || {};
+  if (req.method === 'GET')
+    return player === 'status' ? 'status' : PLAYER_READS.has(lantern) ? 'play' : '';
+  const action = String(req.body?.action || '');
+  if (req.method !== 'POST') return '';
+  if (action === 'player-refill') return 'refill';
+  if (action === 'player-set') return 'set';
+  return PLAYER_ACTIONS.has(action) ? 'play' : '';
+}
 
 // These run inside the sandbox only: outside it they would name the test site's own game
 const key = (name) => {
@@ -158,19 +189,46 @@ async function ready({ force = false, event } = {}) {
   }
 }
 
+/** The fire or the player set up for a test, then answered as the page would be. */
+async function setUp(req, uid) {
+  const what = String(req.body?.what || '');
+  // (the Steward tools' own switch is for people: the sandbox is always open to its player)
+  const env = { ...process.env, LANTERN_STEWARD_TOOLS: 'on' };
+  await testChange(what, { value: req.body?.value, uid, env });
+  return what;
+}
+
 /** The test player's requests (api/dashboard.js, once isTestPlayer has said yes). */
 export async function testPlayerPage(req, res) {
-  if (!isPlayerRequest(req))
+  const what = asked(req);
+  const who = String(req.headers?.[WHO] || 'mid');
+  if (!what || !Object.hasOwn(PLAYERS, who))
     return res.status(403).json({ error: 'Not for the test player.', code: 'player_only' });
-  const refill = req.method === 'POST';
   const event = String(req.body?.event || EVENT);
-  if (refill && event !== 'none' && !EVENT_POOL.includes(event))
-    return res.status(400).json({ error: 'Unknown event.' });
-  try {
-    const sandbox = await runInSandbox(() => ready(refill ? { force: true, event } : {}));
-    return res.status(200).json({ sandbox, build: BUILD.id, players: Object.keys(PLAYERS) });
-  } catch (err) {
-    console.error('Test player:', err.message);
-    return res.status(503).json({ error: 'The sandbox is not ready.', code: 'not_ready' });
-  }
+  if (
+    (what === 'refill' && event !== 'none' && !EVENT_POOL.includes(event)) ||
+    (what === 'set' && !PLAYER_SETS.includes(String(req.body?.what)))
+  )
+    return res.status(400).json({ error: 'Unknown event or change.' });
+  return runInSandbox(async () => {
+    const { uid, name } = PLAYERS[who];
+    let sandbox;
+    let set;
+    try {
+      sandbox = await ready(what === 'refill' ? { force: true, event } : {});
+      if (what === 'set') set = await setUp(req, uid);
+    } catch (err) {
+      console.error('Test player:', err.message);
+      return res.status(503).json({ error: 'The sandbox is not ready.', code: 'not_ready' });
+    }
+    // (in WLO, as the game asks; its own game, so no WLO player meets it)
+    if (what === 'play')
+      return lanternPage(req, res, { session: { uid, name, alliance: 'WLO' }, steward: false });
+    return res.status(200).json({
+      sandbox,
+      build: BUILD.id,
+      players: Object.keys(PLAYERS),
+      ...(set ? { set } : {}),
+    });
+  });
 }
