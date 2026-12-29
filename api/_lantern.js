@@ -426,8 +426,17 @@ export const CROWD_KEEP = 12;
 export const TOWNSFOLK = 16;
 // Then those for coins (owner, 2026-12-29: the raven, "purchasable (coins) characters"; the
 // twenty before it stay free): bought once, kept, listed by number in the player's `figures`.
-export const VILLAGERS = 21;
-export const PAID_FIGURES = { 21: { cost: 200 } };
+// The two plague doctors, a man and a woman, are one purchase: `with` names the number it's
+// kept under, so buying either gives both.
+export const VILLAGERS = 23;
+export const PAID_FIGURES = {
+  21: { cost: 200 },
+  22: { cost: 400 },
+  23: { cost: 400, with: 22 },
+};
+/** Whether a figure for coins is a player's already (their `figures`, by number as text). */
+export const ownsFigure = (figures, n) =>
+  (figures || []).includes(String(PAID_FIGURES[n]?.with || n));
 /** A player's chosen figure (1 to VILLAGERS), or 0: chosen for them. */
 export const villagerPick = (v) => {
   const n = Number(v);
@@ -463,12 +472,14 @@ export async function chooseVillager({ uid, id, env = process.env }) {
   if (paid) {
     const [done, coins] = await store(
       [
-        ['EVAL', BUY_COSMETIC, 1, key, String(n), paid.cost, 'figures', 'villager'],
+        ['EVAL', BUY_COSMETIC, 1, key, String(paid.with || n), paid.cost, 'figures', 'villager'],
         ['HGET', key, 'coins'],
       ],
       { env },
     );
     if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: paid.cost };
+    // (the script puts on the number it's kept under: the other of the pair goes on now)
+    if (paid.with) await store([['HSET', key, 'villager', String(n)]], { env });
     return { result: 'ok', villager: n, bought: Number(done) === 1 };
   }
   await store([['HSET', key, 'villager', n ? String(n) : '']], { env });

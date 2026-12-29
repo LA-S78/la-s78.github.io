@@ -2895,7 +2895,7 @@
   border-color: var(--ln-brass);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--ln-brass) 45%, transparent);
 }
-/* One for coins (the raven), until it's theirs: its price along the foot of its picture */
+/* One for coins, until it's theirs: its price along the foot of its picture */
 .ln-char-price {
   position: absolute;
   inset: auto 0 0;

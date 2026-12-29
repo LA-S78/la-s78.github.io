@@ -15,6 +15,9 @@ The raven (owner, 2026-12-29; _art/lantern-villagers/raven.jpg): number 21, boug
 tall as the cat beside the others (RAVEN), its file twice that so it stays sharp on a wide screen,
 and a little lighter than painted: at night, on a phone, its own blue-black was lost.
 
+The plague doctors, a man and a woman (owner, 2026-12-29; plague-1.jpg and plague-2.jpg): numbers
+22 and 23, bought together with coins. DOCTOR tall, a little lighter than painted too.
+
     python3 -I _scripts/lantern_villagers.py
 """
 import os
@@ -29,14 +32,21 @@ FACE = 96  # the picker's face crops (face-<n>.webp)
 HEIGHT = 300  # the tallest figure's height in the files (shown at most ~130 px, twice over)
 ANIMAL = 190  # the largest animal's height, on the same scale
 RAVEN = 106  # the raven's, likewise
+DOCTOR = 306  # the plague doctors', hat and all
 
 
-def cut(path):
-    """The picture's figures, left to right: [(RGBA array, height in the source)]."""
+def cut(path, teal=False):
+    """The picture's figures, left to right: [(RGBA array, height in the source)].
+
+    teal: the figure has blue-green things of its own (the plague doctors' flasks), so only
+    the background's much stronger green is cut, and only the edges lose their green tinge.
+    """
     rgb = np.asarray(Image.open(path).convert('RGB')).astype(np.float32)
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     # How green: 0 on the figure, 1 on the background
-    green = np.clip((g - np.maximum(r, b)) / 90.0, 0, 1)
+    lead = g - np.maximum(r, b)
+    green = np.clip((lead - 70) / 110.0, 0, 1) if teal else np.clip(lead / 90.0, 0, 1)
+    edge = ndimage.binary_dilation(green > 0.5, iterations=5) if teal else np.ones(green.shape, bool)
     alpha = 1 - green
     solid = ndimage.binary_opening(alpha > 0.5, iterations=2)
     labels, _ = ndimage.label(solid)
@@ -58,7 +68,7 @@ def cut(path):
         part = rgb[ys, xs].copy()
         # Spill: where green still leads on a soft edge, bring it down to the other two
         lim = np.maximum(part[..., 0], part[..., 2])
-        part[..., 1] = np.minimum(part[..., 1], lim + 8)
+        part[..., 1] = np.where(edge[ys, xs], np.minimum(part[..., 1], lim + 8), part[..., 1])
         a = np.asarray(Image.fromarray((a * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(0.8))) / 255.0
         a = np.clip((a - 0.35) / 0.5, 0, 1)
         figs.append((np.dstack([part, a * 255]).astype('uint8'), bx[0].stop - bx[0].start))
@@ -79,16 +89,24 @@ def main():
     lit = raven[0][0].astype(np.float32)
     lit[..., :3] = np.clip(lit[..., :3] * 1.22 + 6, 0, 255)
     figs += [(lit.astype('uint8'), raven[0][1])]
+    for n in (1, 2):
+        doctor = cut(os.path.join(SRC, f'plague-{n}.jpg'), teal=True)
+        assert len(doctor) == 1, len(doctor)
+        lit = doctor[0][0].astype(np.float32)
+        lit[..., :3] = np.clip(lit[..., :3] * 1.12 + 4, 0, 255)
+        figs += [(lit.astype('uint8'), doctor[0][1])]
     big = max(h for _, h in animals)
     # One scale for all: the first eight's tallest is HEIGHT (so later pictures don't resize them)
     tallest = max(h for _, h in figs[:8])
     heights = []
     for i, (arr, _) in enumerate(figs, start=1):
         img = Image.fromarray(arr, 'RGBA')
-        animal = i > 16
+        animal = 16 < i < 22
         scale = ANIMAL / big if animal else HEIGHT / tallest
         if i == 21:
             scale = 2 * RAVEN / raven[0][1]
+        if i in (22, 23):
+            scale = DOCTOR / figs[i - 1][1]
         if i == 20:  # (the cat's file twice its size too: it sits nearer than the rest stand)
             scale *= 2
         img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
@@ -120,7 +138,7 @@ def main():
         fdest = os.path.join(OUT, f'face-{i}.webp')
         face.save(fdest, 'WEBP', quality=82, method=6)
         print(i, img.size, os.path.getsize(dest), os.path.getsize(fdest))
-        heights.append(round(img.height / 2) if i >= 20 else img.height)
+        heights.append(round(img.height / 2) if i in (20, 21) else img.height)
     print('VILLAGER_H =', heights)
 
 

@@ -286,6 +286,8 @@ Pick 3 to 5 players, ideally in different time zones.
       on it. The first press asks, the second buys it; it then changes back and forth for free. Stoke:
       your raven sits on a crate or barrel (a cat too, if one is free), its feet on the top,
       and others see it. Everyone at the fire has a shadow falling away from it.
+- [ ] **The plague doctors:** after the townsfolk in Your character, 400 on each. Buying one takes the
+      price off both, and changing between them is free.
 - [ ] **Black flame and lit scenes:** buy 🖤 Black (300 coins) and stoke: the brazier's flame is
       black with a thin white edge, and the page's embers are dark smoke with white sparks. On
       Christmas or New Year the courtyard is dark while the fire is cold and lights up in the

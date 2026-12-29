@@ -1230,12 +1230,22 @@ const SPOTS = [
   [0.29, 0.92],
 ];
 // Each picture's height, of the first eight's tallest at 300 (_scripts/lantern_villagers.py)
-// (17 to 20 are the animals: St Bernard, sheepdog, fox, cat)
+// (17 to 20 are the animals: St Bernard, sheepdog, fox, cat; 21 the raven, 22 and 23 the plague doctors)
 const VILLAGER_H = [
   280, 256, 257, 190, 302, 280, 270, 274, 293, 282, 269, 275, 276, 284, 266, 193, 190, 165, 141,
-  106, 106,
+  106, 106, 308, 308,
 ];
-const ANIMALS = ['stbernard', 'sheepdog', 'fox', 'cat', 'raven'];
+// The named ones, by number (the townsfolk before them have none)
+const FIGURE_NAMES = {
+  17: 'stbernard',
+  18: 'sheepdog',
+  19: 'fox',
+  20: 'cat',
+  21: 'raven',
+  22: 'plague_m',
+  23: 'plague_f',
+};
+const PEOPLE_TOO = [22, 23]; // shown with the townsfolk in the picker, not the animals
 // The two outer places (OUTER) are behind the scene's front objects (its crates, sacks and
 // gifts): a grown figure shows from the waist up there, but a short one (a child, an animal)
 // was mostly hidden, the cat all but its ears (found 2026-12-26). So a short figure takes one
@@ -2805,8 +2815,8 @@ async function useLook(btn) {
 /**
  * The player's character at the fire (owner, 2026-12-23): a line with the one that stands for
  * them, opening a grid of the townsfolk's faces, four across (so sixteen stay four short rows
- * on a phone). A press chooses at once: it's free, but for one for coins (the raven), whose price
- * is on it until it's theirs and whose first press asks. "Surprise me" leaves it to the game.
+ * on a phone). A press chooses at once: it's free, but for those for coins, whose price
+ * is on them until they're theirs and whose first press asks. "Surprise me" leaves it to the game.
  */
 function drawChars() {
   const v = state.data.villager;
@@ -2823,7 +2833,7 @@ function drawChars() {
   }</span><span class="ln-pick-text"><strong>${esc(t(worn ? 'char_yours' : 'char_auto_on'))}</strong><span>${esc(t('char_change'))}</span></span>`;
   const people = Math.min(v.people || v.count, v.count);
   const nameOf = (n) =>
-    !n ? t('char_auto') : n > people ? t(`char_${ANIMALS[n - people - 1]}`) : t('char_n', { n });
+    !n ? t('char_auto') : FIGURE_NAMES[n] ? t(`char_${FIGURE_NAMES[n]}`) : t('char_n', { n });
   const paid = (n) =>
     `<li><button type="button" class="ln-char is-paid" data-villager="${n}" data-cost="${esc(num(v.paid[n].cost))}" data-label="${esc(num(v.paid[n].cost))}"${state.busy ? ' disabled' : ''}><img src="/images/lantern/villagers/face-${n}.webp" alt="${esc(nameOf(n))}" width="96" height="96" loading="lazy" decoding="async" /><b class="ln-char-price">${coinsBtn(num(v.paid[n].cost))}</b></button></li>`;
   const tile = (n) => (v.paid?.[n] && !v.paid[n].owned ? paid(n) : free(n));
@@ -2835,11 +2845,12 @@ function drawChars() {
     }</button></li>`;
   // The townsfolk, then the animals under a heading of their own (owner, 2026-12-26)
   const all = Array.from({ length: Math.min(v.count, VILLAGER_H.length) }, (_, i) => i + 1);
+  const person = (n) => n <= people || PEOPLE_TOO.includes(n);
   $('ln-char-grid').innerHTML =
-    [0, ...all.filter((n) => n <= people)].map(tile).join('') +
-    (all.length > people
+    [0, ...all.filter(person)].map(tile).join('') +
+    (all.some((n) => !person(n))
       ? `<li class="ln-char-head">${esc(t('char_animals'))}</li>${all
-          .filter((n) => n > people)
+          .filter((n) => !person(n))
           .map(tile)
           .join('')}`
       : '');

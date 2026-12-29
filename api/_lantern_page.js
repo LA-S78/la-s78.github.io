@@ -122,6 +122,7 @@ import {
   saveTheme,
   THEME_MODES,
   PAID_FIGURES,
+  ownsFigure,
   VILLAGERS,
   TOWNSFOLK,
   chooseVillager,
@@ -389,7 +390,7 @@ async function view(
       paid: Object.fromEntries(
         Object.entries(PAID_FIGURES).map(([n, f]) => [
           n,
-          { cost: f.cost, owned: (me.figures || []).includes(n) },
+          { cost: f.cost, owned: ownsFigure(me.figures, n) },
         ]),
       ),
     },
@@ -789,7 +790,7 @@ export async function lanternPage(req, res, { session, steward }) {
       return answer({ result: out });
     }
     if (action === 'lantern-villager') {
-      // Which figure stands for them in the scene (0: chosen for them; the raven is for coins)
+      // Which figure stands for them in the scene (0: chosen for them; some are for coins)
       const out = await chooseVillager({ uid, id: req.body?.villager });
       if (out.bought) await count('buy');
       return answer({ result: out });
