@@ -797,6 +797,11 @@
       ]
     },
     {
+      "name": "fire-demo",
+      "description": "Practise the Lantern's events: bring the practice fire down here (Stewards start it)",
+      "type": 1
+    },
+    {
       "name": "fire-stats",
       "description": "Keep the Lantern Lit's leaderboards",
       "type": 1,

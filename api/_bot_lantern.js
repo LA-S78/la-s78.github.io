@@ -447,7 +447,7 @@ async function artReady(b, now, site, theme, env = process.env) {
   );
 }
 
-function eventArt(ev) {
+export function eventArt(ev) {
   if (!ev) return null;
   if (ev.kind === 'gale') return ev.on ? 'gale' : null;
   if (ev.kind === 'damp') return ev.on ? 'damp' : null;
@@ -473,7 +473,7 @@ function eventArt(ev) {
 }
 
 /** An event's line on the message, with the stickers helpers found once it's solved. */
-function eventLine(ev) {
+export function eventLine(ev) {
   const gifts = (ev.gifts || []).map((g) => giftLine({ ...g, name: plain(g.name), mine: false }));
   return [eventText(ev), ...gifts].filter(Boolean).join(' ');
 }
@@ -728,7 +728,7 @@ const torchRow = (lit) => lit.map((on) => (on ? '🏮' : '⚫')).join(' ');
  * The running event's buttons: 🛡️ Shield the flame, the thief's barrels (searched: off), 🪙
  * Chip in for the caravan, or 🪵 Dry the wood and 🔥 dry kindling.
  */
-function eventRow(ev) {
+export function eventRow(ev) {
   if (!ev?.on) return null;
   if (ev.kind === 'caravan') {
     return {
@@ -1457,7 +1457,7 @@ const levelLine = (xpTotal, gained) => {
 };
 
 /** Who may play: someone on WLO's server, with the store set up. An answer when not. */
-function refusal(ctx) {
+export function refusal(ctx) {
   const guild = ctx.interaction.guild_id;
   if (!wloGuild() || guild !== wloGuild()) return say('bot_lantern.wlo_only');
   if (!lanternReady()) return say('bot_lantern.not_ready');

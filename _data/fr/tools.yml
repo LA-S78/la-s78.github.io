@@ -2567,6 +2567,7 @@ lantern:
   rider_label: Qui est Kek ?
   rider_note: Kek peut chevaucher le dragon. Choisissez le joueur une fois ; un changement de nom n'a pas d'importance.
   rider_none: Personne
+  rider_saved: Enregistré.
   pool_winter: Hiver
   pool_winter_note: Dans les scènes de Noël et du Nouvel An
   pool_imps: Bataille de boules de neige
@@ -2747,6 +2748,7 @@ lantern:
   works_over: 'Le favori du ciel : {colours} ! +{coins} pièces chacun pour {names}.'
   works_none: 'Aucune fusée n''est partie : personne n''a choisi de couleur.'
   feed_rocket: "{name} a choisi une couleur pour le ciel"
+  dragon_title: Chut… un dragon dort
   imps_title: Bataille de boules de neige !
   imps_text: Frappez les diablotins du givre avant qu'ils ne lancent des boules de neige sur le feu {when}.
   imps_mine: Toutes vos boules de neige sont lancées. Les diablotins lancent les leurs {when}.
