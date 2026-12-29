@@ -282,6 +282,10 @@ Pick 3 to 5 players, ideally in different time zones.
       page still have the book's top and bottom). Buy and stoke a flame colour: the ring, the
       book and the shop's pictures turn to it (yours, whoever stoked last). Choose Plain frame / Plain book to go
       back (no second charge to show them again).
+- [ ] **The raven and the perches:** the Style tab's Your character shows the raven last, with 200
+      on it. The first press asks, the second buys it; it then changes back and forth for free. Stoke:
+      your raven sits up on the wall or a sign (a cat on a crate or barrel), its feet on the thing,
+      and others see it. Everyone at the fire has a shadow falling away from it.
 - [ ] **Black flame and lit scenes:** buy 🖤 Black (300 coins) and stoke: the brazier's flame is
       black with a thin white edge, and the page's embers are dark smoke with white sparks. On
       Christmas or New Year the courtyard is dark while the fire is cold and lights up in the

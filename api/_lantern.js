@@ -81,6 +81,7 @@ import { alertEvent, alertLater } from './_lantern_alerts.js';
 import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
 import {
   BELLOWS_STEP,
+  BUY_COSMETIC,
   LUCKY_STEP,
   RESERVE_STEP,
   boostOf,
@@ -416,13 +417,17 @@ export function applyStoke(
  * (images/lantern/villagers/) on the scene's floor for each, with their name in the game.
  */
 export const CROWD_MS = 15 * MIN;
-export const CROWD_KEEP = 12; // kept on the beacon
-export const CROWD_SHOWN = 6; // the scene's standing places
+// Kept on the beacon, and all sent to the page, which knows its scene's places (six on the floor
+// and the perches, js/lantern.js drawCrowd) and counts those left over
+export const CROWD_KEEP = 12;
 // The figures a player can choose: the townsfolk (1 to TOWNSFOLK), then the animals (owner,
 // 2026-12-26: a St Bernard, a sheepdog, a fox and a cat). The game itself only ever gives one
 // of the townsfolk to a player who hasn't chosen, so nobody's figure changed when the animals came.
 export const TOWNSFOLK = 16;
-export const VILLAGERS = 20;
+// Then those for coins (owner, 2026-12-29: the raven, "purchasable (coins) characters"; the
+// twenty before it stay free): bought once, kept, listed by number in the player's `figures`.
+export const VILLAGERS = 21;
+export const PAID_FIGURES = { 21: { cost: 200 } };
 /** A player's chosen figure (1 to VILLAGERS), or 0: chosen for them. */
 export const villagerPick = (v) => {
   const n = Number(v);
@@ -445,13 +450,28 @@ const crowdWith = (crowd, { uid, name, fig }, now) =>
     : crowd || [];
 /**
  * A player chooses which of the townsfolk stands for them (owner, 2026-12-23), 0 for "chosen
- * for me". Free. Seen by the others from their next stoke or claim (the beacon's list is
- * written then); their own page shows it at once. Returns { result: 'ok', villager } or 'none'.
+ * for me". Free, but for PAID_FIGURES, bought first if they haven't (the coins and the figure
+ * change hands in one script, so two presses at once can't pay twice). Seen by the others from their next stoke or claim (the beacon's list is
+ * written then); their own page shows it at once. Returns { result: 'ok', villager, bought? },
+ * 'poor' ({ coins, cost }) or 'none'.
  */
 export async function chooseVillager({ uid, id, env = process.env }) {
   const n = Number(id) || 0;
   if (n !== 0 && !villagerPick(n)) return { result: 'none' };
-  await store([['HSET', keys(env, uid).player, 'villager', n ? String(n) : '']], { env });
+  const key = keys(env, uid).player;
+  const paid = PAID_FIGURES[n];
+  if (paid) {
+    const [done, coins] = await store(
+      [
+        ['EVAL', BUY_COSMETIC, 1, key, String(n), paid.cost, 'figures', 'villager'],
+        ['HGET', key, 'coins'],
+      ],
+      { env },
+    );
+    if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: paid.cost };
+    return { result: 'ok', villager: n, bought: Number(done) === 1 };
+  }
+  await store([['HSET', key, 'villager', n ? String(n) : '']], { env });
   return { result: 'ok', villager: n };
 }
 /** Which of the townsfolk a player is: always the same one, from their ID (which isn't sent). */
@@ -835,6 +855,9 @@ export function playerOf(h) {
     // Flame colours (api/_lantern_flames.js): the one worn ('' = gold) and those bought
     flame: h.flame || '',
     villager: villagerPick(h.villager),
+    figures: String(h.figures || '')
+      .split(',')
+      .filter(Boolean),
     flames: String(h.flames || '')
       .split(',')
       .filter(Boolean),
@@ -1490,7 +1513,7 @@ function crowdView(b, uid, now) {
   const here = (Array.isArray(b.crowd) ? b.crowd : []).filter((c) => now - c.at < CROWD_MS);
   // Each their own of the townsfolk where it can be: the one after, when theirs is taken by
   // someone who came before (so a player mostly keeps theirs)
-  const shown = here.slice(-CROWD_SHOWN);
+  const shown = here.slice(-CROWD_KEEP);
   // (those who chose theirs keep it, even two the same)
   const taken = new Set(shown.map((c) => villagerPick(c.fig)).filter(Boolean));
   const figOf = (c) => {
@@ -1507,7 +1530,6 @@ function crowdView(b, uid, now) {
       at: c.at,
       ...(uid && c.uid === uid ? { mine: true } : {}),
     })),
-    crowdMore: Math.max(0, here.length - CROWD_SHOWN),
   };
 }
 export function beaconView(b, uid, now, { reveal = false } = {}) {

@@ -121,6 +121,7 @@ import {
   readPost,
   saveTheme,
   THEME_MODES,
+  PAID_FIGURES,
   VILLAGERS,
   TOWNSFOLK,
   chooseVillager,
@@ -380,7 +381,18 @@ async function view(
     // Ember styles (api/_lantern_embers.js): each with its price, the one worn, the switch
     embers: emberList(me),
     // The one of the townsfolk who stands for them at the fire (0: chosen for them), of how many
-    villager: { worn: me.villager || 0, count: VILLAGERS, people: TOWNSFOLK },
+    villager: {
+      worn: me.villager || 0,
+      count: VILLAGERS,
+      people: TOWNSFOLK,
+      // Those for coins, by number: { cost, owned }
+      paid: Object.fromEntries(
+        Object.entries(PAID_FIGURES).map(([n, f]) => [
+          n,
+          { cost: f.cost, owned: (me.figures || []).includes(n) },
+        ]),
+      ),
+    },
     // Frames and album covers (api/_lantern_looks.js): each kind's list and the one worn
     looks: Object.fromEntries(LOOK_KINDS.map((k) => [k, lookList(me, k)])),
     // Coins' uses (steps S3, S4a): the Hearth, the Ember Market and rerolls
@@ -777,8 +789,10 @@ export async function lanternPage(req, res, { session, steward }) {
       return answer({ result: out });
     }
     if (action === 'lantern-villager') {
-      // Which of the townsfolk stands for them in the scene (free; 0: chosen for them)
-      return answer({ result: await chooseVillager({ uid, id: req.body?.villager }) });
+      // Which figure stands for them in the scene (0: chosen for them; the raven is for coins)
+      const out = await chooseVillager({ uid, id: req.body?.villager });
+      if (out.bought) await count('buy');
+      return answer({ result: out });
     }
     if (action === 'lantern-achshiny') {
       // An achievement's Shiny bought, while they hold it (api/_lantern_titles.js)

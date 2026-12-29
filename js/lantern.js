@@ -1233,9 +1233,9 @@ const SPOTS = [
 // (17 to 20 are the animals: St Bernard, sheepdog, fox, cat)
 const VILLAGER_H = [
   280, 256, 257, 190, 302, 280, 270, 274, 293, 282, 269, 275, 276, 284, 266, 193, 190, 165, 141,
-  106,
+  106, 106,
 ];
-const ANIMALS = ['stbernard', 'sheepdog', 'fox', 'cat'];
+const ANIMALS = ['stbernard', 'sheepdog', 'fox', 'cat', 'raven'];
 // The two outer places (OUTER) are behind the scene's front objects (its crates, sacks and
 // gifts): a grown figure shows from the waist up there, but a short one (a child, an animal)
 // was mostly hidden, the cat all but its ears (found 2026-12-26). So a short figure takes one
@@ -1245,6 +1245,42 @@ const OUTER = [2, 3];
 const isShort = (fig) => VILLAGER_H[fig - 1] <= SHORT_H;
 const CROWD_MS = 15 * 60 * 1000;
 const crowdSpots = new Map(); // name → spot
+/**
+ * Perches (owner, 2026-12-29: "Can it be programmed to sit on top of scene objects?"): the raven
+ * and the cat sit on a scene's things while there's room, and stand on the floor with the others
+ * when there isn't. `at`: the middle of their feet, on the middle of the thing's top (px of the
+ * scene's 1400 × 1050, read off its picture); `size`: 1 for the nearest; `high`: a raven's only
+ * (a cat keeps to crates and barrels), and ravens take those first; `by`: the floor place
+ * (SPOTS) partly behind it, which a newcomer takes last.
+ */
+const PERCH_W = 1400;
+const PERCH_H = 1050;
+const PERCHES = {
+  courtyard: [
+    { at: [1262, 367], size: 0.85, high: true }, // the tavern's sign
+    { at: [423, 170], size: 0.7, high: true }, // the wall over the banner
+    { at: [314, 958], size: 1, by: 5 }, // the front barrel
+    { at: [74, 826], size: 0.95, by: 3 }, // the crate
+  ],
+  christmas: [
+    { at: [907, 130], size: 0.7, high: true }, // the wall's gaps either side of the wreath
+    { at: [495, 130], size: 0.7, high: true },
+    { at: [1314, 860], size: 1, by: 2 }, // the crates
+    { at: [90, 860], size: 1, by: 3 },
+  ],
+  newyear: [
+    { at: [897, 165], size: 0.7, high: true }, // the wall either side of the arch
+    { at: [430, 165], size: 0.7, high: true },
+    { at: [1122, 976], size: 1 }, // the crate by the table
+    { at: [297, 975], size: 0.9, by: 5 }, // the crate with the bow
+  ],
+};
+// Where the middle of their feet is in their picture (across, down)
+const CAT = 20;
+const RAVEN = 21;
+const PERCHERS = { [CAT]: [0.5, 0.95], [RAVEN]: [0.61, 0.925] };
+const crowdPerches = new Map(); // name → perch
+let perchScene = '';
 /**
  * The townsfolk's names kept off one another: each starts over its own figure's head, and one
  * that would lie on another's (neighbours stand close, and a child's name starts lower) is
@@ -1265,8 +1301,10 @@ function spreadNames() {
   }
   const box = (l) => ({ x: l.offsetLeft - l.offsetWidth / 2, w: l.offsetWidth, h: l.offsetHeight });
   const placed = [];
+  const top = (b) => Math.min(b.y, H - b.h); // (a raven's on the wall: not cut off by the top)
   for (const l of labels.sort((p, q) => Number(p.dataset.bottom) - Number(q.dataset.bottom))) {
     const b = { ...box(l), y: (Number(l.dataset.bottom) / 100) * H };
+    b.y = top(b);
     // (y: its bottom edge, up from the stage's floor; raised past each one it would touch)
     for (let moved = true, n = 0; moved && n < 8; n++) {
       moved = false;
@@ -1293,21 +1331,50 @@ if ('ResizeObserver' in window && $('ln-names'))
   new ResizeObserver(spreadNames).observe($('ln-names'));
 else window.addEventListener('resize', spreadNames);
 document.fonts?.ready.then(spreadNames);
+/**
+ * Who sits where: a raven or a cat keeps its perch while it stays, and a newcomer takes a free
+ * one (the newest first). Everyone else, and those left over, are for the floor.
+ */
+function takePerches(here, figOf) {
+  const scene = PERCHES[$('ln-app').dataset.lnTheme] ? $('ln-app').dataset.lnTheme : '';
+  if (scene !== perchScene) crowdPerches.clear();
+  perchScene = scene;
+  const perches = PERCHES[scene] || [];
+  const fits = (fig, p) => fig === RAVEN || (fig === CAT && !p.high);
+  for (const [name, i] of [...crowdPerches]) {
+    const c = here.find((x) => x.name === name);
+    if (!c || !fits(figOf(c), perches[i])) crowdPerches.delete(name);
+  }
+  for (const c of [...here].reverse()) {
+    const fig = figOf(c);
+    if (crowdPerches.has(c.name) || !PERCHERS[fig]) continue;
+    const taken = new Set(crowdPerches.values());
+    const free = perches.findIndex((p, i) => !taken.has(i) && fits(fig, p));
+    if (free >= 0) crowdPerches.set(c.name, free);
+  }
+  return perches;
+}
 function drawCrowd() {
   const box = $('ln-crowd');
-  if (!box) return;
+  const perched = $('ln-perched');
+  if (!box || !perched) return;
   const b = state.data.beacon;
   const now = serverNow();
-  const here = (b.crowd || []).filter((c) => now - c.at < CROWD_MS && VILLAGER_H[c.fig - 1]);
-  for (const name of [...crowdSpots.keys()])
-    if (!here.some((c) => c.name === name)) crowdSpots.delete(name);
+  const all = (b.crowd || []).filter((c) => now - c.at < CROWD_MS && VILLAGER_H[c.fig - 1]);
   // (their own: the one they chose shows at once; the live news doesn't say whose: by name)
   const figOf = (c) =>
     ((c.mine || c.name === state.data.me?.name) && state.data.villager?.worn) || c.fig;
+  const perches = takePerches(all, figOf);
+  // The floor is for the newest of the rest
+  const here = all.filter((c) => !crowdPerches.has(c.name)).slice(-SPOTS.length);
+  for (const name of [...crowdSpots.keys()])
+    if (!here.some((c) => c.name === name)) crowdSpots.delete(name);
+  const behind = new Set([...crowdPerches.values()].map((i) => perches[i].by));
+  const order = SPOTS.map((_, i) => i).sort((p, q) => behind.has(p) - behind.has(q));
   for (const c of here) {
     if (crowdSpots.has(c.name)) continue;
-    const free = SPOTS.findIndex((_, i) => ![...crowdSpots.values()].includes(i));
-    if (free >= 0) crowdSpots.set(c.name, free);
+    const free = order.find((i) => ![...crowdSpots.values()].includes(i));
+    if (free !== undefined) crowdSpots.set(c.name, free);
   }
   // A short figure in an outer place: to a free open one, else places changed with a grown
   // figure on open floor (the one on its own side first, so nobody crosses the fire)
@@ -1332,45 +1399,67 @@ function drawCrowd() {
       crowdSpots.set(c.name, grown);
     }
   }
-  const want = new Map(here.filter((c) => crowdSpots.has(c.name)).map((c) => [c.name, c]));
-  for (const el of [...box.children]) if (!want.has(el.dataset.name)) el.remove();
+  const want = new Map(
+    all.filter((c) => crowdSpots.has(c.name) || crowdPerches.has(c.name)).map((c) => [c.name, c]),
+  );
+  const drawn = () => [...box.children, ...perched.children];
+  for (const el of drawn()) if (!want.has(el.dataset.name)) el.remove();
   for (const [name, c] of want) {
     // (the live news doesn't say whose: by name then)
     const mine = c.mine || name === state.data.me?.name;
     // Their own: the one they chose shows at once (the others see it from their next stoke)
     const fig = figOf(c);
-    const spot = crowdSpots.get(name);
-    const was = [...box.children].find((el) => el.dataset.name === name);
-    if (was && Number(was.dataset.fig) === fig && Number(was.dataset.spot) === spot) continue;
+    const perch = perches[crowdPerches.get(name)];
+    const spot = perch
+      ? `${perchScene}-${crowdPerches.get(name)}` // (a perch's own, so a change of scene moves them)
+      : String(crowdSpots.get(name));
+    const was = drawn().find((el) => el.dataset.name === name);
+    if (was && Number(was.dataset.fig) === fig && was.dataset.spot === spot) continue;
     was?.remove();
-    const [x, y] = SPOTS[spot];
+    const [x, y] = perch
+      ? [perch.at[0] / PERCH_W, perch.at[1] / PERCH_H]
+      : SPOTS[crowdSpots.get(name)];
+    const left = x < 0.5;
     const el = document.createElement('div');
     el.className = `ln-villager${mine ? ' is-mine' : ''}`;
     el.dataset.name = name;
     el.dataset.fig = String(fig);
-    el.dataset.spot = String(spot);
-    el.dataset.side = x < 0.5 ? 'l' : 'r';
+    el.dataset.spot = spot;
+    el.dataset.side = left ? 'l' : 'r';
     el.style.left = `${x * 100}%`;
     el.style.bottom = `${(1 - y) * 100}%`;
     // Nearer ones a little bigger, and in front
     // (the size of an event's thief or trader: owner, 2026-12-23; neighbours overlap a little)
-    el.style.height = `${33 * (0.82 + 0.9 * (y - 0.7)) * (VILLAGER_H[fig - 1] / 300)}%`;
+    const size = perch ? perch.size : 0.82 + 0.9 * (y - 0.7);
+    el.style.height = `${33 * size * (VILLAGER_H[fig - 1] / 300)}%`;
     el.style.zIndex = String(Math.round(y * 100));
+    if (perch) {
+      el.classList.add('is-perched');
+      el.dataset.perch = perch.high ? 'high' : 'low';
+      // Its feet, not its picture's middle, are on the perch (the picture is turned on the right)
+      const [across, down] = PERCHERS[fig];
+      el.style.setProperty('--ln-feet-x', `${-(left ? across : 1 - across) * 100}%`);
+      el.style.setProperty('--ln-feet-y', `${(1 - down) * 100}%`);
+    } else if (y > 0.89) el.classList.add('is-near');
     const img = document.createElement('img');
     img.src = `/images/lantern/villagers/${fig}.webp`;
     img.alt = '';
     img.decoding = 'async';
-    el.append(img);
-    box.append(el);
+    // Its shadow: the same picture, laid on the floor away from the fire (77-lantern.css)
+    const shade = img.cloneNode();
+    shade.className = 'ln-shade';
+    el.append(shade, img);
+    (perch ? perched : box).append(el);
   }
   // Their names in a layer of their own, over the brazier (the townsfolk stand behind it,
   // and it hid part of a name: owner, 2026-12-23)
   $('ln-names')?.replaceChildren(
-    ...[...box.children].map((el) => {
+    ...drawn().map((el) => {
       const label = document.createElement('span');
       label.className = `ln-villager-name${el.classList.contains('is-mine') ? ' is-mine' : ''}`;
       label.textContent = el.dataset.name;
       label.dataset.side = el.dataset.side;
+      if (el.dataset.perch) label.dataset.perch = el.dataset.perch;
       label.dataset.left = String(parseFloat(el.style.left));
       label.style.left = el.style.left;
       label.dataset.bottom = String(parseFloat(el.style.bottom) + parseFloat(el.style.height));
@@ -1379,7 +1468,8 @@ function drawCrowd() {
     }),
   );
   spreadNames();
-  box.dataset.more = b.crowdMore > 0 ? `+${b.crowdMore}` : '';
+  const more = all.length - want.size;
+  box.dataset.more = more > 0 ? `+${more}` : '';
 }
 
 /** The Hearth's upgrades with their progress, and the boosters, with what the player can do. */
@@ -2715,7 +2805,8 @@ async function useLook(btn) {
 /**
  * The player's character at the fire (owner, 2026-12-23): a line with the one that stands for
  * them, opening a grid of the townsfolk's faces, four across (so sixteen stay four short rows
- * on a phone). A press chooses at once: it's free. "Surprise me" leaves it to the game.
+ * on a phone). A press chooses at once: it's free, but for one for coins (the raven), whose price
+ * is on it until it's theirs and whose first press asks. "Surprise me" leaves it to the game.
  */
 function drawChars() {
   const v = state.data.villager;
@@ -2731,8 +2822,13 @@ function drawChars() {
       : '<span class="ln-char-any" aria-hidden="true">?</span>'
   }</span><span class="ln-pick-text"><strong>${esc(t(worn ? 'char_yours' : 'char_auto_on'))}</strong><span>${esc(t('char_change'))}</span></span>`;
   const people = Math.min(v.people || v.count, v.count);
-  const tile = (n) =>
-    `<li><button type="button" class="ln-char${n === worn ? ' is-worn' : ''}" data-villager="${n}" aria-pressed="${n === worn}"${state.busy ? ' disabled' : ''} aria-label="${esc(!n ? t('char_auto') : n > people ? t(`char_${ANIMALS[n - people - 1]}`) : t('char_n', { n }))}">${
+  const nameOf = (n) =>
+    !n ? t('char_auto') : n > people ? t(`char_${ANIMALS[n - people - 1]}`) : t('char_n', { n });
+  const paid = (n) =>
+    `<li><button type="button" class="ln-char is-paid" data-villager="${n}" data-cost="${esc(num(v.paid[n].cost))}" data-label="${esc(num(v.paid[n].cost))}"${state.busy ? ' disabled' : ''}><img src="/images/lantern/villagers/face-${n}.webp" alt="${esc(nameOf(n))}" width="96" height="96" loading="lazy" decoding="async" /><b class="ln-char-price">${coinsBtn(num(v.paid[n].cost))}</b></button></li>`;
+  const tile = (n) => (v.paid?.[n] && !v.paid[n].owned ? paid(n) : free(n));
+  const free = (n) =>
+    `<li><button type="button" class="ln-char${n === worn ? ' is-worn' : ''}" data-villager="${n}" aria-pressed="${n === worn}"${state.busy ? ' disabled' : ''} aria-label="${esc(nameOf(n))}">${
       n
         ? `<img src="/images/lantern/villagers/face-${n}.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />`
         : `<span class="ln-char-any" aria-hidden="true">?</span><span class="ln-char-auto">${esc(t('char_auto'))}</span>`
@@ -2749,13 +2845,25 @@ function drawChars() {
       : '');
 }
 async function useVillager(btn) {
+  // (one for coins, too dear for them: said at once, rather than asked and then refused)
+  const cost = state.data.villager?.paid?.[btn.dataset.villager]?.cost;
+  const coins = state.data.me.coins || 0;
+  if (btn.dataset.cost && coins < cost)
+    return say([t('too_poor', { cost, coins })], 'bad', 'ln-shop-toast');
+  if (asksFirst(btn)) return;
   const out = await shopAction({
     action: 'lantern-villager',
     villager: Number(btn.dataset.villager),
   });
   if (!out) return;
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
   if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
-  say([t(out.villager ? 'char_now' : 'char_auto_now')], 'ok', 'ln-shop-toast');
+  say(
+    [t(out.bought ? 'char_bought' : out.villager ? 'char_now' : 'char_auto_now')],
+    'ok',
+    'ln-shop-toast',
+  );
 }
 
 /** A fire shape ('' : the brazier's own fire): stoked in from now on, or bought from the trader. */
@@ -3474,6 +3582,7 @@ function drawTheme() {
   if (!shown || (app.dataset.lnFlame || '') !== light) {
     app.dataset.lnTheme = id;
     app.classList.toggle('has-scene', id !== 'classic');
+    if (!shown) drawCrowd(); // (each scene has perches of its own)
     app.dataset.lnFlame = light;
     // The scene's light layer, tinted to the flame (_css/portal/77-lantern.css)
     if (id === 'classic') app.style.removeProperty('--ln-light');

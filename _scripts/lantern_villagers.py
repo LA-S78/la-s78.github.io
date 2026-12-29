@@ -11,6 +11,10 @@ choose; _art/lantern-villagers/animals.jpg): numbers 17 to 20, cut the same way,
 themselves as Gemini drew them with the St Bernard ANIMAL tall (the larger of two sizes the
 owner was shown: about chest-high on an adult, so the cat still reads on a phone).
 
+The raven (owner, 2026-12-29; _art/lantern-villagers/raven.jpg): number 21, bought with coins. As
+tall as the cat beside the others (RAVEN), its file twice that so it stays sharp on a wide screen,
+and a little lighter than painted: at night, on a phone, its own blue-black was lost.
+
     python3 -I _scripts/lantern_villagers.py
 """
 import os
@@ -24,6 +28,7 @@ OUT = os.path.join(ROOT, 'images', 'lantern', 'villagers')
 FACE = 96  # the picker's face crops (face-<n>.webp)
 HEIGHT = 300  # the tallest figure's height in the files (shown at most ~130 px, twice over)
 ANIMAL = 190  # the largest animal's height, on the same scale
+RAVEN = 106  # the raven's, likewise
 
 
 def cut(path):
@@ -69,6 +74,11 @@ def main():
     animals = cut(os.path.join(SRC, 'animals.jpg'))
     assert len(animals) == 4, len(animals)
     figs += animals
+    raven = cut(os.path.join(SRC, 'raven.jpg'))
+    assert len(raven) == 1, len(raven)
+    lit = raven[0][0].astype(np.float32)
+    lit[..., :3] = np.clip(lit[..., :3] * 1.22 + 6, 0, 255)
+    figs += [(lit.astype('uint8'), raven[0][1])]
     big = max(h for _, h in animals)
     # One scale for all: the first eight's tallest is HEIGHT (so later pictures don't resize them)
     tallest = max(h for _, h in figs[:8])
@@ -77,6 +87,8 @@ def main():
         img = Image.fromarray(arr, 'RGBA')
         animal = i > 16
         scale = ANIMAL / big if animal else HEIGHT / tallest
+        if i == 21:
+            scale = 2 * RAVEN / raven[0][1]
         img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
         box = img.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox()
         img = img.crop(box)
@@ -97,13 +109,16 @@ def main():
         mid = max(0, mid - side // 2) + int(np.median(head))
         left = max(0, min(img.width - side, mid - side // 2))
         top = max(0, top - side // 12)
+        if i == 21:  # (a bird's head is forward of its legs)
+            side = round(img.width * 0.62)
+            left, top = img.width - side, 0
         face = Image.new('RGBA', (side, side), (0, 0, 0, 0))
         face.paste(img.crop((left, top, min(img.width, left + side), top + side)), (0, 0))
         face = face.resize((FACE, FACE), Image.LANCZOS)
         fdest = os.path.join(OUT, f'face-{i}.webp')
         face.save(fdest, 'WEBP', quality=82, method=6)
         print(i, img.size, os.path.getsize(dest), os.path.getsize(fdest))
-        heights.append(img.height)
+        heights.append(RAVEN if i == 21 else img.height)
     print('VILLAGER_H =', heights)
 
 

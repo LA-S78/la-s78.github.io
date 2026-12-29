@@ -76,6 +76,8 @@ strings: [lantern]
         <img class="ln-strongbox" id="ln-strongbox" alt="" width="420" height="352" decoding="async" hidden>
         <!-- A scene's nearest crates and gifts, drawn again over the figures so they stand behind them -->
         <span class="ln-front" aria-hidden="true"></span>
+        <!-- The ravens and cats sitting on the scene's things (drawCrowd) -->
+        <div class="ln-crowd ln-perched" id="ln-perched" aria-hidden="true"></div>
         <!-- The townsfolk's names, over the brazier and those objects so none is hidden (drawCrowd) -->
         <div class="ln-names" id="ln-names" aria-hidden="true"></div>
         <div class="ln-damp" id="ln-damp" aria-hidden="true" hidden><span class="ln-rain"></span><span class="ln-steam"></span><span class="ln-steam"></span><img class="ln-logs" src="/images/lantern/events/logs.webp" alt="" width="300" height="214" loading="lazy" decoding="async"></div>
@@ -352,7 +354,7 @@ strings: [lantern]
           <!-- Their character at the fire (2026-12-23): one of the townsfolk, chosen or left to the game -->
           <div class="ln-shop-part ln-chars-part">
             <h3>{% include ui-icon.html name="user" %}{{ "lantern.char_title" | t }}</h3>
-            <p class="ln-shop-note">{{ "lantern.char_note2" | t }}</p>
+            <p class="ln-shop-note">{{ "lantern.char_note3" | t }}</p>
             <details class="ln-chars" id="ln-chars">
               <summary class="ln-pick" id="ln-char-pick"></summary>
               <ul class="ln-char-grid" id="ln-char-grid"></ul>
