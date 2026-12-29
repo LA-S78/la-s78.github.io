@@ -8,14 +8,14 @@
 // The time goes on in a header, signed (api/_press_stamp.js), in place of any the page sent.
 
 import { next } from '@vercel/functions/middleware';
-import { STAMP_HEADER, makeStamp } from './api/_press_stamp.js';
+import { STAMP_HEADER, arrivedAt, makeStamp } from './api/_press_stamp.js';
 
 export const config = { matcher: '/api/press', runtime: 'nodejs' };
 
 export default function middleware(request) {
   const headers = new Headers(request.headers);
   headers.delete(STAMP_HEADER);
-  const stamp = makeStamp(Date.now());
+  const stamp = makeStamp(arrivedAt(request.headers.get('x-vercel-id')));
   if (stamp) headers.set(STAMP_HEADER, stamp);
   return next({ request: { headers } });
 }
