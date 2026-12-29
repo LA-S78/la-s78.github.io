@@ -2526,6 +2526,21 @@ lantern:
   stew_all: Influisce su tutti
   stew_all_note: 'Solo per gli Steward. Ciò che modifichi qui è reale: cambia il gioco per ogni giocatore, sulla pagina e su Discord.'
   stew_test: Solo per test
+  stew_title: Strumenti dello Steward
+  stew_sub: Test, tema ed eventi. Solo gli Steward possono vederlo.
+  pool_title: Eventi che possono apparire
+  pool_count: "{n} di {total} attivi"
+  pool_seasonal: Modalità stagionale
+  pool_seasonal_on: Gli eventi stagionali attendono la propria scena.
+  pool_seasonal_off: Ogni evento attivo può apparire in qualsiasi scena.
+  pool_everyday: Quotidiano
+  pool_everyday_note: In qualsiasi scena
+  pool_gale: Burrasca
+  pool_thief: Ladro d'olio
+  pool_caravan: Carovana
+  pool_damp: Legna umida
+  pool_star: Stella cadente
+  pool_mallow: Marshmallow
   live_title: Avvia eventi o azzera
   live_note: Questi agiscono sul gioco reale. I round e gli eventi iniziano subito, per tutti. Un azzeramento non può essere annullato.
   live_wipe: Azzera tutto

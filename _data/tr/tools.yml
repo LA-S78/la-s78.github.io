@@ -2526,6 +2526,21 @@ lantern:
   stew_all: Herkesi etkiler
   stew_all_note: 'Sadece Görevliler için. Burada yaptığınız değişiklikler gerçektir: hem sayfada hem de Discord''da her oyuncu için oyunu değiştirir.'
   stew_test: Sadece test için
+  stew_title: Görevli araçları
+  stew_sub: Test etme, tema ve etkinlikler. Bunu sadece Görevliler görür.
+  pool_title: Çıkabilecek etkinlikler
+  pool_count: "{total} üzerinden {n} açık"
+  pool_seasonal: Sezonluk mod
+  pool_seasonal_on: Sezonluk etkinlikler kendi sahnelerini bekler.
+  pool_seasonal_off: Açık olan her etkinlik herhangi bir sahnede ortaya çıkabilir.
+  pool_everyday: Her gün
+  pool_everyday_note: Herhangi bir sahnede
+  pool_gale: Fırtına
+  pool_thief: Yağ hırsızı
+  pool_caravan: Kervan
+  pool_damp: Nemli odun
+  pool_star: Kayan yıldız
+  pool_mallow: Marşmelov
   live_title: Etkinlikleri başlat veya sıfırla
   live_note: Bunlar gerçek oyun üzerinde etkilidir. Turlar ve etkinlikler herkes için anında başlar. Bir sıfırlama işlemi geri alınamaz.
   live_wipe: Her şeyi sıfırla

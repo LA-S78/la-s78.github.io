@@ -2526,6 +2526,21 @@ lantern:
   stew_all: Affecte tout le monde
   stew_all_note: 'Intendants seulement. Ce que vous changez ici est réel : cela change le jeu pour chaque joueur, sur la page et dans Discord.'
   stew_test: Uniquement pour les tests
+  stew_title: Outils d'Intendant
+  stew_sub: Tests, le thème et les événements. Seuls les Intendants voient ceci.
+  pool_title: Événements pouvant survenir
+  pool_count: "{n} sur {total} activés"
+  pool_seasonal: Mode saisonnier
+  pool_seasonal_on: Les événements saisonniers attendent leur propre scène.
+  pool_seasonal_off: Chaque événement activé peut survenir dans n'importe quelle scène.
+  pool_everyday: Quotidien
+  pool_everyday_note: Dans n'importe quelle scène
+  pool_gale: Tempête
+  pool_thief: Voleur d'huile
+  pool_caravan: Caravane
+  pool_damp: Bois humide
+  pool_star: Étoile filante
+  pool_mallow: Guimauve
   live_title: Démarrer des événements, ou effacer
   live_note: Ceci agit sur le vrai jeu. Les rounds et événements commencent immédiatement, pour tout le monde. Un effacement ne peut pas être annulé.
   live_wipe: Tout effacer
