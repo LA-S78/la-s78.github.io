@@ -70,6 +70,10 @@ export const ARTS = [
   'chest',
   'chestopen',
   'star',
+  'mallow0',
+  'mallow1',
+  'mallow2',
+  'mallow3',
   ...SIGNALS,
 ];
 /** Who stands beside the brazier: their picture, and their width (in a scene; on Classic). */
@@ -99,6 +103,16 @@ const STAR = {
   scene: { w: 0.7, left: 0.16, top: 0.015, turn: 7, band: 0 },
   classic: { w: 0.92, left: 0.04, top: 0.02, turn: 7, band: 0.2 },
 };
+/** The marshmallow on its stick, over the fire (mallow-0 to -2 pale, golden and brown; -3 burning,
+ *  moving). Its picture's place in a square: the scene's own; on Classic one that puts the
+ *  brazier where the scene's stands (how wide, how far down, in brazier pictures), with a band of
+ *  night above. As the page's (.ln-mallow, 77-lantern.css). */
+const MALLOW = {
+  box: { left: 0.27, w: 0.54 },
+  scene: { size: 1, top: 0, band: 0 },
+  classic: { size: 1.91, top: -0.455, band: 0.36 },
+};
+const isMallow = (art) => /^mallow\d$/.test(String(art));
 const STATES = ['roaring', 'steady', 'smoldering', 'cold'];
 const FIRES = ['fire', ...FLAME_IDS.filter(Boolean)];
 const NAME = new RegExp(
@@ -349,6 +363,7 @@ export async function drawEventPicture(
   const damp = art === 'damp';
   const signal = isSignal(art) ? SIGNAL[classic ? 'classic' : 'scene'] : null;
   const shooting = art === 'star' ? STAR[classic ? 'classic' : 'scene'] : null;
+  const mallow = isMallow(art) ? MALLOW[classic ? 'classic' : 'scene'] : null;
   const loops = damp ? 2 : 1;
   const count = n * loops;
 
@@ -356,8 +371,9 @@ export async function drawEventPicture(
   const fig = FIGURES[art];
   const room = classic && fig ? Math.round(w * fig.room) : 0;
   const cw = w + room;
-  // (the signal lanterns and the shooting star on Classic: a band of night above the brazier)
-  const up = Math.round(h * ((signal || shooting)?.band || 0));
+  // (the signal lanterns, the shooting star and the marshmallow on Classic: a band of night
+  // above the brazier)
+  const up = Math.round(h * ((signal || shooting || mallow)?.band || 0));
   const ch = h + up;
   const thiefW = fig ? Math.round(w * (classic ? fig.classic : fig.scene)) : 0;
   const thiefPng = fig ? await sharp(overlay).resize({ width: thiefW }).png().toBuffer() : null;
@@ -395,9 +411,9 @@ export async function drawEventPicture(
   const skyPng = wind ? sky(cw, h) : null;
   // The scenes cover their whole picture, so there's no see-through layer to keep; Classic's
   // brazier stands alone, and in a gale on the night's blue (the wind needs a sky to show on)
-  const opaque = !classic || art === 'gale' || damp || Boolean(signal || shooting);
+  const opaque = !classic || art === 'gale' || damp || Boolean(signal || shooting || mallow);
   const background =
-    classic && (art === 'gale' || damp || signal || shooting)
+    classic && (art === 'gale' || damp || signal || shooting || mallow)
       ? { r: 20, g: 26, b: 42, alpha: 1 }
       : CLEAR;
   // The signal lanterns: each on its chain from the top, burning or dark, its number under it
@@ -453,6 +469,34 @@ export async function drawEventPicture(
     star = { input, left, top };
   }
 
+  // The marshmallow: one picture, or (burning) a frame of it for each of the fire's, cut to the
+  // canvas where it's wider
+  const toasts = [];
+  if (mallow) {
+    const size = w * mallow.size;
+    const left = Math.round((w - size) / 2 + size * MALLOW.box.left);
+    const top = Math.round(up + h * mallow.top);
+    const pages = (await sharp(overlay).metadata()).pages || 1;
+    for (let page = 0; page < pages; page++) {
+      const drawn = await sharp(overlay, { page })
+        .resize({ width: Math.round(size * MALLOW.box.w) })
+        .png()
+        .toBuffer({ resolveWithObject: true });
+      const x = Math.max(0, -left);
+      const y = Math.max(0, -top);
+      const input = await sharp(drawn.data)
+        .extract({
+          left: x,
+          top: y,
+          width: Math.min(drawn.info.width - x, cw - Math.max(0, left)),
+          height: Math.min(drawn.info.height - y, ch - Math.max(0, top)),
+        })
+        .png()
+        .toBuffer();
+      toasts.push({ input, left: Math.max(0, left), top: Math.max(0, top) });
+    }
+  }
+
   const raws = [];
   for (let i = 0; i < count; i++) {
     const t = i / count; // 0 → 1 over the loop
@@ -478,6 +522,8 @@ export async function drawEventPicture(
         );
       }
       layers.push(logs);
+    } else if (toasts.length) {
+      layers.push(toasts[i % toasts.length]);
     } else if (star) {
       layers.push(star);
     } else if (hung) {
@@ -589,7 +635,9 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
               ? 'gale.webp'
               : want.art === 'star'
                 ? 'star.webp'
-                : FIGURES[want.art].file,
+                : isMallow(want.art)
+                  ? `mallow-${want.art.slice(-1)}.webp`
+                  : FIGURES[want.art].file,
           ];
   const [base, front, ...arts] = await Promise.all([
     // (a coloured flame's from the picture store, else the site's copy)

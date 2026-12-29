@@ -610,6 +610,31 @@
     transform: translate(45%, 0) rotate(7deg);
   }
 }
+/* The marshmallow on its stick (an event, 2026-12-29; the owner's art, by Gemini): its picture is
+   placed in the scene's middle square, as in Discord's (MALLOW, api/_lantern_eventpic.js) */
+.ln-mallow {
+  position: absolute;
+  top: 0;
+  left: 32.75%;
+  z-index: 2;
+  width: 40.5%;
+  height: auto;
+  pointer-events: none;
+}
+.ln-mallow[hidden],
+.ln-app.is-round .ln-mallow {
+  display: none;
+}
+/* (Classic: the brazier stands alone, so there's room made above it) */
+.ln-app:not(.has-scene) .ln-mallow {
+  top: -45.5%;
+  left: 6%;
+  width: 103%;
+  max-width: none;
+}
+.ln-app:not(.has-scene) .ln-stage:has(.ln-mallow:not([hidden])) {
+  margin-top: 64px;
+}
 @keyframes ln-snow {
   to {
     background-position:
@@ -847,6 +872,41 @@
 .ln-event-acts .btn {
   flex: 1 1 auto;
   min-width: 0;
+}
+/* The marshmallow's stages: a picture each, with what it brings */
+.ln-toasting {
+  display: flex;
+  flex: 1 1 100%;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-toasting li {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 2px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ln-brass) 8%, transparent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.ln-toasting li.is-now {
+  border-color: #fbbf24;
+  background: color-mix(in srgb, #fbbf24 16%, transparent);
+}
+.ln-toasting li.is-past {
+  opacity: 0.45;
+}
+.ln-toasting img {
+  width: 34px;
+  height: auto;
 }
 /* The thief's barrels: one row, a number under each (owner, 2026-12-27) */
 .ln-event[data-kind='thief'] .ln-event-acts {

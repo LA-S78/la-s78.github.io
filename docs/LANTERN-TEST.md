@@ -91,6 +91,11 @@ There are two places to test:
       few seconds, 🌠 Make a wish works once a player and says what it brought (coins, XP or a
       sticker). The Stoke button works all the while. After 5 minutes (or **End the event**) the
       outcome says how many wishes were made and who found a sticker, in Discord too.
+- [ ] **Marshmallow:** test panel **Marshmallow now**: it leans over the fire, pale, then golden after a
+      minute and brown after two and a half (in Discord within a minute of that), and bursts into
+      flames at a secret moment, 1:15 to 5:00 after it began. **Grab it** works once a player: 3, 8
+      or 12 coins by its stage, now and then a sticker with a brown one; just after it burned, "Too
+      late". The outcome says who grabbed theirs at each stage, in Discord too.
 - [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
       and **Wipe stickers** each clear only that. **Wipe the test game**: everything.
 

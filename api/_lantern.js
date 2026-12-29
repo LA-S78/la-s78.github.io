@@ -2443,6 +2443,7 @@ export const LIVE_TESTS = [
   'caravan',
   'damp',
   'star',
+  'mallow',
   'torches',
   'chest',
   'end',
