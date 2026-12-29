@@ -93,7 +93,7 @@ There are two places to test:
       outcome says how many wishes were made and who found a sticker, in Discord too.
 - [ ] **Marshmallow:** test panel **Marshmallow now**: it's held over the fire, pale for
       30 seconds, then browns smoothly at its own speed (golden by 1:10 to 1:50, brown by 2:10 to
-      3:50; Discord's picture in steps, within a minute), and catches fire at a secret moment, 1:25
+      3:50; Discord's picture in steps, a few seconds after each), and catches fire at a secret moment, 1:25
       to 5:50 after it began: its top catches fire in the fire's colour (the ordinary flame, in any fire shape) and the black spreads down, for 20 seconds from when each page hears of it. No timer is shown anywhere. **Grab it** works once a player: 3, 8
       or 12 coins by its stage, now and then a sticker with a brown one; just after it burned, "Too
       late". The outcome says who grabbed theirs at each stage, in Discord too.
