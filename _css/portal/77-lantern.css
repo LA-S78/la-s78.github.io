@@ -625,7 +625,7 @@
 .ln-app.is-round .ln-mallow {
   display: none;
 }
-/* (Classic: the brazier stands alone, so there's room made above it) */
+/* (Classic: the brazier stands alone, so there's room made above it, for its flames too) */
 .ln-app:not(.has-scene) .ln-mallow {
   top: -45.5%;
   left: 6%;
@@ -633,7 +633,7 @@
   max-width: none;
 }
 .ln-app:not(.has-scene) .ln-stage:has(.ln-mallow:not([hidden])) {
-  margin-top: 64px;
+  margin-top: 118px;
 }
 @keyframes ln-snow {
   to {
