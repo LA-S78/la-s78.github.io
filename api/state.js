@@ -27,6 +27,7 @@ import {
 import { verifySessionToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
 import { SEASONS_FILE, seasonsView } from './_map_seasons.js';
+import { keepRosters } from './_phone_roster.js';
 import { withUsage } from './_usage.js';
 
 /** Is this request from a signed-in Steward? (their pass in the Authorization header) */
@@ -242,6 +243,7 @@ async function handler(req, res) {
           Promise.all(tags.map((tag) => fetchAlliance(tag, { timeoutMs: 3000, use: 'public' }))),
           readTitles(),
         ]);
+        await keepRosters(found); // for the officers' widget on phones
         const stats = {};
         tags.forEach((tag, i) => {
           const a = found[i];

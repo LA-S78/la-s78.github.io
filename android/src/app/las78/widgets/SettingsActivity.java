@@ -37,7 +37,7 @@ public class SettingsActivity extends Activity {
   private String status = "";
   private boolean loading, again;
   private String newer = ""; // a version newer than this one
-  private int tab; // of the overview pictured here
+  private final int[] tabs = new int[Widgets.CLASSES.length]; // of those pictured here
   private String code; // from a sign-in just made
   private final Handler main = new Handler(Looper.getMainLooper());
 
@@ -107,7 +107,7 @@ public class SettingsActivity extends Activity {
     widget(Widgets.KW, data, now, 168, 168);
     widget(Widgets.TERRITORY, data, now, full, 380);
     widget(Widgets.STANDINGS, data, now, full, 270);
-    widget(Widgets.OFFICERS, data, now, full, 168);
+    widget(Widgets.OFFICERS, data, now, full, 270);
 
     theme(now);
     alliance();
@@ -314,15 +314,16 @@ public class SettingsActivity extends Activity {
     LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(w), dp(h));
     size.topMargin = dp(16);
     page.addView(frame, size);
-    frame.addView(Widgets.draw(this, kind, 0, tab, data, now, w, h).apply(this, frame));
-    for (int i = 0; kind == Widgets.OVERVIEW && i < 4; i++) {
+    frame.addView(Widgets.draw(this, kind, 0, tabs[kind], data, now, w, h).apply(this, frame));
+    for (int i = 0; i < 4; i++) {
       final int chosen = i;
-      frame.findViewById(Widgets.tabView(i))
-          .setOnClickListener(
+      View one = frame.findViewById(Widgets.tabView(i));
+      if (one == null) break; // it has no tabs, or no more of them
+      one.setOnClickListener(
               new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                  tab = chosen;
+                  tabs[kind] = chosen;
                   redraw();
                 }
               });

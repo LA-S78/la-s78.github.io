@@ -38,7 +38,9 @@ final class Widgets {
   /** From these on, in dp, a widget has room for two columns, and for the overview's tabs. */
   static final int WIDE = 230, TABS = 200;
   /** What the tabs take from the height. */
-  private static final int TAB_ROW = 56;
+  static final int TAB_ROW = 56;
+  /** Wide enough for a row's name and all its numbers. */
+  static final int ROOMY = 300;
   private static final long HOUR = 3600000L, DAY = 24 * HOUR;
   /** Older than this, the calendar's age is shown. */
   private static final long OLD = 3 * HOUR;
@@ -76,11 +78,14 @@ final class Widgets {
     wakeAt(context, rewards > now ? Math.min(at, rewards) : at);
   }
 
-  /** An overview whose tab was tapped. */
+  /** One that was tapped to show something else. */
   static void drawOne(Context context, int id) {
     AppWidgetManager manager = AppWidgetManager.getInstance(context);
     if (manager == null || id == 0) return;
-    draw(context, manager, OVERVIEW, id, Store.load(context), System.currentTimeMillis());
+    for (int kind = 0; kind < CLASSES.length; kind++)
+      for (int one : manager.getAppWidgetIds(new ComponentName(context, CLASSES[kind])))
+        if (one == id)
+          draw(context, manager, kind, id, Store.load(context), System.currentTimeMillis());
   }
 
   private static void draw(
@@ -89,13 +94,14 @@ final class Widgets {
     // Upright, a widget is its least width and greatest height
     int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH);
     int h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);
-    boolean large = kind == TODAY || kind >= OVERVIEW;
-    boolean tall = kind == OVERVIEW || kind == TERRITORY || kind == STANDINGS;
+    boolean tall = kind >= OVERVIEW, large = tall || kind == TODAY;
     manager.updateAppWidget(
         id,
         draw(
-            context, kind, id, OverviewWidget.tab(context, id), data, now,
+            context, kind, id, TabbedWidget.get(context, TabbedWidget.TAB, id), data, now,
             w > 0 ? w : large ? 330 : 160, h > 0 ? h : tall ? 270 : 160));
+    // The roster's list asks for its rows again
+    if (kind == OFFICERS) manager.notifyAppWidgetViewDataChanged(id, R.id.list);
   }
 
   /** The next moment something shown starts or ends. */
@@ -135,7 +141,7 @@ final class Widgets {
     }
   }
 
-  /** `id`: the widget's, or 0 for a picture of one; `tab`: the overview's page. */
+  /** `id`: the widget's, or 0 for a picture of one; `tab`: the page chosen by its tabs. */
   static RemoteViews draw(
       Context context, int kind, int id, int tab, CalendarData data, long now, int w, int h) {
     Theme t = new Settings(context).theme(day(now));
@@ -145,7 +151,9 @@ final class Widgets {
     Page p =
         kind == OVERVIEW
             ? overview(context, t, id, tab, data, now, across, down)
-            : page(context, kind, t, data, now, across, down);
+            : kind == OFFICERS
+                ? Officers.draw(context, t, id, tab, now, across, down)
+                : page(context, kind, t, data, now, across, down);
     p.v.setImageViewBitmap(
         R.id.backdrop, Backdrop.backdrop(context, t, w, h, p.scene, p.strength, p.at));
     return p.v;
@@ -155,7 +163,6 @@ final class Widgets {
       Context context, int kind, Theme t, CalendarData data, long now, int w, int h) {
     if (kind == TODAY) return today(context, t, data, now, w, h);
     if (kind == DUEL) return duel(context, t, now, w, h);
-    if (kind == OFFICERS) return Officers.draw(context, t, now, w, h);
     if (kind == TERRITORY) return Territory.draw(context, t, now, w, h);
     if (kind == STANDINGS) return Standings.draw(context, t, w, h);
     return kingdomWar(context, t, data, now, w, h);
@@ -183,30 +190,7 @@ final class Widgets {
     if (w < WIDE) return overviewSmall(context, t, data, now, h);
     if (h < TABS) return overviewPage(context, t, data, now, h);
     Page p = new Page(context, R.layout.overview);
-    for (int i = 0; i < TAB_VIEWS.length; i++) {
-      boolean on = i == tab;
-      int[] view = TAB_VIEWS[i];
-      p.v.setInt(view[1], "setColorFilter", on ? t.dark : t.card);
-      p.v.setInt(view[1], "setImageAlpha", on ? 255 : 190);
-      p.v.setInt(view[2], "setColorFilter", on ? t.accent : t.border);
-      p.v.setInt(view[2], "setImageAlpha", on ? 255 : 115);
-      p.v.setImageViewResource(view[3], TAB_ICONS[i]);
-      p.v.setInt(view[3], "setColorFilter", t.accent);
-      text(p.v, view[4], TAB_NAMES[i], on ? t.text : t.muted);
-      p.v.setContentDescription(view[0], TAB_NAMES[i] + (on ? ", chosen" : ""));
-      if (id == 0) continue; // the widgets' screen listens to its own
-      Intent tap =
-          new Intent(context, OverviewWidget.class)
-              .setAction(OverviewWidget.TAB)
-              .setData(Uri.fromParts("tab", id + "/" + i, null)) // one of its own for each
-              .addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
-              .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
-              .putExtra(OverviewWidget.TAB, i);
-      p.v.setOnClickPendingIntent(
-          view[0],
-          PendingIntent.getBroadcast(
-              context, 0, tap, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-    }
+    tabs(context, p.v, t, OverviewWidget.class, id, tab, TAB_ICONS, TAB_NAMES);
     int room = h - TAB_ROW;
     Page inside =
         tab == 0
@@ -218,6 +202,33 @@ final class Widgets {
     p.strength = inside.strength;
     p.at = inside.at;
     return p;
+  }
+
+  /** The row of tabs, `tab` chosen. */
+  static void tabs(
+      Context context, RemoteViews v, Theme t, Class<?> widget, int id, int tab, int[] icons,
+      String[] names) {
+    for (int i = 0; i < names.length; i++) {
+      boolean on = i == tab;
+      int[] view = TAB_VIEWS[i];
+      chip(v, view[1], view[2], t, on);
+      v.setImageViewResource(view[3], icons[i]);
+      v.setInt(view[3], "setColorFilter", t.accent);
+      text(v, view[4], names[i], on ? t.text : t.muted);
+      v.setContentDescription(view[0], names[i] + (on ? ", chosen" : ""));
+      // (the widgets' screen, which has no `id`, listens to its own)
+      if (id != 0)
+        v.setOnClickPendingIntent(
+            view[0], TabbedWidget.tap(context, widget, id, TabbedWidget.TAB, i));
+    }
+  }
+
+  /** A tab's or button's own colours. */
+  static void chip(RemoteViews v, int fill, int line, Theme t, boolean on) {
+    v.setInt(fill, "setColorFilter", on ? t.dark : t.card);
+    v.setInt(fill, "setImageAlpha", on ? 255 : 190);
+    v.setInt(line, "setColorFilter", on ? t.accent : t.border);
+    v.setInt(line, "setImageAlpha", on ? 255 : 115);
   }
 
   /** A line each: the Capitol, what's on, the Duel's day and the next battle. */

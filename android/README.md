@@ -2,8 +2,8 @@
 
 The site and seven Home screen widgets in one app: **Today** (who holds the Capitol and today's
 events), **Duel day**, **Kingdom War**, **Overview** (the three as tabs, and a page with a line from
-each), **Territory map**, **NAP standings**, and **Officers** (this week's reward chests, for R4s and
-R5s). It is not part of the website's build.
+each), **Territory map**, **NAP standings**, and **Officers** (reward chests, roster and
+dashboard charts, for R4s and R5s). It is not part of the website's build.
 
 ## The site in the app
 
@@ -37,12 +37,14 @@ R5s). It is not part of the website's build.
 - They take the theme the site last sent, or one chosen on the widgets' screen. A season's theme ends
   with the season even if the site isn't opened. A theme changed in a browser tab reaches them the
   next time the app is opened.
-- The officers' summary is counts only, no names. The site checks the key and looks the person's
-  rank up each time it is asked.
+- The officers' widget has player names but no IDs. The site checks the key and looks the person's
+  rank up each time it is asked. Its roster is the list the site last had, so phones cost no
+  tracker requests. The scrolling list (`RosterService.java`) has to be in the widget's own layout,
+  not in one placed inside it: Android ignores it there.
 - The map's outlines come from the site's `_includes/map.svg` and `map-s2.svg` when the app is built;
   which season's is shown follows the site. A redrawn map needs a new build.
 - Each picks its layout by its size (`Widgets.java`); larger text on the phone counts as a smaller
-  widget. The overview needs three rows for its tabs. Tabs are taps, as sideways swipes belong to the
+  widget. The overview and the officers' widget need three rows for their tabs. Tabs are taps, as sideways swipes belong to the
   Home screen, and each widget remembers its own.
 - The phone's own list of widgets shows `res/drawable-nodpi/preview_*.webp`: pictures of the real
   widgets with example names. Make them again when a widget's look changes.

@@ -141,7 +141,8 @@ final class Standings {
     return out;
   }
 
-  private static Bitmap bar(float part, int color, Theme t) {
+  /** A bar filled to `part` of its length. */
+  static Bitmap bar(float part, int color, Theme t) {
     int w = 240, h = 12;
     Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
     Canvas canvas = new Canvas(out);
@@ -149,7 +150,7 @@ final class Standings {
     p.setColor(Backdrop.alpha(t.dark, .8f));
     canvas.drawRoundRect(0, 0, w, h, h / 2f, h / 2f, p);
     p.setColor(color);
-    canvas.drawRoundRect(0, 0, Math.max(h, w * part), h, h / 2f, h / 2f, p);
+    if (part > 0) canvas.drawRoundRect(0, 0, Math.max(h, w * part), h, h / 2f, h / 2f, p);
     return out;
   }
 }

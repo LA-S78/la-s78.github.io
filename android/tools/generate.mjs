@@ -111,6 +111,10 @@ for (const n of [
   'map',
   'flame',
   'warning',
+  'users',
+  'bar_chart',
+  'flask',
+  'helping',
 ])
   vector(`ui_${n}`, icon(n));
 // Names for the small Today widget; a new event type goes by its first word until it's added

@@ -77,6 +77,7 @@ import {
   publicKeyRecord,
 } from './_dashboard.js';
 import { inLanguage, say, utcTime } from './_messages.js';
+import { keepRosters } from './_phone_roster.js';
 import { setPart, withUsage } from './_usage.js';
 import { isUsageRequest, usageSteward } from './_usage_steward.js';
 
@@ -386,6 +387,7 @@ async function allianceDashboard(req, res, { gist, session, steward, access }) {
       newerThan: refreshedAt,
       use: 'alliance',
     });
+    if (!inSandbox()) await keepRosters([live]); // for the officers' widget on phones
     // The alliance's own avatar frame, when switched on: in place of the game's default frame
     // (or of any frame, when the leaders chose so), frameFor() in api/_frames.js
     const frame = allianceFrame(gist, tag);
@@ -514,6 +516,7 @@ async function refreshRoster(res, { gist, tag, alliances, session }) {
   }
   const live = await askAlliance(tag, { fresh: true, timeoutMs: 6000, use: 'alliance' });
   if (!live) return res.status(502).json({ error: say('api_dashboard.refresh_failed') });
+  if (!inSandbox()) await keepRosters([live]);
   let settings = null;
   try {
     await updateGist(

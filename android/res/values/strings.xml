@@ -14,7 +14,7 @@
   <string name="widget_kw">Kingdom War</string>
   <string name="widget_kw_help">Time to the next battle and reward deadline</string>
   <string name="widget_officers">Officers</string>
-  <string name="widget_officers_help">For R4s and R5s: your alliance\'s reward chests, and whether the list was sent</string>
+  <string name="widget_officers_help">For R4s and R5s: your alliance\'s reward chests, roster and charts</string>
   <string name="widget_territory">Territory map</string>
   <string name="widget_territory_help">Who holds each territory; made small, only your alliance\'s</string>
   <string name="widget_standings">NAP standings</string>
