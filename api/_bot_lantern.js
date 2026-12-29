@@ -89,6 +89,7 @@ import {
   CHEST_DIALS,
   WINNERS,
 } from './_lantern_events.js';
+import { kindsFor, readPool } from './_lantern_pool.js';
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
 import { eventPicture, signalArt } from './_lantern_eventpic.js';
@@ -1081,6 +1082,18 @@ const shownAs = (b, now, theme) => {
   return `${readiness(b, now)}:${theme}${b.drop ? ':drop' : ''}${told}`;
 };
 
+/** The event roll with the kinds switched on for the scene shown; all of them if that's unread. */
+async function rollOf(env) {
+  try {
+    const [pool, theme] = await Promise.all([readPool({ env }), readTheme({ env })]);
+    const kinds = kindsFor(pool, theme.id);
+    return (b, o) => rollEvent(b, { ...o, kinds });
+  } catch (err) {
+    console.error('Lantern: the event switches were not read:', err.message);
+    return rollEvent;
+  }
+}
+
 /**
  * The 5-minute check (POST /api/calendar, with the reminders): first a chance of a sticker
  * falling on its own (owner, 2026-12-16; not on a dry run); then, when the cooldown has ended,
@@ -1106,7 +1119,7 @@ export async function checkLanternPost({
       });
   const fell = dryRun
     ? null
-    : await wildDrop({ rand: roll, env, also: rollEvent }).catch((err) => {
+    : await wildDrop({ rand: roll, env, also: await rollOf(env) }).catch((err) => {
         console.error('Lantern: the wild drop failed:', err.message);
         return null;
       });

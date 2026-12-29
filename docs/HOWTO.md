@@ -562,6 +562,12 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    Courtyard the rest of the year (Classic, the brazier alone, is still in the menu). A Steward can pick one instead with the Theme menu in the Fire tab
    of `/lantern.html` (`/fire`'s theme action is turned off, see above); **Automatic** goes back to the dates.
    Wiping doesn't change it.
+   **Which events turn up** (owner, 2026-12-29): the same card's switches turn an event, or a whole
+   group, off and on for everyone, with no deploy and whatever `LANTERN_STEWARD_TOOLS` says. Off only
+   stops it coming by chance: a Steward can still start it, and the rescue caravan after a lost fire
+   still comes. Seasonal mode (its switch shows once a group has scenes of its own) keeps seasonal
+   events to their scene. A wipe leaves the switches alone. To add an event: its kind goes in a group in
+   `EVENT_GROUPS` (`api/_lantern_events.js`), its name in `pool_<kind>` (`_data/en/tools.yml`).
 
 **Starfire in a colour ("match my flame colour").** Starfire is a switch over the colour worn.
 To let it take a colour: make that colour's pictures under `images/lantern/flames/<colour>-starfire/`
