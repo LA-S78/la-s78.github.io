@@ -2564,8 +2564,10 @@ lantern:
   pool_star: Étoile filante
   pool_mallow: Guimauve
   pool_dragon: Dragon endormi
+  pool_cat: Chat caché
   rider_label: Qui est Kek ?
   rider_note: Kek peut chevaucher le dragon. Choisissez le joueur une fois ; un changement de nom n'a pas d'importance.
+  rider_none: Personne
   pool_winter: Hiver
   pool_winter_note: Dans les scènes de Noël et du Nouvel An
   pool_imps: Bataille de boules de neige
