@@ -163,6 +163,7 @@
       "push_chest": "7330614f",
       "push_star": "774ff195",
       "push_mallow": "e1f01cd9",
+      "push_works": "f6a4c33c",
       "push_low": "63a281e5",
       "push_drop": "ca4a3860",
       "push_bad": "19f8d9ce"
@@ -422,6 +423,7 @@
       "lantern_event_damp": "8e037a82",
       "lantern_event_star": "1a7387c1",
       "lantern_event_mallow": "52b3b08a",
+      "lantern_event_works": "214a5abb",
       "lantern_event_torches": "8d34162f",
       "lantern_event_chest": "27046c85",
       "lantern_event_end": "f35b9314",
@@ -568,6 +570,15 @@
       "mallow_none": "1559e8d1",
       "mallow_burnt": "d4d84b69",
       "mallow_already": "5a82cb43",
+      "works_on": "4a6a935e",
+      "works_gold": "a4daf079",
+      "works_red": "16e79cb2",
+      "works_blue": "8556e704",
+      "works_green": "02ac55d1",
+      "works_purple": "00b8b82a",
+      "works_over": "724eb1f4",
+      "works_none": "0a207c9a",
+      "works_already": "aed4e824",
       "event_poor": "03f06c8c",
       "shiny_word": "2a5e0181",
       "too_late": "39e7cef7",
@@ -960,6 +971,11 @@
       "n_wish_coins": "817d3d58",
       "n_wish_xp": "7e8d3a52",
       "n_wish_sticker": "6ca70413",
+      "n_rocket_gold": "3a07067a",
+      "n_rocket_red": "1fd6a442",
+      "n_rocket_blue": "9170bbf1",
+      "n_rocket_green": "d032b31a",
+      "n_rocket_purple": "0a653f91",
       "n_chip": "5d1f1ba8",
       "n_caravan_bought": "a62794b5",
       "n_caravan_relit2": "5e82c83a",
@@ -2301,6 +2317,9 @@
       "pool_seasonal": "49c14da4",
       "pool_seasonal_on": "d8858354",
       "pool_seasonal_off": "e8ccc8ce",
+      "pool_split": "3c2ce1a7",
+      "pool_split_on": "5b2c311d",
+      "pool_split_off": "2a046512",
       "pool_everyday": "5cc59744",
       "pool_everyday_note": "0da23a13",
       "pool_gale": "855fb866",
@@ -2309,6 +2328,9 @@
       "pool_damp": "7a96cd69",
       "pool_star": "fefed73c",
       "pool_mallow": "9402e6d3",
+      "pool_newyear": "0d8aee3f",
+      "pool_newyear_note": "57ba68a9",
+      "pool_works": "d46b3de5",
       "live_title": "b8a94ed4",
       "live_note": "2aa7fd45",
       "live_wipe": "3a5af14b",
@@ -2470,12 +2492,26 @@
       "mallow_burned": "53da1fb9",
       "mallow_none": "a0d74422",
       "feed_grab": "42b6c3e5",
+      "works_title": "3116f9d2",
+      "works_text": "ff2faae2",
+      "works_mine": "0849a45e",
+      "works_fly": "5f7c6b1c",
+      "works_gold": "a4daf079",
+      "works_red": "16e79cb2",
+      "works_blue": "8556e704",
+      "works_green": "02ac55d1",
+      "works_purple": "00b8b82a",
+      "works_picked": "724b207e",
+      "works_over": "d4a291e9",
+      "works_none": "6131f8e1",
+      "feed_rocket": "fdc75f86",
       "event_gift": "16bb7761",
       "event_gift_mine": "2572ad89",
       "test_caravan": "a04fa10f",
       "test_damp": "4094d88e",
       "test_star": "d5e62b80",
       "test_mallow": "1430d5ea",
+      "test_works": "29d2c836",
       "test_torches": "9ca73a93",
       "test_chest": "9b68773b",
       "test_wipe": "318fbda0",
@@ -4405,5 +4441,150 @@
       "coming_soon": "dea484ab"
     }
   },
-  "pending": {}
+  "pending": {
+    "fr/bot_commands": [
+      "lantern_event_works"
+    ],
+    "fr/bot_lantern": [
+      "n_rocket_purple"
+    ],
+    "it/api_lantern": [
+      "push_works"
+    ],
+    "it/bot_commands": [
+      "lantern_event_works"
+    ],
+    "it/bot_lantern": [
+      "works_on",
+      "works_gold",
+      "works_red",
+      "works_blue",
+      "works_green",
+      "works_purple",
+      "works_over",
+      "works_none",
+      "works_already",
+      "n_rocket_gold",
+      "n_rocket_red",
+      "n_rocket_blue",
+      "n_rocket_green",
+      "n_rocket_purple"
+    ],
+    "it/lantern": [
+      "pool_split",
+      "pool_split_on",
+      "pool_split_off",
+      "pool_newyear",
+      "pool_newyear_note",
+      "pool_works",
+      "works_title",
+      "works_text",
+      "works_mine",
+      "works_fly",
+      "works_gold",
+      "works_red",
+      "works_blue",
+      "works_green",
+      "works_purple",
+      "works_picked",
+      "works_over",
+      "works_none",
+      "feed_rocket",
+      "test_works"
+    ],
+    "ru/api_lantern": [
+      "push_works"
+    ],
+    "ru/bot_commands": [
+      "lantern_event_works"
+    ],
+    "ru/bot_lantern": [
+      "works_on",
+      "works_gold",
+      "works_red",
+      "works_blue",
+      "works_green",
+      "works_purple",
+      "works_over",
+      "works_none",
+      "works_already",
+      "n_rocket_gold",
+      "n_rocket_red",
+      "n_rocket_blue",
+      "n_rocket_green",
+      "n_rocket_purple"
+    ],
+    "ru/lantern": [
+      "test_works"
+    ],
+    "tr/api_lantern": [
+      "push_works"
+    ],
+    "tr/bot_commands": [
+      "lantern_event_works"
+    ],
+    "tr/bot_lantern": [
+      "works_on",
+      "works_gold",
+      "works_red",
+      "works_blue",
+      "works_green",
+      "works_purple",
+      "works_over",
+      "works_none",
+      "works_already",
+      "n_rocket_gold",
+      "n_rocket_red",
+      "n_rocket_blue",
+      "n_rocket_green",
+      "n_rocket_purple"
+    ],
+    "tr/lantern": [
+      "test_works"
+    ],
+    "uk/api_lantern": [
+      "push_works"
+    ],
+    "uk/bot_commands": [
+      "lantern_event_works"
+    ],
+    "uk/bot_lantern": [
+      "works_on",
+      "works_gold",
+      "works_red",
+      "works_blue",
+      "works_green",
+      "works_purple",
+      "works_over",
+      "works_none",
+      "works_already",
+      "n_rocket_gold",
+      "n_rocket_red",
+      "n_rocket_blue",
+      "n_rocket_green",
+      "n_rocket_purple"
+    ],
+    "uk/lantern": [
+      "pool_split",
+      "pool_split_on",
+      "pool_split_off",
+      "pool_newyear",
+      "pool_newyear_note",
+      "pool_works",
+      "works_title",
+      "works_text",
+      "works_mine",
+      "works_fly",
+      "works_gold",
+      "works_red",
+      "works_blue",
+      "works_green",
+      "works_purple",
+      "works_picked",
+      "works_over",
+      "works_none",
+      "feed_rocket",
+      "test_works"
+    ]
+  }
 }
