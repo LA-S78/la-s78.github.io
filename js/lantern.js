@@ -270,7 +270,7 @@ async function api(method, body, { place = false, what = '1' } = {}) {
   const via = document.documentElement.classList.contains('in-discord') ? 'activity' : 'web';
   let url = `${API}?lantern=${what}${place ? '&place=1' : ''}&via=${via}`;
   if (method === 'POST') {
-    url = body?.action === 'lantern-claim' ? PRESS_API : API;
+    url = ['lantern-claim', 'lantern-catch'].includes(body?.action) ? PRESS_API : API;
     init.headers['Content-Type'] = 'application/json';
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)

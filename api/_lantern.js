@@ -1996,21 +1996,30 @@ export async function changeBeacon(
 export const playerKey = (uid, env = process.env) => keys(env, uid).player;
 
 /**
- * A claim put in the race for a waiting sticker (RACE_SCRIPT), and its end waited for:
- * { won: true }, or { won: false, lastClaim } once the winner's claim is saved (so what the
- * loser is then shown no longer has the sticker).
+ * A press put in a race (RACE_SCRIPT; `key`: `race:<what it's for>`), and its end waited for:
+ * { won, best: the name of whoever is ahead }.
  */
-async function enterRace(drop, { uid, name, at, env }) {
-  const key = `${lanternPrefix(env)}race:${drop.at || 0}`;
+export async function pressRace(key, { uid, name, at, env = process.env }) {
+  const full = `${lanternPrefix(env)}race:${key}`;
   const who = String(name).slice(0, 60);
   const [entered] = await store(
-    [['EVAL', RACE_SCRIPT, 1, key, String(uid), Math.round(at), who, RACE_MS, RACE_KEEP_MS]],
+    [['EVAL', RACE_SCRIPT, 1, full, String(uid), Math.round(at), who, RACE_MS, RACE_KEEP_MS]],
     { env },
   );
   const left = Number(entered?.[0]);
   if (left >= 0) await wait(left + 5);
-  const [best] = await store([['HMGET', key, 'uid', 'name']], { env });
-  if (left >= 0 && best?.[0] === String(uid)) return { won: true };
+  const [best] = await store([['HMGET', full, 'uid', 'name']], { env });
+  return { won: left >= 0 && best?.[0] === String(uid), best: best?.[1] || '' };
+}
+
+/**
+ * A claim put in the race for a waiting sticker, and its end waited for:
+ * { won: true }, or { won: false, lastClaim } once the winner's claim is saved (so what the
+ * loser is then shown no longer has the sticker).
+ */
+async function enterRace(drop, { uid, name, at, env }) {
+  const { won, best } = await pressRace(drop.at || 0, { uid, name, at, env });
+  if (won) return { won };
   for (const until = Date.now() + BUSY_MS / 2; Date.now() < until; await pause()) {
     const { beacon } = await readBeacon({ env });
     if (beacon?.drop?.at === drop.at) continue;
@@ -2020,7 +2029,7 @@ async function enterRace(drop, { uid, name, at, env }) {
   const { sticker, shiny } = drop;
   return {
     won: false,
-    lastClaim: { name: best?.[1] || '', sticker, shiny, at: Date.now(), dropAt: drop.at },
+    lastClaim: { name: best, sticker, shiny, at: Date.now(), dropAt: drop.at },
   };
 }
 
