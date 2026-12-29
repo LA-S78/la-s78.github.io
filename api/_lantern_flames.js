@@ -254,7 +254,7 @@ export const flameOf = (id) => {
 
 /**
  * Fire shapes: the whole fire drawn as something else (a storm over the bowl, a phoenix in it, a
- * fire trapped in ice, a small volcano),
+ * fire trapped in ice, a small volcano, a cluster of crystals),
  * in the player's own colour, with Black and Starfire over it as they have them (owner,
  * 2026-12-28: sold by the Wandering Trader, "only one being available per week", 1,000 coins).
  * Each has its folder in the picture store and the colours its pictures are made in besides the
@@ -272,6 +272,7 @@ const SHAPES = {
   frostfire: { dir: 'frostfire/v1', colours: ['gold'], own: '', emoji: '🧊' },
   // (in no line of SHAPE_TURNS yet: Stewards alone)
   lava: { dir: 'lava/v1', colours: ['gold'], own: '', emoji: '🌋' },
+  crystal: { dir: 'crystal/v1', colours: ['gold'], own: '', emoji: '💎' },
 };
 export const SHAPE_COST = 1000;
 /** Every shape's own colour (Indigo): chosen like a colour, by an owner of its shape. */

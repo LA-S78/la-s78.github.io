@@ -2540,6 +2540,7 @@ lantern:
   shape_phoenix: Phönix
   shape_frostfire: Frostfeuer
   shape_lava: Lava
+  shape_crystal: Kristall
   shape_colour: Farbe
   shape_indigo: Indigo
   shape_state: Stärke
