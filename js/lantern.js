@@ -1492,9 +1492,15 @@ function drawEvent() {
   const ev = state.data.beacon.event;
   tellEnded(ev);
   drawEventArt(ev);
-  // (the fireworks' stays while they're in the sky, the imps' while they throw)
-  const open = Boolean(ev?.on || worksUp(ev) || impsThrowing(ev));
+  // (the fireworks' stays while they're in the sky, the imps' until their last
+  // snowball lands: its outcome takes its place)
+  const open = Boolean(ev?.on || worksUp(ev) || (ev?.kind === 'imps' && impsBusy(ev)));
   box.hidden = !open;
+  if (ev?.kind !== 'imps' || !open) {
+    $('ln-event-said').textContent = '';
+    $('ln-event-text').style.minHeight = '';
+    box.style.minHeight = '';
+  }
   if (!open) return void ($('ln-event-acts').innerHTML = '');
   box.dataset.on = 'true';
   box.dataset.kind = ev.kind;
@@ -1589,20 +1595,24 @@ function drawEvent() {
     // player's snowballs. (The imps themselves can be pressed too: pressImp)
     const gone = impsTime(ev) >= 0;
     $('ln-event-title').textContent = gone ? t('imps_fly') : eventTitle(ev);
-    $('ln-event-text').textContent = gone
-      ? ''
-      : t(ev.left ? 'imps_text' : 'imps_mine', { when: until });
-    if (gone) return void (acts.innerHTML = '');
+    const text = $('ln-event-text');
+    if (gone) text.style.minHeight ||= `${text.offsetHeight}px`; // (the buttons stay where they were)
+    text.textContent = gone ? '' : t(ev.left ? 'imps_text' : 'imps_mine', { when: until });
     acts.innerHTML =
       ev.need
         .map((n, i) => {
           const colour = t(`works_${ev.colours[i]}`);
           const label = esc(n ? t('imps_need', { colour, n }) : t('imps_gone', { colour }));
-          const off = !n || !ev.left;
+          const off = !n || !ev.left || gone;
           return `<button type="button" class="btn ln-ev-btn ln-imp${n ? '' : ' is-gone'}" data-ev="snowball" data-spot="${i}" style="--c: rgb(${IMPS[i].rgb}); --i: ${i}" aria-label="${label}"${off ? ' disabled' : ''}><i></i><b>${n > 1 ? n : n ? '' : '✓'}</b></button>`;
         })
         .join('') +
       `<span class="ln-balls" role="img" aria-label="${esc(t('imps_left', { n: ev.left }))}">${Array.from({ length: ev.balls }, (_, i) => `<i${i < ev.left ? '' : ' class="is-thrown"'}></i>`).join('')}</span>`;
+    // The box never shrinks during a fight, so nothing under it moves (owner, 2026-12-29)
+    const high = `${innerWidth} ${ev.at}`;
+    if (box.dataset.high !== high) box.style.minHeight = '';
+    box.dataset.high = high;
+    box.style.minHeight = `${Math.ceil(box.getBoundingClientRect().height)}px`;
   } else if (ev.kind === 'chest') {
     // The sealed chest: every try and its answer, the three dials, and the button that tries
     // the setting. What's picked is kept here between redraws (chestPicks), per event
@@ -2169,7 +2179,8 @@ function snowFrame(time) {
   }
   const was = snow.fx.length;
   snow.fx = snow.fx.filter((f) => fxAge(f) < FLIGHT + REEL + LEAVE);
-  if (!ev.on && !impsBusy(ev)) tellEnded(ev);
+  // (told by drawEvent, which closes the box as its outcome comes)
+  if (!ev.on && !impsBusy(ev) && !$('ln-event').hidden) drawEvent();
   if (s >= 0 && !impsThrowing(ev) && !snow.fx.length) return void drawEvent(); // over: all goes
   if (was && !snow.fx.length && !ev.on) return void drawEvent();
   // (still: drawn again only when something changes)
@@ -2402,6 +2413,14 @@ function drawEventArt(ev) {
   thief.height = pose === 'peek' ? 327 : 382;
 }
 
+/** What a snowball did (the snowballs left are drawn above it), or why it wasn't thrown. */
+function snowSaid(r, lines) {
+  const did = { snowed: 'imps_hit', routed: 'imps_sent' }[r.result];
+  $('ln-event-said').textContent = did
+    ? [t(did), r.xp ? `+${r.xp} XP` : ''].filter(Boolean).join(' · ')
+    : lines?.[0] || '';
+}
+
 /** A shield against the gale, a barrel searched, coins for the caravan, the damp wood dried. */
 async function helpEvent(btn) {
   if (state.busy || btn.getAttribute('aria-disabled') === 'true') return;
@@ -2448,6 +2467,9 @@ async function helpEvent(btn) {
       chestPicked = { at: 0, picks: [] };
       drawEvent();
     }
+    // A snowball's result goes in the event's own line: as a card it came and went between one
+    // line and two, and the page moved with it (owner, 2026-12-29)
+    if (kind === 'snowball' && state.data.beacon.event?.on) return snowSaid(r, json.notice);
     if (r.gift?.mine) state.toldGift = state.data.beacon.event?.at;
     if (!state.data.beacon.event?.on) toldEnd(state.data.beacon.event?.at);
     // (as the outcome itself when this press ended it: it takes the outcome's place, not a

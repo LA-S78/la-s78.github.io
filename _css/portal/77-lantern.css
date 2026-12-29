@@ -1175,6 +1175,20 @@
 .ln-imp b:empty {
   display: none;
 }
+/* What the last snowball did: its line is there from the start, so the page never moves */
+.ln-event-said {
+  display: none;
+  min-height: 1.4em;
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text-main);
+}
+.ln-event[data-kind='imps'] .ln-event-said {
+  display: block;
+}
 /* This player's snowballs, those thrown only a ring */
 .ln-balls {
   display: flex;

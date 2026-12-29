@@ -2838,6 +2838,8 @@ lantern:
   imps_text: "Hit the frost imps before they snowball the fire {when}."
   imps_mine: "All your snowballs are thrown. The imps throw theirs {when}."
   imps_fly: "Look out!"
+  imps_hit: "Hit!"
+  imps_sent: "You sent one off!"
   imps_left: "Your snowballs left: {n}"
   imps_need: "{colour}: hits needed: {n}"
   imps_gone: "{colour}: sent off"
