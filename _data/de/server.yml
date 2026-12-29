@@ -140,7 +140,9 @@ api_lantern:
   push_star: Eine Sternschnuppe! Wünsch dir etwas, bevor sie verblasst.
   push_mallow: Ein Marshmallow wird geröstet! Schnapp es dir, bevor es verbrennt.
   push_works: Feuerwerk! Wähle eine Farbe aus, bevor sie in die Luft gehen.
-  push_imps: Frost-Wichtel! Schlag sie, bevor sie die Flamme mit Schneebällen bewerfen.
+  push_dragon: Ein Drache schläft am Feuer. Nimm dir Gold, bevor er aufwacht!
+  push_cat: Eine Katze versteckt sich am Feuer. Findest du sie?
+  push_imps: Frostkobolde! Triff sie, bevor sie das Feuer mit Schneebällen bewerfen.
   push_low: "🔥 Das Feuer ist fast aus: noch etwa {n} Min. Öl übrig. Schüre es!"
   push_drop: Ein Sticker ist gefallen! Hol ihn dir, bevor es jemand anderes tut.
   push_bad: Dieses Gerät konnte nicht für Benachrichtigungen eingerichtet werden.
@@ -500,6 +502,30 @@ bot_lantern:
   works_purple: Lila
   works_over: "🎆 Der Favorit des Himmels: {colours}! 🪙 +{coins} für jeden für {names}."
   works_none: "🎆 Keine Raketen sind aufgestiegen: Niemand hat eine Farbe gewählt."
+  dragon_0: "🐉 **Psst … ein Drache schläft.** Nimm dir Gold: Jede Handvoll ist größer, aber wer ihn weckt, geht leer aus."
+  dragon_1: "🐉 **Ein Auge ist offen …** Jede Handvoll ist größer, aber wer ihn weckt, geht leer aus."
+  dragon_2: "🐉 **Er ist fast wach!** Wer traut sich? Wer ihn weckt, geht leer aus."
+  dragon_btn: "{n} nehmen"
+  dragon_already: "🐉 Du hast schon etwas genommen. Fordere dein Glück nicht heraus!"
+  dragon_caught: "🐉 Er ist aufgewacht und hat dich erwischt! Kein Gold für dich."
+  dragon_ride: "🐉 Du bist aufgesprungen und auf dem Drachen davongeflogen! Sein Gold ist jetzt für alle da: Drück noch einmal für deine Handvoll."
+  dragon_rode: "🐉 **{name} ist auf dem Drachen davongeflogen!** Das Gold gehört euch: eine sichere Handvoll für jeden."
+  dragon_woke: "🐉 {name} hat den Drachen geweckt!"
+  dragon_slept: "🐉 Der Drache hat weitergeschlafen."
+  dragon_gone: "🐉 Der Drache ist davongeflogen."
+  dragon_gold: 'Gold: {names}.'
+  cat_on: "🐈 **Wo ist die Katze?** Ihr Schwanz taucht dort am häufigsten auf, wo sie sich versteckt. Jeder darf einmal raten! Sie kommt {when} heraus."
+  cat_barrel: Fass
+  cat_sack: Sack
+  cat_crate: Kiste
+  cat_basket: Korb
+  cat_was_barrel: "🐈 Die Katze war hinter dem Fass!"
+  cat_was_sack: "🐈 Die Katze war hinter dem Sack!"
+  cat_was_crate: "🐈 Die Katze war hinter der Kiste!"
+  cat_was_basket: "🐈 Die Katze war hinter dem Korb!"
+  cat_right: "Richtig geraten: {names}. Je 🪙 +{coins}."
+  cat_nobody: Diesmal hat niemand richtig geraten.
+  cat_already: "🐈 Du hast geraten. Warte jetzt, bis die Katze herauskommt!"
   imps_on: "❄️ **Schneeballschlacht!** Triff die Frostkobolde, bevor sie die Flamme {when} mit Schnee bewerfen. Du hast {balls} Schneebälle."
   imps_all: "❄️ Alle Frostkobolde wurden verjagt! 🪙 +{coins} für jeden für {names}."
   imps_some: "❄️ Frostkobolde verjagt: {sent} von {all}. 🪙 +{coins} für jeden für {names}."
@@ -904,6 +930,17 @@ bot_lantern:
   n_wish_coins: "🌠 Dein Wunsch wurde erfüllt: 🪙 +{coins} · +{xp} XP"
   n_wish_xp: "🌠 Dein Wunsch wurde erfüllt: +{xp} XP"
   n_wish_sticker: "🌠 Dein Wunsch wurde erfüllt: ein Sticker! · +{xp} XP"
+  n_hoard: "🐉 Er ist nicht aufgewacht: 🪙 +{coins} · +{xp} XP"
+  n_hoard_sticker: "🐉 Er ist nicht aufgewacht, und im Gold lag ein Sticker! 🪙 +{coins} · +{xp} XP"
+  n_cat_barrel: "🐈 Du tippst auf das Fass. Die Katze zeigt sich, wenn du recht hast! +{xp} XP"
+  n_cat_sack: "🐈 Du tippst auf den Sack. Die Katze zeigt sich, wenn du recht hast! +{xp} XP"
+  n_cat_crate: "🐈 Du tippst auf die Kiste. Die Katze zeigt sich, wenn du recht hast! +{xp} XP"
+  n_cat_basket: "🐈 Du tippst auf den Korb. Die Katze zeigt sich, wenn du recht hast! +{xp} XP"
+  n_handful: "🐉 Eine sichere Handvoll: 🪙 +{coins} · +{xp} XP"
+  n_snow_hit: "❄️ Treffer! Verbleibende Schneebälle: {left}"
+  n_snow_sent: "❄️ Du hast einen vertrieben! Verbleibende Schneebälle: {left}"
+  n_snow_cleared: "❄️ Du hast den letzten vertrieben! 🪙 +{coins} · +{xp} XP"
+  n_snow_xp: "+{xp} XP"
   n_rocket_gold: "🎆 Deine goldene Rakete steht bereit im Schnee: 🪙 +{coins} · +{xp} XP"
   n_rocket_red: "🎆 Deine rote Rakete steht bereit im Schnee: 🪙 +{coins} · +{xp} XP"
   n_rocket_blue: "🎆 Deine blaue Rakete steht bereit im Schnee: 🪙 +{coins} · +{xp} XP"
@@ -1149,6 +1186,9 @@ bot_commands:
   lantern_event_damp: "🌧️ Das Holz jetzt feucht machen (Stewards)"
   lantern_event_star: "🌠 Jetzt eine Sternschnuppe schicken (Stewards)"
   lantern_event_mallow: "🍡 Jetzt ein Marshmallow rösten (Stewards)"
+  lantern_event_dragon: "🐉 Den schlafenden Drachen jetzt holen (Stewards)"
+  lantern_event_cat: "🐈 Die Katze jetzt verstecken (Stewards)"
+  lantern_event_imps: "❄️ Jetzt eine Schneeballschlacht starten (Stewards)"
   lantern_event_works: "🎆 Jetzt ein Neujahrsfeuerwerk veranstalten (Stewards)"
   lantern_event_torches: "🏮 Signallaternen jetzt: zur Probe, ohne Belohnungen (Stewards)"
   lantern_event_chest: "🔐 Versiegelte Truhe jetzt: zur Probe, ohne Belohnungen (Stewards)"
@@ -1156,6 +1196,7 @@ bot_commands:
   stickers: Ein Sticker-Album aus „Lass die Laterne brennen“ ansehen
   stickers_user: 'Wessen Album (leer: deins)'
   stickers_hidden: Nur du siehst es (an, solange du es nicht ausschaltest)
+  fire_demo: 'Übe die Events der Laterne: hol das Übungsfeuer hier nach unten (Stewards starten es)'
   fire_stats: Die Bestenlisten von „Lass die Laterne brennen“
   fire_stats_hidden: Nur du siehst sie (aus, solange du es nicht einschaltest)
   devupdate: Echte Daten in die Testseite kopieren (nur Stewards; nur du siehst die Antwort)
@@ -1167,3 +1208,29 @@ bot_commands:
   suggest_nap: "👑 Vorschlag für Königreich / NAP (Regel oder Event-Idee für den ganzen Server)"
   suggest_alliance: "🛡️ Internes Allianzproblem (deine R4/R5 kümmern sich vertraulich darum)"
   suggest_status: "📋 Stand meiner Tickets (laufende und letzte)"
+bot_practice:
+  title: Übungsfeuer
+  intro: 'Lerne hier die Events der Laterne kennen. Nichts davon zählt: keine Münzen, XP oder Sticker, und dem echten Feuer passiert nichts.'
+  intro_how: "Wähle etwas zum Ausprobieren. Alle hier können mitmachen, und gespielte Mitspieler (🎭) bringen es ein paar Sekunden nach dem letzten Druck zu Ende."
+  choose: Wähle, was du üben willst
+  again: "🎓 Wähle unten etwas anderes oder noch einmal dasselbe."
+  busy: "🎓 Gerade übt jemand. Mach mit oder wähle in ein paar Sekunden etwas anderes."
+  denied: Hier gibt es kein Übungsfeuer. Ein Steward kann es mit /fire-demo starten; danach kann es jeder nach unten holen.
+  busy_move: "🎓 Gerade übt jemand. Hol es nach unten, sobald die Übung vorbei ist."
+  nothing_added: "🎓 Nur eine Übung: Es wurde nichts wirklich gutgeschrieben."
+  sticker_wait: "✨ Achte auf die Glut: Jeden Moment fällt ein Sticker. Drück ✨, sobald du den Button siehst!"
+  sticker_claimed: "✨ **{name}** hat den Sticker gesammelt: **{sticker}**."
+  sticker_yours: "✨ Du warst am schnellsten!"
+  sparks_caught: "✨ Die Funken sind verglüht. Von dir gefangene Funken: {n}."
+  kind_gale: Sturm
+  kind_thief: Öldieb
+  kind_caravan: Karawane
+  kind_damp: Feuchtes Holz
+  kind_star: Sternschnuppe
+  kind_mallow: Marshmallow
+  kind_dragon: Schlafender Drache
+  kind_cat: Versteckte Katze
+  kind_imps: Schneeballschlacht
+  kind_works: Feuerwerk
+  kind_sticker: Gefallener Sticker
+  kind_sparks: Funkenrunde

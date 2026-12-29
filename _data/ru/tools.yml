@@ -2583,6 +2583,12 @@ lantern:
   pool_damp: Сырые дрова
   pool_star: Падающая звезда
   pool_mallow: Маршмеллоу
+  pool_dragon: Спящий дракон
+  pool_cat: Спрятавшийся кот
+  rider_label: Кто такой Kek?
+  rider_note: Kek может оседлать дракона. Выберите игрока один раз; смена имени ни на что не влияет.
+  rider_none: Никто
+  rider_saved: Сохранено.
   pool_winter: Зима
   pool_winter_note: В сценах «Рождество» и «Новый год»
   pool_imps: Игра в снежки
@@ -2763,6 +2769,41 @@ lantern:
   works_over: 'Фаворит неба: {colours}! +{coins} монет каждому для {names}.'
   works_none: 'Ракеты не взлетели: никто не выбрал цвет.'
   feed_rocket: "{name} выбрал(а) цвет для неба"
+  dragon_title: Тсс… дракон спит
+  dragon_title_1: Один глаз открыт…
+  dragon_title_2: Он почти проснулся. Кто рискнёт?
+  dragon_title_3: Он проснулся!
+  dragon_text: Каждая горсть больше прежней, но кто его разбудит, не получит ничего.
+  dragon_btn: Взять {n}
+  dragon_took: Вы взяли {n}
+  dragon_ride: Оседлать дракона
+  dragon_rode: "{name} улетает верхом на драконе!"
+  dragon_rode_text: 'Золото ваше: каждому по одной горсти без риска.'
+  dragon_ok: Он не проснулся!
+  dragon_woke: "{name} разбудил(а) дракона!"
+  dragon_caught: Вы разбудили дракона! Золота вам не досталось.
+  dragon_slept: Дракон так и не проснулся.
+  dragon_gone: Дракон улетел.
+  dragon_gold: 'Золото: {names}.'
+  feed_hoard: "{name} взял(а) немного золота дракона"
+  feed_woke: "{name} разбудил(а) дракона"
+  feed_rode: "{name} прокатился(-ась) на драконе"
+  cat_title: Где кот?
+  cat_text: Хвост чаще всего появляется там, где кот прячется. Одна попытка!
+  cat_mine: Вы сделали выбор. Кот выйдет {when}.
+  cat_out: Вот он!
+  cat_barrel: Бочка
+  cat_sack: Мешок
+  cat_crate: Ящик
+  cat_basket: Корзина
+  cat_was_barrel: Кот был за бочкой!
+  cat_was_sack: Кот был за мешком!
+  cat_was_crate: Кот был за ящиком!
+  cat_was_basket: Кот был за корзиной!
+  cat_right: 'Угадали: {names}. +{coins} монет каждому.'
+  cat_nobody: На этот раз никто не угадал.
+  feed_guess: "{name} искал(а) кота"
+  feed_handful: "{name} взял(а) горсть золота"
   imps_title: Игра в снежки!
   imps_text: Поразите морозных бесов, прежде чем они закидают огонь снежками {when}.
   imps_mine: Все ваши снежки брошены. Бесы бросят свои {when}.
@@ -2784,6 +2825,8 @@ lantern:
   test_star: Падающая звезда сейчас
   test_mallow: Маршмеллоу сейчас
   test_works: Фейерверки сейчас
+  test_dragon: Спящий дракон сейчас
+  test_cat: Спрятавшийся кот сейчас
   test_imps: Игра в снежки сейчас
   test_torches: Сигнальные фонари сейчас
   test_chest: Запечатанный сундук сейчас
@@ -2928,6 +2971,11 @@ lantern:
   char_fox: Лиса
   char_cat: Кот
   char_raven: Ворон
+  char_dragon: Дракончик
+  char_owl: Полярная сова
+  char_plague_m: Чумной доктор (мужчина)
+  char_plague_f: Чумной доктор (женщина)
+  char_bought: Теперь это ваше навсегда и уже стоит у огня. Остальные увидят после вашей следующей подпитки.
   char_yours: Ваш персонаж
   char_auto_on: Выбрано за вас
   char_change: Нажмите, чтобы выбрать
