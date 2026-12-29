@@ -18,6 +18,10 @@
 #   - Human fixes go in _data/translation_overrides.yml (lang → section → key); they are laid
 #     over the translation every run, so they survive re-translations.
 #
+#   - When Gemini refuses or can't answer, Claude translates what is left of the run from the
+#     same prompt (_scripts/claude_client.rb; owner, 2026-12-29). Without its key, those lines
+#     wait for the next push. Either way _scripts/translation_log.json says what happened.
+#
 # Runs in CI on pushes to main/dev (see .github/workflows/workflow.yml), before the build.
 #   GEMINI_API_KEY=... ruby _scripts/translate_sections.rb            translate what changed
 #   ruby _scripts/translate_sections.rb --check                         list what would be sent
@@ -196,19 +200,56 @@ def wait_turn
   end.then { |wait| sleep(wait) if wait.positive? }
 end
 
-def ask_gemini(todo, context, lang, problems)
-  wait_turn
-  # Few retries: a busy Gemini mustn't hold up the deploy; English shows until the next push.
-  reply = call_gemini_api(prompt_for(todo, context, lang, problems), lang, max_retries: 2, json: true, read_timeout: 120).to_s
-  reply = reply.gsub(/^```[a-z]*\s*$/i, '').strip
-  parsed = JSON.parse(reply)
+def read_reply(reply)
+  parsed = JSON.parse(reply.to_s.gsub(/^```[a-z]*\s*$/i, '').strip)
+  raise JSON::ParserError, 'not a JSON object' unless parsed.is_a?(Hash)
   flat(parsed) # also when it came back grouped by section
+end
+
+# The translations for one call, from Gemini, or from Claude when Gemini has none:
+# [{ "section.key" => text }, 'gemini' or 'claude'], or nil when neither answered.
+def ask(todo, context, lang, problems)
+  prompt = prompt_for(todo, context, lang, problems)
+  reply = ask_gemini(prompt, lang)
+  return [reply, 'gemini'] if reply
+
+  reply = ask_claude(prompt, lang)
+  reply && [reply, 'claude']
+end
+
+def ask_gemini(prompt, lang)
+  return nil if $gemini_off
+
+  wait_turn
+  return nil if $gemini_off # refused another language meanwhile
+
+  # Few retries: a busy Gemini mustn't hold up the deploy (fewer still with Claude to take over)
+  read_reply(call_gemini_api(prompt, lang, max_retries: ClaudeClient.ready? ? 1 : 2, json: true,
+                                           read_timeout: 120, wait_out_day: false))
 rescue => e
-  puts "  ⚠️ #{lang}: no usable reply (#{e.message.lines.first&.strip})"
+  reason, detail = e.is_a?(GeminiError) ? [e.reason, e.detail] : ['unusable reply', e.class.name]
+  puts "  ⚠️ #{lang}: no usable reply from Gemini (#{reason})"
+  TranslationLog.gemini(reason, detail)
+  # Refused: no other call of this run is tried when it can't help (the day's limit), or when
+  # Claude takes over anyway. An unusable reply says nothing about the next one.
+  $gemini_off = true if e.is_a?(GeminiError) && (reason == 'daily limit' || ClaudeClient.ready?)
   nil
 end
 
-# One call's worth of lines at a time, whole plurals together.
+def ask_claude(prompt, lang)
+  return nil unless ClaudeClient.configured?
+
+  read_reply(ClaudeClient.ask(prompt))
+rescue => e
+  reason = e.is_a?(ClaudeClient::Unavailable) ? e.message : "unusable reply (#{e.class.name})"
+  puts "  ⚠️ #{lang}: no usable reply from Claude (#{reason})"
+  TranslationLog.claude_failed(reason)
+  nil
+end
+
+# One call's worth of lines at a time, whole plurals together. CONTEXT_CHARS only keeps a
+# further section out of a call: a section past it on its own still gets full calls (it once
+# got one call per line, which used up Gemini's free requests for the day; 2026-12-29).
 def batches(ids, english)
   groups = ids.chunk_while { |(s1, a), (s2, b)| s1 == s2 && a.end_with?('_one') && b == a.sub(/_one\z/, '_other') }.to_a
   shown = ->(section) { english[section].sum { |k, v| k.length + (v.length * 2) + 30 } }
@@ -216,8 +257,9 @@ def batches(ids, english)
   groups.each do |group|
     batch = (out.last || []) + group
     size = batch.sum { |section, key| english[section][key].length }
-    context = batch.map(&:first).uniq.sum(&shown)
-    fits = batch.size <= BATCH_LINES && size <= BATCH_CHARS && context <= CONTEXT_CHARS
+    sections = batch.map(&:first).uniq
+    room = sections.size == 1 || sections.sum(&shown) <= CONTEXT_CHARS
+    fits = batch.size <= BATCH_LINES && size <= BATCH_CHARS && room
     out.empty? || !fits ? out << group : out[-1] = batch
   end
   out
@@ -247,8 +289,8 @@ def translate_language(lang, waiting, english, current)
         end
         [section, lines]
       end
-      reply = ask_gemini(todo, context, lang, asked_again ? problems.slice(*todo.keys) : {})
-      # Gemini is busy or down: the lines stay as they are, for the next push
+      reply, by = ask(todo, context, lang, asked_again ? problems.slice(*todo.keys) : {})
+      # No answer: the lines stay as they are, for the next push
       next failed = true if reply.nil?
 
       batch.each do |section, key|
@@ -277,6 +319,7 @@ def translate_language(lang, waiting, english, current)
         end
         problems.delete(id)
         left[section].delete(key)
+        TranslationLog.claude_line(lang, section, key) if by == 'claude'
       end
     end
     break if failed || asked_again || problems.empty?
@@ -392,6 +435,8 @@ if CHECK_ONLY
 end
 
 require_relative 'gemini_client'
+require_relative 'translation_log'
+require_relative 'claude_client'
 jobs = Queue.new
 waiting.each { |lang, sections| jobs << lang unless sections.empty? }
 jobs.close
@@ -438,3 +483,4 @@ File.write(STATE_FILE, JSON.pretty_generate(state) + "\n")
 sent = waiting.values.sum { |sections| sections.values.sum(&:size) }
 missed = left.values.sum { |sections| sections.values.sum(&:size) }
 puts sent.zero? ? 'Every line is up to date.' : "Done: #{sent - missed} of #{sent} line(s) in #{$calls.to_i} Gemini call(s)."
+TranslationLog.save(left)
