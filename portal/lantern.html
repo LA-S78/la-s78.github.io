@@ -80,6 +80,7 @@ strings: [lantern]
         <div class="ln-crowd ln-perched" id="ln-perched" aria-hidden="true"></div>
         <!-- The snowball fight (an event, js/lantern.js drawImps): the frost imps, then what's thrown -->
         <canvas class="ln-snow" id="ln-snow" aria-hidden="true" hidden></canvas>
+        <canvas class="ln-snow" id="ln-dragon" aria-hidden="true" hidden></canvas>
         <!-- The townsfolk's names, over the brazier and those objects so none is hidden (drawCrowd) -->
         <div class="ln-names" id="ln-names" aria-hidden="true"></div>
         <div class="ln-damp" id="ln-damp" aria-hidden="true" hidden><span class="ln-rain"></span><span class="ln-steam"></span><span class="ln-steam"></span><img class="ln-logs" src="/images/lantern/events/logs.webp" alt="" width="300" height="214" loading="lazy" decoding="async"></div>
@@ -141,7 +142,7 @@ strings: [lantern]
         <p class="ln-event-title" id="ln-event-title"></p>
         <p class="ln-event-text" id="ln-event-text"></p>
         <div class="ln-event-acts" id="ln-event-acts"></div>
-        <!-- What a snowball did, in a line kept for it (js/lantern.js snowSaid) -->
+        <!-- What a snowball, or a hand in the dragon's gold, did, in a line kept for it (js/lantern.js eventSaid) -->
         <p class="ln-event-said" id="ln-event-said" role="status"></p>
       </div>
 
@@ -434,6 +435,7 @@ strings: [lantern]
                 <button type="button" class="btn" data-test="damp">{{ "lantern.test_damp" | t }}</button>
                 <button type="button" class="btn" data-test="star">{{ "lantern.test_star" | t }}</button>
                 <button type="button" class="btn" data-test="mallow">{{ "lantern.test_mallow" | t }}</button>
+                <button type="button" class="btn" data-test="dragon">{{ "lantern.test_dragon" | t }}</button>
                 <button type="button" class="btn" data-test="works">{{ "lantern.test_works" | t }}</button>
                 <button type="button" class="btn" data-test="imps">{{ "lantern.test_imps" | t }}</button>
                 {% comment %} On hold (owner, 2026-12-27; EVENT_HOLD, api/_lantern_events.js): not offered {% endcomment %}
@@ -489,6 +491,12 @@ strings: [lantern]
                 <input type="checkbox" role="switch" data-pool="split">
               </label>
               <div class="ln-pool-groups" id="ln-pool-groups"></div>
+            </div>
+            <!-- The dragon's rider (owner, 2026-12-29; api/_lantern_rider.js): filled when the card is opened -->
+            <div class="ln-theme-row ln-rider" id="ln-rider-row" hidden>
+              <label for="ln-rider">{{ "lantern.rider_label" | t }}</label>
+              <select id="ln-rider" data-site-select></select>
+              <p class="ln-theme-note" id="ln-rider-note" role="status">{{ "lantern.rider_note" | t }}</p>
             </div>
           </section>
           </details>

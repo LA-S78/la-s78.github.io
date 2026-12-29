@@ -782,7 +782,7 @@
 .ln-app:not(.has-scene).has-works .ln-stage {
   margin-top: 70px;
 }
-.ln-app:not(.has-scene).has-snow .ln-stage {
+.ln-app:not(.has-scene):is(.has-snow, .has-dragon) .ln-stage {
   margin-bottom: 34px;
 }
 /* The snowball fight (an event, 2026-12-29; the frost imps are the owner's art, by Gemini): a canvas over the
@@ -799,9 +799,9 @@
 .ln-app.is-round .ln-snow {
   display: none;
 }
-/* The rockets, and the imps, stand where the townsfolk do */
-:is(.has-works, .has-snow) .ln-villager,
-:is(.has-works, .has-snow) .ln-villager-name {
+/* The rockets, the imps and the dragon are where the townsfolk stand */
+:is(.has-works, .has-snow, .has-dragon) .ln-villager,
+:is(.has-works, .has-snow, .has-dragon) .ln-villager-name {
   display: none;
 }
 @keyframes ln-mallow-hold {
@@ -1186,7 +1186,7 @@
   text-align: center;
   color: var(--text-main);
 }
-.ln-event[data-kind='imps'] .ln-event-said {
+.ln-event:is([data-kind='imps'], [data-kind='dragon']) .ln-event-said {
   display: block;
 }
 /* This player's snowballs, those thrown only a ring */
@@ -1606,6 +1606,10 @@
 }
 .ln-steward #ln-theme-row {
   flex-wrap: nowrap;
+}
+.ln-rider .ln-theme-note {
+  flex: 1 1 100%;
+  margin: 0;
 }
 /* The event switches (Stewards; js/lantern.js drawPool) */
 .ln-pool {
