@@ -2184,6 +2184,25 @@ lantern_engage:
   busiest: 'Stärkste Stunden (UTC): {hours}'
   busiest_none: Noch nichts gezählt.
   days_title: Spieler pro Tag
+  races_title: Knappe Rennen
+  races_help: Gefallene Sticker, Funken und Schüren, die zwei oder mehr Spieler innerhalb eines Augenblicks nacheinander gedrückt haben, im selben Zeitraum und je nachdem, wo sie waren. Bei fairem Timing bleibt die Anzahl gewonnener Rennen in der Nähe des fairen Anteils. Kleine Zahlen schwanken stark. Wird ständig gezählt, auch wenn dieser Tracker pausiert ist.
+  races_none: Noch keine Rennen gezählt.
+  races_sum: "{kind}: {all} insgesamt, {close} davon knapp. {turned} gingen an einen Klick, der später ankam, aber früher getätigt wurde."
+  race_sticker: Sticker
+  race_spark: Funken
+  race_stoke: Schüren
+  where_eu: Europa
+  where_na: Nordamerika
+  where_as: Asien
+  where_sa: Südamerika
+  where_oc: Ozeanien
+  where_af: Afrika
+  where_unknown: Unbekannt
+  where_discord: Discord (Ort unbekannt)
+  col_race: Rennen
+  col_pressed: Spieler in
+  col_races_won: Gewonnen
+  col_fair: Fairer Anteil
   drops_title: Sticker-Timing-Protokoll
   drops_help: 'Die letzten 50 Sticker, die bei laufender Zählung gefallen sind (7 Tage aufbewahrt), zum Einstellen des Sticker-Timings: wie lange Discord brauchte, um jeden anzuzeigen, wann die Website davon erfuhr und wo er gesammelt wurde. Die Zeiten zählen ab dem Fallen des Stickers.'
   drops_none: Noch keine Sticker protokolliert. Sticker werden nur protokolliert, während die Zählung aktiv ist.

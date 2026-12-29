@@ -2184,6 +2184,25 @@ lantern_engage:
   busiest: 'En yoğun saatler (UTC): {hours}'
   busiest_none: Henüz bir veri sayılmadı.
   days_title: Günlük oyuncu sayısı
+  races_title: Çekişmeli yarışlar
+  races_help: Aynı dönem içerisinde ve bulundukları yere göre iki veya daha fazla oyuncunun neredeyse aynı anda bastığı düşen çıkartmalar, kıvılcımlar ve körüklemeler. Zamanlama adilse, kazanılan yarışlar adil paya yakın kalır. Küçük sayılar çok fazla dalgalanma gösterir. Bu sayaç duraklatılmış olsa bile her zaman sayılır.
+  races_none: Henüz yarış kaydedilmedi.
+  races_sum: "{kind}: toplamda {all} adet, bunların {close} tanesi çekişmeli. {turned} tanesi, sisteme daha sonra ulaşan ancak daha erken basılan bir işleme gitti."
+  race_sticker: Çıkartmalar
+  race_spark: Kıvılcımlar
+  race_stoke: Körüklemeler
+  where_eu: Avrupa
+  where_na: Kuzey Amerika
+  where_as: Asya
+  where_sa: Güney Amerika
+  where_oc: Okyanusya
+  where_af: Afrika
+  where_unknown: Bilinmiyor
+  where_discord: Discord (konum bilinmiyor)
+  col_race: Yarış
+  col_pressed: 'Oyuncular:'
+  col_races_won: Kazanılan
+  col_fair: Adil pay
   drops_title: Çıkartma zamanlama günlüğü
   drops_help: 'Çıkartma zamanlamasını ayarlamak için sayım açıkken düşen son 50 çıkartma (7 gün saklanır): Discord''un her birini göstermesi ne kadar sürdü, web sitesi ne zaman öğrendi ve nerede alındı. Süreler çıkartmanın düşmesinden itibarendir.'
   drops_none: Henüz kaydedilen çıkartma yok. Çıkartmalar sadece sayım açıkken kaydedilir.

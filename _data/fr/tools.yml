@@ -2184,6 +2184,25 @@ lantern_engage:
   busiest: 'Heures d''affluence (UTC) : {hours}'
   busiest_none: Rien n'a encore été comptabilisé.
   days_title: Joueurs par jour
+  races_title: Courses serrées
+  races_help: Autocollants, étincelles et alimentations tombés que deux joueurs ou plus ont réclamés à quelques instants d'intervalle, sur la même période et selon leur plateforme. Si la synchronisation est équitable, les courses gagnées restent proches de la part équitable. Les petits nombres varient beaucoup. Comptabilisé en permanence, même lorsque ce suivi est en pause.
+  races_none: Aucune course comptabilisée pour le moment.
+  races_sum: "{kind} : {all} au total, dont {close} serrées. {turned} ont été remportées par un clic arrivé plus tard mais effectué plus tôt."
+  race_sticker: Autocollants
+  race_spark: Étincelles
+  race_stoke: Alimentations
+  where_eu: Europe
+  where_na: Amérique du Nord
+  where_as: Asie
+  where_sa: Amérique du Sud
+  where_oc: Océanie
+  where_af: Afrique
+  where_unknown: Inconnu
+  where_discord: Discord (lieu inconnu)
+  col_race: Course
+  col_pressed: Joueurs dans
+  col_races_won: Gagnées
+  col_fair: Part équitable
   drops_title: Journal de synchronisation des autocollants
   drops_help: 'Les 50 derniers autocollants tombés pendant que le comptage était actif (conservés 7 jours), pour régler la synchronisation : le temps mis par Discord pour afficher chacun, le moment où le site web l''a appris et où il a été réclamé. Les temps sont comptés à partir de la chute de l''autocollant.'
   drops_none: Aucun autocollant enregistré pour le moment. Ils ne sont enregistrés que lorsque le comptage est actif.

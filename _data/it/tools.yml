@@ -2184,6 +2184,25 @@ lantern_engage:
   busiest: 'Ore di punta (UTC): {hours}'
   busiest_none: Nessun dato ancora conteggiato.
   days_title: Giocatori per giorno
+  races_title: Gare ravvicinate
+  races_help: Adesivi, scintille e alimentazioni caduti che due o più giocatori hanno premuto a breve distanza l'uno dall'altro, nello stesso periodo, in base al luogo da cui hanno interagito. Se la sincronizzazione è equa, le gare vinte rimangono vicine alla quota corretta. I numeri piccoli oscillano molto. Conteggio sempre attivo, anche quando questo registro è in pausa.
+  races_none: Nessuna gara ancora conteggiata.
+  races_sum: "{kind}: {all} in totale, di cui {close} ravvicinate. {turned} sono state assegnate a una pressione arrivata dopo ma effettuata prima."
+  race_sticker: Adesivi
+  race_spark: Scintille
+  race_stoke: Alimentazioni
+  where_eu: Europa
+  where_na: Nord America
+  where_as: Asia
+  where_sa: Sud America
+  where_oc: Oceania
+  where_af: Africa
+  where_unknown: Sconosciuto
+  where_discord: Discord (luogo sconosciuto)
+  col_race: Gara
+  col_pressed: Giocatori in
+  col_races_won: Vinte
+  col_fair: Quota equa
   drops_title: Registro della sincronizzazione adesivi
   drops_help: 'Gli ultimi 50 adesivi caduti con il conteggio attivo (conservati per 7 giorni), per regolare la sincronizzazione: quanto ha impiegato Discord a mostrare ciascuno, quando il sito lo ha saputo e dove è stato reclamato. I tempi partono dalla caduta dell''adesivo.'
   drops_none: Nessun adesivo registrato. Gli adesivi vengono registrati solo con il conteggio attivo.
