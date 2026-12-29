@@ -18,6 +18,9 @@ and a little lighter than painted: at night, on a phone, its own blue-black was 
 The plague doctors, a man and a woman (owner, 2026-12-29; plague-1.jpg and plague-2.jpg): numbers
 22 and 23, bought together with coins. DOCTOR tall, a little lighter than painted too.
 
+The baby dragon and the snowy owl (owner, 2026-12-29; baby-dragon.jpg, snowy-owl.jpg): numbers 24
+and 25, for coins, their files twice their size like the raven's.
+
     python3 -I _scripts/lantern_villagers.py
 """
 import os
@@ -33,6 +36,8 @@ HEIGHT = 300  # the tallest figure's height in the files (shown at most ~130 px,
 ANIMAL = 190  # the largest animal's height, on the same scale
 RAVEN = 106  # the raven's, likewise
 DOCTOR = 306  # the plague doctors', hat and all
+DRAGON = 150  # the baby dragon's, its tail hanging below its feet
+OWL = 112  # the snowy owl's
 
 
 def cut(path, teal=False):
@@ -95,18 +100,26 @@ def main():
         lit = doctor[0][0].astype(np.float32)
         lit[..., :3] = np.clip(lit[..., :3] * 1.12 + 4, 0, 255)
         figs += [(lit.astype('uint8'), doctor[0][1])]
+    for name in ('baby-dragon', 'snowy-owl'):
+        one = cut(os.path.join(SRC, f'{name}.jpg'))
+        assert len(one) == 1, len(one)
+        if name == 'snowy-owl':  # (its white outshone everything else at night)
+            one[0][0][..., :3] = (one[0][0][..., :3] * np.array([0.86, 0.84, 0.82])).astype('uint8')
+        figs += one
     big = max(h for _, h in animals)
     # One scale for all: the first eight's tallest is HEIGHT (so later pictures don't resize them)
     tallest = max(h for _, h in figs[:8])
     heights = []
     for i, (arr, _) in enumerate(figs, start=1):
         img = Image.fromarray(arr, 'RGBA')
-        animal = 16 < i < 22
+        animal = i > 16 and i not in (22, 23)
         scale = ANIMAL / big if animal else HEIGHT / tallest
         if i == 21:
             scale = 2 * RAVEN / raven[0][1]
         if i in (22, 23):
             scale = DOCTOR / figs[i - 1][1]
+        if i in (24, 25):
+            scale = 2 * (DRAGON if i == 24 else OWL) / figs[i - 1][1]
         if i == 20:  # (the cat's file twice its size too: it sits nearer than the rest stand)
             scale *= 2
         img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
@@ -132,13 +145,16 @@ def main():
         if i == 21:  # (a bird's head is forward of its legs)
             side = round(img.width * 0.62)
             left, top = img.width - side, 0
+        if i in (24, 25):  # (likewise, and big heads)
+            side = round(img.width * 0.72)
+            left, top = img.width - side, 0
         face = Image.new('RGBA', (side, side), (0, 0, 0, 0))
         face.paste(img.crop((left, top, min(img.width, left + side), top + side)), (0, 0))
         face = face.resize((FACE, FACE), Image.LANCZOS)
         fdest = os.path.join(OUT, f'face-{i}.webp')
         face.save(fdest, 'WEBP', quality=82, method=6)
         print(i, img.size, os.path.getsize(dest), os.path.getsize(fdest))
-        heights.append(round(img.height / 2) if i in (20, 21) else img.height)
+        heights.append(round(img.height / 2) if i in (20, 21, 24, 25) else img.height)
     print('VILLAGER_H =', heights)
 
 

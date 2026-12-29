@@ -288,6 +288,8 @@ Pick 3 to 5 players, ideally in different time zones.
       and others see it. Everyone at the fire has a shadow falling away from it.
 - [ ] **The plague doctors:** after the townsfolk in Your character, 400 on each. Buying one takes the
       price off both, and changing between them is free.
+- [ ] **The baby dragon (750) and the snowy owl (200):** with the raven under Animals. Each sits on a
+      crate or barrel after a stoke, feet on the top, the dragon's tail over the edge.
 - [ ] **Black flame and lit scenes:** buy 🖤 Black (300 coins) and stoke: the brazier's flame is
       black with a thin white edge, and the page's embers are dark smoke with white sparks. On
       Christmas or New Year the courtyard is dark while the fire is cold and lights up in the

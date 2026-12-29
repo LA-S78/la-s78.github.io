@@ -2980,6 +2980,8 @@ lantern:
   char_fox: "Fox"
   char_cat: "Cat"
   char_raven: "Raven"
+  char_dragon: "Baby dragon"
+  char_owl: "Snowy owl"
   char_plague_m: "Plague doctor (man)"
   char_plague_f: "Plague doctor (woman)"
   char_bought: "Yours to keep, and at the fire now. The others see it from your next stoke."

@@ -1230,10 +1230,11 @@ const SPOTS = [
   [0.29, 0.92],
 ];
 // Each picture's height, of the first eight's tallest at 300 (_scripts/lantern_villagers.py)
-// (17 to 20 are the animals: St Bernard, sheepdog, fox, cat; 21 the raven, 22 and 23 the plague doctors)
+// (17 to 20 are the animals: St Bernard, sheepdog, fox, cat; 21 the raven, 22 and 23 the plague doctors,
+// 24 the baby dragon, 25 the snowy owl)
 const VILLAGER_H = [
   280, 256, 257, 190, 302, 280, 270, 274, 293, 282, 269, 275, 276, 284, 266, 193, 190, 165, 141,
-  106, 106, 308, 308,
+  106, 106, 308, 308, 150, 112,
 ];
 // The named ones, by number (the townsfolk before them have none)
 const FIGURE_NAMES = {
@@ -1244,6 +1245,8 @@ const FIGURE_NAMES = {
   21: 'raven',
   22: 'plague_m',
   23: 'plague_f',
+  24: 'dragon',
+  25: 'owl',
 };
 const PEOPLE_TOO = [22, 23]; // shown with the townsfolk in the picker, not the animals
 // The two outer places (OUTER) are behind the scene's front objects (its crates, sacks and
@@ -1282,8 +1285,7 @@ const PERCHES = {
 };
 // Where the middle of their feet is in their picture (across, down)
 const CAT = 20;
-const RAVEN = 21;
-const PERCHERS = { [CAT]: [0.5, 0.95], [RAVEN]: [0.61, 0.925] };
+const PERCHERS = { [CAT]: [0.5, 0.95], 21: [0.61, 0.925], 24: [0.62, 0.84], 25: [0.58, 0.95] };
 const crowdPerches = new Map(); // name → perch
 let perchScene = '';
 /**
@@ -1335,8 +1337,8 @@ if ('ResizeObserver' in window && $('ln-names'))
 else window.addEventListener('resize', spreadNames);
 document.fonts?.ready.then(spreadNames);
 /**
- * Who sits where: a raven or a cat keeps its perch while it stays, and a newcomer takes a free
- * one (the newest first, ravens before cats). Everyone else, and those left over, are for the floor.
+ * Who sits where: a raven, dragon, owl or cat keeps its perch while it stays, and a newcomer takes a free
+ * one (the newest first, those bought before cats). Everyone else, and those left over, are for the floor.
  */
 function takePerches(here, figOf) {
   const scene = PERCHES[$('ln-app').dataset.lnTheme] ? $('ln-app').dataset.lnTheme : '';
@@ -1352,12 +1354,12 @@ function takePerches(here, figOf) {
     if (!c || !perches[i] || !PERCHERS[figOf(c)]) crowdPerches.delete(name);
   }
   const waiting = [...here].reverse().filter((c) => PERCHERS[figOf(c)]);
-  for (const bird of [true, false]) {
+  for (const bought of [true, false]) {
     for (const c of waiting) {
-      if ((figOf(c) === RAVEN) !== bird || crowdPerches.has(c.name)) continue;
+      if ((figOf(c) !== CAT) !== bought || crowdPerches.has(c.name)) continue;
       const on = new Map([...crowdPerches].map(([name, i]) => [i, name]));
       let i = perches.findIndex((_, n) => !on.has(n));
-      if (i < 0 && bird) {
+      if (i < 0 && bought) {
         i = perches.findIndex((_, n) => figOf(here.find((x) => x.name === on.get(n))) === CAT);
         if (i >= 0) crowdPerches.delete(on.get(i));
       }

@@ -428,11 +428,13 @@ export const TOWNSFOLK = 16;
 // twenty before it stay free): bought once, kept, listed by number in the player's `figures`.
 // The two plague doctors, a man and a woman, are one purchase: `with` names the number it's
 // kept under, so buying either gives both.
-export const VILLAGERS = 23;
+export const VILLAGERS = 25;
 export const PAID_FIGURES = {
   21: { cost: 200 },
   22: { cost: 400 },
   23: { cost: 400, with: 22 },
+  24: { cost: 750 }, // the baby dragon
+  25: { cost: 200 }, // the snowy owl
 };
 /** Whether a figure for coins is a player's already (their `figures`, by number as text). */
 export const ownsFigure = (figures, n) =>

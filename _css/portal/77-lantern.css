@@ -2963,7 +2963,7 @@
   transform: translate(var(--ln-feet-x, -50%), var(--ln-feet-y, 0));
   animation: ln-villager-in 0.6s ease-out;
 }
-/* The ravens and cats on the scene's things (owner, 2026-12-29): over its front objects */
+/* The ravens, owls, dragons and cats on the scene's things (owner, 2026-12-29): over its front objects */
 .ln-app.has-scene .ln-perched {
   z-index: 2;
 }
@@ -3046,6 +3046,20 @@
 .ln-villager.is-perched[data-fig='21'][data-side='r']::before {
   left: 12%;
   right: 34%;
+}
+/* (the baby dragon's tail hangs down over the edge, so its shadow is up at its feet) */
+.ln-villager.is-perched[data-fig='24']::before {
+  bottom: 11%;
+  height: 12%;
+  left: 22%;
+  right: 2%;
+}
+.ln-villager.is-perched[data-fig='24'][data-side='r']::before {
+  left: 2%;
+  right: 22%;
+}
+.ln-villager.is-perched[data-fig='24'] .ln-shade {
+  display: none;
 }
 .ln-names {
   display: none;
