@@ -2,12 +2,13 @@ package app.las78.widgets;
 
 /** A calendar event's type (SiteData, from _data/event_types.yml): its icon and scene. */
 final class EventType {
-  final String id;
+  final String id, brief;
   final int icon, scene;
   final String[] names;
 
-  EventType(String id, int icon, int scene, String[] names) {
+  EventType(String id, String brief, int icon, int scene, String[] names) {
     this.id = id;
+    this.brief = brief;
     this.icon = icon;
     this.scene = scene;
     this.names = names;
@@ -19,5 +20,12 @@ final class EventType {
     for (EventType t : SiteData.TYPES)
       for (String n : t.names) if (n.equalsIgnoreCase(title.trim())) return t;
     return null;
+  }
+
+  /** A name short enough for a small widget; an event somebody named themselves keeps theirs. */
+  String brief(String title) {
+    if (id.startsWith("rewards_")) return brief;
+    for (String n : names) if (n.equalsIgnoreCase(title.trim())) return brief;
+    return title;
   }
 }

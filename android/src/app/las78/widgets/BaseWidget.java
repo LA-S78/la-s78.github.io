@@ -5,7 +5,7 @@ import android.appwidget.AppWidgetProvider;
 import android.content.Context;
 import android.os.Bundle;
 
-/** What the three widgets share: when they are drawn and fetched. */
+/** What the widgets share: when they are drawn and fetched. */
 public abstract class BaseWidget extends AppWidgetProvider {
   @Override
   public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToOutline="true">
+  <ImageView android:id="@+id/backdrop" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingBottom="10dp">
+    <!-- One of the pages: overview_page, today, duel_wide or kingdom_war_wide -->
+    <FrameLayout android:id="@+id/page" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <LinearLayout android:id="@+id/tabs" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:orientation="horizontal">
+      <FrameLayout android:id="@+id/tab0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="3dp" android:layout_marginEnd="3dp">
+        <ImageView android:id="@+id/tab0_fill" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_fill" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <ImageView android:id="@+id/tab0_line" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_line" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical">
+          <ImageView android:id="@+id/tab0_icon" android:layout_width="17dp" android:layout_height="17dp" android:importantForAccessibility="no" />
+          <TextView android:id="@+id/tab0_name" style="@style/Line" android:textSize="11sp" />
+        </LinearLayout>
+      </FrameLayout>
+      <FrameLayout android:id="@+id/tab1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="3dp" android:layout_marginEnd="3dp">
+        <ImageView android:id="@+id/tab1_fill" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_fill" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <ImageView android:id="@+id/tab1_line" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_line" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical">
+          <ImageView android:id="@+id/tab1_icon" android:layout_width="17dp" android:layout_height="17dp" android:importantForAccessibility="no" />
+          <TextView android:id="@+id/tab1_name" style="@style/Line" android:textSize="11sp" />
+        </LinearLayout>
+      </FrameLayout>
+      <FrameLayout android:id="@+id/tab2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="3dp" android:layout_marginEnd="3dp">
+        <ImageView android:id="@+id/tab2_fill" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_fill" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <ImageView android:id="@+id/tab2_line" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_line" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical">
+          <ImageView android:id="@+id/tab2_icon" android:layout_width="17dp" android:layout_height="17dp" android:importantForAccessibility="no" />
+          <TextView android:id="@+id/tab2_name" style="@style/Line" android:textSize="11sp" />
+        </LinearLayout>
+      </FrameLayout>
+      <FrameLayout android:id="@+id/tab3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="3dp" android:layout_marginEnd="3dp">
+        <ImageView android:id="@+id/tab3_fill" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_fill" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <ImageView android:id="@+id/tab3_line" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_line" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical">
+          <ImageView android:id="@+id/tab3_icon" android:layout_width="17dp" android:layout_height="17dp" android:importantForAccessibility="no" />
+          <TextView android:id="@+id/tab3_name" style="@style/Line" android:textSize="11sp" />
+        </LinearLayout>
+      </FrameLayout>
+    </LinearLayout>
+  </LinearLayout>
+</FrameLayout>
