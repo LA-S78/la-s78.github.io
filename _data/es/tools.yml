@@ -197,7 +197,7 @@ caravan:
   add_players: Añade jugadores abajo.
   no_players: Aún no hay jugadores.
   flexible: flexible
-  pick: "Elegir"
+  pick: Elegir
   back_to_available: Volver a disponibles
   name: Nombre
   from: Desde (Game Time)
@@ -2149,6 +2149,7 @@ lantern_engage:
   push_off: 'Actualizaciones en vivo: desactivadas. No hay una clave de Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo comprueban cada 30 segundos y muestran las pegatinas tarde.'
   device_on: 'Alertas del teléfono: activadas, con la clave …{key}. {n} dispositivos registrados.'
   device_off: 'Alertas del teléfono: desactivadas. VAPID_PUBLIC_KEY y VAPID_PRIVATE_KEY no están configuradas en Vercel (pestaña Sitio → Generador de claves).'
+  hold_wait_together: 'Sincronización de pegatinas: activada. Una pegatina aparece en cada página abierta al mismo tiempo, aproximadamente un cuarto de segundo después de que Discord la tenga, porque Discord tarda un momento en mostrarla a sus jugadores.'
   hold_off: 'Sincronización de pegatinas: desactivada. Una pegatina aparece en el sitio web en cuanto cae, un poco antes de que Discord la tenga.'
   hold_turn_off: Desactivar
   hold_turn_on: Activar

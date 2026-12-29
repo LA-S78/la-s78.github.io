@@ -197,7 +197,7 @@ caravan:
   add_players: Ajoutez des joueurs ci-dessous.
   no_players: Aucun joueur pour l'instant.
   flexible: flexible
-  pick: "Choisir"
+  pick: Choisir
   back_to_available: Remettre en disponible
   name: Nom
   from: De (Game Time)
@@ -2149,6 +2149,7 @@ lantern_engage:
   push_off: 'Mises à jour en direct : désactivées. Aucune clé Ably utilisable (ABLY_API_KEY dans Vercel), donc les pages ne vérifient que toutes les 30 secondes et voient les autocollants avec du retard.'
   device_on: 'Alertes du téléphone : activées, avec la clé …{key}. {n} appareils inscrits.'
   device_off: 'Alertes du téléphone : désactivées. VAPID_PUBLIC_KEY et VAPID_PRIVATE_KEY ne sont pas définis dans Vercel (onglet Site → Créateur de clés).'
+  hold_wait_together: 'Synchronisation des autocollants : activée. Un autocollant apparaît sur chaque page ouverte au même moment, environ un quart de seconde après que Discord l''ait reçu, car Discord met un moment à l''afficher à ses joueurs.'
   hold_off: 'Synchronisation des autocollants : désactivée. Un autocollant apparaît sur le site web dès qu''il tombe, un peu avant que Discord ne l''ait.'
   hold_turn_off: Désactiver
   hold_turn_on: Activer
