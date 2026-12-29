@@ -137,6 +137,7 @@ api_lantern:
   push_torches: Les lanternes de signalisation sont éteintes ! Aidez à toutes les allumer.
   push_chest: Un coffre scellé ! Aidez à trouver sa combinaison.
   push_star: Une étoile filante ! Faites un vœu avant qu'elle ne disparaisse.
+  push_mallow: Une guimauve grille ! Attrapez-la avant qu'elle ne brûle.
   push_low: "🔥 Le feu est presque éteint : il reste environ {n} min d'huile. Alimentez-le !"
   push_drop: Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse.
   push_bad: Cet appareil n'a pas pu être configuré pour les alertes.
@@ -481,6 +482,13 @@ bot_lantern:
   star_faded: "🌠 L'étoile filante s'est estompée. Vœux formulés : {have}."
   star_missed: "🌠 L'étoile filante s'est estompée avant que quiconque ne fasse un vœu."
   star_already: "🌠 Vous avez déjà formulé votre vœu sur cette étoile."
+  mallow_on: "🍡 **Attrapez-le avant qu'il ne brûle !**"
+  mallow_better: Plus c'est doré, meilleur c'est.
+  mallow_btn: Attraper
+  mallow_burned: "🔥 La guimauve a pris feu !"
+  mallow_none: "🔥 La guimauve a pris feu avant que quiconque ne l'attrape."
+  mallow_burnt: "🔥 Trop tard : c'est brûlé !"
+  mallow_already: "🍡 Vous avez déjà attrapé la vôtre."
   event_poor: "🪙 Cela coûte {cost} pièces, et vous en avez {coins}."
   shiny_word: ", Brillant"
   too_late: 'Trop tard : **{name}** l''a réclamé {when}.'
@@ -869,6 +877,10 @@ bot_lantern:
   n_dry: "🪵 Vous aidez à sécher le bois ({have}/{need}) · +{xp} XP · 🪙 +{coins}"
   n_dried: "🪵 Vous aidez à sécher le bois : il est sec ! · +{xp} XP · 🪙 +{coins}"
   n_kindling: "🔥 Petit bois sec acheté (🪙 {cost}) : le bois est sec ! · +{xp} XP · 🪙 {total} restants"
+  n_grab_pale: "🍡 Encore pâle, mais à vous : 🪙 +{coins} · +{xp} XP"
+  n_grab_golden: "🍡 Doré ! 🪙 +{coins} · +{xp} XP"
+  n_grab_brown: "🍡 Parfaitement doré ! 🪙 +{coins} · +{xp} XP"
+  n_grab_sticker: "🍡 Parfaitement doré, avec un autocollant ! 🪙 +{coins} · +{xp} XP"
   n_wish_coins: "🌠 Votre vœu a été exaucé : 🪙 +{coins} · +{xp} XP"
   n_wish_xp: "🌠 Votre vœu a été exaucé : +{xp} XP"
   n_wish_sticker: "🌠 Votre vœu a été exaucé : un autocollant ! · +{xp} XP"
@@ -1111,6 +1123,7 @@ bot_commands:
   lantern_event_caravan: "🐪 Faire venir une caravane de ravitaillement maintenant (Intendants)"
   lantern_event_damp: "🌧️ Rendre le bois humide maintenant (Intendants)"
   lantern_event_star: "🌠 Envoyer une étoile filante maintenant (Intendants)"
+  lantern_event_mallow: "🍡 Faire griller une guimauve maintenant (Intendants)"
   lantern_event_torches: "🏮 Lanternes de signalisation maintenant : un essai, sans récompenses (Intendants)"
   lantern_event_chest: "🔐 Coffre scellé maintenant : un essai, sans récompenses (Intendants)"
   lantern_event_end: "⏹️ Terminer maintenant l'événement en cours (Intendants)"

@@ -2677,6 +2677,12 @@ lantern:
   star_faded: 'La stella cadente è svanita. Desideri espressi: {have}.'
   star_missed: La stella cadente è svanita prima che qualcuno esprimesse un desiderio.
   feed_wish: "{name} ha espresso un desiderio"
+  mallow_title: Afferralo prima che bruci!
+  mallow_pale: Pallido
+  mallow_golden: Dorato
+  mallow_brown: Marrone
+  mallow_better: Più è marrone, meglio è.
+  mallow_mine: 'Ne hai preso uno. Giocatori che ne hanno uno finora: {have}.'
   event_gift: "🎁 {name} ha trovato un adesivo: {sticker} ({rarity})."
   event_gift_mine: "🎁 Hai trovato un adesivo: {sticker} ({rarity})."
   test_caravan: Una carovana ora
