@@ -1,5 +1,7 @@
 {
+  "framework": null,
   "buildCommand": "exit 0",
+  "outputDirectory": ".",
   "git": {
     "deploymentEnabled": false
   },
@@ -7,6 +9,10 @@
     {
       "source": "/reset",
       "destination": "/reset.html"
+    },
+    {
+      "source": "/api/press",
+      "destination": "/api/dashboard"
     },
     {
       "source": "/.well-known/assetlinks.json",

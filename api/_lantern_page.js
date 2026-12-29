@@ -198,6 +198,7 @@ import {
   pushKeyInfo,
 } from './_board_push.js';
 import { RANGES, STATS, leaderboard } from './_lantern_stats.js';
+import { pagePressAt } from './_press_stamp.js';
 import { engagement, readDropLog, setTracking, track, viaOf } from './_lantern_engage.js';
 import { listWloRoles, mayPlayWith, readAccess, saveAccess, MAX_ROLES } from './_lantern_access.js';
 import { say } from './_messages.js';
@@ -659,7 +660,7 @@ export async function lanternPage(req, res, { session, steward }) {
       return answer({ result: out || { result: 'none' }, notice }, helped || skipped);
     }
     if (action === 'lantern-claim') {
-      const out = await claim({ uid, name, avatar, tab, page: true });
+      const out = await claim({ uid, name, avatar, tab, page: true, at: pagePressAt(req) });
       // (`early`: before the sticker was shown, or straight after a miss; not a late press)
       if (!out.early)
         await (out.gone

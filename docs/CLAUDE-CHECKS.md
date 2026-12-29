@@ -35,6 +35,8 @@ Trying a change on dev before its merge means putting it there first: ask the ow
 ## On dev, as the test player
 
 1. `/api/dashboard?player=status`: the sandbox's `build` is the new one, and `gist` is `filled`.
+   Asked as `/api/press?player=status`, `stamped` says how many ms ago the press stamp was made
+   (0: it has none, so `middleware.js` isn't running); it should equal `arrived`.
 2. **The game** (`X-Test-Player`: `full`, `new`, `spares` or `mid`): the page and every tab. Then
    what the change touches: stoke, claim, merge, burn, buy, or an event
    (`player-refill` with `event`), with `player-set` for the oil, the cooldown or a sticker.

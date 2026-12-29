@@ -35,6 +35,8 @@
 import { COLS, ROWS, STEP_MS, sparks as roundSparks } from './lantern-sparks.js';
 
 const API = '/api/dashboard';
+// The same, by way of the stamp that says when a press was made (middleware.js): for races
+const PRESS_API = '/api/press';
 // How often the page asks the server: every 30 seconds without the live news, every 5 minutes
 // with it (the news brings stokes, drops and rounds as they happen: the check only catches
 // anything missed). After 30 minutes with no touch, key or mouse it stops asking until the
@@ -268,7 +270,7 @@ async function api(method, body, { place = false, what = '1' } = {}) {
   const via = document.documentElement.classList.contains('in-discord') ? 'activity' : 'web';
   let url = `${API}?lantern=${what}${place ? '&place=1' : ''}&via=${via}`;
   if (method === 'POST') {
-    url = API;
+    url = body?.action === 'lantern-claim' ? PRESS_API : API;
     init.headers['Content-Type'] = 'application/json';
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)
@@ -281,8 +283,10 @@ async function api(method, body, { place = false, what = '1' } = {}) {
       ...(shown ? { avatar: avatar(), tab: FEED_TAB } : {}),
     });
   }
+  const sent = Date.now();
   const res = await fetch(url, init);
   const json = await res.json().catch(() => ({}));
+  if (method === 'GET') setClock(json.now, sent);
   return { ok: res.ok, status: res.status, json };
 }
 
@@ -290,6 +294,22 @@ async function api(method, body, { place = false, what = '1' } = {}) {
 
 const lang = () => document.documentElement.lang || 'en';
 const serverNow = () => Date.now() + state.skew;
+
+/**
+ * The server's clock minus this one's, closely, for a sticker shown on every page at once
+ * (takeBeacon). `skew` is late by the time an answer takes to get here, which is the very thing
+ * to leave out: here the answer's time is set against the middle of its trip, and the
+ * quickest trip of the last few is the one believed.
+ */
+const clock = { trips: [], off: 0 };
+const CLOCK_TRIPS = 8;
+function setClock(now, sent) {
+  if (typeof now !== 'number') return;
+  const got = Date.now();
+  clock.trips.push({ took: got - sent, off: now - (got + sent) / 2 });
+  clock.trips = clock.trips.slice(-CLOCK_TRIPS);
+  clock.off = clock.trips.reduce((a, b) => (b.took < a.took ? b : a)).off;
+}
 
 /** "in 3 minutes" / "5 minutes ago", in the page's language. */
 function relative(ms) {
@@ -3840,12 +3860,27 @@ function takeBeacon(d) {
     ? { ...d.beacon.last, mine: Boolean(old?.mine && old.at === d.beacon.last.at) }
     : null;
   const { event, ask } = ownEvent(was, ev);
-  state.data = { ...state.data, now: d.now, beacon: { ...d.beacon, last, event } };
+  // A sticker told ahead of its moment (`show`): kept back until then, as on every other page
+  const early = d.beacon.drop && d.show ? d.show - (Date.now() + clock.off) : 0;
+  const drop = early > 0 && !state.data.beacon?.drop ? null : d.beacon.drop;
+  if (d.beacon.drop && !drop) showLater(d.beacon, Math.min(early, SHOW_WAIT_MAX_MS));
+  state.data = { ...state.data, now: d.now, beacon: { ...d.beacon, last, event, drop } };
   state.got = Date.now();
   state.skew = d.now - state.got;
   drawFire();
   if (d.act && typeof d.act === 'object') feed(d.act);
   if (ask) check();
+}
+
+/** A sticker shown in `ms`, unless it has been claimed (or shown) by then. */
+const SHOW_WAIT_MAX_MS = 400; // (a clock that's wrong can't keep a sticker back for long)
+function showLater({ drop, lastClaim }, ms) {
+  setTimeout(() => {
+    const b = state.data?.beacon;
+    if (!b || b.drop || (b.lastClaim?.at || 0) !== (lastClaim?.at || 0)) return;
+    b.drop = drop;
+    drawFire();
+  }, ms);
 }
 
 /**

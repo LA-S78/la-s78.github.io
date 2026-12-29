@@ -32,6 +32,7 @@ exclude:
   - android/
   # Build-only / server-only files that must not be published as static pages
   - api/
+  - middleware.js
   - package.json
   - package-lock.json
   - node_modules/
