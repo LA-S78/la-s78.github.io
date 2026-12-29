@@ -78,6 +78,8 @@ strings: [lantern]
         <span class="ln-front" aria-hidden="true"></span>
         <!-- The ravens and cats sitting on the scene's things (drawCrowd) -->
         <div class="ln-crowd ln-perched" id="ln-perched" aria-hidden="true"></div>
+        <!-- The snowball fight (an event, js/lantern.js drawImps): the frost imps, then what's thrown -->
+        <canvas class="ln-snow" id="ln-snow" aria-hidden="true" hidden></canvas>
         <!-- The townsfolk's names, over the brazier and those objects so none is hidden (drawCrowd) -->
         <div class="ln-names" id="ln-names" aria-hidden="true"></div>
         <div class="ln-damp" id="ln-damp" aria-hidden="true" hidden><span class="ln-rain"></span><span class="ln-steam"></span><span class="ln-steam"></span><img class="ln-logs" src="/images/lantern/events/logs.webp" alt="" width="300" height="214" loading="lazy" decoding="async"></div>
@@ -139,6 +141,8 @@ strings: [lantern]
         <p class="ln-event-title" id="ln-event-title"></p>
         <p class="ln-event-text" id="ln-event-text"></p>
         <div class="ln-event-acts" id="ln-event-acts"></div>
+        <!-- What a snowball did, in a line kept for it (js/lantern.js snowSaid) -->
+        <p class="ln-event-said" id="ln-event-said" role="status"></p>
       </div>
 
       <button type="button" class="ln-info-btn" id="ln-info" aria-expanded="false" aria-controls="ln-hint">{{ "lantern.info_toggle" | t }}<span class="ln-info-arrow" aria-hidden="true">›</span></button>
@@ -431,6 +435,7 @@ strings: [lantern]
                 <button type="button" class="btn" data-test="star">{{ "lantern.test_star" | t }}</button>
                 <button type="button" class="btn" data-test="mallow">{{ "lantern.test_mallow" | t }}</button>
                 <button type="button" class="btn" data-test="works">{{ "lantern.test_works" | t }}</button>
+                <button type="button" class="btn" data-test="imps">{{ "lantern.test_imps" | t }}</button>
                 {% comment %} On hold (owner, 2026-12-27; EVENT_HOLD, api/_lantern_events.js): not offered {% endcomment %}
                 <button type="button" class="btn" data-test="torches" hidden>{{ "lantern.test_torches" | t }}</button>
                 <button type="button" class="btn" data-test="chest" hidden>{{ "lantern.test_chest" | t }}</button>

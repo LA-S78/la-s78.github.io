@@ -769,20 +769,39 @@
 }
 /* (Classic: the brazier stands alone, so the scene is one laid round it, a little narrower so a
    phone has room for it, and the sky's light fades out where there's no edge to cut it) */
-.ln-app:not(.has-scene) .ln-works {
+.ln-app:not(.has-scene) :is(.ln-works, .ln-snow) {
   inset: auto auto -13% -42%;
   width: 184%;
   height: auto;
   aspect-ratio: 1.13;
+}
+.ln-app:not(.has-scene) .ln-works {
   -webkit-mask: linear-gradient(transparent, #000 22%);
   mask: linear-gradient(transparent, #000 22%);
 }
 .ln-app:not(.has-scene).has-works .ln-stage {
   margin-top: 70px;
 }
-/* The rockets stand where the townsfolk do */
-.has-works .ln-villager,
-.has-works .ln-villager-name {
+.ln-app:not(.has-scene).has-snow .ln-stage {
+  margin-bottom: 34px;
+}
+/* The snowball fight (an event, 2026-12-29; the frost imps are the owner's art, by Gemini): a canvas over the
+   scene, with room in it for the scene's nearest objects */
+.ln-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ln-snow[hidden],
+.ln-app.is-round .ln-snow {
+  display: none;
+}
+/* The rockets, and the imps, stand where the townsfolk do */
+:is(.has-works, .has-snow) .ln-villager,
+:is(.has-works, .has-snow) .ln-villager-name {
   display: none;
 }
 @keyframes ln-mallow-hold {
@@ -1110,6 +1129,84 @@
 }
 .ln-rocket b:empty {
   display: none;
+}
+/* The frost imps: a face each (from their sheet), with the hits it still takes */
+.ln-event-acts .ln-imp {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 4px 2px;
+  border: 2px solid color-mix(in srgb, var(--c) 45%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 9%, var(--surface-card));
+}
+.ln-event-acts .ln-imp:is(:hover:not(:disabled), :focus-visible) {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 22%, var(--surface-card));
+}
+.ln-imp i {
+  flex: none;
+  width: 42px;
+  height: 35px;
+  border-radius: 0 0 14px 14px;
+  background: url('/images/lantern/events/imps.webp') calc(-17px - var(--i) * 88px) -3px / 440px auto no-repeat;
+}
+.ln-imp.is-gone i {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+.ln-imp b {
+  position: absolute;
+  right: -4px;
+  bottom: -5px;
+  min-width: 20px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 45%, #10151f);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 20px;
+  text-align: center;
+}
+.ln-imp b:empty {
+  display: none;
+}
+/* What the last snowball did: its line is there from the start, so the page never moves */
+.ln-event-said {
+  display: none;
+  min-height: 1.4em;
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text-main);
+}
+.ln-event[data-kind='imps'] .ln-event-said {
+  display: block;
+}
+/* This player's snowballs, those thrown only a ring */
+.ln-balls {
+  display: flex;
+  flex: 1 1 100%;
+  justify-content: center;
+  gap: 8px;
+}
+.ln-balls i {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #7f93b5;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #fff 35%, #d3e0f2 80%);
+}
+.ln-balls .is-thrown {
+  border-style: dashed;
+  background: none;
+  opacity: 0.6;
 }
 /* The marshmallow's stages: a picture each, with what it brings */
 .ln-toasting {

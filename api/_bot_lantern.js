@@ -74,7 +74,9 @@ import {
   mallowChanges,
   rocket,
   unsettled,
-  worksLaunch,
+  settlesAt,
+  PAID_AFTER,
+  snowball,
   rollEvent,
   stewardEvent,
   search,
@@ -95,7 +97,7 @@ import {
 import { groupsFor, readPool } from './_lantern_pool.js';
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
-import { eventPicture, flyArt, signalArt } from './_lantern_eventpic.js';
+import { IMPS_ALL, eventPicture, flyArt, impsArt, signalArt } from './_lantern_eventpic.js';
 import { storedFlame, storedShape } from './_lantern_store.js';
 import { announceBurn, announceMerge, plain } from './_lantern_announce.js';
 import {
@@ -311,11 +313,10 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
       // During an event, with it drawn in (api/_lantern_eventpic.js): the gale's wind, the thief
       // (an event's picture only once it's been made: artReady)
       image: {
-        url:
-          eventArt(ev) && madePics.has(eventPath(b, theme, state, eventArt(ev)))
-            ? `${site}${eventPath(b, theme, state, eventArt(ev))}`
-            : storedShape(theme, state, b.last?.shape) ||
-              fireUrl(site, postPicture(theme, state, b.last?.flame)),
+        url: madePath(b, theme, state, ev)
+          ? `${site}${madePath(b, theme, state, ev)}`
+          : storedShape(theme, state, b.last?.shape) ||
+            fireUrl(site, postPicture(theme, state, b.last?.flame)),
       },
     },
     {
@@ -364,6 +365,8 @@ function buttons(b, now = Date.now()) {
 const MALLOW_MARKS = ['⚪', '🟡', '🟤'];
 // The fireworks' colours, as WORKS_COLOURS (api/_lantern_events.js)
 const WORKS_MARKS = ['🟡', '🔴', '🔵', '🟢', '🟣'];
+// The frost imps' hats, as IMPS_COLOURS
+const IMP_MARKS = ['🔴', '🔵', '🟢', '🟡', '🟣'];
 
 /**
  * What the event adds to the picture: the gale while it blows, the thief peeking then caught,
@@ -386,6 +389,16 @@ const eventPath = (b, theme, state, art) =>
     storedShape(theme, state, b.last?.shape) ? b.last.shape : '',
   );
 /**
+ * The event's picture as it is now, once it's known to be made, or null. A snowball fight's is new
+ * with every imp sent off: until it's made, the one with all five stands in for it.
+ */
+function madePath(b, theme, state, ev) {
+  const art = eventArt(ev);
+  if (!art) return null;
+  const paths = [art, ...(ev.kind === 'imps' ? [IMPS_ALL] : [])];
+  return paths.map((x) => eventPath(b, theme, state, x)).find((p) => madePics.has(p)) || null;
+}
+/**
  * The plain fire's address: a coloured one in the picture store, whose folder changes with the
  * pictures; the site's with PICTURE_V, as Discord keeps a picture by its address.
  */
@@ -394,15 +407,22 @@ const askedPics = new Map(); // path → when it was last asked for
 const ASK_AGAIN_MS = 60 * 1000;
 /** Before the game's message is built: its event picture known to be made, or asked for. */
 async function artReady(b, now, site, theme, env = process.env) {
-  const art = eventArt(eventView(b, null, now));
+  const ev = eventView(b, null, now);
+  const art = eventArt(ev);
   if (!art) return;
-  const path = eventPath(b, theme, beaconState(fuelAt(b, now)), art);
+  const state = beaconState(fuelAt(b, now));
+  const path = eventPath(b, theme, state, art);
   if (madePics.has(path)) return;
   const waitUntil = getWaitUntil();
   // (nowhere to make it behind the answer: shown as before)
   if (!waitUntil) return void madePics.add(path);
   const key = `${lanternPrefix(env)}pics`;
-  const [known] = await store([['SISMEMBER', key, path]], { env }).catch(() => [0]);
+  const all = ev.kind === 'imps' ? eventPath(b, theme, state, IMPS_ALL) : path;
+  const [known, whole] = await store(
+    [path, ...(all === path ? [] : [all])].map((p) => ['SISMEMBER', key, p]),
+    { env },
+  ).catch(() => [0]);
+  if (Number(whole) === 1) madePics.add(all);
   if (Number(known) === 1) return void madePics.add(path);
   if (now - (askedPics.get(path) || 0) < ASK_AGAIN_MS) return;
   askedPics.set(path, now);
@@ -432,6 +452,8 @@ function eventArt(ev) {
   if (ev.kind === 'mallow') return ev.on ? `mallow${ev.stage}` : ev.burning ? 'mallow3' : null;
   // The rockets waiting in the snow, then going up: the colours picked, the favourites filling the sky
   if (ev.kind === 'works') return ev.on ? 'works' : ev.flying ? flyArt(ev.counts, ev.faves) : null;
+  // The frost imps still standing (one picture for each set of them)
+  if (ev.kind === 'imps') return ev.on ? impsArt(ev.need) : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
@@ -533,6 +555,21 @@ function eventText(ev) {
       coins: ev.bonus,
       names: ev.names.map(plain).join(', '),
     });
+  }
+  if (ev.kind === 'imps') {
+    if (ev.on) return say('bot_lantern.imps_on', { when: ts(ev.until), balls: ev.balls });
+    const names = ev.names.map(plain).join(', ');
+    const all = ev.colours.length;
+    return [
+      !ev.sent
+        ? say('bot_lantern.imps_none')
+        : ev.sent === all
+          ? say('bot_lantern.imps_all', { names, coins: ev.coins })
+          : say('bot_lantern.imps_some', { sent: ev.sent, all, names, coins: ev.coins }),
+      ev.oil ? say('bot_lantern.imps_oil', { oil: ev.oil }) : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
   }
   if (ev.kind === 'chest') {
     if (ev.on) {
@@ -741,6 +778,20 @@ function eventRow(ev) {
         custom_id: `lantern:rocket:${i}`,
         emoji: { name: WORKS_MARKS[i] },
         label: [say(`bot_lantern.works_${id}`), ev.counts[i] || ''].filter(Boolean).join(' '),
+      })),
+    };
+  }
+  if (ev.kind === 'imps') {
+    // A button an imp, by its hat, with the hits it still takes when that's more than one
+    return {
+      type: 1,
+      components: ev.need.map((n, i) => ({
+        type: 2,
+        style: 2,
+        custom_id: `lantern:snowball:${i}`,
+        emoji: { name: IMP_MARKS[i] },
+        ...(n === 1 ? {} : { label: n ? String(n) : '✓' }),
+        disabled: !n,
       })),
     };
   }
@@ -975,16 +1026,16 @@ const recap = (channel, lines) =>
 async function postRecaps(channel, beacon, now, env = process.env) {
   try {
     const ev = eventView(beacon, null, now);
-    // (the fireworks' once the favourite's pickers are paid, so it has the stickers they found)
-    if (ev?.kind === 'works' && unsettled(beacon, now)) return;
+    // (the fireworks' and the snowball fight's once they're paid, so it has the stickers found)
+    if (PAID_AFTER.includes(ev?.kind) && unsettled(beacon, now)) return;
     if (!ev || ev.on || !(await firstRecap(`ev:${ev.kind}:${ev.at}`, { env }))) return;
     await recap(
       channel,
       inLocale('en', () => [`📜 ${eventLine(ev)}`]),
     );
     // The open pages told too: nobody pressed anything, and they aren't told beforehand when
-    // the marshmallow burns, nor how the fireworks went
-    if (['mallow', 'works'].includes(ev.kind)) await announceBeacon(beacon, { env, now });
+    // the marshmallow burns, nor how the fireworks or the snowball fight went
+    if (['mallow', ...PAID_AFTER].includes(ev.kind)) await announceBeacon(beacon, { env, now });
   } catch (err) {
     console.error('Lantern: the recap was not posted:', err.message);
   }
@@ -1240,9 +1291,9 @@ export async function checkLanternShown({ site, env = process.env, now = Date.no
   if (!post?.channel || !post?.message) return { skipped: 'no message' };
   if (round) return { skipped: 'spark round' }; // the round has the message; it restores it
   const nowShown = shownAs(beacon, now, theme.id);
-  // (fireworks that went up with nobody waiting for them: their favourite is paid first)
+  // (fireworks that went up, or a snowball fight that ended, with nobody waiting: paid first)
   const paid =
-    beacon.event?.kind === 'works' && unsettled(beacon, now)
+    PAID_AFTER.includes(beacon.event?.kind) && unsettled(beacon, now)
       ? await settleEvents({ env, now }).catch(() => 0)
       : 0;
   if (nowShown !== shown || paid) await refreshPost(site, env, now);
@@ -1258,7 +1309,8 @@ export async function checkLanternShown({ site, env = process.env, now = Date.no
  * message as it comes: that tells the pages too when it burns (`postRecaps`). The picture it
  * will need is made meanwhile. Nothing says beforehand when that is: not the answer, not the log.
  * Where a function can't go on after its answer, the next check redraws it, as before.
- * The fireworks' launch is waited for in the same way, and the favourite's pickers paid then.
+ * The fireworks' launch and the snowball fight's end are waited for in the same way, and what they
+ * owe is paid then.
  */
 const CHECK_EVERY_MS = 60 * 1000;
 const AFTER_MS = 150; // (just past the moment, so every clock agrees it has come)
@@ -1267,7 +1319,7 @@ const waitTill = (at) => new Promise((done) => setTimeout(done, Math.max(0, at -
 function followEvent({ beacon, site, theme, env, now }) {
   const waitUntil = getWaitUntil();
   if (!waitUntil) return;
-  const launch = worksLaunch(beacon, now);
+  const launch = settlesAt(beacon, now);
   const due = [...mallowChanges(beacon, now), ...(launch ? [launch] : [])].filter(
     (at) => at - now <= CHECK_EVERY_MS,
   );
@@ -1600,6 +1652,7 @@ const HELP = {
   wish,
   grab,
   rocket,
+  snowball,
 };
 const HELPED = [
   'shielded',
@@ -1616,6 +1669,9 @@ const HELPED = [
   'wished',
   'grabbed',
   'planted',
+  'snowed',
+  'routed',
+  'cleared',
 ];
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];

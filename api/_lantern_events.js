@@ -40,6 +40,12 @@
 //     event.until they all go up, and the colour most players picked fills the sky: those who
 //     picked it get WORKS_BONUS and a chance of a sticker (settleEvents, once). A tie: all of
 //     the tied colours win. The oil is left alone.
+//   - ❄️ The snowball fight (owner, 2026-12-29, a friend's idea: "Toss snowballs at people before
+//     they toss snowballs at the fire"; Christmas' and New Year's scenes): five frost imps, and
+//     IMPS_BALLS snowballs a player, each thrown at the imp they pick. One is sent off once hit
+//     impsNeed times, more with a bigger crowd. All five gone, or IMPS_MS over: everyone who
+//     threw gets IMPS_PAY for each sent off, and a chance of a sticker if all were. Each one left
+//     throws at the fire (IMPS_OIL, never enough to put it out).
 // Failing costs only the oil lost meanwhile. One event at a time, none for EVENT_GAP after the
 // last, and none on a cold beacon but the caravan.
 //
@@ -51,7 +57,9 @@
 //          the burn: api/_lantern.js fuelAt), need, by: [{ uid, name }] (shields),
 //          spot (the thief's barrel, never shown), searched: [{ uid, name, spot }], caught:
 //          { name, at, stolen }, (the fireworks' by: { uid, name, c }: c their colour, and
-//          settled: the favourite's pickers paid), paid: [{ uid, name, n }] (the caravan's coins), refunded
+//          settled: the favourite's pickers paid), (the snowball fight's by: { uid, name, n }: n
+//          thrown; hits and gone: a number and true or false an imp; settled and oil: paid, and
+//          what the fire lost), paid: [{ uid, name, n }] (the caravan's coins), refunded
 //          (its coins given back), kindling: { name } (who bought the damp wood dry);
 //          a caravan's skip: [{ uid, name }], skipped (sent away); a rescue caravan's: rescue: true,
 //          chip, step (how many were paid before it), kept (ms the lost fire had been lit) }
@@ -168,9 +176,31 @@ export function worksCount(ev) {
   const most = Math.max(...counts);
   return { counts, faves: most ? counts.flatMap((n, c) => (n === most ? [c] : [])) : [] };
 }
-/** When fireworks waiting to fly go up, or 0. */
-export const worksLaunch = (b, now) =>
-  b?.event?.kind === 'works' && now < b.event.until ? b.event.until : 0;
+/** Events whose rewards come at their end (settleEvents), told and recapped only then. */
+export const PAID_AFTER = ['works', 'imps'];
+/** When such an event ends (the fireworks go up, the last imps throw), or 0 if none is on. */
+export const settlesAt = (b, now) =>
+  PAID_AFTER.includes(b?.event?.kind) && !b.event.end && now < b.event.until ? b.event.until : 0;
+/**
+ * The snowball fight: how long it lasts, the imps in their buttons' order (IMPS,
+ * js/lantern-snow.js), a player's snowballs, what everyone who threw gets at the end for each
+ * imp sent off, each one's chance of a sticker if all were, and the oil (%) each one left costs
+ * (IMPS_KEEP is always left in the fire).
+ */
+export const IMPS_MS = 3 * MIN;
+export const IMPS_COLOURS = ['red', 'blue', 'green', 'gold', 'purple'];
+export const IMPS_BALLS = 3;
+export const IMPS_PAY = { coins: 3, xp: 2 };
+export const IMPS_STICKER = 0.1;
+export const IMPS_OIL = 3;
+export const IMPS_KEEP = 5;
+/**
+ * The hits an imp takes: one for every two players who threw. One player alone can send off
+ * three of the five; two or more can always send off all, with a few snowballs to spare.
+ */
+export const impsNeed = (players) => Math.max(1, Math.floor(players / 2));
+/** How many snowballs a player has left. */
+export const ballsLeft = (ev, uid) => IMPS_BALLS - (ev.by.find((x) => x.uid === uid)?.n || 0);
 /** The stage it's at (0 pale, 1 golden, 2 brown), burnt or not. */
 export const mallowStage = (ev, now) =>
   Math.max(0, ev.turns.filter((ms) => now >= ev.at + ms).length - 1);
@@ -209,6 +239,7 @@ export const REWARD = {
   wish: { xp: 10, coins: 0 },
   grab: { xp: 10, coins: 0 },
   rocket: { xp: 10, coins: 5 },
+  snowball: { xp: 10, coins: 0 }, // (the first one; the rest comes at the end)
 };
 /**
  * A solved event's stickers (owner, 2026-12-19): 100% shared among its helpers, each rolling
@@ -230,6 +261,7 @@ export const EVENT_KINDS = [
   'star',
   'mallow',
   'works',
+  'imps',
   'torches',
   'chest',
 ];
@@ -244,6 +276,7 @@ export const EVENT_KINDS = [
  */
 export const EVENT_GROUPS = [
   { id: 'everyday', kinds: ['gale', 'thief', 'caravan', 'damp', 'star', 'mallow'] },
+  { id: 'winter', scenes: ['christmas', 'newyear'], kinds: ['imps'] },
   { id: 'newyear', scenes: ['newyear'], kinds: ['works'] },
 ];
 export const EVENT_POOL = EVENT_GROUPS.flatMap((g) => g.kinds);
@@ -438,6 +471,61 @@ export function applyRocket(b, { uid, name, spot, now }) {
   };
 }
 
+/**
+ * A snowball thrown at an imp (pure): { beacon, result: 'snowed' | 'routed' | 'cleared', left (this
+ * player's snowballs), first (their first), sent (imps sent off) } (snowed: hit; routed: sent off), cleared: that was the last
+ * imp, so the fight is won and settled; or { result: 'none' | 'spent' | 'away' } with no beacon
+ * (away: that imp has gone already, which costs no snowball). `spot`: its place in IMPS_COLOURS.
+ */
+export function applySnowball(
+  b,
+  { uid, name, spot, now, rand = Math.random, stickers = STICKERS },
+) {
+  if (!eventOn(b, now) || b.event.kind !== 'imps') return { result: 'none' };
+  const c = /^\d$/.test(String(spot)) ? Number(spot) : -1;
+  if (!IMPS_COLOURS[c]) return { result: 'none' };
+  const ev = b.event;
+  const left = ballsLeft(ev, uid);
+  if (left < 1) return { result: 'spent' };
+  if (ev.gone[c]) return { result: 'away' };
+  const first = left === IMPS_BALLS;
+  const by = first
+    ? [...ev.by, { uid, name: String(name).slice(0, 60), n: 1 }]
+    : ev.by.map((x) => (x.uid === uid ? { ...x, n: x.n + 1 } : x));
+  const hits = ev.hits.map((n, i) => n + (i === c ? 1 : 0));
+  const off = hits[c] >= impsNeed(by.length);
+  const gone = ev.gone.map((g, i) => g || (i === c && off));
+  const sent = gone.filter(Boolean).length;
+  const event = { ...ev, by, hits, gone };
+  const out = { left: left - 1, first, sent };
+  if (sent < gone.length)
+    return { ...out, beacon: { ...b, event }, result: off ? 'routed' : 'snowed' };
+  const beacon = overImps({ ...b, event: { ...event, end: now } }, now, { rand, stickers });
+  return { ...out, beacon, result: 'cleared' };
+}
+
+/**
+ * The snowball fight over (pure): the beacon marked settled, the oil the leftovers' snowballs
+ * cost it taken, and, when none was left, the stickers those who threw found.
+ */
+export function overImps(b, now, { rand = Math.random, stickers = STICKERS } = {}) {
+  const ev = b.event;
+  const left = ev.gone.filter((g) => !g).length;
+  const fuel = fuelAt(b, now);
+  const oil = Math.max(0, Math.min(left * IMPS_OIL, fuel - IMPS_KEEP));
+  const gifts = [];
+  for (const who of left ? [] : ev.by) {
+    if (!(rand() < IMPS_STICKER)) continue;
+    const s = rollSticker(rand, stickers);
+    gifts.push({ uid: who.uid, name: who.name, sticker: s.id, rarity: s.rarity });
+  }
+  return {
+    ...b,
+    ...(oil > 0 ? { fuel: fuel - oil, at: now } : {}),
+    event: { ...ev, settled: true, oil: Math.round(oil), gifts },
+  };
+}
+
 /** How many presses a player has left: one, and a second once enough different players pressed. */
 export function torchLeft(ev, uid) {
   const presses = ev?.presses || [];
@@ -458,12 +546,14 @@ export function eventOn(b, now) {
 export const dampOn = (b, now) => b?.event?.kind === 'damp' && eventOn(b, now);
 
 /**
- * A caravan that left unpaid with coins still to give back, or fireworks whose favourite's
- * pickers are still to be paid (waiting at a cold fire too, so nothing takes their place).
+ * A caravan that left unpaid with coins still to give back, fireworks whose favourite's pickers
+ * are still to be paid, or a snowball fight still to be told and paid (waiting at a cold fire
+ * too, so nothing takes their place).
  */
 export const unsettled = (b, now) => {
   const ev = b?.event;
   if (ev?.kind === 'works') return Boolean(ev.by.length && !ev.settled && !eventOn(b, now));
+  if (ev?.kind === 'imps') return !ev.settled && !eventOn(b, now);
   return Boolean(
     ev?.kind === 'caravan' && !ev.end && !ev.refunded && ev.paid?.length && !eventOn(b, now),
   );
@@ -540,6 +630,10 @@ export function startEvent(b, kind, { now, rand = Math.random }) {
   }
   if (kind === 'star') return { ...base, until: now + STAR_MS, by: [] };
   if (kind === 'works') return { ...base, until: now + WORKS_MS, by: [] };
+  if (kind === 'imps') {
+    const each = (v) => IMPS_COLOURS.map(() => v);
+    return { ...base, until: now + IMPS_MS, by: [], hits: each(0), gone: each(false) };
+  }
   if (kind === 'mallow') {
     const within = ([from, to]) => Math.round(from + rand() * (to - from));
     const golden = MALLOW_WARM + within(MALLOW_GOLDEN);
@@ -938,6 +1032,25 @@ export function eventView(b, uid, now) {
       names: on ? [] : ev.by.filter((x) => faves.includes(x.c)).map((x) => x.name),
       flying: !on && ev.by.length > 0 && now - ev.until < WORKS_SHOW_MS,
     });
+  } else if (ev.kind === 'imps') {
+    const need = impsNeed(ev.by.length);
+    const sent = ev.gone.filter(Boolean).length;
+    Object.assign(view, {
+      // It went well if anyone was sent off
+      result: on ? null : sent ? 'solved' : 'failed',
+      have: ev.by.length,
+      colours: IMPS_COLOURS,
+      // Each one's hits so far, the hits still needed (0: sent off), and this player's snowballs
+      hits: ev.hits,
+      need: ev.gone.map((g, i) => (g ? 0 : Math.max(1, need - ev.hits[i]))),
+      left: uid ? ballsLeft(ev, uid) : IMPS_BALLS,
+      balls: IMPS_BALLS,
+      sent,
+      coins: sent * IMPS_PAY.coins,
+      // Once it's over: who threw, and the oil the ones left cost the fire
+      names: on ? [] : ev.by.map((x) => x.name),
+      oil: on ? 0 : (ev.oil ?? 0),
+    });
   } else if (ev.kind === 'damp') {
     Object.assign(view, {
       need: ev.need,
@@ -1169,6 +1282,36 @@ export async function rocket({
     colour: out.colour,
     ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
   };
+}
+
+/**
+ * A player's snowball (applySnowball): { result: 'none' | 'spent' | 'away' } or { result: 'snowed' |
+ * 'routed' | 'cleared', left, sent, ...the reward } (cleared: the whole fight's, with the gifts, as
+ * everyone who threw is paid then).
+ */
+export async function snowball({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  spot,
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
+  const stickers = await currentStickers({ env });
+  const out = await changeBeacon(
+    (b) => applySnowball(b, { uid, name, spot, now, rand, stickers }),
+    { env, now, act: actOf('snowball', { name, avatar, uid, tab }) },
+  );
+  if (!out?.beacon) return out || { result: 'none' };
+  const { beacon, first, ...rest } = out;
+  const got = { xp: first ? REWARD.snowball.xp : 0, coins: 0 };
+  if (out.result !== 'cleared') return { ...rest, ...(await reward(uid, name, got, env)) };
+  got.xp += out.sent * IMPS_PAY.xp;
+  got.coins += out.sent * IMPS_PAY.coins;
+  const mine = await reward(uid, name, got, env);
+  return { ...rest, ...mine, ...(await payImps(beacon.event, { now, env, but: uid })) };
 }
 
 /** A player shields the flame from the gale (applyShield), rewarded when it counts. */
@@ -1454,8 +1597,27 @@ async function payWorks(ev, { now, env }) {
 }
 
 /**
- * The 5-minute check, before the roll, and the moment fireworks go up (api/_bot_lantern.js
- * followEvent): the favourite's pickers are paid (payWorks), or a caravan that left unpaid
+ * Everyone who threw in the snowball fight paid, the event marked settled already, but the
+ * player `but` (paid with the press that won it). Returns what giveGifts tells that player.
+ */
+async function payImps(ev, { now, env, but = null }) {
+  const sent = ev.gone.filter(Boolean).length;
+  const others = sent ? ev.by.filter((x) => x.uid !== but) : [];
+  if (others.length)
+    await store(
+      others.flatMap((x) => [
+        ['HINCRBY', playerKey(x.uid, env), 'coins', sent * IMPS_PAY.coins],
+        ['HINCRBY', playerKey(x.uid, env), 'xp', sent * IMPS_PAY.xp],
+      ]),
+      { env },
+    );
+  return giveGifts(ev, but, env, now);
+}
+
+/**
+ * The 5-minute check, before the roll, and the moment fireworks go up or a snowball fight ends
+ * (api/_bot_lantern.js followEvent; an open page's check too, api/_lantern_page.js): the
+ * favourite's pickers are paid (payWorks), or those who threw (payImps), or a caravan that left unpaid
  * gives everyone's coins back (marked first, so only once). Returns how many coins went back or
  * players were paid (0: none).
  */
@@ -1464,16 +1626,24 @@ export async function settleEvents({ now = Date.now(), env = process.env, rand }
   const out = await changeBeacon(
     (b) => {
       if (!unsettled(b, now)) return null;
+      // (a fire gone cold may be relit before the fight's time is up: it goes on then)
+      if (b.event.kind === 'imps' && now < b.event.until) return null;
       const beacon =
         b.event.kind === 'works'
           ? flownWorks(b, now, { rand, stickers })
-          : { ...b, event: { ...b.event, refunded: true } };
+          : b.event.kind === 'imps'
+            ? overImps(b, now, { rand, stickers })
+            : { ...b, event: { ...b.event, refunded: true } };
       return beacon && { beacon };
     },
     { env, now },
   );
   if (!out?.beacon) return 0;
   if (out.beacon.event.kind === 'works') return payWorks(out.beacon.event, { now, env });
+  if (out.beacon.event.kind === 'imps') {
+    await payImps(out.beacon.event, { now, env });
+    return 1; // (told even when nobody threw: the fire lost oil)
+  }
   const owed = new Map();
   const chips = new Map();
   for (const x of out.beacon.event.paid) {

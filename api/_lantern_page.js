@@ -31,6 +31,7 @@
 //   POST { action: 'lantern-wish' }      🌠 a wish on the shooting star
 //   POST { action: 'lantern-grab' }      🍡 the marshmallow grabbed
 //   POST { action: 'lantern-rocket', spot }  🎆 a colour picked for the fireworks (0-4)
+//   POST { action: 'lantern-snowball', spot }  ❄️ a snowball thrown at a frost imp (0-4)
 //   POST { action: 'lantern-kindling' }  🔥 dry kindling bought for the damp wood
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
@@ -79,6 +80,10 @@ import {
   wish,
   grab,
   rocket,
+  snowball,
+  settleEvents,
+  unsettled,
+  PAID_AFTER,
   search,
   torch,
   chest,
@@ -283,12 +288,12 @@ export async function mayPlay(session, steward, { env = process.env } = {}) {
 
 async function view(
   uid,
-  { test = false, place = false, name = '', steward = false, viewer = null } = {},
+  { test = false, place = false, name = '', steward = false, viewer = null, settle = null } = {},
   now = Date.now(),
 ) {
   // The place in WLO reads every player, so only when asked (the page's first look, and
   // after the player's own stokes and claims), not on its 30-second checks
-  const [{ beacon }, me, stickers, standing, theme, hearth, round, pool] = await Promise.all([
+  let [{ beacon }, me, stickers, standing, theme, hearth, round, pool] = await Promise.all([
     readBeacon(),
     viewer || readPlayer(uid),
     currentStickers(),
@@ -301,6 +306,11 @@ async function view(
       ? readPool().catch((err) => console.error('Lantern: the event switches:', err.message))
       : null,
   ]);
+  // An event whose time is up but not yet paid: now, not at the next check (up to 5 minutes)
+  if (settle && PAID_AFTER.includes(beacon.event?.kind) && unsettled(beacon, now)) {
+    await settle().catch((err) => console.error('Lantern: the event was not paid:', err.message));
+    [{ beacon }, me] = await Promise.all([readBeacon(), viewer || readPlayer(uid)]);
+  }
   return {
     now,
     set: LANTERN_SET,
@@ -496,8 +506,10 @@ export async function lanternPage(req, res, { session, steward }) {
   const uid = session.uid;
   const name = String(session.name || '').slice(0, 60) || 'Someone';
   const test = testMode(Boolean(steward));
-  const answer = async (extra = {}, place = false) =>
-    res.status(200).json({ ...extra, ...(await view(uid, { test, place, name, steward })) });
+  const answer = async (extra = {}, place = false, more = {}) =>
+    res
+      .status(200)
+      .json({ ...extra, ...(await view(uid, { test, place, name, steward, ...more })) });
   // The engagement tracker (api/_lantern_engage.js): the website or the Activity, as the page
   // says; never waits for or fails the game
   const via = viaOf(req.method === 'GET' ? req.query?.via : req.body?.via);
@@ -630,7 +642,10 @@ export async function lanternPage(req, res, { session, steward }) {
     if (req.method === 'GET') {
       // The page's first look (place=1) is an open; its 30-second checks aren't counted
       if (req.query?.place) await count('open');
-      return answer({}, Boolean(req.query?.place));
+      const settle = async () => {
+        if (await settleEvents()) await refreshDiscord(req);
+      };
+      return answer({}, Boolean(req.query?.place), { settle });
     }
     const action = String(req.body?.action || '');
     // Their Discord picture, for the pages' live feed (only their own is passed on: ownAvatar)
@@ -672,6 +687,7 @@ export async function lanternPage(req, res, { session, steward }) {
       'lantern-wish': () => wish({ uid, name, avatar, tab }),
       'lantern-grab': () => grab({ uid, name, avatar, tab }),
       'lantern-rocket': () => rocket({ uid, name, avatar, tab, spot: req.body?.spot }),
+      'lantern-snowball': () => snowball({ uid, name, avatar, tab, spot: req.body?.spot }),
     };
     if (helpers[action]) {
       const out = await helpers[action]();
@@ -686,6 +702,9 @@ export async function lanternPage(req, res, { session, steward }) {
         'wished',
         'grabbed',
         'planted',
+        'snowed',
+        'routed',
+        'cleared',
         'pressed',
         'wrong',
         'opened',
@@ -952,6 +971,7 @@ export async function lanternPage(req, res, { session, steward }) {
         'star',
         'mallow',
         'works',
+        'imps',
         'torches',
         'chest',
         'end',
