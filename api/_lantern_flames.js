@@ -236,6 +236,16 @@ export const LOOKS = [
 ];
 export const FLAME_IDS = LOOKS.map((f) => f.id);
 
+/** The light a look gives as a colour [r, g, b] (gold's for the beacon's own fire). */
+export function lightOf(look) {
+  const { hue, sat } = LOOKS.find((f) => f.id === look) || { hue: 29, sat: 0.95 };
+  const part = (n) => {
+    const k = (n + hue / 30) % 12;
+    return Math.round(255 * (0.62 - 0.38 * sat * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+  };
+  return [part(0), part(8), part(4)];
+}
+
 /** A look worth showing: one of LOOKS (gold, the beacon's own, is ''; 'black': as it was kept). */
 export const flameOf = (id) => {
   const look = String(id || '') === DARK ? darkLook('') : String(id || '');
@@ -244,7 +254,7 @@ export const flameOf = (id) => {
 
 /**
  * Fire shapes: the whole fire drawn as something else (a storm over the bowl, a phoenix in it, a
- * fire trapped in ice),
+ * fire trapped in ice, a small volcano, a cluster of crystals),
  * in the player's own colour, with Black and Starfire over it as they have them (owner,
  * 2026-12-28: sold by the Wandering Trader, "only one being available per week", 1,000 coins).
  * Each has its folder in the picture store and the colours its pictures are made in besides the
@@ -260,6 +270,9 @@ const SHAPES = {
   storm: { dir: 'storm/v1', colours: ['indigo', 'gold'], own: 'indigo', emoji: '🌩️' },
   phoenix: { dir: 'phoenix/v1', colours: ['gold'], own: '', emoji: '🦅' },
   frostfire: { dir: 'frostfire/v1', colours: ['gold'], own: '', emoji: '🧊' },
+  // (in no line of SHAPE_TURNS yet: Stewards alone)
+  lava: { dir: 'lava/v1', colours: ['gold'], own: '', emoji: '🌋' },
+  crystal: { dir: 'crystal/v1', colours: ['gold'], own: '', emoji: '💎' },
 };
 export const SHAPE_COST = 1000;
 /** Every shape's own colour (Indigo): chosen like a colour, by an owner of its shape. */
@@ -292,7 +305,7 @@ export function shapesToCome(now = Date.now()) {
 
 /**
  * A shape's look read: { shape (as kept), folder (its pictures', under lantern/ in the picture
- * store), flame (the game's own look nearest to it, for Discord's event and spark pictures and
+ * store), flame (the game's own look nearest to it, for Discord's spark pictures and
  * wherever the shape's can't be shown) }, or null for none. Indigo isn't one of the game's
  * colours: Starfire's blue-violet is the nearest.
  */

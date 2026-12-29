@@ -29,6 +29,7 @@
 //   POST { action: 'lantern-skip' }      👋 a press to send the caravan away (no reward)
 //   POST { action: 'lantern-dry' }       🪵 the damp wood dried by hand
 //   POST { action: 'lantern-wish' }      🌠 a wish on the shooting star
+//   POST { action: 'lantern-grab' }      🍡 the marshmallow grabbed
 //   POST { action: 'lantern-kindling' }  🔥 dry kindling bought for the damp wood
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
@@ -73,6 +74,7 @@ import {
   dry,
   kindling,
   wish,
+  grab,
   search,
   torch,
   chest,
@@ -629,6 +631,7 @@ export async function lanternPage(req, res, { session, steward }) {
       'lantern-dry': () => dry({ uid, name, avatar, tab }),
       'lantern-kindling': () => kindling({ uid, name, avatar, tab }),
       'lantern-wish': () => wish({ uid, name, avatar, tab }),
+      'lantern-grab': () => grab({ uid, name, avatar, tab }),
     };
     if (helpers[action]) {
       const out = await helpers[action]();
@@ -641,6 +644,7 @@ export async function lanternPage(req, res, { session, steward }) {
         'bought',
         'dried',
         'wished',
+        'grabbed',
         'pressed',
         'wrong',
         'opened',
@@ -888,6 +892,7 @@ export async function lanternPage(req, res, { session, steward }) {
         'caravan',
         'damp',
         'star',
+        'mallow',
         'torches',
         'chest',
         'end',

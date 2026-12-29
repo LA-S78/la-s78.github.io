@@ -77,6 +77,7 @@ import {
   shield,
   skipCaravan,
   wish,
+  grab,
   torch,
   chest,
   chestLeft,
@@ -149,6 +150,7 @@ import {
   playerLevel,
   renamedTitle,
   readBeacon,
+  announceBeacon,
   wildDrop,
   followDrop,
   lanternPrefix,
@@ -303,8 +305,8 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
       // (an event's picture only once it's been made: artReady)
       image: {
         url:
-          eventArt(ev) && madePics.has(eventPicture(theme, state, b.last?.flame, eventArt(ev)))
-            ? `${site}${eventPicture(theme, state, b.last?.flame, eventArt(ev))}`
+          eventArt(ev) && madePics.has(eventPath(b, theme, state, eventArt(ev)))
+            ? `${site}${eventPath(b, theme, state, eventArt(ev))}`
             : storedShape(theme, state, b.last?.shape) ||
               fireUrl(site, postPicture(theme, state, b.last?.flame)),
       },
@@ -351,6 +353,9 @@ function buttons(b, now = Date.now()) {
   return [{ type: 1, components: row }];
 }
 
+// The marshmallow's stages: pale, golden, brown
+const MALLOW_MARKS = ['⚪', '🟡', '🟤'];
+
 /**
  * What the event adds to the picture: the gale while it blows, the thief peeking then caught,
  * the caravan waiting then its barrel delivered, damp wood while it lasts.
@@ -362,6 +367,15 @@ function buttons(b, now = Date.now()) {
 // until then the plain fire's, while the picture is asked for behind the answer and the
 // message redrawn with it.
 const madePics = new Set();
+/** The event's picture in the last stoker's fire shape, or flame colour (no shape, or no store). */
+const eventPath = (b, theme, state, art) =>
+  eventPicture(
+    theme,
+    state,
+    b.last?.flame,
+    art,
+    storedShape(theme, state, b.last?.shape) ? b.last.shape : '',
+  );
 /**
  * The plain fire's address: a coloured one in the picture store, whose folder changes with the
  * pictures; the site's with PICTURE_V, as Discord keeps a picture by its address.
@@ -373,7 +387,7 @@ const ASK_AGAIN_MS = 60 * 1000;
 async function artReady(b, now, site, theme, env = process.env) {
   const art = eventArt(eventView(b, null, now));
   if (!art) return;
-  const path = eventPicture(theme, beaconState(fuelAt(b, now)), b.last?.flame, art);
+  const path = eventPath(b, theme, beaconState(fuelAt(b, now)), art);
   if (madePics.has(path)) return;
   const waitUntil = getWaitUntil();
   // (nowhere to make it behind the answer: shown as before)
@@ -405,6 +419,8 @@ function eventArt(ev) {
   if (ev.kind === 'gale') return ev.on ? 'gale' : null;
   if (ev.kind === 'damp') return ev.on ? 'damp' : null;
   if (ev.kind === 'star') return ev.on ? 'star' : null;
+  // The marshmallow as toasted as it is, then burning for a moment
+  if (ev.kind === 'mallow') return ev.on ? `mallow${ev.stage}` : ev.burning ? 'mallow3' : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
@@ -475,6 +491,26 @@ function eventText(ev) {
     return ev.have
       ? say('bot_lantern.star_faded', { have: ev.have })
       : say('bot_lantern.star_missed');
+  }
+  if (ev.kind === 'mallow') {
+    if (ev.on) {
+      // What each stage brings; how far it's toasted is for the player to see (no timer)
+      const track = ev.pays.map(
+        (p, i) => `${MALLOW_MARKS[i]} 🪙 ${p.coins}${p.sticker ? ' 🎁' : ''}`,
+      );
+      return [
+        say('bot_lantern.mallow_on'),
+        track.join(' → '),
+        say('bot_lantern.mallow_better'),
+      ].join('\n');
+    }
+    if (!ev.have) return say('bot_lantern.mallow_none');
+    // Who grabbed theirs at each stage, the brownest first
+    const who = ev.grabs
+      .map((names, i) => (names.length ? `${MALLOW_MARKS[i]} ${names.map(plain).join(', ')}` : ''))
+      .filter(Boolean)
+      .reverse();
+    return [say('bot_lantern.mallow_burned'), who.join(' · ')].join('\n');
   }
   if (ev.kind === 'chest') {
     if (ev.on) {
@@ -655,6 +691,20 @@ function eventRow(ev) {
           custom_id: 'lantern:wish',
           emoji: { name: '🌠' },
           label: say('bot_lantern.star_btn'),
+        },
+      ],
+    };
+  }
+  if (ev.kind === 'mallow') {
+    return {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 1,
+          custom_id: 'lantern:grab',
+          emoji: { name: '🍡' },
+          label: say('bot_lantern.mallow_btn'),
         },
       ],
     };
@@ -895,6 +945,9 @@ async function postRecaps(channel, beacon, now, env = process.env) {
       channel,
       inLocale('en', () => [`📜 ${eventLine(ev)}`]),
     );
+    // The open pages told too: nobody pressed anything, and they aren't told beforehand when
+    // the marshmallow burns
+    if (ev.kind === 'mallow') await announceBeacon(beacon, { env, now });
   } catch (err) {
     console.error('Lantern: the recap was not posted:', err.message);
   }
@@ -1020,7 +1073,9 @@ async function postWeek(channel, now, env = process.env) {
  */
 const shownAs = (b, now, theme) => {
   const ev = eventView(b, null, now);
-  const told = ev ? `:${ev.kind}${ev.on ? '' : '-over'}` : '';
+  // (the marshmallow is redrawn at each stage, as it burns, and once it has)
+  const step = ev?.kind === 'mallow' ? (ev.on ? ev.stage : ev.burning ? '-burning' : '') : '';
+  const told = ev ? `:${ev.kind}${ev.on ? '' : '-over'}${step}` : '';
   return `${readiness(b, now)}:${theme}${b.drop ? ':drop' : ''}${told}`;
 };
 
@@ -1412,6 +1467,7 @@ const HELP = {
   torch,
   chest,
   wish,
+  grab,
 };
 const HELPED = [
   'shielded',
@@ -1426,12 +1482,14 @@ const HELPED = [
   'wrong',
   'opened',
   'wished',
+  'grabbed',
 ];
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];
 async function doHelp(ctx, kind, { uid, name, site, spot }) {
   const out = await HELP[kind]({ uid, name, spot, avatar: avatarUrl(ctx.interaction) });
-  if (SKIPPED.includes(out?.result)) await afterAnswer(() => refreshPost(site));
+  // (too late for the marshmallow: the message may still show it toasting)
+  if ([...SKIPPED, 'burnt'].includes(out?.result)) await afterAnswer(() => refreshPost(site));
   if (HELPED.includes(out?.result)) {
     await count(uid, 'event');
     // Where to tell them privately if the event gives them a sticker once someone else solves it

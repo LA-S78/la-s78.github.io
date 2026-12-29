@@ -2539,6 +2539,8 @@ lantern:
   shape_storm: Tempête
   shape_phoenix: Phénix
   shape_frostfire: Feu de givre
+  shape_lava: Lave
+  shape_crystal: Cristal
   shape_colour: Couleur
   shape_indigo: Indigo
   shape_state: Intensité
@@ -2675,11 +2677,22 @@ lantern:
   star_faded: 'L''étoile filante s''est estompée. Vœux faits : {have}.'
   star_missed: L'étoile filante s'est estompée avant que quelqu'un ne puisse faire un vœu.
   feed_wish: "{name} a fait un vœu"
+  mallow_title: Attrapez-le avant qu'il ne brûle !
+  mallow_pale: Pâle
+  mallow_golden: Doré
+  mallow_brown: Marron
+  mallow_better: Plus il est marron, meilleur il est.
+  mallow_mine: 'Vous avez attrapé le vôtre. Joueurs en ayant un jusqu''à présent : {have}.'
+  mallow_btn: Attraper
+  mallow_burned: La guimauve a pris feu !
+  mallow_none: La guimauve a pris feu avant que quelqu'un ne l'attrape.
+  feed_grab: "{name} a attrapé une guimauve"
   event_gift: "🎁 {name} a trouvé un autocollant : {sticker} ({rarity})."
   event_gift_mine: "🎁 Vous avez trouvé un autocollant : {sticker} ({rarity})."
   test_caravan: Une caravane maintenant
   test_damp: Bois humide maintenant
   test_star: Étoile filante maintenant
+  test_mallow: Guimauve maintenant
   test_torches: Lanternes de signalisation maintenant
   test_chest: Coffre scellé maintenant
   test_wipe: Effacer le jeu de test

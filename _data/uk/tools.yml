@@ -2541,6 +2541,7 @@ lantern:
   download_alt: Завантажити альтернативний арт
   inspect_have_one: У вас {n} копія
   inspect_have_other: У вас {n} копій
+  inspect_have_few: У вас {n} копії
   rank_r5: Лідер альянсу (R5)
   stew_all: Впливає на всіх
   stew_all_note: 'Тільки для Стюардів. Зміни, внесені тут, реальні: вони змінюють гру для кожного гравця, на сторінці та в Discord.'
@@ -2558,6 +2559,8 @@ lantern:
   shape_storm: Шторм
   shape_phoenix: Фенікс
   shape_frostfire: Морозне полум'я
+  shape_lava: Лава
+  shape_crystal: Кришталь
   shape_colour: Колір
   shape_indigo: Індиго
   shape_state: Сила
@@ -2694,11 +2697,22 @@ lantern:
   star_faded: 'Падуча зірка згасла. Загадано бажань: {have}.'
   star_missed: Падуча зірка згасла раніше, ніж хтось встиг загадати бажання.
   feed_wish: "{name} загадав(ла) бажання"
+  mallow_title: Хапайте, поки не згоріло!
+  mallow_pale: Блідий
+  mallow_golden: Золотистий
+  mallow_brown: Коричневий
+  mallow_better: Чим коричневіший, тим кращий.
+  mallow_mine: 'Ви вже забрали свій. Гравців, які вже забрали: {have}.'
+  mallow_btn: Забрати
+  mallow_burned: Маршмелоу загорілося!
+  mallow_none: Маршмелоу загорілося раніше, ніж хтось встиг його забрати.
+  feed_grab: "{name} забрав(ла) маршмелоу"
   event_gift: "🎁 {name} знайшов(ла) наклейку: {sticker} ({rarity})."
   event_gift_mine: "🎁 Ви знайшли наклейку: {sticker} ({rarity})."
   test_caravan: Караван зараз
   test_damp: Волога деревина зараз
   test_star: Падуча зірка зараз
+  test_mallow: Маршмелоу зараз
   test_torches: Сигнальні ліхтарі зараз
   test_chest: Запечатана скриня зараз
   test_wipe: Скинути тестову гру
@@ -2727,11 +2741,13 @@ lantern:
   round_over_none: Іскри згасли. Цього разу ви не зловили жодної.
   round_over_some_one: Іскри згасли. Ви зловили {n} іскру (+{xp} XP, +{coins} монет).
   round_over_some_other: Іскри згасли. Ви зловили {n} іскор (+{xp} XP, +{coins} монет).
+  round_over_some_few: Іскри згасли. Ви зловили {n} іскри (+{xp} XP, +{coins} монет).
   test_sparks: Запустити раунд іскор
   test_sparks_started: Раунд іскор розпочато.
   test_sparks_busy: 'Раунд не розпочато: один уже триває.'
   coins_one: "{n} монета"
   coins_other: "{n} монет"
+  coins_few: "{n} монети"
   purse_boost: 'Підсилювач: XP ×{mult}, завершується {when}'
   boosted: "(XP ×{mult} від вашого підсилювача.)"
   shop_title: Магазин
@@ -2942,9 +2958,6 @@ lantern:
   alt_off_note: Ваш альбом показує оригінальну картинку.
   alt_show_original: Показати оригінал
   alt_show_alt: Показати альтернативний арт
-  inspect_have_few: У вас {n} копії
-  round_over_some_few: Іскри згасли. Ви зловили {n} іскри (+{xp} XP, +{coins} монет).
-  coins_few: "{n} монети"
 activity:
   page_title: Портал Discord
   sub_steward: Портал Стюарда

@@ -714,6 +714,11 @@
               "disabled": true
             },
             {
+              "name": "🍡 Toast a marshmallow now (Stewards)",
+              "value": "event-mallow",
+              "disabled": true
+            },
+            {
               "name": "🏮 Signal lanterns now: a trial, no rewards (Stewards)",
               "value": "event-torches",
               "disabled": true

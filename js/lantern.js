@@ -49,6 +49,7 @@ const LIVE_TESTS = [
   'caravan',
   'damp',
   'star',
+  'mallow',
   'torches',
   'chest',
   'end',
@@ -271,7 +272,7 @@ async function api(method, body, { place = false, what = '1' } = {}) {
     init.headers['Content-Type'] = 'application/json';
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)
-    const shown = /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish)$/.test(
+    const shown = /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab)$/.test(
       body?.action || '',
     );
     init.body = JSON.stringify({
@@ -358,6 +359,7 @@ function tick() {
     });
   }
   drawNext(b, fuel);
+  drawMallow();
   $('ln-oil').textContent = t('oil', { n });
   const fill = $('ln-fill');
   fill.style.width = `${Math.min(100, fuel)}%`;
@@ -1267,6 +1269,7 @@ const eventTitle = (ev) =>
           damp: 'damp_title',
           gale: 'gale_title',
           star: 'star_title',
+          mallow: 'mallow_title',
           torches: 'torches_title',
           chest: 'chest_title',
         }[ev.kind] || 'thief_title',
@@ -1343,6 +1346,20 @@ function drawEvent() {
     acts.innerHTML = !ev.mine
       ? btn('wish', 'btn-primary', `${icon('star-small', 96, 96)} ${esc(t('star_btn'))}`)
       : '';
+  } else if (ev.kind === 'mallow') {
+    // What each stage brings, in pictures; how far it's toasted is for the player to see (owner,
+    // 2026-12-29: no timer, "relying on visuals and guesswork")
+    $('ln-event-title').textContent = eventTitle(ev);
+    $('ln-event-text').textContent = ev.mine
+      ? t('mallow_mine', { have: ev.have })
+      : t('mallow_better');
+    acts.innerHTML =
+      `<ol class="ln-toasting">${ev.pays
+        .map((p, i) => {
+          const name = esc(t(MALLOW_NAMES[i]));
+          return `<li><img src="${EVENT_ART}mallow-${i}-small.webp" alt="${name}" title="${name}" width="96" height="136"><span>🪙 ${p.coins}${p.sticker ? ' 🎁' : ''}</span></li>`;
+        })
+        .join('')}</ol>` + (ev.mine ? '' : btn('grab', 'btn-primary', esc(t('mallow_btn'))));
   } else if (ev.kind === 'chest') {
     // The sealed chest: every try and its answer, the three dials, and the button that tries
     // the setting. What's picked is kept here between redraws (chestPicks), per event
@@ -1449,22 +1466,24 @@ function eventOutcome(ev) {
           ? solved
             ? t('star_faded', { have: ev.have })
             : t('star_missed')
-          : ev.kind === 'torches'
-            ? solved
-              ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
-              : t('torches_dark')
-            : ev.kind === 'chest'
-              ? chestOutcome(ev, solved, names)
-              : ev.kind === 'gale'
-                ? solved
-                  ? t('gale_calmed', { names })
-                  : t('gale_passed')
-                : ev.caught
-                  ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-                  : t('thief_escaped');
-  // (a wish's own sticker was told with the wish: again here, it would read as a second one)
+          : ev.kind === 'mallow'
+            ? mallowOutcome(ev)
+            : ev.kind === 'torches'
+              ? solved
+                ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
+                : t('torches_dark')
+              : ev.kind === 'chest'
+                ? chestOutcome(ev, solved, names)
+                : ev.kind === 'gale'
+                  ? solved
+                    ? t('gale_calmed', { names })
+                    : t('gale_passed')
+                  : ev.caught
+                    ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+                    : t('thief_escaped');
+  // (a wish's or a grab's own sticker was told with it: again here, it would read as a second one)
   const gifts = (ev.gifts || [])
-    .filter((g) => !(ev.kind === 'star' && g.mine))
+    .filter((g) => !(OWN_GIFTS.includes(ev.kind) && g.mine))
     .map((g) => {
       const s = state.data.stickers.find((x) => x.id === g.sticker);
       return t(g.mine ? 'event_gift_mine' : 'event_gift', {
@@ -1490,6 +1509,8 @@ function toldEnd(at) {
   }
 }
 
+// Events whose stickers are found by a player's own press, and told with it
+const OWN_GIFTS = ['star', 'mallow'];
 /** An ended event is told this long after its end to a page that didn't see it run. */
 const ENDED_TELL_MS = 5 * 60 * 1000;
 
@@ -1503,7 +1524,7 @@ function tellEnded(ev) {
   if (!ev || ev.on || state.toldEnd === ev.at || stored(TOLD_END_KEY) === String(ev.at)) return;
   toldEnd(ev.at);
   if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
-  const g = ev.kind === 'star' ? null : (ev.gifts || []).find((x) => x.mine);
+  const g = OWN_GIFTS.includes(ev.kind) ? null : (ev.gifts || []).find((x) => x.mine);
   if (g && state.toldGift !== ev.at) markNew(g.sticker);
   tell(
     eventOutcome(ev),
@@ -1518,6 +1539,71 @@ const EVENT_ART = '/images/lantern/events/';
 /** A small event picture on a button (the barrel, the coin pouch, the kindling). */
 const icon = (name, w, h) =>
   `<img class="ln-barrel" src="${EVENT_ART}${name}.webp" alt="" width="${Math.round((w * 24) / h)}" height="24">`;
+
+/** How the marshmallow ended: it burned, and who had grabbed theirs at each stage. */
+function mallowOutcome(ev) {
+  if (!ev.have) return t('mallow_none');
+  const who = ev.grabs.map((names, i) =>
+    names.length ? `${MALLOW_MARKS[i]} ${names.join(', ')}` : '',
+  );
+  return `${t('mallow_burned')} ${who.filter(Boolean).reverse().join(' · ')}`;
+}
+// The marshmallow's stages, and the mark each has in the outcome (as Discord's)
+const MALLOW_NAMES = ['mallow_pale', 'mallow_golden', 'mallow_brown'];
+const MALLOW_MARKS = ['⚪', '🟡', '🟤'];
+const MALLOW_BURN_MS = 20 * 1000; // how long the page shows it burning
+/** Whether the marshmallow has just caught fire (not at a cold beacon). */
+const mallowBurning = (ev) =>
+  Boolean(
+    ev?.kind === 'mallow' &&
+      !ev.on &&
+      ev.burning &&
+      serverNow() - ev.ended < MALLOW_BURN_MS &&
+      fuelNow() > 0,
+  );
+/** How far it has gone from one moment to another, 0 to 1, starting and ending gently. */
+const eased = (from, to) => {
+  const x = Math.min(1, Math.max(0, (serverNow() - from) / (to - from)));
+  return x * x * (3 - 2 * x);
+};
+/**
+ * The marshmallow held over the fire, each second: the golden picture fades in over the pale one
+ * and the brown over that, each whole when its stage begins (what a grab brings is the server's
+ * to say). Once it's over its top catches fire and the black spreads down it, for a moment: always
+ * the ordinary flame's shape, in the fire's colour (images/lantern/events/mallow-fire/<look>).
+ */
+function drawMallow(ev = state.data?.beacon.event) {
+  const box = $('ln-mallow');
+  const mine = ev?.kind === 'mallow';
+  const burning = mallowBurning(ev);
+  const shown = mine && (ev.on || burning);
+  if (box.hidden !== !shown) box.hidden = !shown;
+  if (!shown) return;
+  // Its pictures and its flame's, fetched when there's first a marshmallow
+  for (const img of box.querySelectorAll('img[data-src]')) {
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+  }
+  // (its first moment on this page isn't faded to)
+  if (box.dataset.at !== String(ev.at)) {
+    box.dataset.at = ev.at;
+    box.classList.add('is-new');
+    setTimeout(() => box.classList.remove('is-new'), 100);
+  }
+  // (caught while watched, it catches fire; otherwise it's already alight)
+  if (burning !== box.classList.contains('is-burnt')) {
+    box.classList.toggle('is-catching', burning && !box.classList.contains('is-new'));
+    box.classList.toggle('is-burnt', burning);
+  }
+  const look = $('ln-app').dataset.lnFlame || '';
+  const flame = $('ln-mallow-fire');
+  const fire = `${EVENT_ART}mallow-fire/${look || 'fire'}.webp`;
+  if (flame.getAttribute('src') !== fire) flame.src = fire;
+  const [golden, brown] = [eased(ev.warm, ev.turns[1]), eased(ev.turns[1], ev.turns[2])];
+  const [, gold, dark] = box.querySelectorAll('img');
+  gold.style.opacity = golden.toFixed(3);
+  dark.style.opacity = brown.toFixed(3);
+}
 
 /** How the sealed chest ended: opened (by whom, what each got) or still sealed; its code told. */
 function chestOutcome(ev, solved, names) {
@@ -1570,6 +1656,7 @@ function drawEventArt(ev) {
   star.hidden = !(ev?.on && ev.kind === 'star');
   if (!star.hidden && !star.firstChild.getAttribute('src'))
     star.firstChild.src = `${EVENT_ART}star.webp`;
+  drawMallow(ev);
   // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
   const caravan = $('ln-caravan');
   const stop =
@@ -1631,6 +1718,7 @@ async function helpEvent(btn) {
       'bought',
       'dried',
       'wished',
+      'grabbed',
       'skipped',
       'opened',
     ].includes(r.result);
@@ -2989,6 +3077,8 @@ const FIRE_SHAPES = {
   },
   phoenix: { dir: 'phoenix/v1', colours: ['gold', ...COLOUR_IDS] },
   frostfire: { dir: 'frostfire/v1', colours: ['gold', ...COLOUR_IDS] },
+  lava: { dir: 'lava/v1', colours: ['gold', ...COLOUR_IDS] },
+  crystal: { dir: 'crystal/v1', colours: ['gold', ...COLOUR_IDS] },
 };
 /** '<shape>/<look>' ('storm/indigo-black') as its picture's address; '' if there's no such one. */
 function shapeSrc(picked, theme, st) {
@@ -3741,6 +3831,7 @@ const FEED_KINDS = [
   'dried',
   'kindling',
   'wish',
+  'grab',
   'chip',
   'bought',
 ];

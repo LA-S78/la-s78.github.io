@@ -2539,6 +2539,8 @@ lantern:
   shape_storm: Tormenta
   shape_phoenix: Fénix
   shape_frostfire: Fuego gélido
+  shape_lava: Lava
+  shape_crystal: Cristal
   shape_colour: Color
   shape_indigo: Índigo
   shape_state: Intensidad
@@ -2675,11 +2677,22 @@ lantern:
   star_faded: 'La estrella fugaz se ha desvanecido. Deseos realizados: {have}.'
   star_missed: La estrella fugaz se desvaneció antes de que alguien pudiera pedir un deseo.
   feed_wish: "{name} pidió un deseo"
+  mallow_title: "¡Atrápalo antes de que se queme!"
+  mallow_pale: Pálido
+  mallow_golden: Dorado
+  mallow_brown: Marrón
+  mallow_better: Cuanto más marrón, mejor.
+  mallow_mine: 'Has atrapado el tuyo. Jugadores que tienen uno hasta ahora: {have}.'
+  mallow_btn: Atrapar
+  mallow_burned: "¡El malvavisco se incendió!"
+  mallow_none: El malvavisco se incendió antes de que alguien lo atrapara.
+  feed_grab: "{name} atrapó un malvavisco"
   event_gift: "🎁 {name} encontró una pegatina: {sticker} ({rarity})."
   event_gift_mine: "🎁 Encontraste una pegatina: {sticker} ({rarity})."
   test_caravan: Una caravana ahora
   test_damp: Madera húmeda ahora
   test_star: Estrella fugaz ahora
+  test_mallow: Malvavisco ahora
   test_torches: Linternas de señal ahora
   test_chest: Cofre sellado ahora
   test_wipe: Limpiar el juego de prueba

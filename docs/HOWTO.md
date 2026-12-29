@@ -729,7 +729,7 @@ catch them, for XP and a small chance of a Shiny; each gets a private summary at
 Once the beacon is back, the round's catches ("📜 🏮 Last spark round: …", with any stickers
 found) are posted as a message of their own under it, which stays in the channel. An event's
 outcome is posted the same way when it ends; the game's message shows only running events. Stewards can start one from the page's Test panel.
-Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood, a shooting star) or
+Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood, a shooting star, a marshmallow) or
 end the running one, from the page's Test panel.
 
 **A flame colour for Stewards only.** In `api/_lantern_flames.js`, add `steward: true` to a
@@ -1021,7 +1021,7 @@ Tell Claude the address (it isn't a secret), or put it in `picture_host` in `_co
 the next deploy, Stewards see a fire shape menu on the Lantern page's **Fire** tab, under **Only for
 testing**: pick a shape, a colour, its strength, and Black or Starfire over it. It shows on your
 screen only. A shape the trader hasn't had yet also has **My real stokes**: turned on, everyone sees it from your next stoke. It goes, and such stokes end, by itself on the Monday the Wandering Trader first sells the shape (`SHAPE_TURNS`, `api/_lantern_flames.js`). Try it on the website and in the Activity, on a phone too. (It needs their
-pictures in the store, under `lantern/storm/v1/`, `lantern/phoenix/v1/` and `lantern/frostfire/v1/`; the trial picture was for the first test.)
+pictures in the store, under `lantern/storm/v1/`, `lantern/phoenix/v1/`, `lantern/frostfire/v1/`, `lantern/lava/v1/` and `lantern/crystal/v1/`; the trial picture was for the first test.)
 
 **6. Uploading from Claude**
 
