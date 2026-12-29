@@ -4584,21 +4584,5 @@
       "coming_soon": "dea484ab"
     }
   },
-  "pending": {
-    "de/phone_widgets": [
-      "about_read"
-    ],
-    "es/phone_widgets": [
-      "about_read"
-    ],
-    "it/phone_widgets": [
-      "about_read"
-    ],
-    "ru/phone_widgets": [
-      "about_read"
-    ],
-    "uk/phone_widgets": [
-      "about_read"
-    ]
-  }
+  "pending": {}
 }
