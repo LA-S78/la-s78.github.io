@@ -3392,12 +3392,20 @@
 }
 .ln-inspect .btn.is-sure,
 .ln-inspect .btn.is-sure:hover,
-.ln-inspect .btn.is-sure:focus-visible {
+.ln-inspect .btn.is-sure:focus-visible,
+.ln-flame-btn.is-sure,
+.ln-flame-btn.is-sure:hover,
+.ln-flame-btn.is-sure:focus-visible,
+.ln-wear.is-sure,
+.ln-wear.is-sure:hover,
+.ln-wear.is-sure:focus-visible {
   color: #fff;
   background: #c2410c;
   border-color: #c2410c;
 }
-.ln-inspect .btn.is-sure .ui-ic {
+.ln-inspect .btn.is-sure .ui-ic,
+.ln-flame-btn.is-sure .ui-ic,
+.ln-wear.is-sure .ui-ic {
   color: #fff;
 }
 

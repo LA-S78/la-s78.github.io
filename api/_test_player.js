@@ -48,7 +48,7 @@ const PLAYER_READS = new Set(['1', 'board', 'round', 'push']);
 /** What it may do in the game: what any player may, but for phone alerts (a real device's). */
 const PLAYER_ACTIONS = new Set(
   (
-    'stoke claim catch shield search torch chest chip skip dry kindling wish give buy flame ' +
+    'stoke claim catch shield search torch chest chip skip dry kindling wish grab give buy flame ' +
     'shape starmatch ember embermatch villager achshiny look goal title reroll burn merge alt ' +
     'altshow'
   )
