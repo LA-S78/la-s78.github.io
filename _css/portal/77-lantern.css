@@ -610,30 +610,155 @@
     transform: translate(45%, 0) rotate(7deg);
   }
 }
-/* The marshmallow on its stick (an event, 2026-12-29; the owner's art, by Gemini): its picture is
-   placed in the scene's middle square, as in Discord's (MALLOW, api/_lantern_eventpic.js) */
+/* The marshmallow on its stick (an event, 2026-12-29; the owner's art, by Gemini), held out over the
+   fire from the near corner. .ln-mallow is the scene's middle square, and what's in it is placed
+   as in Discord's picture (MALLOW, api/_lantern_eventpic.js) */
 .ln-mallow {
   position: absolute;
   top: 0;
-  left: 32.75%;
+  left: 12.5%;
   z-index: 2;
-  width: 40.5%;
-  height: auto;
+  width: 75%;
+  aspect-ratio: 1;
   pointer-events: none;
 }
-.ln-mallow[hidden],
-.ln-app.is-round .ln-mallow {
+/* (a hand is never quite still: it turns about the hand that holds it) */
+.ln-mallow > div {
+  position: absolute;
+  top: 26.667%;
+  left: 40.556%;
+  width: 39.444%;
+  height: 73.333%;
+  transform-origin: 100% 108%;
+  animation: ln-mallow-hold 5s ease-in-out infinite alternate;
+}
+.ln-mallow img,
+.ln-mallow i {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+.ln-mallow img + img {
+  opacity: 0;
+  transition: opacity 1s linear;
+}
+.ln-mallow.is-new img {
+  transition: none;
+}
+.ln-mallow .ln-mallow-burnt {
+  transition-duration: 0.6s;
+}
+.ln-mallow.is-burnt .ln-mallow-burnt {
+  opacity: 1;
+}
+/* (the ones under it go once it's there: the brown one's drip is its own) */
+.ln-mallow.is-burnt img:not(.ln-mallow-burnt) {
+  opacity: 0 !important;
+  transition: opacity 0.3s linear 0.6s;
+}
+/* The fire's light on it from below, and the burnt one's glowing cracks: in the fire's colour */
+.ln-mallow i {
+  background: rgb(var(--ln-glow, 251, 146, 60));
+  mix-blend-mode: screen;
+}
+.ln-mallow-light {
+  -webkit-mask: url('/images/lantern/events/mallow-light.webp') center / 100% 100% no-repeat;
+  mask: url('/images/lantern/events/mallow-light.webp') center / 100% 100% no-repeat;
+  animation: ln-mallow-light 1.7s ease-in-out infinite;
+}
+.ln-mallow-embers {
+  -webkit-mask: url('/images/lantern/events/mallow-embers.webp') center / 100% 100% no-repeat;
+  mask: url('/images/lantern/events/mallow-embers.webp') center / 100% 100% no-repeat;
+}
+.ln-mallow:not(.is-burnt) .ln-mallow-embers,
+.ln-mallow.is-burnt .ln-mallow-light {
   display: none;
 }
-/* (Classic: the brazier stands alone, so there's room made above it, for its flames too) */
+/* Burning: the fire leaps up behind it. The roaring brazier's own picture in the same colour, only
+   its flames (the mask), larger and rooted in the bowl, so there's no seam */
+.ln-blaze {
+  position: absolute;
+  top: 7.24%;
+  left: 16.14%;
+  z-index: 2;
+  width: 67.28%;
+  max-width: none;
+  height: 103.56%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  -webkit-mask: url('/images/lantern/events/mallow-flames.webp') center / 100% 100% no-repeat;
+  mask: url('/images/lantern/events/mallow-flames.webp') center / 100% 100% no-repeat;
+  transform-origin: 50% 47.6%;
+  animation: ln-blaze 0.8s ease-out;
+}
+/* (a black flame is dark: on a screen it would vanish) */
+.ln-blaze.is-dark {
+  mix-blend-mode: normal;
+}
+.ln-mallow[hidden],
+.ln-blaze[hidden],
+.ln-app.is-round .ln-mallow,
+.ln-app.is-round .ln-blaze {
+  display: none;
+}
+/* Classic: the brazier stands alone, so the square is one round it, with room made above for the
+   flames, and the stick fades out where there's no edge to cut it */
 .ln-app:not(.has-scene) .ln-mallow {
   top: -45.5%;
-  left: 6%;
-  width: 103%;
-  max-width: none;
+  left: -45.5%;
+  width: 191%;
+  -webkit-mask: linear-gradient(#000 76%, transparent 90%);
+  mask: linear-gradient(#000 76%, transparent 90%);
+}
+.ln-app:not(.has-scene) .ln-blaze {
+  top: -33.8%;
+  left: -36.2%;
+  width: 171.3%;
+  height: 166.9%;
 }
 .ln-app:not(.has-scene) .ln-stage:has(.ln-mallow:not([hidden])) {
-  margin-top: 118px;
+  margin-top: 84px;
+}
+@keyframes ln-mallow-hold {
+  from {
+    transform: rotate(-0.6deg);
+  }
+  to {
+    transform: rotate(0.6deg);
+  }
+}
+@keyframes ln-mallow-light {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  22% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 0.72;
+  }
+  63% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.7;
+  }
+}
+@keyframes ln-blaze {
+  from {
+    opacity: 0;
+    transform: scale(0.75, 0.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-mallow > div,
+  .ln-mallow-light,
+  .ln-blaze {
+    animation: none;
+  }
 }
 @keyframes ln-snow {
   to {
@@ -896,13 +1021,6 @@
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-main);
-}
-.ln-toasting li.is-now {
-  border-color: #fbbf24;
-  background: color-mix(in srgb, #fbbf24 16%, transparent);
-}
-.ln-toasting li.is-past {
-  opacity: 0.45;
 }
 .ln-toasting img {
   width: 34px;

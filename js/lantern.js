@@ -344,9 +344,12 @@ function tick() {
   const n = Math.round(fuel);
   const frame = $('ln-app');
   frame.dataset.state = now;
+  // (a marshmallow burning: the fire leaps up and roars; fetched ahead while there is one)
+  const fire = mallowBurning(b.event) ? 'roaring' : now;
+  const ahead = b.event?.on && b.event.kind === 'mallow' ? 'roaring' : '';
   document.querySelectorAll('.ln-layer').forEach((img) => {
-    const on = img.dataset.state === now;
-    if (on && !img.getAttribute('src')) loadLayer(img);
+    const on = img.dataset.state === fire;
+    if ((on || img.dataset.state === ahead) && !img.getAttribute('src')) loadLayer(img);
     img.classList.toggle('is-on', on);
   });
   $('ln-state').textContent = t(`state_${now}`);
@@ -359,7 +362,7 @@ function tick() {
     });
   }
   drawNext(b, fuel);
-  tickMallow();
+  drawMallow();
   $('ln-oil').textContent = t('oil', { n });
   const fill = $('ln-fill');
   fill.style.width = `${Math.min(100, fuel)}%`;
@@ -1347,15 +1350,17 @@ function drawEvent() {
       ? btn('wish', 'btn-primary', `${icon('star-small', 96, 96)} ${esc(t('star_btn'))}`)
       : '';
   } else if (ev.kind === 'mallow') {
-    // Its three stages in pictures, what each brings, and the one it's at now
-    const stage = mallowStage(ev);
+    // What each stage brings, in pictures; how far it's toasted is for the player to see (owner,
+    // 2026-12-29: no timer, "relying on visuals and guesswork")
     $('ln-event-title').textContent = eventTitle(ev);
-    drawMallowText(ev);
+    $('ln-event-text').textContent = ev.mine
+      ? t('mallow_mine', { have: ev.have })
+      : t('mallow_better');
     acts.innerHTML =
       `<ol class="ln-toasting">${ev.pays
         .map((p, i) => {
-          const name = t(MALLOW_NAMES[i]);
-          return `<li class="${i === stage ? 'is-now' : i < stage ? 'is-past' : ''}"${i === stage ? ' aria-current="step"' : ''}><img src="${EVENT_ART}mallow-${i}-small.webp" alt="${esc(name)}" title="${esc(name)}" width="96" height="136"><span>🪙 ${p.coins}${p.sticker ? ' 🎁' : ''}</span></li>`;
+          const name = esc(t(MALLOW_NAMES[i]));
+          return `<li><img src="${EVENT_ART}mallow-${i}-small.webp" alt="${name}" title="${name}" width="96" height="136"><span>🪙 ${p.coins}${p.sticker ? ' 🎁' : ''}</span></li>`;
         })
         .join('')}</ol>` + (ev.mine ? '' : btn('grab', 'btn-primary', esc(t('mallow_btn'))));
   } else if (ev.kind === 'chest') {
@@ -1550,42 +1555,57 @@ function mallowOutcome(ev) {
 const MALLOW_NAMES = ['mallow_pale', 'mallow_golden', 'mallow_brown'];
 const MALLOW_MARKS = ['⚪', '🟡', '🟤'];
 const MALLOW_BURN_MS = 20 * 1000; // how long the page shows it burning
-/** The stage it's at by the clock (0 pale, 1 golden, 2 brown): the page turns it by itself. */
-const mallowStage = (ev) => Math.max(0, ev.turns.filter((at) => serverNow() >= at).length - 1);
-/** The line over its stages: when the next one comes, or that this player has theirs. */
-function drawMallowText(ev) {
-  const next = mallowStage(ev) + 1;
-  const text = ev.mine
-    ? t('mallow_mine', { have: ev.have })
-    : ev.turns[next]
-      ? t(next === 1 ? 'mallow_next_golden' : 'mallow_next_brown', {
-          when: relative(ev.turns[next]),
-        })
-      : t('mallow_any');
-  if ($('ln-event-text').textContent !== text) $('ln-event-text').textContent = text;
-}
-/** Each second while there's a marshmallow: its picture and stage turned when the time comes. */
-function tickMallow() {
-  const ev = state.data?.beacon.event;
-  if (ev?.kind !== 'mallow') return;
-  if (!ev.on) return drawMallow(ev);
-  if (state.mallowAt !== `${ev.at}:${mallowStage(ev)}`) return drawEvent();
-  drawMallowText(ev);
-}
-/** The marshmallow over the fire as it is now; burning for a moment once it's over. */
-function drawMallow(ev) {
-  const img = $('ln-mallow');
+/** Whether the marshmallow has just caught fire (not at a cold beacon). */
+const mallowBurning = (ev) =>
+  Boolean(
+    ev?.kind === 'mallow' &&
+      !ev.on &&
+      ev.burning &&
+      serverNow() - ev.ended < MALLOW_BURN_MS &&
+      fuelNow() > 0,
+  );
+/** How far it has gone from one moment to another, 0 to 1, starting and ending gently. */
+const eased = (from, to) => {
+  const x = Math.min(1, Math.max(0, (serverNow() - from) / (to - from)));
+  return x * x * (3 - 2 * x);
+};
+/**
+ * The marshmallow held over the fire, each second: the golden picture fades in over the pale one
+ * and the brown over that, each whole when its stage begins (what a grab brings is the server's
+ * to say). Once it's over it burns for a moment, in flames from the fire's own picture.
+ */
+function drawMallow(ev = state.data?.beacon.event) {
+  const box = $('ln-mallow');
   const mine = ev?.kind === 'mallow';
-  const burning = mine && !ev.on && ev.burning && serverNow() - ev.ended < MALLOW_BURN_MS;
-  const pose = mine && ev.on ? String(mallowStage(ev)) : burning ? '3' : '';
-  img.hidden = !pose;
-  if (mine && ev.on) state.mallowAt = `${ev.at}:${pose}`;
-  if (!pose || img.dataset.pose === pose) return;
-  img.dataset.pose = pose;
-  img.src = `${EVENT_ART}mallow-${pose}.webp`;
-  // (the next picture fetched ahead, so it turns at once; from golden on it may burn too)
-  const ahead = { 0: ['1'], 1: ['2', '3'] }[pose] || [];
-  for (const n of ahead) new Image().src = `${EVENT_ART}mallow-${n}.webp`;
+  const burning = mallowBurning(ev);
+  const blaze = $('ln-blaze');
+  const shown = mine && (ev.on || burning);
+  blaze.hidden = !burning;
+  if (box.hidden !== !shown) box.hidden = !shown;
+  if (!shown) return;
+  // Its pictures and the flames', fetched when there's first a marshmallow
+  for (const img of box.querySelectorAll('img[data-src]')) {
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+  }
+  // (its first moment on this page isn't faded to)
+  if (box.dataset.at !== String(ev.at)) {
+    box.dataset.at = ev.at;
+    box.classList.add('is-new');
+    setTimeout(() => box.classList.remove('is-new'), 100);
+  }
+  box.classList.toggle('is-burnt', burning);
+  const look = $('ln-app').dataset.lnFlame || '';
+  const fire = brazierSrc('classic', 'roaring', look);
+  if (blaze.dataset.fire !== fire) {
+    blaze.dataset.fire = fire;
+    blaze.src = fire;
+    blaze.classList.toggle('is-dark', isDark(look));
+  }
+  const [golden, brown] = [eased(ev.warm, ev.turns[1]), eased(ev.turns[1], ev.turns[2])];
+  const [, gold, dark] = box.querySelectorAll('img');
+  gold.style.opacity = golden.toFixed(3);
+  dark.style.opacity = brown.toFixed(3);
 }
 
 /** How the sealed chest ended: opened (by whom, what each got) or still sealed; its code told. */

@@ -128,19 +128,27 @@ export const WISHES = [
   { chance: 0.1, sticker: true },
 ];
 /**
- * The marshmallow (owner, 2026-12-29, from the preview): when it turns golden and brown, the
- * span its secret moment falls in (any instant as likely as another, so brown is reached two
- * times in three), and what a grab brings at each stage on top of REWARD.grab (`sticker`: the
- * chance of one).
+ * The marshmallow (owner, 2026-12-29: "Can the timer be hidden, relying on visuals and
+ * guesswork"; "a window that isn't predictable … with a 30 second start buffer"). It stays pale
+ * for MALLOW_WARM, then toasts at a speed of its own: golden after MALLOW_GOLDEN more, brown
+ * MALLOW_BROWN after that. It catches fire at any instant between MALLOW_BURNS[0] after it
+ * turned golden and MALLOW_BURNS[1] after it turned brown, so it's always golden first, and
+ * brown about six times in ten. Kept on the event: `turns` (when each stage begins, from `at`).
  */
-export const MALLOW_TURNS = [0, 1 * MIN, 2.5 * MIN];
-export const MALLOW_BURNS = [1.25 * MIN, 5 * MIN];
+const SEC = 1000;
+export const MALLOW_WARM = 30 * SEC;
+export const MALLOW_GOLDEN = [40 * SEC, 80 * SEC];
+export const MALLOW_BROWN = [60 * SEC, 120 * SEC];
+export const MALLOW_BURNS = [15 * SEC, 120 * SEC];
+/** The latest it can burn: all a page is told while it runs. */
+export const MALLOW_LATEST = MALLOW_WARM + MALLOW_GOLDEN[1] + MALLOW_BROWN[1] + MALLOW_BURNS[1];
+/** What a grab brings at each stage, on top of REWARD.grab (`sticker`: the chance of one). */
 export const MALLOW_PAYS = [{ coins: 3 }, { coins: 8 }, { coins: 12, sticker: 0.1 }];
 /** How long it's shown burning, and a late grab is told it was too late. */
 const BURNING_MS = 2 * MIN;
 /** The stage it's at (0 pale, 1 golden, 2 brown), burnt or not. */
 export const mallowStage = (ev, now) =>
-  Math.max(0, MALLOW_TURNS.filter((ms) => now >= ev.at + ms).length - 1);
+  Math.max(0, ev.turns.filter((ms) => now >= ev.at + ms).length - 1);
 export const DAMP_MS = 20 * MIN;
 export const DAMP_NEED = 3;
 export const KINDLING_COST = 20;
@@ -462,8 +470,11 @@ export function startEvent(b, kind, { now, rand = Math.random }) {
   }
   if (kind === 'star') return { ...base, until: now + STAR_MS, by: [] };
   if (kind === 'mallow') {
-    const [from, to] = MALLOW_BURNS;
-    return { ...base, until: now + Math.round(from + rand() * (to - from)), by: [] };
+    const within = ([from, to]) => Math.round(from + rand() * (to - from));
+    const golden = MALLOW_WARM + within(MALLOW_GOLDEN);
+    const brown = golden + within(MALLOW_BROWN);
+    const burns = within([golden + MALLOW_BURNS[0], brown + MALLOW_BURNS[1]]);
+    return { ...base, until: now + burns, turns: [0, golden, brown], by: [] };
   }
   if (kind === 'damp') return { ...base, until: now + DAMP_MS, need: DAMP_NEED, by: [] };
   return {
@@ -817,11 +828,13 @@ export function eventView(b, uid, now) {
     const got = uid ? ev.by.find((x) => x.uid === uid) : null;
     Object.assign(view, {
       // When it burns is a secret until it does: only the latest it could be is told
-      until: on ? ev.at + MALLOW_BURNS[1] : ev.until,
+      until: on ? ev.at + MALLOW_LATEST : ev.until,
       result: on ? null : have ? 'solved' : 'failed',
       have,
-      // When each stage begins, and what a grab in it brings
-      turns: MALLOW_TURNS.map((ms) => ev.at + ms),
+      // When it starts toasting and when each stage begins (the page browns it by them, with no
+      // timer shown), and what a grab in each brings
+      warm: ev.at + MALLOW_WARM,
+      turns: ev.turns.map((ms) => ev.at + ms),
       stage: mallowStage(ev, now),
       pays: MALLOW_PAYS.map((p) => ({ coins: p.coins, sticker: Boolean(p.sticker) })),
       // The stage this player grabbed theirs at, counted from 1 (0: not yet)
@@ -829,8 +842,8 @@ export function eventView(b, uid, now) {
       // Who grabbed at each stage, once it's over
       grabs: on
         ? []
-        : MALLOW_TURNS.map((_, i) => ev.by.filter((x) => x.stage === i).map((x) => x.name)),
-      burning: !on && now - ev.until < BURNING_MS,
+        : MALLOW_PAYS.map((_, i) => ev.by.filter((x) => x.stage === i).map((x) => x.name)),
+      burning: !on && now - ev.until < BURNING_MS && fuelAt(b, now) > 0,
       gifts: on ? [] : view.gifts,
     });
   } else if (ev.kind === 'damp') {

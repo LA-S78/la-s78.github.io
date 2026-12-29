@@ -485,20 +485,14 @@ function eventText(ev) {
   }
   if (ev.kind === 'mallow') {
     if (ev.on) {
-      // Its three stages and what each brings (the one it's at now in bold), then when it turns
-      const track = ev.pays.map((p, i) => {
-        const text = `${MALLOW_MARKS[i]} 🪙 ${p.coins}${p.sticker ? ' 🎁' : ''}`;
-        return i === ev.stage ? `**${text}**` : text;
-      });
-      const next = ev.turns[ev.stage + 1];
+      // What each stage brings; how far it's toasted is for the player to see (no timer)
+      const track = ev.pays.map(
+        (p, i) => `${MALLOW_MARKS[i]} 🪙 ${p.coins}${p.sticker ? ' 🎁' : ''}`,
+      );
       return [
         say('bot_lantern.mallow_on'),
         track.join(' → '),
-        next
-          ? say(ev.stage ? 'bot_lantern.mallow_next_brown' : 'bot_lantern.mallow_next_golden', {
-              when: ts(next),
-            })
-          : say('bot_lantern.mallow_any'),
+        say('bot_lantern.mallow_better'),
       ].join('\n');
     }
     if (!ev.have) return say('bot_lantern.mallow_none');
