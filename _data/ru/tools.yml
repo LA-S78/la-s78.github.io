@@ -2541,6 +2541,7 @@ lantern:
   download_alt: Скачать альтернативный арт
   inspect_have_one: У вас {n} копия
   inspect_have_other: У вас {n} копий
+  inspect_have_few: У вас {n} копии
   rank_r5: Лидер альянса (R5)
   stew_all: Влияет на всех
   stew_all_note: 'Только для Стюардов. Изменения здесь реальны: они меняют игру для каждого игрока на странице и в Discord.'
@@ -2558,6 +2559,7 @@ lantern:
   shape_storm: Шторм
   shape_phoenix: Феникс
   shape_frostfire: Морозный огонь
+  shape_lava: Лава
   shape_colour: Цвет
   shape_indigo: Индиго
   shape_state: Сила
@@ -2727,11 +2729,13 @@ lantern:
   round_over_none: Искры погасли. В этот раз вы ничего не поймали.
   round_over_some_one: Искры погасли. Вы поймали {n} искру (+{xp} XP, +{coins} монет).
   round_over_some_other: Искры погасли. Вы поймали {n} искр (+{xp} XP, +{coins} монет).
+  round_over_some_few: Искры погасли. Вы поймали {n} искры (+{xp} XP, +{coins} монет).
   test_sparks: Запустить раунд искр
   test_sparks_started: Раунд искр запущен.
   test_sparks_busy: 'Раунд не начат: один уже идет.'
   coins_one: "{n} монета"
   coins_other: "{n} монет"
+  coins_few: "{n} монеты"
   purse_boost: 'Бустер: XP ×{mult}, истекает {when}'
   boosted: "(XP ×{mult} от вашего бустера.)"
   shop_title: Магазин
@@ -2942,9 +2946,6 @@ lantern:
   alt_off_note: Альбом показывает оригинал.
   alt_show_original: Показать оригинал
   alt_show_alt: Показать альтернативный арт
-  inspect_have_few: У вас {n} копии
-  round_over_some_few: Искры погасли. Вы поймали {n} искры (+{xp} XP, +{coins} монет).
-  coins_few: "{n} монеты"
 activity:
   page_title: Портал Discord
   sub_steward: Портал Стюарда
