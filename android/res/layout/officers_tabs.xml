@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToOutline="true">
+  <ImageView android:id="@+id/backdrop" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingBottom="10dp">
+    <!-- The rewards or a chart -->
+    <FrameLayout android:id="@+id/page" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <!-- The roster: its list scrolls, so it can't be inside the page above -->
+    <LinearLayout android:id="@+id/roster" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginBottom="8dp" android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="13dp" android:visibility="gone">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/roster_title" style="@style/Heading" android:layout_width="0dp" android:layout_weight="1" />
+        <TextView android:id="@+id/roster_when" style="@style/Line" android:layout_marginStart="8dp" android:textSize="12sp" />
+      </LinearLayout>
+      <LinearLayout android:id="@+id/chips" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:orientation="horizontal">
+        <FrameLayout android:id="@+id/chip0" android:layout_width="wrap_content" android:layout_height="28dp" android:layout_marginEnd="6dp">
+          <ImageView android:id="@+id/chip0_fill" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_fill" android:scaleType="fitXY" android:importantForAccessibility="no" />
+          <ImageView android:id="@+id/chip0_line" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_line" android:scaleType="fitXY" android:importantForAccessibility="no" />
+          <TextView android:id="@+id/chip0_name" style="@style/Line" android:layout_gravity="center" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:textSize="12sp" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/chip1" android:layout_width="wrap_content" android:layout_height="28dp" android:layout_marginEnd="6dp">
+          <ImageView android:id="@+id/chip1_fill" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_fill" android:scaleType="fitXY" android:importantForAccessibility="no" />
+          <ImageView android:id="@+id/chip1_line" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_line" android:scaleType="fitXY" android:importantForAccessibility="no" />
+          <TextView android:id="@+id/chip1_name" style="@style/Line" android:layout_gravity="center" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:textSize="12sp" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/chip2" android:layout_width="wrap_content" android:layout_height="28dp" android:layout_marginEnd="6dp">
+          <ImageView android:id="@+id/chip2_fill" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_fill" android:scaleType="fitXY" android:importantForAccessibility="no" />
+          <ImageView android:id="@+id/chip2_line" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_line" android:scaleType="fitXY" android:importantForAccessibility="no" />
+          <TextView android:id="@+id/chip2_name" style="@style/Line" android:layout_gravity="center" android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:textSize="12sp" />
+        </FrameLayout>
+      </LinearLayout>
+      <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="4dp" android:divider="@null" android:dividerHeight="0dp" android:scrollbars="none" />
+      <!-- A picture of it, on the widgets' screen -->
+      <LinearLayout android:id="@+id/roster_rows" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="4dp" android:orientation="vertical" android:visibility="gone" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/tabs" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:orientation="horizontal">
+      <FrameLayout android:id="@+id/tab0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="3dp" android:layout_marginEnd="3dp">
+        <ImageView android:id="@+id/tab0_fill" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_fill" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <ImageView android:id="@+id/tab0_line" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_line" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical">
+          <ImageView android:id="@+id/tab0_icon" android:layout_width="17dp" android:layout_height="17dp" android:importantForAccessibility="no" />
+          <TextView android:id="@+id/tab0_name" style="@style/Line" android:textSize="11sp" />
+        </LinearLayout>
+      </FrameLayout>
+      <FrameLayout android:id="@+id/tab1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="3dp" android:layout_marginEnd="3dp">
+        <ImageView android:id="@+id/tab1_fill" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_fill" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <ImageView android:id="@+id/tab1_line" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_line" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical">
+          <ImageView android:id="@+id/tab1_icon" android:layout_width="17dp" android:layout_height="17dp" android:importantForAccessibility="no" />
+          <TextView android:id="@+id/tab1_name" style="@style/Line" android:textSize="11sp" />
+        </LinearLayout>
+      </FrameLayout>
+      <FrameLayout android:id="@+id/tab2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="3dp" android:layout_marginEnd="3dp">
+        <ImageView android:id="@+id/tab2_fill" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_fill" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <ImageView android:id="@+id/tab2_line" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/tab_line" android:scaleType="fitXY" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical">
+          <ImageView android:id="@+id/tab2_icon" android:layout_width="17dp" android:layout_height="17dp" android:importantForAccessibility="no" />
+          <TextView android:id="@+id/tab2_name" style="@style/Line" android:textSize="11sp" />
+        </LinearLayout>
+      </FrameLayout>
+    </LinearLayout>
+  </LinearLayout>
+</FrameLayout>

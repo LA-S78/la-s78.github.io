@@ -37,7 +37,7 @@ public class SettingsActivity extends Activity {
   private String status = "";
   private boolean loading, again;
   private String newer = ""; // a version newer than this one
-  private int tab; // of the overview pictured here
+  private final int[] tabs = new int[Widgets.CLASSES.length]; // of those pictured here
   private String code; // from a sign-in just made
   private final Handler main = new Handler(Looper.getMainLooper());
 
@@ -105,13 +105,16 @@ public class SettingsActivity extends Activity {
     widget(Widgets.TODAY, data, now, full, 168);
     widget(Widgets.DUEL, data, now, full, 168);
     widget(Widgets.KW, data, now, 168, 168);
+    widget(Widgets.TERRITORY, data, now, full, 380);
+    widget(Widgets.STANDINGS, data, now, full, 270);
+    widget(Widgets.OFFICERS, data, now, full, 270);
 
     theme(now);
     alliance();
     page.addView(words(status, 13, theme.muted));
     page.addView(
         words(
-            "The widgets only read the site's calendar and collect nothing. Fan-made: not an"
+            "The widgets only read the site and collect nothing. Fan-made: not an"
                 + " official 37Games app. Version "
                 + version() + ".",
             13, theme.muted));
@@ -183,8 +186,9 @@ public class SettingsActivity extends Activity {
       page.addView(
           words(
               me.note().isEmpty()
-                  ? "Sign in with Discord to add your alliance's own events. It opens the site, and"
-                      + " the widgets can only read the calendar."
+                  ? "Sign in with Discord to add your alliance's own events, and for R4s and R5s"
+                      + " the officers' widget. It opens the site, and the widgets can only"
+                      + " read."
                   : me.note(),
               14, theme.muted));
       page.addView(
@@ -310,22 +314,25 @@ public class SettingsActivity extends Activity {
     LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(w), dp(h));
     size.topMargin = dp(16);
     page.addView(frame, size);
-    frame.addView(Widgets.draw(this, kind, 0, tab, data, now, w, h).apply(this, frame));
-    for (int i = 0; kind == Widgets.OVERVIEW && i < 4; i++) {
+    frame.addView(Widgets.draw(this, kind, 0, tabs[kind], data, now, w, h).apply(this, frame));
+    for (int i = 0; i < 4; i++) {
       final int chosen = i;
-      frame.findViewById(Widgets.tabView(i))
-          .setOnClickListener(
+      View one = frame.findViewById(Widgets.tabView(i));
+      if (one == null) break; // it has no tabs, or no more of them
+      one.setOnClickListener(
               new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                  tab = chosen;
+                  tabs[kind] = chosen;
                   redraw();
                 }
               });
     }
     final AppWidgetManager manager = getSystemService(AppWidgetManager.class);
     if (manager == null || !manager.isRequestPinAppWidgetSupported()) return;
-    String[] names = {"Today", "Duel day", "Kingdom War", "Overview"};
+    String[] names = {
+      "Today", "Duel day", "Kingdom War", "Overview", "Officers", "Territory map", "NAP standings"
+    };
     page.addView(
         button(
             "Add " + names[kind],
@@ -394,11 +401,13 @@ public class SettingsActivity extends Activity {
         String said;
         try {
           boolean ok = finish == null || new SignIn(SettingsActivity.this).finish(finish);
-          Store.fetch(SettingsActivity.this);
+          boolean whole = Store.fetch(SettingsActivity.this, true);
           long now = System.currentTimeMillis();
           said =
               ok
-                  ? "Updated at " + Widgets.clock(SettingsActivity.this, now, now)
+                  ? "Updated at "
+                      + Widgets.clock(SettingsActivity.this, now, now)
+                      + (whole ? "" : ", but not every widget. It tries again by itself.")
                   : "That sign-in ran out. Tap Sign in to try again.";
         } catch (Exception e) {
           said = "The site couldn't be reached (" + e.getMessage() + ").";

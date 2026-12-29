@@ -8,7 +8,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.util.Log;
 
-/** Fetches the calendar about every half hour while a widget is on the Home screen. */
+/** Fetches what the widgets show about every half hour while a widget is on the Home screen. */
 public class RefreshJob extends JobService {
   private static final int EVERY = 1, NOW = 2;
   static final long PERIOD = 30 * 60000L;
@@ -39,7 +39,7 @@ public class RefreshJob extends JobService {
       public void run() {
         boolean failed = false;
         try {
-          Store.fetch(RefreshJob.this);
+          failed = !Store.fetch(RefreshJob.this, false);
         } catch (Exception e) {
           Log.w("LA-S78", "Calendar not fetched: " + e.getMessage());
           failed = true;

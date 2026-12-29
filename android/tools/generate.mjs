@@ -110,6 +110,11 @@ for (const n of [
   'swords',
   'map',
   'flame',
+  'warning',
+  'users',
+  'bar_chart',
+  'flask',
+  'helping',
 ])
   vector(`ui_${n}`, icon(n));
 // Names for the small Today widget; a new event type goes by its first word until it's added
@@ -154,6 +159,56 @@ const types = read('_data/event_types.yml')
     if (picture) copyPicture(`events/${picture}`, `scene_${id}`);
     return `    new EventType("${id}", "${brief}", ${icon ? `R.drawable.ev_${id}` : 'R.drawable.ui_calendar'}, ${picture ? `R.drawable.scene_${id}` : 0}, new String[] {${match.map((m) => JSON.stringify(m)).join(', ')}})`;
   });
+// --- The maps: each territory's outline, for the map widget (Territory.java) ---
+// A line each: its id, then its shapes, as corners in the drawing's own units
+function outline(d) {
+  const shapes = [];
+  const words = d.match(/[a-z]|[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi);
+  let [x, y, x0, y0] = [0, 0, 0, 0];
+  let command;
+  for (let i = 0; i < words.length; ) {
+    if (/^[a-z]$/i.test(words[i])) command = words[i++];
+    const own = command === command.toLowerCase();
+    const at = (n, from) => Number(words[i + n]) + (own ? from : 0);
+    const kind = command.toUpperCase();
+    if (kind === 'Z') {
+      [x, y] = [x0, y0];
+      continue;
+    }
+    if (kind === 'M') {
+      [x, y] = [x0, y0] = [at(0, x), at(1, y)];
+      shapes.push([]);
+      command = own ? 'l' : 'L';
+    } else if (kind === 'L') [x, y] = [at(0, x), at(1, y)];
+    else if (kind === 'H') x = at(0, x);
+    else if (kind === 'V') y = at(0, y);
+    // A curve's end alone: the few there are round a corner by less than a line's width
+    else if (kind === 'C') [x, y] = [at(4, x), at(5, y)];
+    else throw new Error(`A map line the app can't draw: ${command}`);
+    i += { M: 2, L: 2, H: 1, V: 1, C: 6 }[kind];
+    shapes.at(-1).push(`${Math.round(x)},${Math.round(y)}`);
+  }
+  return shapes.map((s) => s.join(' ')).join(';');
+}
+fs.mkdirSync(path.join(out, 'res/raw'), { recursive: true });
+for (const [season, drawing, list] of [
+  [1, '_includes/map.svg', '_data/cities.yml'],
+  [2, '_includes/map-s2.svg', '_data/cities_s2.yml'],
+]) {
+  const svg = read(drawing);
+  const size = svg
+    .match(/viewBox="0 0 (\d+) (\d+)"/)
+    .slice(1)
+    .join(' ');
+  const paths = new Map(
+    (svg.match(/<path[^>]*>/g) || []).map((tag) => [attr(tag, 'id'), attr(tag, 'd')]),
+  );
+  const lines = [...read(list).matchAll(/^(\w+):/gm)].map(([, id]) => {
+    if (!paths.get(id)) throw new Error(`"${id}" isn't on the map (${drawing})`);
+    return `${id} ${outline(paths.get(id))}`;
+  });
+  fs.writeFileSync(path.join(out, `res/raw/map${season}.txt`), `${size}\n${lines.join('\n')}\n`);
+}
 copyPicture('background.webp', 'scene_site');
 copyPicture('events/alliance_duel.webp', 'scene_duel');
 for (let d = 1; d <= 6; d++) copyPicture(`guides/duel-day${d}.webp`, `duel_day${d}`);

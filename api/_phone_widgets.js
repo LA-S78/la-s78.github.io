@@ -3,7 +3,8 @@
 // their alliance's own events (owner, 2026-12-27). Asked through POST /api/verify with `phone`.
 //
 // The login pass never leaves the browser: it lasts 30 days and can act as the person. The app
-// gets a key of its own instead, which can only read, and only the calendar:
+// gets a key of its own instead, which can only read: the calendar, and for an R4 or R5 their
+// alliance's officers' summary (api/_phone_officers.js):
 //
 // 1. The app makes a secret and opens /widgets.html with its SHA-256 (the "challenge").
 // 2. There the signed-in person presses Connect: `link` gives a code for that challenge, good
@@ -15,12 +16,18 @@
 //    names the alliance and nothing about the person, and the calendar can check it without
 //    the store: a phone asks for the calendar every half hour, and the store's free plan is
 //    counted in requests.
+// 5. The officers' summary (`officers`) is asked with the key itself, and the person's rank is
+//    looked up each time, not once a day: a phone disconnected or an officer stepped down gets
+//    nothing more. If Discord can't say, the answer is "not now", never the summary.
 import crypto from 'node:crypto';
 import { verifySessionToken } from './_tokens.js';
 import { freshSession } from './_session_fresh.js';
 import { store } from './_map_session.js';
+import { isOfficer, officersSummary } from './_phone_officers.js';
 
 const CODE_S = 5 * 60;
+/** A rank looked up this lately counts as now (a phone asks about every half hour). */
+export const OFFICER_MS = 20 * 60 * 1000;
 const KEY_S = 180 * 24 * 3600;
 export const ACCESS_MS = 24 * 3600 * 1000;
 /** Phones one person can have connected; the oldest goes when another is added. */
@@ -87,7 +94,13 @@ const refused = (status, reason) => answer(status, { error: reason });
 export async function phoneWidgets(
   body,
   pass,
-  { env = process.env, now = Date.now(), run = store, fresh = freshSession } = {},
+  {
+    env = process.env,
+    now = Date.now(),
+    run = store,
+    fresh = freshSession,
+    summary = officersSummary,
+  } = {},
 ) {
   if (!(env.PORTAL_HMAC_SECRET || botSecret(env))) return refused(503, 'not_set_up');
   const at = prefix(env);
@@ -150,7 +163,7 @@ export async function phoneWidgets(
     return answer(200, { key, alliance, access: makeAccess(alliance, env, now), lasts: ACCESS_MS });
   }
 
-  if (body.phone === 'renew' || body.phone === 'cancel') {
+  if (['renew', 'cancel', 'officers'].includes(body.phone)) {
     if (!isKey(body.key)) return refused(400, 'bad_request');
     const id = sha256(body.key);
     const [raw] = await ask([['GET', `${at}key:${id}`]]);
@@ -164,6 +177,14 @@ export async function phoneWidgets(
       return answer(200, { cancelled: who ? 1 : 0 });
     }
     if (!who) return refused(401, 'sign_in'); // cancelled, or half a year old
+    if (body.phone === 'officers') {
+      const session = await fresh(who, { env, within: OFFICER_MS });
+      if (!session.checked && now - who.iat >= OFFICER_MS) return refused(503, 'not_checked');
+      const own = allianceOf(session);
+      if (!own || !isOfficer(session)) return refused(403, 'officers_only');
+      const found = await summary(own);
+      return found ? answer(200, found) : refused(403, 'officers_only');
+    }
     const alliance = allianceOf(await fresh(who, { env }));
     if (!alliance) return refused(403, 'no_alliance');
     return answer(200, { alliance, access: makeAccess(alliance, env, now), lasts: ACCESS_MS });
