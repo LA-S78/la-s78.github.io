@@ -75,6 +75,7 @@ const SORT_KEY = 'lantern-sort';
 const FOLD_KEY = 'lantern-open';
 const SEEN_KEY = 'lantern-seen'; // { who, ids: { <sticker>: 1, or 2 with its Shiny } }
 const TAB_KEY = 'lantern-tab';
+const STEWARD_KEY = 'lantern-steward'; // '1': the Stewards' card is open
 // The tabs under the game (owner, 2026-12-18), in order; the album first
 const TABS = ['album', 'me', 'ranking', 'shop', 'style', 'fire'];
 // The Shop's tab holds the Shop and the Wandering Trader, one at a time (owner, 2026-12-27)
@@ -472,6 +473,105 @@ function drawDaily(lit) {
 function drawStewards() {
   for (const id of ['ln-stew-all', 'ln-stew-test'])
     $(id).hidden = !$(id).querySelector('.ln-theme-row:not([hidden]), .ln-test:not([hidden])');
+  // (one card round both, folded: owner, 2026-12-29)
+  $('ln-steward').hidden = !$('ln-steward').querySelector('.ln-stew:not([hidden])');
+}
+
+/**
+ * The Stewards' event switches (api/_lantern_pool.js): each group of events folds, with a switch
+ * for all of it. Drawn anew only when the groups change, so an open one stays open.
+ */
+function drawPool() {
+  const pool = state.data.pool;
+  $('ln-pool').hidden = !pool;
+  if (!pool) return;
+  const home = $('ln-pool-groups');
+  const sig = JSON.stringify(pool.groups.map((g) => [g.id, g.kinds.map((k) => k.id)]));
+  if (home.dataset.sig !== sig) {
+    home.dataset.sig = sig;
+    home.replaceChildren(...pool.groups.map(poolGroup));
+  }
+  let on = 0;
+  let all = 0;
+  for (const g of pool.groups) {
+    const n = g.kinds.filter((k) => k.on).length;
+    on += n;
+    all += g.kinds.length;
+    $(`ln-pool-n-${g.id}`).textContent = `${n}/${g.kinds.length}`;
+    home.querySelector(`[data-pool="${g.id}"]`).checked = n > 0;
+    for (const k of g.kinds) home.querySelector(`[data-pool="${k.id}"]`).checked = k.on;
+  }
+  $('ln-pool-count').textContent = t('pool_count', { n: on, total: all });
+  const season = $('ln-pool-season');
+  season.hidden = !pool.groups.some((g) => g.seasonal);
+  season.querySelector('input').checked = pool.seasonal;
+  $('ln-pool-season-note').textContent = t(
+    pool.seasonal ? 'pool_seasonal_on' : 'pool_seasonal_off',
+  );
+}
+
+/** One group of events in the Stewards' card. */
+function poolGroup(g) {
+  const el = (tag, cls, text) => {
+    const x = document.createElement(tag);
+    if (cls) x.className = cls;
+    if (text) x.textContent = text;
+    return x;
+  };
+  const toggle = (id, name) => {
+    const label = el('label', 'site-switch');
+    const box = el('input');
+    box.type = 'checkbox';
+    box.setAttribute('role', 'switch');
+    box.setAttribute('aria-label', name);
+    box.dataset.pool = id;
+    label.append(box);
+    return label;
+  };
+  const card = el('details', 'ln-pool-group');
+  const head = el('summary');
+  const name = el('span', 'ln-pool-name');
+  name.append(el('b', '', t(`pool_${g.id}`)), el('small', '', t(`pool_${g.id}_note`)));
+  const count = el('small', 'ln-pool-n');
+  count.id = `ln-pool-n-${g.id}`;
+  const arrow = el('span', 'ln-pool-arrow');
+  arrow.innerHTML = ic('chevron');
+  head.append(arrow, name, count);
+  const list = el('ul');
+  for (const k of g.kinds) {
+    const row = el('li');
+    const label = toggle(k.id, t(`pool_${k.id}`));
+    label.prepend(el('span', '', t(`pool_${k.id}`)));
+    row.append(label);
+    list.append(row);
+  }
+  card.append(head, list);
+  // (beside the fold, not in it: a switch inside a summary is a button in a button)
+  const wrap = el('div', 'ln-pool-card');
+  wrap.append(card, toggle(g.id, t(`pool_${g.id}`)));
+  return wrap;
+}
+
+/** A Steward switches an event, a group or seasonal mode, for everyone. */
+async function setPool(box) {
+  box.disabled = true;
+  try {
+    const { ok, json } = await api('POST', {
+      action: 'lantern-pool',
+      what: box.dataset.pool,
+      on: box.checked,
+    });
+    if (!ok || !json.beacon) {
+      box.checked = !box.checked;
+      return say([json.error || t('failed')], 'bad');
+    }
+    take(json);
+  } catch {
+    box.checked = !box.checked;
+    say([t('failed')], 'bad');
+  } finally {
+    box.disabled = false;
+  }
 }
 
 /** Everything else, after each answer from the server. */
@@ -499,6 +599,7 @@ function draw() {
       ON_HOLD.includes(b.dataset.test) ||
       (d.test === 'live' && !LIVE_TESTS.includes(b.dataset.test));
   readTrial();
+  drawPool();
   drawStewards();
   drawTabs();
   drawFire();
@@ -5340,6 +5441,16 @@ function start() {
     if (btn && !btn.disabled) buyAchShiny(btn);
   });
   $('ln-theme').addEventListener('change', (e) => pickTheme(e.target));
+  $('ln-pool').addEventListener('change', (e) => e.target.dataset.pool && setPool(e.target));
+  // The Stewards' card: as this device left it
+  $('ln-steward').open = stored(STEWARD_KEY) === '1';
+  $('ln-steward').addEventListener('toggle', () => {
+    try {
+      localStorage.setItem(STEWARD_KEY, $('ln-steward').open ? '1' : '0');
+    } catch {
+      // (not remembered)
+    }
+  });
   $('ln-shape').addEventListener('change', pickShape);
   for (const id of ['ln-shape-colour', 'ln-shape-dark', 'ln-shape-star'])
     $(id).addEventListener('change', pickShape);

@@ -2347,6 +2347,7 @@ export const WIPE_KEEPS = [
   'post',
   'shown',
   'theme',
+  'pool',
   'access',
   'uids',
   'push:subs',
@@ -2403,7 +2404,7 @@ export async function wipe({ env = process.env, part = 'all' } = {}) {
           { env },
         );
     } else {
-      // Only the game goes. Kept: the message's place, what it shows and the theme; who may
+      // Only the game goes. Kept: the message's place, what it shows, the theme and the event switches; who may
       // play on the website, the players' phone alerts, the stickers' learnt player IDs and
       // today's rarities; the two switches; and the Sticker editor's queue (2026-12-23: all
       // but the first three used to go too, though none is part of a game)
