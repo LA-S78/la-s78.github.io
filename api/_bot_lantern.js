@@ -1413,7 +1413,8 @@ async function doRefresh(ctx, { site }) {
  * by an edit of the current one, so presses on it would edit for nothing).
  */
 async function redrawStale(site, pressedId, env = process.env) {
-  const post = await readPost({ env });
+  // (fresh: a message moved within the last minute isn't in every server's memory yet)
+  const post = await readPost({ env, fresh: true });
   if (!post?.message || String(post.message) !== String(pressedId)) return;
   const [first] = await store([['SET', `${lanternPrefix(env)}redraw`, '1', 'NX', 'PX', '3000']]);
   if (first !== 'OK') return;
@@ -1598,13 +1599,39 @@ export async function tellWinners(out, { site, presser, env = process.env } = {}
   );
 }
 
+/**
+ * A Claim pressed well after the sticker went, in the log: whether Discord's own copy of the
+ * message (sent with the press) still had the button, or only the player's app did. No names.
+ */
+const LATE_CLAIM_MS = 3000; // (sooner is the ordinary race for a sticker)
+function noteLateClaim(message, lastClaim) {
+  const late = Date.now() - (lastClaim?.at || Date.now());
+  if (late < LATE_CLAIM_MS) return;
+  const kept = (message.components || [])
+    .flatMap((row) => row.components || [])
+    .some((c) => c.custom_id === 'lantern:claim');
+  console.warn(
+    `Lantern: Claim pressed ${Math.round(late / 1000)} s after the last claim;`,
+    kept ? 'Discord still had the button' : 'only their app still showed it',
+  );
+}
+
 async function doClaim(ctx, { uid, name, site }) {
   const out = await claim({ uid, name, avatar: avatarUrl(ctx.interaction) });
   await (out.gone
     ? count(uid, 'late', { dropAt: out.lastClaim?.dropAt })
     : count(uid, 'claim', { ms: out.after, dropAt: out.dropAt }));
   const text = claimNotice(out, { time: discordTime }).join('\n');
-  if (out.gone) return sendEphemeralMessage(ctx.res, text);
+  if (out.gone) {
+    // They were shown a Claim button for a sticker that's gone, so the message is redrawn, as
+    // for a late stoke (owner, 2026-12-29: "the option remains long after a user's failed claim")
+    const { message } = ctx.interaction;
+    if (message?.id) {
+      noteLateClaim(message, out.lastClaim);
+      await afterAnswer(() => redrawStale(site, message.id));
+    }
+    return sendEphemeralMessage(ctx.res, text);
+  }
   const { sticker, shiny, spare } = out;
   await afterAnswer(() => refreshPost(site));
   return privately(ctx.res, {
@@ -3828,7 +3855,7 @@ async function postAnew(channel, site, env = process.env) {
 async function postAnewNow(channel, site, env) {
   const auth = { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}` };
   const now = Date.now();
-  const [{ beacon, hearth }, theme] = await Promise.all([
+  const [{ raw, beacon, hearth }, theme] = await Promise.all([
     readBeacon({ env }),
     readTheme({ env, now }),
   ]);
@@ -3847,6 +3874,10 @@ async function postAnewNow(channel, site, env) {
       signal: AbortSignal.timeout(3000),
     }).catch(() => null);
   }
+  // A claim or a stoke while it was being posted was drawn into the old message, and the new
+  // one kept its Claim button until the next check, up to a minute (2026-12-29)
+  const after = await readBeacon({ env }).catch(() => null);
+  if (after && after.raw !== raw) await refreshPost(site, env);
   getWaitUntil()?.(pictureShown({ channel, message, site, env }));
   // Not pinned (owner, 2026-12-21): it comes back down with events and spark rounds, and each
   // pin left a "pinned a message" notice in the channel
