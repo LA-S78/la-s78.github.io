@@ -305,8 +305,8 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
       // (an event's picture only once it's been made: artReady)
       image: {
         url:
-          eventArt(ev) && madePics.has(eventPicture(theme, state, b.last?.flame, eventArt(ev)))
-            ? `${site}${eventPicture(theme, state, b.last?.flame, eventArt(ev))}`
+          eventArt(ev) && madePics.has(eventPath(b, theme, state, eventArt(ev)))
+            ? `${site}${eventPath(b, theme, state, eventArt(ev))}`
             : storedShape(theme, state, b.last?.shape) ||
               fireUrl(site, postPicture(theme, state, b.last?.flame)),
       },
@@ -367,6 +367,15 @@ const MALLOW_MARKS = ['⚪', '🟡', '🟤'];
 // until then the plain fire's, while the picture is asked for behind the answer and the
 // message redrawn with it.
 const madePics = new Set();
+/** The event's picture in the last stoker's fire shape, or flame colour (no shape, or no store). */
+const eventPath = (b, theme, state, art) =>
+  eventPicture(
+    theme,
+    state,
+    b.last?.flame,
+    art,
+    storedShape(theme, state, b.last?.shape) ? b.last.shape : '',
+  );
 /**
  * The plain fire's address: a coloured one in the picture store, whose folder changes with the
  * pictures; the site's with PICTURE_V, as Discord keeps a picture by its address.
@@ -378,7 +387,7 @@ const ASK_AGAIN_MS = 60 * 1000;
 async function artReady(b, now, site, theme, env = process.env) {
   const art = eventArt(eventView(b, null, now));
   if (!art) return;
-  const path = eventPicture(theme, beaconState(fuelAt(b, now)), b.last?.flame, art);
+  const path = eventPath(b, theme, beaconState(fuelAt(b, now)), art);
   if (madePics.has(path)) return;
   const waitUntil = getWaitUntil();
   // (nowhere to make it behind the answer: shown as before)

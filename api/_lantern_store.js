@@ -29,11 +29,14 @@ export const storedShape = (theme, state, shape, store = STORE) => {
 
 /** A coloured flame's bytes from the store, or null (then the caller asks the site, which has
  * its own copies when there's no store). */
-export async function fetchStored(
-  path,
-  { fetchImpl = fetch, store = STORE, timeoutMs = 4000 } = {},
-) {
-  const url = storedFlame(path, store);
+export const fetchStored = (path, { store = STORE, ...options } = {}) =>
+  fetchFrom(storedFlame(path, store), path, options);
+
+/** A fire shape's bytes (storedShape), or null: for the event pictures drawn from them. */
+export const fetchShape = (theme, state, shape, { store = STORE, ...options } = {}) =>
+  fetchFrom(storedShape(theme, state, shape, store), `${shape} ${state}`, options);
+
+async function fetchFrom(url, path, { fetchImpl = fetch, timeoutMs = 4000 } = {}) {
   if (!url) return null;
   try {
     const res = await fetchImpl(url, { signal: AbortSignal.timeout(timeoutMs) });
