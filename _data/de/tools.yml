@@ -2566,6 +2566,8 @@ lantern:
   pool_dragon: Schlafender Drache
   pool_cat: Versteckte Katze
   rider_label: Wer ist Kek?
+  rider_note: Kek kann auf dem Drachen reiten. Wähle den Spieler einmal aus; eine Namensänderung spielt keine Rolle.
+  rider_none: Niemand
   pool_winter: Winter
   pool_winter_note: In der Weihnachts- und Neujahrsszene
   pool_imps: Schneeballschlacht
