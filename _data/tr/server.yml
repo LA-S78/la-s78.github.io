@@ -586,6 +586,7 @@ bot_lantern:
   alt_pick: "🎨 **Alternatif görsel**: koleksiyonunda olan bir çıkartmanın albümün için farklı bir resmi. {copies} yedek kopya ve {coins} 🪙 ile bir kez kilidini aç (son normal ve Parlak kopyaların saklanır), sonra dilediğin resmi göster."
   alt_placeholder: Alternatif görsel
   alt_kept: "-# 🎨 henüz kilidini açmadığın alternatif görsel için saklanan kopyayı işaretler ({copies} adet yedek kopya gerekir). Birleştirme asla onları almaz; yakmak veya yeniden çevirmek senin tercihin."
+  alt_kept_spares: "-# 🎨 henüz kilidini açmadığın alternatif görsel için saklanan kopyayı işaretler ({copies} adet yedek kopya gerekir). Birleştirme asla onları almaz; yakmak senin tercihin."
   alt_kept_opt: "🎨 Alternatif görsel için saklandı · {text}"
   alt_kept_opt_shiny: "🎨 Alternatif görsel için bir Parlak gerekebilir · {text}"
   alt_kept_burn_shiny: "🎨 Bu, alternatif görseli için saklanan normal kopyalardan biri. Yakarsan, alternatif görseli açmak için 🌟 Parlak kopya gerekecek."
