@@ -42,6 +42,7 @@ _scripts/     Build scripts (start with build.rb)
 _configs/     One small settings file per language
 _deploy/      Redirect pages used only during deployment
 docs/         HOWTO.md (recipes) and DECISIONS.md (why things are the way they are)
+              CLAUDE-CHECKS.md: what Claude checks before and after a merge
 test/         Demo / sandbox pages
 tools/        Developer tools: visual-diff (compares two builds), install-screenshots
 .github/      GitHub Actions workflows and the Discord command list
