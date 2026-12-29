@@ -719,6 +719,11 @@
               "disabled": true
             },
             {
+              "name": "🎆 Set up the New Year fireworks now (Stewards)",
+              "value": "event-works",
+              "disabled": true
+            },
+            {
               "name": "🏮 Signal lanterns now: a trial, no rewards (Stewards)",
               "value": "event-torches",
               "disabled": true

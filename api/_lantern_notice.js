@@ -241,6 +241,7 @@ export function eventNotice(kind, out, { spot } = {}) {
         skip: 'rescue',
         wish: 'star',
         grab: 'mallow',
+        rocket: 'works',
       }[kind] || 'gale';
     return [say(`bot_lantern.${who}_already`)];
   }
@@ -274,6 +275,7 @@ export function eventNotice(kind, out, { spot } = {}) {
       grab: out.gift
         ? 'n_grab_sticker'
         : ['n_grab_pale', 'n_grab_golden', 'n_grab_brown'][out.stage],
+      rocket: `n_rocket_${out.colour}`,
       wish: out.gift ? 'n_wish_sticker' : out.coins ? 'n_wish_coins' : 'n_wish_xp',
       chip:
         r !== 'bought'

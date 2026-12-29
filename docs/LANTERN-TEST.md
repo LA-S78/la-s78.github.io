@@ -91,6 +91,11 @@ There are two places to test:
       few seconds, 🌠 Make a wish works once a player and says what it brought (coins, XP or a
       sticker). The Stoke button works all the while. After 5 minutes (or **End the event**) the
       outcome says how many wishes were made and who found a sticker, in Discord too.
+- [ ] **Fireworks:** test panel **Fireworks now**, in the New Year scene: the painted fireworks
+      go; each player picks one of five colours and its rocket stands in the snow. After 5
+      minutes (or **End the event**) they all go up, the favourite colour fills the sky, and its
+      pickers get 10 coins. In Discord: a rocket of each colour, five buttons with counts, then
+      the launch as a moving picture for about 2 minutes, and a 📜 message with the favourite.
 - [ ] **Marshmallow:** test panel **Marshmallow now**: it's held over the fire, pale for
       30 seconds, then browns smoothly at its own speed (golden by 1:10 to 1:50, brown by 2:10 to
       3:50; Discord's picture in steps, a few seconds after each), and catches fire at a secret moment, 1:25

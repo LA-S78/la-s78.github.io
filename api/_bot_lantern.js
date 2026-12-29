@@ -72,6 +72,9 @@ import {
   eventView,
   kindling,
   mallowChanges,
+  rocket,
+  unsettled,
+  worksLaunch,
   rollEvent,
   stewardEvent,
   search,
@@ -89,10 +92,10 @@ import {
   CHEST_DIALS,
   WINNERS,
 } from './_lantern_events.js';
-import { kindsFor, readPool } from './_lantern_pool.js';
+import { groupsFor, readPool } from './_lantern_pool.js';
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
-import { eventPicture, signalArt } from './_lantern_eventpic.js';
+import { eventPicture, flyArt, signalArt } from './_lantern_eventpic.js';
 import { storedFlame, storedShape } from './_lantern_store.js';
 import { announceBurn, announceMerge, plain } from './_lantern_announce.js';
 import {
@@ -359,6 +362,8 @@ function buttons(b, now = Date.now()) {
 
 // The marshmallow's stages: pale, golden, brown
 const MALLOW_MARKS = ['⚪', '🟡', '🟤'];
+// The fireworks' colours, as WORKS_COLOURS (api/_lantern_events.js)
+const WORKS_MARKS = ['🟡', '🔴', '🔵', '🟢', '🟣'];
 
 /**
  * What the event adds to the picture: the gale while it blows, the thief peeking then caught,
@@ -425,6 +430,8 @@ function eventArt(ev) {
   if (ev.kind === 'star') return ev.on ? 'star' : null;
   // The marshmallow as toasted as it is, then burning for a moment
   if (ev.kind === 'mallow') return ev.on ? `mallow${ev.stage}` : ev.burning ? 'mallow3' : null;
+  // The rockets waiting in the snow, then going up: the colours picked, the favourites filling the sky
+  if (ev.kind === 'works') return ev.on ? 'works' : ev.flying ? flyArt(ev.counts, ev.faves) : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
@@ -515,6 +522,17 @@ function eventText(ev) {
       .filter(Boolean)
       .reverse();
     return [say('bot_lantern.mallow_burned'), who.join(' · ')].join('\n');
+  }
+  if (ev.kind === 'works') {
+    if (ev.on) return say('bot_lantern.works_on', { when: ts(ev.until) });
+    if (!ev.have) return say('bot_lantern.works_none');
+    return say('bot_lantern.works_over', {
+      colours: ev.faves
+        .map((c) => `${WORKS_MARKS[c]} ${say(`bot_lantern.works_${ev.colours[c]}`)}`)
+        .join(' · '),
+      coins: ev.bonus,
+      names: ev.names.map(plain).join(', '),
+    });
   }
   if (ev.kind === 'chest') {
     if (ev.on) {
@@ -711,6 +729,19 @@ function eventRow(ev) {
           label: say('bot_lantern.mallow_btn'),
         },
       ],
+    };
+  }
+  if (ev.kind === 'works') {
+    // A button a colour, with how many have picked it
+    return {
+      type: 1,
+      components: ev.colours.map((id, i) => ({
+        type: 2,
+        style: 2,
+        custom_id: `lantern:rocket:${i}`,
+        emoji: { name: WORKS_MARKS[i] },
+        label: [say(`bot_lantern.works_${id}`), ev.counts[i] || ''].filter(Boolean).join(' '),
+      })),
     };
   }
   if (ev.kind === 'chest') {
@@ -944,14 +975,16 @@ const recap = (channel, lines) =>
 async function postRecaps(channel, beacon, now, env = process.env) {
   try {
     const ev = eventView(beacon, null, now);
+    // (the fireworks' once the favourite's pickers are paid, so it has the stickers they found)
+    if (ev?.kind === 'works' && unsettled(beacon, now)) return;
     if (!ev || ev.on || !(await firstRecap(`ev:${ev.kind}:${ev.at}`, { env }))) return;
     await recap(
       channel,
       inLocale('en', () => [`📜 ${eventLine(ev)}`]),
     );
     // The open pages told too: nobody pressed anything, and they aren't told beforehand when
-    // the marshmallow burns
-    if (ev.kind === 'mallow') await announceBeacon(beacon, { env, now });
+    // the marshmallow burns, nor how the fireworks went
+    if (['mallow', 'works'].includes(ev.kind)) await announceBeacon(beacon, { env, now });
   } catch (err) {
     console.error('Lantern: the recap was not posted:', err.message);
   }
@@ -1077,18 +1110,28 @@ async function postWeek(channel, now, env = process.env) {
  */
 const shownAs = (b, now, theme) => {
   const ev = eventView(b, null, now);
-  // (the marshmallow is redrawn at each stage, as it burns, and once it has)
-  const step = ev?.kind === 'mallow' ? (ev.on ? ev.stage : ev.burning ? '-burning' : '') : '';
+  // (the marshmallow is redrawn at each stage, as it burns, and once it has; the fireworks as
+  // they go up, and once they're out)
+  const step =
+    ev?.kind === 'mallow'
+      ? ev.on
+        ? ev.stage
+        : ev.burning
+          ? '-burning'
+          : ''
+      : ev?.flying
+        ? '-flying'
+        : '';
   const told = ev ? `:${ev.kind}${ev.on ? '' : '-over'}${step}` : '';
   return `${readiness(b, now)}:${theme}${b.drop ? ':drop' : ''}${told}`;
 };
 
-/** The event roll with the kinds switched on for the scene shown; all of them if that's unread. */
+/** The event roll with the kinds switched on for the scene shown; those that start on if that's unread. */
 async function rollOf(env) {
   try {
     const [pool, theme] = await Promise.all([readPool({ env }), readTheme({ env })]);
-    const kinds = kindsFor(pool, theme.id);
-    return (b, o) => rollEvent(b, { ...o, kinds });
+    const groups = groupsFor(pool, theme.id);
+    return (b, o) => rollEvent(b, { ...o, groups });
   } catch (err) {
     console.error('Lantern: the event switches were not read:', err.message);
     return rollEvent;
@@ -1111,11 +1154,11 @@ export async function checkLanternPost({
   // Today's copy of the albums in the Gist and today's rarities: here, not on every button and
   // page check (owner, 2026-12-17: two store commands each, for a once-a-day job)
   if (!dryRun) await dailyCopy({ env });
-  // A caravan that left unpaid gives its coins back, before the roll (which waits for that)
+  // A caravan that left unpaid gives its coins back, and the fireworks' favourite pays, before the roll (which waits for that)
   const settled = dryRun
     ? 0
     : await settleEvents({ env }).catch((err) => {
-        console.error('Lantern: the caravan coins were not given back:', err.message);
+        console.error('Lantern: the coins an event owed were not paid:', err.message);
         return 0;
       });
   const fell = dryRun
@@ -1168,6 +1211,8 @@ export async function checkLanternPost({
   const bump = !dryRun && fell?.event ? bumpPost(site, env) : null;
   const edit = !dryRun && !fell?.event ? refreshPost(site, env) : null;
   const [moved] = await Promise.all([bump, edit, reveal(bump || edit)]);
+  // Fireworks begun by one of these checks go up as the next one comes, a moment before or after
+  if (!dryRun) followEvent({ beacon, site, theme: theme.id, env, now: Date.now() });
   return { shown: now, was: shown, edited: !dryRun, ...(moved ? { moved } : {}), ...dropped };
 }
 
@@ -1195,8 +1240,13 @@ export async function checkLanternShown({ site, env = process.env, now = Date.no
   if (!post?.channel || !post?.message) return { skipped: 'no message' };
   if (round) return { skipped: 'spark round' }; // the round has the message; it restores it
   const nowShown = shownAs(beacon, now, theme.id);
-  if (nowShown !== shown) await refreshPost(site, env, now);
-  followMallow({ beacon, site, theme: theme.id, env, now });
+  // (fireworks that went up with nobody waiting for them: their favourite is paid first)
+  const paid =
+    beacon.event?.kind === 'works' && unsettled(beacon, now)
+      ? await settleEvents({ env, now }).catch(() => 0)
+      : 0;
+  if (nowShown !== shown || paid) await refreshPost(site, env, now);
+  followEvent({ beacon, site, theme: theme.id, env, now });
   followStoke({ beacon, env, site, now });
   return nowShown === shown ? { shown } : { shown: nowShown, was: shown, edited: true };
 }
@@ -1208,22 +1258,33 @@ export async function checkLanternShown({ site, env = process.env, now = Date.no
  * message as it comes: that tells the pages too when it burns (`postRecaps`). The picture it
  * will need is made meanwhile. Nothing says beforehand when that is: not the answer, not the log.
  * Where a function can't go on after its answer, the next check redraws it, as before.
+ * The fireworks' launch is waited for in the same way, and the favourite's pickers paid then.
  */
 const CHECK_EVERY_MS = 60 * 1000;
 const AFTER_MS = 150; // (just past the moment, so every clock agrees it has come)
-function followMallow({ beacon, site, theme, env, now }) {
+const DRAW_AHEAD_MS = 12 * 1000; // the fireworks' picture is made from the picks so far, then
+const waitTill = (at) => new Promise((done) => setTimeout(done, Math.max(0, at - Date.now())));
+function followEvent({ beacon, site, theme, env, now }) {
   const waitUntil = getWaitUntil();
   if (!waitUntil) return;
-  const due = mallowChanges(beacon, now).filter((at) => at - now <= CHECK_EVERY_MS);
+  const launch = worksLaunch(beacon, now);
+  const due = [...mallowChanges(beacon, now), ...(launch ? [launch] : [])].filter(
+    (at) => at - now <= CHECK_EVERY_MS,
+  );
   if (!due.length) return;
   waitUntil(
     (async () => {
+      if (launch) {
+        await waitTill(launch - DRAW_AHEAD_MS);
+        beacon = (await readBeacon({ env })).beacon;
+      }
       for (const at of due) await artReady(beacon, at + AFTER_MS, site, theme, env);
       for (const at of due) {
-        await new Promise((done) => setTimeout(done, Math.max(0, at + AFTER_MS - Date.now())));
+        await waitTill(at + AFTER_MS);
+        if (launch) await settleEvents({ env });
         await refreshPost(site, env);
       }
-    })().catch((err) => console.error('Lantern: the marshmallow was not redrawn:', err.message)),
+    })().catch((err) => console.error('Lantern: the event was not redrawn:', err.message)),
   );
 }
 
@@ -1538,6 +1599,7 @@ const HELP = {
   chest,
   wish,
   grab,
+  rocket,
 };
 const HELPED = [
   'shielded',
@@ -1553,6 +1615,7 @@ const HELPED = [
   'opened',
   'wished',
   'grabbed',
+  'planted',
 ];
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];

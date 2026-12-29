@@ -36,6 +36,8 @@ strings: [lantern]
       <div class="ln-stage">
         <!-- Who's been at the fire lately: townsfolk on a scene's floor (js/lantern.js drawCrowd) -->
         <div class="ln-crowd" id="ln-crowd" aria-hidden="true"></div>
+        <!-- New Year's fireworks (an event, js/lantern.js drawWorks): the rockets in the snow, then the sky -->
+        <canvas class="ln-works" id="ln-works" aria-hidden="true" hidden></canvas>
         <!-- The signal lanterns (an event, js/lantern.js drawSignal): five hung over the fire, pressed there -->
         <div class="ln-signal" id="ln-signal" role="group" aria-label="{{ 'lantern.torches_title' | t }}" hidden></div>
         <button type="button" class="ln-brazier" id="ln-brazier">
@@ -426,6 +428,7 @@ strings: [lantern]
                 <button type="button" class="btn" data-test="damp">{{ "lantern.test_damp" | t }}</button>
                 <button type="button" class="btn" data-test="star">{{ "lantern.test_star" | t }}</button>
                 <button type="button" class="btn" data-test="mallow">{{ "lantern.test_mallow" | t }}</button>
+                <button type="button" class="btn" data-test="works">{{ "lantern.test_works" | t }}</button>
                 {% comment %} On hold (owner, 2026-12-27; EVENT_HOLD, api/_lantern_events.js): not offered {% endcomment %}
                 <button type="button" class="btn" data-test="torches" hidden>{{ "lantern.test_torches" | t }}</button>
                 <button type="button" class="btn" data-test="chest" hidden>{{ "lantern.test_chest" | t }}</button>
@@ -473,6 +476,10 @@ strings: [lantern]
               <label class="ln-pool-season site-switch" id="ln-pool-season" hidden>
                 <span><b>{{ "lantern.pool_seasonal" | t }}</b><small id="ln-pool-season-note"></small></span>
                 <input type="checkbox" role="switch" data-pool="seasonal">
+              </label>
+              <label class="ln-pool-season site-switch" id="ln-pool-split" hidden>
+                <span><b>{{ "lantern.pool_split" | t }}</b><small id="ln-pool-split-note"></small></span>
+                <input type="checkbox" role="switch" data-pool="split">
               </label>
               <div class="ln-pool-groups" id="ln-pool-groups"></div>
             </div>

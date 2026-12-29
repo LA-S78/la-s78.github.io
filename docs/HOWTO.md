@@ -568,6 +568,10 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    still comes. Seasonal mode (its switch shows once a group has scenes of its own) keeps seasonal
    events to their scene. A wipe leaves the switches alone. To add an event: its kind goes in a group in
    `EVENT_GROUPS` (`api/_lantern_events.js`), its name in `pool_<kind>` (`_data/en/tools.yml`).
+   A group's `scenes` are the only ones its events come in while seasonal mode is on. A new
+   event starts switched off until a Steward switches it on. The dice pick a group
+   first, evenly between those with an event that may come, then any event in it, equally; with the card's
+   **Split between categories** off, every event is as likely as the next.
 
 **Starfire in a colour ("match my flame colour").** Starfire is a switch over the colour worn.
 To let it take a colour: make that colour's pictures under `images/lantern/flames/<colour>-starfire/`
@@ -741,7 +745,7 @@ catch them, for XP and a small chance of a Shiny; each gets a private summary at
 Once the beacon is back, the round's catches ("📜 🏮 Last spark round: …", with any stickers
 found) are posted as a message of their own under it, which stays in the channel. An event's
 outcome is posted the same way when it ends; the game's message shows only running events. Stewards can start one from the page's Test panel.
-Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood, a shooting star, a marshmallow) or
+Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood, a shooting star, a marshmallow, the New Year fireworks) or
 end the running one, from the page's Test panel.
 
 **A flame colour for Stewards only.** In `api/_lantern_flames.js`, add `steward: true` to a

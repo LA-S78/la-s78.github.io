@@ -30,6 +30,7 @@
 //   POST { action: 'lantern-dry' }       🪵 the damp wood dried by hand
 //   POST { action: 'lantern-wish' }      🌠 a wish on the shooting star
 //   POST { action: 'lantern-grab' }      🍡 the marshmallow grabbed
+//   POST { action: 'lantern-rocket', spot }  🎆 a colour picked for the fireworks (0-4)
 //   POST { action: 'lantern-kindling' }  🔥 dry kindling bought for the damp wood
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
@@ -54,8 +55,8 @@
 //   POST { action: 'lantern-altshow', sticker, shown }   which picture the album shows
 //   POST { action: 'lantern-theme', value }   a Steward picks the theme (auto, classic, christmas,
 //                                        newyear), for the page and the Discord message alike
-//   POST { action: 'lantern-pool', what, on }   Stewards: an event, a group of them or 'seasonal'
-//                                        switched on or off for the dice (api/_lantern_pool.js)
+//   POST { action: 'lantern-pool', what, on }   Stewards: an event, a group of them, 'seasonal' or
+//                                        'split' switched on or off for the dice (api/_lantern_pool.js)
 //   POST { action: 'lantern-rarity' }   Stewards: today's rarities worked out again now, from
 //                                        Steward Tools' Sticker art (owner, 2026-12-23); answers
 //                                        only { players, unlinked (names), at }
@@ -77,6 +78,7 @@ import {
   kindling,
   wish,
   grab,
+  rocket,
   search,
   torch,
   chest,
@@ -656,6 +658,7 @@ export async function lanternPage(req, res, { session, steward }) {
       'lantern-kindling': () => kindling({ uid, name, avatar, tab }),
       'lantern-wish': () => wish({ uid, name, avatar, tab }),
       'lantern-grab': () => grab({ uid, name, avatar, tab }),
+      'lantern-rocket': () => rocket({ uid, name, avatar, tab, spot: req.body?.spot }),
     };
     if (helpers[action]) {
       const out = await helpers[action]();
@@ -669,6 +672,7 @@ export async function lanternPage(req, res, { session, steward }) {
         'dried',
         'wished',
         'grabbed',
+        'planted',
         'pressed',
         'wrong',
         'opened',
@@ -932,6 +936,7 @@ export async function lanternPage(req, res, { session, steward }) {
         'damp',
         'star',
         'mallow',
+        'works',
         'torches',
         'chest',
         'end',
