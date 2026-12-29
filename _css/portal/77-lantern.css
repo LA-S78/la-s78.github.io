@@ -1551,7 +1551,8 @@
   background: color-mix(in srgb, var(--surface-card) 85%, transparent);
 }
 .ln-tab {
-  flex: 1 1 0;
+  /* A longer word gets a wider tab (some languages' were cut off in equal ones) */
+  flex: 1 1 auto;
   min-width: 0;
   display: inline-flex;
   align-items: center;
@@ -1587,10 +1588,8 @@
   outline: 2px solid var(--accent-color);
   outline-offset: 2px;
 }
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .ln-tab {
-    /* A longer word gets a wider tab (some languages' were cut off in equal ones) */
-    flex: 1 1 auto;
     flex-direction: column;
     gap: 2px;
     padding: 6px 2px;
@@ -1925,8 +1924,10 @@
   background: rgba(28, 18, 8, 0.18);
 }
 /* The album's parts: the site's dropdown, with its label */
+/* (wide enough for its longest line in every language, narrower only where a phone is) */
 .ln-cat-pick {
   display: inline-flex;
+  max-width: 100%;
   align-items: center;
   gap: 8px;
   font-size: 0.85rem;
@@ -1934,7 +1935,9 @@
 }
 .ln-cat-pick .site-select,
 .ln-cat-pick select {
-  min-width: 190px;
+  flex: 0 1 265px;
+  width: 265px;
+  min-width: 0;
 }
 .ln-dupes-none {
   margin: 0 0 10px;

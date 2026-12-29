@@ -197,7 +197,7 @@ caravan:
   add_players: Ajoutez des joueurs ci-dessous.
   no_players: Aucun joueur pour l'instant.
   flexible: flexible
-  pick: "✓ Choisir"
+  pick: "Choisir"
   back_to_available: Remettre en disponible
   name: Nom
   from: De (Game Time)
@@ -2911,6 +2911,7 @@ lantern:
   burn_sure_alt_shiny: L'illustration alternative prendrait alors un exemplaire Brillant. Appuyez à nouveau pour le brûler · +{coins}
   reroll_sure_alt_shiny: L'illustration alternative prendrait alors un exemplaire Brillant. Appuyez à nouveau pour le relancer
   alt_kept_note: "{n} de vos exemplaires en double sont gardés pour l'illustration alternative de cet autocollant (il en faut {copies}). La fusion ne les prend jamais. Brûler ou relancer l'un d'eux dépend de vous : le site demandera confirmation d'abord."
+  alt_kept_note_burn: "{n} de vos exemplaires en double sont gardés pour l'illustration alternative de cet autocollant (il en faut {copies}). La fusion ne les prend jamais. Brûler l'un d'eux dépend de vous : le site demandera confirmation d'abord."
   spare_keep_last: 'Vous pouvez seulement relancer ou brûler un doublon : votre dernier exemplaire normal et votre dernier Brillant sont toujours gardés. Avec deux de la même sorte, vous pouvez en échanger ou en brûler un.'
   spare_keep_last_burn: 'Vous pouvez seulement brûler un doublon : votre dernier exemplaire normal et votre dernier Brillant sont toujours gardés. Avec deux de la même sorte, vous pouvez en brûler un.'
   burned: Vous avez brûlé un {name} pour {coins} pièces.

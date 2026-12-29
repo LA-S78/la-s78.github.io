@@ -197,7 +197,7 @@ caravan:
   add_players: Añade jugadores abajo.
   no_players: Aún no hay jugadores.
   flexible: flexible
-  pick: "✓ Elegir"
+  pick: "Elegir"
   back_to_available: Volver a disponibles
   name: Nombre
   from: Desde (Game Time)
@@ -2911,6 +2911,7 @@ lantern:
   burn_sure_alt_shiny: El arte alternativo tomaría una copia Brillante. Presiona de nuevo para quemarlo · +{coins}
   reroll_sure_alt_shiny: El arte alternativo tomaría una copia Brillante. Presiona de nuevo para relanzarlo
   alt_kept_note: "{n} de tus copias de repuesto se guardan para el arte alternativo de esta pegatina (necesita {copies}). La fusión nunca las toma. Quemar o relanzar una depende de ti: primero preguntará."
+  alt_kept_note_burn: "{n} de tus copias de repuesto se guardan para el arte alternativo de esta pegatina (necesita {copies}). La fusión nunca las toma. Quemar una depende de ti: primero preguntará."
   spare_keep_last: 'Solo puedes relanzar o quemar un repuesto: tu última copia regular y tu último Brillante siempre se guardan. Con dos del mismo tipo puedes intercambiar o quemar uno.'
   spare_keep_last_burn: 'Solo puedes quemar un repuesto: tu última copia regular y tu último Brillante siempre se guardan. Con dos del mismo tipo puedes quemar uno.'
   burned: Quemaste un {name} por {coins} monedas.

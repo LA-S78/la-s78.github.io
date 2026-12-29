@@ -2605,7 +2605,7 @@ function drawReroll(s, got) {
   const held = altHeld(s, got);
   const kept =
     held.plain + held.shiny
-      ? `<p class="ln-reroll-note ln-alt-kept">${ic('palette')}${esc(t('alt_kept_note', { n: held.plain + held.shiny, copies: state.data.shop?.altCost?.copies ?? 2 }))}</p>`
+      ? `<p class="ln-reroll-note ln-alt-kept">${ic('palette')}${esc(t(shop?.rerollCost ? 'alt_kept_note' : 'alt_kept_note_burn', { n: held.plain + held.shiny, copies: state.data.shop?.altCost?.copies ?? 2 }))}</p>`
       : '';
   box.innerHTML = kept + reroll + burning + merging;
 }
