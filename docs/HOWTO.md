@@ -1021,7 +1021,7 @@ Tell Claude the address (it isn't a secret), or put it in `picture_host` in `_co
 the next deploy, Stewards see a fire shape menu on the Lantern page's **Fire** tab, under **Only for
 testing**: pick a shape, a colour, its strength, and Black or Starfire over it. It shows on your
 screen only. A shape the trader hasn't had yet also has **My real stokes**: turned on, everyone sees it from your next stoke. It goes, and such stokes end, by itself on the Monday the Wandering Trader first sells the shape (`SHAPE_TURNS`, `api/_lantern_flames.js`). Try it on the website and in the Activity, on a phone too. (It needs their
-pictures in the store, under `lantern/storm/v1/`, `lantern/phoenix/v1/` and `lantern/frostfire/v1/`; the trial picture was for the first test.)
+pictures in the store, under `lantern/storm/v1/`, `lantern/phoenix/v1/`, `lantern/frostfire/v1/` and `lantern/lava/v1/`; the trial picture was for the first test.)
 
 **6. Uploading from Claude**
 
