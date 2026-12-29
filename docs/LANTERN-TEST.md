@@ -266,7 +266,7 @@ Pick 3 to 5 players, ideally in different time zones.
       chance +5%" and the page's hint shows 20% a stoke, for 48 hours. On Monday the trader
       brings another title and the goal starts from 0.
 - [ ] **Flame colours:** the shop's 🔥 Flame colours lists Gold (yours) and five colours with
-      prices. Buy one: your stokes burn in it. Stoke: the game's picture in Discord and the
+      prices. Buy one (on the page the first press asks "Press again: … coins" for 4 seconds): your stokes burn in it. Stoke: the game's picture in Discord and the
       website's brazier (glow and embers too) turn your colour for everyone, until someone else
       stokes (Gold again for a player without one). Choose Gold to go back.
 - [ ] **Frames and covers:** the shop's 🖼️ Frames and covers lists Ring of Fire (250) and
