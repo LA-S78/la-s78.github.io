@@ -305,7 +305,7 @@ export function shapesToCome(now = Date.now()) {
 
 /**
  * A shape's look read: { shape (as kept), folder (its pictures', under lantern/ in the picture
- * store), flame (the game's own look nearest to it, for Discord's event and spark pictures and
+ * store), flame (the game's own look nearest to it, for Discord's spark pictures and
  * wherever the shape's can't be shown) }, or null for none. Indigo isn't one of the game's
  * colours: Starfire's blue-violet is the nearest.
  */

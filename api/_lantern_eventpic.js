@@ -21,8 +21,8 @@ let sharp = null;
 const loadSharp = async () => (sharp ||= (await import('sharp')).default);
 import { get, put } from './_blob.js';
 import { brazierPicture, postPicture, THEMES } from './_lantern.js';
-import { FLAME_IDS, flameOf, lightOf } from './_lantern_flames.js';
-import { fetchStored } from './_lantern_store.js';
+import { FLAME_IDS, flameOf, lightOf, shapeLook } from './_lantern_flames.js';
+import { fetchStored, fetchShape } from './_lantern_store.js';
 
 // v5 (2026-12-23): the white and black-mix flames were remade on 2026-12-22 after v4 was set,
 // so pictures drawn that day kept the old art. Raise it whenever images/lantern/flames changes.
@@ -127,22 +127,38 @@ const mallowGlow = (look) =>
 const isMallow = (art) => /^mallow\d$/.test(String(art));
 const STATES = ['roaring', 'steady', 'smoldering', 'cold'];
 const FIRES = ['fire', ...FLAME_IDS.filter(Boolean)];
+// A fire shape's pictures (api/_lantern_flames.js shapeLook), their folder with _ for /, e.g.
+// phoenix_v1_white-black
+const SHAPED = '[a-z]+_v\\d+_[a-z-]+';
 const NAME = new RegExp(
-  `^${VERSION}\\.(${THEMES.join('|')})\\.(${FIRES.join('|')})\\.(${STATES.join('|')})\\.(${ARTS.join('|')})\\.webp$`,
+  `^${VERSION}\\.(${THEMES.join('|')})\\.(${FIRES.join('|')}|${SHAPED})\\.(${STATES.join('|')})\\.(${ARTS.join('|')})\\.webp$`,
 );
 const ART = '/images/lantern/events/';
 const LIVE = 'https://la-s78.app';
 
-/** The picture's path for an event's moment, e.g. /lantern-pic/v1.christmas.fire.steady.gale.webp */
-export function eventPicture(theme, state, flame, art) {
+/**
+ * The picture's path for an event's moment, e.g. /lantern-pic/v1.christmas.fire.steady.gale.webp.
+ * `shape`: the fire shape it burns in, if any ('phoenix/white'; owner, 2026-12-29: the shape
+ * vanished from Discord whenever an event began). A cold fire has none.
+ */
+export function eventPicture(theme, state, flame, art, shape = '') {
   const t = THEMES.includes(theme) ? theme : 'classic';
-  return `/lantern-pic/${VERSION}.${t}.${flameOf(flame) || 'fire'}.${state}.${art}.webp`;
+  const look = state === 'cold' ? null : shapeLook(shape);
+  const fire = look ? look.folder.replaceAll('/', '_') : flameOf(flame) || 'fire';
+  return `/lantern-pic/${VERSION}.${t}.${fire}.${state}.${art}.webp`;
 }
 
 /** The parts of a picture's name, or null if it isn't one. */
 export function parseName(file) {
   const m = NAME.exec(String(file || ''));
-  return m ? { theme: m[1], flame: m[2] === 'fire' ? '' : m[2], state: m[3], art: m[4] } : null;
+  if (!m) return null;
+  const [, theme, fire, state, art] = m;
+  if (!fire.includes('_')) return { theme, flame: fire === 'fire' ? '' : fire, state, art };
+  // (only a shape there is, and only its pictures of today)
+  const [id, , colour] = fire.split('_');
+  const look = shapeLook(`${id}/${colour}`);
+  if (state === 'cold' || look?.folder !== fire.replaceAll('_', '/')) return null;
+  return { theme, flame: look.flame, shape: look.shape, state, art };
 }
 
 // --- The WebP container ---
@@ -230,6 +246,10 @@ export function changed(a, b, w, h, tolerance = 6) {
 }
 
 // --- Drawing ---
+
+// The fire shapes' pictures move for 4 to 6 seconds (84 to 119 frames; a flame's 18), so with an
+// event every other frame is drawn: smooth enough, in half the time and bytes
+const MANY_FRAMES = 60;
 
 const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
 
@@ -382,18 +402,25 @@ export async function drawEventPicture(
   const meta = await sharp(base, { animated: true }).metadata();
   const w = meta.width;
   const h = meta.pageHeight || meta.height;
-  const n = meta.pages || 1;
-  const delay = meta.delay?.[0] || 67;
+  const pages = meta.pages || 1;
+  const skip = pages > MANY_FRAMES ? 2 : 1;
+  const n = Math.ceil(pages / skip);
+  const delay = (meta.delay?.[0] || 67) * skip;
   const tall = await sharp(base, { animated: true }).ensureAlpha().raw().toBuffer();
-  const frameOf = (i) => tall.subarray(w * h * 4 * (i % n), w * h * 4 * ((i % n) + 1));
+  const frameOf = (i) => {
+    const p = (i % n) * skip;
+    return tall.subarray(w * h * 4 * p, w * h * 4 * (p + 1));
+  };
   // One loop of the flames (the snow's parts each live part of it, so it needn't be longer);
   // damp wood two, so its steam rises slowly (3 s)
   const damp = art === 'damp';
   const signal = isSignal(art) ? SIGNAL[classic ? 'classic' : 'scene'] : null;
   const shooting = art === 'star' ? STAR[classic ? 'classic' : 'scene'] : null;
   const mallow = isMallow(art) ? MALLOW[classic ? 'classic' : 'scene'] : null;
-  const loops = damp ? 2 : 1;
+  const loops = damp && skip === 1 ? 2 : 1;
   const count = n * loops;
+  // (in a shape's longer loop the wind or steam goes round more than once, to keep its speed)
+  const rounds = Math.max(1, Math.round((count * delay) / (damp ? 3000 : 1500)));
 
   // The canvas: the base, with room on the left for a figure when it's the brazier alone
   const fig = FIGURES[art];
@@ -547,7 +574,7 @@ export async function drawEventPicture(
     if (wind) {
       layers.push({ input: skyPng, left: 0, top: 0 });
       layers.push({ input: wind, left: 0, top: 0 });
-      layers.push({ input: snow(t), left: 0, top: 0 });
+      layers.push({ input: snow((t * rounds) % 1), left: 0, top: 0 });
     } else if (damp) {
       // The rain held still here (falling, every pixel of every frame would change: 2 MB);
       // the page lets it fall
@@ -555,7 +582,7 @@ export async function drawEventPicture(
       // Two puffs rising in turn, half a rise apart
       for (const off of [0, 0.5]) {
         layers.push(
-          await puff(overlay.steam, (t + off) % 1, {
+          await puff(overlay.steam, (t * rounds + off) % 1, {
             width: w * spot.steam.w,
             x: room + w * spot.steam.x,
             bottom: h * (1 - spot.steam.bottom),
@@ -566,7 +593,7 @@ export async function drawEventPicture(
     } else if (mallow) {
       layers.push(...toast);
       // (its flame goes round a whole number of times, so the loop has no seam)
-      const turns = Math.max(1, Math.round(count / (blaze.length || 1)));
+      const turns = Math.max(1, Math.round((count * delay) / ((blaze.length || 1) * 67)));
       if (blaze.length)
         layers.push(blaze[Math.floor((i * blaze.length * turns) / count) % blaze.length]);
     } else if (star) {
@@ -690,7 +717,9 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
                   : FIGURES[want.art].file,
             ];
   const [base, front, ...arts] = await Promise.all([
-    stored(basePath),
+    // (a fire shape's only from there: without it no picture is made, and Discord's message
+    // keeps the shape without the event)
+    want.shape ? fetchShape(want.theme, want.state, want.shape, { fetchImpl }) : stored(basePath),
     !classic && FIGURES[want.art] ? fetchPicture(site, frontPicture(want.theme), fetchImpl) : null,
     ...files.map((f) => fetchPicture(site, `${ART}${f}`, fetchImpl)),
   ]);
