@@ -124,7 +124,7 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] The next day: are the rarities what you'd expect from everyone's might (strongest Relic)?
 - [ ] Two players race for a drop: one gets it, the other is told who did.
 - [ ] The message's colour: green when it can be stoked, orange right after a stoke, back to
-      green within 5 minutes of the cooldown ending, charcoal when the fire is out.
+      green within a second or so of the cooldown ending, charcoal when the fire is out.
 - [ ] **On the page:** the profile card (banner, your picture, name, title, level, the four
       numbers and your place in WLO) and the journal's **By rank / By rarity** switch; the
       choice is still there after a reload. Check on a phone too.
