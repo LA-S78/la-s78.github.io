@@ -89,6 +89,8 @@ def main():
         scale = ANIMAL / big if animal else HEIGHT / tallest
         if i == 21:
             scale = 2 * RAVEN / raven[0][1]
+        if i == 20:  # (the cat's file twice its size too: it sits nearer than the rest stand)
+            scale *= 2
         img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
         box = img.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox()
         img = img.crop(box)
@@ -118,7 +120,7 @@ def main():
         fdest = os.path.join(OUT, f'face-{i}.webp')
         face.save(fdest, 'WEBP', quality=82, method=6)
         print(i, img.size, os.path.getsize(dest), os.path.getsize(fdest))
-        heights.append(RAVEN if i == 21 else img.height)
+        heights.append(round(img.height / 2) if i >= 20 else img.height)
     print('VILLAGER_H =', heights)
 
 

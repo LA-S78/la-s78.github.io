@@ -2970,6 +2970,10 @@
 .ln-villager.is-perched img:not(.ln-shade) {
   filter: none;
 }
+/* (positioned, so it is over its own shadow, which is) */
+.ln-villager img:not(.ln-shade) {
+  position: relative;
+}
 .ln-villager img {
   display: block;
   height: 100%;
@@ -3006,7 +3010,7 @@
 .ln-villager.is-near[data-side='r'] .ln-shade {
   transform: matrix(-1, 0, -0.7, -0.26, 0, 0);
 }
-.ln-villager:not(.is-perched)::before {
+.ln-villager::before {
   content: '';
   position: absolute;
   left: 8%;
@@ -3021,14 +3025,27 @@
 }
 /* On a perch, only the feet's: the thing it sits on ends where a longer one would fall */
 .ln-villager.is-perched .ln-shade {
-  opacity: 0.75;
+  opacity: 0.9;
   -webkit-mask: none;
   mask: none;
-  clip-path: inset(87% -10% -10% -10%);
-  transform: translate(-3%, 1.5%);
+  clip-path: inset(88% -10% -10% -10%);
+  transform: translate(-6%, 3%);
 }
 .ln-villager.is-perched[data-side='r'] .ln-shade {
-  transform: translate(3%, 1.5%) scaleX(-1);
+  transform: translate(6%, 3%) scaleX(-1);
+}
+.ln-villager.is-perched::before {
+  bottom: -4%;
+  height: 15%;
+}
+/* (a raven's feet are forward of its tail, which hangs clear) */
+.ln-villager.is-perched[data-fig='21']::before {
+  left: 34%;
+  right: 12%;
+}
+.ln-villager.is-perched[data-fig='21'][data-side='r']::before {
+  left: 12%;
+  right: 34%;
 }
 .ln-names {
   display: none;

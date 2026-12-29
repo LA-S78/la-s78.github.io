@@ -1249,7 +1249,8 @@ const crowdSpots = new Map(); // name → spot
  * Perches (owner, 2026-12-29: "Can it be programmed to sit on top of scene objects?"): the raven
  * and the cat sit on a scene's things while there's room, and stand on the floor with the others
  * when there isn't. `at`: the middle of their feet, on the middle of the thing's top (px of the
- * scene's 1400 × 1050, read off its picture); `size`: 1 for the nearest; `high`: a raven's only
+ * scene's 1400 × 1050, read off its picture); `size`: as the floor's, bigger the nearer the
+ * thing stands (0.91 and 1.02 there), so a cat in front is never smaller than one behind; `high`: a raven's only
  * (a cat keeps to crates and barrels), and ravens take those first; `by`: the floor place
  * (SPOTS) partly behind it, which a newcomer takes last.
  */
@@ -1259,20 +1260,20 @@ const PERCHES = {
   courtyard: [
     { at: [1262, 367], size: 0.85, high: true }, // the tavern's sign
     { at: [423, 170], size: 0.7, high: true }, // the wall over the banner
-    { at: [314, 958], size: 1, by: 5 }, // the front barrel
-    { at: [74, 826], size: 0.95, by: 3 }, // the crate
+    { at: [314, 958], size: 1.12, by: 5 }, // the front barrel
+    { at: [74, 826], size: 1.05, by: 3 }, // the crate
   ],
   christmas: [
     { at: [907, 130], size: 0.7, high: true }, // the wall's gaps either side of the wreath
     { at: [495, 130], size: 0.7, high: true },
-    { at: [1314, 860], size: 1, by: 2 }, // the crates
-    { at: [90, 860], size: 1, by: 3 },
+    { at: [1314, 860], size: 1.12, by: 2 }, // the crates
+    { at: [90, 860], size: 1.12, by: 3 },
   ],
   newyear: [
     { at: [897, 165], size: 0.7, high: true }, // the wall either side of the arch
     { at: [430, 165], size: 0.7, high: true },
-    { at: [1122, 976], size: 1 }, // the crate by the table
-    { at: [297, 975], size: 0.9, by: 5 }, // the crate with the bow
+    { at: [1122, 976], size: 1.12 }, // the crate by the table
+    { at: [297, 975], size: 1.12, by: 5 }, // the crate with the bow
   ],
 };
 // Where the middle of their feet is in their picture (across, down)
