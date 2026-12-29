@@ -64,6 +64,14 @@ def sm(a, b, x):
     return t * t * (3 - 2 * t)
 
 
+def light_of(hue, sat):
+    """The light's colour: one hue (0-360), or a picture of colours (H, W, 3: the rainbow's,
+    lantern_rainbow.py), as strong as `sat`."""
+    if isinstance(hue, np.ndarray):
+        return hue * sat + (1 - sat)
+    return np.array(colorsys.hsv_to_rgb(hue / 360, sat, 1.0), np.float32)
+
+
 def blur(a, r):
     img = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
     return np.asarray(img.filter(ImageFilter.GaussianBlur(r))).astype(np.float32) / 255
@@ -158,8 +166,8 @@ def inky(flame, cold, hue, sat):
     body = sm(0.3, 0.7, blur(body, 1.2))
     closed = sm(0.6, 0.8, blur(sm(0.2, 0.4, blur(body, 5)), 5))   # gaps between tongues filled
     body = np.maximum(body, closed)
-    col = np.array(colorsys.hsv_to_rgb(hue / 360, sat, 1.0), np.float32)
-    pale = np.array(colorsys.hsv_to_rgb(hue / 360, sat * 0.35, 1.0), np.float32)
+    col = light_of(hue, sat)
+    pale = light_of(hue, sat * 0.35)
     ink = (0.03 + 0.20 * v[..., None] ** 2.2) * (0.6 + 0.4 * col)
     edge = np.clip(body - sm(0.3, 0.7, blur(body, 3.0)), 0, 1) * 1.6
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -243,8 +251,8 @@ def place(piece, box):
 def charred(v, hue, sat, gain):
     """The logs' greys as burnt wood in a colour's light: all but black, their cracks (the
     greys' brightest) glowing in the colour, with a little bloom round them."""
-    col = np.array(colorsys.hsv_to_rgb(hue / 360, sat, 1.0), np.float32)
-    pale = np.array(colorsys.hsv_to_rgb(hue / 360, sat * 0.3, 1.0), np.float32)
+    col = light_of(hue, sat)
+    pale = light_of(hue, sat * 0.3)
     crack = sm(0.42, 0.85, v)
     wood = (0.02 + 0.42 * np.clip(v, 0, 0.5))[..., None] * (0.75 + 0.25 * col)
     glow = np.clip(crack * gain, 0, 1)[..., None]
@@ -259,7 +267,7 @@ def heap(piece, hue, sat, gain):
     pool of black at the top and bright gaps below didn't agree)."""
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     inbowl = blur((((xx - CX) / (A - 1)) ** 2 + ((yy - CY) / (B - 1)) ** 2 < 1).astype(np.float32), 1)
-    col = np.array(colorsys.hsv_to_rgb(hue / 360, sat, 1.0), np.float32)
+    col = light_of(hue, sat)
     dark = np.dstack([np.ones((H, W, 3), np.float32) * 0.025 * (0.7 + 0.3 * col), inbowl])
     p = place(piece, HEAP)
     return over(dark, np.dstack([charred(p[..., 0], hue, sat, gain), p[..., 3]]))
@@ -273,7 +281,7 @@ def lit(cold, gold, hue, sat, gain, holes, piece, heat):
     light = np.clip(lum(gold) - lum(cold), 0, 1) * (cold[..., 3] > 0.5) * (gold[..., 3] > 0.5)
     k = Image.fromarray((light * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)
     light = np.asarray(k).astype(np.float32) / 255 * gain
-    col = np.array(colorsys.hsv_to_rgb(hue / 360, sat * 0.85, 1.0), np.float32)
+    col = light_of(hue, sat * 0.85)
     out = cold.copy()
     # (the gaps' own gold light is not kept: the logs behind them light them now)
     light = light * (1 - 0.8 * sm(0.3, 0.8, blur(holes, 3)))

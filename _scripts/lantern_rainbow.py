@@ -27,8 +27,12 @@
 # drawn at twice the other colours' size (owner: "just for the rainbow fire ... the larger file
 # size is worth it"), 27 frames for their 18.
 #
-# Black over rainbow (owner, 2026-12-25: "use the black vortex as is", to be improved: todo.md):
-# the same fire, ink inside each ribbon and its own colour at its rims.
+# Black over rainbow (owner, 2026-12-29: "it was always intended to have a black core like the
+# others"; he picked the rainbow's own twist over the other mixes' painted flame): the same fire
+# with its ribbons grown together and black, its own colours in a bright edge round it, in thin
+# streaks inside it (more at its foot) and in the glow. Its brazier is the other black mixes'
+# (lantern_black.py: charred logs, their cracks glowing), in the rainbow's colours from violet
+# on the left to red on the right, as the coals lie.
 #
 # Writes images/lantern/flames/<look>/[<theme>/]brazier-<state>.webp. Then run
 #     node _scripts/lantern_flames.mjs rainbow rainbow-black
@@ -37,9 +41,13 @@
 # Run by hand (from the root; Pillow, numpy and scipy):
 #     python3 -I _scripts/lantern_rainbow.py [look …] [classic|christmas|newyear …]
 import colorsys, glob, os, shutil, sys
+from multiprocessing import Pool
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # (-I leaves it out)
+import lantern_black as black
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = ROOT + '/_art/lantern-rainbow-flame/'
@@ -224,23 +232,66 @@ def sparks(t, n, top):
     return lay
 
 
-def vivid(c, gain=1.25):
-    h, s, v = hsv(np.clip(c, 0, 1))
-    return rgb(h, np.clip(s * gain + 0.15, 0, 1), np.clip(v * 1.05, 0, 1))
-
-
 def blacken(f):
-    """Black over rainbow: ink inside each ribbon; its own colour kept at its rim (where it thins
-    out) and, fainter, along its hottest streaks."""
-    a = f[..., 3]; body = gf(a, 2.2)
-    rim = (1 - sm(0.45, 0.85, body)) * sm(0.05, 0.4, a)
-    mx = f[..., :3].max(-1); sat = (mx - f[..., :3].min(-1)) / np.maximum(mx, 1e-3)
-    streak = 0.55 * sm(0.8, 0.97, mx) * sm(0.0, 0.3, 1 - sat)
-    keep = np.clip(np.maximum(rim, streak), 0, 1)[..., None]
-    out = f.copy()
-    out[..., :3] = INK * (1 - keep) + vivid(f[..., :3]) * keep
-    out[..., 3] = np.clip(a * 1.25, 0, 1)
-    return out
+    """Black over rainbow: one black body, the fire's own colours at its edge, in thin streaks
+    inside and in the glow round it (see the top of the file)."""
+    a, c = f[..., 3], f[..., :3]
+    mx = c.max(-1); lum = c @ np.array([0.3, 0.59, 0.11], np.float32)
+    body = sm(0.35, 0.65, gf(a * sm(0.25, 0.6, mx), 1.0))
+    body = np.maximum(body, sm(0.62, 0.8, gf(body, 3)))         # the slits between ribbons closed
+    body = sm(0.3, 0.7, gf(body, 1.3))
+    w = a * (0.05 + mx - c.min(-1))
+
+    def nearby(s):
+        """The fire's colour run outwards past its edge, strong and bright."""
+        x = np.dstack([gf(c[..., j] * w, s) for j in range(3)]) / (gf(w, s) + 1e-4)[..., None]
+        x = x - 0.75 * x.min(-1, keepdims=True)
+        return x / np.maximum(x.max(-1, keepdims=True), 0.05)
+
+    near, far = nearby(2.5), nearby(7)
+    grown = sm(0.12, 0.4, gf(body, 1.9))                        # the body and its edge
+    core = sm(0.55, 0.85, gf(body, 1.1))                        # the body inside that edge
+    low = sm(CY - 75 * K, CY - 8 * K, yy)
+    streak = sm(0.015 - 0.01 * low, 0.075 - 0.03 * low, gf(lum, 0.7) - gf(lum, 2.8))
+    streak = np.clip(gf(streak, 0.5) * 1.15, 0, 1) * core * (0.72 + 0.28 * low)
+    light = np.clip(grown * (1 - core) + streak, 0, 1)[..., None]
+    col = INK * (1 - light) + (near * 0.88 + 0.12) * light
+    halo = np.clip(gf(body, 5) * 0.9 + gf(body, 13) * 0.7, 0, 1) * 0.75
+    wisp = (a * (1 - grown))[..., None]                         # loose tongues keep their colour
+    g = grown[..., None]
+    out = col * g + (far * (1 - wisp) + near * wisp) * (1 - g)
+    return np.dstack([np.clip(out, 0, 1), grown + (1 - grown) * np.maximum(halo, wisp[..., 0])])
+
+
+# The rainbow's colours across the black mix's brazier: violet on the left to red on the right
+STOPS = np.array([(255, 40, 50), (255, 120, 20), (255, 205, 30), (70, 225, 70), (20, 215, 215),
+                  (50, 120, 255), (150, 70, 255), (255, 60, 200)], np.float32) / 255
+
+
+def across():
+    x = np.arange(black.W, dtype=np.float32)
+    u = np.clip((black.CX + black.A - x) / (2 * black.A), 0, 1) * (len(STOPS) - 1)
+    row = np.stack([np.interp(u, np.arange(len(STOPS)), STOPS[:, j]) for j in range(3)], -1)
+    return np.broadcast_to(row[None], (black.H, black.W, 3)).astype(np.float32)
+
+
+def charred_brazier(theme, st, front, back):
+    """The brazier under the black fire, without the fire: a function of the time in the loop."""
+    cold = black.load(f'{LN}{theme}brazier-cold.webp')
+    holes = black.gaps(cold, black.load(f'{LN}{theme}brazier-roaring.webp'))
+    pile, heat = black.HEAT[st]
+    piece, colours, opening = black.logs(f'{black.ART}logs-{pile}.jpg'), across(), black.in_front_mask()
+    base = black.lit(cold, black.load(f'{LN}{theme}brazier-{st}.webp'), colours, 1.0, 2.3, holes, piece, heat)
+    # The unlit brazier's painted smoke is left out: above the bowl's middle only its own metal
+    solid = np.maximum(np.maximum(gf(back, 0.5), gf(front, 0.5)), ((yy > CY - 6 * K) | (np.abs(xx - CX) > 70 * K)).astype(np.float32))
+
+    def at(t):
+        bed = black.heap(piece, colours, 1.0, heat * (1 + 0.1 * np.sin(2 * np.pi * (t + 0.15))))
+        im = Image.fromarray((np.clip(black.over(base, bed, opening), 0, 1) * 255).round().astype(np.uint8), 'RGBA')
+        o = np.asarray(im.resize((W, H), Image.LANCZOS)).astype(np.float32) / 255
+        return np.dstack([o[..., :3], o[..., 3] * solid])
+
+    return at
 
 
 def jewel_coals(theme=''):
@@ -321,29 +372,33 @@ def jewelled(g, cold, coals, t):
     return out
 
 
-def main():
-    want = [a for a in sys.argv[1:] if a in LOOKS] or LOOKS
-    only = [a for a in sys.argv[1:] if a in ('classic', 'christmas', 'newyear')]
-    fires = {st: fire(st) for st in STATES}
-    made = 0
-    for theme in THEMES:
+def strength(job):
+    """One strength's braziers, for every look and theme asked for."""
+    st, want, themes = job
+    c = STATES[st]
+    seq, plate, top = fire(st)
+    for theme in themes:
         name = theme.strip('/')
-        if only and (name or 'classic') not in only:
-            continue
         cold = load(f'{LN}{theme}brazier-cold.webp')
-        coals = jewel_coals(theme)
         front = FRONT if not name else mask(f'{name}-front', 'front')
         back = BACK if not name else mask(f'{name}-back', 'back')
         keep = np.clip(1 - REGION * (1 - gf(front, 0.4)), 0, 1)     # our brazier over the fire
-        behind = np.clip(np.maximum(gf(back, 0.5), OPEN), 0, 1)
-        # A theme's own back parts and wood, warmed as a fire would light them (the videos are of Classic)
-        warm = np.clip(cold[..., :3] * np.array([1.9, 1.3, 0.85]) + np.array([0.10, 0.04, 0.0]), 0, 1)
-        for st, c in STATES.items():
-            seq, plate, top = fires[st]
-            still = plate if not name else warm * c['light']
-            for look in want:
-                dark = look.endswith('-black')
-                frames = []
+        for look in want:
+            frames = []
+            if look.endswith('-black'):
+                brazier = charred_brazier(theme, st, front, back)
+                foot = (1 - keep) * (1 - sm(CY + 2 * K, CY + 14 * K, yy))      # it stands on the logs
+                for n in range(L):
+                    t = n / L
+                    f = blacken(warp(seq[n], t, c['sway'], top))
+                    f[..., 3] *= foot
+                    frames.append(over(over(brazier(t), f), sparks(t, c['sparks'], top)))
+            else:
+                coals = jewel_coals(theme)
+                behind = np.clip(np.maximum(gf(back, 0.5), OPEN), 0, 1)
+                # A theme's own back parts and wood, warmed as a fire would light them (the videos are of Classic)
+                warm = np.clip(cold[..., :3] * np.array([1.9, 1.3, 0.85]) + np.array([0.10, 0.04, 0.0]), 0, 1)
+                still = plate if not name else warm * c['light']
                 for n in range(L):
                     t = n / L
                     f = warp(seq[n], t, c['sway'], top)
@@ -353,21 +408,24 @@ def main():
                     fr[..., 3] *= keep
                     glow = np.dstack([gf(f[..., j] * f[..., 3], 9) for j in range(3)] + [gf(f[..., 3], 9) * 0.5])
                     glow[..., :3] = np.clip(glow[..., :3] / np.maximum(glow[..., 3:] / 0.5, 1e-3), 0, 1)
-                    behind_ = np.dstack([still, behind])
-                    if dark:
-                        # under a black fire the brazier is dimmer, and so is what it lights behind it
-                        glow[..., :3] = vivid(glow[..., :3]); glow[..., 3] *= 0.9
-                        behind_[..., :3] *= 0.45; fr[..., :3] *= 0.72; f = blacken(f)
-                    o = over(over(over(over(glow, behind_), f), sparks(t, c['sparks'], top)), fr)
-                    frames.append(Image.fromarray((np.clip(o, 0, 1) * 255).round().astype(np.uint8), 'RGBA'))
-                out = f'{LN}flames/{look}/{theme}'
-                os.makedirs(out, exist_ok=True)
-                # A cold brazier has no flame: the painted one as it is
-                shutil.copyfile(f'{LN}{theme}brazier-cold.webp', f'{out}brazier-cold.webp')
-                frames[0].save(f'{out}brazier-{st}.webp', save_all=True, append_images=frames[1:],
-                               duration=DELAY, loop=0, quality=82, method=6)
-                made += 1
-                print(look, name or 'classic', st, flush=True)
+                    frames.append(over(over(over(over(glow, np.dstack([still, behind])), f), sparks(t, c['sparks'], top)), fr))
+            ims = [Image.fromarray((np.clip(o, 0, 1) * 255).round().astype(np.uint8), 'RGBA') for o in frames]
+            out = f'{LN}flames/{look}/{theme}'
+            os.makedirs(out, exist_ok=True)
+            # A cold brazier has no flame: the painted one as it is
+            shutil.copyfile(f'{LN}{theme}brazier-cold.webp', f'{out}brazier-cold.webp')
+            ims[0].save(f'{out}brazier-{st}.webp', save_all=True, append_images=ims[1:],
+                        duration=DELAY, loop=0, quality=82, method=6)
+            print(look, name or 'classic', st, flush=True)
+    return len(themes) * len(want)
+
+
+def main():
+    want = [a for a in sys.argv[1:] if a in LOOKS] or LOOKS
+    only = [a for a in sys.argv[1:] if a in ('classic', 'christmas', 'newyear')]
+    themes = [t for t in THEMES if not only or (t.strip('/') or 'classic') in only]
+    with Pool(len(STATES)) as pool:
+        made = sum(pool.map(strength, [(st, want, themes) for st in STATES], chunksize=1))
     print(made, 'braziers written')
 
 
