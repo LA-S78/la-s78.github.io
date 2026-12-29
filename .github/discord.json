@@ -679,10 +679,6 @@
               "value": "shop"
             },
             {
-              "name": "🎓 Post the practice fire (R5s and Stewards)",
-              "value": "practice"
-            },
-            {
               "name": "🎨 Change the theme (Stewards)",
               "value": "theme",
               "disabled": true
@@ -799,6 +795,11 @@
           "required": false
         }
       ]
+    },
+    {
+      "name": "fire-demo",
+      "description": "Practise the Lantern's events: bring the practice fire down here (Stewards start it)",
+      "type": 1
     },
     {
       "name": "fire-stats",

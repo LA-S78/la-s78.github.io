@@ -126,7 +126,6 @@ import {
   isGuest,
   stickerAlliance,
 } from './_lantern_stickers.js';
-import { postPractice } from './_lantern_practice.js';
 import { catchSpark, lastRound, roundRunning, runRound, startRound } from './_lantern_round.js';
 import {
   RARITIES,
@@ -3890,20 +3889,6 @@ export async function handleLanternCommand(ctx) {
           },
         ],
       });
-    }
-    if (action === 'practice') {
-      // The practice fire (api/_lantern_practice.js), in any channel or thread: posted by those who
-      // may start the game, R5s and Stewards
-      const c = isSteward(uid)
-        ? { isR5: true }
-        : await resolveMemberAllianceContext({
-            guildId: interaction.guild_id,
-            member,
-            alliances: {},
-            botToken,
-          });
-      if (!c.isR5 && !c.isGuildAdmin) return sendEphemeralMessage(res, say('bot_practice.denied'));
-      return postPractice(ctx, site);
     }
     // The game's channel: the one its message is in (Stewards may use /fire anywhere)
     const post = await readPost();

@@ -12,10 +12,11 @@
 //     So it's not in the spark rounds' "Close races", the engagement numbers or the alerts, and
 //     the 1- and 5-minute checks don't know of it.
 //   - Its one note in the store: `ln:<…>:practice:<message id>`, what is running in that post and
-//     who has pressed, gone KEEP_S after the last press. (The list of event pictures already
+//     who has pressed, gone KEEP_S after the last press. (`practice-post:<channel>` is the ID of
+//     the post there, for /fire-demo. The list of event pictures already
 //     made, `pics`, is the game's own, shared so none is made twice.)
 //   - Every edit goes through the press's own token (good for 15 minutes), so the bot needs no
-//     permission in the thread. One function at most waits for each practice, half a minute at most.
+//     permission in the thread (but to see it, to remove the old post when it's brought down). One function at most waits for each practice, half a minute at most.
 //
 // Buttons: practice:pick (the menu) | practice:<the game's own button>[:<spot>] |
 // practice:claim | practice:catch:<run>:<lantern>
@@ -72,6 +73,7 @@ import { STICKERS } from './_lantern_stickers.js';
 import { store } from './_map_session.js';
 import { inLocale, say } from './_messages.js';
 import { discordPressAt } from './_press_stamp.js';
+import { isSteward } from './_stewards.js';
 import { PEEK_EVERY, PEEK_FIRST } from '../js/lantern-cat.js';
 
 const API = 'https://discord.com/api/v10';
@@ -678,13 +680,76 @@ async function runSparks(id, first, how) {
 
 // --- Answers to Discord ---
 
-/** The post itself, new: whoever may post the game posts it (api/_bot_lantern.js /fire). */
-export function postPractice(ctx, site) {
-  const image = `${site}${postPicture(sceneOf(''), 'steady')}?v=${PICTURE_V}`;
-  return ctx.res.status(200).json({
-    type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
-    data: practiceMessage(null, Date.now(), image),
-  });
+const placeOf = (channel, env) => `${lanternPrefix(env)}practice-post:${channel}`;
+const botCall = (path, method, env) =>
+  fetch(`${API}${path}`, {
+    method,
+    headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}` },
+    signal: AbortSignal.timeout(1500),
+  }).catch((err) => ({ ok: false, status: err.message }));
+
+/**
+ * /fire-demo: the practice fire posted at the bottom of this channel or thread, its older post
+ * there removed. Only a Steward starts it somewhere; once it's there, anyone may bring it down
+ * (owner, 2026-12-29), but not from under someone practising. A post deleted by hand is gone: a
+ * Steward starts it again.
+ */
+export async function handleFireDemoCommand(ctx) {
+  const { res, interaction } = ctx;
+  const env = process.env;
+  const refused = refusal(ctx);
+  if (refused) return sendEphemeralMessage(res, refused);
+  const channel = interaction.channel_id;
+  const uid = resolveUserId(interaction);
+  try {
+    const key = placeOf(channel, env);
+    const [old] = await store([['GET', key]], { env });
+    const here =
+      old && (await botCall(`/channels/${channel}/messages/${old}`, 'GET', env)).status !== 404;
+    if (!here && !isSteward(uid)) return sendEphemeralMessage(res, say('bot_practice.denied'));
+    if (here) {
+      const { s } = await readNote(old, env);
+      const now = Date.now();
+      if (practiceOn(s, now) && now - s.touched < IDLE_MS)
+        return sendEphemeralMessage(res, say('bot_practice.busy_move'));
+    }
+    const site = `https://${ctx.resolvedHost || 'la-s78.app'}`;
+    const image = `${site}${postPicture(sceneOf(''), 'steady')}?v=${PICTURE_V}`;
+    getWaitUntil()?.(
+      takePlace({ app: interaction.application_id, token: interaction.token }, channel, env).catch(
+        (err) => console.error('Practice: its place was not kept:', err.message),
+      ),
+    );
+    return res.status(200).json({
+      type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
+      data: practiceMessage(null, Date.now(), image),
+    });
+  } catch (err) {
+    console.error('Practice:', err);
+    return sendEphemeralMessage(res, say('bot_lantern.failed'));
+  }
+}
+
+/** The new post noted as this channel's (Discord tells its ID only afterwards), the one before removed. */
+async function takePlace(where, channel, env) {
+  for (const wait of [300, 700, 1500]) {
+    await sleep(wait);
+    const res = await fetch(`${hook(where)}/messages/@original`, {
+      signal: AbortSignal.timeout(4000),
+    }).catch((err) => ({ ok: false, status: err.message }));
+    if (!res.ok) {
+      console.warn('Practice: the new post was not found:', res.status);
+      continue;
+    }
+    const { id } = await res.json();
+    // (swapped in one go: of two brought down at once, each removes the one before it)
+    const [old] = await store([['GETSET', placeOf(channel, env), id]], { env });
+    if (!old || old === id) return;
+    const del = await botCall(`/channels/${channel}/messages/${old}`, 'DELETE', env);
+    if (!del.ok && del.status !== 404)
+      console.warn('Practice: the old post was not removed:', del.status);
+    return;
+  }
 }
 
 /** Every press on a practice post. */
