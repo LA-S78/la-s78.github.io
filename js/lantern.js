@@ -364,6 +364,7 @@ function tick() {
   const fill = $('ln-fill');
   fill.style.width = `${Math.min(100, fuel)}%`;
   fill.classList.toggle('is-low', fuel > 0 && fuel < 25);
+  drawTip(fuel);
   $('ln-track').setAttribute('aria-valuenow', String(n));
   $('ln-track').setAttribute('aria-valuetext', t('oil', { n }));
   if (fuel > 0 && b.litSince) {
@@ -380,6 +381,10 @@ function tick() {
   const twice = lit && Boolean(b.last?.mine);
   const wait = Boolean(until) || twice;
   const stokeBtn = $('ln-stoke');
+  // (how much of the wait is over, which the button fills with; all of it while others must stoke)
+  const since = Math.max(b.last?.at || 0, b.next - (b.cooldown || 0));
+  const over = until ? (serverNow() - since) / Math.max(1, b.next - since) : 0;
+  stokeBtn.style.setProperty('--ln-over', `${Math.round(Math.min(1, Math.max(0, over)) * 100)}%`);
   stokeBtn.disabled = Boolean(wait) || state.busy;
   $('ln-brazier').disabled = Boolean(wait) || state.busy;
   $('ln-stoke-text').textContent = until
@@ -400,6 +405,22 @@ function tick() {
     });
   embers.level = now === 'roaring' ? 1 : now === 'steady' ? 0.55 : now === 'smoldering' ? 0.18 : 0;
   embers.start?.();
+}
+
+/**
+ * The flame at the end of the oil (images/lantern/bar/tip-<look>, made by _scripts/lantern_bar.py):
+ * the ordinary flame in the fire's look, red when the oil is low as the bar is. None for a player
+ * who wants less motion (77-lantern.css), and none on a dead fire.
+ */
+function drawTip(fuel) {
+  const tip = $('ln-tip');
+  const none = fuel <= 0 || calm();
+  if (tip.hidden !== none) tip.hidden = none;
+  if (none) return;
+  const look = $('ln-app').dataset.lnFlame || '';
+  const src = `/images/lantern/bar/tip-${fuel < 25 ? 'red' : isFlame(look) ? look : 'fire'}.webp`;
+  if (tip.getAttribute('src') !== src) tip.src = src;
+  tip.style.setProperty('--at', `${Math.min(100, fuel)}%`);
 }
 
 /**
@@ -5175,6 +5196,11 @@ function start() {
     $(id).addEventListener('change', changeQuiet);
   $('ln-alert-drops-box').addEventListener('change', toggleDrops);
   $('ln-stoke').addEventListener('click', () => act('stoke'));
+  // Its streams and the oil's stand still while they're off the screen
+  if ('IntersectionObserver' in window)
+    new IntersectionObserver(([seen]) =>
+      $('ln-app').classList.toggle('is-fx-off', !seen.isIntersecting),
+    ).observe($('ln-stoke'));
   // (a picture's error doesn't bubble: caught on the way down)
   $('ln-app').addEventListener(
     'error',
