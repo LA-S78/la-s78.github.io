@@ -1,5 +1,7 @@
 {
+  "framework": null,
   "buildCommand": "exit 0",
+  "outputDirectory": ".",
   "git": {
     "deploymentEnabled": false
   },
