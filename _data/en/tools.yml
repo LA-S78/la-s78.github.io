@@ -2630,6 +2630,7 @@ lantern:
   shape_storm: "Storm"
   shape_phoenix: "Phoenix"
   shape_frostfire: "Frostfire"
+  shape_lava: "Lava"
   shape_colour: "Colour"
   shape_indigo: "Indigo"
   shape_state: "Strength"
