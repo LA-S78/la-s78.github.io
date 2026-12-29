@@ -2677,12 +2677,18 @@
       "flame_steward_note": "532ce432",
       "flames_note": "820e9cda",
       "char_title": "32c7e385",
-      "char_note2": "2e4b225a",
+      "char_note3": "91828bb5",
       "char_animals": "0bcf7907",
       "char_stbernard": "615c3bb9",
       "char_sheepdog": "3d9c4825",
       "char_fox": "b1466d8b",
       "char_cat": "596d8430",
+      "char_raven": "edbdb444",
+      "char_dragon": "2e2cfb59",
+      "char_owl": "c34c374e",
+      "char_plague_m": "a0d58e83",
+      "char_plague_f": "493bedad",
+      "char_bought": "478d7772",
       "char_yours": "32c7e385",
       "char_auto_on": "84d60b2a",
       "char_change": "4b3f0e55",
@@ -4482,6 +4488,24 @@
       "n_snow_cleared",
       "n_snow_xp"
     ],
+    "de/lantern": [
+      "char_plague_f",
+      "char_bought"
+    ],
+    "es/lantern": [
+      "char_dragon",
+      "char_owl",
+      "char_plague_m",
+      "char_plague_f",
+      "char_bought"
+    ],
+    "fr/lantern": [
+      "char_dragon",
+      "char_owl",
+      "char_plague_m",
+      "char_plague_f",
+      "char_bought"
+    ],
     "it/api_lantern": [
       "push_works",
       "push_imps"
@@ -4555,7 +4579,14 @@
       "imps_oil",
       "feed_snowball",
       "test_works",
-      "test_imps"
+      "test_imps",
+      "char_note3",
+      "char_raven",
+      "char_dragon",
+      "char_owl",
+      "char_plague_m",
+      "char_plague_f",
+      "char_bought"
     ],
     "ru/bot_commands": [
       "lantern_event_imps",
@@ -4577,6 +4608,13 @@
       "n_rocket_blue",
       "n_rocket_green",
       "n_rocket_purple"
+    ],
+    "ru/lantern": [
+      "char_dragon",
+      "char_owl",
+      "char_plague_m",
+      "char_plague_f",
+      "char_bought"
     ],
     "tr/bot_commands": [
       "lantern_event_imps",
@@ -4600,6 +4638,14 @@
       "n_rocket_blue",
       "n_rocket_green",
       "n_rocket_purple"
+    ],
+    "tr/lantern": [
+      "char_raven",
+      "char_dragon",
+      "char_owl",
+      "char_plague_m",
+      "char_plague_f",
+      "char_bought"
     ],
     "uk/api_lantern": [
       "push_works",
@@ -4637,7 +4683,6 @@
       "n_rocket_purple"
     ],
     "uk/lantern": [
-      "pool_split",
       "pool_split_on",
       "pool_split_off",
       "pool_winter",
@@ -4674,7 +4719,14 @@
       "imps_oil",
       "feed_snowball",
       "test_works",
-      "test_imps"
+      "test_imps",
+      "char_note3",
+      "char_raven",
+      "char_dragon",
+      "char_owl",
+      "char_plague_m",
+      "char_plague_f",
+      "char_bought"
     ]
   }
 }

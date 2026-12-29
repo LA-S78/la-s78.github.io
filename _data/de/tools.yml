@@ -2899,11 +2899,16 @@ lantern:
   flame_steward_note: 'Derzeit nur für Stewards: noch in der Entwicklung.'
   flames_note: 'Schüre in deiner eigenen Farbe: Das Leuchtfeuer brennt darin, hier und im Bild des Spiels in Discord, bis jemand anderes schürt. Gekaufte Farben gehören dir dauerhaft.'
   char_title: Dein Charakter
+  char_note3: Wer nach dem Schüren oder Sammeln eines Stickers für dich am Feuer steht. Das Ändern ist kostenlos. Charaktere mit einem Preis kosten einmalig Münzen, danach gehören sie dir. Ein Preis schaltet beide Pestarzt-Charaktere frei.
   char_animals: Tiere
   char_stbernard: Bernhardiner
   char_sheepdog: Schäferhund
   char_fox: Fuchs
   char_cat: Katze
+  char_raven: Rabe
+  char_dragon: Baby-Drache
+  char_owl: Schnee-Eule
+  char_plague_m: Pestarzt (Mann)
   char_yours: Dein Charakter
   char_auto_on: Für dich gewählt
   char_change: Zum Wählen tippen

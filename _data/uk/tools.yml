@@ -2572,6 +2572,7 @@ lantern:
   pool_seasonal: Сезонний режим
   pool_seasonal_on: Сезонні події чекають на свою чергу у відповідній сцені.
   pool_seasonal_off: Будь-яка увімкнена подія може відбутися в будь-якій сцені.
+  pool_split: Розподіл між категоріями
   pool_everyday: Щодня
   pool_everyday_note: У будь-якій сцені
   pool_gale: Шторм
