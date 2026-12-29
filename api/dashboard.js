@@ -45,6 +45,8 @@ import { freshSession } from './_session_fresh.js';
 import { isLanternRequest, lanternPage, lanternViewerPage } from './_lantern_page.js';
 import { liveViewer } from './_live_viewer.js';
 import { isTestPlayer, testPlayerPage } from './_test_player.js';
+import { inSandbox } from './_sandbox.js';
+import { rosterSeed } from './_sandbox_seed.js';
 import { settingsSet } from './_settings_check.js';
 import { readPlayerIndex, readSkinMap } from './_stats.js';
 import { readAllianceIds } from './_alliance_ids.js';
@@ -113,7 +115,9 @@ async function respond(req, res) {
     return stewardTools(req, res, { gist, session: testSteward(req) });
   }
   // The test player (api/_test_player.js): the test site only, in its own sandbox
-  if (!session && isTestPlayer(req)) return testPlayerPage(req, res);
+  if (!session && isTestPlayer(req)) {
+    return testPlayerPage(req, res, { dashboard: allianceDashboard });
+  }
   // The view-only player (api/_live_viewer.js): the live site only, three read-only answers
   const viewer = session ? null : liveViewer(req);
   if (viewer) {
@@ -173,9 +177,6 @@ async function respond(req, res) {
     setPart('board');
     return alliancePlan(req, res, { gist, session });
   }
-  const mapState = gistJson(gist, 'map-state.json');
-  const alliances = mapState.alliances || {};
-
   // The server migration tool (api/_migration.js): Stewards only, checked in there
   if (
     (req.method === 'GET' && req.query?.steward === 'migration') ||
@@ -282,6 +283,24 @@ async function respond(req, res) {
     return res.status(200).json({ ok: true, appearance: payload });
   }
 
+  return allianceDashboard(req, res, { gist, session, steward, access });
+}
+
+/**
+ * The tracker's answer for an alliance; in the test player's sandbox, an invented one.
+ * `heldAlliance`: only one already here, without asking.
+ */
+const askAlliance = (tag, options) => (inSandbox() ? rosterSeed(tag) : fetchAlliance(tag, options));
+const heldAlliance = (tag) => (inSandbox() ? rosterSeed(tag) : cachedAlliance(tag));
+
+/**
+ * The Alliance Dashboard itself, once it's known who asks: the page's data, and leaders'
+ * changes. Also the test player's (api/_test_player.js), with its sandbox's Gist.
+ */
+async function allianceDashboard(req, res, { gist, session, steward, access }) {
+  const mapState = gistJson(gist, 'map-state.json');
+  const alliances = mapState.alliances || {};
+
   // Whose dashboard: your own; Stewards may pick any alliance.
   // A link may name the alliance by its ID (?id=al_…, plan step 1) or by its tag (?alliance=).
   // Only the page's address, and only an alliance ID: a save's body has an `id` of its own
@@ -362,7 +381,7 @@ async function respond(req, res) {
   if (access.leader || caravanShown) {
     // After a leader's refresh, a copy older than it isn't used (the tracker has the new one)
     const refreshedAt = Date.parse(saved.settings.rosterRefresh?.lastAt || '') || 0;
-    live = await fetchAlliance(tag, {
+    live = await askAlliance(tag, {
       timeoutMs: 2500,
       newerThan: refreshedAt,
       use: 'alliance',
@@ -382,7 +401,7 @@ async function respond(req, res) {
   // site keeps (api/_chart_labels.js); the roster only if fetched above or already held here
   const want = wantedIds(body.dashboard.widgets);
   if (want.player.size || want.alliance.size) {
-    body.ids = await chartIds(want, { gist, tag, alliances, roster: live || cachedAlliance(tag) });
+    body.ids = await chartIds(want, { gist, tag, alliances, roster: live || heldAlliance(tag) });
   }
 
   if (access.leader) {
@@ -457,8 +476,9 @@ function chartIds(want, { gist, tag, alliances, roster }) {
     roster,
     tag,
     ownFrame: allianceFrame(gist, tag),
-    readIndex: () => readPlayerIndex(),
-    readAids: () => readAllianceIds(),
+    // (the test player's sandbox has its invented roster only: these two hold real names)
+    readIndex: inSandbox() ? null : () => readPlayerIndex(),
+    readAids: inSandbox() ? null : () => readAllianceIds(),
     alliances,
     frames: allianceFrames(gist),
   });
@@ -492,7 +512,7 @@ async function refreshRoster(res, { gist, tag, alliances, session }) {
       .status(429)
       .json({ error: say('api_dashboard.refresh_wait', { n: before.waitMinutes }) });
   }
-  const live = await fetchAlliance(tag, { fresh: true, timeoutMs: 6000, use: 'alliance' });
+  const live = await askAlliance(tag, { fresh: true, timeoutMs: 6000, use: 'alliance' });
   if (!live) return res.status(502).json({ error: say('api_dashboard.refresh_failed') });
   let settings = null;
   try {
@@ -548,7 +568,7 @@ async function editDashboard(req, res, { gist, tag, access, session, alliances }
       const id = idOf(cell, kind);
       if (id) want[kind].add(id);
     }
-    const ids = await chartIds(want, { gist, tag, alliances, roster: cachedAlliance(tag) });
+    const ids = await chartIds(want, { gist, tag, alliances, roster: heldAlliance(tag) });
     return res.status(200).json({ ids });
   }
 

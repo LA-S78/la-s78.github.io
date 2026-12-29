@@ -9,6 +9,7 @@
 // never a full path (paths hold alliance tags and server numbers), a token or any contents.
 
 import { reportGistFailure } from './_gist_log.js';
+import { inSandbox } from './_sandbox.js';
 
 // '@vercel/blob' is loaded on the first Blob request, not when a function starts (owner,
 // 2026-12-19, CPU cuts): loading it costs ~150 ms of CPU, and most calls never touch Blob, yet
@@ -57,6 +58,8 @@ export function blobArea(target) {
 
 function watched(kind, fn) {
   return async (target, ...rest) => {
+    // Stored files are the sites' own, some with real players' names: none for the test player
+    if (inSandbox()) throw new Error('The test player has no stored files.');
     const started = Date.now();
     try {
       return await fn(target, ...rest);

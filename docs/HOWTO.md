@@ -1096,7 +1096,10 @@ paste any of these keys into a chat.
 2. **Vercel** (project → Settings → Environment Variables), both for **Preview only**:
    - `SANDBOX_GIST_ID`: that Gist's ID, the last part of its address.
    - `TEST_PLAYER_KEY`: a new random password, 32 or more letters and numbers, **Sensitive**.
-3. **Claude's cloud environment** → Network secrets, both for the site `dev.la-s78.app`:
+3. **Claude's cloud environment** → Network secrets: **one** secret for the site
+   `dev.la-s78.app`, with two rows under Custom headers (only one secret is sent per site). The
+   second row can be added at claude.ai/code in a browser, not in the Android app. Leave each
+   row's Prefix empty:
    - the same password, sent as the header `X-Test-Player-Key`;
    - dev's bypass secret (Vercel → Settings → Deployment Protection → Protection Bypass for
      Automation), sent as the header `x-vercel-protection-bypass`.
