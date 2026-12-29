@@ -2738,7 +2738,7 @@
       "push_off": "8970ef3a",
       "device_on": "02496046",
       "device_off": "d3361a08",
-      "hold_wait_together": "4c071eca",
+      "hold_wait_200": "67c5ead9",
       "hold_off": "f2743d8f",
       "hold_turn_off": "5b9c567a",
       "hold_turn_on": "4716744f",
