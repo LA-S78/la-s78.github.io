@@ -2563,6 +2563,9 @@ lantern:
   pool_damp: Madera húmeda
   pool_star: Estrella fugaz
   pool_mallow: Malvavisco
+  pool_winter: Invierno
+  pool_winter_note: En las escenas de Navidad y Año Nuevo
+  pool_imps: Batalla de bolas de nieve
   pool_newyear: Año Nuevo
   pool_newyear_note: En la escena de Año Nuevo
   pool_works: Fuegos artificiales
@@ -2740,6 +2743,20 @@ lantern:
   works_over: 'El favorito del cielo: {colours}! +{coins} monedas para cada uno de {names}.'
   works_none: 'Ningún cohete subió: nadie eligió un color.'
   feed_rocket: "{name} eligió un color para el cielo"
+  imps_title: "¡Batalla de bolas de nieve!"
+  imps_text: Golpea a los duendes de escarcha antes de que lancen bolas de nieve al fuego {when}.
+  imps_mine: Has lanzado todas tus bolas de nieve. Los duendes lanzan las suyas {when}.
+  imps_fly: "¡Cuidado!"
+  imps_hit: "¡Golpeado!"
+  imps_sent: "¡Enviaste uno lejos!"
+  imps_left: 'Tus bolas de nieve restantes: {n}'
+  imps_need: "{colour}: impactos necesarios: {n}"
+  imps_gone: "{colour}: enviado"
+  imps_all: "¡Todos los duendes de escarcha fueron enviados lejos! +{coins} monedas para cada uno de {names}."
+  imps_some: 'Duendes de escarcha enviados: {sent} de {all}. +{coins} monedas para cada uno de {names}.'
+  imps_none: Nadie envió lejos a los duendes de escarcha.
+  imps_oil: 'Los que quedaron golpearon el fuego: -{oil}% de aceite.'
+  feed_snowball: "{name} lanzó una bola de nieve"
   event_gift: "🎁 {name} encontró una pegatina: {sticker} ({rarity})."
   event_gift_mine: "🎁 Encontraste una pegatina: {sticker} ({rarity})."
   test_caravan: Una caravana ahora
@@ -2747,6 +2764,7 @@ lantern:
   test_star: Estrella fugaz ahora
   test_mallow: Malvavisco ahora
   test_works: Fuegos artificiales ahora
+  test_imps: Batalla de bolas de nieve ahora
   test_torches: Linternas de señal ahora
   test_chest: Cofre sellado ahora
   test_wipe: Limpiar el juego de prueba
@@ -2881,7 +2899,6 @@ lantern:
   flame_steward_note: 'Solo para administradores por ahora: todavía en proceso.'
   flames_note: 'Aviva el fuego en tu propio color: la baliza arde en él, aquí y en la imagen del juego en Discord, hasta que alguien lo avive de nuevo. Los colores comprados son tuyos para siempre.'
   char_title: Tu personaje
-  char_note2: Quién está junto al fuego por ti después de que avivas el fuego o reclamas una pegatina. Puedes cambiarlo gratis.
   char_animals: Animales
   char_stbernard: San Bernardo
   char_sheepdog: Perro pastor

@@ -140,6 +140,7 @@ api_lantern:
   push_star: Une étoile filante ! Faites un vœu avant qu'elle ne disparaisse.
   push_mallow: Une guimauve grille ! Attrapez-la avant qu'elle ne brûle.
   push_works: Feux d'artifice ! Choisissez une couleur avant qu'ils ne soient lancés.
+  push_imps: Des diablotins de givre ! Frappez-les avant qu'ils ne recouvrent le feu de neige.
   push_low: "🔥 Le feu est presque éteint : il reste environ {n} min d'huile. Alimentez-le !"
   push_drop: Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse.
   push_bad: Cet appareil n'a pas pu être configuré pour les alertes.
@@ -499,6 +500,13 @@ bot_lantern:
   works_purple: Violet
   works_over: "🎆 Le favori du ciel : {colours} ! 🪙 +{coins} chacun pour {names}."
   works_none: "🎆 Aucune fusée n'a été lancée : personne n'a choisi de couleur."
+  imps_on: "❄️ **Bataille de boules de neige !** Touchez les diablotins de givre avant qu'ils ne lancent des boules de neige sur le feu {when}. Vous avez {balls} boules de neige."
+  imps_all: "❄️ Tous les diablotins de givre ont été renvoyés ! 🪙 +{coins} chacun pour {names}."
+  imps_some: "❄️ Diablotins de givre renvoyés : {sent} sur {all}. 🪙 +{coins} chacun pour {names}."
+  imps_none: "❄️ Personne n'a renvoyé les diablotins de givre."
+  imps_oil: "Ceux qui restent frappent le feu : 🛢️ -{oil}%."
+  imps_spent: "❄️ Vous avez lancé toutes vos boules de neige."
+  imps_away: "❄️ Celui-ci s'est déjà enfui. Choisissez-en un autre !"
   works_already: "🎆 Vous avez choisi votre couleur. Maintenant, regardez le ciel !"
   event_poor: "🪙 Cela coûte {cost} pièces, et vous en avez {coins}."
   shiny_word: ", Brillant"
@@ -896,10 +904,15 @@ bot_lantern:
   n_wish_coins: "🌠 Votre vœu a été exaucé : 🪙 +{coins} · +{xp} XP"
   n_wish_xp: "🌠 Votre vœu a été exaucé : +{xp} XP"
   n_wish_sticker: "🌠 Votre vœu a été exaucé : un autocollant ! · +{xp} XP"
+  n_snow_hit: "❄️ Touché ! Boules de neige restantes : {left}"
+  n_snow_sent: "❄️ Vous en avez renvoyé un ! Boules de neige restantes : {left}"
+  n_snow_cleared: "❄️ Vous avez renvoyé le dernier ! 🪙 +{coins} · +{xp} XP"
+  n_snow_xp: "+{xp} XP"
   n_rocket_gold: "🎆 Votre fusée dorée est prête dans la neige : 🪙 +{coins} · +{xp} XP"
   n_rocket_red: "🎆 Votre fusée rouge est prête dans la neige : 🪙 +{coins} · +{xp} XP"
   n_rocket_blue: "🎆 Votre fusée bleue est prête dans la neige : 🪙 +{coins} · +{xp} XP"
   n_rocket_green: "🎆 Votre fusée verte est prête dans la neige : 🪙 +{coins} · +{xp} XP"
+  n_rocket_purple: "🎆 Votre fusée violette est prête dans la neige : 🪙 +{coins} · +{xp} XP"
   n_chip: "🪙 Vous contribuez {n} ({have}/{need}) · +{xp} XP · 🪙 {total} restants"
   n_caravan_bought: "🐪 Vous contribuez {n} : le baril est payé, huile à {fuel}% ! · +{xp} XP · 🪙 {total} restants"
   n_caravan_relit2: "🐪 Vous contribuez {n} : le baril est payé, la balise est rallumée à {fuel}% ! · +{xp} XP · 🪙 {total} restants"
@@ -1140,6 +1153,8 @@ bot_commands:
   lantern_event_damp: "🌧️ Rendre le bois humide maintenant (Intendants)"
   lantern_event_star: "🌠 Envoyer une étoile filante maintenant (Intendants)"
   lantern_event_mallow: "🍡 Faire griller une guimauve maintenant (Intendants)"
+  lantern_event_imps: "❄️ Lancer une bataille de boules de neige maintenant (Intendants)"
+  lantern_event_works: "🎆 Installer les feux d'artifice du Nouvel An maintenant (Intendants)"
   lantern_event_torches: "🏮 Lanternes de signalisation maintenant : un essai, sans récompenses (Intendants)"
   lantern_event_chest: "🔐 Coffre scellé maintenant : un essai, sans récompenses (Intendants)"
   lantern_event_end: "⏹️ Terminer maintenant l'événement en cours (Intendants)"

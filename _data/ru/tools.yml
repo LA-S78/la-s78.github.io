@@ -2583,6 +2583,9 @@ lantern:
   pool_damp: Сырые дрова
   pool_star: Падающая звезда
   pool_mallow: Маршмеллоу
+  pool_winter: Зима
+  pool_winter_note: В сценах «Рождество» и «Новый год»
+  pool_imps: Игра в снежки
   pool_newyear: Новый год
   pool_newyear_note: В сцене «Новый год»
   pool_works: Фейерверки
@@ -2760,12 +2763,28 @@ lantern:
   works_over: 'Фаворит неба: {colours}! +{coins} монет каждому для {names}.'
   works_none: 'Ракеты не взлетели: никто не выбрал цвет.'
   feed_rocket: "{name} выбрал(а) цвет для неба"
+  imps_title: Игра в снежки!
+  imps_text: Поразите морозных бесов, прежде чем они закидают огонь снежками {when}.
+  imps_mine: Все ваши снежки брошены. Бесы бросят свои {when}.
+  imps_fly: Берегитесь!
+  imps_hit: Попадание!
+  imps_sent: Вы отогнали одного!
+  imps_left: 'Осталось ваших снежков: {n}'
+  imps_need: "{colour}: требуется попаданий: {n}"
+  imps_gone: "{colour}: отогнан"
+  imps_all: Все морозные бесы были отогнаны! +{coins} монет каждому для {names}.
+  imps_some: 'Морозные бесы отогнаны: {sent} из {all}. +{coins} монет каждому для {names}.'
+  imps_none: Никто не отогнал морозных бесов.
+  imps_oil: 'Те, что остались, ударили по огню: -{oil}% масла.'
+  feed_snowball: "{name} бросил снежок"
   event_gift: "🎁 {name} нашел наклейку: {sticker} ({rarity})."
   event_gift_mine: "🎁 Вы нашли наклейку: {sticker} ({rarity})."
   test_caravan: Караван сейчас
   test_damp: Сырое дерево сейчас
   test_star: Падающая звезда сейчас
   test_mallow: Маршмеллоу сейчас
+  test_works: Фейерверки сейчас
+  test_imps: Игра в снежки сейчас
   test_torches: Сигнальные фонари сейчас
   test_chest: Запечатанный сундук сейчас
   test_wipe: Сбросить тестовую игру
@@ -2902,7 +2921,6 @@ lantern:
   flame_steward_note: 'Пока только для стюардов: в разработке.'
   flames_note: 'Подпитывайте в своем цвете: маяк горит этим цветом (здесь и на картинке в Discord), пока кто-то другой не подпитает маяк. Купленные цвета остаются навсегда.'
   char_title: Ваш персонаж
-  char_note2: Кто стоит у огня за вас после подпитки или получения наклейки. Менять можно бесплатно.
   char_animals: Животные
   char_stbernard: Сенбернар
   char_sheepdog: Овчарка

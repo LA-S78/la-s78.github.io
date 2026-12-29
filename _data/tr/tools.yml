@@ -2563,6 +2563,9 @@ lantern:
   pool_damp: Nemli odun
   pool_star: Kayan yıldız
   pool_mallow: Marşmelov
+  pool_winter: Kış
+  pool_winter_note: Noel ve Yeni Yıl sahnelerinde
+  pool_imps: Kartopu savaşı
   pool_newyear: Yeni Yıl
   pool_newyear_note: Yeni Yıl sahnesinde
   pool_works: Havai Fişekler
@@ -2740,12 +2743,28 @@ lantern:
   works_over: 'Gökyüzünün favorisi: {colours}! {names} için kişi başı +{coins} jeton.'
   works_none: 'Roketler yükselmedi: kimse bir renk seçmedi.'
   feed_rocket: "{name} gökyüzü için bir renk seçti"
+  imps_title: Kartopu savaşı!
+  imps_text: Feneri kartopu yağmuruna tutmadan önce don cücelerini vurun {when}.
+  imps_mine: Tüm kartoplarınızı attınız. Cüceler kendininkileri {when} atacak.
+  imps_fly: Dikkat!
+  imps_hit: Vuruldu!
+  imps_sent: Bir tane gönderdiniz!
+  imps_left: 'Kalan kartoplarınız: {n}'
+  imps_need: "{colour}: gereken vuruş sayısı: {n}"
+  imps_gone: "{colour}: gönderildi"
+  imps_all: Tüm don cüceleri gönderildi! {names} için kişi başı +{coins} jeton.
+  imps_some: 'Don cüceleri gönderildi: {sent}/{all}. {names} için kişi başı +{coins} jeton.'
+  imps_none: Kimse don cücelerini göndermedi.
+  imps_oil: 'Geride kalanlar ateşe çarptı: -{oil}% yağ.'
+  feed_snowball: "{name} bir kartopu attı"
   event_gift: "🎁 {name} bir çıkartma buldu: {sticker} ({rarity})."
   event_gift_mine: "🎁 Bir çıkartma buldunuz: {sticker} ({rarity})."
   test_caravan: Şimdi bir kervan
   test_damp: Şimdi nemli odun
   test_star: Şimdi kayan bir yıldız
   test_mallow: Şimdi bir marşmelov
+  test_works: Havai Fişekler şimdi
+  test_imps: Şimdi kartopu savaşı
   test_torches: Şimdi sinyal fenerleri
   test_chest: Şimdi mühürlü sandık
   test_wipe: Test oyununu sil
@@ -2880,7 +2899,6 @@ lantern:
   flame_steward_note: 'Şimdilik sadece Görevliler için: yapım aşamasında.'
   flames_note: 'Kendi renginizle körükleyin: fener burada ve Discord''daki oyun resminde biri tekrar körükleyene kadar o renkte yanar. Satın alınan renkler kalıcıdır.'
   char_title: Karakteriniz
-  char_note2: Körükledikten veya bir çıkartma aldıktan sonra ateş başında sizin yerinize kimin duracağı. Değiştirmek ücretsiz.
   char_animals: Hayvanlar
   char_stbernard: St Bernard
   char_sheepdog: Çoban Köpeği

@@ -2563,6 +2563,9 @@ lantern:
   pool_damp: Feuchtes Holz
   pool_star: Sternschnuppe
   pool_mallow: Marshmallow
+  pool_winter: Winter
+  pool_winter_note: In der Weihnachts- und Neujahrsszene
+  pool_imps: Schneeballschlacht
   pool_newyear: Neujahr
   pool_newyear_note: In der Neujahrsszene
   pool_works: Feuerwerk
@@ -2740,6 +2743,20 @@ lantern:
   works_over: 'Der Favorit des Himmels: {colours}! +{coins} Münzen für {names}.'
   works_none: 'Keine Raketen sind hochgegangen: niemand hat eine Farbe gewählt.'
   feed_rocket: "{name} hat eine Farbe für den Himmel gewählt"
+  imps_title: Schneeballschlacht!
+  imps_text: Triff die Frost-Imps, bevor sie das Feuer {when} mit Schneebällen bewerfen.
+  imps_mine: All deine Schneebälle sind geworfen. Die Imps werfen ihre {when}.
+  imps_fly: Pass auf!
+  imps_hit: Treffer!
+  imps_sent: Du hast einen weggeschickt!
+  imps_left: 'Deine verbleibenden Schneebälle: {n}'
+  imps_need: "{colour}: benötigte Treffer: {n}"
+  imps_gone: "{colour}: weggeschickt"
+  imps_all: Alle Frost-Imps wurden weggeschickt! +{coins} Münzen für jeden für {names}.
+  imps_some: 'Frost-Imps weggeschickt: {sent} von {all}. +{coins} Münzen für jeden für {names}.'
+  imps_none: Niemand hat die Frost-Imps weggeschickt.
+  imps_oil: 'Die verbleibenden treffen das Feuer: -{oil}% Öl.'
+  feed_snowball: "{name} hat einen Schneeball geworfen"
   event_gift: "🎁 {name} hat einen Sticker gefunden: {sticker} ({rarity})."
   event_gift_mine: "🎁 Du hast einen Sticker gefunden: {sticker} ({rarity})."
   test_caravan: Eine Karawane jetzt
@@ -2747,6 +2764,7 @@ lantern:
   test_star: Sternschnuppe jetzt
   test_mallow: Marshmallow jetzt
   test_works: Feuerwerk jetzt
+  test_imps: Schneeballschlacht jetzt
   test_torches: Signallaternen jetzt
   test_chest: Versiegelte Truhe jetzt
   test_wipe: Test-Spiel löschen
@@ -2881,7 +2899,6 @@ lantern:
   flame_steward_note: 'Derzeit nur für Stewards: noch in der Entwicklung.'
   flames_note: 'Schüre in deiner eigenen Farbe: Das Leuchtfeuer brennt darin, hier und im Bild des Spiels in Discord, bis jemand anderes schürt. Gekaufte Farben gehören dir dauerhaft.'
   char_title: Dein Charakter
-  char_note2: Wer nach dem Schüren oder Sammeln eines Stickers für dich am Feuer steht. Kostenlos zu ändern.
   char_animals: Tiere
   char_stbernard: Bernhardiner
   char_sheepdog: Schäferhund
