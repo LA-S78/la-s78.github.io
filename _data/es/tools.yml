@@ -2563,6 +2563,10 @@ lantern:
   pool_damp: Madera húmeda
   pool_star: Estrella fugaz
   pool_mallow: Malvavisco
+  pool_dragon: Dragón durmiente
+  rider_label: "¿Quién es Kek?"
+  rider_note: Kek puede montar al dragón. Elige al jugador una vez; un cambio de nombre no importa.
+  rider_none: Nadie
   pool_winter: Invierno
   pool_winter_note: En las escenas de Navidad y Año Nuevo
   pool_imps: Batalla de bolas de nieve

@@ -2563,6 +2563,9 @@ lantern:
   pool_damp: Bois humide
   pool_star: Étoile filante
   pool_mallow: Guimauve
+  pool_dragon: Dragon endormi
+  rider_label: Qui est Kek ?
+  rider_note: Kek peut chevaucher le dragon. Choisissez le joueur une fois ; un changement de nom n'a pas d'importance.
   pool_winter: Hiver
   pool_winter_note: Dans les scènes de Noël et du Nouvel An
   pool_imps: Bataille de boules de neige
