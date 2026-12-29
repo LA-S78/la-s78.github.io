@@ -197,7 +197,7 @@ caravan:
   add_players: Aggiungi giocatori qui sotto.
   no_players: Ancora nessun giocatore.
   flexible: flessibile
-  pick: "Scegli"
+  pick: Scegli
   back_to_available: Rimetti tra i disponibili
   name: Nome
   from: Da (Game Time)
@@ -2149,6 +2149,7 @@ lantern_engage:
   push_off: 'Aggiornamenti in tempo reale: disattivi. Manca una chiave Ably utilizzabile (ABLY_API_KEY in Vercel), quindi le pagine controllano solo ogni 30 secondi e mostrano gli adesivi in ritardo.'
   device_on: 'Avvisi sul telefono: attivi, con chiave …{key}. {n} dispositivi registrati.'
   device_off: 'Avvisi sul telefono: disattivi. VAPID_PUBLIC_KEY e VAPID_PRIVATE_KEY non sono impostate in Vercel (scheda Sito → Generatore di chiavi).'
+  hold_wait_together: 'Sincronizzazione adesivi: attiva. Un adesivo appare su ogni pagina aperta nello stesso istante, circa un quarto di secondo dopo che Discord lo riceve, poiché Discord impiega un momento per mostrarlo ai suoi giocatori.'
   hold_off: 'Sincronizzazione adesivi: disattiva. Un adesivo appare sul sito appena cade, poco prima che Discord lo riceva.'
   hold_turn_off: Disattiva
   hold_turn_on: Attiva
