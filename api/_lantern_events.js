@@ -240,16 +240,21 @@ export const EVENT_KINDS = [
  * (event.trial), which gives no oil, XP, coins or stickers, and sends no phone alert.
  * In groups (owner, 2026-12-29), which Stewards switch on and off (api/_lantern_pool.js). A
  * group with `scenes: ['newyear', …]` comes only in those scenes while seasonal mode is on; its
- * words are pool_<id> and pool_<id>_note, an event's pool_<kind> (_data/en/tools.yml). `weight`:
- * each of its events comes that many times as often as an everyday one, as its scene is short.
+ * words are pool_<id> and pool_<id>_note, an event's pool_<kind> (_data/en/tools.yml).
  */
 export const EVENT_GROUPS = [
   { id: 'everyday', kinds: ['gale', 'thief', 'caravan', 'damp', 'star', 'mallow'] },
-  { id: 'newyear', scenes: ['newyear'], weight: 3, kinds: ['works'] },
+  { id: 'newyear', scenes: ['newyear'], kinds: ['works'] },
 ];
 export const EVENT_POOL = EVENT_GROUPS.flatMap((g) => g.kinds);
 /** Those that belong to no scene: what may come when the scene and the switches aren't known. */
 const ANYWHERE = EVENT_GROUPS.filter((g) => !g.scenes).flatMap((g) => g.kinds);
+/**
+ * In a season, the dice first pick the category (owner, 2026-12-29: "have seasonal categories
+ * fire more often than the everyday category … rather than tuning each event"): seasonal this
+ * often, else everyday. Then any event in it, all equally likely.
+ */
+export const SEASONAL_SHARE = 0.6;
 /**
  * Events on hold (owner, 2026-12-27: "disable them and their Discord commands"): the signal
  * lanterns and the sealed chest, tried as trials and put away with known faults unfixed (the
@@ -617,9 +622,10 @@ function withRescue(b, { kept, went }, now) {
  * The 5-minute check's roll (pure, for `wildDrop`'s `also`): the beacon with a new event, or
  * null. With none running (nor a caravan's coins still to give back): a rescue caravan if one
  * is owed (no dice, no EVENT_GAP); else, while lit and EVENT_GAP since the last, any kind by
- * chance. `rand`: chance, kind, barrel. `kinds`: those switched on (api/_lantern_pool.js).
+ * chance. `rand`: chance, (category,) kind, barrel. `kinds`: those switched on, and in a season
+ * `seasonal`: its own events among them (api/_lantern_pool.js).
  */
-export function rollEvent(b, { now, rand = Math.random, kinds = ANYWHERE }) {
+export function rollEvent(b, { now, rand = Math.random, kinds = ANYWHERE, seasonal = [] }) {
   if (eventOn(b, now) || unsettled(b, now)) return null;
   const due = rescueDue(b, now);
   if (due) return withRescue(b, due, now);
@@ -627,7 +633,10 @@ export function rollEvent(b, { now, rand = Math.random, kinds = ANYWHERE }) {
   // (a caravan sent away: no wait, that's what sending it away is for)
   if (b.event && !b.event.skipped && now - endedAt(b.event) < EVENT_GAP) return null;
   if (!kinds.length || !(rand() < EVENT_CHANCE)) return null;
-  const kind = kinds[Math.min(kinds.length - 1, Math.floor(rand() * kinds.length))];
+  const everyday = kinds.filter((k) => !seasonal.includes(k));
+  const both = seasonal.length && everyday.length;
+  const from = both ? (rand() < SEASONAL_SHARE ? seasonal : everyday) : kinds;
+  const kind = from[Math.min(from.length - 1, Math.floor(rand() * from.length))];
   return { ...b, event: startEvent(b, kind, { now, rand }) };
 }
 

@@ -92,7 +92,7 @@ import {
   CHEST_DIALS,
   WINNERS,
 } from './_lantern_events.js';
-import { kindsFor, readPool } from './_lantern_pool.js';
+import { kindsFor, readPool, seasonalFor } from './_lantern_pool.js';
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
 import { eventPicture, flyArt, signalArt } from './_lantern_eventpic.js';
@@ -1131,7 +1131,8 @@ async function rollOf(env) {
   try {
     const [pool, theme] = await Promise.all([readPool({ env }), readTheme({ env })]);
     const kinds = kindsFor(pool, theme.id);
-    return (b, o) => rollEvent(b, { ...o, kinds });
+    const seasonal = seasonalFor(pool, theme.id);
+    return (b, o) => rollEvent(b, { ...o, kinds, seasonal });
   } catch (err) {
     console.error('Lantern: the event switches were not read:', err.message);
     return rollEvent;
@@ -1211,6 +1212,8 @@ export async function checkLanternPost({
   const bump = !dryRun && fell?.event ? bumpPost(site, env) : null;
   const edit = !dryRun && !fell?.event ? refreshPost(site, env) : null;
   const [moved] = await Promise.all([bump, edit, reveal(bump || edit)]);
+  // Fireworks begun by one of these checks go up as the next one comes, a moment before or after
+  if (!dryRun) followEvent({ beacon, site, theme: theme.id, env, now: Date.now() });
   return { shown: now, was: shown, edited: !dryRun, ...(moved ? { moved } : {}), ...dropped };
 }
 

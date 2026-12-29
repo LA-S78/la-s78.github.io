@@ -25,12 +25,22 @@ export function poolOf(flat) {
   return { seasonal: !off.includes(SEASONAL), off: off.filter((k) => k !== SEASONAL) };
 }
 
-/** The kinds the dice may bring in this scene, each as many times as its group's weight (pure). */
+/** The kinds the dice may bring in this scene (pure). */
 export function kindsFor({ seasonal, off }, theme, groups = EVENT_GROUPS) {
   return groups
     .filter((g) => !seasonal || !g.scenes || g.scenes.includes(theme))
-    .flatMap((g) => Array.from({ length: g.weight || 1 }, () => g.kinds).flat())
+    .flatMap((g) => g.kinds)
     .filter((k) => !off.includes(k));
+}
+
+/** Those of them that are the season's own (pure): none with seasonal mode off, when all are equal. */
+export function seasonalFor(pool, theme, groups = EVENT_GROUPS) {
+  if (!pool.seasonal) return [];
+  return kindsFor(
+    pool,
+    theme,
+    groups.filter((g) => g.scenes),
+  );
 }
 
 /** For the Stewards' card (pure): the groups that have events, each event on or off. */
