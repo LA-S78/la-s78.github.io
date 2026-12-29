@@ -197,7 +197,7 @@ caravan:
   add_players: Aggiungi giocatori qui sotto.
   no_players: Ancora nessun giocatore.
   flexible: flessibile
-  pick: "✓ Scegli"
+  pick: "Scegli"
   back_to_available: Rimetti tra i disponibili
   name: Nome
   from: Da (Game Time)
@@ -2149,7 +2149,6 @@ lantern_engage:
   push_off: 'Aggiornamenti in tempo reale: disattivi. Manca una chiave Ably utilizzabile (ABLY_API_KEY in Vercel), quindi le pagine controllano solo ogni 30 secondi e mostrano gli adesivi in ritardo.'
   device_on: 'Avvisi sul telefono: attivi, con chiave …{key}. {n} dispositivi registrati.'
   device_off: 'Avvisi sul telefono: disattivi. VAPID_PUBLIC_KEY e VAPID_PRIVATE_KEY non sono impostate in Vercel (scheda Sito → Generatore di chiavi).'
-  hold_wait_200: 'Sincronizzazione adesivi: attiva. Un adesivo appare sul sito circa 0,2 secondi dopo che Discord lo ha ricevuto, perché Discord impiega un momento per mostrarlo ai suoi giocatori.'
   hold_off: 'Sincronizzazione adesivi: disattiva. Un adesivo appare sul sito appena cade, poco prima che Discord lo riceva.'
   hold_turn_off: Disattiva
   hold_turn_on: Attiva
@@ -2911,6 +2910,7 @@ lantern:
   burn_sure_alt_shiny: L'arte alternativa prenderebbe poi una copia Brillante. Premi di nuovo per bruciarlo · +{coins}
   reroll_sure_alt_shiny: L'arte alternativa prenderebbe poi una copia Brillante. Premi di nuovo per rilanciarlo
   alt_kept_note: "{n} delle tue copie duplicate sono tenute per l'arte alternativa di questo adesivo (ne servono {copies}). La fusione non le prende mai. Bruciarne o rilanciarne una spetta a te: chiederà prima."
+  alt_kept_note_burn: "{n} delle tue copie duplicate sono tenute per l'arte alternativa di questo adesivo (ne servono {copies}). La fusione non le prende mai. Bruciarne una spetta a te: chiederà prima."
   spare_keep_last: 'Puoi rilanciare o bruciare solo un duplicato: l''ultima copia regolare e l''ultima Brillante sono sempre tenute. Con due dello stesso tipo puoi scambiarne o bruciarne una.'
   spare_keep_last_burn: 'Puoi bruciare solo un duplicato: l''ultima copia regolare e l''ultima Brillante sono sempre tenute. Con due dello stesso tipo puoi bruciarne una.'
   burned: Hai bruciato un {name} per {coins} monete.

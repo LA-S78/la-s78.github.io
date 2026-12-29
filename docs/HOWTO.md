@@ -1158,7 +1158,7 @@ Sign in (top right), open your account card and choose **🏰 Alliance Dashboard
 - **Reading a chart:** as on the map, hover over (or tap) a bar, slice, row or week: it
   lights up and the card under the chart shows its numbers and percentages. A tap keeps it
   until you tap it again or anywhere else.
-- **Caravan Rotor:** add players (Game Time windows optional), tap **✓ Picked** when one
+- **Caravan Rotor:** add players (Game Time windows optional), tap **Pick** when one
   gets a caravan, **🔄 New week** to start again. Tick **👥 Members can view** to let
   members see it.
 

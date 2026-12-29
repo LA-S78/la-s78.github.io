@@ -586,6 +586,7 @@ bot_lantern:
   alt_pick: "🎨 **Alternative Grafik**: Ein anderes Bild für einen Sticker, den du besitzt, für dein Album. Einmal freischalten mit {copies} Duplikaten und {coins} 🪙 (dein letztes reguläres und letztes glänzendes Exemplar werden behalten), danach kannst du zwischen den Bildern wählen."
   alt_placeholder: Alternative Grafik
   alt_kept: "-# 🎨 markiert ein Exemplar, das für eine alternative Grafik zurückgehalten wird, die du noch nicht freigeschaltet hast ({copies} Duplikate benötigt). Zusammenführen nimmt diese nie; Verbrennen oder Neuwürfeln ist deine Wahl."
+  alt_kept_spares: "-# 🎨 markiert ein Exemplar, das für eine alternative Grafik zurückgehalten wird, die du noch nicht freigeschaltet hast ({copies} Duplikate benötigt). Zusammenführen nimmt diese nie; Verbrennen ist deine Wahl."
   alt_kept_opt: "🎨 Für die alternative Grafik zurückgehalten · {text}"
   alt_kept_opt_shiny: "🎨 Alternative Grafik würde ein glänzendes verbrauchen · {text}"
   alt_kept_burn_shiny: "🎨 Dies ist eines der regulären Exemplare, die für die alternative Grafik zurückgehalten werden. Verbrennst du es, wird zum Freischalten ein 🌟 glänzendes Duplikat benötigt."

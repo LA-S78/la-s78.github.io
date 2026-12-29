@@ -35,6 +35,8 @@
 import { COLS, ROWS, STEP_MS, sparks as roundSparks } from './lantern-sparks.js';
 
 const API = '/api/dashboard';
+// The same, by way of the stamp that says when a press was made (middleware.js): for races
+const PRESS_API = '/api/press';
 // How often the page asks the server: every 30 seconds without the live news, every 5 minutes
 // with it (the news brings stokes, drops and rounds as they happen: the check only catches
 // anything missed). After 30 minutes with no touch, key or mouse it stops asking until the
@@ -268,7 +270,7 @@ async function api(method, body, { place = false, what = '1' } = {}) {
   const via = document.documentElement.classList.contains('in-discord') ? 'activity' : 'web';
   let url = `${API}?lantern=${what}${place ? '&place=1' : ''}&via=${via}`;
   if (method === 'POST') {
-    url = API;
+    url = body?.action === 'lantern-claim' ? PRESS_API : API;
     init.headers['Content-Type'] = 'application/json';
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)
@@ -281,8 +283,10 @@ async function api(method, body, { place = false, what = '1' } = {}) {
       ...(shown ? { avatar: avatar(), tab: FEED_TAB } : {}),
     });
   }
+  const sent = Date.now();
   const res = await fetch(url, init);
   const json = await res.json().catch(() => ({}));
+  if (method === 'GET') setClock(json.now, sent);
   return { ok: res.ok, status: res.status, json };
 }
 
@@ -290,6 +294,22 @@ async function api(method, body, { place = false, what = '1' } = {}) {
 
 const lang = () => document.documentElement.lang || 'en';
 const serverNow = () => Date.now() + state.skew;
+
+/**
+ * The server's clock minus this one's, closely, for a sticker shown on every page at once
+ * (takeBeacon). `skew` is late by the time an answer takes to get here, which is the very thing
+ * to leave out: here the answer's time is set against the middle of its trip, and the
+ * quickest trip of the last few is the one believed.
+ */
+const clock = { trips: [], off: 0 };
+const CLOCK_TRIPS = 8;
+function setClock(now, sent) {
+  if (typeof now !== 'number') return;
+  const got = Date.now();
+  clock.trips.push({ took: got - sent, off: now - (got + sent) / 2 });
+  clock.trips = clock.trips.slice(-CLOCK_TRIPS);
+  clock.off = clock.trips.reduce((a, b) => (b.took < a.took ? b : a)).off;
+}
 
 /** "in 3 minutes" / "5 minutes ago", in the page's language. */
 function relative(ms) {
@@ -364,6 +384,7 @@ function tick() {
   const fill = $('ln-fill');
   fill.style.width = `${Math.min(100, fuel)}%`;
   fill.classList.toggle('is-low', fuel > 0 && fuel < 25);
+  drawTip(fuel);
   $('ln-track').setAttribute('aria-valuenow', String(n));
   $('ln-track').setAttribute('aria-valuetext', t('oil', { n }));
   if (fuel > 0 && b.litSince) {
@@ -380,6 +401,10 @@ function tick() {
   const twice = lit && Boolean(b.last?.mine);
   const wait = Boolean(until) || twice;
   const stokeBtn = $('ln-stoke');
+  // (how much of the wait is over, which the button fills with; all of it while others must stoke)
+  const since = Math.max(b.last?.at || 0, b.next - (b.cooldown || 0));
+  const over = until ? (serverNow() - since) / Math.max(1, b.next - since) : 0;
+  stokeBtn.style.setProperty('--ln-over', `${Math.round(Math.min(1, Math.max(0, over)) * 100)}%`);
   stokeBtn.disabled = Boolean(wait) || state.busy;
   $('ln-brazier').disabled = Boolean(wait) || state.busy;
   $('ln-stoke-text').textContent = until
@@ -400,6 +425,22 @@ function tick() {
     });
   embers.level = now === 'roaring' ? 1 : now === 'steady' ? 0.55 : now === 'smoldering' ? 0.18 : 0;
   embers.start?.();
+}
+
+/**
+ * The flame at the end of the oil (images/lantern/bar/tip-<look>, made by _scripts/lantern_bar.py):
+ * the ordinary flame in the fire's look, red when the oil is low as the bar is. None for a player
+ * who wants less motion (77-lantern.css), and none on a dead fire.
+ */
+function drawTip(fuel) {
+  const tip = $('ln-tip');
+  const none = fuel <= 0 || calm();
+  if (tip.hidden !== none) tip.hidden = none;
+  if (none) return;
+  const look = $('ln-app').dataset.lnFlame || '';
+  const src = `/images/lantern/bar/tip-${fuel < 25 ? 'red' : isFlame(look) ? look : 'fire'}.webp`;
+  if (tip.getAttribute('src') !== src) tip.src = src;
+  tip.style.setProperty('--at', `${Math.min(100, fuel)}%`);
 }
 
 /**
@@ -523,6 +564,14 @@ function drawFire() {
 
 // --- The album ---
 
+// How long a name's longest word is, in small letters (a capital or a Cyrillic letter is about
+// 1.35 of one): its size in the album goes by it (.ln-name)
+const longestWord = (name) =>
+  Math.max(
+    ...name
+      .split(/[\s-]+/)
+      .map((w) => w.length + 0.35 * (w.match(/[\p{Lu}\p{Script=Cyrillic}]/gu) || []).length),
+  );
 const crown =
   '<svg class="ln-crown" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 14h20l-2-10-5 5-3-7-3 7-5-5z" fill="currentColor"/></svg>';
 const shield =
@@ -762,7 +811,7 @@ function drawAlbum() {
       <button type="button" class="ln-slot-btn" data-id="${esc(s.id)}" aria-label="${esc(label)}"${got ? '' : ' disabled'}>
         <span class="ln-art">${pic}${got?.n > 1 ? `<span class="ln-count">${esc(t('owned_count', { n: got.n }))}</span>` : ''}${got?.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}${fresh ? `<span class="ln-new">${esc(t('new_word'))}</span>` : ''}</span>
         <span class="ln-crown-row">${s.rank === 'R5' ? crown : ''}</span>
-        <span class="ln-name${s.name.length > 12 ? ' is-long' : ''}">${name}</span>
+        <span class="ln-name" style="--n:${got ? longestWord(s.name) : 3}">${name}</span>
         <span class="ln-rarity ln-r-${esc(s.rarity)}">${esc(rarityName(s.rarity))}</span>
       </button>
     </li>`;
@@ -960,7 +1009,7 @@ function drawAchievements() {
                 : `${outline(src)}`
             }</span>
             <span class="ln-crown-row"></span>
-            <span class="ln-name${a.name.length > 12 ? ' is-long' : ''}">${esc(a.name)}</span>
+            <span class="ln-name" style="--n:${longestWord(a.name)}">${esc(a.name)}</span>
             <span class="ln-rarity ln-achieve-level">${esc(level)}</span>
           </${a.owned ? 'button' : 'div'}>
           ${buy}
@@ -1028,6 +1077,9 @@ const num = (n) => new Intl.NumberFormat(lang()).format(n);
 const boosterName = (id) => t(`booster_${id}`);
 const upgradeName = (id) => t(`hearth_${id}`);
 const coinsBtn = (text) => `${ic('coins')}<span>${esc(text)}</span>`;
+/** On a button that buys something for good: its price, so its first press asks (asksFirst). */
+const forSale = (cost) =>
+  ` data-cost="${esc(num(cost))}" data-label="${esc(t('buy', { cost: num(cost) }))}"`;
 
 /**
  * Who's been at the fire lately (owner, 2026-12-23): one of the townsfolk on a scene's floor
@@ -1552,15 +1604,20 @@ function mallowOutcome(ev) {
 const MALLOW_NAMES = ['mallow_pale', 'mallow_golden', 'mallow_brown'];
 const MALLOW_MARKS = ['⚪', '🟡', '🟤'];
 const MALLOW_BURN_MS = 20 * 1000; // how long the page shows it burning
-/** Whether the marshmallow has just caught fire (not at a cold beacon). */
-const mallowBurning = (ev) =>
-  Boolean(
-    ev?.kind === 'mallow' &&
-      !ev.on &&
-      ev.burning &&
-      serverNow() - ev.ended < MALLOW_BURN_MS &&
-      fuelNow() > 0,
-  );
+let mallowHeard = { at: 0, since: 0 }; // when this page heard that a marshmallow (`at`) burned
+/**
+ * Whether the marshmallow has just caught fire (not at a cold beacon). Counted from when this
+ * page hears of it, up to a minute after it happened: counted from the burning itself, most
+ * pages heard too late and never showed it (owner, 2026-12-29). The server says for how long
+ * it's still news (`burning`).
+ */
+const mallowBurning = (ev) => {
+  if (ev?.kind !== 'mallow' || ev.on || !ev.burning || !(fuelNow() > 0)) return false;
+  // (a spark round hides it: its moment waits until the round is over)
+  const hidden = Boolean(state.round && !state.round.over);
+  if (hidden || mallowHeard.at !== ev.at) mallowHeard = { at: ev.at, since: Date.now() };
+  return Date.now() - mallowHeard.since < MALLOW_BURN_MS;
+};
 /** How far it has gone from one moment to another, 0 to 1, starting and ending gently. */
 const eased = (from, to) => {
   const x = Math.min(1, Math.max(0, (serverNow() - from) / (to - from)));
@@ -1781,7 +1838,7 @@ function drawTraderShape(x, coins) {
   }
   $('ln-trader-shape-act').innerHTML = x.owned
     ? `<span class="ln-title-worn">${esc(t('trader_owned'))}</span>`
-    : `<button type="button" class="btn ln-flame-btn ln-shape-btn" data-shape="${esc(x.id)}"${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: num(x.cost) }))}</button>`;
+    : `<button type="button" class="btn ln-flame-btn ln-shape-btn" data-shape="${esc(x.id)}"${forSale(x.cost)}${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: num(x.cost) }))}</button>`;
 }
 
 /** The shape's own frame and album book, in the player's colours, sold beside it. */
@@ -1793,7 +1850,7 @@ function drawTraderLooks(looks, coins) {
       if (!src) return '';
       const act = x.owned
         ? `<span class="ln-title-worn">${esc(t('trader_owned'))}</span>`
-        : `<button type="button" class="btn ln-flame-btn ln-look-btn" data-kind="${x.kind}" data-look="${esc(x.id)}"${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: x.cost }))}</button>`;
+        : `<button type="button" class="btn ln-flame-btn ln-look-btn" data-kind="${x.kind}" data-look="${esc(x.id)}"${forSale(x.cost)}${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: x.cost }))}</button>`;
       return `<div class="ln-trader-look"><img src="${src}" alt="" width="120" height="78" loading="lazy" decoding="async" referrerpolicy="no-referrer"><strong>${esc(t(`look_${x.kind}_${x.id}`))}</strong><span class="ln-title-how">${esc(t(`trader_${x.kind}_note`))}</span>${act}</div>`;
     })
     .join('');
@@ -1819,7 +1876,7 @@ function drawTrader() {
     `<div><strong>${esc(title.name)}</strong><span class="ln-booster-line">${esc(t('trader_title_note'))}</span></div>${
       title.owned
         ? `<span class="ln-title-worn">${esc(t('trader_owned'))}</span>`
-        : `<button type="button" class="btn ln-wear" data-title="${esc(title.id)}"${coins >= title.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: title.cost }))}</button>`
+        : `<button type="button" class="btn ln-wear" data-title="${esc(title.id)}"${forSale(title.cost)}${coins >= title.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: title.cost }))}</button>`
     }`;
   const gifts = g.done
     ? ''
@@ -1988,7 +2045,7 @@ function drawFlames() {
     acts.push(
       f.owned
         ? `<button type="button" class="btn ln-flame-btn" data-flame="${esc(id)}"${state.busy ? ' disabled' : ''}>${esc(t('flame_use'))}</button>`
-        : `<button type="button" class="btn ln-flame-btn" data-flame="${esc(id)}"${coins >= f.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: f.cost }))}</button>`,
+        : `<button type="button" class="btn ln-flame-btn" data-flame="${esc(id)}"${forSale(f.cost)}${coins >= f.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: f.cost }))}</button>`,
     );
   // Black's own button, when the line differs from what's worn: on (bought first), or off
   if (dark && picked.dark !== dark.on) {
@@ -1999,7 +2056,7 @@ function drawFlames() {
         : `${dot('black')}${coinsBtn(t('buy', { cost: dark.cost }))}`;
     const ok = (dark.owned || coins >= dark.cost) && !state.busy;
     acts.push(
-      `<button type="button" class="btn ln-flame-btn" data-flame="black" aria-pressed="${dark.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`,
+      `<button type="button" class="btn ln-flame-btn" data-flame="black"${dark.owned ? '' : forSale(dark.cost)} aria-pressed="${dark.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`,
     );
   }
   // Starfire's own button, the same way
@@ -2011,7 +2068,7 @@ function drawFlames() {
         : `${dot('starfire')}${coinsBtn(t('buy', { cost: star.cost }))}`;
     const ok = (star.owned || coins >= star.cost) && !state.busy;
     acts.push(
-      `<button type="button" class="btn ln-flame-btn" data-flame="starfire" aria-pressed="${star.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`,
+      `<button type="button" class="btn ln-flame-btn" data-flame="starfire"${star.owned ? '' : forSale(star.cost)} aria-pressed="${star.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`,
     );
   }
   // (one still locked isn't "your flame": its line says what unlocks it, and has no button)
@@ -2180,7 +2237,7 @@ function drawLooks() {
   const x = all.find((y) => y.key === picked.look);
   if (!x) return void ($('ln-look-pick').innerHTML = '');
   const btn = (label, ok) =>
-    `<button type="button" class="btn ln-flame-btn ln-look-btn" data-kind="${x.kind}" data-look="${esc(x.id)}"${ok && !state.busy ? '' : ' disabled'}>${label}</button>`;
+    `<button type="button" class="btn ln-flame-btn ln-look-btn" data-kind="${x.kind}" data-look="${esc(x.id)}"${x.owned ? '' : forSale(x.cost)}${ok && !state.busy ? '' : ' disabled'}>${label}</button>`;
   const action = x.worn
     ? `<span class="ln-title-worn">${esc(t('look_in_use'))}</span>`
     : x.owned
@@ -2219,7 +2276,7 @@ function drawEmberStyles() {
     .join('');
   const x = em.list.find((y) => y.id === picked.ember);
   const btn = (label, ok) =>
-    `<button type="button" class="btn ln-flame-btn ln-ember-btn" data-ember="${esc(x.id)}"${ok && !state.busy ? '' : ' disabled'}>${label}</button>`;
+    `<button type="button" class="btn ln-flame-btn ln-ember-btn" data-ember="${esc(x.id)}"${x.owned ? '' : forSale(x.cost)}${ok && !state.busy ? '' : ' disabled'}>${label}</button>`;
   $('ln-ember-pick').innerHTML = x
     ? pickLine(
         mark(x.id, ' ln-pick-art'),
@@ -2240,6 +2297,7 @@ function drawEmberStyles() {
 
 /** An ember style: used from now on, bought first if it's new to the player. */
 async function useEmber(btn) {
+  if (asksFirst(btn)) return;
   const id = btn.dataset.ember || '';
   const name = t(`ember_${id || 'sparks'}`);
   const out = await shopAction({ action: 'lantern-ember', ember: id });
@@ -2261,6 +2319,7 @@ async function toggleEmberMatch() {
 
 /** A frame or cover: shown from now on, bought first if it's new to the player. */
 async function useLook(btn) {
+  if (asksFirst(btn)) return;
   const { kind, look } = btn.dataset;
   const name = t(`look_${kind}_${look || 'none'}`);
   const out = await shopAction({ action: 'lantern-look', kind, look });
@@ -2320,6 +2379,7 @@ async function useVillager(btn) {
 
 /** A fire shape ('' : the brazier's own fire): stoked in from now on, or bought from the trader. */
 async function useShape(btn) {
+  if (asksFirst(btn)) return;
   const id = btn.dataset.shape;
   const name = t(`shape_${id || 'plain'}`);
   const out = await shopAction({ action: 'lantern-shape', shape: id });
@@ -2339,6 +2399,7 @@ async function useShape(btn) {
 
 /** A flame colour: stoked in from now on, bought first if it's new to the player. */
 async function useFlame(btn) {
+  if (asksFirst(btn)) return;
   const id = btn.dataset.flame;
   const own = FIRE_SHAPES[picked.shape]?.own;
   const name = t(own && id === own ? `shape_${own}` : `flame_${id || 'gold'}`);
@@ -2424,7 +2485,7 @@ function drawTitles() {
       return `<button type="button" class="btn ln-wear" data-title="${esc(x.id)}"${off}>${esc(t('titles_wear'))}</button>`;
     }
     if (x.kind === 'bought') {
-      return `<button type="button" class="btn ln-wear" data-title="${esc(x.id)}"${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: x.cost }))}</button>`;
+      return `<button type="button" class="btn ln-wear" data-title="${esc(x.id)}"${forSale(x.cost)}${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: x.cost }))}</button>`;
     }
     return '';
   };
@@ -2451,6 +2512,7 @@ function drawTitles() {
 
 /** Wearing a title, buying it first if it's for sale ('' = their level's). */
 async function wear(btn) {
+  if (asksFirst(btn)) return;
   const id = btn.dataset.title;
   const x = state.data.titles?.list.find((y) => y.id === id);
   const out = await shopAction({ action: 'lantern-title', title: id });
@@ -2584,7 +2646,7 @@ function drawReroll(s, got) {
   const held = altHeld(s, got);
   const kept =
     held.plain + held.shiny
-      ? `<p class="ln-reroll-note ln-alt-kept">${ic('palette')}${esc(t('alt_kept_note', { n: held.plain + held.shiny, copies: state.data.shop?.altCost?.copies ?? 2 }))}</p>`
+      ? `<p class="ln-reroll-note ln-alt-kept">${ic('palette')}${esc(t(shop?.rerollCost ? 'alt_kept_note' : 'alt_kept_note_burn', { n: held.plain + held.shiny, copies: state.data.shop?.altCost?.copies ?? 2 }))}</p>`
       : '';
   box.innerHTML = kept + reroll + burning + merging;
 }
@@ -2767,6 +2829,8 @@ function mergeFx(out) {
  * orange, for 4 seconds), the second goes ahead. True when it's the second press.
  */
 let armedTimer = null;
+/** A button's words (Black's and Starfire's have a dot of their colour before them). */
+const wordsOf = (btn) => btn.querySelector('span:not(.ln-flame-dot)');
 function pressedTwice(btn, asking) {
   if (btn.classList.contains('is-sure')) {
     clearTimeout(armedTimer);
@@ -2777,11 +2841,18 @@ function pressedTwice(btn, asking) {
   }
   document.querySelectorAll('.is-sure').forEach((b) => disarm(b));
   btn.classList.add('is-sure');
-  btn.querySelector('span').textContent = asking;
+  wordsOf(btn).textContent = asking;
   clearTimeout(armedTimer);
   armedTimer = setTimeout(() => disarm(btn), 4000);
   return false;
 }
+/**
+ * Something bought for good (a shape, frame, book, colour, ember style or title: 100 coins and
+ * up) asks before it takes the coins (owner, 2026-12-29). True when this press only asked.
+ */
+const asksFirst = (btn) =>
+  Boolean(btn.dataset.cost) &&
+  !pressedTwice(btn, t('achieve_shiny_sure', { cost: btn.dataset.cost }));
 
 /** 🔥 A spare copy burned: the first press asks, the second burns it. */
 async function doBurn(btn) {
@@ -2959,7 +3030,7 @@ async function doShowAlt(btn) {
 
 function disarm(btn) {
   btn.classList.remove('is-sure');
-  const span = btn.querySelector('span');
+  const span = wordsOf(btn);
   if (span) span.textContent = btn.dataset.label;
 }
 
@@ -3356,7 +3427,27 @@ function setSide(side) {
   } catch {
     // (private windows: the choice lasts this visit)
   }
-  drawTabs();
+  holdTabs(drawTabs);
+}
+
+/**
+ * Draws a change of tab with the tabs' bar kept where it is on the screen. A short part under it
+ * would end the page sooner and pull the bar down, so the space it lacks is left under it.
+ */
+function holdTabs(draw) {
+  const panels = $('ln-panels');
+  const top = () => document.querySelector('.ln-tabs').getBoundingClientRect().top;
+  const was = top();
+  // (what scrolls: the site's <main>, or the whole page)
+  let box = panels.parentElement;
+  while (box && !(box.scrollTop > 0)) box = box.parentElement;
+  const at = box?.scrollTop;
+  panels.style.minHeight = '';
+  draw();
+  const moved = top() - was;
+  if (!box || moved < 1) return;
+  panels.style.minHeight = `${Math.ceil(panels.offsetHeight + moved) + 1}px`;
+  box.scrollTop = at;
 }
 
 /** A tab chosen: kept on this device. */
@@ -3368,7 +3459,7 @@ function setTab(id, { focus = false } = {}) {
   } catch {
     // (private windows: the choice lasts this visit)
   }
-  drawTabs();
+  holdTabs(drawTabs);
   if (id === 'ranking') loadBoard();
   if (focus) $(`ln-tab-${state.tab}`).focus();
 }
@@ -3769,12 +3860,27 @@ function takeBeacon(d) {
     ? { ...d.beacon.last, mine: Boolean(old?.mine && old.at === d.beacon.last.at) }
     : null;
   const { event, ask } = ownEvent(was, ev);
-  state.data = { ...state.data, now: d.now, beacon: { ...d.beacon, last, event } };
+  // A sticker told ahead of its moment (`show`): kept back until then, as on every other page
+  const early = d.beacon.drop && d.show ? d.show - (Date.now() + clock.off) : 0;
+  const drop = early > 0 && !state.data.beacon?.drop ? null : d.beacon.drop;
+  if (d.beacon.drop && !drop) showLater(d.beacon, Math.min(early, SHOW_WAIT_MAX_MS));
+  state.data = { ...state.data, now: d.now, beacon: { ...d.beacon, last, event, drop } };
   state.got = Date.now();
   state.skew = d.now - state.got;
   drawFire();
   if (d.act && typeof d.act === 'object') feed(d.act);
   if (ask) check();
+}
+
+/** A sticker shown in `ms`, unless it has been claimed (or shown) by then. */
+const SHOW_WAIT_MAX_MS = 400; // (a clock that's wrong can't keep a sticker back for long)
+function showLater({ drop, lastClaim }, ms) {
+  setTimeout(() => {
+    const b = state.data?.beacon;
+    if (!b || b.drop || (b.lastClaim?.at || 0) !== (lastClaim?.at || 0)) return;
+    b.drop = drop;
+    drawFire();
+  }, ms);
 }
 
 /**
@@ -5145,6 +5251,11 @@ function start() {
     $(id).addEventListener('change', changeQuiet);
   $('ln-alert-drops-box').addEventListener('change', toggleDrops);
   $('ln-stoke').addEventListener('click', () => act('stoke'));
+  // Its streams and the oil's stand still while they're off the screen
+  if ('IntersectionObserver' in window)
+    new IntersectionObserver(([seen]) =>
+      $('ln-app').classList.toggle('is-fx-off', !seen.isIntersecting),
+    ).observe($('ln-stoke'));
   // (a picture's error doesn't bubble: caught on the way down)
   $('ln-app').addEventListener(
     'error',

@@ -93,8 +93,8 @@ There are two places to test:
       outcome says how many wishes were made and who found a sticker, in Discord too.
 - [ ] **Marshmallow:** test panel **Marshmallow now**: it's held over the fire, pale for
       30 seconds, then browns smoothly at its own speed (golden by 1:10 to 1:50, brown by 2:10 to
-      3:50; Discord's picture in steps, within a minute), and catches fire at a secret moment, 1:25
-      to 5:50 after it began: its top catches fire in the fire's colour (the ordinary flame, in any fire shape) and the black spreads down. No timer is shown anywhere. **Grab it** works once a player: 3, 8
+      3:50; Discord's picture in steps, a few seconds after each), and catches fire at a secret moment, 1:25
+      to 5:50 after it began: its top catches fire in the fire's colour (the ordinary flame, in any fire shape) and the black spreads down, for 20 seconds from when each page hears of it. No timer is shown anywhere. **Grab it** works once a player: 3, 8
       or 12 coins by its stage, now and then a sticker with a brown one; just after it burned, "Too
       late". The outcome says who grabbed theirs at each stage, in Discord too.
 - [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
@@ -266,7 +266,7 @@ Pick 3 to 5 players, ideally in different time zones.
       chance +5%" and the page's hint shows 20% a stoke, for 48 hours. On Monday the trader
       brings another title and the goal starts from 0.
 - [ ] **Flame colours:** the shop's 🔥 Flame colours lists Gold (yours) and five colours with
-      prices. Buy one: your stokes burn in it. Stoke: the game's picture in Discord and the
+      prices. Buy one (on the page the first press asks "Press again: … coins" for 4 seconds): your stokes burn in it. Stoke: the game's picture in Discord and the
       website's brazier (glow and embers too) turn your colour for everyone, until someone else
       stokes (Gold again for a player without one). Choose Gold to go back.
 - [ ] **Frames and covers:** the shop's 🖼️ Frames and covers lists Ring of Fire (250) and

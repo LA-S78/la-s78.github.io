@@ -33,6 +33,7 @@ import { inLocale, language, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
 import { RANGES, STATS, lastWeek, leaderboard, periods } from './_lantern_stats.js';
 import { track } from './_lantern_engage.js';
+import { discordPressAt } from './_press_stamp.js';
 import {
   TITLE_IDS,
   TRADER_COST,
@@ -70,6 +71,7 @@ import {
   dry,
   eventView,
   kindling,
+  mallowChanges,
   rollEvent,
   stewardEvent,
   search,
@@ -1179,9 +1181,35 @@ export async function checkLanternShown({ site, env = process.env, now = Date.no
   if (!post?.channel || !post?.message) return { skipped: 'no message' };
   if (round) return { skipped: 'spark round' }; // the round has the message; it restores it
   const nowShown = shownAs(beacon, now, theme.id);
-  if (nowShown === shown) return { shown };
-  await refreshPost(site, env, now);
-  return { shown: nowShown, was: shown, edited: true };
+  if (nowShown !== shown) await refreshPost(site, env, now);
+  followMallow({ beacon, site, theme: theme.id, env, now });
+  return nowShown === shown ? { shown } : { shown: nowShown, was: shown, edited: true };
+}
+
+/**
+ * The marshmallow changes at moments of its own, not on the minute, so the message and the pages
+ * ran up to a minute late (owner, 2026-12-29: "Yes, add all of the proposed changes"). So the
+ * check waits, behind its answer, for each change due before the next check, and redraws the
+ * message as it comes: that tells the pages too when it burns (`postRecaps`). The picture it
+ * will need is made meanwhile. Nothing says beforehand when that is: not the answer, not the log.
+ * Where a function can't go on after its answer, the next check redraws it, as before.
+ */
+const CHECK_EVERY_MS = 60 * 1000;
+const AFTER_MS = 150; // (just past the moment, so every clock agrees it has come)
+function followMallow({ beacon, site, theme, env, now }) {
+  const waitUntil = getWaitUntil();
+  if (!waitUntil) return;
+  const due = mallowChanges(beacon, now).filter((at) => at - now <= CHECK_EVERY_MS);
+  if (!due.length) return;
+  waitUntil(
+    (async () => {
+      for (const at of due) await artReady(beacon, at + AFTER_MS, site, theme, env);
+      for (const at of due) {
+        await new Promise((done) => setTimeout(done, Math.max(0, at + AFTER_MS - Date.now())));
+        await refreshPost(site, env);
+      }
+    })().catch((err) => console.error('Lantern: the marshmallow was not redrawn:', err.message)),
+  );
 }
 
 /** Runs the message's update after the answer where Vercel allows it, else before. */
@@ -1386,7 +1414,8 @@ async function doRefresh(ctx, { site }) {
  * by an edit of the current one, so presses on it would edit for nothing).
  */
 async function redrawStale(site, pressedId, env = process.env) {
-  const post = await readPost({ env });
+  // (fresh: a message moved within the last minute isn't in every server's memory yet)
+  const post = await readPost({ env, fresh: true });
   if (!post?.message || String(post.message) !== String(pressedId)) return;
   const [first] = await store([['SET', `${lanternPrefix(env)}redraw`, '1', 'NX', 'PX', '3000']]);
   if (first !== 'OK') return;
@@ -1571,13 +1600,40 @@ export async function tellWinners(out, { site, presser, env = process.env } = {}
   );
 }
 
+/**
+ * A Claim pressed well after the sticker went, in the log: whether Discord's own copy of the
+ * message (sent with the press) still had the button, or only the player's app did. No names.
+ */
+const LATE_CLAIM_MS = 3000; // (sooner is the ordinary race for a sticker)
+function noteLateClaim(message, lastClaim) {
+  const late = Date.now() - (lastClaim?.at || Date.now());
+  if (late < LATE_CLAIM_MS) return;
+  const kept = (message.components || [])
+    .flatMap((row) => row.components || [])
+    .some((c) => c.custom_id === 'lantern:claim');
+  console.warn(
+    `Lantern: Claim pressed ${Math.round(late / 1000)} s after the last claim;`,
+    kept ? 'Discord still had the button' : 'only their app still showed it',
+  );
+}
+
 async function doClaim(ctx, { uid, name, site }) {
-  const out = await claim({ uid, name, avatar: avatarUrl(ctx.interaction) });
+  const at = discordPressAt(ctx.interaction.id);
+  const out = await claim({ uid, name, avatar: avatarUrl(ctx.interaction), at });
   await (out.gone
     ? count(uid, 'late', { dropAt: out.lastClaim?.dropAt })
     : count(uid, 'claim', { ms: out.after, dropAt: out.dropAt }));
   const text = claimNotice(out, { time: discordTime }).join('\n');
-  if (out.gone) return sendEphemeralMessage(ctx.res, text);
+  if (out.gone) {
+    // They were shown a Claim button for a sticker that's gone, so the message is redrawn, as
+    // for a late stoke (owner, 2026-12-29: "the option remains long after a user's failed claim")
+    const { message } = ctx.interaction;
+    if (message?.id) {
+      noteLateClaim(message, out.lastClaim);
+      await afterAnswer(() => redrawStale(site, message.id));
+    }
+    return sendEphemeralMessage(ctx.res, text);
+  }
   const { sticker, shiny, spare } = out;
   await afterAnswer(() => refreshPost(site));
   return privately(ctx.res, {
@@ -1661,7 +1717,10 @@ function rerollChoice(p, stickers) {
   if (alts.length) {
     text.push(say('bot_lantern.alt_pick', { copies: ALT_COST.copies, coins: ALT_COST.coins }));
   }
-  if (kinds(all).some(needed)) text.push(say('bot_lantern.alt_kept', { copies: ALT_COST.copies }));
+  if (kinds(all).some(needed)) {
+    const note = rerollOn() ? 'bot_lantern.alt_kept' : 'bot_lantern.alt_kept_spares';
+    text.push(say(note, { copies: ALT_COST.copies }));
+  }
   const menu = (id, placeholder, options) => ({
     type: 1,
     components: [{ type: 3, custom_id: id, placeholder, options: options.slice(0, 25) }],
@@ -3798,7 +3857,7 @@ async function postAnew(channel, site, env = process.env) {
 async function postAnewNow(channel, site, env) {
   const auth = { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}` };
   const now = Date.now();
-  const [{ beacon, hearth }, theme] = await Promise.all([
+  const [{ raw, beacon, hearth }, theme] = await Promise.all([
     readBeacon({ env }),
     readTheme({ env, now }),
   ]);
@@ -3817,9 +3876,56 @@ async function postAnewNow(channel, site, env) {
       signal: AbortSignal.timeout(3000),
     }).catch(() => null);
   }
+  // A claim or a stoke while it was being posted was drawn into the old message, and the new
+  // one kept its Claim button until the next check, up to a minute (2026-12-29)
+  const after = await readBeacon({ env }).catch(() => null);
+  if (after && after.raw !== raw) await refreshPost(site, env);
+  getWaitUntil()?.(pictureShown({ channel, message, site, env }));
   // Not pinned (owner, 2026-12-21): it comes back down with events and spark rounds, and each
   // pin left a "pinned a message" notice in the channel
   return { ok: true, message };
+}
+
+/**
+ * A message just posted has its picture (owner, 2026-12-29: "Sometimes when reposted in Discord
+ * using /fire, the gif doesn't appear until refreshed"). Discord fetches it after the message is
+ * up, and at times gives up and keeps it with no size (discord-api-docs issue 6694), which shows
+ * nothing until the message is edited. So it is looked at behind the answer, and redrawn while
+ * the picture is missing: twice at most. Never throws.
+ */
+const LOOK_AFTER_MS = [2500, 4000, 5000];
+async function pictureShown({ channel, message, site, env }) {
+  let missing = false;
+  let seen = 0;
+  try {
+    for (const [i, wait] of LOOK_AFTER_MS.entries()) {
+      await new Promise((done) => setTimeout(done, wait));
+      const res = await fetch(`${API}/channels/${channel}/messages/${message}`, {
+        headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}` },
+        signal: AbortSignal.timeout(3000),
+      });
+      // (404: posted anew since, and looked at there)
+      if (!res.ok) {
+        if (res.status !== 404) console.warn('Lantern: new message not looked at:', res.status);
+        return;
+      }
+      const image = (await res.json()).embeds?.find((e) => e.image)?.image;
+      // (none: a spark round has the message, with a picture of its own)
+      if (!image) return;
+      if (image.width && image.height) {
+        // (looked at twice: Discord may take the size away again a moment later)
+        if (missing) console.warn('Lantern: the picture shows after a redraw');
+        if (missing || ++seen === 2) return;
+        continue;
+      }
+      missing = true;
+      const last = i === LOOK_AFTER_MS.length - 1;
+      console.warn(`Lantern: new message without its picture${last ? ', given up' : ', redrawn'}`);
+      if (!last) await refreshPost(site, env);
+    }
+  } catch (err) {
+    console.warn('Lantern: new message not looked at:', err.message);
+  }
 }
 
 /**

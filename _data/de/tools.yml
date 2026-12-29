@@ -197,7 +197,7 @@ caravan:
   add_players: Füge unten Spieler hinzu.
   no_players: Noch keine Spieler.
   flexible: flexibel
-  pick: "✓ Auswählen"
+  pick: "Auswählen"
   back_to_available: Zurück zu „Verfügbar“
   name: Name
   from: Von (Game Time)
@@ -2149,7 +2149,6 @@ lantern_engage:
   push_off: 'Live-Updates: aus. Kein verwendbarer Ably-Schlüssel (ABLY_API_KEY in Vercel), daher prüfen Seiten nur alle 30 Sekunden und zeigen Sticker verspätet an.'
   device_on: 'Handy-Benachrichtigungen: an, mit Schlüssel …{key}. {n} Geräte angemeldet.'
   device_off: 'Handy-Benachrichtigungen: aus. VAPID_PUBLIC_KEY und VAPID_PRIVATE_KEY sind in Vercel nicht festgelegt (Tab „Seite“ → „Schlüssel-Ersteller“).'
-  hold_wait_200: 'Sticker-Timing: an. Ein Sticker erscheint auf der Website etwa 0,2 Sekunden, nachdem Discord ihn hat, weil Discord einen Moment braucht, um ihn seinen Spielern anzuzeigen.'
   hold_off: 'Sticker-Timing: aus. Ein Sticker erscheint auf der Website, sobald er fällt, kurz bevor Discord ihn hat.'
   hold_turn_off: Ausschalten
   hold_turn_on: Einschalten
@@ -2911,6 +2910,7 @@ lantern:
   burn_sure_alt_shiny: Alternative Grafik würde dann eine glänzende Kopie nehmen. Erneut drücken, um ihn zu verbrennen · +{coins}
   reroll_sure_alt_shiny: Alternative Grafik würde dann eine glänzende Kopie nehmen. Erneut drücken, um ihn neu zu würfeln
   alt_kept_note: "{n} deiner Duplikate werden für die alternative Grafik dieses Stickers behalten (sie benötigt {copies}). Zusammenführen nimmt sie nie. Verbrennen oder neu würfeln liegt bei dir: es wird zuerst nachgefragt."
+  alt_kept_note_burn: "{n} deiner Duplikate werden für die alternative Grafik dieses Stickers behalten (sie benötigt {copies}). Zusammenführen nimmt sie nie. Verbrennen liegt bei dir: es wird zuerst nachgefragt."
   spare_keep_last: 'Du kannst nur ein Duplikat neu würfeln oder verbrennen: deine letzte reguläre Kopie und deine letzte glänzende werden immer behalten. Mit zwei der gleichen Sorte kannst du eine tauschen oder verbrennen.'
   spare_keep_last_burn: 'Du kannst nur ein Duplikat verbrennen: deine letzte reguläre Kopie und deine letzte glänzende werden immer behalten. Mit zwei der gleichen Sorte kannst du eine verbrennen.'
   burned: Du hast einen {name} für {coins} Münzen verbrannt.

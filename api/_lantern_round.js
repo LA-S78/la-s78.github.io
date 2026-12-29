@@ -3,7 +3,8 @@
 // Discord, now and then, sparks rise from the beacon and WLO races to catch them.
 //
 //   - A stoke has a ROUND_CHANCE of starting one, at most one per ROUND_GAP_MS (a Steward can
-//     start one at any time with /lantern action:sparks, but never two at once).
+//     start one at any time with /lantern action:sparks, but never two at once), and none while
+//     an event runs: one won then is saved for the first stoke after it (owner, 2026-12-29).
 //   - It runs in the game's own message (owner: "use it in the game's message", as the tree
 //     game): for ROUND_STEPS steps the message's picture is the beacon's scene with five
 //     coloured lanterns across the top and sparks rising towards them
@@ -34,6 +35,8 @@
 //   spark              JSON { id, seed, start, steps, channel, message, site, theme }: the latest
 //   spark-lock         set while a round runs (the message isn't redrawn meanwhile)
 //   spark-gap          set for ROUND_GAP_MS after a round starts from a stoke
+//   spark-saved        set when a stoke wins a round during an event: the first stoke with no
+//                      event on starts it (a day at most)
 //   spark:<id>:caught  hash spark index → uid (who caught it)
 //   spark:<id>:score   hash uid → sparks caught;  spark:<id>:names  uid → name
 //   spark:<id>:shiny   hash uid → Shiny found ("sticker|rarity|xp", comma-separated)
@@ -62,7 +65,7 @@ import { flameOf } from './_lantern_flames.js';
 import { ROUND_STEPS, STEP_MS, sparkInReach, stepAt } from './_lantern_sparks.js';
 import { LANTERN_EMOJI, drawSparkFrame } from './_lantern_sparkpic.js';
 import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
-import { giftChance } from './_lantern_events.js';
+import { eventOn, giftChance } from './_lantern_events.js';
 import { stickerCard } from './_lantern_notice.js';
 import { alertLater } from './_lantern_alerts.js';
 
@@ -89,6 +92,7 @@ const keys = (env, id = '') => {
     lock: `${p}spark-lock`,
     last: `${p}spark-last`,
     gap: `${p}spark-gap`,
+    saved: `${p}spark-saved`,
     // Everything about a round's catches in one hash, read in one command at each of its
     // steps (2026-12-19: five hashes made a round cost ~100 commands): fields
     // c:<spark index> = who caught it, s:<uid> = their score, n:<uid> = their name,
@@ -398,8 +402,21 @@ export async function startRound({
   env = process.env,
 }) {
   const inMessage = Boolean(post?.channel && post?.message);
-  if (!force && (!fromStokes || rand() >= ROUND_CHANCE)) return null;
+  if (!force && !fromStokes) return null;
   const k = keys(env);
+  if (!force) {
+    // Won by this stoke's dice, or saved by one during an event
+    const won = rand() < ROUND_CHANCE;
+    if (!won && !(await store([['EXISTS', k.saved]], { env }))[0]) return null;
+    // Not while an event runs: the round takes the message, and with it the event's picture and
+    // buttons, for 30 seconds. A win is saved for the first stoke with no event on, one at most,
+    // and only if a round could have started now (owner, 2026-12-29)
+    if (eventOn((await readBeacon({ env })).beacon, now)) {
+      if (won && !(await store([['EXISTS', k.gap]], { env }))[0])
+        await store([['SET', k.saved, String(now), 'EX', DAY_S]], { env });
+      return null;
+    }
+  }
   // The gap first (a stoke's round only), then the lock: a refused gap takes no lock
   if (!force) {
     const [gap] = await store([['SET', k.gap, String(now), 'NX', 'PX', ROUND_GAP_MS]], { env });
@@ -458,6 +475,7 @@ export async function startRound({
     [
       ['SET', k.round, JSON.stringify(round), 'EX', DAY_S],
       ['DEL', k.last], // the last round's catches make way for this one's
+      ...(force ? [] : [['DEL', k.saved]]), // (a saved round has now had its turn)
     ],
     { env },
   );

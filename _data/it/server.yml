@@ -586,6 +586,7 @@ bot_lantern:
   alt_pick: "🎨 **Arte alternativa**: un'immagine diversa di un adesivo che possiedi, per il tuo album. Sbloccala una volta con {copies} copie duplicate e {coins} 🪙 (l'ultima copia normale e l'ultima Brillante sono conservate), poi mostra l'immagine che preferisci."
   alt_placeholder: Arte alternativa
   alt_kept: "-# 🎨 indica una copia conservata per un'arte alternativa che non hai sbloccato ({copies} copie duplicate ciascuna). La fusione non le prende mai; bruciare o rilanciare una copia è una tua scelta."
+  alt_kept_spares: "-# 🎨 indica una copia conservata per un'arte alternativa che non hai sbloccato ({copies} copie duplicate ciascuna). La fusione non le prende mai; bruciare una copia è una tua scelta."
   alt_kept_opt: "🎨 Conservato per arte alternativa · {text}"
   alt_kept_opt_shiny: "🎨 L'arte alternativa prenderebbe un Brillante · {text}"
   alt_kept_burn_shiny: "🎨 Questa è una delle copie normali conservate per la sua arte alternativa. Bruciala e lo sblocco dell'arte alternativa prenderà una copia 🌟 Brillante al suo posto."

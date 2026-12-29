@@ -197,7 +197,7 @@ caravan:
   add_players: Aşağıdan oyuncu ekleyin.
   no_players: Henüz oyuncu yok.
   flexible: esnek
-  pick: "✓ Seç"
+  pick: "Seç"
   back_to_available: Müsait olanlara geri al
   name: İsim
   from: Başlangıç (Game Time)
@@ -2149,7 +2149,6 @@ lantern_engage:
   push_off: 'Canlı güncellemeler: kapalı. Kullanılabilir Ably anahtarı yok (Vercel''de ABLY_API_KEY), bu yüzden sayfalar sadece 30 saniyede bir kontrol eder ve çıkartmaları geç gösterir.'
   device_on: 'Telefon bildirimleri: açık, anahtar …{key} ile. {n} cihaz kayıtlı.'
   device_off: 'Telefon bildirimleri: kapalı. VAPID_PUBLIC_KEY ve VAPID_PRIVATE_KEY, Vercel''de ayarlanmamış (Site sekmesi → Anahtar oluşturucu).'
-  hold_wait_200: 'Çıkartma zamanlaması: açık. Bir çıkartma web sitesinde Discord''a ulaştıktan yaklaşık 0,2 saniye sonra görünür, çünkü Discord''un onu oyuncularına göstermesi biraz zaman alır.'
   hold_off: 'Çıkartma zamanlaması: kapalı. Bir çıkartma düştüğü anda, Discord''dan biraz önce web sitesinde görünür.'
   hold_turn_off: Kapat
   hold_turn_on: Aç
@@ -2911,6 +2910,7 @@ lantern:
   burn_sure_alt_shiny: Alternatif görsel daha sonra Parlak bir kopya alırdı. Yakmak için tekrar basın · +{coins}
   reroll_sure_alt_shiny: Alternatif görsel daha sonra Parlak bir kopya alırdı. Yeniden çevirmek için tekrar basın
   alt_kept_note: 'Yedek kopyalarınızdan {n} tanesi bu çıkartmanın alternatif görseli için saklanıyor ({copies} gerektirir). Birleştirme asla onları almaz. Yakmak veya yeniden çevirmek sizin kararınız: önce soracaktır.'
+  alt_kept_note_burn: 'Yedek kopyalarınızdan {n} tanesi bu çıkartmanın alternatif görseli için saklanıyor ({copies} gerektirir). Birleştirme asla onları almaz. Yakmak sizin kararınız: önce soracaktır.'
   spare_keep_last: 'Sadece bir yedeği yeniden çevirebilir veya yakabilirsiniz: son normal kopyanız ve son Parlak kopyanız her zaman saklanır. Aynı türden iki tane ile birini takas edebilir veya yakabilirsiniz.'
   spare_keep_last_burn: 'Sadece bir yedeği yakabilirsiniz: son normal kopyanız ve son Parlak kopyanız her zaman saklanır. Aynı türden iki tane ile birini yakabilirsiniz.'
   burned: "{coins} jeton için bir {name} yaktınız."

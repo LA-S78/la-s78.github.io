@@ -586,6 +586,7 @@ bot_lantern:
   alt_pick: "🎨 **Arte alternativo**: una imagen diferente de una pegatina que tienes, para tu álbum. Desbloquéala una vez con {copies} copias de repuesto y {coins} 🪙 (tu última copia normal y tu última Brillante se mantienen), luego muestra la imagen que prefieras."
   alt_placeholder: Arte alternativo
   alt_kept: "-# 🎨 marca una copia mantenida para arte alternativo que aún no has desbloqueado ({copies} copias de repuesto cada una). Fusionar nunca toma esas; quemar o relanzar una es tu elección."
+  alt_kept_spares: "-# 🎨 marca una copia mantenida para arte alternativo que aún no has desbloqueado ({copies} copias de repuesto cada una). Fusionar nunca toma esas; quemar una es tu elección."
   alt_kept_opt: "🎨 Mantenida para arte alternativo · {text}"
   alt_kept_opt_shiny: "🎨 El arte alternativo tomaría una Brillante · {text}"
   alt_kept_burn_shiny: "🎨 Esta es una de las copias normales mantenidas para su arte alternativo. Quémala y desbloquear el arte alternativo tomará una copia 🌟 Brillante en su lugar."
