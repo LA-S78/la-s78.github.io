@@ -9,6 +9,10 @@
       "destination": "/reset.html"
     },
     {
+      "source": "/api/press",
+      "destination": "/api/dashboard"
+    },
+    {
       "source": "/.well-known/assetlinks.json",
       "destination": "/assetlinks.json"
     },

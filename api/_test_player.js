@@ -36,6 +36,7 @@ import crypto from 'crypto';
 import { store } from './_map_session.js';
 import { gistJson, isGistConfigured, readGist, writeGist } from './_gist.js';
 import { lanternPrefix, testChange } from './_lantern.js';
+import { pagePressAt } from './_press_stamp.js';
 import { EVENT_POOL, testEvent } from './_lantern_events.js';
 import { lanternPage } from './_lantern_page.js';
 import { viewerAccess } from './_dashboard.js';
@@ -270,6 +271,9 @@ export async function testPlayerPage(req, res, { dashboard }) {
       sandbox,
       build: BUILD.id,
       players: Object.keys(PLAYERS),
+      // Asked for as /api/press: how long before now the press was stamped (0: no good stamp)
+      stamped: Date.now() - pagePressAt(req),
+      via: String(req.headers?.['x-vercel-id'] || ''),
       ...(set ? { set } : {}),
     });
   });

@@ -33,6 +33,7 @@ import { inLocale, language, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
 import { RANGES, STATS, lastWeek, leaderboard, periods } from './_lantern_stats.js';
 import { track } from './_lantern_engage.js';
+import { discordPressAt } from './_press_stamp.js';
 import {
   TITLE_IDS,
   TRADER_COST,
@@ -1617,7 +1618,8 @@ function noteLateClaim(message, lastClaim) {
 }
 
 async function doClaim(ctx, { uid, name, site }) {
-  const out = await claim({ uid, name, avatar: avatarUrl(ctx.interaction) });
+  const at = discordPressAt(ctx.interaction.id);
+  const out = await claim({ uid, name, avatar: avatarUrl(ctx.interaction), at });
   await (out.gone
     ? count(uid, 'late', { dropAt: out.lastClaim?.dropAt })
     : count(uid, 'claim', { ms: out.after, dropAt: out.dropAt }));

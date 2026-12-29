@@ -2234,7 +2234,7 @@ lantern_engage:
   push_off: "Live updates: off. No usable Ably key (ABLY_API_KEY in Vercel), so pages only check every 30 seconds and see stickers late."
   device_on: "Phone alerts: on, with key …{key}. {n} devices signed up."
   device_off: "Phone alerts: off. VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY aren't set in Vercel (Site tab → Key maker)."
-  hold_wait_200: "Sticker timing: on. A sticker shows on the website about 0.2 seconds after Discord has it, because Discord takes a moment to show it to its players."
+  hold_wait_together: "Sticker timing: on. A sticker shows on every open page at the same moment, about a quarter of a second after Discord has it, because Discord takes a moment to show it to its players."
   hold_off: "Sticker timing: off. A sticker shows on the website as soon as it falls, a little before Discord has it."
   hold_turn_off: "Turn off"
   hold_turn_on: "Turn on"
