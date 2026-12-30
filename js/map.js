@@ -1164,6 +1164,67 @@ export function togglePlannerMode(active, svgRoot = null) {
   updateProposalUI();
 }
 
+/**
+ * The Planner Mode button, turning it on: what to start from (owner, 2026-12-30) - this
+ * device's plan when it has one, the live map, or a clean map (every territory unclaimed).
+ * The last two replace the plan kept on this device, so with one there they ask first; No goes
+ * back to the choice. Only the button asks: a reload or a shared plan link opens as it was.
+ */
+let choosingStart = false;
+export async function openPlanner(svgRoot = null) {
+  if (choosingStart || board || isPlannerActive) return;
+  choosingStart = true;
+  try {
+    for (;;) {
+      const season = mapSeason();
+      // Without the live map (offline, first visit) what the plan changes can't be counted:
+      // any plan kept here counts, so it's never replaced unasked
+      const mine = planChangeCount() || (mapState.alliances ? 0 : Object.keys(savedPlan()).length);
+      const from = await window.siteDialog.choose('', {
+        title: tm('start_title'),
+        choices: [
+          ...(mine
+            ? [
+                {
+                  value: 'plan',
+                  label: tm('show_plan'),
+                  hint: window.tn('map_planner.start_plan_hint', mine),
+                },
+              ]
+            : []),
+          { value: 'live', label: tm('start_live'), hint: tm('start_live_hint') },
+          { value: 'clean', label: tm('start_clean'), hint: tm('start_clean_hint') },
+        ],
+      });
+      if (!from) return;
+      if (from !== 'plan' && mine) {
+        const yes = await window.siteDialog.confirm(window.tn('map_planner.start_replace', mine), {
+          ok: tm('start_replace_ok'),
+          danger: true,
+        });
+        if (!yes) continue;
+      }
+      // Meanwhile a session's board opened, or the map moved to the other season's: its plan
+      // isn't the one asked about
+      if (board) return;
+      if (mapSeason() !== season) continue;
+      if (from !== 'plan') {
+        try {
+          if (from === 'live') localStorage.removeItem(draftKey());
+          else {
+            const clean = Object.fromEntries(cities.map((c) => [c.id, { owner: 'Unclaimed' }]));
+            localStorage.setItem(draftKey(), JSON.stringify(clean));
+          }
+        } catch (e) {}
+      }
+      togglePlannerMode(true, svgRoot || getSvgRoot());
+      return;
+    }
+  } finally {
+    choosingStart = false;
+  }
+}
+
 /** Live / My plan, inside Planner Mode. */
 export function showLiveMap(live, svgRoot = null) {
   if (!isPlannerActive) return;
@@ -1676,7 +1737,8 @@ export function bindMapControls(svgRoot = null) {
     btnDraft.dataset.bound = 'true';
     btnDraft.addEventListener('click', (e) => {
       e.preventDefault();
-      togglePlannerMode(!isPlannerActive, svgRoot || getSvgRoot());
+      if (isPlannerActive) togglePlannerMode(false, svgRoot || getSvgRoot());
+      else openPlanner(svgRoot);
     });
   }
 
