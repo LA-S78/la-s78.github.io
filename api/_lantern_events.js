@@ -56,6 +56,7 @@
 
 import {
   bestLevel,
+  bestLit,
   burnOf,
   levelFor,
   whenCold,
@@ -729,6 +730,7 @@ export function applyChip(b, { uid, name, n, now, rand = Math.random, stickers =
       litSince,
       level: levelFor(now - litSince),
       best: Math.max(bestLevel(b, now), levelFor(now - litSince)),
+      bestFor: Math.max(bestLit(b, now), now - litSince),
       rescues: (Number(ev.step) || 0) + 1,
       rescueAt: now,
       rescueLevel: levelFor(kept),
@@ -741,7 +743,15 @@ export function applyChip(b, { uid, name, n, now, rand = Math.random, stickers =
       ...b,
       fuel,
       at: now,
-      ...(relit ? { litSince: now, level: 1, best: bestLevel(b, now), ...lostFire(b) } : {}),
+      ...(relit
+        ? {
+            litSince: now,
+            level: 1,
+            best: bestLevel(b, now),
+            bestFor: bestLit(b, now),
+            ...lostFire(b),
+          }
+        : {}),
       event,
     };
   }

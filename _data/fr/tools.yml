@@ -2407,7 +2407,6 @@ lantern:
   fact_next: Niveau suivant
   fact_next_top: Niveau maximum
   fact_best: Meilleure série
-  fact_best_value: Niveau {level}
   fact_cold: S'éteint
   fact_last: Dernière alimentation
   fact_last_value: "{name}, {when}"

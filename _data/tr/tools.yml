@@ -2407,7 +2407,6 @@ lantern:
   fact_next: Sonraki seviye
   fact_next_top: En üst seviye
   fact_best: En iyi seri
-  fact_best_value: Seviye {level}
   fact_cold: Sönme süresi
   fact_last: Son körükleme
   fact_last_value: "{name}, {when}"

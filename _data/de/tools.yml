@@ -2407,7 +2407,6 @@ lantern:
   fact_next: Nächste Stufe
   fact_next_top: Höchste Stufe
   fact_best: Beste Serie
-  fact_best_value: Stufe {level}
   fact_cold: Wird kalt
   fact_last: Zuletzt geschürt
   fact_last_value: "{name}, {when}"
