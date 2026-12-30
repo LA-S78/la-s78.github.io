@@ -159,6 +159,31 @@ export function claimNotice(out, { time, now = Date.now(), brief = false }) {
   return lines.filter(Boolean);
 }
 
+/** A length of days in words: "3 days". */
+export const days = (n) => sayCount('bot_lantern.days', n);
+
+/** A streak milestone's reward in words (api/_lantern_miles.js prizeOf). */
+export const milePrize = ({ coins, sticker, shiny }) =>
+  say(`bot_lantern.mile_prize_${shiny ? 'shiny' : sticker ? 'sticker' : 'coins'}`, { n: coins });
+
+/** A streak milestone claimed (api/_lantern_miles.js claimMile), or why it wasn't. */
+export function mileNotice(out) {
+  if (out.result !== 'ok') return [say(`bot_lantern.mile_${out.result}`, out)];
+  const lines = [
+    say('bot_lantern.n_mile', { time: days(out.day), coins: out.coins, total: out.coinsTotal }),
+  ];
+  if (out.sticker)
+    lines.push(
+      say(out.duplicate ? 'bot_lantern.n_mile_dupe' : 'bot_lantern.n_mile_new', {
+        name: out.sticker.name,
+        rarity: rarityName(out.rarity) + (out.shiny ? say('bot_lantern.shiny_word') : ''),
+        xp: out.xp,
+      }),
+      levelUpLine(out.xpTotal, out.xp),
+    );
+  return [...lines, ...earnedLines(out.achieved)].filter(Boolean);
+}
+
 /** A sticker's tag before its name: its alliance, 🦸 a hero, ⏳ from an era, 🔥 from this game, 🎲 an extra, 🌍 from afar. */
 export const tagOf = (s) =>
   isHero(s)

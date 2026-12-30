@@ -503,6 +503,17 @@ strings: [lantern]
           </section>
           </details>
 
+          <!-- The streak's milestones and the reward waiting (owner, 2026-12-30; js/lantern.js
+               drawMiles). Its last line and its button are as tall as each other: nothing moves -->
+          <section class="ln-miles" id="ln-miles" aria-labelledby="ln-miles-title" hidden>
+            <div class="ln-miles-head"><h3 id="ln-miles-title">{{ "lantern.mile_title" | t }}</h3><span id="ln-miles-when"></span></div>
+            <ol class="ln-miles-steps" id="ln-miles-steps"></ol>
+            <div class="ln-miles-foot">
+              <p id="ln-miles-mine"></p>
+              <button type="button" class="btn ln-miles-claim" id="ln-miles-claim" hidden></button>
+            </div>
+          </section>
+
           <dl class="ln-facts">
             <div><dt>{{ "lantern.fact_next" | t }}</dt><dd id="ln-next"></dd></div>
             <div><dt>{{ "lantern.fact_best" | t }}</dt><dd id="ln-best"></dd></div>

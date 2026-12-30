@@ -114,6 +114,9 @@ import {
   waitNotice,
   stickerCard,
   tagOf,
+  days,
+  milePrize,
+  mileNotice,
 } from './_lantern_notice.js';
 import {
   LANTERN_SET,
@@ -126,6 +129,16 @@ import {
   isGuest,
   stickerAlliance,
 } from './_lantern_stickers.js';
+import {
+  MILE_STOKES,
+  claimMile,
+  mileFor,
+  mileReached,
+  nextDay,
+  placeMileCard,
+  prizeOf,
+  readMileCard,
+} from './_lantern_miles.js';
 import { catchSpark, lastRound, roundRunning, runRound, startRound } from './_lantern_round.js';
 import {
   RARITIES,
@@ -1216,6 +1229,126 @@ async function postWeek(channel, now, env = process.env) {
 }
 
 /**
+ * A streak milestone's card (owner, 2026-12-30; api/_lantern_miles.js), as English as every shared
+ * post: the reward, who it's for, and its Claim button. Always as tall, however many claim, so
+ * nothing above it moves (owner: "Moving that at all could cause upsets").
+ */
+const mileCard = ({ id, day }, n) =>
+  inLocale('en', () => ({
+    embeds: [
+      {
+        title: say('bot_lantern.mile_title', { time: days(day) }),
+        color: GOLD,
+        description: [
+          say(day === 1 ? 'bot_lantern.mile_text_first' : 'bot_lantern.mile_text', {
+            need: MILE_STOKES,
+            prize: milePrize(prizeOf(day)),
+          }),
+          '',
+          say('bot_lantern.mile_claims', { n }),
+          `-# ${say('bot_lantern.mile_next', {
+            time: days(nextDay(day)),
+            prize: milePrize(prizeOf(nextDay(day))),
+          })}`,
+        ].join('\n'),
+      },
+    ],
+    components: [{ type: 1, components: [mileButton(id)] }],
+    allowed_mentions: { parse: [] },
+  }));
+const mileButton = (id) => ({
+  type: 2,
+  style: 3,
+  custom_id: `lantern:mile:${id}`,
+  emoji: { name: '🏅' },
+  label: say('bot_lantern.mile_btn'),
+});
+
+/**
+ * A milestone just reached: its card posted once, by whichever check comes first. A new message
+ * moves the game's own up, so it waits while players may be pressing there (a sticker, an event
+ * or a spark round), MILE_WAIT_MS at most. One reached longer ago than MILE_LATE_MS isn't told
+ * (the page and the album still offer it): so nothing from before the milestones began is either.
+ */
+const MILE_WAIT_MS = 30 * 60 * 1000;
+const MILE_LATE_MS = 2 * 3600 * 1000;
+let mileTold = ''; // (this server's memory: most checks ask the store nothing)
+async function postMile(channel, beacon, now, env = process.env) {
+  const m = mileReached(beacon, now);
+  if (!m || now - m.at > MILE_LATE_MS) return;
+  const tag = `mile:${m.id}`;
+  const mine = lanternPrefix(env) + tag;
+  if (mileTold === mine) return;
+  try {
+    const busy =
+      beacon.drop ||
+      eventView(beacon, null, now)?.on ||
+      unsettled(beacon, now) ||
+      (await roundRunning({ env }));
+    if (busy && now - m.at < MILE_WAIT_MS) return;
+    if (await firstRecap(tag, { env })) {
+      const card = await readMileCard({ env });
+      const r = await sendMessage(channel, mileCard(m, card?.id === m.id ? card.n : 0));
+      if (!r.ok) {
+        console.error('Lantern: the milestone was not posted:', r.status);
+        await forgetRecap(tag, { env });
+        return;
+      }
+      const { id: message } = await r.json();
+      await placeMileCard({ id: m.id, channel, message }, { env });
+    }
+    mileTold = mine;
+  } catch (err) {
+    console.error('Lantern: the milestone was not posted:', err.message);
+  }
+}
+
+/** A claim counted on the milestone's card, after the answer. Errors are logged. */
+export const countMileClaim = (env = process.env) =>
+  afterAnswer(async () => {
+    try {
+      const card = await readMileCard({ env });
+      if (!card?.message) return;
+      const day = Number(card.id.split(':')[1]);
+      const r = await sendMessage(card.channel, mileCard({ id: card.id, day }, card.n), {
+        messageId: card.message,
+      });
+      if (!r.ok) console.error('Lantern: the milestone’s card was not edited:', r.status);
+    } catch (err) {
+      console.error('Lantern: the milestone’s card was not edited:', err.message);
+    }
+  });
+
+/** 🏅 Claim, on the card or in the private album and profile: a private answer, with any sticker. */
+async function doMile(ctx, { uid, name, site, id }) {
+  const out = await claimMile({ uid, name, id });
+  if (out.result === 'ok') await countMileClaim();
+  const text = mileNotice(out).join('\n');
+  if (!out.sticker) return sendEphemeralMessage(ctx.res, text);
+  const { sticker, shiny } = out;
+  return privately(ctx.res, { embeds: [stickerCard({ site, sticker, shiny, text })] });
+}
+
+/**
+ * The reward waiting for a player ({ line, row }: its words, and its button's row), for the
+ * private answers nobody races in: never a stoke's, which would move a sticker's Claim button.
+ */
+async function mileWaiting(p) {
+  try {
+    const { beacon } = await readBeacon();
+    const { ready } = mileFor(beacon, p, Date.now());
+    if (!ready) return null;
+    return {
+      line: say('bot_lantern.mile_ready', { time: days(ready.day), prize: milePrize(ready) }),
+      row: { type: 1, components: [mileButton(ready.id)] },
+    };
+  } catch (err) {
+    console.error('Lantern: the waiting milestone was not read:', err.message);
+    return null;
+  }
+}
+
+/**
  * What the message shows, to compare: its readiness, theme, whether a sticker waits and the
  * event, running or over ("busy:christmas:drop:caravan-over").
  */
@@ -1304,6 +1437,7 @@ export async function checkLanternPost({
   if (!dryRun) {
     await lowAlert(beacon, env, at);
     await postWeek(post.channel, at, env);
+    await postMile(post.channel, beacon, at, env);
   }
   const now = shownAs(beacon, at, theme.id);
   const dropped = {
@@ -1365,6 +1499,7 @@ export async function checkLanternShown({ site, env = process.env, now = Date.no
       ? await settleEvents({ env, now }).catch(() => 0)
       : 0;
   if (nowShown !== shown || paid) await refreshPost(site, env, now);
+  await postMile(post.channel, beacon, now, env);
   followEvent({ beacon, site, theme: theme.id, env, now });
   followStoke({ beacon, env, site, now });
   return nowShown === shown ? { shown } : { shown: nowShown, was: shown, edited: true };
@@ -1506,6 +1641,10 @@ export async function handleLanternButton(ctx) {
     if (BUTTON_EVENTS[action]) await count(uid, BUTTON_EVENTS[action]);
     if (action === 'stoke') return await doStoke(ctx, { uid, name, site });
     if (action === 'claim') return await doClaim(ctx, { uid, name, site });
+    if (action === 'mile') {
+      const id = custom_id.split(':').slice(2).join(':');
+      return await doMile(ctx, { uid, name, site, id });
+    }
     if (action === 'wipe') return await doWipe(ctx, { uid, site, part: custom_id.split(':')[2] });
     if (action === 'theme') return await doTheme(ctx, { uid, site, mode: custom_id.split(':')[2] });
     if (action === 'refresh') return await doRefresh(ctx, { site });
@@ -2398,6 +2537,7 @@ const progress = (into, need) => {
 /** The shop, privately: the Hearth's upgrades with their progress, the boosters, and menus. */
 async function shopView(uid, { note = '' } = {}) {
   const [shop, player] = await Promise.all([readShop(uid), readPlayer(uid)]);
+  const mile = await mileWaiting(player);
   const hearthLines = [say('bot_lantern.shop_hearth_help'), ''];
   for (const u of HEARTH) {
     const lv = hearthLevel(shop.hearth[u.id]);
@@ -2512,7 +2652,12 @@ async function shopView(uid, { note = '' } = {}) {
     });
   }
   return {
-    content: [note, say('bot_lantern.shop_you', { coins: shop.coins, given: shop.given })]
+    content: [
+      note,
+      say('bot_lantern.shop_you', { coins: shop.coins, given: shop.given }),
+      // (its five rows are all in use: the album has the button)
+      mile && `${mile.line} ${say('bot_lantern.mile_in_album')}`,
+    ]
       .filter(Boolean)
       .join('\n'),
     embeds: [
@@ -3588,13 +3733,20 @@ async function showAlbum(
   const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
   // Shared, or a look at someone's: their ◀ ▶ / Profile only (no coins, no shop)
   const open = share || view || pub;
+  const mile = open ? null : await mileWaiting(p);
   const embed = albumEmbed(p, name, have, shiny, { open });
+  if (mile) embed.description += `\n${mile.line}`;
+  const mileRow = mile ? [mile.row] : [];
   return pictureAnswer(ctx, {
     turn,
     share,
     pub,
     what: 'book',
-    text: () => ({ embeds: [albumText(p, mine, counts, embed)], components: [], attachments: [] }),
+    text: () => ({
+      embeds: [albumText(p, mine, counts, embed)],
+      components: mileRow,
+      attachments: [],
+    }),
     draw: async () => {
       // Loaded only here: the drawing tools are large (as the calendar cards)
       const { bookImage } = await import('./_lantern_book.js');
@@ -3633,11 +3785,14 @@ async function showAlbum(
               },
             },
           ],
-          components: bookButtons(out.spread, out.total, {
-            reroll: sparesOffered(p),
-            owner: open ? uid : null,
-            sections: out.sections.map(({ tag }) => ({ tag, count: counts(tag) })),
-          }),
+          components: [
+            ...bookButtons(out.spread, out.total, {
+              reroll: sparesOffered(p),
+              owner: open ? uid : null,
+              sections: out.sections.map(({ tag }) => ({ tag, count: counts(tag) })),
+            }),
+            ...mileRow,
+          ],
         },
       };
     },
@@ -3696,7 +3851,12 @@ async function showProfile(
     emoji: { name: '📖' },
     label: say('bot_lantern.btn_album_short'),
   };
-  const buttonsRow = [{ type: 1, components: open ? [album] : [album, shareButton('profile')] }];
+  const mile = open ? null : await mileWaiting(p);
+  const buttonsRow = [
+    { type: 1, components: open ? [album] : [album, shareButton('profile')] },
+    ...(mile ? [mile.row] : []),
+  ];
+  const own = () => [dailyWord(p), mile?.line].filter(Boolean);
   return pictureAnswer(ctx, {
     turn,
     share,
@@ -3716,7 +3876,7 @@ async function showProfile(
               place.place
                 ? say('bot_lantern.profile_place', place)
                 : say('bot_lantern.profile_unplaced'),
-              ...(open ? [] : [dailyWord(p)]),
+              ...(open ? [] : own()),
             ].join('\n'),
           },
         ],
@@ -3743,7 +3903,7 @@ async function showProfile(
             {
               title: heading,
               color: GOLD,
-              ...(open ? {} : { description: dailyWord(p) }),
+              ...(open ? {} : { description: own().join('\n') }),
               image: { url: 'attachment://profile.webp' },
             },
           ],
