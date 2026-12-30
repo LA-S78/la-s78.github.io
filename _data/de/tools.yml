@@ -1574,6 +1574,7 @@ phone_widgets:
   sign_in_needed: Melde dich mit Discord an, um die Events deiner Allianz in deinen Widgets anzuzeigen.
   sign_in: Mit Discord anmelden
   connect_as: Angemeldet als {name}, [{alliance}].
+  about_read: Die App kann die Kalender-Events deiner Allianz lesen und, falls du R4 oder R5 bist, das Dashboard deiner Offiziere einsehen. Sie kann nichts ändern oder in deinem Namen handeln.
   connect: Dieses Handy verbinden
   connected: Erledigt. Dein Handy sollte jetzt zur App zurückkehren.
   open_app: App öffnen

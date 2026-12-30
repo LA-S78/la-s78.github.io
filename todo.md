@@ -108,7 +108,8 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
 
 - [x] **Translate on a Discord message** (owner, 2026-12-20): Apps → Translate, private, in the reader's Discord language, by Claude Sonnet 5.5, with a monthly budget (`api/_bot_translate.js`). Key set and tested on live (2026-12-21).
 - [ ] **Owner: test the Sticker editor's Claude check on live** (#613): turn on "Check with Claude first", send a sticker with background left on purpose (slider low); it should list it and offer Send anyway. A clean one should send in one press.
-- [ ] **Shelved: Claude for the site's build translations** (owner, 2026-12-21: later). The next step after Discord Translate. Trial first: have Claude Opus review a sample of what Gemini wrote in `_data/<lang>/*.yml` and the guides (Batch API, half price), compare, and only then decide whether Claude writes new text in the translation workflow, with Gemini as the fallback. Key: `ANTHROPIC_API_KEY` as a GitHub Actions secret (the owner adds it; never in chat). Keep a spend cap per run.
+- [x] **Claude as the translator's backup** (owner, 2026-12-29; first considered 2026-12-21): Gemini still translates; when it refuses, Claude does the rest of that update, and `_scripts/translation_log.json` records it (see HOWTO "Turn on Claude as the translator's backup").
+- [ ] **Owner: add the `ANTHROPIC_API_KEY` secret on GitHub** for that backup. Then, after the first update Gemini refuses, read the log's entry and check Claude's lines.
 - [ ] **Tool Translations** (in progress, leaders' tools first)
   - Tool text lives in `_data/en/tools.yml`; new and changed lines are translated by Gemini on push (`_scripts/translate_sections.rb`, see HOWTO "Add or change text in a tool").
   - [x] System + Alliance Dashboard (charts, editor, Caravan Rotor, reward card)

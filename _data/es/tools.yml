@@ -1574,6 +1574,7 @@ phone_widgets:
   sign_in_needed: Inicia sesión con Discord para mostrar los eventos de tu alianza en tus widgets.
   sign_in: Iniciar sesión con Discord
   connect_as: Iniciado sesión como {name}, [{alliance}].
+  about_read: La aplicación podrá leer los eventos del calendario de tu alianza y, si eres R4 o R5, el panel de tus oficiales. No puede cambiar nada ni actuar en tu nombre.
   connect: Conectar este teléfono
   connected: Listo. Tu teléfono debería volver a la aplicación ahora.
   open_app: Abrir la aplicación

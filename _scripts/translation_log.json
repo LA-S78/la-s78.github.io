@@ -1,0 +1,37 @@
+[
+  {
+    "at": "2026-12-29T23:57:40Z",
+    "branch": "main",
+    "commit": "3985b2a",
+    "run": "https://github.com/LA-S78/la-s78.github.io/actions/runs/52641169212",
+    "gemini": {
+      "daily limit (429 RESOURCE_EXHAUSTED GenerateRequestsPerDayPerProjectPerModel-FreeTier)": 1
+    },
+    "claude": {
+      "calls": 4,
+      "cost_usd": 0.0199,
+      "lines": {
+        "es": {
+          "phone_widgets": [
+            "about_read"
+          ]
+        },
+        "it": {
+          "phone_widgets": [
+            "about_read"
+          ]
+        },
+        "ru": {
+          "phone_widgets": [
+            "about_read"
+          ]
+        },
+        "uk": {
+          "phone_widgets": [
+            "about_read"
+          ]
+        }
+      }
+    }
+  }
+]
