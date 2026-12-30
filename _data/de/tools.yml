@@ -1077,6 +1077,16 @@ map_planner:
   override_placeholder: z. B. WLO
   override_help: Gib einen Tag ein, der beim Antippen gesetzt wird. Leer lassen, um die Allianzen durchzuschalten.
   submit_plan: Plan einreichen
+  start_title: Planung starten von
+  start_plan_hint_one: Mit deinem gespeicherten Plan fortfahren ({n} Änderung).
+  start_plan_hint_other: Mit deinem gespeicherten Plan fortfahren ({n} Änderungen).
+  start_live: Die aktuelle Karte
+  start_live_hint: Jedes Gebiet mit der Allianz, die es aktuell hält.
+  start_clean: Eine leere Karte
+  start_clean_hint: Jedes Gebiet ist frei.
+  start_replace_one: Nochmal von vorne? Der auf diesem Gerät gespeicherte Plan ({n} Änderung) wird ersetzt. Dies kann nicht rückgängig gemacht werden.
+  start_replace_other: Nochmal von vorne? Der auf diesem Gerät gespeicherte Plan ({n} Änderungen) wird ersetzt. Dies kann nicht rückgängig gemacht werden.
+  start_replace_ok: Meinen Plan ersetzen
   compare_label: Plan mit der Live-Karte vergleichen
   show_live: Live
   show_plan: Mein Plan

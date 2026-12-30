@@ -1077,6 +1077,16 @@ map_planner:
   override_placeholder: ör. WLO
   override_help: Bir kareye dokunduğunuzda atanacak etiketi yazın. İttifaklar arasında sırayla geçmek için boş bırakın.
   submit_plan: Planı Gönder
+  start_title: Planlamaya şuradan başla
+  start_plan_hint_one: Kaydedilmiş planınızdan devam edin ({n} değişiklik).
+  start_plan_hint_other: Kaydedilmiş planınızdan devam edin ({n} değişiklik).
+  start_live: Mevcut harita
+  start_live_hint: Her bölge, şu an sahibi olan ittifakla birlikte.
+  start_clean: Boş bir harita
+  start_clean_hint: Her bölge sahipsiz.
+  start_replace_one: Yeniden başlansın mı? Bu cihazda kayıtlı olan plan ({n} değişiklik) değiştirilecek. Bu işlem geri alınamaz.
+  start_replace_other: Yeniden başlansın mı? Bu cihazda kayıtlı olan plan ({n} değişiklik) değiştirilecek. Bu işlem geri alınamaz.
+  start_replace_ok: Planımı değiştir
   compare_label: Planı canlı haritayla karşılaştır
   show_live: Canlı
   show_plan: Planım

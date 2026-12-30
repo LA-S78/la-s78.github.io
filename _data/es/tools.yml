@@ -1077,6 +1077,16 @@ map_planner:
   override_placeholder: p. ej. WLO
   override_help: Escribe la etiqueta que se pondrá al tocar una casilla. Déjalo en blanco para ir pasando de una alianza a otra.
   submit_plan: Enviar plan
+  start_title: Empezar a planificar desde
+  start_plan_hint_one: Continuar con tu plan guardado ({n} cambio).
+  start_plan_hint_other: Continuar con tu plan guardado ({n} cambios).
+  start_live: El mapa actual
+  start_live_hint: Cada territorio con la alianza que lo ocupa ahora.
+  start_clean: Un mapa limpio
+  start_clean_hint: Cada territorio libre.
+  start_replace_one: "¿Empezar de nuevo? El plan guardado en este dispositivo ({n} cambio) será reemplazado. Esto no se puede deshacer."
+  start_replace_other: "¿Empezar de nuevo? El plan guardado en este dispositivo ({n} cambios) será reemplazado. Esto no se puede deshacer."
+  start_replace_ok: Reemplazar mi plan
   compare_label: Comparar el plan con el mapa en vivo
   show_live: En vivo
   show_plan: Mi plan
