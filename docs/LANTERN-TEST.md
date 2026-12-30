@@ -91,10 +91,37 @@ There are two places to test:
       few seconds, 🌠 Make a wish works once a player and says what it brought (coins, XP or a
       sticker). The Stoke button works all the while. After 5 minutes (or **End the event**) the
       outcome says how many wishes were made and who found a sticker, in Discord too.
+- [ ] **Fireworks:** test panel **Fireworks now**, in the New Year scene: the painted fireworks
+      go; each player picks one of five colours and its rocket stands in the snow. After 5
+      minutes (or **End the event**) they all go up, the favourite colour fills the sky, and its
+      pickers get 10 coins. In Discord: a rocket of each colour, five buttons with counts, then
+      the launch as a moving picture for about 2 minutes, and a 📜 message with the favourite.
+- [ ] **Snowball fight:** test panel **Snowball fight now**, in the Christmas scene: five frost imps
+      stand round the fire. Each player has three snowballs; pressing an imp or its button throws
+      one, and a hit imp reels and runs off. With more players an imp takes more hits (the number
+      on its button). Send all five off: +15 coins and +10 XP for everyone who threw. Leave some
+      (or **End the event**): each throws at the fire and it loses 3% oil. In Discord: the imps
+      left in the picture, five buttons, and a 📜 message with how it went.
+- [ ] **Sleeping dragon:** test panel **Sleeping dragon now**: a dragon asleep on gold at the front
+      left. Pressing it, or **Take 3**, gives 3 coins and 10 XP, once. After two players an eye opens,
+      after four both do; whoever wakes it gets nothing and it ends. Then pick yourself under **Who is
+      Kek?** in the Steward card and start another: your button is **Ride the dragon**, it flies off
+      over the fire, and everyone can take one safe handful of 8. In Discord: one button, the picture
+      follows, and Kek's press is the ride.
+- [ ] **Hiding cat:** test panel **Hiding cat now**: a barrel, a sack, a crate and a basket stand in
+      front of the fire, and a tail pops up behind one every few seconds, most behind the same one.
+      One guess, by its button or the thing itself: 10 XP. After 3 minutes (or **End the event**) the
+      cat comes out, and right guesses get 10 coins. In Discord: four buttons, the tail moves with
+      each press or minute, and the recap says where it was.
+- [ ] **Practice fire (Discord, live only):** in a thread, a Steward types `/fire-demo`.
+      Pick each thing in its menu and press its buttons: the picture and words follow, the answer is
+      private and ends "Just practice", and pretend players (🎭) finish it a few seconds later. Your
+      coins, XP and stickers, and the real fire, are as before. A player who isn't a Steward can type
+      `/fire-demo` there to bring it down (the older post goes), but can't start it anywhere else.
 - [ ] **Marshmallow:** test panel **Marshmallow now**: it's held over the fire, pale for
       30 seconds, then browns smoothly at its own speed (golden by 1:10 to 1:50, brown by 2:10 to
-      3:50; Discord's picture in steps, within a minute), and catches fire at a secret moment, 1:25
-      to 5:50 after it began: its top catches fire in the fire's colour (the ordinary flame, in any fire shape) and the black spreads down. No timer is shown anywhere. **Grab it** works once a player: 3, 8
+      3:50; Discord's picture in steps, a few seconds after each), and catches fire at a secret moment, 1:25
+      to 5:50 after it began: its top catches fire in the fire's colour (the ordinary flame, in any fire shape) and the black spreads down, for 20 seconds from when each page hears of it. No timer is shown anywhere. **Grab it** works once a player: 3, 8
       or 12 coins by its stage, now and then a sticker with a brown one; just after it burned, "Too
       late". The outcome says who grabbed theirs at each stage, in Discord too.
 - [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
@@ -124,7 +151,7 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] The next day: are the rarities what you'd expect from everyone's might (strongest Relic)?
 - [ ] Two players race for a drop: one gets it, the other is told who did.
 - [ ] The message's colour: green when it can be stoked, orange right after a stoke, back to
-      green within 5 minutes of the cooldown ending, charcoal when the fire is out.
+      green within a second or so of the cooldown ending, charcoal when the fire is out.
 - [ ] **On the page:** the profile card (banner, your picture, name, title, level, the four
       numbers and your place in WLO) and the journal's **By rank / By rarity** switch; the
       choice is still there after a reload. Check on a phone too.
@@ -266,7 +293,7 @@ Pick 3 to 5 players, ideally in different time zones.
       chance +5%" and the page's hint shows 20% a stoke, for 48 hours. On Monday the trader
       brings another title and the goal starts from 0.
 - [ ] **Flame colours:** the shop's 🔥 Flame colours lists Gold (yours) and five colours with
-      prices. Buy one: your stokes burn in it. Stoke: the game's picture in Discord and the
+      prices. Buy one (on the page the first press asks "Press again: … coins" for 4 seconds): your stokes burn in it. Stoke: the game's picture in Discord and the
       website's brazier (glow and embers too) turn your colour for everyone, until someone else
       stokes (Gold again for a player without one). Choose Gold to go back.
 - [ ] **Frames and covers:** the shop's 🖼️ Frames and covers lists Ring of Fire (250) and
@@ -277,6 +304,14 @@ Pick 3 to 5 players, ideally in different time zones.
       page still have the book's top and bottom). Buy and stoke a flame colour: the ring, the
       book and the shop's pictures turn to it (yours, whoever stoked last). Choose Plain frame / Plain book to go
       back (no second charge to show them again).
+- [ ] **The raven and the perches:** the Style tab's Your character shows the raven last, with 200
+      on it. The first press asks, the second buys it; it then changes back and forth for free. Stoke:
+      your raven sits on a crate or barrel (a cat too, if one is free), its feet on the top,
+      and others see it. Everyone at the fire has a shadow falling away from it.
+- [ ] **The plague doctors:** after the townsfolk in Your character, 400 on each. Buying one takes the
+      price off both, and changing between them is free.
+- [ ] **The baby dragon (750) and the snowy owl (200):** with the raven under Animals. Each sits on a
+      crate or barrel after a stoke, feet on the top, the dragon's tail over the edge.
 - [ ] **Black flame and lit scenes:** buy 🖤 Black (300 coins) and stoke: the brazier's flame is
       black with a thin white edge, and the page's embers are dark smoke with white sparks. On
       Christmas or New Year the courtyard is dark while the fire is cold and lights up in the

@@ -127,6 +127,7 @@ api_lantern:
   test_denied: El panel de prueba es solo para Administradores en el sitio de prueba.
   steward_tools_off: Las herramientas de Administrador del juego están desactivadas mientras se prueba el juego (LANTERN_STEWARD_TOOLS en Vercel).
   theme_denied: Solo los Administradores pueden cambiar el tema.
+  pool_denied: Solo los Administradores pueden activar o desactivar eventos.
   push_title: Mantén la linterna encendida
   push_round: "✨ ¡Saltan chispas de la baliza! Atrápalas ahora."
   push_gale: "¡Sopla un vendaval! Ayuda a proteger la llama."
@@ -138,6 +139,10 @@ api_lantern:
   push_chest: "¡Un cofre sellado! Ayuda a descifrar su cerradura."
   push_star: "¡Una estrella fugaz! Pide tu deseo antes de que se desvanezca."
   push_mallow: "¡Un malvavisco se está tostando! Atrápalo antes de que se queme."
+  push_works: "¡Fuegos artificiales! Elige un color antes de que exploten."
+  push_dragon: Un dragón duerme junto al fuego. ¡Toma algo de oro antes de que despierte!
+  push_cat: Un gato se esconde junto al fuego. ¿Puedes encontrarlo?
+  push_imps: "¡Duendes de escarcha! Golpéalos antes de que lancen bolas de nieve al fuego."
   push_low: "🔥 El fuego casi se apaga: queda aproximadamente {n} min de aceite. ¡Avívalo!"
   push_drop: "¡Ha caído una pegatina! Reclámala antes de que alguien más lo haga."
   push_bad: Este dispositivo no pudo configurarse para recibir alertas.
@@ -489,6 +494,46 @@ bot_lantern:
   mallow_none: "🔥 El malvavisco se incendió antes de que nadie lo atrapara."
   mallow_burnt: "🔥 Demasiado tarde: ¡está quemado!"
   mallow_already: "🍡 Ya has atrapado la tuya."
+  works_on: "🎆 **¡Elige un color para el cielo!** Todos los cohetes suben {when}, y el color favorito paga extra."
+  works_gold: Oro
+  works_red: Rojo
+  works_blue: Azul
+  works_green: Verde
+  works_purple: Morado
+  works_over: "🎆 El favorito del cielo: {colours}! 🪙 +{coins} para cada uno para {names}."
+  works_none: "🎆 Ningún cohete subió: nadie eligió un color."
+  dragon_0: "🐉 **Shhh… un dragón está dormido.** Toma algo de oro: cada puñado es mayor, pero quien lo despierte no se lleva nada."
+  dragon_1: "🐉 **Tiene un ojo abierto…** Cada puñado es mayor, pero quien lo despierte no se lleva nada."
+  dragon_2: "🐉 **¡Está a punto de despertar!** ¿Quién se atreve? Quien lo despierte no se lleva nada."
+  dragon_btn: Tomar {n}
+  dragon_already: "🐉 Ya has tomado tu parte. ¡No tientes a la suerte!"
+  dragon_caught: "🐉 ¡Se despertó y te atrapó! Te quedas sin oro."
+  dragon_ride: "🐉 ¡Has saltado encima y te has ido volando en el dragón! Su oro es ahora para todos: pulsa otra vez para tomar tu puñado."
+  dragon_rode: "🐉 **¡{name} se fue volando en el dragón!** El oro es de todos: un puñado seguro para cada uno."
+  dragon_woke: "🐉 ¡{name} despertó al dragón!"
+  dragon_slept: "🐉 El dragón siguió durmiendo."
+  dragon_gone: "🐉 El dragón se fue volando."
+  dragon_gold: 'Oro: {names}.'
+  cat_on: "🐈 **¿Dónde está el gato?** Su cola asoma más donde está escondido. ¡Un intento por persona! Sale {when}."
+  cat_barrel: Barril
+  cat_sack: Saco
+  cat_crate: Caja
+  cat_basket: Cesta
+  cat_was_barrel: "🐈 ¡El gato estaba detrás del barril!"
+  cat_was_sack: "🐈 ¡El gato estaba detrás del saco!"
+  cat_was_crate: "🐈 ¡El gato estaba detrás de la caja!"
+  cat_was_basket: "🐈 ¡El gato estaba detrás de la cesta!"
+  cat_right: "Acertaron: {names}. 🪙 +{coins} para cada uno."
+  cat_nobody: Esta vez no acertó nadie.
+  cat_already: "🐈 Ya has elegido. ¡Ahora espera a que salga el gato!"
+  imps_on: "❄️ **¡Pelea de bolas de nieve!** Golpea a los duendes de escarcha antes de que lancen bolas de nieve al fuego {when}. Tienes {balls} bolas de nieve."
+  imps_all: "❄️ ¡Todos los duendes de escarcha fueron enviados lejos! 🪙 +{coins} para cada uno para {names}."
+  imps_some: "❄️ Duendes de escarcha enviados lejos: {sent} de {all}. 🪙 +{coins} para cada uno para {names}."
+  imps_none: "❄️ Nadie envió a los duendes de escarcha lejos."
+  imps_oil: "Los que quedan golpean el fuego: 🛢️ -{oil}%."
+  imps_spent: "❄️ Has lanzado todas tus bolas de nieve."
+  imps_away: "❄️ Ese ya se ha escapado. ¡Elige otro!"
+  works_already: "🎆 Ya has elegido tu color. ¡Ahora observa el cielo!"
   event_poor: "🪙 Eso cuesta {cost} monedas, y tú tienes {coins}."
   shiny_word: ", Brillante"
   too_late: 'Demasiado tarde: **{name}** la reclamó {when}.'
@@ -586,6 +631,7 @@ bot_lantern:
   alt_pick: "🎨 **Arte alternativo**: una imagen diferente de una pegatina que tienes, para tu álbum. Desbloquéala una vez con {copies} copias de repuesto y {coins} 🪙 (tu última copia normal y tu última Brillante se mantienen), luego muestra la imagen que prefieras."
   alt_placeholder: Arte alternativo
   alt_kept: "-# 🎨 marca una copia mantenida para arte alternativo que aún no has desbloqueado ({copies} copias de repuesto cada una). Fusionar nunca toma esas; quemar o relanzar una es tu elección."
+  alt_kept_spares: "-# 🎨 marca una copia mantenida para arte alternativo que aún no has desbloqueado ({copies} copias de repuesto cada una). Fusionar nunca toma esas; quemar una es tu elección."
   alt_kept_opt: "🎨 Mantenida para arte alternativo · {text}"
   alt_kept_opt_shiny: "🎨 El arte alternativo tomaría una Brillante · {text}"
   alt_kept_burn_shiny: "🎨 Esta es una de las copias normales mantenidas para su arte alternativo. Quémala y desbloquear el arte alternativo tomará una copia 🌟 Brillante en su lugar."
@@ -884,6 +930,22 @@ bot_lantern:
   n_wish_coins: "🌠 Tu deseo se hizo realidad: 🪙 +{coins} · +{xp} XP"
   n_wish_xp: "🌠 Tu deseo se hizo realidad: +{xp} XP"
   n_wish_sticker: "🌠 Tu deseo se hizo realidad: ¡una pegatina! · +{xp} XP"
+  n_hoard: "🐉 No se despertó: 🪙 +{coins} · +{xp} XP"
+  n_hoard_sticker: "🐉 No se despertó, ¡y había una pegatina entre el oro! 🪙 +{coins} · +{xp} XP"
+  n_cat_barrel: "🐈 Has elegido el barril. ¡El gato aparecerá si aciertas! +{xp} XP"
+  n_cat_sack: "🐈 Has elegido el saco. ¡El gato aparecerá si aciertas! +{xp} XP"
+  n_cat_crate: "🐈 Has elegido la caja. ¡El gato aparecerá si aciertas! +{xp} XP"
+  n_cat_basket: "🐈 Has elegido la cesta. ¡El gato aparecerá si aciertas! +{xp} XP"
+  n_handful: "🐉 Un puñado seguro: 🪙 +{coins} · +{xp} XP"
+  n_snow_hit: "❄️ ¡Acertaste! Bolas de nieve restantes: {left}"
+  n_snow_sent: "❄️ ¡Enviaste uno lejos! Bolas de nieve restantes: {left}"
+  n_snow_cleared: "❄️ ¡Enviaste el último lejos! 🪙 +{coins} · +{xp} XP"
+  n_snow_xp: "+{xp} XP"
+  n_rocket_gold: "🎆 Tu cohete dorado está listo en la nieve: 🪙 +{coins} · +{xp} XP"
+  n_rocket_red: "🎆 Tu cohete rojo está listo en la nieve: 🪙 +{coins} · +{xp} XP"
+  n_rocket_blue: "🎆 Tu cohete azul está listo en la nieve: 🪙 +{coins} · +{xp} XP"
+  n_rocket_green: "🎆 Tu cohete verde está listo en la nieve: 🪙 +{coins} · +{xp} XP"
+  n_rocket_purple: "🎆 Tu cohete morado está listo en la nieve: 🪙 +{coins} · +{xp} XP"
   n_chip: "🪙 Contribuyes con {n} ({have}/{need}) · +{xp} XP · 🪙 {total} restantes"
   n_caravan_bought: "🐪 Contribuyes con {n}: el barril está pagado, ¡aceite al {fuel}%! · +{xp} XP · 🪙 {total} restantes"
   n_caravan_relit2: "🐪 Contribuyes con {n}: el barril está pagado, ¡la baliza reencendida al {fuel}%! · +{xp} XP · 🪙 {total} restantes"
@@ -1124,12 +1186,17 @@ bot_commands:
   lantern_event_damp: "🌧️ Humedecer la leña ahora (Administradores)"
   lantern_event_star: "🌠 Enviar una estrella fugaz ahora (Administradores)"
   lantern_event_mallow: "🍡 Tostar un malvavisco ahora (Administradores)"
+  lantern_event_dragon: "🐉 Traer ahora al dragón durmiente (Administradores)"
+  lantern_event_cat: "🐈 Esconder ahora al gato (Administradores)"
+  lantern_event_imps: "❄️ Iniciar una guerra de bolas de nieve ahora (Administradores)"
+  lantern_event_works: "🎆 Preparar los fuegos artificiales de Año Nuevo ahora (Administradores)"
   lantern_event_torches: "🏮 Linternas de señal ahora: una prueba, sin recompensas (Administradores)"
   lantern_event_chest: "🔐 Cofre sellado ahora: una prueba, sin recompensas (Administradores)"
   lantern_event_end: "⏹️ Terminar ahora el evento en curso (Administradores)"
   stickers: Ver un álbum de pegatinas de «Mantén la linterna encendida»
   stickers_user: 'De quién es el álbum (vacío: el tuyo)'
   stickers_hidden: Solo lo ves tú (activado si no lo desactivas)
+  fire_demo: 'Practica los eventos de la linterna: trae aquí la hoguera de práctica (la inician Administradores)'
   fire_stats: Las clasificaciones de «Mantén la linterna encendida»
   fire_stats_hidden: Solo las ves tú (desactivado si no lo activas)
   devupdate: Copiar los datos reales al sitio de prueba (solo Administradores; solo tú ves la respuesta)
@@ -1141,3 +1208,29 @@ bot_commands:
   suggest_nap: "👑 Propuesta para el Reino / NAP (regla o idea de evento para todo el servidor)"
   suggest_alliance: "🛡️ Problema interno de la alianza (lo tratan en privado tus R4/R5)"
   suggest_status: "📋 Ver el estado de mis tickets (en curso y recientes)"
+bot_practice:
+  title: Hoguera de práctica
+  intro: 'Aprende aquí los eventos de la linterna. Nada cuenta: ni monedas, ni XP, ni pegatinas, y el fuego real está a salvo.'
+  intro_how: "Elige algo para probar. Cualquiera puede unirse, y unos jugadores ficticios (🎭) lo terminan unos segundos después de la última pulsación."
+  choose: Elige qué practicar
+  again: "🎓 Elige otro abajo, o el mismo otra vez."
+  busy: "🎓 Alguien está practicando. Únete, o elige otro en unos segundos."
+  denied: La hoguera de práctica no está aquí. Un Administrador puede iniciarla con /fire-demo; después, cualquiera puede bajarla al final.
+  busy_move: "🎓 Alguien está practicando. Bájala cuando haya terminado."
+  nothing_added: "🎓 Solo es práctica: no se ha sumado nada de verdad."
+  sticker_wait: "✨ Vigila las brasas: una pegatina caerá en cualquier momento. ¡Pulsa ✨ en cuanto veas el botón!"
+  sticker_claimed: "✨ **{name}** reclamó la pegatina: **{sticker}**."
+  sticker_yours: "✨ ¡La reclamaste antes que nadie!"
+  sparks_caught: "✨ Las chispas se han apagado. Chispas que atrapaste: {n}."
+  kind_gale: Vendaval
+  kind_thief: Ladrón de aceite
+  kind_caravan: Caravana
+  kind_damp: Madera húmeda
+  kind_star: Estrella fugaz
+  kind_mallow: Malvavisco
+  kind_dragon: Dragón durmiente
+  kind_cat: Gato escondido
+  kind_imps: Batalla de bolas de nieve
+  kind_works: Fuegos artificiales
+  kind_sticker: Pegatina caída
+  kind_sparks: Ronda de chispas

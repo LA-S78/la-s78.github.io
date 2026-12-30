@@ -197,7 +197,7 @@ caravan:
   add_players: Füge unten Spieler hinzu.
   no_players: Noch keine Spieler.
   flexible: flexibel
-  pick: "✓ Auswählen"
+  pick: Auswählen
   back_to_available: Zurück zu „Verfügbar“
   name: Name
   from: Von (Game Time)
@@ -1574,7 +1574,7 @@ phone_widgets:
   sign_in_needed: Melde dich mit Discord an, um die Events deiner Allianz in deinen Widgets anzuzeigen.
   sign_in: Mit Discord anmelden
   connect_as: Angemeldet als {name}, [{alliance}].
-  about: Die App kann den Kalender mit den Events deiner Allianz lesen. Sie kann nichts ändern oder in deinem Namen handeln.
+  about_read: Die App kann die Kalender-Events deiner Allianz lesen und, falls du R4 oder R5 bist, das Dashboard deiner Offiziere einsehen. Sie kann nichts ändern oder in deinem Namen handeln.
   connect: Dieses Handy verbinden
   connected: Erledigt. Dein Handy sollte jetzt zur App zurückkehren.
   open_app: App öffnen
@@ -2149,7 +2149,7 @@ lantern_engage:
   push_off: 'Live-Updates: aus. Kein verwendbarer Ably-Schlüssel (ABLY_API_KEY in Vercel), daher prüfen Seiten nur alle 30 Sekunden und zeigen Sticker verspätet an.'
   device_on: 'Handy-Benachrichtigungen: an, mit Schlüssel …{key}. {n} Geräte angemeldet.'
   device_off: 'Handy-Benachrichtigungen: aus. VAPID_PUBLIC_KEY und VAPID_PRIVATE_KEY sind in Vercel nicht festgelegt (Tab „Seite“ → „Schlüssel-Ersteller“).'
-  hold_wait_200: 'Sticker-Timing: an. Ein Sticker erscheint auf der Website etwa 0,2 Sekunden, nachdem Discord ihn hat, weil Discord einen Moment braucht, um ihn seinen Spielern anzuzeigen.'
+  hold_wait_together: 'Sticker-Timing: an. Ein Sticker erscheint auf jeder offenen Seite im selben Moment, etwa eine Viertelsekunde nachdem Discord ihn hat, da Discord einen Moment braucht, um ihn seinen Spielern anzuzeigen.'
   hold_off: 'Sticker-Timing: aus. Ein Sticker erscheint auf der Website, sobald er fällt, kurz bevor Discord ihn hat.'
   hold_turn_off: Ausschalten
   hold_turn_on: Einschalten
@@ -2184,6 +2184,25 @@ lantern_engage:
   busiest: 'Stärkste Stunden (UTC): {hours}'
   busiest_none: Noch nichts gezählt.
   days_title: Spieler pro Tag
+  races_title: Knappe Rennen
+  races_help: Gefallene Sticker, Funken und Schür-Aktionen, die zwei oder mehr Spieler innerhalb eines Augenblicks nacheinander ausgelöst haben, über denselben Zeitraum, basierend auf ihrem Standort. Wenn das Timing fair ist, bleibt die Anzahl der gewonnenen Rennen nahe am fairen Anteil. Kleine Zahlen schwanken stark. Wird durchgehend gezählt, auch wenn dieser Tracker pausiert ist.
+  races_none: Noch keine Rennen gezählt.
+  races_sum: "{kind}: {all} insgesamt, {close} davon knapp. {turned} gingen an einen Klick, der später ankam, aber früher getätigt wurde."
+  race_sticker: Sticker
+  race_spark: Funken
+  race_stoke: Schüren
+  where_eu: Europa
+  where_na: Nordamerika
+  where_as: Asien
+  where_sa: Südamerika
+  where_oc: Ozeanien
+  where_af: Afrika
+  where_unknown: Unbekannt
+  where_discord: Discord (Ort unbekannt)
+  col_race: Rennen
+  col_pressed: Spieler in
+  col_races_won: Gewonnen
+  col_fair: Fairer Anteil
   drops_title: Sticker-Timing-Protokoll
   drops_help: 'Die letzten 50 Sticker, die bei laufender Zählung gefallen sind (7 Tage aufbewahrt), zum Einstellen des Sticker-Timings: wie lange Discord brauchte, um jeden anzuzeigen, wann die Website davon erfuhr und wo er gesammelt wurde. Die Zeiten zählen ab dem Fallen des Stickers.'
   drops_none: Noch keine Sticker protokolliert. Sticker werden nur protokolliert, während die Zählung aktiv ist.
@@ -2525,6 +2544,36 @@ lantern:
   stew_all: Betrifft jeden
   stew_all_note: 'Nur für Stewards. Was du hier änderst, ist echt: es verändert das Spiel für jeden Spieler, auf der Seite und in Discord.'
   stew_test: Nur zum Testen
+  stew_title: Steward-Tools
+  stew_sub: Tests, das Design und Events. Nur Stewards sehen dies.
+  pool_title: Events, die auftreten können
+  pool_count: "{n} von {total} an"
+  pool_seasonal: Saisonaler Modus
+  pool_seasonal_on: Saisonale Events warten auf ihre eigene Szene.
+  pool_seasonal_off: Jedes aktivierte Event kann in jeder Szene auftreten.
+  pool_split: Auf Kategorien aufteilen
+  pool_split_on: Jede Kategorie erhält einen gleichen Anteil beim Zufallsgenerator, unabhängig davon, wie wenige Events sie hat.
+  pool_split_off: Jedes Event ist gleich wahrscheinlich, egal in welcher Kategorie.
+  pool_everyday: Alltäglich
+  pool_everyday_note: In jeder Szene
+  pool_gale: Sturm
+  pool_thief: Öldieb
+  pool_caravan: Karawane
+  pool_damp: Feuchtes Holz
+  pool_star: Sternschnuppe
+  pool_mallow: Marshmallow
+  pool_dragon: Schlafender Drache
+  pool_cat: Versteckte Katze
+  rider_label: Wer ist Kek?
+  rider_note: Kek kann auf dem Drachen reiten. Wähle den Spieler einmal aus; eine Namensänderung spielt keine Rolle.
+  rider_none: Niemand
+  rider_saved: Gespeichert.
+  pool_winter: Winter
+  pool_winter_note: In der Weihnachts- und Neujahrsszene
+  pool_imps: Schneeballschlacht
+  pool_newyear: Neujahr
+  pool_newyear_note: In der Neujahrsszene
+  pool_works: Feuerwerk
   live_title: Events starten oder zurücksetzen
   live_note: Diese wirken sich auf das echte Spiel aus. Runden und Events starten sofort für alle. Ein Zurücksetzen kann nicht rückgängig gemacht werden.
   live_wipe: Alles zurücksetzen
@@ -2686,12 +2735,78 @@ lantern:
   mallow_burned: Das Marshmallow hat Feuer gefangen!
   mallow_none: Das Marshmallow hat Feuer gefangen, bevor es jemand geschnappt hat.
   feed_grab: "{name} hat sich ein Marshmallow geschnappt"
+  works_title: Wähle eine Farbe für den Himmel!
+  works_text: Alle Raketen gehen {when} hoch. Die Lieblingsfarbe zahlt {coins} zusätzliche Münzen.
+  works_mine: Deine Rakete ist bereit. Sie gehen alle {when} hoch.
+  works_fly: Sie fliegen los!
+  works_gold: Gold
+  works_red: Rot
+  works_blue: Blau
+  works_green: Grün
+  works_purple: Lila
+  works_picked: "{colour}: {n} haben es gewählt"
+  works_over: 'Der Favorit des Himmels: {colours}! +{coins} Münzen für {names}.'
+  works_none: 'Keine Raketen sind hochgegangen: niemand hat eine Farbe gewählt.'
+  feed_rocket: "{name} hat eine Farbe für den Himmel gewählt"
+  dragon_title: Psst … ein Drache schläft
+  dragon_title_1: Ein Auge ist offen …
+  dragon_title_2: Er ist fast wach. Wer traut sich?
+  dragon_title_3: Er ist wach!
+  dragon_text: Jede Handvoll ist größer, aber wer ihn weckt, geht leer aus.
+  dragon_btn: "{n} nehmen"
+  dragon_took: Du hast {n} genommen
+  dragon_ride: Auf dem Drachen reiten
+  dragon_rode: "{name} ist auf dem Drachen davongeflogen!"
+  dragon_rode_text: 'Das Gold gehört euch: eine sichere Handvoll für jeden.'
+  dragon_ok: Er ist nicht aufgewacht!
+  dragon_woke: "{name} hat den Drachen geweckt!"
+  dragon_caught: Du hast den Drachen geweckt! Kein Gold für dich.
+  dragon_slept: Der Drache hat weitergeschlafen.
+  dragon_gone: Der Drache ist davongeflogen.
+  dragon_gold: 'Gold: {names}.'
+  feed_hoard: "{name} hat etwas vom Drachengold genommen"
+  feed_woke: "{name} hat den Drachen geweckt"
+  feed_rode: "{name} ist auf dem Drachen geritten"
+  cat_title: Wo ist die Katze?
+  cat_text: Ihr Schwanz taucht dort am häufigsten auf, wo sie sich versteckt. Du kannst einmal raten!
+  cat_mine: Du hast geraten. Die Katze kommt {when} heraus.
+  cat_out: Da ist sie!
+  cat_barrel: Fass
+  cat_sack: Sack
+  cat_crate: Kiste
+  cat_basket: Korb
+  cat_was_barrel: Die Katze war hinter dem Fass!
+  cat_was_sack: Die Katze war hinter dem Sack!
+  cat_was_crate: Die Katze war hinter der Kiste!
+  cat_was_basket: Die Katze war hinter dem Korb!
+  cat_right: 'Richtig geraten: {names}. Je +{coins} Münzen.'
+  cat_nobody: Diesmal hat niemand richtig geraten.
+  feed_guess: "{name} hat nach der Katze gesucht"
+  feed_handful: "{name} hat eine Handvoll Gold genommen"
+  imps_title: Schneeballschlacht!
+  imps_text: Triff die Frostkobolde, bevor sie das Feuer {when} mit Schneebällen bewerfen.
+  imps_mine: All deine Schneebälle sind geworfen. Die Kobolde werfen ihre {when}.
+  imps_fly: Pass auf!
+  imps_hit: Treffer!
+  imps_sent: Du hast einen weggeschickt!
+  imps_left: 'Deine verbleibenden Schneebälle: {n}'
+  imps_need: "{colour}: benötigte Treffer: {n}"
+  imps_gone: "{colour}: weggeschickt"
+  imps_all: Alle Frostkobolde wurden weggeschickt! +{coins} Münzen für jeden für {names}.
+  imps_some: 'Frostkobolde weggeschickt: {sent} von {all}. +{coins} Münzen für jeden für {names}.'
+  imps_none: Niemand hat die Frostkobolde weggeschickt.
+  imps_oil: 'Die verbleibenden treffen das Feuer: -{oil}% Öl.'
+  feed_snowball: "{name} hat einen Schneeball geworfen"
   event_gift: "🎁 {name} hat einen Sticker gefunden: {sticker} ({rarity})."
   event_gift_mine: "🎁 Du hast einen Sticker gefunden: {sticker} ({rarity})."
   test_caravan: Eine Karawane jetzt
   test_damp: Feuchtes Holz jetzt
   test_star: Sternschnuppe jetzt
   test_mallow: Marshmallow jetzt
+  test_works: Feuerwerk jetzt
+  test_dragon: Schlafender Drache jetzt
+  test_cat: Versteckte Katze jetzt
+  test_imps: Schneeballschlacht jetzt
   test_torches: Signallaternen jetzt
   test_chest: Versiegelte Truhe jetzt
   test_wipe: Test-Spiel löschen
@@ -2826,12 +2941,18 @@ lantern:
   flame_steward_note: 'Derzeit nur für Stewards: noch in der Entwicklung.'
   flames_note: 'Schüre in deiner eigenen Farbe: Das Leuchtfeuer brennt darin, hier und im Bild des Spiels in Discord, bis jemand anderes schürt. Gekaufte Farben gehören dir dauerhaft.'
   char_title: Dein Charakter
-  char_note2: Wer nach dem Schüren oder Sammeln eines Stickers für dich am Feuer steht. Kostenlos zu ändern.
+  char_note3: Wer nach dem Schüren oder Sammeln eines Stickers für dich am Feuer steht. Das Ändern ist kostenlos. Charaktere mit einem Preis kosten einmalig Münzen, danach gehören sie dir. Ein Preis schaltet beide Pestarzt-Charaktere frei.
   char_animals: Tiere
   char_stbernard: Bernhardiner
   char_sheepdog: Schäferhund
   char_fox: Fuchs
   char_cat: Katze
+  char_raven: Rabe
+  char_dragon: Baby-Drache
+  char_owl: Schnee-Eule
+  char_plague_m: Pestarzt (Mann)
+  char_plague_f: Pestärztin
+  char_bought: Gehört jetzt dir und steht am Feuer. Die anderen sehen die Figur ab deinem nächsten Schüren.
   char_yours: Dein Charakter
   char_auto_on: Für dich gewählt
   char_change: Zum Wählen tippen
@@ -2910,6 +3031,7 @@ lantern:
   burn_sure_alt_shiny: Alternative Grafik würde dann eine glänzende Kopie nehmen. Erneut drücken, um ihn zu verbrennen · +{coins}
   reroll_sure_alt_shiny: Alternative Grafik würde dann eine glänzende Kopie nehmen. Erneut drücken, um ihn neu zu würfeln
   alt_kept_note: "{n} deiner Duplikate werden für die alternative Grafik dieses Stickers behalten (sie benötigt {copies}). Zusammenführen nimmt sie nie. Verbrennen oder neu würfeln liegt bei dir: es wird zuerst nachgefragt."
+  alt_kept_note_burn: "{n} deiner Duplikate werden für die alternative Grafik dieses Stickers behalten (sie benötigt {copies}). Zusammenführen nimmt sie nie. Verbrennen liegt bei dir: es wird zuerst nachgefragt."
   spare_keep_last: 'Du kannst nur ein Duplikat neu würfeln oder verbrennen: deine letzte reguläre Kopie und deine letzte glänzende werden immer behalten. Mit zwei der gleichen Sorte kannst du eine tauschen oder verbrennen.'
   spare_keep_last_burn: 'Du kannst nur ein Duplikat verbrennen: deine letzte reguläre Kopie und deine letzte glänzende werden immer behalten. Mit zwei der gleichen Sorte kannst du eine verbrennen.'
   burned: Du hast einen {name} für {coins} Münzen verbrannt.

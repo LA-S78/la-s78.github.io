@@ -5,6 +5,8 @@
 
 .ln-app {
   --ln-brass: color-mix(in srgb, var(--gold, #b8975a) 70%, var(--accent-color));
+  /* Coins are gold on every site theme (mixed with a blue accent, brass is a grey green) */
+  --ln-coin: #f5c451;
   padding-top: 16px;
 }
 .ln-gate {
@@ -747,6 +749,61 @@
 .ln-app:not(.has-scene) .ln-stage:has(.ln-mallow:not([hidden])) {
   margin-top: 84px;
 }
+/* New Year's fireworks (an event, 2026-12-29; the rocket is the owner's art, by Gemini): a canvas over the
+   scene, behind the brazier. The New Year scene's painted ones, in its light, rest meanwhile */
+.ln-works {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ln-works[hidden],
+.ln-app.is-round .ln-works {
+  display: none;
+}
+.ln-app.has-works[data-ln-theme='newyear'] .ln-stage::before {
+  -webkit-mask: url('/images/lantern/events/works-hush.webp') center / 100% 100% no-repeat;
+  mask: url('/images/lantern/events/works-hush.webp') center / 100% 100% no-repeat;
+}
+/* (Classic: the brazier stands alone, so the scene is one laid round it, a little narrower so a
+   phone has room for it, and the sky's light fades out where there's no edge to cut it) */
+.ln-app:not(.has-scene) :is(.ln-works, .ln-snow) {
+  inset: auto auto -13% -42%;
+  width: 184%;
+  height: auto;
+  aspect-ratio: 1.13;
+}
+.ln-app:not(.has-scene) .ln-works {
+  -webkit-mask: linear-gradient(transparent, #000 22%);
+  mask: linear-gradient(transparent, #000 22%);
+}
+.ln-app:not(.has-scene).has-works .ln-stage {
+  margin-top: 70px;
+}
+.ln-app:not(.has-scene):is(.has-snow, .has-dragon, .has-cat) .ln-stage {
+  margin-bottom: 34px;
+}
+/* The snowball fight (an event, 2026-12-29; the frost imps are the owner's art, by Gemini): a canvas over the
+   scene, with room in it for the scene's nearest objects */
+.ln-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ln-snow[hidden],
+.ln-app.is-round .ln-snow {
+  display: none;
+}
+/* The rockets, the imps, the dragon and the cat's places are where the townsfolk stand */
+:is(.has-works, .has-snow, .has-dragon, .has-cat) .ln-villager,
+:is(.has-works, .has-snow, .has-dragon, .has-cat) .ln-villager-name {
+  display: none;
+}
 @keyframes ln-mallow-hold {
   from {
     transform: rotate(-0.6deg);
@@ -1021,6 +1078,10 @@
   border-color: var(--ln-brass);
   opacity: 1;
 }
+/* A button doesn't take the page's font by itself: these were in the browser's own */
+:where(.ln-app .btn) {
+  font-family: inherit;
+}
 .ln-app .btn:disabled {
   opacity: 0.45;
 }
@@ -1037,6 +1098,143 @@
 .ln-event-acts .btn {
   flex: 1 1 auto;
   min-width: 0;
+}
+/* The fireworks' colours: a rocket each, with how many have picked it */
+.ln-event-acts .ln-rocket {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 4px 2px;
+  border: 2px solid color-mix(in srgb, var(--c) 45%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 9%, var(--surface-card));
+}
+.ln-event-acts .ln-rocket:is(:hover:not(:disabled), :focus-visible) {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 22%, var(--surface-card));
+}
+.ln-event-acts .ln-rocket.is-mine {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 26%, var(--surface-card));
+  opacity: 1;
+}
+.ln-rocket img {
+  width: 16px;
+  height: 39px;
+  object-fit: cover;
+  object-position: top;
+}
+.ln-rocket b:empty {
+  display: none;
+}
+/* The frost imps: a face each (from their sheet), with the hits it still takes */
+.ln-event-acts .ln-imp {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 4px 2px;
+  border: 2px solid color-mix(in srgb, var(--c) 45%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 9%, var(--surface-card));
+}
+.ln-event-acts .ln-imp:is(:hover:not(:disabled), :focus-visible) {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 22%, var(--surface-card));
+}
+.ln-imp i {
+  flex: none;
+  width: 42px;
+  height: 35px;
+  border-radius: 0 0 14px 14px;
+  background: url('/images/lantern/events/imps.webp') calc(-17px - var(--i) * 88px) -3px / 440px auto no-repeat;
+}
+.ln-imp.is-gone i {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+.ln-imp b {
+  position: absolute;
+  right: -4px;
+  bottom: -5px;
+  min-width: 20px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--c) 45%, #10151f);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 20px;
+  text-align: center;
+}
+.ln-imp b:empty {
+  display: none;
+}
+/* The cat's hiding places: a picture each, this player's guess marked, and where it was */
+.ln-event-acts .ln-hide {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 5px 2px;
+  border: 2px solid color-mix(in srgb, #d8a45c 40%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, #d8a45c 8%, var(--surface-card));
+}
+.ln-event-acts .ln-hide:is(:hover:not(:disabled), :focus-visible) {
+  border-color: #d8a45c;
+  background: color-mix(in srgb, #d8a45c 20%, var(--surface-card));
+}
+.ln-hide img {
+  width: auto;
+  height: 46px;
+}
+.ln-event-acts .ln-hide:disabled {
+  opacity: 0.45;
+}
+.ln-event-acts .ln-hide:is(.is-mine, .is-home) {
+  border-color: #ffce7a;
+  background: color-mix(in srgb, #d8a45c 28%, var(--surface-card));
+  opacity: 1;
+}
+/* What the last snowball did: its line is there from the start, so the page never moves */
+.ln-event-said {
+  display: none;
+  min-height: 1.4em;
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text-main);
+}
+.ln-event:is([data-kind='imps'], [data-kind='dragon'], [data-kind='cat']) .ln-event-said {
+  display: block;
+}
+/* This player's snowballs, those thrown only a ring */
+.ln-balls {
+  display: flex;
+  flex: 1 1 100%;
+  justify-content: center;
+  gap: 8px;
+}
+.ln-balls i {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #7f93b5;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #fff 35%, #d3e0f2 80%);
+}
+.ln-balls .is-thrown {
+  border-style: dashed;
+  background: none;
+  opacity: 0.6;
 }
 /* The marshmallow's stages: a picture each, with what it brings */
 .ln-toasting {
@@ -1370,6 +1568,145 @@
   border: 1px solid color-mix(in srgb, var(--stew) 45%, transparent);
 }
 
+/* The Stewards' card: both boxes, folded into one row (owner, 2026-12-29) */
+.ln-steward {
+  border: 1px solid color-mix(in srgb, var(--accent-color) 45%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-color) 5%, transparent);
+  text-align: start;
+}
+.ln-steward[hidden] {
+  display: none;
+}
+.ln-steward > summary,
+.ln-pool-group > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  list-style: none;
+  cursor: pointer;
+}
+.ln-steward summary::-webkit-details-marker {
+  display: none;
+}
+.ln-steward > summary > span,
+.ln-pool-name,
+.ln-pool-season > span {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+.ln-steward > summary small,
+.ln-pool small {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.ln-steward > summary > .ui-ic {
+  width: 20px;
+  height: 20px;
+  color: var(--accent-color);
+}
+.ln-steward > summary > .ui-ic:last-child,
+.ln-pool-arrow .ui-ic {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+.ln-steward[open] > summary > .ui-ic:last-child {
+  transform: rotate(180deg);
+}
+.ln-pool-arrow {
+  display: flex;
+}
+.ln-pool-group:not([open]) .ln-pool-arrow .ui-ic {
+  transform: rotate(-90deg);
+}
+.ln-steward > .ln-stew,
+.ln-steward > .ln-stew:first-of-type {
+  margin: 0 10px 10px;
+}
+/* (a label and its menu stay on one line in the narrower boxes on a phone) */
+.ln-steward .ln-theme-row > .site-select {
+  min-width: 6rem;
+}
+.ln-steward #ln-theme-row {
+  flex-wrap: nowrap;
+}
+.ln-rider .ln-theme-note {
+  flex: 1 1 100%;
+  margin: 0;
+}
+/* The event switches (Stewards; js/lantern.js drawPool) */
+.ln-pool {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ln-pool[hidden],
+.ln-pool-season[hidden] {
+  display: none;
+}
+.ln-pool-head {
+  font-family: inherit;
+  color: var(--text-main);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.92rem;
+}
+.ln-pool .site-switch {
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+}
+.ln-pool-season {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--stew) 14%, transparent);
+}
+.ln-pool-groups {
+  display: grid;
+  gap: 8px;
+}
+.ln-pool-card {
+  position: relative;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+.ln-pool-group > summary {
+  padding: 8px 70px 8px 10px;
+}
+.ln-pool-card > .site-switch {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 10px;
+  min-height: 54px;
+}
+.ln-pool-n {
+  white-space: nowrap;
+}
+.ln-pool-group ul {
+  margin: 0;
+  padding: 0 10px 4px 36px;
+  list-style: none;
+}
+.ln-pool-group li {
+  border-top: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+}
+.ln-pool-group li .site-switch,
+.ln-pool-season.site-switch:not([hidden]) {
+  display: flex;
+}
+.ln-pool-group li .site-switch {
+  min-height: 42px;
+  font-size: 0.9rem;
+}
+
 /* The test panel (Stewards on the test site; the live site's events and wipes) */
 .ln-test {
   margin-top: 14px;
@@ -1545,7 +1882,8 @@
   background: color-mix(in srgb, var(--surface-card) 85%, transparent);
 }
 .ln-tab {
-  flex: 1 1 0;
+  /* A longer word gets a wider tab (some languages' were cut off in equal ones) */
+  flex: 1 1 auto;
   min-width: 0;
   display: inline-flex;
   align-items: center;
@@ -1569,6 +1907,15 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* Room for its word in bold, as it is when chosen, so choosing one doesn't move the others */
+.ln-tab span::after {
+  content: attr(data-word);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: 700;
+  visibility: hidden;
+}
 .ln-tab:hover {
   color: var(--text-main);
 }
@@ -1581,10 +1928,8 @@
   outline: 2px solid var(--accent-color);
   outline-offset: 2px;
 }
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .ln-tab {
-    /* A longer word gets a wider tab (some languages' were cut off in equal ones) */
-    flex: 1 1 auto;
     flex-direction: column;
     gap: 2px;
     padding: 6px 2px;
@@ -1803,6 +2148,11 @@
 .ln-tabs-toast:empty {
   display: none;
 }
+/* A layer of their own: Style's sideways rows are layers on a phone, and opening it made the
+   browser rebuild the fire's too, a flash (owner, 2026-12-29) */
+.ln-panels {
+  will-change: transform;
+}
 .ln-panel[hidden] {
   display: none;
 }
@@ -1818,14 +2168,56 @@
 #ln-app .ln-tab-card > .ln-shop-head + .ln-shop-part {
   margin-top: 10px;
 }
+/* The Style tab: each part in a box of its own (owner, 2026-12-29; a part's title touched the
+   box above it), and what is in it without a frame inside the frame */
+#ln-panel-style .ln-shop-part {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.16);
+}
+#ln-panel-style .ln-pick {
+  border-color: transparent;
+  background: rgba(0, 0, 0, 0.2);
+}
+#ln-panel-style .ln-ember-match {
+  border: 1px solid var(--border-color);
+  background: none;
+}
+#ln-panel-style .ln-title-group ul {
+  gap: 0;
+  border: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+  border-radius: 10px;
+}
+#ln-panel-style .ln-tt-row {
+  border-color: transparent;
+  background: none;
+}
+#ln-panel-style .ln-tt-row + .ln-tt-row {
+  border-radius: 0;
+  border-top-color: color-mix(in srgb, var(--border-color) 35%, transparent);
+}
+#ln-panel-style .ln-tt-row.is-worn {
+  border-color: transparent;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ln-coin) 12%, transparent);
+}
+/* The Fire tab's numbers, a tile each */
+.ln-fire-card .ln-facts > div {
+  padding: 10px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.16);
+}
 .ln-fire-card .ln-facts {
   margin-top: 0;
   padding-top: 0;
   border-top: 0;
   text-align: center;
 }
-/* Under the Stewards' parts, where they are there */
-.ln-fire-card .ln-stew:not([hidden]) ~ .ln-facts {
+/* Under the Stewards' card, where it is there */
+.ln-steward:not([hidden]) ~ .ln-facts {
   margin-top: 16px;
 }
 
@@ -1877,8 +2269,10 @@
   background: rgba(28, 18, 8, 0.18);
 }
 /* The album's parts: the site's dropdown, with its label */
+/* (wide enough for its longest line in every language, narrower only where a phone is) */
 .ln-cat-pick {
   display: inline-flex;
+  max-width: 100%;
   align-items: center;
   gap: 8px;
   font-size: 0.85rem;
@@ -1886,7 +2280,9 @@
 }
 .ln-cat-pick .site-select,
 .ln-cat-pick select {
-  min-width: 190px;
+  flex: 0 1 265px;
+  width: 265px;
+  min-width: 0;
 }
 .ln-dupes-none {
   margin: 0 0 10px;
@@ -2140,6 +2536,7 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  flex: 1;
   width: 100%;
   padding: 6px 2px 8px;
   border: 0;
@@ -2171,6 +2568,8 @@
   width: 100%;
   max-width: 104px;
   aspect-ratio: 1;
+  /* A square whatever is in it: a tall picture stretched it, and its name sat lower */
+  min-height: 0;
 }
 .ln-art img,
 .ln-art .ln-shape {
@@ -2179,6 +2578,8 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  /* Every sticker stands on its name, whatever its shape */
+  object-position: bottom;
   filter: drop-shadow(0 5px 8px rgba(36, 21, 8, 0.36));
 }
 .ln-art .ln-shape {
@@ -2196,10 +2597,14 @@
   height: 100%;
   background: #000;
   opacity: 0.22;
-  -webkit-mask: var(--sil) center / contain no-repeat;
-  mask: var(--sil) center / contain no-repeat;
+  -webkit-mask: var(--sil) bottom / contain no-repeat;
+  mask: var(--sil) bottom / contain no-repeat;
 }
 .ln-slot {
+  display: flex;
+  flex-direction: column;
+  /* The name's size goes by the slot's width (.ln-name) */
+  container-type: inline-size;
   -webkit-touch-callout: none;
 }
 .ln-slot:not(.is-owned) .ln-art .ln-shape {
@@ -2280,10 +2685,15 @@
   color: #2b1a0c;
   border: 1px solid #8a6939;
 }
+/* An R5's crown, over the sticker's top: a row of its own pushed that one name down */
 .ln-crown-row {
+  position: relative;
+  z-index: 2;
+  order: -1;
   display: flex;
   align-items: flex-end;
-  height: 13px;
+  height: 0;
+  margin-bottom: -4px;
 }
 .ln-crown {
   width: 20px;
@@ -2292,23 +2702,26 @@
   filter: drop-shadow(0 1px 1px rgba(45, 25, 5, 0.45));
 }
 .ln-name {
-  max-width: 100%;
-  /* A long name wraps (at its hyphen, else anywhere) rather than pushing the page wider */
-  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  /* Never cut mid-word (owner, 2026-12-29): the text is as small as its longest word needs
+     (--n, that word's letters), and one still too long ends in "…"; the sticker's card has it
+     whole. The auto margins keep the rarities of a row in line when a name takes two lines */
+  max-width: calc(100% + 6px);
+  margin-block: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-wrap: balance;
+  line-height: 1.35;
   text-align: center;
-  padding: 2px 5px;
+  padding: 2px 4px;
   border-radius: 4px;
   font-family: var(--font-headers);
-  font-size: 0.72rem;
+  font-size: clamp(0.53rem, calc((100cqi - 4px) / (var(--n, 8) * 0.56)), 0.72rem);
   letter-spacing: -0.01em;
   font-weight: 700;
   color: #2b1a0c;
   background: linear-gradient(180deg, #efe0be 0%, #d4ba88 100%);
   border: 1px solid #8a6939;
-}
-/* A long name (bunny-Попрыгайчик) a little smaller, so it breaks at its hyphen, not mid-word */
-.ln-name.is-long {
-  font-size: 0.62rem;
 }
 .ln-slot:not(.is-owned) .ln-name {
   background: rgba(92, 65, 36, 0.14);
@@ -2317,6 +2730,8 @@
 }
 .ln-rarity {
   padding: 1px 6px;
+  /* As tall as a relic's, which has an edge */
+  border: 1px solid transparent;
   border-radius: 999px;
   font-size: 0.6rem;
   font-weight: 700;
@@ -2609,6 +3024,26 @@
   border-color: var(--ln-brass);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--ln-brass) 45%, transparent);
 }
+/* One for coins, until it's theirs: its price along the foot of its picture */
+.ln-char-price {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 3px 4px;
+  background: rgba(10, 14, 24, 0.82);
+  color: #f4e9cf;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-align: center;
+}
+.ln-char-price svg {
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+}
 /* "Surprise me": a line of its own over the faces, so they stay whole rows of four */
 .ln-char-grid li:first-child {
   grid-column: 1 / -1;
@@ -2654,8 +3089,19 @@
 .ln-villager {
   position: absolute;
   width: max-content;
-  transform: translateX(-50%);
+  transform: translate(var(--ln-feet-x, -50%), var(--ln-feet-y, 0));
   animation: ln-villager-in 0.6s ease-out;
+}
+/* The ravens, owls, dragons and cats on the scene's things (owner, 2026-12-29): over its front objects */
+.ln-app.has-scene .ln-perched {
+  z-index: 2;
+}
+.ln-villager.is-perched img:not(.ln-shade) {
+  filter: none;
+}
+/* (positioned, so it is over its own shadow, which is) */
+.ln-villager img:not(.ln-shade) {
+  position: relative;
 }
 .ln-villager img {
   display: block;
@@ -2669,6 +3115,80 @@
 /* Those right of the fire face it */
 .ln-villager[data-side='r'] img {
   transform: scaleX(-1);
+}
+/* Their shadows (owner, 2026-12-29): a figure's own shape laid on the floor away from the fire,
+   fading as it goes, and a soft dark patch under its feet. Still, so it costs a phone nothing. The
+   matrix lays a point some way up the figure that much further out and a little nearer. */
+.ln-villager .ln-shade {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  opacity: 0.6;
+  filter: brightness(0) blur(1.5px);
+  -webkit-mask: linear-gradient(rgba(0, 0, 0, 0.3), #000);
+  mask: linear-gradient(rgba(0, 0, 0, 0.3), #000);
+  transform-origin: 50% 98%;
+  transform: matrix(1, 0, 0.7, -0.17, 0, 0);
+}
+.ln-villager[data-side='r'] .ln-shade {
+  transform: matrix(-1, 0, -0.7, -0.17, 0, 0);
+}
+.ln-villager.is-near .ln-shade {
+  transform: matrix(1, 0, 0.7, -0.26, 0, 0);
+}
+.ln-villager.is-near[data-side='r'] .ln-shade {
+  transform: matrix(-1, 0, -0.7, -0.26, 0, 0);
+}
+.ln-villager::before {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -1.5%;
+  height: 7%;
+  background: radial-gradient(closest-side, rgba(4, 4, 10, 0.65), transparent);
+}
+/* (a cold fire throws none: only the patch) */
+.ln-app[data-state='cold'] .ln-villager:not(.is-perched) .ln-shade {
+  display: none;
+}
+/* On a perch, only the feet's: the thing it sits on ends where a longer one would fall */
+.ln-villager.is-perched .ln-shade {
+  opacity: 0.9;
+  -webkit-mask: none;
+  mask: none;
+  clip-path: inset(88% -10% -10% -10%);
+  transform: translate(-6%, 3%);
+}
+.ln-villager.is-perched[data-side='r'] .ln-shade {
+  transform: translate(6%, 3%) scaleX(-1);
+}
+.ln-villager.is-perched::before {
+  bottom: -4%;
+  height: 15%;
+}
+/* (a raven's feet are forward of its tail, which hangs clear) */
+.ln-villager.is-perched[data-fig='21']::before {
+  left: 34%;
+  right: 12%;
+}
+.ln-villager.is-perched[data-fig='21'][data-side='r']::before {
+  left: 12%;
+  right: 34%;
+}
+/* (the baby dragon's tail hangs down over the edge, so its shadow is up at its feet) */
+.ln-villager.is-perched[data-fig='24']::before {
+  bottom: 11%;
+  height: 12%;
+  left: 22%;
+  right: 2%;
+}
+.ln-villager.is-perched[data-fig='24'][data-side='r']::before {
+  left: 2%;
+  right: 22%;
+}
+.ln-villager.is-perched[data-fig='24'] .ln-shade {
+  display: none;
 }
 .ln-names {
   display: none;
@@ -2729,7 +3249,7 @@
 @keyframes ln-villager-in {
   from {
     opacity: 0;
-    transform: translateX(-50%) translateY(6px);
+    transform: translate(var(--ln-feet-x, -50%), calc(var(--ln-feet-y, 0px) + 6px));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3041,8 +3561,9 @@
   font-size: 0.9rem;
   font-weight: 600;
 }
-.ln-purse .ui-ic {
-  color: var(--ln-brass);
+.ln-purse .ui-ic,
+#ln-shop-title .ui-ic {
+  color: var(--ln-coin);
 }
 .ln-purse-boost {
   padding: 2px 8px;
@@ -3087,7 +3608,7 @@
 }
 .ln-shop-coins {
   font-weight: 700;
-  color: var(--ln-brass);
+  color: var(--ln-coin);
 }
 /* Kept on the right, also when a long title pushes them onto the next line */
 .ln-shop-head .ln-shop-coins {
@@ -3166,10 +3687,10 @@
   white-space: nowrap;
 }
 .ln-upgrade-track {
-  height: 8px;
+  height: 10px;
   border-radius: 999px;
   overflow: hidden;
-  background: color-mix(in srgb, var(--border-color) 70%, transparent);
+  background: rgba(0, 0, 0, 0.35);
 }
 .ln-upgrade-fill {
   height: 100%;
@@ -3185,34 +3706,41 @@
   display: inline-flex;
   gap: 6px;
 }
-/* A Hearth upgrade, tighter: the bar and its count on the left, the Give buttons beside them */
+/* A Hearth upgrade: the bar across it, then its count with the Give buttons beside (owner,
+   2026-12-29; beside the buttons too, the bar was a stub on a phone) */
 .ln-upgrade {
   display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
   align-items: center;
 }
 .ln-upgrade > .ln-upgrade-head,
 .ln-upgrade > .ln-upgrade-effect {
   grid-column: 1 / -1;
+  margin: 0;
 }
 .ln-upgrade > .ln-upgrade-foot {
   display: contents;
 }
 .ln-upgrade > .ln-upgrade-track {
-  grid-column: 1;
+  grid-column: 1 / -1;
   grid-row: 3;
 }
 .ln-upgrade > .ln-upgrade-foot > :first-child {
   grid-column: 1;
   grid-row: 4;
-  margin-top: 3px;
-  font-size: 0.78rem;
+  text-wrap: balance;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 .ln-upgrade > .ln-upgrade-foot > .ln-gifts {
   grid-column: 2;
-  grid-row: 3 / span 2;
+  grid-row: 4;
+}
+/* Narrow enough to leave the count its line on a phone */
+#ln-app .ln-give {
+  padding-inline: 6px;
+  gap: 2px;
 }
 .ln-give,
 .ln-buy,
@@ -3234,7 +3762,6 @@
 /* Large and Larger text on a phone (js/theme-init.js): the Give buttons get their own row
    under the bar, and a long description sits above its Buy button, not squeezed beside it */
 @media (max-width: 767px) {
-  html[data-text-size] .ln-upgrade > .ln-upgrade-track,
   html[data-text-size] .ln-upgrade > .ln-upgrade-foot > :first-child {
     grid-column: 1 / -1;
   }
@@ -3242,7 +3769,6 @@
     grid-column: 1 / -1;
     grid-row: 5;
     justify-self: end;
-    margin-top: 6px;
   }
   html[data-text-size] .ln-trader-title {
     flex-wrap: wrap;
@@ -3253,7 +3779,15 @@
   }
 }
 .ln-give .ui-ic,
-.ln-buy .ui-ic,
+.ln-buy .ui-ic {
+  width: 15px;
+  height: 15px;
+  color: var(--ln-coin);
+}
+/* What coins buy, and giving them: a gold edge while the player can */
+.ln-app :is(.ln-give, .ln-buy, .ln-goal-give):not(:disabled) {
+  border-color: color-mix(in srgb, var(--ln-coin) 60%, transparent);
+}
 .ln-reroll-btn .ui-ic,
 .ln-burn-btn .ui-ic,
 .ln-merge-btn .ui-ic {
@@ -3349,10 +3883,11 @@
   font-size: 0.85rem;
   text-decoration: none;
 }
+/* (dark: the sticker's view is cream in every theme, and the site's muted grey vanishes on it) */
 .ln-reroll-note {
   margin: 0 0 6px;
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: #543a1e;
 }
 .ln-reroll-row {
   display: flex;
@@ -3372,12 +3907,20 @@
 }
 .ln-inspect .btn.is-sure,
 .ln-inspect .btn.is-sure:hover,
-.ln-inspect .btn.is-sure:focus-visible {
+.ln-inspect .btn.is-sure:focus-visible,
+.ln-flame-btn.is-sure,
+.ln-flame-btn.is-sure:hover,
+.ln-flame-btn.is-sure:focus-visible,
+.ln-wear.is-sure,
+.ln-wear.is-sure:hover,
+.ln-wear.is-sure:focus-visible {
   color: #fff;
   background: #c2410c;
   border-color: #c2410c;
 }
-.ln-inspect .btn.is-sure .ui-ic {
+.ln-inspect .btn.is-sure .ui-ic,
+.ln-flame-btn.is-sure .ui-ic,
+.ln-wear.is-sure .ui-ic {
   color: #fff;
 }
 
@@ -3680,7 +4223,7 @@
 .ln-flame-btn .ui-ic {
   width: 15px;
   height: 15px;
-  color: var(--ln-brass);
+  color: var(--ln-coin);
 }
 .ln-title-back {
   margin-top: 8px;
@@ -3802,7 +4345,7 @@
 .ln-goal-give .ui-ic {
   width: 15px;
   height: 15px;
-  color: var(--ln-brass);
+  color: var(--ln-coin);
 }
 
 /* Flame colours (2026-12-18): the brazier's glow in the last stoker's colour (its pictures and
@@ -5417,4 +5960,423 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* The oil and Stoke in the fire's look (owner, 2026-12-29). Layers in both (portal/lantern.html,
+   .ln-fx), the livelier the rarer: a colour only glows, softly, as firelight does; Black is
+   coal with thin cracks of the colour lit in patches; Starfire has its drifting night sky
+   and stars, and with Black near-black with thin streams of that sky. A flame burns at the
+   end of the oil (js/lantern.js drawTip). The pictures are made by _scripts/lantern_bar.py. */
+.ln-app {
+  --ln-fire: var(--ln-glow, 245, 158, 11);
+  --ln-fire-deep: var(--ln-glow-deep, 154, 52, 18);
+  /* the button: its ground, its words, its edge; the bar's oil */
+  /* (the fire's deep shade, darker: its light is far too bright on so large a button) */
+  --ln-ground: rgb(var(--ln-fire-deep));
+  --ln-btn: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ln-ground) 74%, #000),
+    color-mix(in srgb, var(--ln-ground) 56%, #000)
+  );
+  --ln-btn-ink: #fff;
+  --ln-btn-shade: 0 1px 3px rgba(0, 0, 0, 0.6);
+  --ln-btn-edge: linear-gradient(rgba(var(--ln-fire), 0.85) 0 0);
+  --ln-oil-fill: linear-gradient(
+    90deg,
+    rgb(var(--ln-fire-deep)),
+    color-mix(in srgb, rgb(var(--ln-fire)) 60%, rgb(var(--ln-fire-deep)))
+  );
+  --ln-frame-edge: linear-gradient(
+    color-mix(in srgb, rgb(var(--ln-fire)) 55%, var(--border-color)) 0 0
+  );
+}
+/* Gold's deep shade is a brown red, white's and ice's are pale */
+.ln-app:is([data-ln-flame=''], [data-ln-flame='gold']) {
+  --ln-ground: #b8690f;
+}
+.ln-app[data-ln-flame='white'] {
+  --ln-ground: #7d8898;
+}
+.ln-app[data-ln-flame='ice'] {
+  --ln-ground: #2b8b9d;
+}
+.ln-app[data-ln-flame^='rainbow'] {
+  --ln-hues: #fbbf24, #fb7185, #e879f9, #a78bfa, #60a5fa, #2dd4bf;
+  --ln-btn: linear-gradient(rgba(8, 6, 16, 0.5), rgba(8, 6, 16, 0.62)), linear-gradient(90deg, var(--ln-hues));
+  --ln-btn-edge: linear-gradient(90deg, var(--ln-hues));
+  --ln-oil-fill: linear-gradient(rgba(8, 6, 16, 0.24) 0 0), linear-gradient(270deg, var(--ln-hues));
+  --ln-frame-edge: linear-gradient(120deg, var(--ln-hues));
+}
+/* (Starfire's rainbow runs yellow, green, teal, blue, as its flame does) */
+.ln-app[data-ln-flame^='rainbow-starfire'] {
+  --ln-fire: 94, 214, 150;
+  --ln-hues: #facc15, #a3e635, #4ade80, #2dd4bf, #38bdf8, #818cf8;
+  --ln-btn-edge: linear-gradient(90deg, var(--ln-hues));
+}
+.ln-app[data-ln-flame*='starfire'] {
+  --ln-btn-ink: #fff;
+  --ln-btn-shade: 0 1px 4px #000, 0 0 8px #000;
+  --ln-sky: url('/images/lantern/bar/sky-starfire.webp');
+}
+.ln-app[data-ln-flame$='-black'] {
+  --ln-btn: linear-gradient(180deg, #09090d, #0c0b11);
+  --ln-btn-ink: #fff;
+  --ln-btn-shade: 0 1px 4px #000, 0 0 8px #000;
+  --ln-btn-edge: linear-gradient(rgb(var(--ln-fire)) 0 0);
+  --ln-oil-fill: linear-gradient(180deg, #09090d, #0c0b11);
+  --ln-crack: rgb(var(--ln-fire));
+  --ln-rim: var(--ln-fire);
+}
+.ln-app[data-ln-flame='rainbow-black'] {
+  --ln-crack: linear-gradient(90deg, var(--ln-hues));
+  --ln-rim: 226, 72, 120;
+}
+.ln-app[data-ln-flame='copper-black'] {
+  --ln-rim: 206, 44, 22;
+}
+.ln-app[data-ln-flame^='rainbow'][data-ln-flame$='-black'] {
+  --ln-btn-edge: linear-gradient(90deg, var(--ln-hues));
+}
+.ln-app[data-ln-flame='rainbow-starfire-black'] {
+  --ln-rim: 190, 220, 90;
+}
+.ln-app[data-ln-flame^='gold-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-gold.webp');
+}
+.ln-app[data-ln-flame^='red-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-red.webp');
+}
+.ln-app[data-ln-flame^='blue-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-blue.webp');
+}
+.ln-app[data-ln-flame^='green-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-green.webp');
+}
+.ln-app[data-ln-flame^='violet-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-violet.webp');
+}
+.ln-app[data-ln-flame^='pink-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-pink.webp');
+}
+.ln-app[data-ln-flame^='teal-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-teal.webp');
+}
+.ln-app[data-ln-flame^='copper-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-copper.webp');
+}
+.ln-app[data-ln-flame^='ice-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-ice.webp');
+}
+.ln-app[data-ln-flame^='white-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-white.webp');
+}
+.ln-app[data-ln-flame^='rainbow-starfire'] {
+  --ln-sky: url('/images/lantern/bar/sky-rainbow.webp');
+}
+
+/* The layers */
+.ln-fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ln-fx i {
+  position: absolute;
+  inset: 0;
+}
+.ln-fx-sky,
+.ln-fx-star,
+.ln-fx-rim,
+.ln-fx-wait {
+  display: none;
+}
+.ln-app[data-ln-flame*='starfire']:not([data-ln-flame$='-black']) .ln-fx-sky {
+  display: block;
+  inset: 0 -22%;
+  background: var(--ln-sky) center / 100% 100% no-repeat;
+  animation: ln-fx-drift 26s ease-in-out infinite alternate;
+}
+/* The glow: firelight on it, two breaths of it out of step */
+.ln-fx-glow {
+  background: radial-gradient(
+    ellipse 90% 170% at 40% 125%,
+    rgba(var(--ln-fire), 0.5),
+    34%,
+    transparent
+  );
+  animation: ln-fx-flicker 6.1s ease-in-out infinite;
+}
+.ln-fx-glow.is-2 {
+  background: radial-gradient(
+    ellipse 80% 150% at 76% -20%,
+    rgba(var(--ln-fire), 0.3),
+    34%,
+    transparent
+  );
+  animation-duration: 8.3s;
+  animation-delay: -3.7s;
+}
+.ln-app .ln-fill .ln-fx-glow {
+  background: linear-gradient(90deg, transparent 40%, rgba(255, 255, 255, 0.22));
+}
+.ln-app .ln-fill .ln-fx-glow.is-2 {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12) 45%, transparent 90%);
+}
+/* Black's: coal, with thin cracks of the colour lit in patches, two sets that glow in turn */
+.ln-app[data-ln-flame$='-black'] .ln-fx-glow {
+  background: var(--ln-crack);
+  -webkit-mask: url('/images/lantern/bar/coal-0.webp') center / auto 100%;
+  mask: url('/images/lantern/bar/coal-0.webp') center / auto 100%;
+  animation-duration: 7.3s;
+  animation-delay: 0s;
+}
+.ln-app[data-ln-flame$='-black'] .ln-fx-glow.is-2 {
+  background: var(--ln-crack);
+  -webkit-mask-image: url('/images/lantern/bar/coal-1.webp');
+  mask-image: url('/images/lantern/bar/coal-1.webp');
+  animation-delay: -3.6s;
+}
+.ln-app[data-ln-flame$='-black'] .ln-fill .ln-fx-glow {
+  -webkit-mask-size: auto 260%;
+  mask-size: auto 260%;
+}
+.ln-app[data-ln-flame*='starfire'] .ln-fill:not(.is-low) .ln-fx-glow,
+.ln-app[data-ln-flame*='starfire'] .ln-stoke .ln-fx-glow {
+  display: none;
+}
+@keyframes ln-fx-flicker {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  24% {
+    opacity: 0.78;
+  }
+  40% {
+    opacity: 0.62;
+  }
+  66% {
+    opacity: 1;
+  }
+}
+.ln-app[data-ln-flame*='starfire'] .ln-fx-star {
+  display: block;
+  background: url('/images/lantern/bar/stars-0.webp') center / auto 100% repeat-x;
+  animation: ln-fx-twinkle 3.4s ease-in-out infinite;
+}
+.ln-app[data-ln-flame*='starfire'] .ln-fx-star.is-2 {
+  background-image: url('/images/lantern/bar/stars-1.webp');
+  animation-delay: -1.7s;
+}
+/* A grain too fine to see, over the glows: a screen shows so slow a fade in dark colours as
+   bands without it */
+.ln-fx::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url('/images/lantern/bar/grain.webp') 0 0 / 64px 64px;
+}
+/* (darker behind the button's words) */
+.ln-app[data-ln-flame*='starfire'] .ln-stoke > .ln-fx::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 42% 95% at 50% 50%, rgba(5, 5, 14, 0.6), transparent);
+}
+.ln-app .ln-fill .ln-fx-star {
+  background-position: 20% 40%;
+  background-size: auto 420%;
+}
+.ln-fx-str {
+  display: none;
+  overflow: hidden;
+  opacity: 0.95;
+}
+.ln-app[data-ln-flame*='starfire'][data-ln-flame$='-black'] .ln-fx-str {
+  display: block;
+}
+.ln-fx-str.is-2 {
+  opacity: 0.71;
+}
+.ln-fx-str b {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 300%;
+  background: var(--ln-sky) 0 0 / 33.3333% 100%;
+  -webkit-mask: url('/images/lantern/bar/streams-0.webp') 0 0 / 33.3333% 100%;
+  mask: url('/images/lantern/bar/streams-0.webp') 0 0 / 33.3333% 100%;
+  animation: ln-fx-run 34s linear infinite;
+}
+.ln-fx-str.is-2 b {
+  -webkit-mask-image: url('/images/lantern/bar/streams-1.webp');
+  mask-image: url('/images/lantern/bar/streams-1.webp');
+  animation-duration: 52s;
+  animation-direction: reverse;
+}
+@keyframes ln-fx-drift {
+  from {
+    transform: translateX(-14%);
+  }
+  to {
+    transform: translateX(14%);
+  }
+}
+@keyframes ln-fx-run {
+  to {
+    transform: translateX(-33.3333%);
+  }
+}
+@keyframes ln-fx-twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+.ln-app.is-fx-off .ln-fx :is(i, b) {
+  animation-play-state: paused;
+}
+
+/* Stoke. (!important: a player's own button style for the site, and the themes', are too) */
+#ln-app .ln-stoke {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: none;
+  min-height: 52px;
+  font-size: 1rem;
+  color: var(--ln-btn-ink) !important;
+  text-shadow: var(--ln-btn-shade);
+  background: var(--ln-btn-edge) border-box !important;
+  border: 2px solid transparent !important;
+  box-shadow: 0 0 22px rgba(var(--ln-fire), 0.45);
+  opacity: 1;
+}
+#ln-app .ln-stoke::before,
+#ln-app .ln-stoke::after {
+  display: none;
+}
+#ln-app .ln-stoke > * {
+  position: relative;
+}
+#ln-app .ln-stoke .ui-ic {
+  color: inherit;
+  filter: none;
+}
+#ln-app .ln-stoke > .ln-fx {
+  position: absolute;
+  border-radius: 5px;
+  background: var(--ln-btn);
+}
+/* The wait: the button fills as it passes */
+#ln-app .ln-stoke:disabled {
+  --ln-btn-ink: #fff;
+  --ln-btn-shade: 0 1px 4px #000, 0 0 8px #000;
+  box-shadow: none;
+}
+.ln-stoke:disabled .ln-fx-wait {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 16, 24, 0.5) var(--ln-over, 0%),
+    rgba(9, 16, 24, 0.86) var(--ln-over, 0%)
+  );
+}
+/* (over near-black the part gone by is lit instead) */
+.ln-app[data-ln-flame$='-black'] .ln-stoke:disabled .ln-fx-wait {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--ln-fire), 0.3) var(--ln-over, 0%),
+    rgba(5, 5, 9, 0.72) var(--ln-over, 0%)
+  );
+}
+
+/* The oil */
+.ln-app .ln-track {
+  position: relative;
+  height: 14px;
+  overflow: visible;
+}
+.ln-app .ln-fill {
+  position: relative;
+  border-radius: 999px;
+}
+.ln-app .ln-fill:not(.is-low) {
+  background: var(--ln-oil-fill);
+  box-shadow: 0 0 12px rgba(var(--ln-fire), 0.5);
+}
+.ln-app[data-ln-flame] .ln-fill.is-low :is(.ln-fx-sky, .ln-fx-str, .ln-fx-star, .ln-fx-rim) {
+  display: none;
+}
+.ln-app[data-ln-flame] .ln-fill.is-low .ln-fx-glow {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
+  -webkit-mask: none;
+  mask: none;
+}
+/* (Black's flame is edged with colour: so is the oil as it reaches it) */
+.ln-app[data-ln-flame$='-black'] .ln-fill:not(.is-low) .ln-fx-rim {
+  display: block;
+  left: auto;
+  width: min(100%, 90px);
+  background: linear-gradient(
+    180deg,
+    rgb(var(--ln-rim)) 4%,
+    transparent 42%,
+    transparent 58%,
+    rgb(var(--ln-rim)) 96%
+  );
+  -webkit-mask: linear-gradient(90deg, transparent, #000);
+  mask: linear-gradient(90deg, transparent, #000);
+}
+.ln-tip {
+  position: absolute;
+  top: 50%;
+  /* its foot over the oil's end; kept by the bar when that's nearly full */
+  left: clamp(-3px, calc(var(--at, 0%) - 13px), calc(100% - 38px));
+  z-index: 1;
+  width: auto;
+  height: 32px;
+  max-width: none;
+  transform: translateY(-50%);
+  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.ln-tip[hidden] {
+  display: none;
+}
+/* (square where the flame joins it) */
+.ln-app .ln-fill:has(+ .ln-tip:not([hidden])) {
+  border-radius: 999px 0 0 999px;
+  max-width: calc(100% - 25px);
+}
+
+/* The state's badge and the page's frame, while it burns */
+.ln-app:not([data-state='cold']) .ln-badge {
+  color: color-mix(in srgb, rgb(var(--ln-fire)) 60%, #fff);
+  border-color: rgba(var(--ln-fire), 0.6);
+  background: rgba(var(--ln-fire), 0.12);
+}
+.ln-app:not([data-state='cold']) .ln-frame {
+  background:
+    radial-gradient(circle 420px at 50% 34%, rgba(var(--ln-fire), 0.2), transparent 74%) padding-box,
+    linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--card-bg-solid, var(--surface-card)) 94%, #000) 0%,
+        color-mix(in srgb, var(--card-bg-solid, var(--surface-card)) 96%, #000) 100%
+      )
+      padding-box,
+    var(--ln-frame-edge) border-box;
+  border-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-app .ln-fx :is(i, b) {
+    animation: none;
+  }
+  .ln-app .ln-fx-glow {
+    opacity: 0.55;
+  }
+  .ln-tip {
+    display: none;
+  }
 }

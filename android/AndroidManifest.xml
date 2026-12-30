@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="app.las78.widgets"
-    android:versionCode="5"
-    android:versionName="0.5">
+    android:versionCode="10"
+    android:versionName="0.8.1">
 
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
   <!-- The calendar, and starting the half-hourly refresh again after a restart. Nothing else. -->
@@ -58,6 +58,15 @@
     </activity>
 
     <receiver
+        android:name=".OverviewWidget"
+        android:exported="false"
+        android:label="@string/widget_overview">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_overview" />
+    </receiver>
+    <receiver
         android:name=".TodayWidget"
         android:exported="false"
         android:label="@string/widget_today">
@@ -84,6 +93,33 @@
       </intent-filter>
       <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_kw" />
     </receiver>
+    <receiver
+        android:name=".OfficersWidget"
+        android:exported="false"
+        android:label="@string/widget_officers">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_officers" />
+    </receiver>
+    <receiver
+        android:name=".TerritoryWidget"
+        android:exported="false"
+        android:label="@string/widget_territory">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_territory" />
+    </receiver>
+    <receiver
+        android:name=".StandingsWidget"
+        android:exported="false"
+        android:label="@string/widget_standings">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_standings" />
+    </receiver>
 
     <!-- Draws the widgets again when something they show starts or ends, and when the phone's
          clock, time zone or language changes -->
@@ -103,6 +139,11 @@
     <service
         android:name="androidx.browser.customtabs.PostMessageService"
         android:exported="true" />
+    <!-- The officers' roster, a row at a time, for its scrolling list -->
+    <service
+        android:name=".RosterService"
+        android:exported="false"
+        android:permission="android.permission.BIND_REMOTEVIEWS" />
     <service
         android:name=".RefreshJob"
         android:exported="false"

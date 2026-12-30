@@ -197,7 +197,7 @@ caravan:
   add_players: Ajoutez des joueurs ci-dessous.
   no_players: Aucun joueur pour l'instant.
   flexible: flexible
-  pick: "✓ Choisir"
+  pick: Choisir
   back_to_available: Remettre en disponible
   name: Nom
   from: De (Game Time)
@@ -1574,7 +1574,7 @@ phone_widgets:
   sign_in_needed: Connectez-vous avec Discord pour afficher les événements de votre alliance dans vos widgets.
   sign_in: Se connecter avec Discord
   connect_as: Connecté en tant que {name}, [{alliance}].
-  about: L'application pourra lire le calendrier des événements de votre alliance. Elle ne peut rien modifier ni agir en votre nom.
+  about_read: L'application pourra lire les événements du calendrier de votre alliance et, si vous êtes R4 ou R5, le tableau de bord de vos officiers. Elle ne peut rien modifier ni agir en votre nom.
   connect: Connecter ce téléphone
   connected: Terminé. Votre téléphone devrait maintenant revenir à l'application.
   open_app: Ouvrir l'application
@@ -2149,7 +2149,7 @@ lantern_engage:
   push_off: 'Mises à jour en direct : désactivées. Aucune clé Ably utilisable (ABLY_API_KEY dans Vercel), donc les pages ne vérifient que toutes les 30 secondes et voient les autocollants avec du retard.'
   device_on: 'Alertes du téléphone : activées, avec la clé …{key}. {n} appareils inscrits.'
   device_off: 'Alertes du téléphone : désactivées. VAPID_PUBLIC_KEY et VAPID_PRIVATE_KEY ne sont pas définis dans Vercel (onglet Site → Créateur de clés).'
-  hold_wait_200: 'Synchronisation des autocollants : activée. Un autocollant apparaît sur le site web environ 0,2 seconde après que Discord l''a reçu, car Discord met un moment à l''afficher à ses joueurs.'
+  hold_wait_together: 'Synchronisation des autocollants : activée. Un autocollant apparaît sur chaque page ouverte au même moment, environ un quart de seconde après que Discord l''ait reçu, car Discord prend un court instant pour l''afficher à ses joueurs.'
   hold_off: 'Synchronisation des autocollants : désactivée. Un autocollant apparaît sur le site web dès qu''il tombe, un peu avant que Discord ne l''ait.'
   hold_turn_off: Désactiver
   hold_turn_on: Activer
@@ -2184,6 +2184,25 @@ lantern_engage:
   busiest: 'Heures d''affluence (UTC) : {hours}'
   busiest_none: Rien n'a encore été comptabilisé.
   days_title: Joueurs par jour
+  races_title: Courses serrées
+  races_help: Autocollants, étincelles et alimentations tombés que deux joueurs ou plus ont réclamés à quelques instants d'intervalle, sur la même période et au même endroit. Si la synchronisation est équitable, les courses gagnées restent proches de la part équitable. Les petits nombres varient beaucoup. Comptabilisé en permanence, même lorsque ce suivi est en pause.
+  races_none: Aucune course n'a encore été comptabilisée.
+  races_sum: "{kind} : {all} au total, dont {close} courses serrées. {turned} ont été remportées par une pression arrivée plus tard mais effectuée plus tôt."
+  race_sticker: Autocollants
+  race_spark: Étincelles
+  race_stoke: Alimentations
+  where_eu: Europe
+  where_na: Amérique du Nord
+  where_as: Asie
+  where_sa: Amérique du Sud
+  where_oc: Océanie
+  where_af: Afrique
+  where_unknown: Inconnu
+  where_discord: Discord (lieu inconnu)
+  col_race: Course
+  col_pressed: Joueurs en
+  col_races_won: Gagné
+  col_fair: Part équitable
   drops_title: Journal de synchronisation des autocollants
   drops_help: 'Les 50 derniers autocollants tombés pendant que le comptage était actif (conservés 7 jours), pour régler la synchronisation : le temps mis par Discord pour afficher chacun, le moment où le site web l''a appris et où il a été réclamé. Les temps sont comptés à partir de la chute de l''autocollant.'
   drops_none: Aucun autocollant enregistré pour le moment. Ils ne sont enregistrés que lorsque le comptage est actif.
@@ -2525,6 +2544,36 @@ lantern:
   stew_all: Affecte tout le monde
   stew_all_note: 'Intendants seulement. Ce que vous changez ici est réel : cela change le jeu pour chaque joueur, sur la page et dans Discord.'
   stew_test: Uniquement pour les tests
+  stew_title: Outils d'Intendant
+  stew_sub: Tests, le thème et les événements. Seuls les Intendants voient ceci.
+  pool_title: Événements pouvant survenir
+  pool_count: "{n} sur {total} activés"
+  pool_seasonal: Mode saisonnier
+  pool_seasonal_on: Les événements saisonniers attendent leur propre scène.
+  pool_seasonal_off: Chaque événement activé peut survenir dans n'importe quelle scène.
+  pool_split: Réparti entre les catégories
+  pool_split_on: Chaque catégorie obtient une part égale du tirage, quel que soit le nombre réduit d'événements qu'elle possède.
+  pool_split_off: Chaque événement a la même probabilité d'arriver, quelle que soit sa catégorie.
+  pool_everyday: Quotidien
+  pool_everyday_note: Dans n'importe quelle scène
+  pool_gale: Tempête
+  pool_thief: Voleur d'huile
+  pool_caravan: Caravane
+  pool_damp: Bois humide
+  pool_star: Étoile filante
+  pool_mallow: Guimauve
+  pool_dragon: Dragon endormi
+  pool_cat: Chat caché
+  rider_label: Qui est Kek ?
+  rider_note: Kek peut chevaucher le dragon. Choisissez le joueur une fois ; un changement de nom n'a pas d'importance.
+  rider_none: Personne
+  rider_saved: Enregistré.
+  pool_winter: Hiver
+  pool_winter_note: Dans les scènes de Noël et du Nouvel An
+  pool_imps: Bataille de boules de neige
+  pool_newyear: Nouvel An
+  pool_newyear_note: Dans la scène du Nouvel An
+  pool_works: Feux d'artifice
   live_title: Démarrer des événements, ou effacer
   live_note: Ceci agit sur le vrai jeu. Les rounds et événements commencent immédiatement, pour tout le monde. Un effacement ne peut pas être annulé.
   live_wipe: Tout effacer
@@ -2686,12 +2735,78 @@ lantern:
   mallow_burned: La guimauve a pris feu !
   mallow_none: La guimauve a pris feu avant que quelqu'un ne l'attrape.
   feed_grab: "{name} a attrapé une guimauve"
+  works_title: Choisissez une couleur pour le ciel !
+  works_text: Toutes les fusées partent {when}. La couleur préférée rapporte {coins} pièces supplémentaires.
+  works_mine: Votre fusée est prête. Elles partent toutes {when}.
+  works_fly: C'est parti !
+  works_gold: Or
+  works_red: Rouge
+  works_blue: Bleu
+  works_green: Vert
+  works_purple: Violet
+  works_picked: "{colour} : {n} l'ont choisi"
+  works_over: 'Le favori du ciel : {colours} ! +{coins} pièces chacun pour {names}.'
+  works_none: 'Aucune fusée n''est partie : personne n''a choisi de couleur.'
+  feed_rocket: "{name} a choisi une couleur pour le ciel"
+  dragon_title: Chut… un dragon dort
+  dragon_title_1: Il a un œil ouvert…
+  dragon_title_2: Il est presque réveillé. Qui ose ?
+  dragon_title_3: Il est réveillé !
+  dragon_text: Chaque poignée est plus grosse, mais celui qui le réveille n'a rien.
+  dragon_btn: Prendre {n}
+  dragon_took: Vous avez pris {n}
+  dragon_ride: Chevaucher le dragon
+  dragon_rode: "{name} s'est envolé sur le dragon !"
+  dragon_rode_text: 'L''or est à vous : une poignée sans risque chacun.'
+  dragon_ok: Il ne s'est pas réveillé !
+  dragon_woke: "{name} a réveillé le dragon !"
+  dragon_caught: Vous avez réveillé le dragon ! Pas d'or pour vous.
+  dragon_slept: Le dragon a continué à dormir.
+  dragon_gone: Le dragon s'est envolé.
+  dragon_gold: 'Or : {names}.'
+  feed_hoard: "{name} a pris un peu de l'or du dragon"
+  feed_woke: "{name} a réveillé le dragon"
+  feed_rode: "{name} a chevauché le dragon"
+  cat_title: Où est le chat ?
+  cat_text: Sa queue dépasse le plus souvent là où il se cache. Un seul essai !
+  cat_mine: Vous avez fait votre choix. Le chat sort {when}.
+  cat_out: Le voilà !
+  cat_barrel: Tonneau
+  cat_sack: Sac
+  cat_crate: Caisse
+  cat_basket: Panier
+  cat_was_barrel: Le chat était derrière le tonneau !
+  cat_was_sack: Le chat était derrière le sac !
+  cat_was_crate: Le chat était derrière la caisse !
+  cat_was_basket: Le chat était derrière le panier !
+  cat_right: 'Bien deviné : {names}. +{coins} pièces chacun.'
+  cat_nobody: Personne n'a deviné cette fois.
+  feed_guess: "{name} a cherché le chat"
+  feed_handful: "{name} a pris une poignée d'or"
+  imps_title: Bataille de boules de neige !
+  imps_text: Frappez les diablotins du givre avant qu'ils ne lancent des boules de neige sur le feu {when}.
+  imps_mine: Toutes vos boules de neige sont lancées. Les diablotins lancent les leurs {when}.
+  imps_fly: Attention !
+  imps_hit: Touché !
+  imps_sent: Vous en avez renvoyé un !
+  imps_left: Il vous reste {n} boules de neige
+  imps_need: "{colour} : coups nécessaires : {n}"
+  imps_gone: "{colour} : renvoyé"
+  imps_all: Tous les diablotins du givre ont été renvoyés ! +{coins} pièces chacun pour {names}.
+  imps_some: 'Diablotins du givre renvoyés : {sent} sur {all}. +{coins} pièces chacun pour {names}.'
+  imps_none: Personne n'a renvoyé les diablotins du givre.
+  imps_oil: 'Ceux qui restent frappent le feu : -{oil}% d''huile.'
+  feed_snowball: "{name} a lancé une boule de neige"
   event_gift: "🎁 {name} a trouvé un autocollant : {sticker} ({rarity})."
   event_gift_mine: "🎁 Vous avez trouvé un autocollant : {sticker} ({rarity})."
   test_caravan: Une caravane maintenant
   test_damp: Bois humide maintenant
   test_star: Étoile filante maintenant
   test_mallow: Guimauve maintenant
+  test_works: Feux d'artifice maintenant
+  test_dragon: Dragon endormi maintenant
+  test_cat: Chat caché maintenant
+  test_imps: Bataille de boules de neige maintenant
   test_torches: Lanternes de signalisation maintenant
   test_chest: Coffre scellé maintenant
   test_wipe: Effacer le jeu de test
@@ -2826,12 +2941,18 @@ lantern:
   flame_steward_note: 'Intendants seulement pour le moment : encore en cours de création.'
   flames_note: 'Alimentez dans votre propre couleur : la balise brûle ainsi, ici et dans l''image du jeu sur Discord, jusqu''à ce que quelqu''un alimente à nouveau. Les couleurs achetées sont à vous pour de bon.'
   char_title: Votre personnage
-  char_note2: Qui se tient près du feu pour vous après que vous avez alimenté ou réclamé un autocollant. Changement gratuit.
+  char_note3: La personne qui se tient au feu pour vous après avoir alimenté ou réclamé un autocollant. Changer de personnage est gratuit. Ceux ayant un prix coûtent des pièces une seule fois, puis ils sont à vous pour toujours. Un seul prix permet d'obtenir les deux médecins de la peste.
   char_animals: Animaux
   char_stbernard: Saint-Bernard
   char_sheepdog: Chien de berger
   char_fox: Renard
   char_cat: Chat
+  char_raven: Corbeau
+  char_dragon: Bébé dragon
+  char_owl: Harfang des neiges
+  char_plague_m: Médecin de la peste (homme)
+  char_plague_f: Médecin de la peste (femme)
+  char_bought: À vous pour toujours, et déjà près du feu. Les autres le verront dès votre prochaine alimentation du feu.
   char_yours: Votre personnage
   char_auto_on: Choisi pour vous
   char_change: Appuyez pour choisir
@@ -2910,6 +3031,7 @@ lantern:
   burn_sure_alt_shiny: L'illustration alternative prendrait alors un exemplaire Brillant. Appuyez à nouveau pour le brûler · +{coins}
   reroll_sure_alt_shiny: L'illustration alternative prendrait alors un exemplaire Brillant. Appuyez à nouveau pour le relancer
   alt_kept_note: "{n} de vos exemplaires en double sont gardés pour l'illustration alternative de cet autocollant (il en faut {copies}). La fusion ne les prend jamais. Brûler ou relancer l'un d'eux dépend de vous : le site demandera confirmation d'abord."
+  alt_kept_note_burn: "{n} de vos exemplaires en double sont gardés pour l'illustration alternative de cet autocollant (il en faut {copies}). La fusion ne les prend jamais. Brûler l'un d'eux dépend de vous : le site demandera confirmation d'abord."
   spare_keep_last: 'Vous pouvez seulement relancer ou brûler un doublon : votre dernier exemplaire normal et votre dernier Brillant sont toujours gardés. Avec deux de la même sorte, vous pouvez en échanger ou en brûler un.'
   spare_keep_last_burn: 'Vous pouvez seulement brûler un doublon : votre dernier exemplaire normal et votre dernier Brillant sont toujours gardés. Avec deux de la même sorte, vous pouvez en brûler un.'
   burned: Vous avez brûlé un {name} pour {coins} pièces.

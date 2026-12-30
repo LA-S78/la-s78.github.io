@@ -36,6 +36,8 @@ strings: [lantern]
       <div class="ln-stage">
         <!-- Who's been at the fire lately: townsfolk on a scene's floor (js/lantern.js drawCrowd) -->
         <div class="ln-crowd" id="ln-crowd" aria-hidden="true"></div>
+        <!-- New Year's fireworks (an event, js/lantern.js drawWorks): the rockets in the snow, then the sky -->
+        <canvas class="ln-works" id="ln-works" aria-hidden="true" hidden></canvas>
         <!-- The signal lanterns (an event, js/lantern.js drawSignal): five hung over the fire, pressed there -->
         <div class="ln-signal" id="ln-signal" role="group" aria-label="{{ 'lantern.torches_title' | t }}" hidden></div>
         <button type="button" class="ln-brazier" id="ln-brazier">
@@ -74,6 +76,12 @@ strings: [lantern]
         <img class="ln-strongbox" id="ln-strongbox" alt="" width="420" height="352" decoding="async" hidden>
         <!-- A scene's nearest crates and gifts, drawn again over the figures so they stand behind them -->
         <span class="ln-front" aria-hidden="true"></span>
+        <!-- The ravens and cats sitting on the scene's things (drawCrowd) -->
+        <div class="ln-crowd ln-perched" id="ln-perched" aria-hidden="true"></div>
+        <!-- The snowball fight (an event, js/lantern.js drawImps): the frost imps, then what's thrown -->
+        <canvas class="ln-snow" id="ln-snow" aria-hidden="true" hidden></canvas>
+        <canvas class="ln-snow" id="ln-dragon" aria-hidden="true" hidden></canvas>
+        <canvas class="ln-snow" id="ln-hiding" aria-hidden="true" hidden></canvas>
         <!-- The townsfolk's names, over the brazier and those objects so none is hidden (drawCrowd) -->
         <div class="ln-names" id="ln-names" aria-hidden="true"></div>
         <div class="ln-damp" id="ln-damp" aria-hidden="true" hidden><span class="ln-rain"></span><span class="ln-steam"></span><span class="ln-steam"></span><img class="ln-logs" src="/images/lantern/events/logs.webp" alt="" width="300" height="214" loading="lazy" decoding="async"></div>
@@ -110,19 +118,22 @@ strings: [lantern]
         <span class="ln-badge" id="ln-state"></span>
         <span class="ln-bonus" id="ln-bonus" hidden>{% include ui-icon.html name="sparkles" %}<span id="ln-bonus-text"></span></span>
       </div>
+      <!-- The oil and Stoke burn as the fire does (owner, 2026-12-29): the .ln-fx layers and the flame at
+           the oil's end, by the fire's look (_css/portal/77-lantern.css, js/lantern.js drawTip) -->
       <div class="ln-fuel">
         <div class="ln-fuel-meta">
           <span class="ln-oil" id="ln-oil"></span>
           <span class="ln-burn" id="ln-burn"></span>
         </div>
         <div class="ln-track" id="ln-track" role="progressbar" aria-label="{{ 'lantern.oil_label' | t }}" aria-valuemin="0" aria-valuemax="100">
-          <div class="ln-fill" id="ln-fill"></div>
+          <div class="ln-fill" id="ln-fill"><span class="ln-fx" aria-hidden="true"><i class="ln-fx-sky"></i><i class="ln-fx-glow"></i><i class="ln-fx-glow is-2"></i><i class="ln-fx-str"><b></b></i><i class="ln-fx-str is-2"><b></b></i><i class="ln-fx-star"></i><i class="ln-fx-star is-2"></i><i class="ln-fx-rim"></i></span></div>
+          <img class="ln-tip" id="ln-tip" alt="" width="112" height="72" draggable="false" hidden>
         </div>
       </div>
 
       <!-- Stoke and what came of it, before any event (owner, 2026-12-27): under the event's box they
            were below a phone's screen -->
-      <button type="button" class="btn btn-primary ln-stoke" id="ln-stoke">{% include ui-icon.html name="flame" %}<span id="ln-stoke-text"></span></button>
+      <button type="button" class="btn btn-primary ln-stoke" id="ln-stoke"><span class="ln-fx" aria-hidden="true"><i class="ln-fx-sky"></i><i class="ln-fx-glow"></i><i class="ln-fx-glow is-2"></i><i class="ln-fx-str"><b></b></i><i class="ln-fx-str is-2"><b></b></i><i class="ln-fx-star"></i><i class="ln-fx-star is-2"></i><i class="ln-fx-wait"></i></span>{% include ui-icon.html name="flame" %}<span id="ln-stoke-text"></span></button>
       <!-- Today's sticker: ready, or when the next one is (js/lantern.js drawDaily) -->
       <p class="ln-daily" id="ln-daily" hidden></p>
       <div class="ln-toast" id="ln-toast" role="status" aria-live="polite"></div>
@@ -132,6 +143,8 @@ strings: [lantern]
         <p class="ln-event-title" id="ln-event-title"></p>
         <p class="ln-event-text" id="ln-event-text"></p>
         <div class="ln-event-acts" id="ln-event-acts"></div>
+        <!-- What a snowball, or a hand in the dragon's gold, did, in a line kept for it (js/lantern.js eventSaid) -->
+        <p class="ln-event-said" id="ln-event-said" role="status"></p>
       </div>
 
       <button type="button" class="ln-info-btn" id="ln-info" aria-expanded="false" aria-controls="ln-hint">{{ "lantern.info_toggle" | t }}<span class="ln-info-arrow" aria-hidden="true">›</span></button>
@@ -159,12 +172,12 @@ strings: [lantern]
     <!-- Tabs (owner, 2026-12-18): the game above, then one part at a time below it, so the
          page is much shorter on a phone. The tab chosen is kept on this device. -->
     <div class="ln-tabs" role="tablist" aria-label="{{ 'lantern.tabs_label' | t }}">
-      <button type="button" class="ln-tab" role="tab" id="ln-tab-album" data-tab="album" aria-controls="ln-panel-album" aria-selected="false" tabindex="-1">{% include ui-icon.html name="image" %}<span>{{ "lantern.tab_album" | t }}</span></button>
-      <button type="button" class="ln-tab" role="tab" id="ln-tab-me" data-tab="me" aria-controls="ln-panel-me" aria-selected="false" tabindex="-1">{% include ui-icon.html name="user" %}<span>{{ "lantern.tab_me" | t }}</span></button>
-      <button type="button" class="ln-tab" role="tab" id="ln-tab-ranking" data-tab="ranking" aria-controls="ln-panel-ranking" aria-selected="false" tabindex="-1">{% include ui-icon.html name="trophy" %}<span>{{ "lantern.tab_ranking" | t }}</span></button>
-      <button type="button" class="ln-tab" role="tab" id="ln-tab-shop" data-tab="shop" aria-controls="ln-panel-shop" aria-selected="false" tabindex="-1">{% include ui-icon.html name="coins" %}<span>{{ "lantern.tab_shop" | t }}</span></button>
-      <button type="button" class="ln-tab" role="tab" id="ln-tab-style" data-tab="style" aria-controls="ln-panel-style" aria-selected="false" tabindex="-1">{% include ui-icon.html name="palette" %}<span>{{ "lantern.tab_style" | t }}</span></button>
-      <button type="button" class="ln-tab" role="tab" id="ln-tab-fire" data-tab="fire" aria-controls="ln-panel-fire" aria-selected="false" tabindex="-1">{% include ui-icon.html name="flame" %}<span>{{ "lantern.tab_fire" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-album" data-tab="album" aria-controls="ln-panel-album" aria-selected="false" tabindex="-1">{% include ui-icon.html name="image" %}<span data-word="{{ "lantern.tab_album" | t | escape }}">{{ "lantern.tab_album" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-me" data-tab="me" aria-controls="ln-panel-me" aria-selected="false" tabindex="-1">{% include ui-icon.html name="user" %}<span data-word="{{ "lantern.tab_me" | t | escape }}">{{ "lantern.tab_me" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-ranking" data-tab="ranking" aria-controls="ln-panel-ranking" aria-selected="false" tabindex="-1">{% include ui-icon.html name="trophy" %}<span data-word="{{ "lantern.tab_ranking" | t | escape }}">{{ "lantern.tab_ranking" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-shop" data-tab="shop" aria-controls="ln-panel-shop" aria-selected="false" tabindex="-1">{% include ui-icon.html name="coins" %}<span data-word="{{ "lantern.tab_shop" | t | escape }}">{{ "lantern.tab_shop" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-style" data-tab="style" aria-controls="ln-panel-style" aria-selected="false" tabindex="-1">{% include ui-icon.html name="palette" %}<span data-word="{{ "lantern.tab_style" | t | escape }}">{{ "lantern.tab_style" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-fire" data-tab="fire" aria-controls="ln-panel-fire" aria-selected="false" tabindex="-1">{% include ui-icon.html name="flame" %}<span data-word="{{ "lantern.tab_fire" | t | escape }}">{{ "lantern.tab_fire" | t }}</span></button>
     </div>
     <div class="ln-toast ln-tabs-toast" id="ln-shop-toast" role="status" aria-live="polite"></div>
     <div class="ln-panels" id="ln-panels">
@@ -347,7 +360,7 @@ strings: [lantern]
           <!-- Their character at the fire (2026-12-23): one of the townsfolk, chosen or left to the game -->
           <div class="ln-shop-part ln-chars-part">
             <h3>{% include ui-icon.html name="user" %}{{ "lantern.char_title" | t }}</h3>
-            <p class="ln-shop-note">{{ "lantern.char_note2" | t }}</p>
+            <p class="ln-shop-note">{{ "lantern.char_note3" | t }}</p>
             <details class="ln-chars" id="ln-chars">
               <summary class="ln-pick" id="ln-char-pick"></summary>
               <ul class="ln-char-grid" id="ln-char-grid"></ul>
@@ -363,6 +376,14 @@ strings: [lantern]
       </div>
       <div class="ln-panel" role="tabpanel" id="ln-panel-fire" aria-labelledby="ln-tab-fire" hidden>
         <section class="ln-shop ln-tab-card ln-fire-card" aria-labelledby="ln-tab-fire">
+          <!-- The Stewards' tools fold into one card (owner, 2026-12-29: "maybe the fire tab should
+               have a collapsable steward card?"), closed until opened; the device remembers. -->
+          <details class="ln-steward" id="ln-steward" hidden>
+          <summary>
+            {% include ui-icon.html name="shield" %}
+            <span><b>{{ "lantern.stew_title" | t }}</b><small>{{ "lantern.stew_sub" | t }}</small></span>
+            {% include ui-icon.html name="chevron" %}
+          </summary>
           <!-- Stewards' part one: what no player sees. The testing tools come first, then what affects
                everyone, then the fire's numbers (owner, 2026-12-27) -->
           <section class="ln-stew is-test" id="ln-stew-test" aria-labelledby="ln-stew-test-title" hidden>
@@ -415,6 +436,10 @@ strings: [lantern]
                 <button type="button" class="btn" data-test="damp">{{ "lantern.test_damp" | t }}</button>
                 <button type="button" class="btn" data-test="star">{{ "lantern.test_star" | t }}</button>
                 <button type="button" class="btn" data-test="mallow">{{ "lantern.test_mallow" | t }}</button>
+                <button type="button" class="btn" data-test="dragon">{{ "lantern.test_dragon" | t }}</button>
+                <button type="button" class="btn" data-test="cat">{{ "lantern.test_cat" | t }}</button>
+                <button type="button" class="btn" data-test="works">{{ "lantern.test_works" | t }}</button>
+                <button type="button" class="btn" data-test="imps">{{ "lantern.test_imps" | t }}</button>
                 {% comment %} On hold (owner, 2026-12-27; EVENT_HOLD, api/_lantern_events.js): not offered {% endcomment %}
                 <button type="button" class="btn" data-test="torches" hidden>{{ "lantern.test_torches" | t }}</button>
                 <button type="button" class="btn" data-test="chest" hidden>{{ "lantern.test_chest" | t }}</button>
@@ -456,7 +481,27 @@ strings: [lantern]
                 <option value="newyear">{{ "lantern.theme_newyear" | t }}</option>
               </select>
             </div>
+            <!-- Which events may come by chance (owner, 2026-12-29; js/lantern.js drawPool) -->
+            <div class="ln-pool" id="ln-pool" hidden>
+              <h4 class="ln-pool-head"><span>{{ "lantern.pool_title" | t }}</span><small id="ln-pool-count"></small></h4>
+              <label class="ln-pool-season site-switch" id="ln-pool-season" hidden>
+                <span><b>{{ "lantern.pool_seasonal" | t }}</b><small id="ln-pool-season-note"></small></span>
+                <input type="checkbox" role="switch" data-pool="seasonal">
+              </label>
+              <label class="ln-pool-season site-switch" id="ln-pool-split" hidden>
+                <span><b>{{ "lantern.pool_split" | t }}</b><small id="ln-pool-split-note"></small></span>
+                <input type="checkbox" role="switch" data-pool="split">
+              </label>
+              <div class="ln-pool-groups" id="ln-pool-groups"></div>
+            </div>
+            <!-- The dragon's rider (owner, 2026-12-29; api/_lantern_rider.js): filled when the card is opened -->
+            <div class="ln-theme-row ln-rider" id="ln-rider-row" hidden>
+              <label for="ln-rider">{{ "lantern.rider_label" | t }}</label>
+              <select id="ln-rider" data-site-select></select>
+              <p class="ln-theme-note" id="ln-rider-note" role="status">{{ "lantern.rider_note" | t }}</p>
+            </div>
           </section>
+          </details>
 
           <dl class="ln-facts">
             <div><dt>{{ "lantern.fact_next" | t }}</dt><dd id="ln-next"></dd></div>

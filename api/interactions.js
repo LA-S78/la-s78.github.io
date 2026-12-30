@@ -29,6 +29,7 @@ import {
   handleLanternCommand,
   handleStickersCommand,
 } from './_bot_lantern.js';
+import { handleFireDemoCommand, handlePracticeButton } from './_lantern_practice.js';
 import { handleTranslateCommand } from './_bot_translate.js';
 import { setPart, withUsage } from './_usage.js';
 
@@ -51,6 +52,7 @@ const COMMANDS = {
   fire: handleLanternCommand,
   stickers: handleStickersCommand,
   'fire-stats': handleFireStatsCommand,
+  'fire-demo': handleFireDemoCommand,
   // A message command (Apps → Translate on a message), not a slash command
   Translate: handleTranslateCommand,
 };
@@ -63,6 +65,7 @@ const BUTTONS = [
   ['ascension:', handleAscensionButton],
   ['garrison:', handleGarrisonButton],
   ['lantern:', handleLanternButton],
+  ['practice:', handlePracticeButton],
 ];
 
 async function getRawBody(req) {
@@ -106,7 +109,10 @@ async function handler(req, res) {
 async function answer(req, res, interaction) {
   // The Steward usage card counts Keep the Lantern Lit apart from the rest of the bot
   const { name: called, custom_id: pressed } = interaction.data || {};
-  if (['fire', 'stickers', 'fire-stats'].includes(called) || /^lantern:/.test(pressed || ''))
+  if (
+    ['fire', 'stickers', 'fire-stats', 'fire-demo'].includes(called) ||
+    /^(lantern|practice):/.test(pressed || '')
+  )
     setPart('lantern-discord');
   // ==========================================================================
   // 1. SLASH COMMANDS (APPLICATION_COMMAND)

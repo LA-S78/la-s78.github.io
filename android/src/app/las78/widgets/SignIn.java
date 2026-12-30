@@ -14,8 +14,9 @@ import org.json.JSONObject;
 
 /**
  * The person's sign-in, which adds their alliance's own events (the site's api/_phone_widgets.js).
- * The browser does the signing in: this app only ever gets a key that can read the calendar. It
- * swaps the key about once a day for an access token, and the site can cancel it.
+ * The browser does the signing in: this app only ever gets a key that can read the calendar and,
+ * for an R4 or R5, their alliance's officers' summary. It swaps the key about once a day for an
+ * access token, and the site can cancel it.
  */
 final class SignIn {
   /** Said in the app's settings after a sign-in that the site ended or couldn't use. */
@@ -102,7 +103,7 @@ final class SignIn {
     Web.Answer a = Web.post(new JSONObject().put("phone", "renew").put("key", key));
     if (!key.equals(key())) return null; // signed out meanwhile
     if (a.status == 401) {
-      prefs.edit().clear().putString("note", ENDED).apply();
+      end();
       return null;
     }
     if (a.status == 403) {
@@ -113,6 +114,11 @@ final class SignIn {
     if (a.status != 200) throw new IOException("HTTP " + a.status);
     keep(new JSONObject(a.text));
     return prefs.getString("access", null);
+  }
+
+  /** The site no longer knows this phone's key. */
+  void end() {
+    prefs.edit().clear().putString("note", ENDED).apply();
   }
 
   /** The calendar refused the token: a new one next time. */

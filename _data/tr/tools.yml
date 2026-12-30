@@ -197,7 +197,7 @@ caravan:
   add_players: Aşağıdan oyuncu ekleyin.
   no_players: Henüz oyuncu yok.
   flexible: esnek
-  pick: "✓ Seç"
+  pick: Seç
   back_to_available: Müsait olanlara geri al
   name: İsim
   from: Başlangıç (Game Time)
@@ -1574,7 +1574,7 @@ phone_widgets:
   sign_in_needed: Widget'larınızda ittifakınızın kendi etkinliklerini göstermek için Discord ile giriş yapın.
   sign_in: Discord ile Giriş Yap
   connect_as: "{name}, [{alliance}] olarak giriş yapıldı."
-  about: Uygulama, ittifakınızın etkinliklerini içeren takvimi okuyabilecektir. Hiçbir şeyi değiştiremez veya sizin adınıza işlem yapamaz.
+  about_read: Uygulama, ittifakınızın takvim etkinliklerini ve eğer R4 veya R5 iseniz subay panonuzu okuyabilecektir. Hiçbir şeyi değiştiremez veya sizin adınıza işlem yapamaz.
   connect: Bu Telefonu Bağla
   connected: Tamamlandı. Telefonunuz şimdi uygulamaya geri dönmeli.
   open_app: Uygulamayı Aç
@@ -2149,7 +2149,7 @@ lantern_engage:
   push_off: 'Canlı güncellemeler: kapalı. Kullanılabilir Ably anahtarı yok (Vercel''de ABLY_API_KEY), bu yüzden sayfalar sadece 30 saniyede bir kontrol eder ve çıkartmaları geç gösterir.'
   device_on: 'Telefon bildirimleri: açık, anahtar …{key} ile. {n} cihaz kayıtlı.'
   device_off: 'Telefon bildirimleri: kapalı. VAPID_PUBLIC_KEY ve VAPID_PRIVATE_KEY, Vercel''de ayarlanmamış (Site sekmesi → Anahtar oluşturucu).'
-  hold_wait_200: 'Çıkartma zamanlaması: açık. Bir çıkartma web sitesinde Discord''a ulaştıktan yaklaşık 0,2 saniye sonra görünür, çünkü Discord''un onu oyuncularına göstermesi biraz zaman alır.'
+  hold_wait_together: 'Çıkartma zamanlaması: açık. Bir çıkartma, Discord''da göründükten yaklaşık çeyrek saniye sonra her açık sayfada aynı anda görünür; çünkü Discord''un onu oyuncularına göstermesi biraz zaman alır.'
   hold_off: 'Çıkartma zamanlaması: kapalı. Bir çıkartma düştüğü anda, Discord''dan biraz önce web sitesinde görünür.'
   hold_turn_off: Kapat
   hold_turn_on: Aç
@@ -2184,6 +2184,25 @@ lantern_engage:
   busiest: 'En yoğun saatler (UTC): {hours}'
   busiest_none: Henüz bir veri sayılmadı.
   days_title: Günlük oyuncu sayısı
+  races_title: Yakın yarışlar
+  races_help: İki veya daha fazla oyuncunun, aynı dönem içerisinde ve bulundukları konuma göre, birbirine çok yakın anlarda bastığı düşen çıkartmalar, kıvılcımlar ve körüklemeler. Zamanlama adilse, kazanılan yarışlar adil paya yakın kalır. Küçük sayılar çok dalgalanır. Bu sayaç duraklatılmış olsa bile her zaman sayılır.
+  races_none: Henüz yarış kaydedilmedi.
+  races_sum: "{kind}: toplam {all}, {close} tanesi yakın. {turned} tanesi, geç ulaşan ancak daha önce basılan bir işleme gitti."
+  race_sticker: Çıkartmalar
+  race_spark: Kıvılcımlar
+  race_stoke: Körüklemeler
+  where_eu: Avrupa
+  where_na: Kuzey Amerika
+  where_as: Asya
+  where_sa: Güney Amerika
+  where_oc: Okyanusya
+  where_af: Afrika
+  where_unknown: Bilinmiyor
+  where_discord: Discord (konum bilinmiyor)
+  col_race: Yarış
+  col_pressed: 'Oyuncular:'
+  col_races_won: Kazanılan
+  col_fair: Adil pay
   drops_title: Çıkartma zamanlama günlüğü
   drops_help: 'Çıkartma zamanlamasını ayarlamak için sayım açıkken düşen son 50 çıkartma (7 gün saklanır): Discord''un her birini göstermesi ne kadar sürdü, web sitesi ne zaman öğrendi ve nerede alındı. Süreler çıkartmanın düşmesinden itibarendir.'
   drops_none: Henüz kaydedilen çıkartma yok. Çıkartmalar sadece sayım açıkken kaydedilir.
@@ -2525,6 +2544,36 @@ lantern:
   stew_all: Herkesi etkiler
   stew_all_note: 'Sadece Görevliler için. Burada yaptığınız değişiklikler gerçektir: hem sayfada hem de Discord''da her oyuncu için oyunu değiştirir.'
   stew_test: Sadece test için
+  stew_title: Görevli araçları
+  stew_sub: Test etme, tema ve etkinlikler. Bunu sadece Görevliler görür.
+  pool_title: Çıkabilecek etkinlikler
+  pool_count: "{total} üzerinden {n} açık"
+  pool_seasonal: Sezonluk mod
+  pool_seasonal_on: Sezonluk etkinlikler kendi sahnelerini bekler.
+  pool_seasonal_off: Açık olan her etkinlik herhangi bir sahnede ortaya çıkabilir.
+  pool_split: Kategoriler arasında bölüştür
+  pool_split_on: Her kategori, ne kadar az etkinliği olursa olsun, zarlardan eşit pay alır.
+  pool_split_off: Her etkinlik, kategorisi ne olursa olsun, bir diğeriyle aynı ihtimale sahiptir.
+  pool_everyday: Her gün
+  pool_everyday_note: Herhangi bir sahnede
+  pool_gale: Fırtına
+  pool_thief: Yağ hırsızı
+  pool_caravan: Kervan
+  pool_damp: Nemli odun
+  pool_star: Kayan yıldız
+  pool_mallow: Marşmelov
+  pool_dragon: Uyuyan ejderha
+  pool_cat: Saklanan kedi
+  rider_label: Kek kim?
+  rider_note: Kek ejderhaya binebilir. Oyuncuyu bir kez seçin; isim değişikliği fark etmez.
+  rider_none: Hiç kimse
+  rider_saved: Kaydedildi.
+  pool_winter: Kış
+  pool_winter_note: Noel ve Yeni Yıl sahnelerinde
+  pool_imps: Kartopu savaşı
+  pool_newyear: Yeni Yıl
+  pool_newyear_note: Yeni Yıl sahnesinde
+  pool_works: Havai Fişekler
   live_title: Etkinlikleri başlat veya sıfırla
   live_note: Bunlar gerçek oyun üzerinde etkilidir. Turlar ve etkinlikler herkes için anında başlar. Bir sıfırlama işlemi geri alınamaz.
   live_wipe: Her şeyi sıfırla
@@ -2686,12 +2735,78 @@ lantern:
   mallow_burned: Marşmelov alev aldı!
   mallow_none: Marşmelov, kimse kapamadan alev aldı.
   feed_grab: "{name} bir marşmelov kaptı"
+  works_title: Gökyüzü için bir renk seçin!
+  works_text: Tüm roketler {when} yükselir. Favori renk {coins} ekstra jeton kazandırır.
+  works_mine: Roketiniz hazır. Hepsi {when} yükselecek.
+  works_fly: Roketler yükseliyor!
+  works_gold: Altın
+  works_red: Kırmızı
+  works_blue: Mavi
+  works_green: Yeşil
+  works_purple: Mor
+  works_picked: "{colour}: {n} kişi seçti"
+  works_over: 'Gökyüzünün favorisi: {colours}! {names} için kişi başı +{coins} jeton.'
+  works_none: 'Roketler yükselmedi: kimse bir renk seçmedi.'
+  feed_rocket: "{name} gökyüzü için bir renk seçti"
+  dragon_title: Şşş… bir ejderha uyuyor
+  dragon_title_1: Bir gözü açık…
+  dragon_title_2: Neredeyse uyandı. Kim cesaret eder?
+  dragon_title_3: Uyandı!
+  dragon_text: Her avuç bir öncekinden büyük, ama onu uyandıran hiçbir şey alamaz.
+  dragon_btn: "{n} al"
+  dragon_took: "{n} aldınız"
+  dragon_ride: Ejderhaya bin
+  dragon_rode: "{name} ejderhaya binip uçtu!"
+  dragon_rode_text: 'Altın sizin: herkese risksiz bir avuç.'
+  dragon_ok: Uyanmadı!
+  dragon_woke: "{name} ejderhayı uyandırdı!"
+  dragon_caught: Ejderhayı uyandırdınız! Size altın yok.
+  dragon_slept: Ejderha uyumaya devam etti.
+  dragon_gone: Ejderha uçup gitti.
+  dragon_gold: 'Altın: {names}.'
+  feed_hoard: "{name} ejderhanın altınından biraz aldı"
+  feed_woke: "{name} ejderhayı uyandırdı"
+  feed_rode: "{name} ejderhaya bindi"
+  cat_title: Kedi nerede?
+  cat_text: Kuyruğu en çok saklandığı yerde görünür. Tek tahmin hakkı!
+  cat_mine: Tahmininizi yaptınız. Kedi {when} ortaya çıkacak.
+  cat_out: İşte orada!
+  cat_barrel: Fıçı
+  cat_sack: Çuval
+  cat_crate: Kasa
+  cat_basket: Sepet
+  cat_was_barrel: Kedi fıçının arkasındaydı!
+  cat_was_sack: Kedi çuvalın arkasındaydı!
+  cat_was_crate: Kedi kasanın arkasındaydı!
+  cat_was_basket: Kedi sepetin arkasındaydı!
+  cat_right: 'Doğru tahmin edenler: {names}. Kişi başı +{coins} jeton.'
+  cat_nobody: Bu sefer kimse doğru tahmin edemedi.
+  feed_guess: "{name} kediyi aradı"
+  feed_handful: "{name} bir avuç altın aldı"
+  imps_title: Kartopu savaşı!
+  imps_text: Don cüceleri {when} ateşi kartopuna tutmadan önce onları vurun.
+  imps_mine: Tüm kartoplarınızı attınız. Cüceler kendininkileri {when} atacak.
+  imps_fly: Dikkat!
+  imps_hit: Vuruldu!
+  imps_sent: Bir tane gönderdiniz!
+  imps_left: 'Kalan kartoplarınız: {n}'
+  imps_need: "{colour}: gereken vuruş sayısı: {n}"
+  imps_gone: "{colour}: gönderildi"
+  imps_all: Tüm don cüceleri gönderildi! {names} için kişi başı +{coins} jeton.
+  imps_some: 'Don cüceleri gönderildi: {sent}/{all}. {names} için kişi başı +{coins} jeton.'
+  imps_none: Kimse don cücelerini göndermedi.
+  imps_oil: 'Geride kalanlar ateşe çarptı: -{oil}% yağ.'
+  feed_snowball: "{name} bir kartopu attı"
   event_gift: "🎁 {name} bir çıkartma buldu: {sticker} ({rarity})."
   event_gift_mine: "🎁 Bir çıkartma buldunuz: {sticker} ({rarity})."
   test_caravan: Şimdi bir kervan
   test_damp: Şimdi nemli odun
   test_star: Şimdi kayan bir yıldız
   test_mallow: Şimdi bir marşmelov
+  test_works: Havai Fişekler şimdi
+  test_dragon: Şimdi uyuyan ejderha
+  test_cat: Şimdi saklanan kedi
+  test_imps: Şimdi kartopu savaşı
   test_torches: Şimdi sinyal fenerleri
   test_chest: Şimdi mühürlü sandık
   test_wipe: Test oyununu sil
@@ -2826,12 +2941,18 @@ lantern:
   flame_steward_note: 'Şimdilik sadece Görevliler için: yapım aşamasında.'
   flames_note: 'Kendi renginizle körükleyin: fener burada ve Discord''daki oyun resminde biri tekrar körükleyene kadar o renkte yanar. Satın alınan renkler kalıcıdır.'
   char_title: Karakteriniz
-  char_note2: Körükledikten veya bir çıkartma aldıktan sonra ateş başında sizin yerinize kimin duracağı. Değiştirmek ücretsiz.
+  char_note3: Körükleme yaptıktan veya çıkartma aldıktan sonra ateş başında kimin duracağı. Değiştirmek ücretsizdir. Fiyatı olanlar bir kez jeton ile alınır ve sonra kalıcı olarak sizin olur. Tek fiyat her iki veba doktorunu da kapsar.
   char_animals: Hayvanlar
   char_stbernard: St Bernard
   char_sheepdog: Çoban Köpeği
   char_fox: Tilki
   char_cat: Kedi
+  char_raven: Kuzgun
+  char_dragon: Yavru ejderha
+  char_owl: Kar baykuşu
+  char_plague_m: Veba doktoru (erkek)
+  char_plague_f: Veba doktoru (kadın)
+  char_bought: Artık kalıcı olarak sizin ve şu an ateşin başında. Diğerleri bir sonraki körüklemenizden itibaren görecek.
   char_yours: Karakteriniz
   char_auto_on: Sizin için seçildi
   char_change: Seçmek için dokun
@@ -2910,6 +3031,7 @@ lantern:
   burn_sure_alt_shiny: Alternatif görsel daha sonra Parlak bir kopya alırdı. Yakmak için tekrar basın · +{coins}
   reroll_sure_alt_shiny: Alternatif görsel daha sonra Parlak bir kopya alırdı. Yeniden çevirmek için tekrar basın
   alt_kept_note: 'Yedek kopyalarınızdan {n} tanesi bu çıkartmanın alternatif görseli için saklanıyor ({copies} gerektirir). Birleştirme asla onları almaz. Yakmak veya yeniden çevirmek sizin kararınız: önce soracaktır.'
+  alt_kept_note_burn: 'Yedek kopyalarınızdan {n} tanesi bu çıkartmanın alternatif görseli için saklanıyor ({copies} gerektirir). Birleştirme asla onları almaz. Yakmak sizin kararınız: önce soracaktır.'
   spare_keep_last: 'Sadece bir yedeği yeniden çevirebilir veya yakabilirsiniz: son normal kopyanız ve son Parlak kopyanız her zaman saklanır. Aynı türden iki tane ile birini takas edebilir veya yakabilirsiniz.'
   spare_keep_last_burn: 'Sadece bir yedeği yakabilirsiniz: son normal kopyanız ve son Parlak kopyanız her zaman saklanır. Aynı türden iki tane ile birini yakabilirsiniz.'
   burned: "{coins} jeton için bir {name} yaktınız."

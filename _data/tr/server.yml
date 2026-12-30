@@ -127,6 +127,7 @@ api_lantern:
   test_denied: Test paneli yalnızca test sitesindeki Görevliler içindir.
   steward_tools_off: Oyun test edilirken oyunun Görevli araçları kapatılmıştır (Vercel'de LANTERN_STEWARD_TOOLS).
   theme_denied: Temayı yalnızca Görevliler değiştirebilir.
+  pool_denied: Etkinlikleri yalnızca Görevliler açıp kapatabilir.
   push_title: Feneri Yanık Tut
   push_round: "✨ Fenerden kıvılcımlar yükseliyor! Hemen yakalayın."
   push_gale: Fırtına esiyor! Alevi korumaya yardım edin.
@@ -138,6 +139,10 @@ api_lantern:
   push_chest: Mühürlü bir sandık! Kilidini açmaya yardım edin.
   push_star: Kayan bir yıldız! Sönmeden önce dileğinizi tutun.
   push_mallow: Bir marşmelov kızarıyor! Yanmadan önce kapın.
+  push_works: Havai fişekler! Göğe yükselmeden önce bir renk seçin.
+  push_dragon: Ateşin yanında bir ejderha uyuyor. Uyanmadan önce biraz altın alın!
+  push_cat: Ateşin yanında bir kedi saklanıyor. Onu bulabilir misiniz?
+  push_imps: Don cüceleri! Ateşi kartopuna tutmadan önce onları vurun.
   push_low: "🔥 Ateş neredeyse söndü: yaklaşık {n} dakikalık yağ kaldı. Körükleyin!"
   push_drop: Bir çıkartma düştü! Başkası almadan önce siz alın.
   push_bad: Bu cihaz uyarılar için ayarlanamadı.
@@ -489,6 +494,46 @@ bot_lantern:
   mallow_none: "🔥 Marşmelov, kimse kapamadan alev aldı."
   mallow_burnt: "🔥 Çok geç: yandı!"
   mallow_already: "🍡 Seninkini zaten kaptın."
+  works_on: "🎆 **Gökyüzü için bir renk seç!** Tüm roketler {when} havalanacak ve favori renk fazladan ödeme yapacak."
+  works_gold: Altın
+  works_red: Kırmızı
+  works_blue: Mavi
+  works_green: Yeşil
+  works_purple: Mor
+  works_over: "🎆 Gökyüzünün favorisi: {colours}! {names} için kişi başı 🪙 +{coins}."
+  works_none: "🎆 Hiçbir roket havalanmadı: kimse renk seçmedi."
+  dragon_0: "🐉 **Şşş… bir ejderha uyuyor.** Biraz altın alın: her avuç bir öncekinden büyük, ama onu uyandıran hiçbir şey alamaz."
+  dragon_1: "🐉 **Bir gözü açık…** Her avuç bir öncekinden büyük, ama onu uyandıran hiçbir şey alamaz."
+  dragon_2: "🐉 **Neredeyse uyandı!** Kim cesaret eder? Onu uyandıran hiçbir şey alamaz."
+  dragon_btn: "{n} al"
+  dragon_already: "🐉 Payınızı zaten aldınız. Şansınızı zorlamayın!"
+  dragon_caught: "🐉 Uyandı ve sizi yakaladı! Size altın yok."
+  dragon_ride: "🐉 Ejderhanın sırtına atlayıp uçtunuz! Altını artık herkesin: kendi avucunuz için tekrar basın."
+  dragon_rode: "🐉 **{name} ejderhaya binip uçtu!** Altın sizin: herkese risksiz bir avuç."
+  dragon_woke: "🐉 {name} ejderhayı uyandırdı!"
+  dragon_slept: "🐉 Ejderha uyumaya devam etti."
+  dragon_gone: "🐉 Ejderha uçup gitti."
+  dragon_gold: 'Altın: {names}.'
+  cat_on: "🐈 **Kedi nerede?** Kuyruğu en çok saklandığı yerde görünür. Herkese tek tahmin! {when} ortaya çıkacak."
+  cat_barrel: Fıçı
+  cat_sack: Çuval
+  cat_crate: Kasa
+  cat_basket: Sepet
+  cat_was_barrel: "🐈 Kedi fıçının arkasındaydı!"
+  cat_was_sack: "🐈 Kedi çuvalın arkasındaydı!"
+  cat_was_crate: "🐈 Kedi kasanın arkasındaydı!"
+  cat_was_basket: "🐈 Kedi sepetin arkasındaydı!"
+  cat_right: "Doğru tahmin edenler: {names}. Kişi başı 🪙 +{coins}."
+  cat_nobody: Bu sefer kimse doğru tahmin edemedi.
+  cat_already: "🐈 Tahmininizi yaptınız. Şimdi kedinin çıkmasını bekleyin!"
+  imps_on: "❄️ **Kartopu savaşı!** Don cüceleri {when} ateşi kartopuna tutmadan önce onları vurun. {balls} kartopunuz var."
+  imps_all: "❄️ Tüm don cüceleri kovuldu! {names} için kişi başı 🪙 +{coins}."
+  imps_some: "❄️ Kovulan don cüceleri: {sent}/{all}. {names} için kişi başı 🪙 +{coins}."
+  imps_none: "❄️ Don cücelerini kimse kovmadı."
+  imps_oil: "Kalanlar ateşi vurdu: 🛢️ -{oil}%."
+  imps_spent: "❄️ Tüm kartoplarınızı attınız."
+  imps_away: "❄️ O çoktan kaçtı. Başka birini seçin!"
+  works_already: "🎆 Renginizi seçtiniz. Şimdi gökyüzünü izleyin!"
   event_poor: "🪙 Bu {cost} jeton tutar, sende ise {coins} var."
   shiny_word: ", Parlak"
   too_late: 'Çok geç: **{name}** {when} aldı.'
@@ -586,6 +631,7 @@ bot_lantern:
   alt_pick: "🎨 **Alternatif görsel**: koleksiyonunda olan bir çıkartmanın albümün için farklı bir resmi. {copies} yedek kopya ve {coins} 🪙 ile bir kez kilidini aç (son normal ve Parlak kopyaların saklanır), sonra dilediğin resmi göster."
   alt_placeholder: Alternatif görsel
   alt_kept: "-# 🎨 henüz kilidini açmadığın alternatif görsel için saklanan kopyayı işaretler ({copies} adet yedek kopya gerekir). Birleştirme asla onları almaz; yakmak veya yeniden çevirmek senin tercihin."
+  alt_kept_spares: "-# 🎨 henüz kilidini açmadığın alternatif görsel için saklanan kopyayı işaretler ({copies} adet yedek kopya gerekir). Birleştirme asla onları almaz; yakmak senin tercihin."
   alt_kept_opt: "🎨 Alternatif görsel için saklandı · {text}"
   alt_kept_opt_shiny: "🎨 Alternatif görsel için bir Parlak gerekebilir · {text}"
   alt_kept_burn_shiny: "🎨 Bu, alternatif görseli için saklanan normal kopyalardan biri. Yakarsan, alternatif görseli açmak için 🌟 Parlak kopya gerekecek."
@@ -884,6 +930,22 @@ bot_lantern:
   n_wish_coins: "🌠 Dileğin gerçek oldu: 🪙 +{coins} · +{xp} XP"
   n_wish_xp: "🌠 Dileğin gerçek oldu: +{xp} XP"
   n_wish_sticker: "🌠 Dileğin gerçek oldu: bir çıkartma! · +{xp} XP"
+  n_hoard: "🐉 Uyanmadı: 🪙 +{coins} · +{xp} XP"
+  n_hoard_sticker: "🐉 Uyanmadı, üstelik altınların arasında bir çıkartma vardı! 🪙 +{coins} · +{xp} XP"
+  n_cat_barrel: "🐈 Fıçıyı seçtiniz. Haklıysanız kedi ortaya çıkacak! +{xp} XP"
+  n_cat_sack: "🐈 Çuvalı seçtiniz. Haklıysanız kedi ortaya çıkacak! +{xp} XP"
+  n_cat_crate: "🐈 Kasayı seçtiniz. Haklıysanız kedi ortaya çıkacak! +{xp} XP"
+  n_cat_basket: "🐈 Sepeti seçtiniz. Haklıysanız kedi ortaya çıkacak! +{xp} XP"
+  n_handful: "🐉 Risksiz bir avuç: 🪙 +{coins} · +{xp} XP"
+  n_snow_hit: "❄️ Vuruldu! Kalan kartopu: {left}"
+  n_snow_sent: "❄️ Birini kovdunuz! Kalan kartopu: {left}"
+  n_snow_cleared: "❄️ Sonuncusunu da kovdunuz! 🪙 +{coins} · +{xp} XP"
+  n_snow_xp: "+{xp} XP"
+  n_rocket_gold: "🎆 Altın renkli roketiniz karda hazır: 🪙 +{coins} · +{xp} XP"
+  n_rocket_red: "🎆 Kırmızı roketiniz karda hazır: 🪙 +{coins} · +{xp} XP"
+  n_rocket_blue: "🎆 Mavi roketiniz karda hazır: 🪙 +{coins} · +{xp} XP"
+  n_rocket_green: "🎆 Yeşil roketiniz karda hazır: 🪙 +{coins} · +{xp} XP"
+  n_rocket_purple: "🎆 Mor roketiniz karda hazır: 🪙 +{coins} · +{xp} XP"
   n_chip: "🪙 {n} katkıda bulundun ({have}/{need}) · +{xp} XP · 🪙 {total} kaldı"
   n_caravan_bought: "🐪 {n} katkıda bulundun: varil ödendi, yağ {fuel}%! · +{xp} XP · 🪙 {total} kaldı"
   n_caravan_relit2: "🐪 {n} katkıda bulundun: varil ödendi, fener {fuel}% değerinde yeniden yandı! · +{xp} XP · 🪙 {total} kaldı"
@@ -1124,12 +1186,17 @@ bot_commands:
   lantern_event_damp: "🌧️ Odunları şimdi nemlendir (Görevliler)"
   lantern_event_star: "🌠 Şimdi bir kayan yıldız gönder (Görevliler)"
   lantern_event_mallow: "🍡 Şimdi bir marşmelov kızart (Görevliler)"
+  lantern_event_dragon: "🐉 Uyuyan ejderhayı şimdi getir (Görevliler)"
+  lantern_event_cat: "🐈 Kediyi şimdi sakla (Görevliler)"
+  lantern_event_imps: "❄️ Şimdi kartopu savaşı başlat (Görevliler)"
+  lantern_event_works: "🎆 Yılbaşı havai fişeklerini şimdi hazırla (Görevliler)"
   lantern_event_torches: "🏮 Sinyal fenerleri şimdi: deneme, ödülsüz (Görevliler)"
   lantern_event_chest: "🔐 Mühürlü sandık şimdi: deneme, ödülsüz (Görevliler)"
   lantern_event_end: "⏹️ Süren etkinliği şimdi bitir (Görevliler)"
   stickers: "“Feneri Yanık Tut” oyunundan bir çıkartma albümüne bak"
   stickers_user: 'Kimin albümü (boş: sizinki)'
   stickers_hidden: Yalnızca siz görürsünüz (kapatmadığınız sürece açık)
+  fire_demo: 'Fenerin etkinliklerini deneyin: alıştırma ateşini buraya, alta getirin (Görevliler başlatır)'
   fire_stats: "“Feneri Yanık Tut” sıralamaları"
   fire_stats_hidden: Yalnızca siz görürsünüz (açmadığınız sürece kapalı)
   devupdate: Gerçek verileri test sitesine kopyala (yalnızca Görevliler; yanıtı yalnızca siz görürsünüz)
@@ -1141,3 +1208,29 @@ bot_commands:
   suggest_nap: "👑 Krallık / NAP teklifi (sunucu geneli kural veya etkinlik fikri)"
   suggest_alliance: "🛡️ İttifak içi sorun (R4/R5'leriniz gizli olarak ilgilenir)"
   suggest_status: "📋 Taleplerimin durumu (süren ve son talepler)"
+bot_practice:
+  title: Alıştırma ateşi
+  intro: 'Fenerin etkinliklerini burada öğrenin. Hiçbir şey sayılmaz: jeton, XP veya çıkartma yok ve gerçek ateş güvende.'
+  intro_how: "Denemek için birini seçin. Buradaki herkes katılabilir; sahte oyuncular (🎭) son basıştan birkaç saniye sonra etkinliği bitirir."
+  choose: Neyi denemek istediğinizi seçin
+  again: "🎓 Aşağıdan başka birini veya yeniden aynısını seçin."
+  busy: "🎓 Biri alıştırma yapıyor. Katılın veya birkaç saniye sonra başka birini seçin."
+  denied: Alıştırma ateşi burada değil. Bir Görevli /fire-demo ile başlatabilir; sonrasında herkes onu en alta getirebilir.
+  busy_move: "🎓 Biri alıştırma yapıyor. Bitirdiğinde aşağı getirin."
+  nothing_added: "🎓 Yalnızca alıştırma: gerçekte hiçbir şey eklenmedi."
+  sticker_wait: "✨ Közleri izleyin: her an bir çıkartma düşebilir. Düğmeyi görür görmez ✨ simgesine basın!"
+  sticker_claimed: "✨ **{name}** çıkartmayı aldı: **{sticker}**."
+  sticker_yours: "✨ İlk alan siz oldunuz!"
+  sparks_caught: "✨ Kıvılcımlar söndü. Yakaladığınız kıvılcım: {n}."
+  kind_gale: Fırtına
+  kind_thief: Yağ hırsızı
+  kind_caravan: Kervan
+  kind_damp: Nemli odun
+  kind_star: Kayan yıldız
+  kind_mallow: Marşmelov
+  kind_dragon: Uyuyan ejderha
+  kind_cat: Saklanan kedi
+  kind_imps: Kartopu savaşı
+  kind_works: Havai Fişekler
+  kind_sticker: Düşen çıkartma
+  kind_sparks: Kıvılcım turu

@@ -197,7 +197,7 @@ caravan:
   add_players: Aggiungi giocatori qui sotto.
   no_players: Ancora nessun giocatore.
   flexible: flessibile
-  pick: "✓ Scegli"
+  pick: Scegli
   back_to_available: Rimetti tra i disponibili
   name: Nome
   from: Da (Game Time)
@@ -1574,7 +1574,7 @@ phone_widgets:
   sign_in_needed: Accedi con Discord per mostrare gli eventi della tua alleanza nei widget.
   sign_in: Accedi con Discord
   connect_as: Accesso effettuato come {name}, [{alliance}].
-  about: L'app potrà leggere il calendario con gli eventi della tua alleanza. Non può modificare nulla né agire al tuo posto.
+  about_read: L'app potrà leggere gli eventi del calendario della tua alleanza e, se sei un R4 o R5, la dashboard degli ufficiali. Non può modificare nulla né agire al posto tuo.
   connect: Collega questo telefono
   connected: Fatto. Ora il tuo telefono dovrebbe tornare all'app.
   open_app: Apri l'app
@@ -2149,7 +2149,7 @@ lantern_engage:
   push_off: 'Aggiornamenti in tempo reale: disattivi. Manca una chiave Ably utilizzabile (ABLY_API_KEY in Vercel), quindi le pagine controllano solo ogni 30 secondi e mostrano gli adesivi in ritardo.'
   device_on: 'Avvisi sul telefono: attivi, con chiave …{key}. {n} dispositivi registrati.'
   device_off: 'Avvisi sul telefono: disattivi. VAPID_PUBLIC_KEY e VAPID_PRIVATE_KEY non sono impostate in Vercel (scheda Sito → Generatore di chiavi).'
-  hold_wait_200: 'Sincronizzazione adesivi: attiva. Un adesivo appare sul sito circa 0,2 secondi dopo che Discord lo ha ricevuto, perché Discord impiega un momento per mostrarlo ai suoi giocatori.'
+  hold_wait_together: 'Sincronizzazione adesivi: attiva. Un adesivo appare su ogni pagina aperta nello stesso istante, circa un quarto di secondo dopo che Discord lo ha ricevuto, perché Discord impiega un attimo a mostrarlo ai propri giocatori.'
   hold_off: 'Sincronizzazione adesivi: disattiva. Un adesivo appare sul sito appena cade, poco prima che Discord lo riceva.'
   hold_turn_off: Disattiva
   hold_turn_on: Attiva
@@ -2184,6 +2184,25 @@ lantern_engage:
   busiest: 'Ore di punta (UTC): {hours}'
   busiest_none: Nessun dato ancora conteggiato.
   days_title: Giocatori per giorno
+  races_title: Gare serrate
+  races_help: Adesivi, scintille e alimentazioni caduti che due o più giocatori hanno premuto a breve distanza l'uno dall'altro, nello stesso periodo, in base al luogo da cui hanno agito. Se la sincronizzazione è equa, le gare vinte rimangono vicine alla quota equa. I numeri piccoli oscillano molto. Conteggiato costantemente, anche mentre questo registro è in pausa.
+  races_none: Nessuna gara ancora conteggiata.
+  races_sum: "{kind}: {all} in totale, {close} di queste serrate. {turned} sono andate a una pressione arrivata dopo ma effettuata prima."
+  race_sticker: Adesivi
+  race_spark: Scintille
+  race_stoke: Alimentazioni
+  where_eu: Europa
+  where_na: Nord America
+  where_as: Asia
+  where_sa: Sud America
+  where_oc: Oceania
+  where_af: Africa
+  where_unknown: Sconosciuto
+  where_discord: Discord (luogo sconosciuto)
+  col_race: Gara
+  col_pressed: Giocatori in
+  col_races_won: Vinte
+  col_fair: Quota equa
   drops_title: Registro della sincronizzazione adesivi
   drops_help: 'Gli ultimi 50 adesivi caduti con il conteggio attivo (conservati per 7 giorni), per regolare la sincronizzazione: quanto ha impiegato Discord a mostrare ciascuno, quando il sito lo ha saputo e dove è stato reclamato. I tempi partono dalla caduta dell''adesivo.'
   drops_none: Nessun adesivo registrato. Gli adesivi vengono registrati solo con il conteggio attivo.
@@ -2525,6 +2544,36 @@ lantern:
   stew_all: Influisce su tutti
   stew_all_note: 'Solo per gli Steward. Ciò che modifichi qui è reale: cambia il gioco per ogni giocatore, sulla pagina e su Discord.'
   stew_test: Solo per test
+  stew_title: Strumenti dello Steward
+  stew_sub: Test, tema ed eventi. Solo gli Steward possono vederlo.
+  pool_title: Eventi che possono apparire
+  pool_count: "{n} di {total} attivi"
+  pool_seasonal: Modalità stagionale
+  pool_seasonal_on: Gli eventi stagionali attendono la propria scena.
+  pool_seasonal_off: Ogni evento attivo può apparire in qualsiasi scena.
+  pool_split: Suddiviso tra le categorie
+  pool_split_on: Ogni categoria riceve una quota uguale di probabilità, indipendentemente da quanti pochi eventi contenga.
+  pool_split_off: Ogni evento ha la stessa probabilità, qualunque sia la sua categoria.
+  pool_everyday: Quotidiano
+  pool_everyday_note: In qualsiasi scena
+  pool_gale: Burrasca
+  pool_thief: Ladro d'olio
+  pool_caravan: Carovana
+  pool_damp: Legna umida
+  pool_star: Stella cadente
+  pool_mallow: Marshmallow
+  pool_dragon: Drago addormentato
+  pool_cat: Gatto nascosto
+  rider_label: Chi è Kek?
+  rider_note: Kek può cavalcare il drago. Scegli il giocatore una volta sola; se cambia nome non importa.
+  rider_none: Nessuno
+  rider_saved: Salvato.
+  pool_winter: Inverno
+  pool_winter_note: Nelle scene di Natale e Capodanno
+  pool_imps: Battaglia a palle di neve
+  pool_newyear: Capodanno
+  pool_newyear_note: Nella scena di Capodanno
+  pool_works: Fuochi d'artificio
   live_title: Avvia eventi o azzera
   live_note: Questi agiscono sul gioco reale. I round e gli eventi iniziano subito, per tutti. Un azzeramento non può essere annullato.
   live_wipe: Azzera tutto
@@ -2686,12 +2735,78 @@ lantern:
   mallow_burned: Il marshmallow ha preso fuoco!
   mallow_none: Il marshmallow ha preso fuoco prima che qualcuno lo afferrasse.
   feed_grab: "{name} ha afferrato un marshmallow"
+  works_title: Scegli un colore per il cielo!
+  works_text: Tutti i razzi partono {when}. Il colore preferito vale {coins} monete in più.
+  works_mine: Il tuo razzo è pronto. Partono tutti {when}.
+  works_fly: Eccoli che partono!
+  works_gold: Oro
+  works_red: Rosso
+  works_blue: Blu
+  works_green: Verde
+  works_purple: Viola
+  works_picked: "{colour}: scelto da {n}"
+  works_over: 'Il preferito del cielo: {colours}! +{coins} monete ciascuno per {names}.'
+  works_none: 'Nessun razzo è partito: nessuno ha scelto un colore.'
+  feed_rocket: "{name} ha scelto un colore per il cielo"
+  dragon_title: Shhh… un drago sta dormendo
+  dragon_title_1: Ha un occhio aperto…
+  dragon_title_2: È quasi sveglio. Chi osa?
+  dragon_title_3: È sveglio!
+  dragon_text: Ogni manciata è più grande, ma chi lo sveglia non prende nulla.
+  dragon_btn: Prendi {n}
+  dragon_took: Hai preso {n}
+  dragon_ride: Cavalca il drago
+  dragon_rode: "{name} è volato via sul drago!"
+  dragon_rode_text: 'L''oro è vostro: una manciata sicura a testa.'
+  dragon_ok: Non si è svegliato!
+  dragon_woke: "{name} ha svegliato il drago!"
+  dragon_caught: Hai svegliato il drago! Niente oro per te.
+  dragon_slept: Il drago ha continuato a dormire.
+  dragon_gone: Il drago è volato via.
+  dragon_gold: 'Oro: {names}.'
+  feed_hoard: "{name} ha preso un po' dell'oro del drago"
+  feed_woke: "{name} ha svegliato il drago"
+  feed_rode: "{name} ha cavalcato il drago"
+  cat_title: Dov'è il gatto?
+  cat_text: La coda spunta più spesso dove si nasconde. Un solo tentativo!
+  cat_mine: Hai fatto la tua scelta. Il gatto esce {when}.
+  cat_out: Eccolo!
+  cat_barrel: Barile
+  cat_sack: Sacco
+  cat_crate: Cassa
+  cat_basket: Cesto
+  cat_was_barrel: Il gatto era dietro il barile!
+  cat_was_sack: Il gatto era dietro il sacco!
+  cat_was_crate: Il gatto era dietro la cassa!
+  cat_was_basket: Il gatto era dietro il cesto!
+  cat_right: 'Hanno indovinato: {names}. +{coins} monete ciascuno.'
+  cat_nobody: Stavolta non ha indovinato nessuno.
+  feed_guess: "{name} ha cercato il gatto"
+  feed_handful: "{name} ha preso una manciata d'oro"
+  imps_title: Battaglia a palle di neve!
+  imps_text: Colpisci i folletti del gelo prima che lancino palle di neve sul fuoco {when}.
+  imps_mine: Hai lanciato tutte le tue palle di neve. I folletti lanciano le loro {when}.
+  imps_fly: Attenzione!
+  imps_hit: Colpito!
+  imps_sent: Ne hai scacciato uno!
+  imps_left: 'Palle di neve rimaste: {n}'
+  imps_need: "{colour}: colpi necessari: {n}"
+  imps_gone: "{colour}: scacciato"
+  imps_all: Tutti i folletti del gelo sono stati scacciati! +{coins} monete ciascuno per {names}.
+  imps_some: 'Folletti del gelo scacciati: {sent} su {all}. +{coins} monete ciascuno per {names}.'
+  imps_none: Nessuno ha scacciato i folletti del gelo.
+  imps_oil: 'Quelli rimasti hanno colpito il fuoco: -{oil}% di olio.'
+  feed_snowball: "{name} ha lanciato una palla di neve"
   event_gift: "🎁 {name} ha trovato un adesivo: {sticker} ({rarity})."
   event_gift_mine: "🎁 Hai trovato un adesivo: {sticker} ({rarity})."
   test_caravan: Una carovana ora
   test_damp: Legna umida ora
   test_star: Stella cadente ora
   test_mallow: Marshmallow ora
+  test_works: Fuochi d'artificio ora
+  test_dragon: Drago addormentato ora
+  test_cat: Gatto nascosto ora
+  test_imps: Battaglia a palle di neve ora
   test_torches: Lanterne di segnalazione ora
   test_chest: Scrigno sigillato ora
   test_wipe: Azzera il gioco di test
@@ -2826,12 +2941,18 @@ lantern:
   flame_steward_note: 'Solo per Stewards al momento: ancora in lavorazione.'
   flames_note: 'Alimenta col tuo colore: il faro brucia con esso, qui e nell''immagine di gioco su Discord, finché qualcuno non alimenta di nuovo. I colori acquistati sono tuoi per sempre.'
   char_title: Il tuo personaggio
-  char_note2: Chi sta al fuoco per te dopo che hai alimentato o reclamato un adesivo. Gratuito da cambiare.
+  char_note3: Chi sta accanto al fuoco al posto tuo dopo che alimenti il fuoco o reclami un adesivo. Cambiare è gratis. Quelli con un prezzo costano monete una volta sola, poi sono tuoi per sempre. Un solo prezzo vale per entrambi i medici della peste.
   char_animals: Animali
   char_stbernard: San Bernardo
   char_sheepdog: Cane da pastore
   char_fox: Volpe
   char_cat: Gatto
+  char_raven: Corvo
+  char_dragon: Cucciolo di drago
+  char_owl: Civetta delle nevi
+  char_plague_m: Medico della peste (uomo)
+  char_plague_f: Medico della peste (donna)
+  char_bought: Tuo per sempre, e già accanto al fuoco. Gli altri lo vedranno dalla tua prossima alimentazione.
   char_yours: Il tuo personaggio
   char_auto_on: Scelto per te
   char_change: Tocca per scegliere
@@ -2910,6 +3031,7 @@ lantern:
   burn_sure_alt_shiny: L'arte alternativa prenderebbe poi una copia Brillante. Premi di nuovo per bruciarlo · +{coins}
   reroll_sure_alt_shiny: L'arte alternativa prenderebbe poi una copia Brillante. Premi di nuovo per rilanciarlo
   alt_kept_note: "{n} delle tue copie duplicate sono tenute per l'arte alternativa di questo adesivo (ne servono {copies}). La fusione non le prende mai. Bruciarne o rilanciarne una spetta a te: chiederà prima."
+  alt_kept_note_burn: "{n} delle tue copie duplicate sono tenute per l'arte alternativa di questo adesivo (ne servono {copies}). La fusione non le prende mai. Bruciarne una spetta a te: chiederà prima."
   spare_keep_last: 'Puoi rilanciare o bruciare solo un duplicato: l''ultima copia regolare e l''ultima Brillante sono sempre tenute. Con due dello stesso tipo puoi scambiarne o bruciarne una.'
   spare_keep_last_burn: 'Puoi bruciare solo un duplicato: l''ultima copia regolare e l''ultima Brillante sono sempre tenute. Con due dello stesso tipo puoi bruciarne una.'
   burned: Hai bruciato un {name} per {coins} monete.

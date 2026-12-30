@@ -719,6 +719,26 @@
               "disabled": true
             },
             {
+              "name": "🐉 Bring the sleeping dragon now (Stewards)",
+              "value": "event-dragon",
+              "disabled": true
+            },
+            {
+              "name": "🐈 Hide the cat now (Stewards)",
+              "value": "event-cat",
+              "disabled": true
+            },
+            {
+              "name": "❄️ Start a snowball fight now (Stewards)",
+              "value": "event-imps",
+              "disabled": true
+            },
+            {
+              "name": "🎆 Set up the New Year fireworks now (Stewards)",
+              "value": "event-works",
+              "disabled": true
+            },
+            {
               "name": "🏮 Signal lanterns now: a trial, no rewards (Stewards)",
               "value": "event-torches",
               "disabled": true
@@ -775,6 +795,11 @@
           "required": false
         }
       ]
+    },
+    {
+      "name": "fire-demo",
+      "description": "Practise the Lantern's events: bring the practice fire down here (Stewards start it)",
+      "type": 1
     },
     {
       "name": "fire-stats",

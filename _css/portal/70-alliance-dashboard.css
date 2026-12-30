@@ -1739,18 +1739,20 @@ main .dw-badge.dw-badge-sm,
 }
 
 /* The Caravan Rotor's top line: title, picked count and Show/Hide on one row (owner, 2026-11-27) */
+/* (one line: a long title wraps inside itself, so the arrow keeps its place at the right) */
 .dash-cv-top {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 6px 8px;
   margin: 0 0 0.6rem;
 }
 .dash-cv-top .dash-card-title {
   margin: 0;
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  min-width: 0;
 }
 .dash-cv-top .dash-tag {
+  flex: none;
   margin-left: 0;
 }
 #caravan-body[hidden] {

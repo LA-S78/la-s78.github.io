@@ -232,6 +232,8 @@ translated automatically when your change reaches `main`.
    (`caravan:` here) so each line keeps its context, saves `_data/<lang>/tools.yml` and builds. Until then, and if a translation
    fails, that line shows in English
    (or keeps its earlier translation) and is asked for again on the next push.
+   When Gemini refuses or can't answer, Claude translates the rest
+   ([Turn on Claude as the translator's backup](#turn-on-claude-as-the-translators-backup-once)).
 
 To fix one translation by hand, correct its line in `_data/<lang>/tools.yml` (or `ui.yml`,
 `server.yml`), keeping the same `{placeholders}`. It stays until the English line changes; then
@@ -562,6 +564,16 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    Courtyard the rest of the year (Classic, the brazier alone, is still in the menu). A Steward can pick one instead with the Theme menu in the Fire tab
    of `/lantern.html` (`/fire`'s theme action is turned off, see above); **Automatic** goes back to the dates.
    Wiping doesn't change it.
+   **Which events turn up** (owner, 2026-12-29): the same card's switches turn an event, or a whole
+   group, off and on for everyone, with no deploy and whatever `LANTERN_STEWARD_TOOLS` says. Off only
+   stops it coming by chance: a Steward can still start it, and the rescue caravan after a lost fire
+   still comes. Seasonal mode (its switch shows once a group has scenes of its own) keeps seasonal
+   events to their scene. A wipe leaves the switches alone. To add an event: its kind goes in a group in
+   `EVENT_GROUPS` (`api/_lantern_events.js`), its name in `pool_<kind>` (`_data/en/tools.yml`).
+   A group's `scenes` are the only ones its events come in while seasonal mode is on. A new
+   event starts switched off until a Steward switches it on. The dice pick a group
+   first, evenly between those with an event that may come, then any event in it, equally; with the card's
+   **Split between categories** off, every event is as likely as the next.
 
 **Starfire in a colour ("match my flame colour").** Starfire is a switch over the colour worn.
 To let it take a colour: make that colour's pictures under `images/lantern/flames/<colour>-starfire/`
@@ -701,13 +713,19 @@ average time from a sticker falling to its claim, sparks caught, rerolls, the sh
 the busiest hours (UTC) and the players each day. Player counts are estimates and no IDs or
 names are kept; each day's figures are dropped after 31 days. To stop it, ask Claude to remove
 `api/_lantern_engage.js` and its card. Its **Sticker timing** switch (on unless turned off)
-holds a sticker that just fell back from the website until 0.2 seconds after Discord accepts the game
-message's edit (Discord takes a moment to show it to its players); turn it off to
+holds a sticker that just fell back from the website until a quarter of a second after Discord accepts
+the game message's edit (Discord takes a moment to show it to its players), and shows it on every open
+page at that same moment, near or far from the server; turn it off to
 compare, and the website sees a sticker as soon as it falls, as before. Under the figures, the
 **Sticker timing log** lists the last 50 stickers that fell while counting was on: where, with
 the timing on or off, how long Discord took to update the game message, when the website was
 told, where it was claimed and which side pressed too late, with a line per setting adding up
 who won. To compare, leave counting on for a while with the timing on, then a while with it off.
+**Close races** above it adds up the stickers, sparks and stokes that two or more players pressed
+within a moment of each other, by continent (Discord doesn't say where its players are): how many
+were in, how many they won, and the fair share, which is what equal chances would have given. If
+the timing is fair the last two stay close; judge it on dozens of races, not a few. It counts even
+while the tracker is paused.
 **Spark rounds** show on the page and in the Activity too: lanterns appear over the beacon and
 sparks rise to them; tap a lantern (or press 1–5) as a spark reaches it. Stokes from the page
 can start them, as stokes in Discord do. On the test site, the test panel's "Start a spark
@@ -729,8 +747,16 @@ catch them, for XP and a small chance of a Shiny; each gets a private summary at
 Once the beacon is back, the round's catches ("📜 🏮 Last spark round: …", with any stickers
 found) are posted as a message of their own under it, which stays in the channel. An event's
 outcome is posted the same way when it ends; the game's message shows only running events. Stewards can start one from the page's Test panel.
-Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood, a shooting star, a marshmallow) or
+Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood, a shooting star, a marshmallow, the New Year fireworks, a snowball fight, a sleeping dragon, a hiding cat) or
 end the running one, from the page's Test panel.
+
+**The practice fire (for new players).** In a thread or channel on WLO's server, a Steward types
+`/fire-demo`. Its menu starts any event, a fallen sticker or a spark round, for whoever is there;
+pretend players (🎭) help, and nothing counts. Once it's there, anyone can type `/fire-demo` in the
+same place to bring it back to the bottom (the older post is removed), unless someone is
+practising. To take it away, delete the message: then only a Steward can start it again. Discord
+hides a quiet thread after a while, so link to it from the game's channel. The bot must be able to
+see the thread.
 
 **A flame colour for Stewards only.** In `api/_lantern_flames.js`, add `steward: true` to a
 colour's entry in `FLAMES` to offer it to Stewards alone (page and Discord); everyone still
@@ -867,6 +893,29 @@ Discord or a chat).
    (User Settings → Language).
 
 If the key is ever shared by mistake, delete it in the Console and make a new one.
+
+## Turn on Claude as the translator's backup (once)
+
+New text is translated by Gemini. When Gemini refuses (its free requests for the day are used up,
+or it is too busy or too slow), Claude translates the rest of that update, from the same
+instructions, game words and lines around it. Without the key below, those lines wait for the
+next push, as before. The guides are still translated by Gemini alone.
+
+1. At platform.claude.com, make a new key just for this (**API Keys → Create Key**) and check the
+   **spend limit** there: the hard stop.
+2. On GitHub: the repository → **Settings → Secrets and variables → Actions → New repository
+   secret**. Name: `ANTHROPIC_API_KEY`. Paste the key as its value. Never paste it in a chat.
+3. Nothing else: the next update that Gemini refuses uses it.
+
+Claude rests once a calendar month's translations have cost about $10 (`CLAUDE_TRANSLATE_MONTHLY_USD`
+in `_scripts/claude_client.rb`); then lines wait for Gemini again. `main` and `dev` count apart.
+
+**What happened, and which lines are Claude's:** `_scripts/translation_log.json` gets an entry for
+every update in which Gemini gave no answer, Claude stepped in or lines were left waiting: when,
+the update's page on GitHub, Google's reason, each line Claude translated, what it cost, and how
+many lines still wait. An update without any of these adds nothing. The last 150 entries are kept.
+To check Claude's lines, look them up in `_data/<lang>/tools.yml`, `ui.yml` or `server.yml` and
+correct them there.
 
 ## Open the tip jar (once)
 
@@ -1158,7 +1207,7 @@ Sign in (top right), open your account card and choose **🏰 Alliance Dashboard
 - **Reading a chart:** as on the map, hover over (or tap) a bar, slice, row or week: it
   lights up and the card under the chart shows its numbers and percentages. A tap keeps it
   until you tap it again or anywhere else.
-- **Caravan Rotor:** add players (Game Time windows optional), tap **✓ Picked** when one
+- **Caravan Rotor:** add players (Game Time windows optional), tap **Pick** when one
   gets a caravan, **🔄 New week** to start again. Tick **👥 Members can view** to let
   members see it.
 

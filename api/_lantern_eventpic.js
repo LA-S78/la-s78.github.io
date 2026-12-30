@@ -20,9 +20,22 @@
 let sharp = null;
 const loadSharp = async () => (sharp ||= (await import('sharp')).default);
 import { get, put } from './_blob.js';
-import { brazierPicture, postPicture, THEMES } from './_lantern.js';
+import { brazierPicture, postPicture, SCENES, THEMES } from './_lantern.js';
 import { FLAME_IDS, flameOf, lightOf, shapeLook } from './_lantern_flames.js';
 import { fetchStored, fetchShape } from './_lantern_store.js';
+import {
+  ROCKET_H,
+  ROCKET_SHOWN,
+  WORKS_RGB,
+  burstAt,
+  rocketAt,
+  show,
+  standing,
+  trailAt,
+} from '../js/lantern-fireworks.js';
+import { PLACES, TAIL, catBox, tailFoot } from '../js/lantern-cat.js';
+import { DRAGON, DRAGON_NEAR, RIDER, RIDER_STILL } from '../js/lantern-dragon.js';
+import { DEEP, IMPS, IMP_H, IMP_W, boxOf } from '../js/lantern-snow.js';
 
 // v5 (2026-12-23): the white and black-mix flames were remade on 2026-12-22 after v4 was set,
 // so pictures drawn that day kept the old art. Raise it whenever images/lantern/flames changes.
@@ -40,6 +53,17 @@ const SIGNALS = Array.from({ length: 32 }, (_, set) =>
   signalArt(Array.from({ length: 5 }, (_, i) => Boolean(set & (1 << i)))),
 );
 const isSignal = (art) => String(art).startsWith('sig');
+/**
+ * The snowball fight (js/lantern-snow.js draws the page's too): the frost imps still standing, a
+ * picture for each set of them, e.g. imps10110. `need`: the hits each still takes (0: gone).
+ */
+export const impsArt = (need) => `imps${need.map((n) => (n ? 1 : 0)).join('')}`;
+export const IMPS_ALL = impsArt(IMPS.map(() => 1));
+const isImps = (art) => String(art).startsWith('imps');
+/** The dragon, 0 to 3 as awake as that; 4: its gold alone, with Kek riding it off above. */
+const isDragon = (art) => /^dragon\d$/.test(String(art));
+/** The hiding cat: 0 to 3, its tail up behind that place; 4 to 7, the cat out from behind it. */
+const isCat = (art) => /^cat[0-7]$/.test(String(art));
 /** The numbers 1 to 5 as pen strokes in a 1 × 1 box. Drawn, not written: the server that makes
  *  the picture has no fonts, so text came out as empty boxes (owner, 2026-12-27). */
 const DIGITS = {
@@ -75,6 +99,13 @@ export const ARTS = [
   'mallow1',
   'mallow2',
   'mallow3',
+  'works',
+  'dragon0',
+  'dragon1',
+  'dragon2',
+  'dragon3',
+  'dragon4',
+  ...Array.from({ length: 8 }, (_, i) => `cat${i}`),
   ...SIGNALS,
 ];
 /** Who stands beside the brazier: their picture, and their width (in a scene; on Classic). */
@@ -124,6 +155,15 @@ const mallowGlow = (look) =>
     : look.startsWith('rainbow')
       ? [255, 104, 170]
       : lightOf(look);
+/**
+ * New Year's fireworks (js/lantern-fireworks.js draws the page's too): 'works', a rocket of each
+ * colour in the snow, then 'fly' and a number a colour (0 nobody picked it, 1 picked, 2 the
+ * favourite), e.g. fly01200: the picked ones going up and the favourite filling the sky.
+ */
+export const flyArt = (counts, faves) =>
+  `fly${counts.map((n, c) => (faves.includes(c) ? 2 : n ? 1 : 0)).join('')}`;
+const FLY = '(?=[01]*2)[012]{5}';
+const isWorks = (art) => art === 'works' || String(art).startsWith('fly');
 const isMallow = (art) => /^mallow\d$/.test(String(art));
 const STATES = ['roaring', 'steady', 'smoldering', 'cold'];
 const FIRES = ['fire', ...FLAME_IDS.filter(Boolean)];
@@ -131,7 +171,7 @@ const FIRES = ['fire', ...FLAME_IDS.filter(Boolean)];
 // phoenix_v1_white-black
 const SHAPED = '[a-z]+_v\\d+_[a-z-]+';
 const NAME = new RegExp(
-  `^${VERSION}\\.(${THEMES.join('|')})\\.(${FIRES.join('|')}|${SHAPED})\\.(${STATES.join('|')})\\.(${ARTS.join('|')})\\.webp$`,
+  `^${VERSION}\\.(${THEMES.join('|')})\\.(${FIRES.join('|')}|${SHAPED})\\.(${STATES.join('|')})\\.(${ARTS.join('|')}|fly${FLY}|imps(?=0*1)[01]{5})\\.webp$`,
 );
 const ART = '/images/lantern/events/';
 const LIVE = 'https://la-s78.app';
@@ -216,21 +256,21 @@ export function mux(frames, { width, height, delay, alpha = true, loops = 0 }) {
   return Buffer.concat([riff, all]);
 }
 
-/** The rectangle where two RGBA frames differ (x, y even), or null if they don't. */
-export function changed(a, b, w, h, tolerance = 6) {
+/** The rectangle where two frames (RGBA, or RGB: `n` 3) differ (x, y even), or null if they don't. */
+export function changed(a, b, w, h, tolerance = 6, n = 4) {
   let x0 = w;
   let y0 = h;
   let x1 = -1;
   let y1 = -1;
   for (let y = 0; y < h; y++) {
-    const row = y * w * 4;
+    const row = y * w * n;
     for (let x = 0; x < w; x++) {
-      const i = row + x * 4;
+      const i = row + x * n;
       if (
         Math.abs(a[i] - b[i]) > tolerance ||
         Math.abs(a[i + 1] - b[i + 1]) > tolerance ||
         Math.abs(a[i + 2] - b[i + 2]) > tolerance ||
-        Math.abs(a[i + 3] - b[i + 3]) > tolerance
+        (n > 3 && Math.abs(a[i + 3] - b[i + 3]) > tolerance)
       ) {
         if (x < x0) x0 = x;
         if (x > x1) x1 = x;
@@ -417,6 +457,9 @@ export async function drawEventPicture(
   const signal = isSignal(art) ? SIGNAL[classic ? 'classic' : 'scene'] : null;
   const shooting = art === 'star' ? STAR[classic ? 'classic' : 'scene'] : null;
   const mallow = isMallow(art) ? MALLOW[classic ? 'classic' : 'scene'] : null;
+  const dragon = isDragon(art);
+  const cat = isCat(art);
+  const imps = isImps(art) || dragon || cat; // (laid out alike)
   const loops = damp && skip === 1 ? 2 : 1;
   const count = n * loops;
   // (in a shape's longer loop the wind or steam goes round more than once, to keep its speed)
@@ -424,12 +467,16 @@ export async function drawEventPicture(
 
   // The canvas: the base, with room on the left for a figure when it's the brazier alone
   const fig = FIGURES[art];
-  const room = classic && fig ? Math.round(w * fig.room) : 0;
-  const cw = w + room;
+  // (the imps stand on both sides, and nearer than a figure: room all round but above)
+  const room = classic && (fig || imps) ? Math.round(w * (imps ? IMPS_ROOM.side : fig.room)) : 0;
+  const cw = w + room * (imps ? 2 : 1);
   // (the signal lanterns, the shooting star and the marshmallow on Classic: a band of night
   // above the brazier)
   const up = Math.round(h * ((signal || shooting || mallow)?.band || 0));
-  const ch = h + up;
+  const ch =
+    h +
+    up +
+    (classic && imps ? Math.round(h * (dragon || cat ? DRAGON_ROOM : IMPS_ROOM.below)) : 0);
   const thiefW = fig ? Math.round(w * (classic ? fig.classic : fig.scene)) : 0;
   const thiefPng = fig ? await sharp(overlay).resize({ width: thiefW }).png().toBuffer() : null;
   const thiefH = fig ? (await sharp(thiefPng).metadata()).height : 0;
@@ -466,9 +513,10 @@ export async function drawEventPicture(
   const skyPng = wind ? sky(cw, h) : null;
   // The scenes cover their whole picture, so there's no see-through layer to keep; Classic's
   // brazier stands alone, and in a gale on the night's blue (the wind needs a sky to show on)
-  const opaque = !classic || art === 'gale' || damp || Boolean(signal || shooting || mallow);
+  const opaque =
+    !classic || art === 'gale' || damp || Boolean(signal || shooting || mallow || imps);
   const background =
-    classic && (art === 'gale' || damp || signal || shooting || mallow)
+    classic && (art === 'gale' || damp || signal || shooting || mallow || imps)
       ? { r: 20, g: 26, b: 42, alpha: 1 }
       : CLEAR;
   // The signal lanterns: each on its chain from the top, burning or dark, its number under it
@@ -565,6 +613,16 @@ export async function drawEventPicture(
     if (overlay.fire) blaze = await framesOf(overlay.fire, (img) => place(img, MALLOW.flame));
   }
 
+  // The imps, still (as the other figures, below), behind the scene's nearest objects
+  // (the dragon before them, on the near floor)
+  const line = dragon
+    ? await dragonLayer(overlay, { cw, ch, w, h, room, classic })
+    : cat
+      ? await catLayer(overlay, art, { cw, ch, w, h, room, classic })
+      : imps
+        ? await impsLayer(overlay, art, { cw, ch, w, h, room, front, classic })
+        : null;
+
   const raws = [];
   for (let i = 0; i < count; i++) {
     const t = i / count; // 0 → 1 over the loop
@@ -600,6 +658,8 @@ export async function drawEventPicture(
       layers.push(star);
     } else if (hung) {
       layers.push(...hung);
+    } else if (line) {
+      layers.push(line);
     } else {
       // The figure stands still (the page has the thief lean out): moving, every frame would
       // carry it and the flames together, four times the bytes
@@ -639,6 +699,373 @@ export async function drawEventPicture(
     });
   }
   return mux(frames, { width: cw, height: ch, delay, alpha: !opaque });
+}
+
+// --- The snowball fight ---
+
+/** Classic's room for the imps beside and below the brazier (of its picture). */
+const IMPS_ROOM = { side: 0.36, below: 0.08 };
+/**
+ * The imps still standing (`art`) as one see-through layer the size of the canvas: each cut from
+ * the sheet with a shadow at its feet, and the scene's nearest objects cut out of them.
+ */
+async function impsLayer(sheet, art, { cw, ch, w, h, room, front, classic }) {
+  const parts = [];
+  const { width } = await sharp(sheet).metadata();
+  const cell = width / IMPS.length; // (the sheet's own size)
+  for (const i of DEEP.filter((n) => art[4 + n] === '1')) {
+    const imp = IMPS[i];
+    const box = boxOf(imp);
+    let pic = sharp(sheet).extract({
+      left: Math.round(i * cell),
+      top: 0,
+      width: Math.round(cell),
+      height: Math.round((cell * IMP_H) / IMP_W),
+    });
+    if (imp.side > 0) pic = pic.flop();
+    const href = `data:image/png;base64,${(await pic.png().toBuffer()).toString('base64')}`;
+    parts.push(
+      `<ellipse cx="${imp.x}" cy="${imp.y - 4}" rx="${imp.w * 0.34}" ry="${imp.w * 0.06}" fill="#080c1a" fill-opacity="0.36"/><image href="${href}" x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}"/>`,
+    );
+  }
+  const layers = [
+    {
+      input: Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}"><g transform="${sceneOn({ w, h, room, classic })}">${parts.join('')}</g></svg>`,
+      ),
+      left: 0,
+      top: 0,
+    },
+  ];
+  if (front && !classic) {
+    const input = await sharp(front).resize(w, h, { fit: 'cover' }).png().toBuffer();
+    layers.push({ input, left: 0, top: 0, blend: 'dest-out' });
+  }
+  const input = await sharp({
+    create: { width: cw, height: ch, channels: 4, background: CLEAR },
+  })
+    .composite(layers)
+    .png()
+    .toBuffer();
+  return { input, left: 0, top: 0 };
+}
+
+/** Classic's room below the brazier for the dragon, and how much lower the ride is drawn there. */
+const DRAGON_ROOM = 0.13;
+const RIDE_DOWN = 175;
+/** A scene's units on the canvas: an SVG group's transform. */
+function sceneOn({ w, h, room, classic }) {
+  const size = classic ? Math.round((w * SQUARE) / ALONE.w) : w;
+  const left = classic ? room - Math.round((size * ALONE.left) / SQUARE) : 0;
+  const top = classic ? h - size + Math.round((size * ALONE.bottom) / SQUARE) : 0;
+  return `translate(${left} ${top}) scale(${size / SQUARE}) translate(${-SQUARE_X} 0)`;
+}
+
+/** The sleeping dragon (`pics`: it on its gold; or the gold, and the two flying off), still. */
+async function dragonLayer(pics, { cw, ch, w, h, room, classic }) {
+  const at = [
+    { x: DRAGON_NEAR, y: DRAGON.y - DRAGON.h, w: DRAGON.w, h: DRAGON.h },
+    {
+      ...RIDER_STILL,
+      x: RIDER_STILL.x - RIDER.w / 2,
+      y: RIDER_STILL.y + (classic ? RIDE_DOWN : 0) - RIDER.h / 2,
+      w: RIDER.w,
+      h: RIDER.h,
+    },
+  ];
+  const parts = await Promise.all(
+    pics.map(async (pic, i) => {
+      const png = (await sharp(pic).png().toBuffer()).toString('base64');
+      const b = at[i];
+      return `<image href="data:image/png;base64,${png}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/>`;
+    }),
+  );
+  const floor = `<ellipse cx="${DRAGON_NEAR + DRAGON.w / 2}" cy="1022" rx="${DRAGON.w * 0.49}" ry="26" fill="#08060a" fill-opacity="0.4"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}"><g transform="${sceneOn({ w, h, room, classic })}">${floor}${parts.join('')}</g></svg>`;
+  return { input: await sharp(Buffer.from(svg)).png().toBuffer(), left: 0, top: 0 };
+}
+
+/** The places' pictures, then the tail; or the cat's tail and the cat, cut from their sheet. */
+async function catParts(arts) {
+  const { width, height } = await sharp(arts[4]).metadata();
+  if (width < height) return arts;
+  const half = Math.floor(width / 2);
+  const cut = (left) =>
+    sharp(arts[4]).extract({ left, top: 0, width: half, height }).png().toBuffer();
+  return [...arts.slice(0, 4), await cut(half), await cut(0)];
+}
+/** The cat's four places, with its tail (`art` cat0–3) or itself (cat4–7) behind one, still. */
+async function catLayer(arts, art, { cw, ch, w, h, room, classic }) {
+  const n = Number(art.slice(-1));
+  const p = PLACES[n % 4];
+  const out = n > 3;
+  const uris = await Promise.all(
+    (await catParts(arts)).map(
+      async (pic) =>
+        `data:image/png;base64,${(await sharp(pic).png().toBuffer()).toString('base64')}`,
+    ),
+  );
+  const image = (href, b, turned) =>
+    `<image href="${href}" x="0" y="0" width="${b.w}" height="${b.h}" transform="translate(${turned ? b.x + b.w : b.x} ${b.y}) scale(${turned ? -1 : 1} 1)"/>`;
+  const foot = tailFoot(p);
+  const across = p.side < 0 ? 1 - TAIL.foot : TAIL.foot;
+  const behind = out
+    ? [4, 5].map((i) => image(uris[i], catBox(p), p.side < 0)).join('')
+    : image(
+        uris[4],
+        { x: foot.x - TAIL.w * across, y: foot.y - TAIL.h, w: TAIL.w, h: TAIL.h },
+        p.side < 0,
+      );
+  const floor = PLACES.map(
+    (x) =>
+      `<ellipse cx="${x.x}" cy="${x.y - 6}" rx="${x.w * 0.55}" ry="13" fill="#08060a" fill-opacity="0.45"/>`,
+  ).join('');
+  const places = PLACES.map((x, i) =>
+    image(uris[i], { x: x.x - x.w / 2, y: x.y - x.h, w: x.w, h: x.h }),
+  ).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}"><g transform="${sceneOn({ w, h, room, classic })}">${floor}${behind}${places}</g></svg>`;
+  return { input: await sharp(Buffer.from(svg)).png().toBuffer(), left: 0, top: 0 };
+}
+
+// --- New Year's fireworks ---
+
+// The post's picture is the scene's middle square: 1050 of its 1400 units, from this one
+const SQUARE = 1050;
+const SQUARE_X = 175;
+// Classic's brazier stands in the same square, as wide and as high up as a scene's
+const ALONE = { w: 644, left: 203, bottom: 100 };
+// How strongly a scene is lit by its fire (as _scripts/lantern_flames.mjs, which made the posts)
+const LIT = { smoldering: 0.4, steady: 0.75, roaring: 1 };
+const FLY_MS = 8000; // about how long the show is, a whole number of the flames' loops
+const FLY_STEP_MS = 100;
+const screened = (a, b) => 255 - ((255 - a) * (255 - b)) / 255;
+
+/**
+ * A scene's square as its post has it behind the flames (raw RGB), or null with no pictures of it.
+ * `hush` (its alpha: 0 where the scene's painted fireworks are) leaves those out.
+ */
+async function sceneBehind({ scene, light, hush }, size, { state, flame, theme }) {
+  if (!scene || !light) return null;
+  const wide = Math.round((size * 1400) / SQUARE);
+  const left = Math.floor((wide - size) / 2);
+  const cut = (img) =>
+    sharp(img)
+      .resize(wide, size, { fit: 'fill' })
+      .ensureAlpha()
+      .extract({ left, top: 0, width: size, height: size })
+      .raw()
+      .toBuffer();
+  const [base, lit, quiet] = await Promise.all([cut(scene), cut(light), hush && cut(hush)]);
+  const amount = LIT[state] || 0;
+  const glow = lightOf(flame);
+  const out = { lit: new Float32Array(size * size * 3), quiet: new Float32Array(size * size * 3) };
+  const R = wide * 0.45;
+  const { width, floor } = SCENES[theme];
+  const cy = size - floor * size - width * wide * (391 / 330) * 0.3;
+  for (let i = 0; i < size * size; i++) {
+    const x = (i % size) + left;
+    const y = Math.floor(i / size);
+    const far = Math.hypot((x - wide / 2) / R, (y - cy) / (R * 0.55));
+    const near = amount * 0.5 * Math.max(0, 1 - far) ** 1.6;
+    for (let c = 0; c < 3; c++) {
+      const from = base[i * 4 + c];
+      const by = ((lit[i * 4 + c] * lit[i * 4 + 3]) / 255) * amount;
+      const under = (v) => screened(screened(from, v), glow[c] * near);
+      out.lit[i * 3 + c] = under(by);
+      out.quiet[i * 3 + c] = quiet ? under((by * quiet[i * 4 + 3]) / 255) : under(by);
+    }
+  }
+  return out;
+}
+
+const WORKS_IDS = Object.keys(WORKS_RGB);
+const px = (n) => n.toFixed(1);
+/** The show's light at `t` (on black, to be added to the sky). */
+function lightSvg(plan, t, size) {
+  const parts = [];
+  const defs = [];
+  plan.bursts.forEach((from, i) => {
+    const b = burstAt(from, t);
+    if (!b) return;
+    const rgb = `rgb(${b.rgb.join(',')})`;
+    defs.push(
+      `<radialGradient id="g${i}"><stop offset="0" stop-color="${rgb}" stop-opacity="${(0.34 * b.light).toFixed(3)}"/><stop offset="0.4" stop-color="${rgb}" stop-opacity="${(0.13 * b.light).toFixed(3)}"/><stop offset="1" stop-color="${rgb}" stop-opacity="0"/></radialGradient>`,
+    );
+    parts.push(`<circle cx="${b.x}" cy="${b.y}" r="${px(b.r * 2.6)}" fill="url(#g${i})"/>`);
+    for (const l of b.lines) {
+      const d = l.d.map((s) => `M${px(s[0])} ${px(s[1])}L${px(s[2])} ${px(s[3])}`).join('');
+      parts.push(
+        `<path d="${d}" stroke="${rgb}" stroke-opacity="${(l.a * 0.2).toFixed(2)}" stroke-width="${l.w * 4}"/><path d="${d}" stroke="${rgb}" stroke-opacity="${l.a.toFixed(2)}" stroke-width="${l.w}"/>`,
+      );
+    }
+    const bright = `rgb(${b.rgb.map((v) => Math.round(v * 0.6 + 102)).join(',')})`;
+    for (const l of b.heads) {
+      // (dots: strokes of no length with round ends)
+      const d = l.d.map(([x, y]) => `M${px(x)} ${px(y)}h0.01`).join('');
+      parts.push(
+        `<path d="${d}" stroke="${bright}" stroke-opacity="${l.a.toFixed(2)}" stroke-width="${px(l.r * 2)}"/>`,
+      );
+    }
+    if (b.flash) parts.push(`<circle cx="${b.x}" cy="${b.y}" r="${px(b.flash)}" fill="#fffaeb"/>`);
+  });
+  for (const r of plan.rockets) {
+    const trail = trailAt(r, t);
+    if (!trail) continue;
+    for (const d of trail.dots)
+      parts.push(
+        `<circle cx="${px(d.x)}" cy="${px(d.y)}" r="${px(d.r)}" fill="#ffbe5a" fill-opacity="${(d.a * 0.8).toFixed(2)}"/>`,
+      );
+    const rays = trail.rays.map((s) => `M${px(s[0])} ${px(s[1])}L${px(s[2])} ${px(s[3])}`).join('');
+    parts.push(
+      `<path d="${rays}" stroke="#ffd782" stroke-opacity="${trail.a.toFixed(2)}" stroke-width="2.5"/>`,
+    );
+  }
+  if (!parts.length) return null;
+  return Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${SQUARE_X} 0 ${SQUARE} ${SQUARE}"><defs>${defs.join('')}</defs><g fill="none" stroke-linecap="round">${parts.join('')}</g></svg>`,
+  );
+}
+/** The rockets at `t`: standing in the snow, or on their way up. `pics`: each colour's, as PNG. */
+function rocketSvg(rockets, t, pics, size) {
+  const parts = [...rockets]
+    .sort((a, b) => a.y - b.y)
+    .map((r) => {
+      const p = r.go === undefined ? { ...r, turn: 0, size: 1, up: 0 } : rocketAt(r, t);
+      if (!p) return '';
+      const high = (ROCKET_H / ROCKET_SHOWN) * p.size;
+      const wide = (high * 76) / 329;
+      const body = `<image href="${pics[r.c]}" x="${px(-wide / 2)}" y="${px(-high * (p.up ? 1 : ROCKET_SHOWN))}" width="${px(wide)}" height="${px(high)}" preserveAspectRatio="none"/>`;
+      const at = `<g transform="translate(${px(p.x)} ${px(p.y)}) rotate(${px(p.turn)})"${p.up ? '' : ' clip-path="url(#snow)"'}>${body}</g>`;
+      if (p.up) return at;
+      return `<ellipse cx="${p.x + 6}" cy="${p.y + 2}" rx="26" ry="7" fill="#080c1a" fill-opacity="0.32"/>${at}<ellipse cx="${p.x}" cy="${p.y + 1}" rx="10" ry="4.5" fill="#bcc8de"/><ellipse cx="${p.x}" cy="${p.y - 0.5}" rx="7" ry="3.2" fill="#e2e9f6"/>`;
+    });
+  return Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${SQUARE_X} 0 ${SQUARE} ${SQUARE}"><defs><clipPath id="snow"><rect x="-60" y="-400" width="120" height="400"/></clipPath></defs>${parts.join('')}</svg>`,
+  );
+}
+
+/**
+ * The fireworks' picture: `overlay` has the five rockets, and a scene's painting, light, nearest
+ * objects and (New Year) where its painted fireworks are. What's behind the flames is known from
+ * the scene's own pictures, so where the post differs from it stands the fire or its brazier,
+ * and the rockets and the sky's light go behind them.
+ */
+export async function drawWorksPicture(
+  base,
+  overlay,
+  art,
+  { classic = false, quality = 48, state = 'steady', flame = '', theme = 'newyear' } = {},
+) {
+  await loadSharp();
+  const meta = await sharp(base, { animated: true }).metadata();
+  const w = meta.width;
+  const h = meta.pageHeight || meta.height;
+  const pages = meta.pages || 1;
+  const each = meta.delay?.[0] || 67;
+  const loop = pages * each;
+  const size = classic ? Math.round((w * SQUARE) / ALONE.w) : w;
+  const tall = await sharp(base, { animated: true }).ensureAlpha().raw().toBuffer();
+  const place = classic
+    ? {
+        left: Math.round((size * ALONE.left) / SQUARE),
+        top: Math.round(size - (size * ALONE.bottom) / SQUARE - h),
+      }
+    : { left: 0, top: 0 };
+
+  const picks = [...art.slice(3)].map(Number);
+  const fly = art !== 'works';
+  const stands = standing(WORKS_IDS.map((_, c) => c));
+  const plan = fly
+    ? show(
+        picks.flatMap((n, c) => (n ? [c] : [])),
+        picks.flatMap((n, c) => (n === 2 ? [c] : [])),
+      )
+    : { rockets: stands, bursts: [], end: 0 };
+  // (each from its own place in the row, those nobody picked left standing)
+  if (fly) for (const r of plan.rockets) Object.assign(r, { x: stands[r.c].x, y: stands[r.c].y });
+  const rockets = fly ? [...stands.filter((r) => !picks[r.c]), ...plan.rockets] : stands;
+  const total = fly ? Math.max(1, Math.round(FLY_MS / loop)) * loop : loop;
+  const speed = Math.max(1, (plan.end * 1000 + 200) / total);
+  const skip = pages > MANY_FRAMES ? 2 : 1;
+  const step = fly ? FLY_STEP_MS : each * skip;
+  const count = Math.max(1, Math.round(total / step));
+  const delay = Math.round(total / count);
+
+  const behind = classic ? null : await sceneBehind(overlay, size, { state, flame, theme });
+  const front =
+    !classic && overlay.front
+      ? await sharp(overlay.front)
+          .resize(size, size, { fit: 'cover' })
+          .extractChannel('alpha')
+          .raw()
+          .toBuffer()
+      : null;
+  const pics = await Promise.all(
+    overlay.rockets.map(
+      async (r) => `data:image/png;base64,${(await sharp(r).png().toBuffer()).toString('base64')}`,
+    ),
+  );
+  const flat = (svg, background) =>
+    sharp({ create: { width: size, height: size, channels: 4, background } })
+      .composite([{ input: svg }])
+      .raw()
+      .toBuffer();
+  const still = fly ? null : await flat(rocketSvg(rockets, 0, pics, size), CLEAR);
+  const night = [20, 26, 42];
+
+  const raws = [];
+  for (let i = 0; i < count; i++) {
+    const t = (i * delay * speed) / 1000;
+    const p = Math.floor((i * delay) / each) % pages;
+    const src = tall.subarray(w * h * 4 * p, w * h * 4 * (p + 1));
+    const [stood, light] = await Promise.all([
+      still || flat(rocketSvg(rockets, t, pics, size), CLEAR),
+      fly ? lightSvg(plan, t, size) : null,
+    ]).then(async ([a, svg]) => [a, svg && (await flat(svg, { r: 0, g: 0, b: 0, alpha: 1 }))]);
+    const raw = Buffer.alloc(size * size * 3);
+    for (let y = 0; y < size; y++)
+      for (let x = 0; x < size; x++) {
+        const j = y * size + x;
+        const [sx, sy] = [x - place.left, y - place.top];
+        const k = sx >= 0 && sx < w && sy >= 0 && sy < h ? (sy * w + sx) * 4 : -1;
+        // How much of this pixel is the fire, its brazier or something nearer
+        let near = 0;
+        if (classic) near = k < 0 ? 0 : src[k + 3] / 255;
+        else if (behind) {
+          let off = 0;
+          for (let c = 0; c < 3; c++)
+            off = Math.max(off, Math.abs(src[k + c] - behind.lit[j * 3 + c]));
+          const z = Math.min(1, Math.max(0, (off - 16) / 34));
+          near = z * z * (3 - 2 * z);
+        }
+        if (front) near = Math.max(near, front[j] / 255);
+        const a = stood[j * 4 + 3] / 255;
+        for (let c = 0; c < 3; c++) {
+          const was = classic ? night[c] : src[k + c];
+          // The sky's painted fireworks taken out of what shows round the fire
+          let v = behind ? was + (behind.quiet[j * 3 + c] - behind.lit[j * 3 + c]) : was;
+          v = v * (1 - a) + stood[j * 4 + c] * a;
+          if (light) v = screened(Math.max(0, Math.min(255, v)), light[j * 4 + c]);
+          const over = k < 0 ? 0 : src[k + c];
+          raw[j * 3 + c] = Math.max(0, Math.min(255, v * (1 - near) + over * near));
+        }
+      }
+    raws.push(raw);
+  }
+  const frames = await Promise.all(
+    raws.map(async (raw, i) => {
+      const box = i
+        ? changed(raws[i - 1], raw, size, size, 6, 3)
+        : { x: 0, y: 0, w: size, h: size };
+      const part = box || { x: 0, y: 0, w: 2, h: 2 };
+      const webp = await sharp(raw, { raw: { width: size, height: size, channels: 3 } })
+        .extract({ left: part.x, top: part.y, width: part.w, height: part.h })
+        .webp({ quality, effort: 2 })
+        .toBuffer();
+      return { ...part, webp };
+    }),
+  );
+  return mux(frames, { width: size, height: size, delay, alpha: false });
 }
 
 // --- Serving ---
@@ -700,8 +1127,10 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
   // (a coloured flame's from the picture store, else the site's copy)
   const stored = (path) =>
     fetchStored(path, { fetchImpl }).then((b) => b || fetchPicture(site, path, fetchImpl));
-  const files =
-    want.art === 'damp'
+  const works = isWorks(want.art);
+  const files = works
+    ? WORKS_IDS.map((id) => `rocket-${id}.webp`)
+    : want.art === 'damp'
       ? ['logs.webp', 'steam.webp']
       : isMallow(want.art)
         ? want.art === 'mallow3'
@@ -709,34 +1138,68 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
           : [`mallow-${want.art.slice(-1)}.webp`, 'mallow-light.webp']
         : isSignal(want.art)
           ? ['lantern-lit.webp', 'lantern-dark.webp']
-          : [
-              want.art === 'gale'
-                ? 'gale.webp'
-                : want.art === 'star'
-                  ? 'star.webp'
-                  : FIGURES[want.art].file,
-            ];
+          : isDragon(want.art)
+            ? want.art === 'dragon4'
+              ? ['hoard.webp', 'dragon-kek.webp']
+              : [`dragon-${want.art.slice(-1)}.webp`]
+            : isCat(want.art)
+              ? [
+                  ...PLACES.map((_, i) => `hide-${i}.webp`),
+                  Number(want.art.slice(-1)) > 3 ? 'cat.webp' : 'cat-tail.webp',
+                ]
+              : isImps(want.art)
+                ? ['imps.webp']
+                : [
+                    want.art === 'gale'
+                      ? 'gale.webp'
+                      : want.art === 'star'
+                        ? 'star.webp'
+                        : FIGURES[want.art].file,
+                  ];
   const [base, front, ...arts] = await Promise.all([
     // (a fire shape's only from there: without it no picture is made, and Discord's message
     // keeps the shape without the event)
     want.shape ? fetchShape(want.theme, want.state, want.shape, { fetchImpl }) : stored(basePath),
-    !classic && FIGURES[want.art] ? fetchPicture(site, frontPicture(want.theme), fetchImpl) : null,
+    !classic && (works || isImps(want.art) || FIGURES[want.art])
+      ? fetchPicture(site, frontPicture(want.theme), fetchImpl)
+      : null,
     ...files.map((f) => fetchPicture(site, `${ART}${f}`, fetchImpl)),
   ]);
-  const overlay = arts.every(Boolean)
-    ? want.art === 'damp'
-      ? { logs: arts[0], steam: arts[1] }
-      : isSignal(want.art)
-        ? { lit: arts[0], dark: arts[1] }
-        : isMallow(want.art)
-          ? { food: arts[0], light: arts[1], fire: arts[2] }
-          : arts[0]
-    : null;
+  // The fireworks go behind the fire: the scene's own painting and light, to tell it from them
+  const scene =
+    works && !classic
+      ? await Promise.all([
+          fetchPicture(site, `/images/lantern/${want.theme}/scene-base.webp`, fetchImpl),
+          fetchPicture(
+            site,
+            `/images/lantern/${want.flame ? `flames/${want.flame}/` : ''}${want.theme}/scene-light.webp`,
+            fetchImpl,
+          ),
+          want.theme === 'newyear' ? fetchPicture(site, `${ART}works-hush.webp`, fetchImpl) : null,
+        ])
+      : [];
+  const overlay = !arts.every(Boolean)
+    ? null
+    : works
+      ? { rockets: arts, front, scene: scene[0], light: scene[1], hush: scene[2] }
+      : want.art === 'damp'
+        ? { logs: arts[0], steam: arts[1] }
+        : isSignal(want.art)
+          ? { lit: arts[0], dark: arts[1] }
+          : isDragon(want.art)
+            ? arts
+            : isCat(want.art)
+              ? arts
+              : isMallow(want.art)
+                ? { food: arts[0], light: arts[1], fire: arts[2] }
+                : arts[0];
   if (!base) return { status: 502, json: { error: 'Picture unavailable' } };
   let out;
   try {
     if (!overlay) throw new Error('no event picture');
-    out = await drawEventPicture(base, overlay, want.art, { classic, front, flame: want.flame });
+    out = works
+      ? await drawWorksPicture(base, overlay, want.art, { ...want, classic })
+      : await drawEventPicture(base, overlay, want.art, { classic, front, flame: want.flame });
   } catch (err) {
     // The beacon without the event rather than no picture; not kept, so it's made next time
     console.warn(`Lantern picture ${file} not made:`, err.message);

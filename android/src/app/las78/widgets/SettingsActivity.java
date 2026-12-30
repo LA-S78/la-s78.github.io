@@ -5,6 +5,8 @@ import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -22,6 +24,9 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
+import java.io.IOException;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 /** The widgets' own screen: how they look now, the theme and the alliance. */
 public class SettingsActivity extends Activity {
@@ -31,6 +36,8 @@ public class SettingsActivity extends Activity {
   private ScrollView scroll;
   private String status = "";
   private boolean loading, again;
+  private String newer = ""; // a version newer than this one
+  private final int[] tabs = new int[Widgets.CLASSES.length]; // of those pictured here
   private String code; // from a sign-in just made
   private final Handler main = new Handler(Looper.getMainLooper());
 
@@ -87,20 +94,29 @@ public class SettingsActivity extends Activity {
                 startActivity(SiteActivity.at(SettingsActivity.this, ""));
               }
             }));
+    if (!newer.isEmpty())
+      page.addView(
+          words("New version available: " + newer + ". You have " + version() + ".", 15,
+              theme.accent));
     page.addView(words("Tap Add to put a widget on your Home screen.", 14, theme.muted));
 
     int full = Math.min(364, getResources().getConfiguration().screenWidthDp - 36);
+    widget(Widgets.OVERVIEW, data, now, full, 270);
     widget(Widgets.TODAY, data, now, full, 168);
     widget(Widgets.DUEL, data, now, full, 168);
     widget(Widgets.KW, data, now, 168, 168);
+    widget(Widgets.TERRITORY, data, now, full, 380);
+    widget(Widgets.STANDINGS, data, now, full, 270);
+    widget(Widgets.OFFICERS, data, now, full, 270);
 
     theme(now);
     alliance();
     page.addView(words(status, 13, theme.muted));
     page.addView(
         words(
-            "The widgets only read the site's calendar and collect nothing. Fan-made: not an"
-                + " official 37Games app.",
+            "The widgets only read the site and collect nothing. Fan-made: not an"
+                + " official 37Games app. Version "
+                + version() + ".",
             13, theme.muted));
   }
 
@@ -170,8 +186,9 @@ public class SettingsActivity extends Activity {
       page.addView(
           words(
               me.note().isEmpty()
-                  ? "Sign in with Discord to add your alliance's own events. It opens the site, and"
-                      + " the widgets can only read the calendar."
+                  ? "Sign in with Discord to add your alliance's own events, and for R4s and R5s"
+                      + " the officers' widget. It opens the site, and the widgets can only"
+                      + " read."
                   : me.note(),
               14, theme.muted));
       page.addView(
@@ -297,10 +314,25 @@ public class SettingsActivity extends Activity {
     LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(w), dp(h));
     size.topMargin = dp(16);
     page.addView(frame, size);
-    frame.addView(Widgets.draw(this, kind, data, now, w, h).apply(this, frame));
+    frame.addView(Widgets.draw(this, kind, 0, tabs[kind], data, now, w, h).apply(this, frame));
+    for (int i = 0; i < 4; i++) {
+      final int chosen = i;
+      View one = frame.findViewById(Widgets.tabView(i));
+      if (one == null) break; // it has no tabs, or no more of them
+      one.setOnClickListener(
+              new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                  tabs[kind] = chosen;
+                  redraw();
+                }
+              });
+    }
     final AppWidgetManager manager = getSystemService(AppWidgetManager.class);
     if (manager == null || !manager.isRequestPinAppWidgetSupported()) return;
-    String[] names = {"Today", "Duel day", "Kingdom War"};
+    String[] names = {
+      "Today", "Duel day", "Kingdom War", "Overview", "Officers", "Territory map", "NAP standings"
+    };
     page.addView(
         button(
             "Add " + names[kind],
@@ -332,6 +364,30 @@ public class SettingsActivity extends Activity {
     Widgets.drawAll(this);
   }
 
+  private PackageInfo installed() {
+    try {
+      return getPackageManager().getPackageInfo(getPackageName(), 0);
+    } catch (PackageManager.NameNotFoundException e) {
+      throw new IllegalStateException(e); // it's this app
+    }
+  }
+
+  private String version() {
+    return installed().versionName;
+  }
+
+  /** The name of a version newer than this one, or "". Not on the main thread. */
+  private String findNewer() {
+    try {
+      Web.Answer a = Web.newest();
+      if (a.status != 200) return "";
+      JSONObject latest = new JSONObject(a.text);
+      return latest.getInt("code") > installed().versionCode ? latest.getString("version") : "";
+    } catch (IOException | JSONException e) {
+      return ""; // it's only a hint
+    }
+  }
+
   /** Asks the site now, and shows what came of it. */
   private void refresh() {
     again = loading;
@@ -345,16 +401,18 @@ public class SettingsActivity extends Activity {
         String said;
         try {
           boolean ok = finish == null || new SignIn(SettingsActivity.this).finish(finish);
-          Store.fetch(SettingsActivity.this);
+          boolean whole = Store.fetch(SettingsActivity.this, true);
           long now = System.currentTimeMillis();
           said =
               ok
-                  ? "Updated at " + Widgets.clock(SettingsActivity.this, now, now)
+                  ? "Updated at "
+                      + Widgets.clock(SettingsActivity.this, now, now)
+                      + (whole ? "" : ", but not every widget. It tries again by itself.")
                   : "That sign-in ran out. Tap Sign in to try again.";
         } catch (Exception e) {
           said = "The site couldn't be reached (" + e.getMessage() + ").";
         }
-        final String result = said;
+        final String result = said, found = findNewer();
         main.post(
             new Runnable() {
               @Override
@@ -362,6 +420,7 @@ public class SettingsActivity extends Activity {
                 loading = false;
                 if (isDestroyed()) return;
                 status = result;
+                newer = found;
                 redraw();
                 if (again) refresh(); // signed in or out meanwhile
               }

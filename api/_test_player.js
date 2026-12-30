@@ -36,6 +36,7 @@ import crypto from 'crypto';
 import { store } from './_map_session.js';
 import { gistJson, isGistConfigured, readGist, writeGist } from './_gist.js';
 import { lanternPrefix, testChange } from './_lantern.js';
+import { arrivedAt, pagePressAt } from './_press_stamp.js';
 import { EVENT_POOL, testEvent } from './_lantern_events.js';
 import { lanternPage } from './_lantern_page.js';
 import { viewerAccess } from './_dashboard.js';
@@ -48,7 +49,7 @@ const PLAYER_READS = new Set(['1', 'board', 'round', 'push']);
 /** What it may do in the game: what any player may, but for phone alerts (a real device's). */
 const PLAYER_ACTIONS = new Set(
   (
-    'stoke claim catch shield search torch chest chip skip dry kindling wish give buy flame ' +
+    'stoke claim catch shield search torch chest chip skip dry kindling wish grab give buy flame ' +
     'shape starmatch ember embermatch villager achshiny look goal title reroll burn merge alt ' +
     'altshow'
   )
@@ -270,6 +271,9 @@ export async function testPlayerPage(req, res, { dashboard }) {
       sandbox,
       build: BUILD.id,
       players: Object.keys(PLAYERS),
+      // Asked for as /api/press: how long before now the press was stamped (0: no good stamp)
+      stamped: Date.now() - pagePressAt(req),
+      arrived: Date.now() - arrivedAt(req.headers?.['x-vercel-id']), // (by Vercel's own ID)
       ...(set ? { set } : {}),
     });
   });

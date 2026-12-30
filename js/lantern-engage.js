@@ -100,6 +100,26 @@
       .join('');
   }
 
+  /** Close races won, against what equal chances would have given (api/_lantern_races.js). */
+  function raceRows(races) {
+    return ['sticker', 'spark', 'stoke']
+      .flatMap((kind) =>
+        (races[kind]?.from || []).map(
+          (x) =>
+            `<tr><th scope="row">${esc(L(`race_${kind}`))}</th><td>${esc(L(`where_${x.where === '??' ? 'unknown' : x.where.toLowerCase()}`))}</td><td class="le-n">${esc(num(x.in))}</td><td class="le-n">${esc(num(x.won))}</td><td class="le-n">${esc(num(x.fair))}</td></tr>`,
+        ),
+      )
+      .join('');
+  }
+  const raceSums = (races) =>
+    ['sticker', 'spark', 'stoke']
+      .filter((kind) => races[kind]?.all)
+      .map(
+        (kind) =>
+          `<li>${esc(L('races_sum', { kind: L(`race_${kind}`), all: num(races[kind].all), close: num(races[kind].close), turned: num(races[kind].turned) }))}</li>`,
+      )
+      .join('');
+
   /** The range's totals: { '<via>:<event>': n } summed over the days. */
   function totals(days) {
     const sum = {};
@@ -158,7 +178,7 @@
         </div>
         <p class="le-push${data.push ? ' is-on' : ''}" role="status">${data.push ? ic('check', 'ok') : ic('warning', 'warn')}${esc(L(data.push ? 'push_on' : 'push_off'))}</p>
         <div class="le-switch le-hold${data.dropHold !== false ? ' is-on' : ''}" role="status">
-          <span>${ic(data.dropHold !== false ? 'check' : 'pause')}${esc(L(data.dropHold !== false ? 'hold_wait_200' : 'hold_off'))}</span>
+          <span>${ic(data.dropHold !== false ? 'check' : 'pause')}${esc(L(data.dropHold !== false ? 'hold_wait_together' : 'hold_off'))}</span>
           <button type="button" class="btn btn-secondary le-hold-toggle" aria-pressed="${data.dropHold !== false}"${loading ? ' disabled' : ''}>${esc(L(data.dropHold !== false ? 'hold_turn_off' : 'hold_turn_on'))}</button>
         </div>
         ${data.devicePush ? `<p class="le-device${data.devicePush.on ? ' is-on' : ''}" role="status">${data.devicePush.on ? ic('check', 'ok') : ic('warning', 'warn')}${esc(data.devicePush.on ? L('device_on', { key: data.devicePush.key, n: data.devicePush.devices }) : L('device_off'))}</p>` : ''}
@@ -202,6 +222,19 @@
               .join('')}</tbody>
           </table>
         </div>
+        <h4 class="le-h">${esc(L('races_title'))}</h4>
+        <p class="st-small">${esc(L('races_help'))}</p>
+        ${raceSums(data.races || {}) ? `<ul class="st-small le-drop-sums">${raceSums(data.races)}</ul>` : `<p class="st-small">${esc(L('races_none'))}</p>`}
+        ${
+          raceRows(data.races || {})
+            ? `<div class="sc-scroll le-scroll">
+          <table class="sc-table le-table">
+            <thead><tr><th scope="col">${esc(L('col_race'))}</th><th scope="col">${esc(L('col_from'))}</th><th scope="col" class="le-n">${esc(L('col_pressed'))}</th><th scope="col" class="le-n">${esc(L('col_races_won'))}</th><th scope="col" class="le-n">${esc(L('col_fair'))}</th></tr></thead>
+            <tbody>${raceRows(data.races)}</tbody>
+          </table>
+        </div>`
+            : ''
+        }
         <h4 class="le-h">${esc(L('drops_title'))}</h4>
         <p class="st-small">${esc(L('drops_help'))}</p>
         ${

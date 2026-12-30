@@ -197,7 +197,7 @@ caravan:
   add_players: Añade jugadores abajo.
   no_players: Aún no hay jugadores.
   flexible: flexible
-  pick: "✓ Elegir"
+  pick: Elegir
   back_to_available: Volver a disponibles
   name: Nombre
   from: Desde (Game Time)
@@ -1574,7 +1574,7 @@ phone_widgets:
   sign_in_needed: Inicia sesión con Discord para mostrar los eventos de tu alianza en tus widgets.
   sign_in: Iniciar sesión con Discord
   connect_as: Iniciado sesión como {name}, [{alliance}].
-  about: La aplicación podrá leer el calendario con los eventos de tu alianza. No puede cambiar nada ni actuar en tu nombre.
+  about_read: La aplicación podrá leer los eventos del calendario de tu alianza y, si eres R4 o R5, el panel de tus oficiales. No puede cambiar nada ni actuar en tu nombre.
   connect: Conectar este teléfono
   connected: Listo. Tu teléfono debería volver a la aplicación ahora.
   open_app: Abrir la aplicación
@@ -2149,7 +2149,7 @@ lantern_engage:
   push_off: 'Actualizaciones en vivo: desactivadas. No hay una clave de Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo comprueban cada 30 segundos y muestran las pegatinas tarde.'
   device_on: 'Alertas del teléfono: activadas, con la clave …{key}. {n} dispositivos registrados.'
   device_off: 'Alertas del teléfono: desactivadas. VAPID_PUBLIC_KEY y VAPID_PRIVATE_KEY no están configuradas en Vercel (pestaña Sitio → Generador de claves).'
-  hold_wait_200: 'Sincronización de pegatinas: activada. Una pegatina aparece en el sitio web unos 0.2 segundos después de que Discord la tenga, porque Discord tarda un momento en mostrarla a sus jugadores.'
+  hold_wait_together: 'Sincronización de pegatinas: activada. Una pegatina aparece en todas las páginas abiertas en el mismo momento, aproximadamente un cuarto de segundo después de que Discord la tenga, porque Discord tarda un momento en mostrarla a sus jugadores.'
   hold_off: 'Sincronización de pegatinas: desactivada. Una pegatina aparece en el sitio web en cuanto cae, un poco antes de que Discord la tenga.'
   hold_turn_off: Desactivar
   hold_turn_on: Activar
@@ -2184,6 +2184,25 @@ lantern_engage:
   busiest: 'Horas con más actividad (UTC): {hours}'
   busiest_none: Aún no se ha contado nada.
   days_title: Jugadores cada día
+  races_title: Carreras ajustadas
+  races_help: Pegatinas, chispas y avivados caídos que dos o más jugadores presionaron casi al mismo tiempo, durante el mismo periodo, según donde estaban. Si la sincronización es justa, las carreras ganadas se mantienen cerca de la cuota justa. Los números pequeños fluctúan mucho. Se cuenta todo el tiempo, incluso mientras este registro está pausado.
+  races_none: Aún no se han contado carreras.
+  races_sum: "{kind}: {all} en total, {close} de ellas ajustadas. {turned} fueron para una pulsación que llegó más tarde pero se realizó antes."
+  race_sticker: Pegatinas
+  race_spark: Chispas
+  race_stoke: Avivados
+  where_eu: Europa
+  where_na: Norteamérica
+  where_as: Asia
+  where_sa: Sudamérica
+  where_oc: Oceanía
+  where_af: África
+  where_unknown: Desconocido
+  where_discord: Discord (lugar desconocido)
+  col_race: Carrera
+  col_pressed: Jugadores en
+  col_races_won: Ganadas
+  col_fair: Cuota justa
   drops_title: Registro de sincronización de pegatinas
   drops_help: 'Las últimas 50 pegatinas que cayeron con el conteo activo (conservadas 7 días), para ajustar la sincronización: cuánto tardó Discord en mostrar cada una, cuándo se enteró el sitio web y dónde se reclamó. Los tiempos se cuentan desde que cayó la pegatina.'
   drops_none: Aún no hay pegatinas registradas. Solo se registran mientras el conteo está activo.
@@ -2525,6 +2544,36 @@ lantern:
   stew_all: Afecta a todos
   stew_all_note: 'Solo para administradores. Lo que cambies aquí es real: cambia el juego para cada jugador, en la página y en Discord.'
   stew_test: Solo para pruebas
+  stew_title: Herramientas de administrador
+  stew_sub: Pruebas, el tema y los eventos. Solo los administradores ven esto.
+  pool_title: Eventos que pueden aparecer
+  pool_count: "{n} de {total} activados"
+  pool_seasonal: Modo de temporada
+  pool_seasonal_on: Los eventos de temporada esperan a su propia escena.
+  pool_seasonal_off: Cada evento activado puede aparecer en cualquier escena.
+  pool_split: Dividido entre categorías
+  pool_split_on: Cada categoría recibe una parte igual de los dados, sin importar cuántos eventos tenga.
+  pool_split_off: Cada evento es tan probable como el siguiente, sin importar su categoría.
+  pool_everyday: Diario
+  pool_everyday_note: En cualquier escena
+  pool_gale: Vendaval
+  pool_thief: Ladrón de aceite
+  pool_caravan: Caravana
+  pool_damp: Madera húmeda
+  pool_star: Estrella fugaz
+  pool_mallow: Malvavisco
+  pool_dragon: Dragón durmiente
+  pool_cat: Gato escondido
+  rider_label: "¿Quién es Kek?"
+  rider_note: Kek puede montar al dragón. Elige al jugador una vez; un cambio de nombre no importa.
+  rider_none: Nadie
+  rider_saved: Guardado.
+  pool_winter: Invierno
+  pool_winter_note: En las escenas de Navidad y Año Nuevo
+  pool_imps: Batalla de bolas de nieve
+  pool_newyear: Año Nuevo
+  pool_newyear_note: En la escena de Año Nuevo
+  pool_works: Fuegos artificiales
   live_title: Iniciar eventos, o limpiar
   live_note: Esto afecta al juego real. Las rondas y eventos comienzan de inmediato para todos. Una limpieza no se puede deshacer.
   live_wipe: Limpiar todo
@@ -2686,12 +2735,78 @@ lantern:
   mallow_burned: "¡El malvavisco se incendió!"
   mallow_none: El malvavisco se incendió antes de que alguien lo atrapara.
   feed_grab: "{name} atrapó un malvavisco"
+  works_title: "¡Elige un color para el cielo!"
+  works_text: Todos los cohetes suben {when}. El color favorito paga {coins} monedas extra.
+  works_mine: Tu cohete está listo. Todos subirán {when}.
+  works_fly: "¡Allá van!"
+  works_gold: Oro
+  works_red: Rojo
+  works_blue: Azul
+  works_green: Verde
+  works_purple: Morado
+  works_picked: "{colour}: {n} lo eligieron"
+  works_over: 'El favorito del cielo: {colours}! +{coins} monedas para cada uno de {names}.'
+  works_none: 'Ningún cohete subió: nadie eligió un color.'
+  feed_rocket: "{name} eligió un color para el cielo"
+  dragon_title: Shhh… un dragón está dormido
+  dragon_title_1: Un ojo está abierto…
+  dragon_title_2: Está a punto de despertar. ¿Quién se atreve?
+  dragon_title_3: "¡Está despierto!"
+  dragon_text: Cada puñado es mayor, pero quien lo despierte no se lleva nada.
+  dragon_btn: Tomar {n}
+  dragon_took: Has tomado {n}
+  dragon_ride: Montar al dragón
+  dragon_rode: "¡{name} se fue volando en el dragón!"
+  dragon_rode_text: 'El oro es de todos: un puñado seguro para cada uno.'
+  dragon_ok: "¡No se despertó!"
+  dragon_woke: "¡{name} despertó al dragón!"
+  dragon_caught: "¡Has despertado al dragón! Te quedas sin oro."
+  dragon_slept: El dragón siguió durmiendo.
+  dragon_gone: El dragón se fue volando.
+  dragon_gold: 'Oro: {names}.'
+  feed_hoard: "{name} tomó parte del oro del dragón"
+  feed_woke: "{name} despertó al dragón"
+  feed_rode: "{name} montó al dragón"
+  cat_title: "¿Dónde está el gato?"
+  cat_text: Su cola asoma más donde está escondido. ¡Solo un intento!
+  cat_mine: Ya has elegido. El gato sale {when}.
+  cat_out: "¡Ahí está!"
+  cat_barrel: Barril
+  cat_sack: Saco
+  cat_crate: Caja
+  cat_basket: Cesta
+  cat_was_barrel: "¡El gato estaba detrás del barril!"
+  cat_was_sack: "¡El gato estaba detrás del saco!"
+  cat_was_crate: "¡El gato estaba detrás de la caja!"
+  cat_was_basket: "¡El gato estaba detrás de la cesta!"
+  cat_right: 'Acertaron: {names}. +{coins} monedas para cada uno.'
+  cat_nobody: Esta vez no acertó nadie.
+  feed_guess: "{name} buscó al gato"
+  feed_handful: "{name} tomó un puñado de oro"
+  imps_title: "¡Batalla de bolas de nieve!"
+  imps_text: Golpea a los duendes de escarcha antes de que lancen bolas de nieve al fuego {when}.
+  imps_mine: Has lanzado todas tus bolas de nieve. Los duendes lanzan las suyas {when}.
+  imps_fly: "¡Cuidado!"
+  imps_hit: "¡Golpeado!"
+  imps_sent: "¡Enviaste uno lejos!"
+  imps_left: 'Tus bolas de nieve restantes: {n}'
+  imps_need: "{colour}: impactos necesarios: {n}"
+  imps_gone: "{colour}: enviado"
+  imps_all: "¡Todos los duendes de escarcha fueron enviados lejos! +{coins} monedas para cada uno de {names}."
+  imps_some: 'Duendes de escarcha enviados: {sent} de {all}. +{coins} monedas para cada uno de {names}.'
+  imps_none: Nadie envió lejos a los duendes de escarcha.
+  imps_oil: 'Los que quedaron golpearon el fuego: -{oil}% de aceite.'
+  feed_snowball: "{name} lanzó una bola de nieve"
   event_gift: "🎁 {name} encontró una pegatina: {sticker} ({rarity})."
   event_gift_mine: "🎁 Encontraste una pegatina: {sticker} ({rarity})."
   test_caravan: Una caravana ahora
   test_damp: Madera húmeda ahora
   test_star: Estrella fugaz ahora
   test_mallow: Malvavisco ahora
+  test_works: Fuegos artificiales ahora
+  test_dragon: Dragón durmiente ahora
+  test_cat: Gato escondido ahora
+  test_imps: Batalla de bolas de nieve ahora
   test_torches: Linternas de señal ahora
   test_chest: Cofre sellado ahora
   test_wipe: Limpiar el juego de prueba
@@ -2826,12 +2941,18 @@ lantern:
   flame_steward_note: 'Solo para administradores por ahora: todavía en proceso.'
   flames_note: 'Aviva el fuego en tu propio color: la baliza arde en él, aquí y en la imagen del juego en Discord, hasta que alguien lo avive de nuevo. Los colores comprados son tuyos para siempre.'
   char_title: Tu personaje
-  char_note2: Quién está junto al fuego por ti después de que avivas el fuego o reclamas una pegatina. Puedes cambiarlo gratis.
+  char_note3: Quién está junto al fuego por ti después de que avives o reclames una pegatina. Cambiar es gratis. Aquellos con un precio cuestan monedas una vez, luego son tuyos para siempre. Un precio compra ambos médicos de la peste.
   char_animals: Animales
   char_stbernard: San Bernardo
   char_sheepdog: Perro pastor
   char_fox: Zorro
   char_cat: Gato
+  char_raven: Cuervo
+  char_dragon: Cría de dragón
+  char_owl: Búho nival
+  char_plague_m: Médico de la peste (hombre)
+  char_plague_f: Médica de la peste (mujer)
+  char_bought: Tuyo para siempre, y ya está junto al fuego. Los demás lo verán la próxima vez que avives el fuego.
   char_yours: Tu personaje
   char_auto_on: Elegido para ti
   char_change: Toca para elegir
@@ -2910,6 +3031,7 @@ lantern:
   burn_sure_alt_shiny: El arte alternativo tomaría una copia Brillante. Presiona de nuevo para quemarlo · +{coins}
   reroll_sure_alt_shiny: El arte alternativo tomaría una copia Brillante. Presiona de nuevo para relanzarlo
   alt_kept_note: "{n} de tus copias de repuesto se guardan para el arte alternativo de esta pegatina (necesita {copies}). La fusión nunca las toma. Quemar o relanzar una depende de ti: primero preguntará."
+  alt_kept_note_burn: "{n} de tus copias de repuesto se guardan para el arte alternativo de esta pegatina (necesita {copies}). La fusión nunca las toma. Quemar una depende de ti: primero preguntará."
   spare_keep_last: 'Solo puedes relanzar o quemar un repuesto: tu última copia regular y tu último Brillante siempre se guardan. Con dos del mismo tipo puedes intercambiar o quemar uno.'
   spare_keep_last_burn: 'Solo puedes quemar un repuesto: tu última copia regular y tu último Brillante siempre se guardan. Con dos del mismo tipo puedes quemar uno.'
   burned: Quemaste un {name} por {coins} monedas.

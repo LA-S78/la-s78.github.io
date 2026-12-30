@@ -14,6 +14,15 @@ fs.rmSync(out, { recursive: true, force: true });
 for (const d of ['res/drawable', 'res/drawable-nodpi', 'src/app/las78/widgets'])
   fs.mkdirSync(path.join(out, d), { recursive: true });
 
+// The site tells older versions about this one (_deploy/android-app.json)
+const manifest = fs.readFileSync(path.join(android, 'AndroidManifest.xml'), 'utf8');
+const latest = JSON.parse(read('_deploy/android-app.json'));
+if (
+  !manifest.includes(`versionCode="${latest.code}"`) ||
+  !manifest.includes(`versionName="${latest.version}"`)
+)
+  throw new Error('_deploy/android-app.json and AndroidManifest.xml name different versions');
+
 // --- Themes ---
 const NAMES = {
   default: 'Plague',
@@ -74,10 +83,10 @@ function shapePath(tag) {
   }
   throw new Error(`An icon shape the app can't draw: ${tag}`);
 }
-function vector(name, svg) {
+function vector(name, svg, colour = '#FFFFFFFF') {
   const paths = (svg.match(/<[a-z][^>]*>/g) || []).map(
     (tag) =>
-      `  <path android:pathData="${shapePath(tag)}" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round"/>`,
+      `  <path android:pathData="${shapePath(tag)}" android:strokeColor="${colour}" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round"/>`,
   );
   fs.writeFileSync(
     path.join(out, `res/drawable/${name}.xml`),
@@ -85,11 +94,47 @@ function vector(name, svg) {
   );
 }
 const ui = read('_data/ui_icons.yml');
-for (const n of ['calendar', 'gift', 'check', 'ban']) {
+const icon = (n) => {
   const svg = ui.match(new RegExp(`^${n}: '(.*)'`, 'm'))?.[1];
   if (!svg) throw new Error(`No icon "${n}" in ui_icons.yml`);
-  vector(`ui_${n}`, svg);
-}
+  return svg;
+};
+for (const n of [
+  'calendar',
+  'gift',
+  'check',
+  'ban',
+  'castle',
+  'crown',
+  'target',
+  'swords',
+  'map',
+  'flame',
+  'warning',
+  'users',
+  'bar_chart',
+  'flask',
+  'helping',
+])
+  vector(`ui_${n}`, icon(n));
+// Names for the small Today widget; a new event type goes by its first word until it's added
+const BRIEF = {
+  survival_battle: 'Survival',
+  kill_event: 'Kill Event',
+  kvk_battle: 'War',
+  rewards_open: 'Rewards',
+  rewards_close: 'Claim by',
+};
+// The shortcuts shown when the app's icon is held, in the site's first theme
+const plague = css.match(/\[data-theme-card="default"\] \{([^}]*)\}/)[1];
+const hex = (v) => plague.match(new RegExp(`--${v}: (#[0-9a-f]{6});`, 'i'))[1];
+for (const n of ['map', 'calendar', 'flame', 'castle'])
+  vector(`ui_${n}_gold`, icon(n), hex('accent-text'));
+fs.mkdirSync(path.join(out, 'res/values'), { recursive: true });
+fs.writeFileSync(
+  path.join(out, 'res/values/icons.xml'),
+  `<resources><color name="icon_back">${hex('surface-dark')}</color></resources>\n`,
+);
 const copyPicture = (from, name) => {
   fs.copyFileSync(
     path.join(site, 'images', from),
@@ -109,10 +154,62 @@ const types = read('_data/event_types.yml')
     // Events from before types were stored are known by their name
     const title = names.match(new RegExp(`^ {2}${id}_title: "([^"]*)"`, 'm'))?.[1];
     if (title) match.push(title);
+    const brief = BRIEF[id] || id.replace(/_.*/, '').replace(/^./, (c) => c.toUpperCase());
     if (icon) vector(`ev_${id}`, icon);
     if (picture) copyPicture(`events/${picture}`, `scene_${id}`);
-    return `    new EventType("${id}", ${icon ? `R.drawable.ev_${id}` : 'R.drawable.ui_calendar'}, ${picture ? `R.drawable.scene_${id}` : 0}, new String[] {${match.map((m) => JSON.stringify(m)).join(', ')}})`;
+    return `    new EventType("${id}", "${brief}", ${icon ? `R.drawable.ev_${id}` : 'R.drawable.ui_calendar'}, ${picture ? `R.drawable.scene_${id}` : 0}, new String[] {${match.map((m) => JSON.stringify(m)).join(', ')}})`;
   });
+// --- The maps: each territory's outline, for the map widget (Territory.java) ---
+// A line each: its id, then its shapes, as corners in the drawing's own units
+function outline(d) {
+  const shapes = [];
+  const words = d.match(/[a-z]|[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi);
+  let [x, y, x0, y0] = [0, 0, 0, 0];
+  let command;
+  for (let i = 0; i < words.length; ) {
+    if (/^[a-z]$/i.test(words[i])) command = words[i++];
+    const own = command === command.toLowerCase();
+    const at = (n, from) => Number(words[i + n]) + (own ? from : 0);
+    const kind = command.toUpperCase();
+    if (kind === 'Z') {
+      [x, y] = [x0, y0];
+      continue;
+    }
+    if (kind === 'M') {
+      [x, y] = [x0, y0] = [at(0, x), at(1, y)];
+      shapes.push([]);
+      command = own ? 'l' : 'L';
+    } else if (kind === 'L') [x, y] = [at(0, x), at(1, y)];
+    else if (kind === 'H') x = at(0, x);
+    else if (kind === 'V') y = at(0, y);
+    // A curve's end alone: the few there are round a corner by less than a line's width
+    else if (kind === 'C') [x, y] = [at(4, x), at(5, y)];
+    else throw new Error(`A map line the app can't draw: ${command}`);
+    i += { M: 2, L: 2, H: 1, V: 1, C: 6 }[kind];
+    shapes.at(-1).push(`${Math.round(x)},${Math.round(y)}`);
+  }
+  return shapes.map((s) => s.join(' ')).join(';');
+}
+fs.mkdirSync(path.join(out, 'res/raw'), { recursive: true });
+for (const [season, drawing, list] of [
+  [1, '_includes/map.svg', '_data/cities.yml'],
+  [2, '_includes/map-s2.svg', '_data/cities_s2.yml'],
+]) {
+  const svg = read(drawing);
+  const size = svg
+    .match(/viewBox="0 0 (\d+) (\d+)"/)
+    .slice(1)
+    .join(' ');
+  const paths = new Map(
+    (svg.match(/<path[^>]*>/g) || []).map((tag) => [attr(tag, 'id'), attr(tag, 'd')]),
+  );
+  const lines = [...read(list).matchAll(/^(\w+):/gm)].map(([, id]) => {
+    if (!paths.get(id)) throw new Error(`"${id}" isn't on the map (${drawing})`);
+    return `${id} ${outline(paths.get(id))}`;
+  });
+  fs.writeFileSync(path.join(out, `res/raw/map${season}.txt`), `${size}\n${lines.join('\n')}\n`);
+}
+copyPicture('background.webp', 'scene_site');
 copyPicture('events/alliance_duel.webp', 'scene_duel');
 for (let d = 1; d <= 6; d++) copyPicture(`guides/duel-day${d}.webp`, `duel_day${d}`);
 fs.copyFileSync(

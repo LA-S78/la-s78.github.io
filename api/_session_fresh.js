@@ -57,8 +57,10 @@ function takesAway(session, who) {
 }
 
 /** Is this kept answer still good for this pass? */
-const good = (rec, session, now) =>
-  rec.until > now && (!rec.who || !takesAway(session, rec.who) || now - (rec.at || 0) < DOWN_MS);
+const good = (rec, session, now, within) =>
+  rec.until > now &&
+  (!rec.who ||
+    now - (rec.at || 0) < (takesAway(session, rec.who) ? Math.min(DOWN_MS, within) : within));
 
 function apply(session, who) {
   if (!who) return session;
@@ -76,16 +78,17 @@ function apply(session, who) {
 /**
  * A verified pass with its alliance, rank and game roles as they are now (see above).
  * null stays null; a pass under a day old, and one that can't be checked, come back as they
- * are.
+ * are. `within`: how old an answer may be, for what needs it fresher than a day (the officers'
+ * summary on a phone, api/_phone_widgets.js).
  */
 export async function freshSession(
   session,
-  { env = process.env, now = Date.now(), resolve = resolveMember } = {},
+  { env = process.env, now = Date.now(), resolve = resolveMember, within = CHECK_MS } = {},
 ) {
-  if (!session?.uid || !session.iat || now - session.iat < CHECK_MS) return session;
+  if (!session?.uid || !session.iat || now - session.iat < within) return session;
   const key = keyFor(session.uid, env);
   const held = memo.get(key);
-  if (held && good(held, session, now)) return apply(session, held.who);
+  if (held && good(held, session, now, within)) return apply(session, held.who);
 
   const keep = (rec) => {
     if (memo.size >= MEMO_MAX) memo.clear();
@@ -96,7 +99,7 @@ export async function freshSession(
   try {
     const [raw] = await store([['GET', key]], { env });
     const rec = raw ? JSON.parse(raw) : null;
-    if (rec?.who && good(rec, session, now)) {
+    if (rec?.who && good(rec, session, now, within)) {
       keep(rec);
       return apply(session, rec.who);
     }
@@ -107,7 +110,7 @@ export async function freshSession(
   // One look-up at a time per person: a page's first requests arrive together (and one may
   // have finished while this one read the store)
   const since = memo.get(key);
-  if (since?.who && good(since, session, now)) return apply(session, since.who);
+  if (since?.who && good(since, session, now, within)) return apply(session, since.who);
   let look = flying.get(key);
   if (!look) {
     look = resolve(String(session.uid), { username: session.name || '', needGist: true }).then(
