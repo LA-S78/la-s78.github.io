@@ -1522,6 +1522,115 @@
   overflow-wrap: anywhere;
 }
 
+/* The streak's milestones: four on a line, the way to the next one, the reward's button */
+.ln-miles {
+  margin: 0 0 8px;
+  padding: 11px 12px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.16);
+}
+.ln-miles[hidden] {
+  display: none;
+}
+.ln-miles-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.ln-miles-head h3 {
+  margin: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--text-main);
+}
+.ln-miles-steps {
+  --way: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+.ln-miles-steps::before,
+.ln-miles-steps::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 12.5%;
+  width: 75%;
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--text-muted) 28%, transparent);
+}
+.ln-miles-steps::after {
+  width: calc(75% * var(--way));
+  background: var(--ln-brass);
+}
+.ln-miles-steps li {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0 2px;
+}
+.ln-miles-steps i {
+  display: block;
+  box-sizing: border-box;
+  width: 23px;
+  height: 23px;
+  margin: 0 auto 5px;
+  border: 2px solid color-mix(in srgb, var(--text-muted) 60%, #14242d);
+  border-radius: 50%;
+  background: #14242d;
+  color: #14242d;
+  font: 700 12px/19px Inter, sans-serif;
+}
+.ln-miles-steps .is-next i {
+  border-color: var(--ln-brass);
+}
+.ln-miles-steps .is-done i {
+  border-color: var(--ln-brass);
+  background: var(--ln-brass);
+}
+.ln-miles-steps b,
+.ln-miles-steps span {
+  display: block;
+}
+.ln-miles-steps b {
+  color: var(--text-main);
+}
+.ln-miles-foot {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+}
+.ln-miles-foot p {
+  margin: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.ln-miles-foot [hidden] {
+  display: none;
+}
+.ln-miles-claim {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+}
+
 /* The Fire tab's Steward parts: what changes the game for everyone (ember, a solid edge), and
    what is only for testing (quiet, a dashed one) */
 .ln-stew {
@@ -2217,7 +2326,8 @@
   text-align: center;
 }
 /* Under the Stewards' card, where it is there */
-.ln-steward:not([hidden]) ~ .ln-facts {
+.ln-steward:not([hidden]) ~ .ln-miles,
+.ln-steward:not([hidden]) ~ .ln-miles[hidden] + .ln-facts {
   margin-top: 16px;
 }
 

@@ -496,6 +496,7 @@ function tick() {
           })
         : t('relight_now', { n: b.relightFuel });
   drawDaily(lit);
+  drawMiles();
   if (b.last)
     $('ln-last').textContent = t('fact_last_value', {
       name: b.last.name,
@@ -3857,6 +3858,91 @@ function freeButtons() {
   drawAchievements();
 }
 
+/**
+ * The Fire tab's streak milestones (owner, 2026-12-30; the rules are the server's,
+ * api/_lantern_miles.js): four of them, the way to the next one, and the player's own stokes, or
+ * the button for the reward that waits.
+ */
+const milePrize = (m) =>
+  [t('mile_coins', { n: m.coins }), m.sticker && t(m.shiny ? 'mile_shiny' : 'mile_sticker')]
+    .filter(Boolean)
+    .join(' ');
+function drawMiles() {
+  const m = state.data.miles;
+  $('ln-miles').hidden = !m;
+  if (!m) return;
+  const days = (n) =>
+    new Intl.NumberFormat(lang(), { style: 'unit', unit: 'day', unitDisplay: 'long' }).format(n);
+  const past = m.ladder.filter((x) => x.day <= m.day).length;
+  const span = m.next ? m.next.at - m.from : 0;
+  const way = span ? Math.min(1, Math.max(0, (serverNow() - m.from) / span)) : 0;
+  // (from one milestone's middle to the next one's; the way to the first has no line of its own)
+  const line = past ? Math.min(1, (past - 1 + way) / (m.ladder.length - 1)) : 0;
+  const steps = $('ln-miles-steps');
+  steps.style.setProperty('--way', line.toFixed(3));
+  const html = m.ladder
+    .map(
+      (x) =>
+        `<li class="${x.day <= m.day ? 'is-done' : x.day === m.next?.day ? 'is-next' : ''}"><i aria-hidden="true">${x.day <= m.day ? '✓' : ''}</i><b>${esc(days(x.day))}</b><span>${esc(milePrize(x))}</span></li>`,
+    )
+    .join('');
+  if (steps.dataset.html !== html) {
+    steps.dataset.html = html;
+    steps.innerHTML = html;
+  }
+  $('ln-miles-when').textContent = m.next
+    ? t('mile_when', { when: relative(m.next.at) })
+    : t('mile_cold');
+  const btn = $('ln-miles-claim');
+  btn.hidden = !m.ready;
+  btn.disabled = Boolean(state.busy);
+  if (m.ready) btn.textContent = t('mile_claim', { prize: milePrize(m.ready) });
+  const mine = $('ln-miles-mine');
+  mine.hidden = Boolean(m.ready);
+  mine.textContent = !m.next
+    ? ''
+    : m.stokes >= m.need
+      ? t('mile_enough')
+      : t('mile_need', { n: m.stokes, need: m.need });
+  // A milestone reached, or a fire lit by someone else (the live news has only the beacon):
+  // asked for again, once, not by every open page in the same second
+  const due = m.next && serverNow() > m.next.at;
+  const other = 'mileAt' in state.data.beacon && state.data.beacon.mileAt !== (m.next?.at || null);
+  const why = due || other ? `${m.next?.at}>${due ? 'due' : state.data.beacon.mileAt}` : '';
+  if (why && state.mileAsked !== why) {
+    state.mileAsked = why;
+    setTimeout(check, 1000 + Math.random() * 5000);
+  }
+}
+
+// (told under the tabs, near its button: the game's own line is often out of view from here)
+async function claimMile() {
+  const id = state.data?.miles?.ready?.id;
+  if (!id || state.busy) return;
+  state.busy = true;
+  drawMiles();
+  try {
+    const { ok, json } = await api('POST', { action: 'lantern-mile', mile: id });
+    if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad', 'ln-shop-toast');
+    take(json);
+    const r = json.result || {};
+    const won = r.result === 'ok';
+    tell(
+      json.notice,
+      won ? 'ok' : '',
+      'ln-shop-toast',
+      r.sticker ? [{ id: r.sticker, shiny: r.shiny }] : [],
+    );
+    if (r.sticker) markNew(r.sticker);
+  } catch {
+    say([t('failed')], 'bad', 'ln-shop-toast');
+  } finally {
+    state.busy = false;
+    tick();
+    freeButtons();
+  }
+}
+
 /** A shop request: the answer's result, the page brought up to date (null on failure). */
 async function shopAction(body, where = 'ln-shop-toast') {
   if (state.busy) return null;
@@ -6591,6 +6677,7 @@ function start() {
   );
   $('ln-brazier').addEventListener('click', () => act('stoke'));
   $('ln-drop').addEventListener('click', () => act('claim'));
+  $('ln-miles-claim').addEventListener('click', claimMile);
   // (before the brazier's own press: an imp may stand in front of it; the whole frame, as on
   // Classic they stand beside the stage)
   document.querySelector('.ln-frame').addEventListener('click', pressImp, true);

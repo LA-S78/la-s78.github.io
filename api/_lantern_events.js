@@ -100,6 +100,7 @@ import {
   stickerXp,
   queueAchievements,
 } from './_lantern.js';
+import { newStreak } from './_lantern_miles.js';
 import { STICKERS } from './_lantern_stickers.js';
 import { countCmds } from './_lantern_stats.js';
 import { store } from './_map_session.js';
@@ -833,7 +834,7 @@ export function rescueDue(b, now) {
 }
 
 /** The beacon with a rescue caravan for that fire (pure). */
-function withRescue(b, { kept, went }, now) {
+function withRescue(b, { kept, went, sid }, now) {
   const step = rescueStep(b, now, levelFor(kept));
   const need = rescueCost(levelFor(kept), step);
   const { fell: _fell, ...rest } = fuelAt(b, now) > 0 ? b : coldAs(b);
@@ -850,6 +851,7 @@ function withRescue(b, { kept, went }, now) {
       rescue: true,
       step,
       kept,
+      sid,
       skip: [],
     },
   };
@@ -1035,11 +1037,15 @@ export function applyChip(b, { uid, name, n, now, rand = Math.random, stickers =
     const kept = Math.max(0, Number(ev.kept) || 0);
     const litSince = Math.min(now - kept, relit ? now : b.litSince || now);
     const { fell: _fell, ...rest } = b;
+    // The milestones too: the lost streak's number with its hours, else the fire's own
+    const back = litSince === now - kept && ev.sid;
+    const streak = back ? { sid: ev.sid } : relit ? newStreak(b, now) : {};
     beacon = {
       ...rest,
       fuel,
       at: now,
       litSince,
+      ...streak,
       level: levelFor(now - litSince),
       best: Math.max(bestLevel(b, now), levelFor(now - litSince)),
       bestFor: Math.max(bestLit(b, now), now - litSince),
@@ -1062,6 +1068,7 @@ export function applyChip(b, { uid, name, n, now, rand = Math.random, stickers =
             best: bestLevel(b, now),
             bestFor: bestLit(b, now),
             ...lostFire(b),
+            ...newStreak(b, now),
           }
         : {}),
       event,

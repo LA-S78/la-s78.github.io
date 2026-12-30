@@ -51,7 +51,7 @@ const PLAYER_ACTIONS = new Set(
   (
     'stoke claim catch shield search torch chest chip skip dry kindling wish grab give buy flame ' +
     'shape starmatch ember embermatch villager achshiny look goal title reroll burn merge alt ' +
-    'altshow'
+    'altshow mile'
   )
     .split(' ')
     .map((a) => `lantern-${a}`),

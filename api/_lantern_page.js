@@ -21,6 +21,7 @@
 //   POST { action: 'lantern-catch', round, col }   a lantern pressed in a spark round
 //   POST { action: 'lantern-stoke' }     a stoke, as Discord's Stoke button
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
+//   POST { action: 'lantern-mile', mile }   a streak milestone's reward claimed (api/_lantern_miles.js)
 //   POST { action: 'lantern-shield' }    🛡️ against a gale (api/_lantern_events.js)
 //   POST { action: 'lantern-search', spot }   a barrel searched for the oil thief (0–4)
 //   POST { action: 'lantern-torch', spot }    a signal torch pressed (0–4)
@@ -98,7 +99,15 @@ import {
   testEvent,
 } from './_lantern_events.js';
 import { isRider, readRider, riderChoices, saveRider } from './_lantern_rider.js';
-import { claimNotice, eventNotice, pageTime, stokeNotice, waitNotice } from './_lantern_notice.js';
+import {
+  claimNotice,
+  eventNotice,
+  mileNotice,
+  pageTime,
+  stokeNotice,
+  waitNotice,
+} from './_lantern_notice.js';
+import { claimMile, milesView } from './_lantern_miles.js';
 import { announceBurn, announceMerge } from './_lantern_announce.js';
 import {
   beaconView,
@@ -193,6 +202,7 @@ import { getWaitUntil } from './_after_response.js';
 import {
   boardTitle,
   bumpPost,
+  countMileClaim,
   moveForRound,
   refreshPost,
   roundOver,
@@ -394,6 +404,8 @@ async function view(
       titleName: say(titleKey(titleList(me).worn)),
       ...(standing ? { place: standing } : {}),
     },
+    // The streak's milestones, and where they stand (api/_lantern_miles.js)
+    miles: milesView(beacon, me, now),
     titles: titlesView(me),
     // The achievements (api/_lantern_titles.js achievementList): one for each level title, held
     // from its level, and the earned titles' (with how far along), named in the player's language
@@ -763,6 +775,14 @@ export async function lanternPage(req, res, { session, steward }) {
       // (`early` told to the page, so it says nothing: there are no words for it)
       if (out.early) return answer({ result: { ...result, early: true } });
       return answer({ result, notice }, !out.gone);
+    }
+    if (action === 'lantern-mile') {
+      // A streak milestone's reward (api/_lantern_miles.js); `mile`: the one the button showed
+      const out = await claimMile({ uid, name, id: String(req.body?.mile || '') });
+      if (out.result === 'ok') await countMileClaim();
+      const notice = mileNotice(out);
+      const result = out.sticker ? { ...out, sticker: out.sticker.id } : out;
+      return answer({ result, notice }, out.result === 'ok');
     }
     if (action === 'lantern-give') {
       const out = await giveToHearth({

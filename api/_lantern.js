@@ -93,6 +93,8 @@ import { flameOf, shapeLook, trialOf, wornFlame, wornShape } from './_lantern_fl
 import { emberOf, wornEmber } from './_lantern_embers.js';
 // (A cycle: the events use the oil's rules here; only functions cross it, called later)
 import { dampOn, eventView, relitEvent } from './_lantern_events.js';
+// (Likewise: the streak's milestones)
+import { countStoke, mileNext, newStreak, streakId } from './_lantern_miles.js';
 
 const MIN = 60 * 1000;
 const HOUR = 60 * MIN;
@@ -278,7 +280,7 @@ export function bestLit(b, now) {
 export const RESCUE_MIN_LEVEL = 5;
 /**
  * A cold fire that a rescue caravan is still owed for (pure; api/_lantern_events.js): { fell:
- * { kept, went } } (how long it had been lit, when it went out), or {} when it never reached
+ * { kept, went, sid } } (how long it had been lit, when it went out, its number: streakId), or {} when it never reached
  * level RESCUE_MIN_LEVEL or its caravan came already (`offered`). Spread into the beacon by a plain
  * relight, so the caravan still comes at the next 5-minute check.
  */
@@ -287,7 +289,7 @@ export function lostFire(b) {
   if (!went || !b.litSince) return {};
   if (b.offered && Math.abs(b.offered - went) < 1000) return {};
   const kept = Math.max(0, went - b.litSince);
-  return levelFor(kept) >= RESCUE_MIN_LEVEL ? { fell: { kept, went } } : {};
+  return levelFor(kept) >= RESCUE_MIN_LEVEL ? { fell: { kept, went, sid: streakId(b) } } : {};
 }
 
 /** roaring (90%+), steady (40%+), smoldering, or cold. */
@@ -404,6 +406,8 @@ export function applyStoke(
       reserve: hearth.reserve || 0,
       // A relight of a fire worth a rescue caravan: it still comes (api/_lantern_events.js)
       ...(relit ? lostFire(b) : {}),
+      // A new streak for the milestones (api/_lantern_miles.js)
+      ...(relit ? newStreak(b, now) : {}),
       // A relight under an event: its drain follows the new fire (api/_lantern_events.js)
       ...(relit && b.event
         ? { event: relitEvent(b.event, { level, reserve: hearth.reserve || 0 }, now) }
@@ -921,6 +925,9 @@ export function playerOf(h) {
     rewardAt: Number(h.rewardAt) || 0,
     // The UTC day they last had their daily sticker (dailyState)
     daily: h.daily || '',
+    // Their stokes towards the streak's milestones, and those claimed (api/_lantern_miles.js)
+    mile: h.mile || '',
+    mileGot: h.mileGot || '',
     // Earned-title achievements they've been told of (noteAchievements), and those still to tell
     ach: String(h.ach || '')
       .split(',')
@@ -1579,6 +1586,8 @@ export function beaconView(b, uid, now, { reveal = false } = {}) {
     level: levelNow(b, now),
     best: bestLevel(b, now),
     bestFor: bestLit(b, now),
+    // When the streak's next milestone comes (api/_lantern_miles.js), so the page asks then
+    mileAt: mileNext(b, now)?.at || null,
     levelUpAt:
       fuel > 0 && b.litSince && levelNow(b, now) < MAX_LEVEL
         ? b.litSince + levelNow(b, now) * HOUR
@@ -1915,6 +1924,7 @@ export async function stoke({
           'shape',
           'shapes',
           'shapeOwn',
+          'mile',
         ],
         ['GET', k.dropHold],
       ],
@@ -1998,7 +2008,17 @@ export async function stoke({
     const [xpTotal, , times, coinsTotal] = await store(
       [
         ['HINCRBY', k.player, 'xp', out.xp],
-        ['HSET', k.player, 'name', String(name).slice(0, 60), 'rewardAt', String(out.rewardAt)],
+        [
+          'HSET',
+          k.player,
+          'name',
+          String(name).slice(0, 60),
+          'rewardAt',
+          String(out.rewardAt),
+          // Towards the streak's next milestone (nobody stokes twice at once, so read, then set)
+          'mile',
+          countStoke(mine?.[19], out.beacon, now),
+        ],
         ['HINCRBY', k.player, out.relit ? 'relights' : 'stokes', 1],
         ['HINCRBY', k.player, 'coins', coins],
         ...countCmds(lanternPrefix(env), uid, 'stokes', 1, now),
@@ -2505,6 +2525,8 @@ export async function wipe({ env = process.env, part = 'all' } = {}) {
           'relights',
           'coins',
           'given',
+          'mile',
+          'mileGot',
           'boost',
           'boostUntil',
           'ach',
@@ -2714,11 +2736,12 @@ export async function testChange(
     b.drop = { sticker: sticker.id, rarity: sticker.rarity, shiny: what === 'drop-shiny', at: now };
   } else if (what === 'oil') {
     const fuel = Math.max(0, Math.min(100, Number(value) || 0));
-    if (fuel > 0 && b.fuel <= 0) b.litSince = now;
+    if (fuel > 0 && b.fuel <= 0) Object.assign(b, { litSince: now, ...newStreak(beacon, now) });
     b.fuel = fuel;
   } else if (what === 'level-up' || what === 'level-down') {
     // An hour more (or less) kept lit; the burn follows the new level at once
-    if (b.fuel <= 0) Object.assign(b, { fuel: STOKE_FUEL, litSince: now }); // lit, level 1
+    if (b.fuel <= 0)
+      Object.assign(b, { fuel: STOKE_FUEL, litSince: now, ...newStreak(beacon, now) }); // lit, level 1
     const lit = levelNow({ ...b, at: now }, now);
     const level = Math.max(1, Math.min(MAX_LEVEL, lit + (what === 'level-up' ? 1 : -1)));
     b.litSince = now - (level - 1) * HOUR;
