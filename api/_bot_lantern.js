@@ -134,7 +134,7 @@ import {
   whenCold,
   claim,
   coldAt,
-  bestLevel,
+  bestLit,
   levelNow,
   currentStickers,
   dropRarity,
@@ -264,14 +264,14 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
     fuel > 0
       ? `${head} · ${say('bot_lantern.drop_pct', { n: pctOf(dropChance(fuel) + (hearth.favourUntil > now ? FAVOUR : 0)) })}`
       : head,
-    // The streak: hours kept lit, and the best one (owner, 2026-12-18)
+    // The streak: hours kept lit, and the best one (owner, 2026-12-18), in hours too (2026-12-30)
     fuel > 0 && b.litSince
       ? say('bot_lantern.level_lit', {
           level: levelNow(b, now),
           lit: duration(now - b.litSince),
-          best: bestLevel(b, now),
+          best: duration(bestLit(b, now)),
         })
-      : say('bot_lantern.level_cold', { best: bestLevel(b, now) }),
+      : say('bot_lantern.level_cold', { best: duration(bestLit(b, now)) }),
   ];
   if (cold && b.last)
     lines.push(

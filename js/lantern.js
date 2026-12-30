@@ -397,13 +397,13 @@ function relative(ms) {
 }
 
 /** A length of time: "38 minutes", "3 hours", "2 days". */
-function length(ms) {
+function length(ms, { days = true } = {}) {
   const unit = (n, u) =>
     new Intl.NumberFormat(lang(), { style: 'unit', unit: u, unitDisplay: 'long' }).format(n);
   const min = Math.max(1, Math.round(ms / 60000));
   if (min < 90) return unit(min, 'minute');
   const h = Math.round(min / 60);
-  if (h < 48) return unit(h, 'hour');
+  if (h < 48 || !days) return unit(h, 'hour');
   return unit(Math.round(h / 24), 'day');
 }
 
@@ -702,7 +702,7 @@ function drawFire() {
     set: d.set.name,
     level: b.level,
   });
-  $('ln-best').textContent = t('fact_best_value', { level: b.best || 1 });
+  $('ln-best').textContent = b.bestFor > 0 ? length(b.bestFor, { days: false }) : '—';
   $('ln-last').textContent = b.last
     ? t('fact_last_value', { name: b.last.name, when: relative(b.last.at) })
     : '—';

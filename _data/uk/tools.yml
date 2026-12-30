@@ -2445,7 +2445,6 @@ lantern:
   fact_next: Наступний рівень
   fact_next_top: Максимальний рівень
   fact_best: Найкраща серія
-  fact_best_value: Рівень {level}
   fact_cold: Згасає
   fact_last: Востаннє підкинуто
   fact_last_value: "{name}, {when}"

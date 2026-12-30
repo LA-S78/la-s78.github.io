@@ -196,6 +196,7 @@ export const newBeacon = () => ({
   next: 0,
   litSince: null,
   best: 0,
+  bestFor: 0,
   last: null,
   drop: null,
   lastClaim: null,
@@ -260,6 +261,17 @@ export function bestLevel(b, now) {
   const end = coldTime(b);
   const reached = b.litSince && end ? levelFor(Math.min(now, end) - b.litSince) : 1;
   return Math.max(Number(b.best) || 0, reached);
+}
+
+/**
+ * How long the best streak was kept lit (ms), this one's included (owner, 2026-12-30: shown in
+ * hours, as levels stop at 30). A record from before `bestFor` was kept has only its level: it
+ * counts as the least that level takes.
+ */
+export function bestLit(b, now) {
+  const end = coldTime(b);
+  const lit = b.litSince && end ? Math.min(now, end) - b.litSince : 0;
+  return Math.max(Number(b.bestFor) || 0, ((Number(b.best) || 1) - 1) * HOUR, lit);
 }
 
 /** The lowest level a lost fire's rescue caravan comes for (api/_lantern_events.js). */
@@ -372,6 +384,7 @@ export function applyStoke(
       litSince,
       // The best streak: a relight closes the last one
       best: bestLevel(b, now),
+      bestFor: bestLit(b, now),
       // The stoker's flame colour (api/_lantern_flames.js), the beacon's until the next stoke
       // and their ember style on the page (api/_lantern_embers.js: sparks aren't written)
       last: {
@@ -1561,9 +1574,11 @@ export function beaconView(b, uid, now, { reveal = false } = {}) {
     // The event (api/_lantern_events.js): names only, never IDs or the thief's barrel
     event: eventView(b, uid, now),
     state: beaconState(fuel),
-    // The level now (hours kept lit), the best streak's, and when the next one comes
+    // The level now (hours kept lit), the best streak's (and how long it lasted, which is what
+    // the page shows), and when the next one comes
     level: levelNow(b, now),
     best: bestLevel(b, now),
+    bestFor: bestLit(b, now),
     levelUpAt:
       fuel > 0 && b.litSince && levelNow(b, now) < MAX_LEVEL
         ? b.litSince + levelNow(b, now) * HOUR

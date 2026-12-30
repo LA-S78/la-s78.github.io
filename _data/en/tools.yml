@@ -2517,7 +2517,6 @@ lantern:
   fact_next: "Next level"
   fact_next_top: "Top level"
   fact_best: "Best streak"
-  fact_best_value: "Level {level}"
   fact_cold: "Goes cold"
   fact_last: "Last stoked"
   fact_last_value: "{name}, {when}"

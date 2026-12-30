@@ -50,7 +50,7 @@ of this file: a cooldown and burn growing with a level raised by stokes.)
 | A stoke | +12% oil; from cold, a relight gives +40% | |
 | The wait (shared) | 1 minute after anyone's stoke, at every level | The oil is the game now, not the wait |
 | Not twice in a row | the next stoke must be someone else's, unless the beacon has gone cold | It takes the alliance, not one player |
-| Beacon level | hours kept lit: level 1 when lit, one more each hour, up to 30; back to 1 when it goes cold. The best streak is kept and shown | Rewards keeping the streak going; it can't grow for ever |
+| Beacon level | hours kept lit: level 1 when lit, one more each hour, up to 30; back to 1 when it goes cold. The best streak is kept and shown, in hours (since 2026-12-30) | Rewards keeping the streak going; it can't grow for ever |
 | Oil burns down | full to cold in 3 hours at level 1, falling by the same factor each level to 1½ hours at level 30 (the level as of the last stoke) | A long streak needs more care; a quiet night lets it go cold, which is fine (owner) |
 | Rewards | a player's stoke earns XP, coins and a drop's chance at most once every 10 minutes; stokes between add oil and count on the leaderboard. A relight is always rewarded | With a 1-minute wait, the limit is per player instead |
 | Drop chance (a rewarded stoke) | by the oil before it: roaring (90%+) 20%, steady (40%+) 12%, smouldering 5%, a relight none | Oil level drives drops: keep it high |

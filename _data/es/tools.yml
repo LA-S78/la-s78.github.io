@@ -2426,7 +2426,6 @@ lantern:
   fact_next: Siguiente nivel
   fact_next_top: Nivel máximo
   fact_best: Mejor racha
-  fact_best_value: Nivel {level}
   fact_cold: Se enfría
   fact_last: Último avivado
   fact_last_value: "{name}, {when}"
