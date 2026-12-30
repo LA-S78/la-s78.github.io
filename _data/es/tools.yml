@@ -2426,6 +2426,15 @@ lantern:
   fact_next: Siguiente nivel
   fact_next_top: Nivel máximo
   fact_best: Mejor racha
+  mile_title: Recompensas de racha
+  mile_when: Siguiente {when}
+  mile_cold: Empiezan cuando se enciende el fuego
+  mile_coins: "{n} monedas"
+  mile_sticker: "+ pegatina"
+  mile_shiny: "+ Brillante"
+  mile_need: 'Tus avivados para la siguiente: {n} de {need}'
+  mile_enough: Ya has avivado lo suficiente para la siguiente
+  mile_claim: Reclamar {prize}
   fact_cold: Se enfría
   fact_last: Último avivado
   fact_last_value: "{name}, {when}"

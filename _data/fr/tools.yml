@@ -2426,6 +2426,15 @@ lantern:
   fact_next: Niveau suivant
   fact_next_top: Niveau maximum
   fact_best: Meilleure série
+  mile_title: Récompenses de série
+  mile_when: Prochaine récompense {when}
+  mile_cold: Elles commencent quand le feu est allumé
+  mile_coins: "{n} pièces"
+  mile_sticker: "+ autocollant"
+  mile_shiny: "+ Brillant"
+  mile_need: 'Vos alimentations pour la prochaine : {n} sur {need}'
+  mile_enough: Vous avez assez alimenté pour la prochaine
+  mile_claim: Réclamer {prize}
   fact_cold: S'éteint
   fact_last: Dernière alimentation
   fact_last_value: "{name}, {when}"

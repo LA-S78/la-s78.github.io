@@ -2445,6 +2445,15 @@ lantern:
   fact_next: Следующий уровень
   fact_next_top: Максимальный уровень
   fact_best: Лучшая серия
+  mile_title: Награды за серию
+  mile_when: Следующая {when}
+  mile_cold: Они начнутся, когда огонь зажгут
+  mile_coins: "{n} монет"
+  mile_sticker: "+ наклейка"
+  mile_shiny: "+ Блестящая"
+  mile_need: 'Ваши подпитки для следующей: {n} из {need}'
+  mile_enough: Ваших подпиток для следующей достаточно
+  mile_claim: 'Забрать: {prize}'
   fact_cold: Остывает
   fact_last: Последняя подпитка
   fact_last_value: "{name}, {when}"

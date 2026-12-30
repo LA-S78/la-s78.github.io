@@ -2445,6 +2445,15 @@ lantern:
   fact_next: Наступний рівень
   fact_next_top: Максимальний рівень
   fact_best: Найкраща серія
+  mile_title: Нагороди за серію
+  mile_when: Наступна {when}
+  mile_cold: Відлік почнеться, коли вогонь запалять
+  mile_coins: "{n} монет"
+  mile_sticker: "+ наклейка"
+  mile_shiny: "+ Блискуча"
+  mile_need: 'Ваші підкидання для наступної нагороди: {n} із {need}'
+  mile_enough: Ваших підкидань уже досить для наступної нагороди
+  mile_claim: Забрати {prize}
   fact_cold: Згасає
   fact_last: Востаннє підкинуто
   fact_last_value: "{name}, {when}"

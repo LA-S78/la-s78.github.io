@@ -33,5 +33,247 @@
         }
       }
     }
+  },
+  {
+    "at": "2026-12-30T04:31:02Z",
+    "branch": "main",
+    "commit": "5b219bd",
+    "run": "https://github.com/LA-S78/la-s78.github.io/actions/runs/52679302516",
+    "gemini": {
+      "daily limit (429 RESOURCE_EXHAUSTED GenerateRequestsPerDayPerProjectPerModel-FreeTier)": 1
+    },
+    "claude": {
+      "calls": 13,
+      "cost_usd": 1.126,
+      "lines": {
+        "de": {
+          "bot_lantern": [
+            "days_one",
+            "days_other",
+            "mile_title",
+            "mile_text",
+            "mile_text_first",
+            "mile_claims",
+            "mile_next",
+            "mile_btn",
+            "mile_prize_coins",
+            "mile_prize_sticker",
+            "mile_prize_shiny",
+            "mile_ready",
+            "mile_in_album",
+            "n_mile",
+            "n_mile_new",
+            "n_mile_dupe",
+            "mile_few",
+            "mile_already",
+            "mile_over"
+          ]
+        },
+        "es": {
+          "lantern": [
+            "mile_title",
+            "mile_when",
+            "mile_cold",
+            "mile_coins",
+            "mile_sticker",
+            "mile_shiny",
+            "mile_need",
+            "mile_enough",
+            "mile_claim"
+          ],
+          "bot_lantern": [
+            "days_one",
+            "days_other",
+            "mile_title",
+            "mile_text",
+            "mile_text_first",
+            "mile_claims",
+            "mile_next",
+            "mile_btn",
+            "mile_prize_coins",
+            "mile_prize_sticker",
+            "mile_prize_shiny",
+            "mile_ready",
+            "mile_in_album",
+            "n_mile",
+            "n_mile_new",
+            "n_mile_dupe",
+            "mile_few",
+            "mile_already",
+            "mile_over"
+          ]
+        },
+        "fr": {
+          "lantern": [
+            "mile_title",
+            "mile_when",
+            "mile_cold",
+            "mile_coins",
+            "mile_sticker",
+            "mile_shiny",
+            "mile_need",
+            "mile_enough",
+            "mile_claim"
+          ],
+          "bot_lantern": [
+            "days_one",
+            "days_other",
+            "mile_title",
+            "mile_text",
+            "mile_text_first",
+            "mile_claims",
+            "mile_next",
+            "mile_btn",
+            "mile_prize_coins",
+            "mile_prize_sticker",
+            "mile_prize_shiny",
+            "mile_ready",
+            "mile_in_album",
+            "n_mile",
+            "n_mile_new",
+            "n_mile_dupe",
+            "mile_few",
+            "mile_already",
+            "mile_over"
+          ]
+        },
+        "it": {
+          "lantern": [
+            "mile_title",
+            "mile_when",
+            "mile_cold",
+            "mile_coins",
+            "mile_sticker",
+            "mile_shiny",
+            "mile_need",
+            "mile_enough",
+            "mile_claim"
+          ],
+          "bot_lantern": [
+            "days_one",
+            "days_other",
+            "mile_title",
+            "mile_text",
+            "mile_text_first",
+            "mile_claims",
+            "mile_next",
+            "mile_btn",
+            "mile_prize_coins",
+            "mile_prize_sticker",
+            "mile_prize_shiny",
+            "mile_ready",
+            "mile_in_album",
+            "n_mile",
+            "n_mile_new",
+            "n_mile_dupe",
+            "mile_few",
+            "mile_already",
+            "mile_over"
+          ]
+        },
+        "ru": {
+          "lantern": [
+            "mile_title",
+            "mile_when",
+            "mile_cold",
+            "mile_coins",
+            "mile_sticker",
+            "mile_shiny",
+            "mile_need",
+            "mile_enough",
+            "mile_claim"
+          ],
+          "bot_lantern": [
+            "days_one",
+            "days_other",
+            "mile_title",
+            "mile_text",
+            "mile_text_first",
+            "mile_claims",
+            "mile_next",
+            "mile_btn",
+            "mile_prize_coins",
+            "mile_prize_sticker",
+            "mile_prize_shiny",
+            "mile_ready",
+            "mile_in_album",
+            "n_mile",
+            "n_mile_new",
+            "n_mile_dupe",
+            "mile_few",
+            "mile_already",
+            "mile_over"
+          ]
+        },
+        "tr": {
+          "lantern": [
+            "mile_title",
+            "mile_when",
+            "mile_cold",
+            "mile_coins",
+            "mile_sticker",
+            "mile_shiny",
+            "mile_need",
+            "mile_enough",
+            "mile_claim"
+          ],
+          "bot_lantern": [
+            "days_one",
+            "days_other",
+            "mile_title",
+            "mile_text",
+            "mile_text_first",
+            "mile_claims",
+            "mile_next",
+            "mile_btn",
+            "mile_prize_coins",
+            "mile_prize_sticker",
+            "mile_prize_shiny",
+            "mile_ready",
+            "mile_in_album",
+            "n_mile",
+            "n_mile_new",
+            "n_mile_dupe",
+            "mile_few",
+            "mile_already",
+            "mile_over"
+          ]
+        },
+        "uk": {
+          "lantern": [
+            "mile_title",
+            "mile_when",
+            "mile_cold",
+            "mile_coins",
+            "mile_sticker",
+            "mile_shiny",
+            "mile_need",
+            "mile_enough",
+            "mile_claim"
+          ],
+          "bot_lantern": [
+            "days_one",
+            "days_other",
+            "mile_title",
+            "mile_text",
+            "mile_text_first",
+            "mile_claims",
+            "mile_next",
+            "mile_btn",
+            "mile_prize_coins",
+            "mile_prize_sticker",
+            "mile_prize_shiny",
+            "mile_ready",
+            "mile_in_album",
+            "n_mile",
+            "n_mile_new",
+            "n_mile_dupe",
+            "mile_few",
+            "mile_already",
+            "mile_over"
+          ]
+        }
+      }
+    }
   }
 ]

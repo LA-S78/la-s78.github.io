@@ -425,6 +425,8 @@ bot_lantern:
   minutes_other: "{count} dakika"
   hours_one: "{count} saat"
   hours_other: "{count} saat"
+  days_one: "{count} gün"
+  days_other: "{count} gün"
   gale_on: "🌬️ **Fırtına kopuyor!** {need} oyuncu alevi koruyana kadar yağ üç kat hızlı yanıyor ({have}/{need}). {when} geçecek."
   gale_btn: Alevi koru ({have}/{need})
   gale_calmed: "🛡️ Fırtına {names} tarafından dindirildi."
@@ -437,6 +439,23 @@ bot_lantern:
   thief_already: "🛢️ Zaten bir varil aradın: başkalarının hırsızı bulması gerek."
   thief_searched: "🛢️ Birisi o varili zaten aradı. Başkasını dene."
   event_over: 'Bitti: şimdi yapılacak bir şey yok.'
+  mile_title: "🏅 Ateş {time} boyunca yandı!"
+  mile_text: Son kilometre taşından bu yana {need} veya daha fazla kez körüklediniz mi? **{prize}** ödülünü alın.
+  mile_text_first: Yakıldığından beri {need} veya daha fazla kez körüklediniz mi? **{prize}** ödülünü alın.
+  mile_claims: 'Şu ana kadar alan: {n}'
+  mile_next: 'Sonraki kilometre taşı: {time}, {prize}. Yeni bir taşa ulaşıldığında bu ödül sona erer.'
+  mile_btn: Al
+  mile_prize_coins: "{n} jeton"
+  mile_prize_sticker: "{n} jeton ve bir çıkartma"
+  mile_prize_shiny: "{n} jeton ve bir Parlak çıkartma"
+  mile_ready: "🏅 {time} seri ödülünüz sizi bekliyor: **{prize}**"
+  mile_in_album: "📖 Albümüm kısmından alın."
+  n_mile: "🏅 {time} seri ödülü: 🪙 +{coins} ({total})"
+  n_mile_new: "🎁 **{name}** ({rarity}), albümünüze eklendi! +{xp} XP"
+  n_mile_dupe: "🎁 **{name}** ({rarity}), bir yedek kopya. +{xp} XP"
+  mile_few: "🏅 Bu ödül, kilometre taşından önce {need} veya daha fazla kez körükleyenler içindir (sizinki: {n}). Körüklemeleriniz artık bir sonraki için sayılıyor."
+  mile_already: "🏅 Bu ödülü zaten aldınız."
+  mile_over: "🏅 O ödül sona erdi: o zamandan beri başka bir kilometre taşına ulaşıldı."
   torches_on: "🏮 **Sinyal fenerleri söndü!** {row}\nBir halkada asılılar: birine basmak yanındakini de yakar (1 ve 5 komşudur). +{oil}% yağ için beşini de yak: {moves} basışta yapılabilir. Herkes bir kez basabilir ({again} oyuncu bastığında ikincisi açılır). Süre {when} doluyor."
   torches_on_trial: "🏮 **Sinyal fenerleri söndü!** {row}\nBir halkada asılılar: birine basmak yanındakini de yakar (1 ve 5 komşudur). Beşini de yak: {moves} basışta yapılabilir. Herkes bir kez basabilir ({again} oyuncu bastığında ikincisi açılır). Süre {when} doluyor.\n-# Görevli denemesi: ödül yok."
   torches_lit: "🏮 Sinyal fenerlerinin hepsi yanıyor (+{oil}%), {names} yaktı."

@@ -425,6 +425,8 @@ bot_lantern:
   minutes_other: "{count} minutos"
   hours_one: "{count} hora"
   hours_other: "{count} horas"
+  days_one: "{count} día"
+  days_other: "{count} días"
   gale_on: "🌬️ **¡Está soplando un vendaval!** El aceite se quema tres veces más rápido hasta que {need} jugadores protejan la llama ({have}/{need}). Pasará {when}."
   gale_btn: Proteger la llama ({have}/{need})
   gale_calmed: "🛡️ El vendaval fue contenido por {names}."
@@ -437,6 +439,23 @@ bot_lantern:
   thief_already: "🛢️ Ya has registrado un barril: otros deben encontrar al ladrón."
   thief_searched: "🛢️ Alguien ya registró ese barril. Prueba con otro."
   event_over: 'Esto terminó: no hay nada que hacer por ahora.'
+  mile_title: "🏅 ¡El fuego lleva {time} ardiendo!"
+  mile_text: "¿Lo avivaste {need} veces o más desde el último hito? Reclama **{prize}**."
+  mile_text_first: "¿Lo avivaste {need} veces o más desde que se encendió? Reclama **{prize}**."
+  mile_claims: 'Reclamadas hasta ahora: {n}'
+  mile_next: 'Siguiente hito: {time}, {prize}. Esta recompensa termina cuando se alcance uno nuevo.'
+  mile_btn: Reclamar
+  mile_prize_coins: "{n} monedas"
+  mile_prize_sticker: "{n} monedas y una pegatina"
+  mile_prize_shiny: "{n} monedas y una pegatina Brillante"
+  mile_ready: "🏅 Tu recompensa de racha por {time} te espera: **{prize}**"
+  mile_in_album: "Reclámala en 📖 Mi álbum."
+  n_mile: "🏅 Recompensa de racha por {time}: 🪙 +{coins} ({total})"
+  n_mile_new: "🎁 **{name}** ({rarity}), ¡nueva en tu álbum! +{xp} XP"
+  n_mile_dupe: "🎁 **{name}** ({rarity}), un duplicado. +{xp} XP"
+  mile_few: "🏅 Esta recompensa es para quienes avivaron {need} veces o más antes del hito (tú: {n}). Tus avivados ahora cuentan para el siguiente."
+  mile_already: "🏅 Ya has reclamado esta recompensa."
+  mile_over: "🏅 Esa recompensa ha terminado: desde entonces se ha alcanzado otro hito."
   torches_on: "🏮 **¡Las linternas de señal están apagadas!** {row}\nCuelgan en un círculo: presionar una también enciende la de cada lado (1 y 5 son vecinas). Enciende las cinco para +{oil}% de aceite: se puede hacer en {moves} pulsaciones. Una pulsación cada uno (otra vez una vez que {again} jugadores hayan pulsado). El tiempo se acaba {when}."
   torches_on_trial: "🏮 **¡Las linternas de señal están apagadas!** {row}\nCuelgan en un círculo: presionar una también enciende la de cada lado (1 y 5 son vecinas). Enciende las cinco: se puede hacer en {moves} pulsaciones. Una pulsación cada uno (otra vez una vez que {again} jugadores hayan pulsado). El tiempo se acaba {when}.\n-# Una prueba de Administrador: sin recompensas."
   torches_lit: "🏮 Las linternas de señal arden (+{oil}%), encendidas por {names}."

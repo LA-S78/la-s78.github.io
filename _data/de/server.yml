@@ -425,6 +425,8 @@ bot_lantern:
   minutes_other: "{count} Minuten"
   hours_one: "{count} Stunde"
   hours_other: "{count} Stunden"
+  days_one: "{count} Tag"
+  days_other: "{count} Tage"
   gale_on: "🌬️ **Ein Sturm zieht auf!** Das Öl brennt dreimal so schnell, bis {need} Spieler die Flamme schützen ({have}/{need}). Er endet {when}."
   gale_btn: Flamme schützen ({have}/{need})
   gale_calmed: "🛡️ Der Sturm wurde von {names} abgewehrt."
@@ -437,6 +439,23 @@ bot_lantern:
   thief_already: "🛢️ Du hast bereits ein Fass durchsucht: Andere müssen den Dieb finden."
   thief_searched: "🛢️ Jemand hat dieses Fass bereits durchsucht. Versuche ein anderes."
   event_over: 'Das ist vorbei: Nichts mehr zu tun.'
+  mile_title: "🏅 Das Feuer hat {time} lang gebrannt!"
+  mile_text: Seit dem letzten Meilenstein {need}-mal oder öfter geschürt? Hol dir **{prize}**.
+  mile_text_first: Seit dem Entzünden {need}-mal oder öfter geschürt? Hol dir **{prize}**.
+  mile_claims: 'Bisher abgeholt: {n}'
+  mile_next: 'Nächster Meilenstein: {time}, {prize}. Diese Belohnung endet, sobald ein neuer erreicht ist.'
+  mile_btn: Abholen
+  mile_prize_coins: "{n} Münzen"
+  mile_prize_sticker: "{n} Münzen und ein Sticker"
+  mile_prize_shiny: "{n} Münzen und ein glänzender Sticker"
+  mile_ready: "🏅 Deine Serienbelohnung für {time} wartet: **{prize}**"
+  mile_in_album: "Hol sie dir unter 📖 Mein Album."
+  n_mile: "🏅 Serienbelohnung für {time}: 🪙 +{coins} ({total})"
+  n_mile_new: "🎁 **{name}** ({rarity}), neu in deinem Album! +{xp} XP"
+  n_mile_dupe: "🎁 **{name}** ({rarity}), ein Duplikat. +{xp} XP"
+  mile_few: "🏅 Diese Belohnung ist für alle, die vor dem Meilenstein {need}-mal oder öfter geschürt haben (du: {n}). Dein Schüren zählt jetzt für den nächsten."
+  mile_already: "🏅 Du hast diese Belohnung bereits abgeholt."
+  mile_over: "🏅 Diese Belohnung ist abgelaufen: Inzwischen wurde ein weiterer Meilenstein erreicht."
   torches_on: "🏮 **Die Signallaternen sind aus!** {row}\nSie hängen in einem Ring: Wenn du eine drückst, schaltet sich auch die jeweils benachbarte ein (1 und 5 sind Nachbarn). Entzünde alle fünf für +{oil}% Öl: Es ist in {moves} Zügen möglich. Jeder hat einen Zug (ein zweiter ist möglich, sobald {again} Spieler gedrückt haben). Zeit läuft ab {when}."
   torches_on_trial: "🏮 **Die Signallaternen sind aus!** {row}\nSie hängen in einem Ring: Wenn du eine drückst, schaltet sich auch die jeweils benachbarte ein (1 und 5 sind Nachbarn). Entzünde alle fünf: Es ist in {moves} Zügen möglich. Jeder hat einen Zug (ein zweiter ist möglich, sobald {again} Spieler gedrückt haben). Zeit läuft ab {when}.\n-# Ein Test des Stewards: keine Belohnungen."
   torches_lit: "🏮 Alle Signallaternen brennen (+{oil}%), entzündet von {names}."

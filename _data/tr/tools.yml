@@ -2426,6 +2426,15 @@ lantern:
   fact_next: Sonraki seviye
   fact_next_top: En üst seviye
   fact_best: En iyi seri
+  mile_title: Seri ödülleri
+  mile_when: Sonraki ödül {when}
+  mile_cold: Ateş yakıldığında başlar
+  mile_coins: "{n} jeton"
+  mile_sticker: "+ çıkartma"
+  mile_shiny: "+ Parlak"
+  mile_need: 'Sonraki ödül için körüklemeleriniz: {n}/{need}'
+  mile_enough: Sonraki ödül için yeterince körüklediniz
+  mile_claim: 'Al: {prize}'
   fact_cold: Sönme süresi
   fact_last: Son körükleme
   fact_last_value: "{name}, {when}"

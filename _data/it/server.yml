@@ -425,6 +425,8 @@ bot_lantern:
   minutes_other: "{count} minuti"
   hours_one: "{count} ora"
   hours_other: "{count} ore"
+  days_one: "{count} giorno"
+  days_other: "{count} giorni"
   gale_on: "🌬️ **Soffia una burrasca!** L'olio brucia tre volte più velocemente finché {need} giocatori non proteggono la fiamma ({have}/{need}). Passa {when}."
   gale_btn: Proteggi la fiamma ({have}/{need})
   gale_calmed: "🛡️ La burrasca è stata bloccata da {names}."
@@ -437,6 +439,23 @@ bot_lantern:
   thief_already: "🛢️ Hai già perquisito un barile: altri devono trovare il ladro."
   thief_searched: "🛢️ Qualcuno ha già perquisito quel barile. Provane un altro."
   event_over: 'È finito: non c''è nulla da fare ora.'
+  mile_title: "🏅 Il fuoco arde da {time}!"
+  mile_text: L'hai alimentato {need} volte o più dall'ultimo traguardo? Reclama **{prize}**.
+  mile_text_first: L'hai alimentato {need} volte o più da quando è stato acceso? Reclama **{prize}**.
+  mile_claims: 'Reclamati finora: {n}'
+  mile_next: 'Prossimo traguardo: {time}, {prize}. Questa ricompensa termina quando ne viene raggiunto uno nuovo.'
+  mile_btn: Reclama
+  mile_prize_coins: "{n} monete"
+  mile_prize_sticker: "{n} monete e un adesivo"
+  mile_prize_shiny: "{n} monete e un adesivo Brillante"
+  mile_ready: "🏅 La tua ricompensa di serie per {time} ti aspetta: **{prize}**"
+  mile_in_album: "Reclamala in 📖 Il mio album."
+  n_mile: "🏅 Ricompensa di serie per {time}: 🪙 +{coins} ({total})"
+  n_mile_new: "🎁 **{name}** ({rarity}), nuovo nel tuo album! +{xp} XP"
+  n_mile_dupe: "🎁 **{name}** ({rarity}), un duplicato. +{xp} XP"
+  mile_few: "🏅 Questa ricompensa è per chi ha alimentato il fuoco {need} volte o più prima del traguardo (tu: {n}). Le tue alimentazioni ora contano per il prossimo."
+  mile_already: "🏅 Hai già reclamato questa ricompensa."
+  mile_over: "🏅 Quella ricompensa è terminata: nel frattempo è stato raggiunto un altro traguardo."
   torches_on: "🏮 **Le lanterne di segnalazione sono spente!** {row}\nSono appese in cerchio: premerne una accende anche quella di fianco (1 e 5 sono vicine). Accendile tutte e cinque per +{oil}% olio: si può fare in {moves} pressioni. Una pressione a testa (una seconda una volta che {again} giocatori hanno premuto). Il tempo scade {when}."
   torches_on_trial: "🏮 **Le lanterne di segnalazione sono spente!** {row}\nSono appese in cerchio: premerne una accende anche quella di fianco (1 e 5 sono vicine). Accendile tutte e cinque: si può fare in {moves} pressioni. Una pressione a testa (una seconda una volta che {again} giocatori hanno premuto). Il tempo scade {when}.\n-# Una prova dello Steward: niente ricompense."
   torches_lit: "🏮 Le lanterne di segnalazione sono tutte accese (+{oil}%), accese da {names}."

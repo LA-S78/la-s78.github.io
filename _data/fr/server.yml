@@ -425,6 +425,8 @@ bot_lantern:
   minutes_other: "{count} minutes"
   hours_one: "{count} heure"
   hours_other: "{count} heures"
+  days_one: "{count} jour"
+  days_other: "{count} jours"
   gale_on: "🌬️ **Une tempête souffle !** L'huile brûle trois fois plus vite jusqu'à ce que {need} joueurs protègent la flamme ({have}/{need}). Elle passe {when}."
   gale_btn: Protéger la flamme ({have}/{need})
   gale_calmed: "🛡️ La tempête a été repoussée par {names}."
@@ -437,6 +439,23 @@ bot_lantern:
   thief_already: "🛢️ Vous avez déjà fouillé un baril : d'autres doivent trouver le voleur."
   thief_searched: "🛢️ Quelqu'un a déjà fouillé ce baril. Essayez-en un autre."
   event_over: 'C''est fini : rien à faire pour le moment.'
+  mile_title: "🏅 Le feu brûle depuis {time} !"
+  mile_text: Vous l'avez alimenté {need} fois ou plus depuis le dernier palier ? Réclamez **{prize}**.
+  mile_text_first: Vous l'avez alimenté {need} fois ou plus depuis son allumage ? Réclamez **{prize}**.
+  mile_claims: 'Réclamées jusqu''ici : {n}'
+  mile_next: 'Prochain palier : {time}, {prize}. Cette récompense prend fin lorsqu''un nouveau palier est atteint.'
+  mile_btn: Réclamer
+  mile_prize_coins: "{n} pièces"
+  mile_prize_sticker: "{n} pièces et un autocollant"
+  mile_prize_shiny: "{n} pièces et un autocollant Brillant"
+  mile_ready: "🏅 Votre récompense de série pour {time} vous attend : **{prize}**"
+  mile_in_album: "Réclamez-la dans 📖 Mon album."
+  n_mile: "🏅 Récompense de série pour {time} : 🪙 +{coins} ({total})"
+  n_mile_new: "🎁 **{name}** ({rarity}), nouveau dans votre album ! +{xp} XP"
+  n_mile_dupe: "🎁 **{name}** ({rarity}), un doublon. +{xp} XP"
+  mile_few: "🏅 Cette récompense est destinée à ceux qui ont alimenté le feu {need} fois ou plus avant le palier (vous : {n}). Vos alimentations comptent désormais pour le prochain."
+  mile_already: "🏅 Vous avez déjà réclamé cette récompense."
+  mile_over: "🏅 Cette récompense a pris fin : un autre palier a été atteint depuis."
   torches_on: "🏮 **Les lanternes de signalisation sont éteintes !** {row}\nElles sont suspendues en cercle : en presser une allume également celle de chaque côté (1 et 5 sont voisins). Allumez les cinq pour +{oil}% d'huile : cela peut être fait en {moves} pressions. Une pression chacun (une deuxième une fois que {again} joueurs ont pressé). Le temps s'écoule {when}."
   torches_on_trial: "🏮 **Les lanternes de signalisation sont éteintes !** {row}\nElles sont suspendues en cercle : en presser une allume également celle de chaque côté (1 et 5 sont voisins). Allumez les cinq : cela peut être fait en {moves} pressions. Une pression chacun (une deuxième une fois que {again} joueurs ont pressé). Le temps s'écoule {when}.\n-# Un essai de l'Intendant : aucune récompense."
   torches_lit: "🏮 Les lanternes de signalisation brûlent toutes (+{oil}%), allumées par {names}."

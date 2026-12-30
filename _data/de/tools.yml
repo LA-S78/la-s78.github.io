@@ -2426,6 +2426,15 @@ lantern:
   fact_next: Nächste Stufe
   fact_next_top: Höchste Stufe
   fact_best: Beste Serie
+  mile_title: Serien-Belohnungen
+  mile_when: Nächste in {when}
+  mile_cold: Sie beginnen, wenn das Feuer brennt
+  mile_coins: "{n} Münzen"
+  mile_sticker: "+ Sticker"
+  mile_shiny: "+ Glänzend"
+  mile_need: 'Dein Schüren für die nächste: {n} von {need}'
+  mile_enough: Du hast genug geschürt für die nächste
+  mile_claim: "{prize} sammeln"
   fact_cold: Wird kalt
   fact_last: Zuletzt geschürt
   fact_last_value: "{name}, {when}"
