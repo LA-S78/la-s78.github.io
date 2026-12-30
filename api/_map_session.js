@@ -12,6 +12,8 @@
 //   POST { action: 'map-session-start', season, settings, from }  Stewards ('copy': carry on
 //        from the last closed board's copy in the Gist)
 //   POST { action: 'map-session-pick', season, square }   the R4/R5 of the alliance whose turn
+//   POST { action: 'map-session-unpick', season, square }  the same officers: their own
+//        alliance's pick taken back (a Steward's change isn't theirs to take back)
 //   POST { action: 'map-session-set', season, square, to }  Stewards: any square, any time
 //   POST { action: 'map-session-settings' | 'map-session-give' | 'map-session-skip', … } Stewards
 //   POST { action: 'map-session-sent', season, n }  Stewards: the board was sent as a proposal
@@ -37,11 +39,12 @@
 //            saves it only if nobody changed it meanwhile (TURN_SCRIPT), so two picks at
 //            once can't both win
 //   l:<id>   what happened, newest first (the last 50)
-//   c:<id>   its changes, one field per square: { to, by, at } (JSON), so two people
+//   c:<id>   its changes, one field per square: { to, by, at } (JSON; pick: 1 when an
+//            officer picked it, which is what they may take back), so two people
 //            changing different squares at once can't overwrite each other
 //   x:<id>   what Undo can take back, newest first (the last 20 picks and changes):
-//            { kind, square, tag, prev (the square's change before, or null), before
-//            (the turn before a pick), after (turnKey after it) } (JSON)
+//            { kind (pick, set or unpick), square, tag, prev (the square's change before, or
+//            null), before (the turn before a pick), after (turnKey after it) } (JSON)
 //   r:<id>   the revision, raised by every change
 //   h:<id>   who's here, one field per person: { name, avatar, tag, steward, seen }
 //   k:<id>   copied to the Gist today (a day; an hour after a failed copy)
@@ -279,10 +282,11 @@ function hereList(here, now = Date.now()) {
 /**
  * Saves the turn only if it is still as read (`expect`), with the change and the log entries,
  * in one step: returns the new revision, or -1 when someone else changed the turn meanwhile.
- * KEYS: turn, changes, rev, log, undo list. ARGV: expect, turn, square ('' none), change, log
- * entries (one per line, '' none), ttl, undo entry ('' none), the square's change as read
- * ('' none yet; '*' any: 2026-12-23, a pick only lands on the square as it was read, since in
- * Free pick the turn never changes and two picks of one square both went through).
+ * KEYS: turn, changes, rev, log, undo list. ARGV: expect, turn, square ('' none), change (''
+ * forgets the square's), log entries (one per line, '' none), ttl, undo entry ('' none), the
+ * square's change as read ('' none yet; '*' any: 2026-12-23, a pick only lands on the square as
+ * it was read, since in Free pick the turn never changes and two picks of one square both went
+ * through).
  */
 const TURN_SCRIPT = `
 if (redis.call('GET', KEYS[1]) or '') ~= ARGV[1] then return -1 end
@@ -291,7 +295,11 @@ if ARGV[3] ~= '' and ARGV[8] ~= '*' and (redis.call('HGET', KEYS[2], ARGV[3]) or
 end
 redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[6])
 if ARGV[3] ~= '' then
-  redis.call('HSET', KEYS[2], ARGV[3], ARGV[4])
+  if ARGV[4] ~= '' then
+    redis.call('HSET', KEYS[2], ARGV[3], ARGV[4])
+  else
+    redis.call('HDEL', KEYS[2], ARGV[3])
+  end
   redis.call('EXPIRE', KEYS[2], ARGV[6])
 end
 if ARGV[7] ~= '' then
@@ -607,6 +615,14 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     if (isGet) {
       const out = { rev, steward, me, now }; // now: the page's countdown follows the server's clock
       const cmds = [];
+      // A page that hasn't joined the board only asks who's on it (its strip's count)
+      const look = input.here === 'look';
+      // This check and those since the last (the page says how many, at most 60), counted
+      // as the month's use
+      const polls = Math.min(60, Math.max(1, Number(input.polls) || 1));
+      if (look) {
+        cmds.push(['INCRBY', k.use, polls + 3], ['EXPIRE', k.use, 40 * DAY], ['HGETALL', k.here]);
+      }
       if (input.here === '1') {
         const person = {
           name: String(session.name || '').slice(0, 64) || 'Someone',
@@ -615,9 +631,7 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
           steward,
           seen: now,
         };
-        // This check and those since the last (the page says how many, at most 60), counted
-        // as the month's use; then who's here
-        const polls = Math.min(60, Math.max(1, Number(input.polls) || 1));
+        // …with who's here
         cmds.push(
           ['HSET', k.here, session.uid, JSON.stringify(person)],
           ['EXPIRE', k.here, DAY],
@@ -642,6 +656,11 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
       if (cmds.length) {
         const r = await run(cmds);
         let at = 0;
+        if (look) {
+          out.used = Number(r[0]) || 0;
+          out.here = hereList(hashOf(r[2]), now);
+          at = 3;
+        }
         if (input.here === '1') {
           out.used = Number(r[2]) || 0;
           out.here = hereList(hashOf(r[4]), now);
@@ -770,6 +789,38 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
       return res.status(200).json({ rev: r, turn: next });
     };
 
+    /** Takes back the newest entry of the undo list (`top` as read), in one step. */
+    async function takeBack(top, undo, log) {
+      // After a pick: the turn comes back too, if it's still where that pick left it
+      const back =
+        undo.kind === 'pick' && undo.before && turnKey(state) === undo.after
+          ? JSON.stringify(turnBack(undo.before, state, now))
+          : '';
+      const [r] = await run([
+        [
+          'EVAL',
+          UNDO_SCRIPT,
+          5,
+          k.turn,
+          k.changes,
+          k.rev,
+          k.log,
+          k.undo,
+          turnRaw || '',
+          back,
+          top,
+          undo.square,
+          undo.prev ? JSON.stringify(undo.prev) : '',
+          log,
+          KEEP,
+        ],
+      ]);
+      if (Number(r) < 0) {
+        return res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
+      }
+      return res.status(200).json({ rev: Number(r) });
+    }
+
     if (action === 'map-session-pick') {
       try {
         return await pickNow();
@@ -804,7 +855,7 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
       if (state.mode === 'free' && state.max && gotPick !== 'OK') {
         return res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
       }
-      const change = { to: me.tag, by: session.name, at: now };
+      const change = { to: me.tag, by: session.name, at: now, pick: 1 };
       const after = boardFacts(meta.season, meta.live, { ...changes, [square]: change });
       const next = afterPick(state, me.tag, order, after, now);
       return saveTurn(next, {
@@ -814,6 +865,52 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
         undo: undoEntry('pick', square, me.tag, { before: state, after: turnKey(next) }),
         was: rawChange(square),
       });
+    }
+
+    // An officer takes back their own alliance's pick (owner, 2026-12-30: only a Steward could).
+    // In Free pick, any of them, at any time. When alliances take turns, only the latest
+    // change, while nobody has gone on since: the pick comes back too, as with Undo.
+    if (action === 'map-session-unpick') {
+      const square = String(input.square || '');
+      if (!validSquare(meta.season, square)) {
+        return res.status(400).json({ error: say('map_session.bad') });
+      }
+      if (!me.officer) {
+        return res.status(403).json({ error: say('map_session.officers_only'), code: 'officers' });
+      }
+      const was = changes[square];
+      if (!me.tag || !was?.pick || was.to !== me.tag) {
+        return res
+          .status(409)
+          .json({ error: say('map_session.board_not_your_pick'), code: 'not_your_pick' });
+      }
+      if (state.paused) {
+        return res.status(409).json({ error: say('map_session.paused'), code: 'paused' });
+      }
+      const log = entry('unpick', { tag: me.tag, square });
+      if (state.mode === 'free') {
+        // Back to the live map's owner; a square a Steward had freed first stays free
+        const change = meta.live?.[square]
+          ? JSON.stringify({ to: 'Unclaimed', by: session.name, at: now })
+          : '';
+        const left = { ...changes };
+        if (change) left[square] = JSON.parse(change);
+        else delete left[square];
+        const next = reopen(state, order, boardFacts(meta.season, meta.live, left), now);
+        return saveTurn(next, {
+          square,
+          change,
+          log,
+          undo: undoEntry('unpick', square, me.tag),
+          was: rawChange(square),
+        });
+      }
+      const [top] = await run([['LINDEX', k.undo, 0]]);
+      const last = parse(top);
+      if (last?.kind !== 'pick' || last.square !== square || turnKey(state) !== last.after) {
+        return res.status(409).json({ error: say('map_session.board_moved_on'), code: 'moved_on' });
+      }
+      return takeBack(top, last, log);
     }
 
     if (!steward) return stewardOnly();
@@ -901,34 +998,11 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
       if (!undo) {
         return res.status(409).json({ error: say('map_session.nothing_to_undo'), code: 'nothing' });
       }
-      // After a pick: the turn comes back too, if it's still where that pick left it
-      const back =
-        undo.kind === 'pick' && undo.before && turnKey(state) === undo.after
-          ? JSON.stringify(turnBack(undo.before, state, now))
-          : '';
-      const [r] = await run([
-        [
-          'EVAL',
-          UNDO_SCRIPT,
-          5,
-          k.turn,
-          k.changes,
-          k.rev,
-          k.log,
-          k.undo,
-          turnRaw || '',
-          back,
-          top,
-          undo.square,
-          undo.prev ? JSON.stringify(undo.prev) : '',
-          entry('undo', { tag: undo.tag, square: undo.square, was: undo.kind }),
-          KEEP,
-        ],
-      ]);
-      if (Number(r) < 0) {
-        return res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
-      }
-      return res.status(200).json({ rev: Number(r) });
+      return takeBack(
+        top,
+        undo,
+        entry('undo', { tag: undo.tag, square: undo.square, was: undo.kind }),
+      );
     }
 
     if (action === 'map-session-end') {

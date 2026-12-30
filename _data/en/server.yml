@@ -103,6 +103,8 @@ map_session:
   board_failed: "The planning board couldn't be reached just now. Try again in a moment."
   board_not_listed: "Your alliance isn't in this board's order of alliances."
   board_max_reached: "Your alliance has the most squares allowed on this board."
+  board_not_your_pick: "Only your own alliance's picks can be taken back. For anything else, ask a Steward."
+  board_moved_on: "The turns have moved on since that pick. Ask a Steward to change it."
   board_no_copy: "There's no saved board to carry on from."
   board_copy_failed: "The board couldn't be copied to the Gist, so it's still open. Try closing it again in a moment."
   ping_turn_round: "{who}, it's your pick on the Season {season} planning board (round {round}): {n} to pick."
