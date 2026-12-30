@@ -11,6 +11,8 @@
  *   await siteDialog.copy(text, { title })                          -> a box to copy by hand
  *   await siteDialog.ask(text, { choices: [{ value, label }], placeholder })
  *                                     -> what was picked or typed, or null if cancelled
+ *   await siteDialog.choose(text, { choices: [{ value, label, hint }] })
+ *                                     -> the big button pressed, or null if cancelled
  *   await siteCopy(text, button)      -> copies; the button says "Copied" for a moment, and
  *                                        where copying isn't allowed, siteDialog.copy opens
  *
@@ -160,6 +162,33 @@
             box.select();
             box.addEventListener('focus', () => box.select());
           },
+        },
+      );
+    },
+    /** One of a few ways to go on, each a wide button with a line under its name. The first has
+     * the focus. */
+    choose(message, o = {}) {
+      return open(
+        message,
+        { ...o, cancel: o.cancel || L('cancel') },
+        {
+          okOnly: true,
+          cancelValue: null,
+          body: `<div class="site-dialog-choices">${o.choices
+            .map(
+              (c) =>
+                `<button type="button" class="site-dialog-choice" data-choice="${esc(c.value)}"><strong>${esc(c.label)}</strong>${c.hint ? `<span>${esc(c.hint)}</span>` : ''}</button>`,
+            )
+            .join('')}</div>`,
+          focus: (d) => d.querySelector('[data-choice]'),
+          ready: (d, ok) =>
+            d.querySelectorAll('[data-choice]').forEach((b) =>
+              b.addEventListener('click', () => {
+                d.dataset.picked = b.dataset.choice;
+                ok();
+              }),
+            ),
+          value: (d) => d.dataset.picked,
         },
       );
     },

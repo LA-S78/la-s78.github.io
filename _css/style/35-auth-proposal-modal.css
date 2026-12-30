@@ -565,7 +565,7 @@ dialog.auth-modal[open] {
 }
 
 /* ==========================================================================
-   THE SITE'S POP-UP (js/site-dialog.js): confirm, notice, copy, ask
+   THE SITE'S POP-UP (js/site-dialog.js): confirm, notice, copy, ask, choose
    The sign-in pop-up's frame and buttons; a danger question's button is red.
    ========================================================================== */
 
@@ -638,6 +638,37 @@ dialog.site-dialog::backdrop {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+/* choose: a few wide buttons, each with a line under its name */
+.site-dialog-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.site-dialog .site-dialog-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--surface-dark);
+  color: var(--text-main);
+  font: inherit;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.site-dialog .site-dialog-choice span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.site-dialog .site-dialog-choice:hover,
+.site-dialog .site-dialog-choice:focus-visible {
+  outline: none;
+  border-color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color) 12%, var(--surface-dark));
 }
 /* The answer button in the theme's colour (dark text, as the site's other solid theme-colour
    buttons); Discord blue stays for the sign-in pop-up */

@@ -1128,6 +1128,17 @@ map_planner:
   override_placeholder: "E.G. WLO"
   override_help: "Type a tag to override click assignments. Leave blank to cycle."
   submit_plan: "Submit Plan"
+  # Turning Planner Mode on: what to start from (owner, 2026-12-30); "My plan" is show_plan
+  start_title: "Start planning from"
+  start_plan_hint_one: "Carry on with your saved plan ({n} change)."
+  start_plan_hint_other: "Carry on with your saved plan ({n} changes)."
+  start_live: "The current map"
+  start_live_hint: "Every territory with the alliance that holds it now."
+  start_clean: "A clean map"
+  start_clean_hint: "Every territory unclaimed."
+  start_replace_one: "Start again? The plan saved on this device ({n} change) will be replaced. This can't be undone."
+  start_replace_other: "Start again? The plan saved on this device ({n} changes) will be replaced. This can't be undone."
+  start_replace_ok: "Replace my plan"
   # Planner Mode: compare the plan with the live map; throw the plan away (owner, 2026-11-15)
   compare_label: "Compare the plan with the live map"
   show_live: "Live"

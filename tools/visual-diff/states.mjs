@@ -114,7 +114,10 @@ export const STATES = [
     name: 'map-planner',
     needs: '#btn-toggle-draft',
     storage: LEADER,
-    run: click('#btn-toggle-draft'),
+    run: async (page) => {
+      await click('#btn-toggle-draft')(page);
+      await click('[data-choice="live"]')(page);
+    },
   },
   {
     name: 'map-fullscreen',
