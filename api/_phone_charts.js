@@ -7,7 +7,7 @@
 import { idOf, wantedIds, resolveIds } from './_chart_labels.js';
 import { layoutOrder } from './_dashboard.js';
 
-const MOST = { rows: 25, points: 40, lines: 4, columns: 6 };
+const MOST = { rows: 25, points: 40, lines: 6, columns: 6 };
 
 /** js/dashboard-widgets.js number() */
 export function number(cell) {
@@ -40,8 +40,34 @@ const sum = (list) => list.reduce((t, v) => t + (v > 0 ? v : 0), 0);
 const ID_COLUMN = /(^|[^\p{L}])(u|p|player |alliance )?ids?($|[^\p{L}])/iu;
 const LIKE_ID = /^\d{10,12}$/;
 
-/** One chart for the phone, or null when it has nothing to draw. `nameOf(cell)`: see below. */
-export function phoneChart(w, nameOf = (cell) => clip(cell)) {
+/**
+ * A colour, by the rules of js/dashboard-widgets.js paint(). The phone has the theme, so it gets
+ * which colour, not what it looks like (Charts.java): 's0' to 's5' the theme's, 'd0' to 'd5' the
+ * clearly different ones for four series or more, 'r0.35' red to green (options.scale), or an
+ * alliance's own. `k`: which of `n` series; `name`: what it stands for.
+ */
+function colour(w, k, n, name, allyOf, frac) {
+  const f = frac ?? (n > 1 ? k / (n - 1) : undefined);
+  if (w.options?.scale && f !== undefined)
+    return `r${round(Math.min(1, Math.max(0, w.options.reverse ? 1 - f : f)))}`;
+  return allyOf(name) || `${n >= 4 ? 'd' : 's'}${k % 6}`;
+}
+
+/** Each row's place among them by its number, 0 to 1, ties sharing one (bySize() there). */
+function places(list) {
+  const known = list.filter(Number.isFinite);
+  const at = (v) =>
+    known.filter((x) => x < v).length + (known.filter((x) => x === v).length - 1) / 2;
+  const lo = known.length ? at(Math.min(...known)) : 0;
+  const hi = known.length ? at(Math.max(...known)) : 0;
+  return (v) => (hi > lo ? (at(v) - lo) / (hi - lo) : 0.5);
+}
+
+/**
+ * One chart for the phone, or null when it has nothing to draw. `nameOf(cell)`: see below;
+ * `allyOf(name)`: the colour of the alliance a "[TAG] …" names, or ''.
+ */
+export function phoneChart(w, nameOf = (cell) => clip(cell), allyOf = () => '') {
   const o = w.options || {};
   const cols = w.data?.columns || [];
   const data = w.data?.rows || [];
@@ -63,6 +89,11 @@ export function phoneChart(w, nameOf = (cell) => clip(cell)) {
       columns: shown.map((i) => clip(cols[i])),
       rows: data.slice(0, MOST.rows).map((r) => shown.map((i) => cell(r, i))),
       of: data.length,
+      // The rows the chart marks (its options: a column and the least to reach)
+      hits: data
+        .slice(0, MOST.rows)
+        .map((r, i) => (number(r[o.highlightCol]) >= o.highlightMin ? i : -1))
+        .filter((i) => i >= 0),
     };
   }
 
@@ -98,6 +129,7 @@ export function phoneChart(w, nameOf = (cell) => clip(cell)) {
     const lines = names
       .map((name, k) => ({
         name,
+        color: colour(w, k, names.length, name, allyOf),
         values: last.map((r) => (Number.isFinite(r.values[k]) ? r.values[k] : null)),
       }))
       .filter((l) => l.values.some((v) => v !== null));
@@ -112,27 +144,44 @@ export function phoneChart(w, nameOf = (cell) => clip(cell)) {
     };
   }
 
-  const bars = (list, sub) =>
+  // A row: its name, its bar's length and its number; then its bar's parts, each a length and a
+  // colour (LA Hub 0.8 draws the length alone, and says `sub`; later ones say `note`)
+  const bars = (list, { sub, note = '', stack, keys } = {}) =>
     list.length
       ? {
           ...base,
           type: 'bars',
           sub: [clip(sub, 60), tab].filter(Boolean).join(' · '),
+          note: [clip(note, 60), tab].filter(Boolean).join(' · '),
+          ...(keys && { stack, keys }),
           rows: list
             .slice(0, MOST.rows)
-            .map(([name, part, text]) => [name, round(Math.min(1, Math.max(0, part))), text]),
+            .map(([name, part, text, parts]) => [
+              name,
+              round(Math.min(1, Math.max(0, part || 0))),
+              text,
+              parts.map(([v, c]) => [round(Math.min(1, Math.max(0, v || 0))), c]),
+            ]),
           of: list.length,
         }
       : null;
   if (w.type === 'pie') {
-    const parts = rows
+    let parts = rows
       .map((r) => [r.label, r.values[0]])
       .filter((p) => p[1] > 0)
       .sort((a, b) => b[1] - a[1]);
+    if (parts.length > 7)
+      parts = [...parts.slice(0, 6), ['Other', sum(parts.slice(6).map((p) => p[1]))]];
     const total = sum(parts.map((p) => p[1]));
+    const sub = `${names[0]}, ${short(total)} in all`;
     return bars(
-      parts.map(([name, v]) => [name, v / total, `${Math.round((v / total) * 100)}%`]),
-      `${names[0]}, ${short(total)} in all`,
+      parts.map(([name, v], i) => [
+        name,
+        v / total,
+        `${Math.round((v / total) * 100)}%`,
+        [[v / total, allyOf(name) || `s${i % 6}`]],
+      ]),
+      { sub, note: sub },
     );
   }
   if (w.type === 'progress') {
@@ -144,37 +193,69 @@ export function phoneChart(w, nameOf = (cell) => clip(cell)) {
       .filter((p) => Number.isFinite(p[1]))
       .sort((a, b) => b[1] - a[1]);
     const done = parts.filter((p) => p[1] >= 1).length;
+    const sub = `${done} of ${parts.length} reached the target`;
     return bars(
-      parts.map(([name, v]) => [name, v, `${v >= 1 ? '✓ ' : ''}${Math.round(v * 100)}%`]),
-      `${done} of ${parts.length} reached the target`,
+      parts.map(([name, v]) => [
+        name,
+        v,
+        `${v >= 1 ? '✓ ' : ''}${Math.round(v * 100)}%`,
+        [[v, o.scale ? colour(w, 0, 1, '', allyOf, v) : v >= 1 ? 's0' : 's1']],
+      ]),
+      { sub, note: sub },
     );
   }
   if (w.type !== 'bar') return null;
 
   const many = names.length > 1;
-  const stacked = many && ['sum', 'percent'].includes(o.stacked) ? o.stacked : '';
+  const stacked = ['sum', 'percent'].includes(o.stacked) ? o.stacked : '';
   let shown = rows.filter((r) => r.values.some(Number.isFinite));
-  const size = (r) => (many ? sum(r.values) : r.values[0] || 0);
+  const size = (r) => (many || stacked ? sum(r.values) : r.values[0] || 0);
   if (o.order === 'desc') shown = [...shown].sort((a, b) => size(b) - size(a));
   if (o.order === 'asc') shown = shown.filter((r) => size(r) > 0).sort((a, b) => size(a) - size(b));
   if (o.limit > 0) shown = shown.slice(0, o.limit);
-  // One number a row: the total when they add up, else the first of them
-  if (stacked === 'percent')
-    return bars(
-      shown
-        .filter((r) => size(r) > 0)
-        .map((r) => {
-          const part = Math.max(0, r.values[0] || 0) / size(r);
-          return [r.label, part, `${Math.round(part * 100)}%`];
-        }),
-      `${names[0]}, share`,
+  // Best first, unless they stand in the sheet's order there too (upright bars that fit a phone)
+  if (!stacked && !o.order && !(o.vertical && shown.length <= 8))
+    shown = [...shown].sort((a, b) => (b.values[0] || 0) - (a.values[0] || 0));
+  if (stacked === 'percent') shown = shown.filter((r) => size(r) > 0);
+  const place = places(shown.map((r) => r.values[0]));
+  const most = Math.max(
+    ...shown.map((r) => (stacked ? size(r) : Math.max(...r.values.filter(Number.isFinite)))),
+    0,
+  );
+  const n = names.length;
+  const paint = (r, k) =>
+    colour(
+      w,
+      k,
+      n,
+      n > 1 ? names[k] : r.label,
+      allyOf,
+      n === 1 && !stacked ? place(r.values[0]) : undefined,
     );
-  const value = (r) => (stacked ? size(r) : r.values[0]);
-  shown = shown.filter((r) => Number.isFinite(value(r)));
-  const most = Math.max(...shown.map(value), 0) || 1;
   return bars(
-    shown.map((r) => [r.label, value(r) / most, short(value(r))]),
-    stacked ? `${names.join(' + ')}` : many ? `${names[0]} (1 of ${names.length})` : names[0],
+    shown.map((r) => {
+      const whole = (stacked === 'percent' ? size(r) : most) || 1;
+      const first = r.values[0] / whole;
+      const text =
+        stacked === 'percent'
+          ? `${Math.round((first || 0) * 100)}%`
+          : short(stacked ? size(r) : r.values[0]);
+      const parts = r.values.map((v, k) => [v / whole, paint(r, k)]);
+      return [r.label, stacked === 'sum' ? size(r) / whole : first, text, parts];
+    }),
+    {
+      sub:
+        stacked === 'percent'
+          ? `${names[0]}, share`
+          : stacked
+            ? names.join(' + ')
+            : many
+              ? `${names[0]} (1 of ${n})`
+              : names[0],
+      note: many ? '' : names[0],
+      stack: stacked || 'group',
+      keys: many && names.map((name, k) => [name, colour(w, k, n, name, allyOf)]),
+    },
   );
 }
 
@@ -190,6 +271,14 @@ export async function phoneCharts(dashboard, { tag, alliances, readIndex, readAi
   );
   const widgets = [...all].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   const ids = await resolveIds(wantedIds(widgets), { tag, readIndex, readAids, alliances });
+  // As setAllianceColours and allyColour in js/dashboard-widgets.js
+  const allyOf = (name) => {
+    const tag = /^\s*\[([^[\]]{1,16})\]/.exec(String(name ?? ''))?.[1].trim();
+    if (!tag) return '';
+    const alike = Object.keys(alliances || {}).filter((t) => t.toLowerCase() === tag.toLowerCase());
+    const own = alliances?.[tag] || (alike.length === 1 ? alliances[alike[0]] : null);
+    return /^#[0-9a-f]{6}$/i.test(own?.color || '') ? own.color.toLowerCase() : '';
+  };
   const out = [];
   for (const w of widgets) {
     const kind = w.options?.labelKind;
@@ -200,7 +289,7 @@ export async function phoneCharts(dashboard, { tag, alliances, readIndex, readAi
       return LIKE_ID.test(String(cell ?? '').trim()) ? 'Unknown' : clip(cell);
     };
     try {
-      const chart = phoneChart(w, nameOf);
+      const chart = phoneChart(w, nameOf, allyOf);
       if (chart) out.push(chart);
     } catch (err) {
       console.warn('A chart was left out for the phones:', err.message);
