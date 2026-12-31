@@ -3391,6 +3391,7 @@ dialog.ln-other[open] {
   margin: 10px 0 2px;
   font-family: var(--font-headers);
   font-size: 1.2rem;
+  color: #3a2614; /* the card's own ink: the site theme's heading colour is made for dark pages */
 }
 .ln-inspect-meta {
   margin: 0 0 12px;
