@@ -18,7 +18,9 @@ dashboard charts, for R4s and R5s). It is not part of the website's build.
   **Phone Widgets** in the account menu, which opens the widgets' screen. Holding the app's icon
   opens it too, or the map, calendar or Lantern (`res/xml/shortcuts.xml`).
 - Each page sends the theme's colours to the app (`js/android-app.js`), a person's own palettes
-  included. A site opened in an ordinary browser tab can't do this.
+  included: the first page through a port the browser gives it, those loaded in full after it
+  (Appearance is one) by a link that `ThemeActivity.java` takes without showing. A site opened in an
+  ordinary browser tab can't do this.
 
 ## The widgets
 
