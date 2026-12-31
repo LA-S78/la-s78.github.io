@@ -17,6 +17,8 @@
 // burn takes the next number in it; only the latest number edits the message to its end, so
 // two burns close together never cut each other's picture short.
 //
+// The open pages' live feed is told at the same moment (`announceAct`, owner 2026-12-31).
+//
 // What it costs, a burn: 2 Redis requests (3 for the first of a message), 2 Discord calls
 // and a wait as long as the picture (no CPU). A merge: 1 Redis request, 2 Discord calls, a
 // wait, and its picture drawn once (about 1.8 s of CPU, as before). Never waits for or fails
@@ -24,7 +26,7 @@
 
 import { getWaitUntil } from './_after_response.js';
 import { sendMessage } from './_discord_send.js';
-import { lanternPrefix } from './_lantern.js';
+import { actOf, announceAct, lanternPrefix } from './_lantern.js';
 import { BURN_SHOW_MS, burnPicture } from './_lantern_burnpic.js';
 import { MERGE_SHOW_MS, mergePicture, mergeTone } from './_lantern_mergepic.js';
 import { stickerCard } from './_lantern_notice.js';
@@ -289,12 +291,27 @@ function later(tell, what) {
   return waitUntil ? Promise.resolve() : run;
 }
 
+/** The pages' live feed: who burned or merged, and the sticker (burned, or the new one). */
+const tellPages = (kind, { uid, name, avatar, tab, out, env }) =>
+  announceAct(
+    actOf(
+      kind,
+      { uid, name, avatar, tab },
+      {
+        sticker: out.sticker?.id || out.sticker,
+        shiny: Boolean(out.shiny),
+      },
+    ),
+    { env },
+  );
+
 /**
  * A burn that went through (`out` of burn(), api/_lantern.js), told in the game's channel.
  * Resolves at once on Vercel (the rest after the answer).
  */
-export const announceBurn = ({ uid, name, out, site, env }) =>
-  later(
+export async function announceBurn({ uid, name, avatar, tab, out, site, env }) {
+  await tellPages('burn', { uid, name, avatar, tab, out, env });
+  return later(
     (animated) =>
       tellBurn({
         uid,
@@ -308,7 +325,10 @@ export const announceBurn = ({ uid, name, out, site, env }) =>
       }),
     'a burn',
   );
+}
 
 /** A merge that went through (`out` of merge(); `from` the rarity merged), told likewise. */
-export const announceMerge = ({ name, from, out, site, env }) =>
-  later((animated) => tellMerge({ name, from, out, site, animated, env }), 'a merge');
+export async function announceMerge({ uid, name, avatar, tab, from, out, site, env }) {
+  await tellPages('merge', { uid, name, avatar, tab, out, env });
+  return later((animated) => tellMerge({ name, from, out, site, animated, env }), 'a merge');
+}

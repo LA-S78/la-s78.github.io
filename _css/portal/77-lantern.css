@@ -154,6 +154,8 @@
   backdrop-filter: blur(3px);
 }
 .ln-feed-item.is-claim,
+.ln-feed-item.is-merge,
+.ln-feed-item.is-mile,
 .ln-feed-item.is-calmed,
 .ln-feed-item.is-caught,
 .ln-feed-item.is-dried,
@@ -2024,6 +2026,26 @@
   overflow: hidden;
   font-weight: 700;
   visibility: hidden;
+}
+/* A streak reward waits there */
+.ln-tab.has-dot {
+  position: relative;
+}
+.ln-tab.has-dot::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  inset-inline-end: calc(50% - 19px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e0a63c;
+  box-shadow: 0 0 0 2px #14242d;
+}
+@media (min-width: 641px) {
+  .ln-tab.has-dot::before {
+    inset-inline-end: 5px;
+  }
 }
 .ln-tab:hover {
   color: var(--text-main);

@@ -339,7 +339,7 @@ async function api(method, body, { place = false, what = '1' } = {}) {
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)
     const shown =
-      /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab|rocket|snowball|hoard|cat)$/.test(
+      /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab|rocket|snowball|hoard|cat|burn|merge|mile)$/.test(
         body?.action || '',
       );
     init.body = JSON.stringify({
@@ -3893,6 +3893,11 @@ function drawMiles() {
   $('ln-miles-when').textContent = m.next
     ? t('mile_when', { when: relative(m.next.at) })
     : t('mile_cold');
+  // A dot on the tab too, so it's found from the others (owner, 2026-12-31)
+  const tab = $('ln-tab-fire');
+  if (tab.classList.toggle('has-dot', Boolean(m.ready)))
+    tab.setAttribute('aria-label', t('mile_dot', { tab: t('tab_fire') }));
+  else tab.removeAttribute('aria-label');
   const btn = $('ln-miles-claim');
   btn.hidden = !m.ready;
   btn.disabled = Boolean(state.busy);
@@ -5353,6 +5358,9 @@ const FEED_KINDS = [
   'guess',
   'chip',
   'bought',
+  'burn',
+  'merge',
+  'mile',
 ];
 const FEED_MS = 4500; // how long a bubble rises and fades (the CSS animation's length)
 const FEED_GAP_MS = 700; // between bubbles arriving together
@@ -5370,6 +5378,28 @@ function feed(act) {
   // This tab's own (its notice says it); the player's own from Discord or another tab show
   if (act.tab && act.tab === FEED_TAB) return;
   if (document.hidden) return;
+  if (act.kind === 'burn') return feedBurn(act);
+  queueFeed(act);
+}
+
+/**
+ * Spares are burned several in a row: one bubble a player for them all, once they've stopped for
+ * BURNS_MS.
+ */
+const BURNS_MS = 3500;
+const burning = new Map(); // name → { n, timer }
+function feedBurn(act) {
+  const was = burning.get(act.name);
+  clearTimeout(was?.timer);
+  const n = (was?.n || 0) + 1;
+  const timer = setTimeout(() => {
+    burning.delete(act.name);
+    if (!document.hidden) queueFeed({ ...act, n });
+  }, BURNS_MS);
+  burning.set(act.name, { n, timer });
+}
+
+function queueFeed(act) {
   feedQueue.push(act);
   if (feedQueue.length > FEED_MAX) feedQueue.shift();
   if (feedQueue.length === 1) setTimeout(nextFeed, Math.max(0, feedAt + FEED_GAP_MS - Date.now()));
@@ -5381,13 +5411,16 @@ function nextFeed() {
   feedAt = Date.now();
   const box = $('ln-feed');
   const s = act.sticker && state.data?.stickers.find((x) => x.id === act.sticker);
-  const key = act.kind === 'claim' && act.shiny ? 'feed_claim_shiny' : `feed_${act.kind}`;
+  const key = `feed_${act.kind}${act.shiny && ['claim', 'merge'].includes(act.kind) ? '_shiny' : ''}`;
   // Who on the first line (only the name shortened if it's long), what they did on the second,
   // never cut (owner, 2026-12-20: a long name hid what happened). The alliance tag is left out
   // here: nearly everyone on the page is in it.
   const who = act.name.replace(/^\[[^\]]{1,8}\]\s*/, '') || act.name;
   const MARK = '\u0001';
-  const said = t(key, { name: MARK, sticker: s?.name || act.sticker || '' });
+  const said =
+    act.n > 1
+      ? tn('feed_burns', act.n, { name: MARK })
+      : t(key, { name: MARK, sticker: s?.name || act.sticker || '' });
   const item = document.createElement('div');
   item.className = `ln-feed-item is-${act.kind}`;
   const face = document.createElement('span');
@@ -5914,6 +5947,12 @@ async function startPush() {
       })
       ?.catch?.(() => {});
     channel.subscribe('beacon', (msg) => takeBeacon(msg.data))?.catch?.(() => {});
+    // (what others do away from the fire: burns, merges, streak rewards)
+    channel
+      .subscribe('act', (msg) => {
+        if (state.data && msg.data?.act && typeof msg.data.act === 'object') feed(msg.data.act);
+      })
+      ?.catch?.(() => {});
     // Connected but the channel refused (a channel rule or the token's rights): no news would
     // come while the page believed it was live, so it's closed and tried again later, the page
     // asking every 30 seconds meanwhile, and the reason shown under Info
