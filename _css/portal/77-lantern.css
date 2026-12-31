@@ -1275,7 +1275,7 @@
   text-align: center;
   color: var(--text-main);
 }
-.ln-event:is([data-kind='imps'], [data-kind='dragon'], [data-kind='cat'], [data-kind='shadow']) .ln-event-said {
+.ln-event:is([data-kind='imps'], [data-kind='dragon'], [data-kind='cat'], [data-kind='shadow'], [data-kind='cracker']) .ln-event-said {
   display: block;
 }
 /* This player's snowballs, those thrown only a ring */
