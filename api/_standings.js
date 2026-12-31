@@ -74,5 +74,8 @@ export async function setAllianceRank({ tag, rank, updatedBy = 'Discord Bot' }) 
     };
   });
 
+  // The planning board's order follows the NAP ranks (never throws)
+  await (await import('./_map_session.js')).followLiveMap();
+
   return { tag: targetKey, previousRank, newRank };
 }

@@ -187,6 +187,8 @@ export async function saveRegisterChange(change, description) {
     forgetMissing(c.from);
     forgetMissing(c.to);
   }
+  // An open planning board takes the new tag (never throws)
+  if (result?.changed?.length) await (await import('./_map_session.js')).followLiveMap();
   return result;
 }
 

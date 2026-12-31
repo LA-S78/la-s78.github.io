@@ -1186,6 +1186,9 @@ map_planner:
   board_look_pick: Wechsle zum Board, um zu wählen.
   board_take_back: Zurücknehmen
   board_log_unpick: "{by} hat die Wahl von {square} für {tag} zurückgenommen."
+  board_log_landed: 'Geplante Felder sind jetzt auf der Live-Karte: {n}.'
+  board_log_lost: "{square} ging auf der Live-Karte an {owner}, daher wurde der Plan von {tag} dafür verworfen."
+  board_log_lost_freed: "{square} ging auf der Live-Karte an {owner}, daher wurde der Plan, es zu befreien, verworfen."
   board_log_unpick_undone: "{by} hat {tag} wieder auf {square} gesetzt."
   session_hours: "{n} Std."
   session_log_copy: "{by} hat mit dem zuletzt geschlossenen Board weitergemacht ({n} Felder)."

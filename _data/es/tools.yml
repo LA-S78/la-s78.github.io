@@ -1186,6 +1186,9 @@ map_planner:
   board_look_pick: Cambia a Pizarra para elegir.
   board_take_back: Retirar
   board_log_unpick: "{by} retiró la elección de {tag} en {square}."
+  board_log_landed: 'Casillas planificadas ahora en el mapa en vivo: {n}.'
+  board_log_lost: "{square} pasó a manos de {owner} en el mapa en vivo, así que se descartó el plan de {tag} para ella."
+  board_log_lost_freed: "{square} pasó a manos de {owner} en el mapa en vivo, así que se descartó el plan para liberarla."
   board_log_unpick_undone: "{by} volvió a colocar a {tag} en {square}."
   session_hours: "{n} h"
   session_log_copy: "{by} continuó desde la última pizarra cerrada ({n} casillas)."

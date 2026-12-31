@@ -1186,6 +1186,9 @@ map_planner:
   board_look_pick: Passa alla Bacheca per scegliere.
   board_take_back: Annulla scelta
   board_log_unpick: "{by} ha annullato la scelta di {square} per {tag}."
+  board_log_landed: 'Caselle pianificate ora sulla mappa live: {n}.'
+  board_log_lost: "{square} è passata a {owner} sulla mappa live, quindi il piano di {tag} per essa è stato eliminato."
+  board_log_lost_freed: "{square} è passata a {owner} sulla mappa live, quindi il piano per liberarla è stato eliminato."
   board_log_unpick_undone: "{by} ha ripristinato {tag} su {square}."
   session_hours: "{n} h"
   session_log_copy: "{by} ha ripreso dall'ultima bacheca chiusa ({n} caselle)."
