@@ -792,6 +792,7 @@ export async function lanternPage(req, res, { session, steward }) {
         steward: Boolean(steward),
         at: pagePressAt(req),
         where: pageWhere(req),
+        via,
       });
       if (out.wait) {
         const notice = waitNotice(out, { time: pageTime });
@@ -801,6 +802,8 @@ export async function lanternPage(req, res, { session, steward }) {
       await noteStoke(lanternPrefix(), { uid });
       await refreshDiscord(req, {
         sparks: true,
+        winners: out.melt,
+        presser: uid,
         drop: out.dropped ? { drop: out.beacon?.drop, from: via, held: out.held, uid } : null,
       });
       const { beacon: _b, daily, held: _h, ...rest } = out;
@@ -1153,6 +1156,7 @@ export async function lanternPage(req, res, { session, steward }) {
         'dragon',
         'cat',
         'shadow',
+        'frozen',
         'torches',
         'chest',
         'end',
