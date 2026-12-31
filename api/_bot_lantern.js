@@ -141,6 +141,7 @@ import {
   prizeOf,
   readMileCard,
 } from './_lantern_miles.js';
+import { noteResult } from './_lantern_results.js';
 import { catchSpark, lastRound, roundRunning, runRound, startRound } from './_lantern_round.js';
 import {
   RARITIES,
@@ -1106,6 +1107,7 @@ async function postRecaps(channel, beacon, now, env = process.env) {
     // (the fireworks' and the snowball fight's once they're paid, so it has the stickers found)
     if (PAID_AFTER.includes(ev?.kind) && unsettled(beacon, now)) return;
     if (!ev || ev.on || !(await firstRecap(`ev:${ev.kind}:${ev.at}`, { env }))) return;
+    await noteResult(lanternPrefix(env), beacon, ev, { env }); // for Steward Tools
     await recap(
       channel,
       inLocale('en', () => [`📜 ${eventLine(ev)}`]),
@@ -1894,7 +1896,13 @@ const HELPED = [
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];
 async function doHelp(ctx, kind, { uid, name, site, spot }) {
-  const out = await HELP[kind]({ uid, name, spot, avatar: avatarUrl(ctx.interaction) });
+  const out = await HELP[kind]({
+    uid,
+    name,
+    spot,
+    avatar: avatarUrl(ctx.interaction),
+    via: 'discord',
+  });
   // (too late for the marshmallow: the message may still show it toasting)
   if ([...SKIPPED, 'burnt'].includes(out?.result)) await afterAnswer(() => refreshPost(site));
   if (HELPED.includes(out?.result)) {

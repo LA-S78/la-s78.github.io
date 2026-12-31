@@ -120,6 +120,35 @@
       )
       .join('');
 
+  /** The events by kind, the best joined first (api/_lantern_results.js). */
+  function byKind(events) {
+    const kinds = new Map();
+    for (const e of events) {
+      const k = kinds.get(e.kind) || { kind: e.kind, runs: 0, players: 0, about: 0, solved: 0 };
+      k.runs += 1;
+      k.players += e.players;
+      k.about += e.about;
+      if (e.how === 'solved') k.solved += 1;
+      for (const v of VIAS) k[v] = (k[v] || 0) + (e[v] || 0);
+      kinds.set(e.kind, k);
+    }
+    const share = (k) => (k.about ? k.players / k.about : 0);
+    return [...kinds.values()].sort((a, b) => share(b) - share(a) || b.runs - a.runs);
+  }
+
+  function eventRows(events) {
+    const lang = document.documentElement.lang || 'en';
+    const each = (n) => n.toLocaleString(lang, { maximumFractionDigits: 1 });
+    const percent = (n, of) =>
+      of ? (n / of).toLocaleString(lang, { style: 'percent', maximumFractionDigits: 0 }) : '—';
+    return byKind(events)
+      .map(
+        (k) =>
+          `<tr><th scope="row">${esc(L(`kind_${k.kind}`))}</th><td class="le-n">${esc(num(k.runs))}</td><td class="le-n">${esc(each(k.players / k.runs))}</td><td class="le-n">${esc(percent(k.players, k.about))}</td><td class="le-n">${esc(percent(k.solved, k.runs))}</td>${VIAS.map((v) => `<td class="le-n">${esc(num(k[v]))}</td>`).join('')}</tr>`,
+      )
+      .join('');
+  }
+
   /** The range's totals: { '<via>:<event>': n } summed over the days. */
   function totals(days) {
     const sum = {};
@@ -222,6 +251,19 @@
               .join('')}</tbody>
           </table>
         </div>
+        <h4 class="le-h">${esc(L('results_title'))}</h4>
+        <p class="st-small">${esc(L('results_help'))}</p>
+        ${
+          data.events?.length
+            ? `<div class="sc-scroll le-scroll">
+          <table class="sc-table le-table">
+            <thead><tr><th scope="col">${esc(L('col_event'))}</th><th scope="col" class="le-n">${esc(L('col_runs'))}</th><th scope="col" class="le-n">${esc(L('col_joined'))}</th><th scope="col" class="le-n">${esc(L('col_share'))}</th><th scope="col" class="le-n">${esc(L('col_solved'))}</th>${vias}</tr></thead>
+            <tbody>${eventRows(data.events)}</tbody>
+          </table>
+        </div>
+        <p class="st-small">${esc(L('results_note'))}</p>`
+            : `<p class="st-small">${esc(L('results_none'))}</p>`
+        }
         <h4 class="le-h">${esc(L('races_title'))}</h4>
         <p class="st-small">${esc(L('races_help'))}</p>
         ${raceSums(data.races || {}) ? `<ul class="st-small le-drop-sums">${raceSums(data.races)}</ul>` : `<p class="st-small">${esc(L('races_none'))}</p>`}

@@ -439,6 +439,8 @@ export const CROWD_MS = 15 * MIN;
 // Kept on the beacon, and all sent to the page, which knows its scene's places (six on the floor
 // and the perches, js/lantern.js drawCrowd) and counts those left over
 export const CROWD_KEEP = 12;
+// Kept on the beacon, for how many were about when an event ended (api/_lantern_results.js)
+const CROWD_STORED = 40;
 // The figures a player can choose: the townsfolk (1 to TOWNSFOLK), then the animals (owner,
 // 2026-12-26: a St Bernard, a sheepdog, a fox and a cat). The game itself only ever gives one
 // of the townsfolk to a player who hasn't chosen, so nobody's figure changed when the animals came.
@@ -476,7 +478,7 @@ const crowdWith = (crowd, { uid, name, fig }, now) =>
           // The one they chose (the Style tab), else the one that follows from their ID
           ...(villagerPick(fig) ? { fig: villagerPick(fig) } : {}),
         },
-      ].slice(-CROWD_KEEP)
+      ].slice(-CROWD_STORED)
     : crowd || [];
 /**
  * A player chooses which of the townsfolk stands for them (owner, 2026-12-23), 0 for "chosen
