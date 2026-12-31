@@ -119,6 +119,11 @@ There are two places to test:
       sticker; the other 5; both 10 XP). Their character by the fire wears a paper crown until it's
       over. One each. Leave one held out: after 3 minutes a villager pulls it. Discord: one button, the
       cracker in the picture, no crowns.
+- [ ] **Gift swap:** test panel **Gift swap now**: choose a wrapping (5 coins, +10 XP): your gift drops on the
+      pile before the fire, and the buttons go. With fewer than 5 coins it says so and takes nothing. After
+      5 minutes your gift shakes and opens, with whose it was and 5 to 15 coins, and each character has theirs
+      by their feet. Never your own; alone, it's the caravan merchant's. From 4 players on, someone has a
+      sticker. Discord: four buttons, a pile that grows in the picture, and who has whose at the end.
 - [ ] **Whose shadow?:** test panel **Whose shadow? now**: a black outline stands in a warm light left
       of the fire, with four names. One guess each (+10 XP), and nobody's guess shows. After 2 minutes
       it lights up as the sticker, the right name turns green, and right guesses get 10 coins (and,

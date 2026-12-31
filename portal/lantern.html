@@ -94,6 +94,8 @@ strings: [lantern]
         <!-- The crackers (an event, js/lantern.js drawCrackers): one whole, its two halves once pulled, its
              confetti, and whose end is whose -->
         <div class="ln-crk" id="ln-crk" aria-hidden="true" hidden><i class="ln-crk-flash"></i><img alt="" decoding="async"><span class="ln-crk-half"></span><span class="ln-crk-half"></span><i class="ln-crk-end"></i><canvas></canvas><b></b><b></b></div>
+        <!-- The gift swap (an event, js/lantern.js drawSwap): the pile, then this player's gift opened -->
+        <div class="ln-swp" id="ln-swp" aria-hidden="true" hidden><div class="ln-swp-pile"></div><div class="ln-swp-mine" hidden><i class="ln-swp-glow"></i><i class="ln-swp-shut"></i><i class="ln-swp-open"></i><b></b></div></div>
         <!-- The townsfolk's names, over the brazier and those objects so none is hidden (drawCrowd) -->
         <div class="ln-names" id="ln-names" aria-hidden="true"></div>
         <div class="ln-damp" id="ln-damp" aria-hidden="true" hidden><span class="ln-rain"></span><span class="ln-steam"></span><span class="ln-steam"></span><img class="ln-logs" src="/images/lantern/events/logs.webp" alt="" width="300" height="214" loading="lazy" decoding="async"></div>
@@ -476,6 +478,7 @@ strings: [lantern]
                 <button type="button" class="btn" data-test="frozen">{{ "lantern.test_frozen" | t }}</button>
                 <button type="button" class="btn" data-test="works">{{ "lantern.test_works" | t }}</button>
                 <button type="button" class="btn" data-test="cracker">{{ "lantern.test_cracker" | t }}</button>
+                <button type="button" class="btn" data-test="swap">{{ "lantern.test_swap" | t }}</button>
                 <button type="button" class="btn" data-test="imps">{{ "lantern.test_imps" | t }}</button>
                 {% comment %} On hold (owner, 2026-12-27; EVENT_HOLD, api/_lantern_events.js): not offered {% endcomment %}
                 <button type="button" class="btn" data-test="torches" hidden>{{ "lantern.test_torches" | t }}</button>

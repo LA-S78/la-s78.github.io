@@ -2850,6 +2850,7 @@ export const LIVE_TESTS = [
   'shadow',
   'frozen',
   'cracker',
+  'swap',
   'torches',
   'chest',
   'end',

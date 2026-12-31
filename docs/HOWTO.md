@@ -783,7 +783,7 @@ catch them, for XP and a small chance of a Shiny; each gets a private summary at
 Once the beacon is back, the round's catches ("📜 🏮 Last spark round: …", with any stickers
 found) are posted as a message of their own under it, which stays in the channel. An event's
 outcome is posted the same way when it ends; the game's message shows only running events. Stewards can start one from the page's Test panel.
-Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood, a shooting star, a marshmallow, the New Year fireworks, a snowball fight, crackers, a sleeping dragon, a hiding cat) or
+Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood, a shooting star, a marshmallow, the New Year fireworks, a snowball fight, crackers, a gift swap, a sleeping dragon, a hiding cat) or
 end the running one, from the page's Test panel.
 
 **The practice fire (for new players).** In a thread or channel on WLO's server, a Steward types

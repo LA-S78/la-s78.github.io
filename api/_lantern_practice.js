@@ -50,6 +50,8 @@ import {
   IMPS_PAY,
   KINDLING_COST,
   REWARD,
+  SWAP_COST,
+  SWAP_WRAPS,
   THIEF_SPOTS,
   WORKS_COLOURS,
   applyChip,
@@ -66,6 +68,7 @@ import {
   applyShield,
   applySkip,
   applySnowball,
+  applySwap,
   applyWish,
   eventOn,
   eventView,
@@ -73,6 +76,7 @@ import {
   mallowChanges,
   overCrackers,
   overImps,
+  overSwap,
   startEvent,
 } from './_lantern_events.js';
 import { plain } from './_lantern_announce.js';
@@ -105,6 +109,7 @@ export const PRACTICE = [
   { id: 'frozen', icon: '🧊' },
   { id: 'imps', icon: '❄️', scene: 'christmas' },
   { id: 'cracker', icon: '🎉', scene: 'christmas' },
+  { id: 'swap', icon: '🎁', scene: 'christmas' },
   { id: 'works', icon: '🎆', scene: 'newyear' },
   { id: 'sticker', icon: '✨' },
   { id: 'sparks', icon: '🏮' },
@@ -135,6 +140,7 @@ export const QUIET_MS = {
   imps: 5 * SEC,
   works: 6 * SEC,
   cracker: 6 * SEC,
+  swap: 6 * SEC,
 };
 /** The marshmallow's shorter clock: golden, then brown, then it burns (a secret, as the game's). */
 export const MALLOW = { golden: [6 * SEC, 10 * SEC], brown: [6 * SEC, 9 * SEC], burns: 9 * SEC };
@@ -181,6 +187,11 @@ export function startPractice(kind, { uid, now, rand = Math.random }) {
       b = applyHoard(b, { ...who, now, rand: () => 0.99 }).beacon || b;
   // The crackers: every other time one of them holds one out already
   if (kind === 'cracker' && rand() < 0.5) b = applyCracker(b, { ...PRETEND[0], now }).beacon;
+  // The gift swap: two of theirs are in the pile
+  if (kind === 'swap')
+    PRETEND.slice(0, 2).forEach((p, i) => {
+      b = applySwap(b, { ...p, spot: i ? 3 : 0, now }).beacon;
+    });
   return { ...s, b };
 }
 
@@ -208,6 +219,7 @@ const PRESS = {
   shadow: { rule: applyShadow },
   melt: { rule: applyMelt },
   cracker: { rule: applyCracker },
+  swap: { rule: applySwap, pays: () => REWARD.swap, cost: () => SWAP_COST },
   snowball: {
     rule: applySnowball,
     pays: (o) => ({
@@ -316,6 +328,11 @@ export function finish(s, now, rand = Math.random) {
     if (theirs && !b.event.holder) return { ...s, b, touched: now, n: s.n + 1 };
     end();
     b = overCrackers(b, now, { rand });
+  }
+  if (s.kind === 'swap') {
+    all((p) => applySwap(b, { ...p, spot: Math.floor(rand() * SWAP_WRAPS.length) }));
+    end();
+    b = overSwap(b, now, { rand });
   }
   if (s.kind === 'dragon' && !b.event.rode) {
     // Now and then one of them rides it off, as Kek does: then its gold is there to be taken

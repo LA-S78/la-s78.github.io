@@ -1275,7 +1275,7 @@
   text-align: center;
   color: var(--text-main);
 }
-.ln-event:is([data-kind='imps'], [data-kind='dragon'], [data-kind='cat'], [data-kind='shadow'], [data-kind='cracker']) .ln-event-said {
+.ln-event:is([data-kind='imps'], [data-kind='dragon'], [data-kind='cat'], [data-kind='shadow'], [data-kind='cracker'], [data-kind='swap']) .ln-event-said {
   display: block;
 }
 /* This player's snowballs, those thrown only a ring */
@@ -3860,6 +3860,172 @@ dialog.ln-other[open] {
   .ln-crk.is-bang .ln-crk-flash,
   .ln-crk-end,
   .ln-crk-hat {
+    animation: none;
+  }
+}
+/* The gift swap (an event, 2026-12-31; the owner's art, by Gemini; js/lantern.js drawSwap): the pile before the
+   fire, a gift dropped on it as each comes; at the end this player's own, shut, then open */
+.ln-swp {
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  z-index: 3;
+  width: 76%;
+  aspect-ratio: 4.44 / 2.27;
+  margin-left: -38%;
+  pointer-events: none;
+}
+.ln-app.has-scene .ln-swp {
+  bottom: 4%;
+  width: 52%;
+  margin-left: -26%;
+}
+.ln-swp[hidden],
+.ln-swp [hidden],
+.ln-app.is-round .ln-swp {
+  display: none;
+}
+.ln-swp-pile {
+  position: absolute;
+  inset: 0;
+}
+.ln-swp-gift,
+.ln-swp-shut,
+.ln-swp-held,
+.ln-swp-btn i {
+  aspect-ratio: 160 / 165;
+  background: url('/images/lantern/events/gifts.webp') 0 0 / 400% 100% no-repeat;
+}
+.ln-swp-gift {
+  position: absolute;
+  left: calc(50% + (var(--x) * 0.86 - 0.5) * 22.52%);
+  bottom: calc(var(--row) * 27.3%);
+  width: 22.52%;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5));
+}
+.ln-swp-gift.is-new {
+  animation: ln-swp-drop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.ln-swp-mine,
+.ln-swp-mine i {
+  position: absolute;
+  inset: 0;
+}
+.ln-swp-mine .ln-swp-open,
+.ln-swp-mine .ln-swp-shut {
+  inset: auto auto 11% 24%;
+  width: 58%;
+  aspect-ratio: 300 / 284;
+  background: url('/images/lantern/events/gifts-open.webp') 0 0 / 400% 100% no-repeat;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.6));
+}
+.ln-swp-mine .ln-swp-shut {
+  width: 51.8%;
+  aspect-ratio: 160 / 165;
+  background-image: url('/images/lantern/events/gifts.webp');
+  opacity: 0;
+  animation: ln-swp-shake 1.5s ease-in-out;
+}
+.ln-swp-mine .ln-swp-open {
+  animation: ln-swp-open 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 1.4s backwards;
+}
+.ln-swp-mine .ln-swp-glow {
+  inset: auto auto 18% 5%;
+  width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 244, 200, 0.85), rgba(255, 210, 74, 0.5) 40%, rgba(255, 150, 30, 0));
+  animation: ln-swp-glow 0.9s ease-out 1.4s backwards;
+}
+.ln-swp-mine b {
+  position: absolute;
+  bottom: -2%;
+  left: 50%;
+  max-width: 100%;
+  padding: 0 8px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: rgba(10, 14, 24, 0.82);
+  color: #f4e9cf;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: ln-swp-glow 0.5s ease-out 1.7s backwards;
+}
+/* The gift a character got, before their feet */
+.ln-swp-held {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  z-index: 1;
+  height: 34%;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
+  transform: translateX(-50%);
+  animation: ln-crk-on 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.ln-event-acts .ln-swp-btn {
+  display: flex;
+  flex: 1 1 calc(50% - 8px);
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+.ln-swp-btn i {
+  flex: none;
+  width: 26px;
+}
+@keyframes ln-swp-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-120%) rotate(-12deg);
+  }
+}
+@keyframes ln-swp-shake {
+  0%,
+  92% {
+    opacity: 1;
+  }
+  0%,
+  20%,
+  100% {
+    transform: none;
+  }
+  30%,
+  50%,
+  70%,
+  88% {
+    transform: rotate(-3.5deg);
+  }
+  40%,
+  60%,
+  80% {
+    transform: rotate(3.5deg);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ln-swp-open {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+@keyframes ln-swp-glow {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-swp-gift.is-new,
+  .ln-swp-mine i.ln-swp-shut,
+  .ln-swp-mine i.ln-swp-open,
+  .ln-swp-mine i.ln-swp-glow,
+  .ln-swp-mine b,
+  .ln-swp-held {
     animation: none;
   }
 }

@@ -43,6 +43,7 @@
 //   POST { action: 'lantern-hoard' }     🐉 gold taken from the sleeping dragon (Kek: a ride)
 //   POST { action: 'lantern-cat', spot }  🐈 a guess at where the cat hides (0-3)
 //   POST { action: 'lantern-cracker' }   🎉 a cracker held out, or the one held out pulled
+//   POST { action: 'lantern-swap', spot }  🎁 a gift put in the pile, `spot` its wrapping (0-3)
 //   POST { action: 'lantern-shadow', spot }  👤 a guess at whose shadow it is (0-3)
 //   POST { action: 'lantern-practice', what, note, … }  🎓 a step of the page's practice fire: worked
 //                                        out from what's sent, nothing read or kept (api/_lantern_practice.js)
@@ -93,6 +94,7 @@
 import { createHmac } from 'node:crypto';
 import {
   cracker,
+  swap,
   chipIn,
   dry,
   kindling,
@@ -846,6 +848,7 @@ export async function lanternPage(req, res, { session, steward }) {
       'lantern-shadow': () => shadow({ uid, name, avatar, tab, via, spot: req.body?.spot }),
       'lantern-hoard': () => hoard({ uid, name, avatar, tab, via }),
       'lantern-cracker': () => cracker({ uid, name, avatar, tab, via }),
+      'lantern-swap': () => swap({ uid, name, avatar, tab, via, spot: req.body?.spot }),
       'lantern-snowball': () => snowball({ uid, name, avatar, tab, via, spot: req.body?.spot }),
     };
     if (helpers[action]) {
@@ -870,6 +873,7 @@ export async function lanternPage(req, res, { session, steward }) {
         'handful',
         'held',
         'pulled',
+        'wrapped',
         'pressed',
         'wrong',
         'opened',
@@ -1180,6 +1184,7 @@ export async function lanternPage(req, res, { session, steward }) {
         'shadow',
         'frozen',
         'cracker',
+        'swap',
         'torches',
         'chest',
         'end',
