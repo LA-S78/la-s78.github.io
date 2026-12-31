@@ -716,6 +716,14 @@ Translate (see "Turn on Translate in Discord"). **Undo last edit** (on Sticker a
 for the picture before to come back, shown in the list beside today's; it needs approval and an
 update too, and can be pressed again to go back further. The old pictures are kept in
 `images/lantern/stickers/old/`. One edit or undo of a sticker waits at a time.
+**Press timing** on Steward Tools (from 2026-12-31) helps spot auto-clickers and macros: for each
+player, the time they usually take to press Claim once a sticker shows, how much it varies and
+their longest break, over 7 or 14 days. Press a player for more: their first hour against after
+three hours, the hours they were active (UTC), and the website and Discord apart. **Worth a look**
+needs 20 timed presses and two signs together (times that hardly vary, very quick ones, no break
+as long as a night's sleep); the levels are `SIGNS` in `api/_lantern_timing.js`. It is a sign,
+never proof: quick players and shared accounts can look the same, and a macro with random delays
+won't show. The game does nothing with it. **Pause** stops recording.
 **Lantern engagement** on Steward Tools (a temporary tracker, from 2026-12-17) shows what
 players did over the last 7 or 30 days, split by the website, the Activity and Discord: how
 many different players, page opens, stokes, stickers claimed and claims pressed too late, the

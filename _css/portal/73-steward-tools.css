@@ -1197,6 +1197,106 @@
   opacity: 0.45;
 }
 
+/* --- Press timing (js/press-timing.js; owner, 2026-12-31): a row for each player, opened for more --- */
+.pt-list {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+}
+
+.pt-list > li {
+  margin: 0;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.pt-player > summary {
+  display: block;
+  cursor: pointer;
+}
+
+.pt-player > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pt-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0.3rem 0 0.5rem;
+  font-size: 0.85rem;
+}
+
+.pt-facts b {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-strip {
+  padding: 4px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+.pt-strip > div {
+  position: relative;
+  height: 10px;
+}
+
+.pt-strip i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #3b9eff;
+  opacity: 0.45;
+}
+
+.pt-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.pt-more {
+  margin-top: 0.6rem;
+  padding: 0.2rem 0.8rem 0.7rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.pt-more ul {
+  margin: 0.2rem 0;
+  padding-left: 1.1rem;
+}
+
+.pt-days {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 0.8rem;
+}
+
+.pt-hours {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 2px;
+}
+
+.pt-hours i {
+  height: 14px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.pt-hours i.is-on {
+  background: #3b9eff;
+}
+
 /* --- Costs (js/usage-card.js; owner, 2026-12-27): the month's total, then a row for each
    service, with a bar where there's a limit: used, and where the month is heading --- */
 .us-total {

@@ -78,6 +78,7 @@ import { countCmds, countSnatch, statOfKey } from './_lantern_stats.js';
 import { getWaitUntil } from './_after_response.js';
 import { logDrop } from './_lantern_engage.js';
 import { raceCmds } from './_lantern_races.js';
+import { noteShown } from './_lantern_timing.js';
 import { alertEvent, alertLater } from './_lantern_alerts.js';
 import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
 import {
@@ -1769,6 +1770,7 @@ export async function followDrop({ env = process.env, edit = null, drop, from, h
     told,
     alert,
     logDrop(lanternPrefix(env), { drop, from, held, edit, told }, { env }),
+    noteShown(lanternPrefix(env), { drop, edit, told, by: uid }, { env }), // the press timing
   ]);
 }
 
@@ -2549,6 +2551,7 @@ export const WIPE_KEEPS = [
   'uids',
   'push:subs',
   'eng-on',
+  'pt-on',
   'drop-hold',
   'rarity',
   'new',
