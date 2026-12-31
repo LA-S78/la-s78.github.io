@@ -29,6 +29,7 @@ export const FOLDS = [
   'sticker-new',
   'lantern-access',
   'engage',
+  'press-timing',
   'costs',
   'key-maker',
   'quota',

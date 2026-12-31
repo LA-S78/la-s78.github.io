@@ -16,6 +16,8 @@
 //                                        days; set: resume or pause it (paused by default)
 //                                        (api/_lantern_engage.js; the page sends `via`:
 //                                        activity in Discord's Activity, else the website)
+//   GET  ?lantern=timing[&days=7|14][&set=on|off]  Stewards: how quickly each player claims
+//                                        (api/_lantern_timing.js); set: resume or pause it
 //   POST { action: 'lantern-device', sub, drops, quiet, lang, path | off }   phone alerts: this device
 //                                        saved or forgotten (api/_lantern_alerts.js)
 //   POST { action: 'lantern-catch', round, col }   a lantern pressed in a spark round
@@ -228,6 +230,7 @@ import { RANGES, STATS, leaderboard } from './_lantern_stats.js';
 import { pagePressAt } from './_press_stamp.js';
 import { pageWhere, readRaces } from './_lantern_races.js';
 import { engagement, readDropLog, setTracking, track, viaOf } from './_lantern_engage.js';
+import { noteClaim, noteStoke, readTiming, setRecording } from './_lantern_timing.js';
 import { listWloRoles, mayPlayWith, readAccess, saveAccess, MAX_ROLES } from './_lantern_access.js';
 import { say } from './_messages.js';
 import { deviceStatus, forgetDevice, saveDevice } from './_lantern_alerts.js';
@@ -638,6 +641,14 @@ export async function lanternPage(req, res, { session, steward }) {
         devicePush: await deviceStatus(lanternPrefix()),
       });
     }
+    if (req.method === 'GET' && req.query?.lantern === 'timing') {
+      // Stewards only: how quickly each player claims (js/press-timing.js)
+      if (!steward) return res.status(403).json({ error: say('api_lantern.test_denied') });
+      if (['on', 'off'].includes(req.query?.set))
+        await setRecording(lanternPrefix(), req.query.set === 'on');
+      const timing = await readTiming(lanternPrefix(), { days: req.query?.days });
+      return res.status(200).json({ now: Date.now(), ...timing });
+    }
     if (req.method === 'GET' && req.query?.lantern === 'push') {
       const cfg = pushConfig();
       if (!cfg) return res.status(503).json({ error: say('api_lantern.failed'), code: 'no_push' });
@@ -694,6 +705,7 @@ export async function lanternPage(req, res, { session, steward }) {
         return answer({ result: { wait: out.wait, until: out.until }, notice });
       }
       await count('stoke');
+      await noteStoke(lanternPrefix(), { uid });
       await refreshDiscord(req, {
         sparks: true,
         drop: out.dropped ? { drop: out.beacon?.drop, from: via, held: out.held, uid } : null,
@@ -753,13 +765,14 @@ export async function lanternPage(req, res, { session, steward }) {
       return answer({ result: out || { result: 'none' }, notice }, helped || skipped);
     }
     if (action === 'lantern-claim') {
+      const at = pagePressAt(req);
       const out = await claim({
         uid,
         name,
         avatar,
         tab,
         page: true,
-        at: pagePressAt(req),
+        at,
         where: pageWhere(req),
       });
       // (`early`: before the sticker was shown, or straight after a miss; not a late press)
@@ -767,6 +780,8 @@ export async function lanternPage(req, res, { session, steward }) {
         await (out.gone
           ? count('late', { dropAt: out.lastClaim?.dropAt })
           : count('claim', { ms: out.after, dropAt: out.dropAt }));
+      const dropAt = out.gone ? out.lastClaim?.dropAt : out.dropAt;
+      await noteClaim(lanternPrefix(), { uid, via, at, dropAt });
       if (!out.gone) await refreshDiscord(req);
       const notice = claimNotice(out, { time: pageTime, brief: true });
       const result = out.gone

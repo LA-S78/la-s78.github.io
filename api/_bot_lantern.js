@@ -33,6 +33,7 @@ import { inLocale, language, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
 import { RANGES, STATS, lastWeek, leaderboard, periods } from './_lantern_stats.js';
 import { track } from './_lantern_engage.js';
+import { noteClaim, noteStoke } from './_lantern_timing.js';
 import { discordPressAt } from './_press_stamp.js';
 import {
   TITLE_IDS,
@@ -1802,6 +1803,7 @@ async function doStoke(ctx, { uid, name, site }) {
     return sendEphemeralMessage(ctx.res, waitNotice(out, { time: discordTime }).join('\n'));
   }
   await count(uid, 'stoke');
+  await noteStoke(lanternPrefix(), { uid });
   // The message brought up to date, then now and then a spark round in it (step S2): both
   // after the answer, one after the other (without waitUntil: the update only, first)
   // A sticker that fell: told to the open pages once Discord has the message (revealDrop)
@@ -2009,6 +2011,8 @@ async function doClaim(ctx, { uid, name, site }) {
   await (out.gone
     ? count(uid, 'late', { dropAt: out.lastClaim?.dropAt })
     : count(uid, 'claim', { ms: out.after, dropAt: out.dropAt }));
+  const dropAt = out.gone ? out.lastClaim?.dropAt : out.dropAt;
+  await noteClaim(lanternPrefix(), { uid, via: 'discord', at, dropAt });
   const text = claimNotice(out, { time: discordTime }).join('\n');
   if (out.gone) {
     // They were shown a Claim button for a sticker that's gone, so the message is redrawn, as

@@ -5,7 +5,7 @@ title: Steward Tools
 title_key: "steward.page_title"
 permalink: /steward.html
 lang: "en"
-strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_seasons, board_pings, sticker_check, sticker_new, lantern_engage, lantern_access, key_maker, usage_card]
+strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_seasons, board_pings, sticker_check, sticker_new, lantern_engage, press_timing, lantern_access, key_maker, usage_card]
 ---
 
 <!-- The Stewards' own page (owner request, 2026-11-20): what's waiting for them, and a live
@@ -102,6 +102,8 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       <section class="st-card st-stickers" id="st-lantern-access" data-fold="lantern-access"></section>
       <!-- Keep the Lantern Lit's engagement tracker: what players do, where (js/lantern-engage.js) -->
       <section class="st-card st-stickers" id="st-engage" data-fold="engage"></section>
+      <!-- Keep the Lantern Lit: how quickly each player claims, to spot auto-clickers (js/press-timing.js) -->
+      <section class="st-card st-stickers" id="st-press-timing" data-fold="press-timing"></section>
       </div>
     </div>
     <div class="st-panel" role="tabpanel" id="st-panel-site" aria-labelledby="st-tab-site" hidden>
@@ -135,6 +137,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
 <script src="/js/sticker-check.js"></script>
 <script src="/js/sticker-new.js"></script>
 <script src="/js/lantern-engage.js"></script>
+<script src="/js/press-timing.js"></script>
 <script src="/js/lantern-access.js"></script>
 <script src="/js/key-maker.js"></script>
 <script src="/js/usage-card.js"></script>
@@ -823,6 +826,8 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
         lanternAccess = window.LanternAccess.mount($('st-lantern-access'), { ask, pass });
       // And the Lantern's engagement tracker
       if (!engage) engage = window.LanternEngage.mount($('st-engage'), { ask });
+      // And how quickly each player claims
+      if (!pressTiming) pressTiming = window.PressTiming.mount($('st-press-timing'), { ask });
       // And the key maker (nothing from the server)
       if (!keyMaker) keyMaker = window.KeyMaker.mount($('st-key-maker'));
       // And the costs card
@@ -858,6 +863,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
     let stickerCheck = null;
     let stickerNew = null;
     let engage = null;
+    let pressTiming = null;
     let lanternAccess = null;
     let keyMaker = null;
     let planUsage = null;
