@@ -7,7 +7,7 @@
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import STORE from './_flame_store_data.js';
-import { shapeLook } from './_lantern_flames.js';
+import { pictureLook } from './_lantern_flames.js';
 import { SCENES } from './_lantern.js';
 
 const SITE_FLAMES = '/images/lantern/flames/';
@@ -18,10 +18,10 @@ export const storedFlame = (path, store = STORE) =>
 
 /**
  * The Discord message's picture of the fire shape last stoked in (`last.shape`,
- * api/_lantern_flames.js shapeLook): the brazier in the theme's scene, Classic's alone. '' for a cold fire, no such shape, or no store (then the nearest flame's).
+ * api/_lantern_flames.js shapeLook), or of the sign over it (shapeShown): the brazier in the theme's scene, Classic's alone. '' for a cold fire, no such shape, or no store (then the nearest flame's).
  */
 export const storedShape = (theme, state, shape, store = STORE) => {
-  const look = shapeLook(shape);
+  const look = pictureLook(shape);
   if (!look || !store || state === 'cold') return '';
   const file = SCENES[theme] ? `${theme}/post-${state}.webp` : `brazier-${state}.webp`;
   return `${new URL(store).origin}/lantern/${look.folder}/${file}`;

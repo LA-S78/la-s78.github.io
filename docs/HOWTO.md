@@ -1127,6 +1127,16 @@ to `LOOKS` in `api/_lantern_looks.js`, `SHAPE_LOOKS` in `js/lantern.js`, `SHAPE_
 `_css/portal/77-lantern.css` and its `look_frame_…` and `look_cover_…` names in `tools.yml` and
 `server.yml`. The trader sells them by himself in that shape's weeks. Changed pictures go in `v2`.
 
+**9. Add a sign to the WIP board**
+
+The WIP board (the Fire tab's **Steward tools**, under **Affects everyone**) hangs a sign over a fire
+that isn't finished. To add a sign, send Claude the picture: the sign on a plain background of one
+colour that isn't used in it. Claude cuts it out, uploads it to `lantern/signs/v1/<name>/` in the
+store, laid out as a fire shape's look (`brazier-<strength>.webp`, `christmas/` and `newyear/`, and
+`<scene>/post-<strength>.webp` for Discord), and adds a line to `SIGNS` in `api/_lantern_flames.js`.
+Discord's pictures and the plain brazier need 24 frames, even of a still sign: events draw their
+moving parts over them. The name is small letters and hyphens. A changed picture needs a new name.
+
 ## Test on dev.la-s78.app (test data)
 
 Pushing to the `dev` branch publishes it to **dev.la-s78.app**. It uses its own copy of the

@@ -62,6 +62,8 @@
 //   POST { action: 'lantern-altshow', sticker, shown }   which picture the album shows
 //   POST { action: 'lantern-theme', value }   a Steward picks the theme (auto, classic, christmas,
 //                                        newyear), for the page and the Discord message alike
+//   POST { action: 'lantern-sign', looks, sign }   Stewards: a sign over looks that aren't
+//                                        finished ('lava/white'), or theirs taken down ('')
 //   POST { action: 'lantern-pool', what, on }   Stewards: an event, a group of them, 'seasonal' or
 //                                        'split' switched on or off for the dice (api/_lantern_pool.js)
 //   POST { action: 'lantern-rarity' }   Stewards: today's rarities worked out again now, from
@@ -139,6 +141,7 @@ import {
   LIVE_TESTS,
   testChange,
   xpPlace,
+  changeBeacon,
   readTheme,
   readPost,
   saveTheme,
@@ -254,6 +257,8 @@ import {
   shapesToCome,
   shapeList,
   shapeOffer,
+  signBoard,
+  withSigns,
 } from './_lantern_flames.js';
 import { poolView, readPool, savePool } from './_lantern_pool.js';
 import { chooseEmber, emberList, setEmberMatch } from './_lantern_embers.js';
@@ -394,7 +399,7 @@ async function view(
     beacon: seen,
     // The theme (Classic, Christmas, New Year): by the site's season dates unless a Steward
     // chose one; Stewards get the picker
-    theme: { ...theme, ...(steward ? { canSet: true, tries: shapesToCome() } : {}) },
+    theme: { ...theme, ...(steward ? { canSet: true, tries: shapesToCome(), board: signBoard(beacon) } : {}) },
     // Which events may come by chance (Stewards switch them: api/_lantern_pool.js)
     ...(pool ? { pool: poolView(pool) } : {}),
     // The profile card (step R3): their name, the title their level earns, and their numbers
@@ -994,6 +999,18 @@ export async function lanternPage(req, res, { session, steward }) {
       await saveTheme(mode);
       await refreshDiscord(req);
       return answer({ result: { theme: mode } });
+    }
+    if (action === 'lantern-sign') {
+      // The WIP board: a sign over looks that aren't finished, or taken down (sign: '')
+      if (!steward) return res.status(403).json({ error: say('api_lantern.sign_denied') });
+      const { looks, sign } = req.body || {};
+      const out = await changeBeacon((b) => {
+        const beacon = withSigns(b, { looks, sign: String(sign || '') });
+        return beacon && { beacon };
+      });
+      if (!out) return res.status(400).json({ error: say('api_lantern.unknown') });
+      await refreshDiscord(req);
+      return answer({ result: { result: 'ok' } });
     }
     if (action === 'lantern-rider') {
       if (!steward) return res.status(403).json({ error: say('api_lantern.pool_denied') });

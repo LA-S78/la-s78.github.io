@@ -136,6 +136,7 @@ api_lantern:
   steward_tools_off: "The game's Steward tools are turned off while the game is being tested (LANTERN_STEWARD_TOOLS in Vercel)."
   theme_denied: "Only Stewards can change the theme."
   pool_denied: "Only Stewards can switch events on and off."
+  sign_denied: "Only Stewards can use the WIP board."
   push_title: "Keep the Lantern Lit"
   push_round: "✨ Sparks are rising from the beacon! Catch them now."
   push_gale: "A gale is blowing! Help shield the flame."

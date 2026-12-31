@@ -90,7 +90,7 @@ import {
   boosted,
   hearthNow,
 } from './_lantern_shop.js';
-import { flameOf, shapeLook, trialOf, wornFlame, wornShape } from './_lantern_flames.js';
+import { flameOf, shapeLook, shapeShown, trialOf, wornFlame, wornShape } from './_lantern_flames.js';
 import { emberOf, wornEmber } from './_lantern_embers.js';
 // (A cycle: the events use the oil's rules here; only functions cross it, called later)
 import { dampOn, eventView, relitEvent } from './_lantern_events.js';
@@ -1617,7 +1617,8 @@ export function beaconView(b, uid, now, { reveal = false } = {}) {
           mine: Boolean(uid) && b.last.uid === uid,
           // The last stoker's flame colour: the brazier burns in it
           ...(flameOf(b.last.flame) ? { flame: flameOf(b.last.flame) } : {}),
-          ...(shapeLook(b.last.shape) ? { shape: b.last.shape } : {}),
+          // (the fire shape's, or the sign's a Steward hung over it)
+          ...(shapeShown(b, now) ? { shape: shapeShown(b, now) } : {}),
           // and their ember style, with whether it takes their flame's colours
           ...(emberOf(b.last.ember)
             ? { ember: emberOf(b.last.ember), ...(b.last.match ? { emberMatch: true } : {}) }
