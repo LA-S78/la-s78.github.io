@@ -2322,7 +2322,7 @@ crash_card:
   reload: Aktualisieren
   none: Keine Abstürze in diesem Zeitraum.
   new: Neu
-  times: 'Häufigkeit: {n}'
+  times: "{n}×"
   last: 'Zuletzt gesehen: {when}'
   each_day: Jeden Tag
   where: Wo es passierte
@@ -2339,6 +2339,57 @@ crash_card:
   fixed: Als behoben markieren
   home: Startseite
   note: Derselbe Absturz zählt einmal pro Besuch, damit eine hängengebliebene Seite die Liste nicht füllen kann. Ein als behoben markierter Absturz erscheint als neu, wenn er erneut auftritt.
+coins_card:
+  title: Münzen
+  loading: Laden…
+  failed: 'Die Münzen konnten nicht geladen werden: {error}'
+  help: Woher Münzen kommen und wohin sie gehen, für alle zusammen. Es werden keine Namen gespeichert.
+  range: Zeitraum
+  range_days: "{n} Tage"
+  reload: Aktualisieren
+  none: In diesen Tagen wurde noch nichts gezählt.
+  earned: Verdient
+  spent: Ausgegeben
+  held: Spieler besitzen jetzt
+  typical: Ein typischer Spieler besitzt
+  rate: Für jeweils 100 verdiente Münzen wurden {n} ausgegeben.
+  each_day: Jeden Tag
+  day_hint: Tippe auf einen Tag für dessen Zahlen.
+  day_told: "{day}: {earned} verdient, {spent} ausgegeben"
+  earned_from: Verdient durch
+  spent_on: Ausgegeben für
+  times: "{n}×"
+  earned_stoke: Anheizen
+  earned_relight: Wiederanzünden
+  earned_burn: Überzählige Sticker verbrennen
+  earned_event: Events
+  earned_spark: Funken gefangen
+  earned_mile: Meilensteine der Serie
+  earned_refund: Rückerstattungen für ausgemusterte Titel
+  spent_shape: Feuerformen
+  spent_flame: Flammenfarben
+  spent_hearth: Der Herd
+  spent_goal: Wöchentliches Ziel des Händlers
+  spent_alt: Alternative Grafik
+  spent_booster: Booster
+  spent_look: Cover und Rahmen
+  spent_figure: Charaktere
+  spent_title: Titel
+  spent_ember: Glut-Stile
+  spent_shiny: Glänzende Erfolge
+  spent_event: Karawanen und trockenes Reisig
+  spent_reroll: Neuwürfeln
+  event_kindling: Trockenes Reisig
+  figure_21: Rabe
+  figure_22: Pestarzt
+  figure_24: Drachenbaby
+  figure_25: Schnee-Eule
+  ember_petals: Blütenblätter
+  ember_stars: Sterne
+  ember_snow: Schnee
+  ember_fireflies: Glühwürmchen
+  ember_runes: Runen
+  note: Tage basieren auf UTC und werden {days} Tage lang gespeichert. Münzen einer Karawane zählen, sobald sie gekauft wurde; zurückgegebene Münzen zählen weder als verdient noch als ausgegeben.
 usage_card:
   loading: Lädt...
   failed: 'Die Nutzungsdaten konnten nicht geladen werden: {error}'

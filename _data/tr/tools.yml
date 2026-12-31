@@ -2322,7 +2322,7 @@ crash_card:
   reload: Yenile
   none: Bu dönemde çökme yok.
   new: Yeni
-  times: 'Tekrar sayısı: {n}'
+  times: "{n}×"
   last: 'Son görülme: {when}'
   each_day: Günlük
   where: Gerçekleştiği yer
@@ -2339,6 +2339,57 @@ crash_card:
   fixed: Düzeltildi işaretle
   home: Ana sayfa
   note: Aynı çökme her ziyarette bir kez sayılır, böylece takılıp kalan tek bir sayfa listeyi dolduramaz. Düzeltildi olarak işaretlenen bir çökme tekrar yaşanırsa yeni olarak geri gelir.
+coins_card:
+  title: Paralar
+  loading: Yükleniyor…
+  failed: 'Paralar yüklenemedi: {error}'
+  help: Paraların nereden gelip nereye gittiği, herkes için toplu halde. İsimler saklanmaz.
+  range: Dönem
+  range_days: "{n} gün"
+  reload: Yenile
+  none: Bu günlerde henüz hiçbir şey sayılmadı.
+  earned: Kazanılan
+  spent: Harcanan
+  held: Oyuncuların şu an elindeki
+  typical: Tipik bir oyuncunun elindeki
+  rate: Kazanılan her 100 para için {n} tanesi harcandı.
+  each_day: Günlük
+  day_hint: Rakamları görmek için bir güne dokunun.
+  day_told: "{day}: {earned} kazanıldı, {spent} harcandı"
+  earned_from: 'Kazanıldığı yer:'
+  spent_on: 'Harcandığı yer:'
+  times: "{n}×"
+  earned_stoke: Harlamalar
+  earned_relight: Yeniden yakmalar
+  earned_burn: Fazla çıkartmaları yakma
+  earned_event: Etkinlikler
+  earned_spark: Yakalanan kıvılcımlar
+  earned_mile: Seri kilometre taşları
+  earned_refund: Emekli unvanlar için iadeler
+  spent_shape: Alev şekilleri
+  spent_flame: Alev renkleri
+  spent_hearth: Ocak
+  spent_goal: Tüccarın haftalık hedefi
+  spent_alt: Alternatif görseller
+  spent_booster: Güçlendiriciler
+  spent_look: Kapaklar ve çerçeveler
+  spent_figure: Karakterler
+  spent_title: Unvanlar
+  spent_ember: Köz stilleri
+  spent_shiny: Parlak başarımlar
+  spent_event: Kervanlar ve kuru çıra
+  spent_reroll: Yeniden zar atma
+  event_kindling: Kuru çıra
+  figure_21: Kuzgun
+  figure_22: Veba doktorları
+  figure_24: Yavru ejderha
+  figure_25: Kar baykuşu
+  ember_petals: Yapraklar
+  ember_stars: Yıldızlar
+  ember_snow: Kar
+  ember_fireflies: Ateş böcekleri
+  ember_runes: Rünler
+  note: Günler UTC saatidir, {days} gün boyunca saklanır. Bir kervanın paraları, satın alındığında sayılır; geri verdiği paralar ne kazanılan ne de harcanan olarak sayılır.
 usage_card:
   loading: Yükleniyor…
   failed: 'Kullanım rakamları yüklenemedi: {error}'
