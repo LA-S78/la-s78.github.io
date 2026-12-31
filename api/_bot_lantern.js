@@ -67,6 +67,7 @@ import {
   wornPicture,
 } from './_lantern_looks.js';
 import {
+  cracker,
   KINDLING_COST,
   THIEF_DRAIN,
   chipIn,
@@ -498,6 +499,8 @@ export function eventArt(ev) {
     return ev.on ? ev.code && `shade-${ev.code}` : ev.out ? `found-${ev.sticker}` : null;
   // The block of ice as melted as it is, the sticker in it; then the sticker, free
   if (ev.kind === 'frozen') return ev.on ? iceArts(ev)[0] : ev.out ? `found-${ev.sticker}` : null;
+  // One cracker lies before the fire while there are any (no picture of who holds it, nor of a crown)
+  if (ev.kind === 'cracker') return ev.on ? 'cracker' : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
@@ -657,6 +660,38 @@ function eventText(ev) {
       ].join('\n');
     if (ev.result === 'solved') return say('bot_lantern.frozen_free', { coins: ev.coins, names });
     return say('bot_lantern.frozen_left');
+  }
+  if (ev.kind === 'cracker') {
+    if (!ev.on)
+      return ev.pulled
+        ? [
+            say('bot_lantern.cracker_over', { n: ev.pulled }),
+            ev.names.length
+              ? say('bot_lantern.cracker_bigs', {
+                  names: ev.names.map(plain).join(', '),
+                  coins: ev.coins,
+                })
+              : '',
+          ]
+            .filter(Boolean)
+            .join(' ')
+        : say('bot_lantern.cracker_nobody');
+    const { last } = ev;
+    return [
+      say('bot_lantern.cracker_on', { when: ts(ev.until) }),
+      ev.holder
+        ? say('bot_lantern.cracker_waits', { name: plain(ev.holder) })
+        : say('bot_lantern.cracker_free'),
+      last
+        ? say('bot_lantern.cracker_last', {
+            a: plain(last.names[0]),
+            b: plain(last.names[1]),
+            name: plain(last.names[last.big]),
+          })
+        : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
   }
   if (ev.kind === 'chest') {
     if (ev.on) {
@@ -866,6 +901,22 @@ export function eventRow(ev) {
           custom_id: 'lantern:hoard',
           emoji: { name: '🪙' },
           label: say('bot_lantern.dragon_btn', { n: ev.pay }),
+        },
+      ],
+    };
+  }
+  if (ev.kind === 'cracker') {
+    return {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 1,
+          custom_id: 'lantern:cracker',
+          emoji: { name: '🎉' },
+          label: ev.holder
+            ? say('bot_lantern.cracker_pull_btn', { name: ev.holder }).slice(0, 80)
+            : say('bot_lantern.cracker_hold_btn'),
         },
       ],
     };
@@ -1931,6 +1982,7 @@ const HELP = {
   rocket,
   snowball,
   hoard,
+  cracker,
   cat: guess,
   shadow,
 };
@@ -1956,6 +2008,8 @@ const HELPED = [
   'woke',
   'rode',
   'handful',
+  'held',
+  'pulled',
 ];
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];

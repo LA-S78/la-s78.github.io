@@ -102,6 +102,7 @@ export const ARTS = [
   'mallow2',
   'mallow3',
   'works',
+  'cracker',
   'dragon0',
   'dragon1',
   'dragon2',
@@ -119,6 +120,11 @@ const FIGURES = {
   // The sealed chest, smaller than a person; opened, its chain spills wider (the same chest size)
   chest: { file: 'chest-sealed.webp', scene: 0.2, left: 0.12, classic: 0.46, room: 0.4 },
   chestopen: { file: 'chest-open.webp', scene: 0.223, left: 0.108, classic: 0.51, room: 0.4 },
+};
+/** The cracker on the ground before the fire: its width, and how far up its middle is (of the picture). */
+const CRACKER = {
+  scene: { w: 0.62, up: 0.14, room: 0 },
+  classic: { w: 0.98, up: 0.08, room: 0.1 },
 };
 /** Whose shadow (api/_lantern_shade.js): the shadow, or once told the sticker, before its light. */
 const SHADE = { scene: 0.36, left: 0.05, classic: 0.7, room: 0.54 };
@@ -469,6 +475,7 @@ export async function drawEventPicture(
   const dragon = isDragon(art);
   const cat = isCat(art);
   const imps = isImps(art) || dragon || cat; // (laid out alike)
+  const crack = art === 'cracker' ? CRACKER[classic ? 'classic' : 'scene'] : null;
   const loops = damp && skip === 1 ? 2 : 1;
   const count = n * loops;
   // (in a shape's longer loop the wind or steam goes round more than once, to keep its speed)
@@ -485,7 +492,8 @@ export async function drawEventPicture(
   const ch =
     h +
     up +
-    (classic && imps ? Math.round(h * (dragon || cat ? DRAGON_ROOM : IMPS_ROOM.below)) : 0);
+    (classic && imps ? Math.round(h * (dragon || cat ? DRAGON_ROOM : IMPS_ROOM.below)) : 0) +
+    (crack ? Math.round(h * crack.room) : 0);
   const thiefW = fig ? Math.round(w * (classic ? fig.classic : fig.scene)) : 0;
   const thiefPng = fig ? await sharp(overlay).resize({ width: thiefW }).png().toBuffer() : null;
   const thiefH = fig ? (await sharp(thiefPng).metadata()).height : 0;
@@ -581,6 +589,18 @@ export async function drawEventPicture(
     star = { input, left, top };
   }
 
+  // The crackers: one whole, on the ground before the fire (on Classic, a little below it), still
+  let lying = null;
+  if (crack) {
+    const input = await sharp(overlay)
+      .resize({ width: Math.round(w * crack.w) })
+      .png()
+      .toBuffer();
+    const size = await sharp(input).metadata();
+    const top = Math.min(ch - size.height, Math.round(ch - h * crack.up - size.height / 2));
+    lying = { input, left: Math.round((cw - size.width) / 2), top };
+  }
+
   // The marshmallow, still, in the fire's light; burnt, its top burns in a flame of its own
   const toast = [];
   let blaze = [];
@@ -665,6 +685,8 @@ export async function drawEventPicture(
         layers.push(blaze[Math.floor((i * blaze.length * turns) / count) % blaze.length]);
     } else if (star) {
       layers.push(star);
+    } else if (lying) {
+      layers.push(lying);
     } else if (hung) {
       layers.push(...hung);
     } else if (line) {
@@ -1181,7 +1203,9 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
                           ? 'gale.webp'
                           : want.art === 'star'
                             ? 'star.webp'
-                            : FIGURES[want.art].file,
+                            : want.art === 'cracker'
+                              ? 'cracker.webp'
+                              : FIGURES[want.art].file,
                       ];
   const [base, front, ...arts] = await Promise.all([
     // (a fire shape's only from there: without it no picture is made, and Discord's message
