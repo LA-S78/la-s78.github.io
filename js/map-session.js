@@ -35,6 +35,7 @@ import {
   holdSquare,
   heldTerritory,
   boardLooking,
+  refreshLiveMap,
   toggleFullscreen,
   mapFullscreen,
 } from './map.js';
@@ -109,6 +110,7 @@ const state = {
   season: 0, // the map the board is for (the page's season)
   every: 0, // the wait before the next check (grows while nothing changes)
   rev: 0,
+  liveAt: 0, // the board's `followed` that this page's live map is as new as
   joined: '', // the board this person joined (sessionId): kept for this tab
   board: null, // as the server sent it: { season, by, at, order, changes, turn, log }
   here: [],
@@ -234,7 +236,35 @@ document.addEventListener('map:fullscreen', (e) => {
   }
 });
 
-function applyBoard() {
+/**
+ * Whether the live map changed after this page loaded it (the board says when it last saw the
+ * owners change): squares accepted since are no longer among the board's changes, so they'd look
+ * unclaimed on the old copy.
+ */
+function liveIsOld() {
+  state.liveAt ||= performance.timeOrigin + state.clock;
+  return (state.board?.followed || 0) > state.liveAt;
+}
+
+let refreshing = false;
+function applyBoard({ loaded = false } = {}) {
+  if (joined() && !loaded && liveIsOld()) {
+    if (!refreshing) {
+      refreshing = true;
+      const followed = state.board.followed;
+      refreshLiveMap()
+        .then(() => {
+          state.liveAt = followed;
+        })
+        .catch((err) => console.warn('Live map not loaded again:', err.message)) // next check
+        .finally(() => {
+          refreshing = false;
+          applyBoard({ loaded: true });
+          render();
+        });
+    }
+    if (boardShown()) return; // as it was until the new map is here
+  }
   if (!joined()) {
     if (boardShown()) {
       hideBoard();
@@ -872,6 +902,11 @@ function logLine(e) {
   const vars = { tag: e.tag || '', by: e.by || '', square: e.square ? squareName(e.square) : '' };
   if (e.kind === 'settings') vars.mode = tm(`session_mode_${e.mode}`);
   if (e.n !== undefined) vars.n = e.n;
+  if (e.kind === 'landed') return tm('board_log_landed', vars);
+  if (e.kind === 'lost') {
+    vars.owner = e.owner || '';
+    return tm(e.tag === 'Unclaimed' ? 'board_log_lost_freed' : 'board_log_lost', vars);
+  }
   if (e.kind === 'unpick') return tm('board_log_unpick', vars);
   if (e.kind === 'undo' && e.was === 'unpick') return tm('board_log_unpick_undone', vars);
   return tm(`session_log_${e.kind}`, vars);

@@ -2473,6 +2473,22 @@ export async function loadLiveMapState(svgRoot = null) {
   }
 }
 
+/** The live map again, under a planning board that has just heard it changed. */
+export async function refreshLiveMap() {
+  const generation = mapGeneration;
+  const res = await fetch(`/api/state?scope=map&t=${Date.now()}`);
+  if (!res.ok) throw new Error(`Map State API returned HTTP ${res.status}`);
+  const liveState = await res.json();
+  if (generation !== mapGeneration) return; // the other season's map meanwhile: it loaded its own
+  const before = alliances; // with Discord's colours (/api/state?scope=colors)
+  applyMapState(liveState, getSvgRoot(), false);
+  for (const [tag, a] of Object.entries(before)) {
+    if (!alliances[tag]) alliances[tag] = a;
+    else if (a.color) alliances[tag].color = a.color;
+  }
+  if (!offlineCopySavedAt(res)) rememberLiveData('/api/state?scope=map', liveState);
+}
+
 export function initializeMapData(svgRoot) {
   const root = svgRoot || getSvgRoot();
   if (!root) return cities;
