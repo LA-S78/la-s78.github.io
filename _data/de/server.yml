@@ -144,6 +144,7 @@ api_lantern:
   push_mallow: Ein Marshmallow wird geröstet! Schnapp es dir, bevor es verbrennt.
   push_works: Feuerwerk! Wähle eine Farbe aus, bevor sie in die Luft gehen.
   push_dragon: Ein Drache schläft am Feuer. Nimm dir Gold, bevor er aufwacht!
+  push_shadow: Ein Schatten steht am Feuer. Wem gehört er?
   push_cat: Eine Katze versteckt sich am Feuer. Findest du sie?
   push_imps: Frostkobolde! Triff sie, bevor sie das Feuer mit Schneebällen bewerfen.
   push_low: "🔥 Das Feuer ist fast aus: noch etwa {n} Min. Öl übrig. Schüre es!"
@@ -547,6 +548,9 @@ bot_lantern:
   cat_was_basket: "🐈 Die Katze war hinter dem Korb!"
   cat_right: "Richtig geraten: {names}. Je 🪙 +{coins}."
   cat_nobody: Diesmal hat niemand richtig geraten.
+  shadow_on: "👤 **Wessen Schatten ist das?** Jeder darf einmal raten! Die Antwort kommt {when}."
+  shadow_was: "👤 Das war der Schatten von {name}!"
+  shadow_already: "👤 Du hast bereits geraten. Warte jetzt auf die Antwort!"
   cat_already: "🐈 Du hast geraten. Warte jetzt, bis die Katze herauskommt!"
   imps_on: "❄️ **Schneeballschlacht!** Triff die Frostkobolde, bevor sie die Flamme {when} mit Schnee bewerfen. Du hast {balls} Schneebälle."
   imps_all: "❄️ Alle Frostkobolde wurden verjagt! 🪙 +{coins} für jeden für {names}."
@@ -954,6 +958,7 @@ bot_lantern:
   n_wish_sticker: "🌠 Dein Wunsch wurde erfüllt: ein Sticker! · +{xp} XP"
   n_hoard: "🐉 Er ist nicht aufgewacht: 🪙 +{coins} · +{xp} XP"
   n_hoard_sticker: "🐉 Er ist nicht aufgewacht, und im Gold lag ein Sticker! 🪙 +{coins} · +{xp} XP"
+  n_shadow: "👤 Du tippst auf {pick}. Die Antwort kommt, wenn die Zeit abgelaufen ist! +{xp} XP"
   n_cat_barrel: "🐈 Du tippst auf das Fass. Die Katze zeigt sich, wenn du recht hast! +{xp} XP"
   n_cat_sack: "🐈 Du tippst auf den Sack. Die Katze zeigt sich, wenn du recht hast! +{xp} XP"
   n_cat_crate: "🐈 Du tippst auf die Kiste. Die Katze zeigt sich, wenn du recht hast! +{xp} XP"
@@ -1252,6 +1257,7 @@ bot_practice:
   kind_mallow: Marshmallow
   kind_dragon: Schlafender Drache
   kind_cat: Versteckte Katze
+  kind_shadow: Wessen Schatten?
   kind_imps: Schneeballschlacht
   kind_works: Feuerwerk
   kind_sticker: Gefallener Sticker

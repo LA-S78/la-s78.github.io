@@ -2230,6 +2230,7 @@ lantern_engage:
   kind_imps: Kartopu savaşı
   kind_dragon: Uyuyan ejderha
   kind_cat: Saklanan kedi
+  kind_shadow: Kimin gölgesi?
   races_title: Yakın yarışlar
   races_help: İki veya daha fazla oyuncunun, aynı dönem içerisinde ve bulundukları konuma göre, birbirine çok yakın anlarda bastığı düşen çıkartmalar, kıvılcımlar ve körüklemeler. Zamanlama adilse, kazanılan yarışlar adil paya yakın kalır. Küçük sayılar çok dalgalanır. Bu sayaç duraklatılmış olsa bile her zaman sayılır.
   races_none: Henüz yarış kaydedilmedi.
@@ -2307,6 +2308,37 @@ press_timing:
   place_page: 'web sitesi ve Aktivite (basma sayısı: {n})'
   place_discord: 'Discord (basma sayısı: {n})'
   note: 'Yarışı kaybeden basmalar da sayılır; oyuncunun kendi stoke''undan gelen bir çıkartma sayılmaz çünkü onu ilk onlar görür. Discord zamanları daha az kesindir: Discord, butonun birinin ekranında ne zaman göründüğünü söylemez. Üstteki rakamlar, oyuncunun en çok kullandığı yer içindir.'
+crash_card:
+  title: Sayfa çökmeleri
+  loading: Yükleniyor…
+  failed: 'Sayfa çökmeleri yüklenemedi: {error}'
+  help: 'İnsanların ekranlarında neyin, hangi sayfada ve hangi tarayıcıda bozulduğu. Kimde olduğu asla tutulmaz: Ad, kimlik veya adres saklanmaz. Bunu sadece Görevliler görür.'
+  state_on: Kayıt açık. {days} gün saklanır.
+  state_off: 'Duraklatıldı: Hiçbir şey kaydedilmiyor.'
+  pause: Duraklat
+  resume: Devam ettir
+  range: Dönem
+  range_days: "{n} gün"
+  reload: Yenile
+  none: Bu dönemde çökme yok.
+  new: Yeni
+  times: 'Tekrar sayısı: {n}'
+  last: 'Son görülme: {when}'
+  each_day: Günlük
+  where: Gerçekleştiği yer
+  counted: "{what}: {n}"
+  languages: 'Site dili: {list}'
+  first: 'İlk görülme: {when}'
+  browser_on: "{device} üzerinde {browser}"
+  browser_inapp: Başka bir uygulamanın tarayıcısı
+  browser_other: Başka bir tarayıcı
+  device_other: başka bir cihaz
+  for_claude: Claude için
+  copy: Claude için kopyala
+  copied: Kopyalandı
+  fixed: Düzeltildi işaretle
+  home: Ana sayfa
+  note: Aynı çökme her ziyarette bir kez sayılır, böylece takılıp kalan tek bir sayfa listeyi dolduramaz. Düzeltildi olarak işaretlenen bir çökme tekrar yaşanırsa yeni olarak geri gelir.
 usage_card:
   loading: Yükleniyor…
   failed: 'Kullanım rakamları yüklenemedi: {error}'
@@ -2653,6 +2685,7 @@ lantern:
   pool_mallow: Marşmelov
   pool_dragon: Uyuyan ejderha
   pool_cat: Saklanan kedi
+  pool_shadow: Kimin gölgesi?
   rider_label: Kek kim?
   rider_note: Kek ejderhaya binebilir. Oyuncuyu bir kez seçin; isim değişikliği fark etmez.
   rider_none: Hiç kimse
@@ -2892,6 +2925,14 @@ lantern:
   cat_right: 'Doğru tahmin edenler: {names}. Kişi başı +{coins} jeton.'
   cat_nobody: Bu sefer kimse doğru tahmin edemedi.
   feed_guess: "{name} kediyi aradı"
+  feed_shadow: "{name} gölgenin kime ait olduğunu tahmin etti"
+  shadow_title: Bu kimin gölgesi?
+  shadow_text: Herkese tek tahmin hakkı! Cevap {when} açıklanacak.
+  shadow_mine: Tahmininizi yaptınız. Cevap {when} açıklanacak.
+  shadow_was: 'Cevap: {name}!'
+  shadow_right: 'Doğru bildiniz: +{coins} jeton.'
+  shadow_wrong: Bu sefer olmadı.
+  shadow_over: 'Gölgenin sahibi: {name}!'
   feed_handful: "{name} bir avuç altın aldı"
   imps_title: Kartopu savaşı!
   imps_text: Don cüceleri {when} ateşi kartopuna tutmadan önce onları vurun.
@@ -2916,6 +2957,7 @@ lantern:
   test_works: Havai Fişekler şimdi
   test_dragon: Şimdi uyuyan ejderha
   test_cat: Şimdi saklanan kedi
+  test_shadow: Şimdi "Kimin gölgesi?"
   test_imps: Şimdi kartopu savaşı
   test_torches: Şimdi sinyal fenerleri
   test_chest: Şimdi mühürlü sandık
