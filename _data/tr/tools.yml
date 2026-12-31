@@ -1185,6 +1185,12 @@ map_planner:
   board_leave_help: Kendi haritanıza dönün. Tahta açık kalmaya devam eder.
   board_look_pick: Seçim yapmak için Tahta'ya geçin.
   board_take_back: Geri al
+  board_always: Her zaman açık
+  board_restart: Yeniden başlat
+  board_restart_hint: "{season} tahtasını herkes için temizler ve bu kurallarla hemen yenisini açar. Bir öncekini geri getirmek için en son kapatılan tahtayı seçin."
+  board_restart_confirm: Planlama tahtası herkes için yeniden başlatılsın mı? Üzerinde planlanan her şey temizlenir. Bir kopyası saklanır, böylece bir Görevli onu geri getirebilir.
+  board_month_use: 'Bu ay: Planlama tahtası limitinin %{n}''i kullanıldı.'
+  board_month_reached: Planlama tahtası bu ayın limitine ulaştı. Limit ayın 1'inde yenilenir.
   board_log_unpick: "{by}, {tag} ittifakının {square} karesi seçimini geri aldı."
   board_log_landed: 'Planlanan kareler artık canlı haritada: {n}.'
   board_log_lost: "{square} canlı haritada {owner} tarafına geçti, bu yüzden {tag} ittifakının o kareye dair planı silindi."
@@ -1231,6 +1237,8 @@ map_planner:
   session_on_hold_line: Görevli duraklattı.
   session_on_hold_pick: Görevli seçimleri duraklattı.
   session_log: Neler oldu ({n})
+  session_log_restart: "{by}, tahtayı yeniden başlattı."
+  session_log_restored: 'Tahta, kopyasından geri getirildi. Planlanan kare sayısı: {n}.'
   session_log_pick: "{by}, {tag} için {square} karesini seçti."
   session_log_set: "{by}, {square} karesini {tag} ittifakına verdi."
   session_log_timeout: "{tag} ittifakının süresi doldu."
@@ -1246,8 +1254,6 @@ map_planner:
   session_at_most: "{tag} en fazla kare sayısına ({n}) ulaştı."
   session_here_count: Burada {n} kişi
   session_steward: Görevli
-  session_month_use: 'Bu ay: birlikte planlama için ücretsiz hakkın %{n} kadarı kullanıldı.'
-  session_month_full: Bu ayın birlikte planlama için ücretsiz hakkı bitti. Ayın 1'inde yenilenir.
   no_changes: Plan taslağınızda değişiklik yok.
   proposal_title: Bölge teklifi gönder
   proposal_title_s2: 2. Sezon haritası teklifi gönder
@@ -2315,7 +2321,7 @@ usage_card:
   col_upstash: Upstash komutları
   line_upstash_help: Upstash'in şu an gösterdiği rakamı girin. Kart, kendi sayımını oradan ekleyerek aralarındaki farkı belirtecektir. Eğer Upstash'in ayı ayın 1'inde başlamıyorsa, başlangıç gününü belirtin.
   upstash_form_title: 'Upstash: planı ve gerçek rakamı'
-  upstash_plan_help: Buradaki plan ve hedef yalnızca bu kartın neyi gösterdiğini değiştirir. Planın kendisi Vercel üzerinden değiştirilir.
+  upstash_plan_note: 'Planın kendisi Vercel üzerinden değiştirilir. Burada aynı planı seçin: bu hem planlama tahtasının aylık limitini hem de bu kartı ayarlar. Hedef sadece bu kart içindir.'
   field_upstash_plan: Upstash planı
   payg_plan: Kullandıkça öde
   about_cost: Yaklaşık {cost}

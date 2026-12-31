@@ -98,7 +98,7 @@ alliance_plan:
 map_session:
   board_officers: "Only R4s, R5s and Stewards can see the planning board."
   board_already: "A planning board is already open for this map."
-  board_month_full: "Planning boards have used this month's free allowance. They open again next month."
+  board_month_reached: "The planning board has reached this month's limit. It comes back on the 1st."
   board_none: "No planning board is open for this map."
   board_failed: "The planning board couldn't be reached just now. Try again in a moment."
   board_not_listed: "Your alliance isn't in this board's order of alliances."

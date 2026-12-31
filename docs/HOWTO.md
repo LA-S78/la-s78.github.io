@@ -377,10 +377,17 @@ The planning board (planning the map together in the Discord Activity) lives in 
 3. They reach the site on its next deployment.
 
 One database serves both sites: every key starts with `ms:live:` or `ms:dev:`, set by the
-deployment itself. The free plan has 500,000 commands a month (testing on dev counts too);
-no new board opens past 420,000 (`MONTHLY_CAP` in `api/_map_session.js`), and open boards stop
-at 470,000 (`HARD_CAP`). Use the store for the planning board only: the free plan allows one
-database. A Steward sees the month's use when opening one.
+deployment itself. Boards stop at a monthly limit (`CAPS` in `api/_map_session.js`), which follows
+the plan chosen on the **Costs** card (Steward Tools, Site tab, "Upstash: its plan and real
+figure"): 470,000 commands on the free plan (it has 500,000 a month, dev's included), or
+2,500,000, about $5, on pay as you go. No new board opens a little before that (420,000 or
+2,400,000). **Choose the plan Upstash is really on**: on the free plan, a higher limit could stop
+the game's store too.
+
+**Season 2's board is always open.** It opens by itself, on Free pick, when an R4, R5 or Steward
+looks at Season 2's map. Instead of closing it, a Steward presses **Start again**: the old board
+is copied and a new one opens, from the live map or the last closed board. The rest of this
+section, opening and closing, is Season 1's.
 
 To use it (step 6a, docs/STANDING-BOARD-PLAN.md): open the Territory map in the Activity as a
 Steward, press **Plan together**, choose where to start from (the live map, or the last closed
@@ -481,13 +488,13 @@ For the longer test across time zones (a board open for a day or two, with pings
 updates), work through the checklist in `docs/BOARD-TIME-ZONE-TEST.md`.
 
 The Activity opens the live site (its URL mapping is `la-s78.app`), so a real test is a real
-board: close it at the end, and a test proposal is simply rejected.
+board: start it again on Free pick at the end, and a test proposal is simply rejected.
 
 1. In a voice channel, a Steward starts the Activity and opens **Territory map**; two or three
    R4s/R5s from different alliances and one member join it, at least one on a phone and one
    on a computer.
-2. Steward: **Plan together** → the live map, Rounds, 1 pick a turn, a 2-minute timer → **Open
-   board**. The R4s and R5s should see the bar within a few seconds, with the map in
+2. Steward: on Season 2, **Join** → **Start again** → the live map, Rounds, 1 pick a turn, a
+   2-minute timer. The R4s and R5s should see the bar within a few seconds, with the map in
    fullscreen, and "N here" should count them; the member should see only the regular map.
    Someone who presses Exit should stay out of fullscreen.
 3. Each alliance picks a square on its turn; other alliances can't. Try **Skip turn**, give a
@@ -500,9 +507,9 @@ board: close it at the end, and a test proposal is simply rejected.
    other screens straight away.
 7. Steward: **Rules** → a 1-hour timer. Leave it for a few hours: the log should show the turns
    that ran out, one an hour, and the right alliance's turn now.
-8. Steward: **Submit Plan**, then reject the proposal in Discord: the board stays. **Close
-   board**, then **Plan together** → the last closed board → **Open board**: the squares are back.
-   Close it again.
+8. Steward: **Submit Plan**, then reject the proposal in Discord: the board stays. **Start
+   again** from the live map (the squares are gone), then **Start again** from the last closed
+   board: they are back.
 
 Note what looked wrong and on which device, with a screenshot if you can, for the next fixes.
 

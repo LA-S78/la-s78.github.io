@@ -1,7 +1,9 @@
 // The planning board (owner, 2026-12-14; Season 2's map, steps 5 and 6,
 // docs/STANDING-BOARD-PLAN.md).
 //
-// One board per season's map for the whole server (step 6a), open until a Steward closes it:
+// One board per season's map for the whole server (step 6a), open until a Steward closes it
+// (Season 2's is always open: the server opens one when there is none, and a Steward starts it
+// again instead of closing it; owner, 2026-12-31):
 // alliances in other time zones drop in, take their turn and leave. Shown on the Territory map,
 // in the Discord Activity and on the website (step 6d), to R4s, R5s and Stewards only (the
 // server refuses everyone else, who see the regular maps; their pages don't even ask). The board lives on the server (api/_map_session.js); this page
@@ -127,7 +129,8 @@ const state = {
   paused: false, // away for 30 minutes
   failing: false,
   busy: false,
-  setup: false, // the Steward's rules form is open (before starting, or to change them)
+  setup: false, // the Steward's rules form is open (before starting, to change them, or
+  // 'restart': to start the board again)
   orderTurn: '', // the turn the order was last scrolled to
   tickedFor: 0, // the deadline this page already said was up
   picking: false, // a pick on its way to the server
@@ -501,7 +504,13 @@ async function poll() {
 function takeBoard(j) {
   const had = Boolean(state.board);
   const was = joined();
+  const wasOn = sessionId();
   state.board = j.board;
+  if (sessionId() !== wasOn) {
+    // Another board (started again): squares on their way to the old one aren't on it
+    state.pending = {};
+    state.sent = {};
+  }
   // Our own squares are in the server's copy now
   // …or were, and someone has changed or undone them since (2026-12-24: a square of ours
   // changed by another before our next check stayed drawn as ours for good, over the
@@ -691,7 +700,7 @@ function showUse() {
     line.className = 'map-session-hint map-session-use';
     form.append(line);
   }
-  line.textContent = tm('session_month_use', {
+  line.textContent = tm('board_month_use', {
     n: Math.min(100, Math.round((state.used / state.cap) * 100)),
   });
 }
@@ -789,6 +798,30 @@ async function start(form) {
   schedule(0);
 }
 
+/** Season 2's board, which never closes: a new one in its place, for everyone. */
+async function restart(form) {
+  const { from, ...settings } = formSettings(form);
+  const ok = await window.siteDialog.confirm(tm('board_restart_confirm'), {
+    ok: tm('board_restart'),
+    danger: true,
+  });
+  if (!ok) return;
+  const r = await api('POST', { action: 'map-session-restart', settings, from }).catch(() => null);
+  if (!r?.ok) {
+    window.siteDialog.notice(r?.json?.error || tm('board_failed'), { tone: 'error' });
+    state.rev = -1;
+  } else {
+    takeBoard(r.json);
+    setJoined(true); // whoever starts it is on it
+    presence();
+    state.lastHere = 0;
+    state.setup = false;
+    applyBoard();
+  }
+  render(true);
+  schedule(0);
+}
+
 async function end() {
   const ok = await window.siteDialog.confirm(tm('board_close_confirm'), {
     ok: tm('board_close'),
@@ -827,19 +860,21 @@ const timerLabel = (sec) =>
         : tm('session_hours', { n: sec / 3600 });
 
 /** The rules form: mode, picks per turn, most squares, turn timer, turn pings in Discord. */
-function rulesForm(t, { starting }) {
-  const s = t || state.draft || { mode: 'rounds', perTurn: 1, max: 0, timer: 120 };
+function rulesForm(t, { starting, again = false }) {
+  const first = { mode: mapSeason() === 2 ? 'free' : 'rounds', perTurn: 1, max: 0, timer: 120 };
+  const s = t || state.draft || first;
   const opt = (value, label, on) =>
     `<option value="${value}"${on ? ' selected' : ''}>${esc(label)}</option>`;
   // Opening: from the live map, or carrying on from the last closed board's copy
-  const from = starting
-    ? `<label><span>${esc(tm('board_from'))}</span>
+  const from =
+    starting || again
+      ? `<label><span>${esc(tm('board_from'))}</span>
       <select name="ms-from">
         ${opt('live', tm('board_from_live'), s.from !== 'copy')}
         ${opt('copy', tm('board_from_copy'), s.from === 'copy')}
       </select></label>`
-    : '';
-  return `<form class="map-session-rules" data-session-form="${starting ? 'start' : 'settings'}">
+      : '';
+  return `<form class="map-session-rules" data-session-form="${starting ? 'start' : again ? 'restart' : 'settings'}">
     ${from}
     <label><span>${esc(tm('session_mode'))}</span>
       <select name="ms-mode">
@@ -855,11 +890,11 @@ function rulesForm(t, { starting }) {
       <select name="ms-timer">${TIMERS.map((sec) => opt(sec, timerLabel(sec), sec === s.timer)).join('')}</select></label>
     <label class="map-session-check"><input name="ms-ping" type="checkbox"${s.ping !== false ? ' checked' : ''}><span>${esc(tm('board_ping'))}</span></label>
     <div class="map-session-rules-buttons">
-      <button type="submit" class="draft-btn map-session-go"${state.busy ? ' disabled' : ''}>${esc(tm(starting ? 'board_open_now' : 'session_apply'))}</button>
+      <button type="submit" class="draft-btn map-session-go"${state.busy ? ' disabled' : ''}>${esc(tm(starting ? 'board_open_now' : again ? 'board_restart' : 'session_apply'))}</button>
       <button type="button" class="draft-btn" data-session="cancel">${esc(tm('session_cancel'))}</button>
     </div>
-    <p class="map-session-hint">${esc(tm(starting ? 'board_rules_open_hint' : 'session_rules_hint', { season: tm(`season_${mapSeason()}`) }))}</p>
-    ${starting && state.used !== null && state.cap ? `<p class="map-session-hint map-session-use">${esc(tm('session_month_use', { n: Math.min(100, Math.round((state.used / state.cap) * 100)) }))}</p>` : ''}
+    <p class="map-session-hint">${esc(tm(starting ? 'board_rules_open_hint' : again ? 'board_restart_hint' : 'session_rules_hint', { season: tm(`season_${mapSeason()}`) }))}</p>
+    ${starting && state.used !== null && state.cap ? `<p class="map-session-hint map-session-use">${esc(tm('board_month_use', { n: Math.min(100, Math.round((state.used / state.cap) * 100)) }))}</p>` : ''}
   </form>`;
 }
 
@@ -930,7 +965,7 @@ function strip(b, t, mineNow) {
   const last = b.log?.[0];
   // Whose turn it is when alliances take turns, else the latest change
   const news = state.full
-    ? tm('session_month_full')
+    ? tm('board_month_reached')
     : state.failing
       ? tm('board_failed')
       : t && (t.mode !== 'free' || t.paused || t.done)
@@ -995,7 +1030,7 @@ function render(force = false) {
     (t.mode === 'free' || t.turn?.tag === state.me.tag);
   let html;
   if (!b && state.full) {
-    html = `<div class="map-session-row"><span class="map-session-note">${esc(tm('session_month_full'))}</span></div>`;
+    html = `<div class="map-session-row"><span class="map-session-note">${esc(tm('board_month_reached'))}</span></div>`;
   } else if (!b) {
     html = state.setup
       ? rulesForm(null, { starting: true })
@@ -1030,9 +1065,9 @@ function render(force = false) {
           .join('')}</ol></details>`
       : '';
     const season = tm(`season_${b.season}`);
-    const about = `${tm('session_title', { season })} · ${tm('board_by', { name: b.by?.name || '' })}`;
+    const about = `${tm('session_title', { season })} · ${b.by?.name ? tm('board_by', { name: b.by.name }) : tm('board_always')}`;
     const note = state.full
-      ? tm('session_month_full')
+      ? tm('board_month_reached')
       : state.paused
         ? tm('session_paused')
         : state.failing
@@ -1051,12 +1086,16 @@ function render(force = false) {
               t?.paused
                 ? `<button type="button" class="draft-btn map-session-icon-btn is-on" data-session="hold-off" title="${esc(tm('session_hold_off_help'))}">${ic('play')}<span>${esc(tm('session_hold_off'))}</span></button>`
                 : `<button type="button" class="draft-btn map-session-icon-btn" data-session="hold" title="${esc(tm('session_hold_help'))}">${ic('pause')}<span>${esc(tm('session_hold'))}</span></button>`
-            }${t?.turn ? `<button type="button" class="draft-btn" data-session="skip">${esc(tm('session_skip'))}</button>` : ''}<button type="button" class="draft-btn" data-session="rules" aria-expanded="${state.setup}">${esc(tm('session_rules'))}</button><button type="button" class="draft-btn map-session-end" data-session="end" title="${esc(tm('board_close'))}">${ic('cross')}<span>${esc(tm('board_close'))}</span></button></span>`
+            }${t?.turn ? `<button type="button" class="draft-btn" data-session="skip">${esc(tm('session_skip'))}</button>` : ''}<button type="button" class="draft-btn" data-session="rules" aria-expanded="${state.setup === true}">${esc(tm('session_rules'))}</button>${
+              b.season === 2
+                ? `<button type="button" class="draft-btn map-session-end" data-session="restart" aria-expanded="${state.setup === 'restart'}" title="${esc(tm('board_restart'))}">${ic('refresh')}<span>${esc(tm('board_restart'))}</span></button>`
+                : `<button type="button" class="draft-btn map-session-end" data-session="end" title="${esc(tm('board_close'))}">${ic('cross')}<span>${esc(tm('board_close'))}</span></button>`
+            }</span>`
           : ''
       }
       <button type="button" class="draft-btn map-session-leave" data-session="leave" title="${esc(tm('board_leave_help'))}">${esc(tm('board_leave'))}</button>
     </div>
-    ${state.setup && state.steward ? rulesForm(t, { starting: false }) : ''}
+    ${state.setup && state.steward ? rulesForm(t, { starting: false, again: state.setup === 'restart' }) : ''}
     <div class="map-session-row map-session-meta">
       ${order}
       <span class="map-session-more-row">
@@ -1085,7 +1124,7 @@ function onClick(e) {
   const what = btn.dataset.session;
   if (what === 'join' || what === 'leave') join(what === 'join');
   else if (what === 'start' || what === 'rules') {
-    state.setup = what === 'start' ? true : !state.setup;
+    state.setup = what === 'start' ? true : state.setup !== true;
     if (what === 'start') {
       // How much of the month is used, for the form (on the next check, at once)
       state.wantUsage = true;
@@ -1096,6 +1135,10 @@ function onClick(e) {
   } else if (what === 'cancel') {
     state.setup = false;
     render(true);
+  } else if (what === 'restart') {
+    state.setup = state.setup === 'restart' ? false : 'restart';
+    render(true);
+    if (state.setup) container()?.querySelector('.map-session select')?.focus();
   } else if (what === 'end') end();
   else if (what === 'skip') stewardAction('map-session-skip');
   else if (what === 'undo' || what === 'hold' || what === 'hold-off') {
@@ -1118,6 +1161,7 @@ async function onSubmit(e) {
   if (!form) return;
   e.preventDefault();
   if (form.dataset.sessionForm === 'start') return start(form);
+  if (form.dataset.sessionForm === 'restart') return restart(form);
   const settings = formSettings(form);
   state.setup = false;
   render(true);

@@ -92,7 +92,7 @@ alliance_plan:
 map_session:
   board_officers: Nur R4s, R5s und Stewards können das Planungsboard sehen.
   board_already: Für diese Karte ist bereits ein Planungsboard geöffnet.
-  board_month_full: Die Planungsboards haben das kostenlose Kontingent für diesen Monat aufgebraucht. Nächsten Monat gibt es sie wieder.
+  board_month_reached: Das Planungsboard hat das Limit für diesen Monat erreicht. Es steht am 1. wieder zur Verfügung.
   board_none: Für diese Karte ist kein Planungsboard geöffnet.
   board_failed: Das Planungsboard konnte gerade nicht erreicht werden. Versuche es in einem Moment erneut.
   board_not_listed: Deine Allianz steht nicht in der Reihenfolge der Allianzen dieses Boards.

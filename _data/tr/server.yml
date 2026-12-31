@@ -92,7 +92,7 @@ alliance_plan:
 map_session:
   board_officers: Planlama tahtasını yalnızca R4'ler, R5'ler ve Görevliler görebilir.
   board_already: Bu harita için zaten açık bir planlama tahtası var.
-  board_month_full: Planlama tahtaları bu ayın ücretsiz kullanım hakkını doldurdu. Gelecek ay tekrar açılırlar.
+  board_month_reached: Planlama tahtası bu ayın limitine ulaştı. Limit ayın 1'inde yenilenir.
   board_none: Bu harita için açık bir planlama tahtası yok.
   board_failed: Planlama tahtasına şu an ulaşılamadı. Birazdan tekrar deneyin.
   board_not_listed: İttifakınız bu tahtanın ittifak sırasında yer almıyor.

@@ -1185,6 +1185,12 @@ map_planner:
   board_leave_help: Retour à votre propre carte. Le tableau reste ouvert.
   board_look_pick: Passez au Tableau pour choisir.
   board_take_back: Récupérer
+  board_always: Toujours ouvert
+  board_restart: Recommencer
+  board_restart_hint: Efface le tableau de {season} pour tout le monde et en ouvre un nouveau immédiatement, avec ces règles. Choisissez le dernier tableau fermé pour restaurer celui qui le précédait.
+  board_restart_confirm: Recommencer le tableau de planification pour tout le monde ? Tout ce qui y est planifié sera effacé. Une copie est conservée, pour qu'un Intendant puisse la restaurer.
+  board_month_use: 'Ce mois-ci : {n}% de la limite du tableau de planification utilisé.'
+  board_month_reached: Le tableau de planification a atteint la limite de ce mois. Il sera de nouveau disponible le 1er.
   board_log_unpick: "{by} a annulé le choix de {square} pour {tag}."
   board_log_landed: 'Cases planifiées désormais sur la carte en direct : {n}.'
   board_log_lost: "{square} est revenu à {owner} sur la carte en direct, le plan de {tag} pour cette case a donc été abandonné."
@@ -1231,6 +1237,8 @@ map_planner:
   session_on_hold_line: Mis en pause par l'Intendant.
   session_on_hold_pick: L'Intendant a mis les choix en pause.
   session_log: Ce qui s'est passé ({n})
+  session_log_restart: "{by} a redémarré le tableau."
+  session_log_restored: 'Le tableau a été restauré à partir de sa copie. Cases planifiées : {n}.'
   session_log_pick: "{by} a choisi {square} pour {tag}."
   session_log_set: "{by} a attribué {square} à {tag}."
   session_log_timeout: Temps écoulé pour {tag}.
@@ -1246,8 +1254,6 @@ map_planner:
   session_at_most: "{tag} a atteint son maximum de cases ({n})."
   session_here_count: "{n} ici"
   session_steward: Intendant
-  session_month_use: 'Ce mois-ci : {n} % du quota gratuit pour planifier ensemble utilisés.'
-  session_month_full: Le quota gratuit de ce mois-ci pour planifier ensemble est épuisé. Il revient le 1er.
   no_changes: Aucune modification dans votre brouillon de plan.
   proposal_title: Envoyer une proposition de territoires
   proposal_title_s2: Envoyer une proposition pour la carte de la Saison 2
@@ -2315,7 +2321,7 @@ usage_card:
   col_upstash: Commandes Upstash
   line_upstash_help: Saisissez ce qu'Upstash affiche actuellement. La carte ajoute ensuite son propre compte à partir de là et indique l'écart. Si le mois d'Upstash ne commence pas le 1er, indiquez son jour de début.
   upstash_form_title: 'Upstash : son forfait et chiffre réel'
-  upstash_plan_help: Le forfait et l'objectif ici ne modifient que ce que cette carte affiche. Le forfait lui-même est modifié dans Vercel.
+  upstash_plan_note: 'Le forfait lui-même se modifie dans Vercel. Choisissez le même ici : cela définit la limite mensuelle du tableau de planification ainsi que cette fiche. L''objectif ne concerne que cette fiche.'
   field_upstash_plan: Forfait Upstash
   payg_plan: Paiement à l'usage
   about_cost: Environ {cost}

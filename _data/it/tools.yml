@@ -1185,6 +1185,12 @@ map_planner:
   board_leave_help: Torna alla tua mappa. La bacheca rimane aperta.
   board_look_pick: Passa alla Bacheca per scegliere.
   board_take_back: Annulla scelta
+  board_always: Sempre aperta
+  board_restart: Ricomincia
+  board_restart_hint: Svuota la bacheca di {season} per tutti e ne apre subito una nuova, con queste regole. Scegli l'ultima bacheca chiusa per ripristinare quella precedente.
+  board_restart_confirm: Riavviare la bacheca di pianificazione per tutti? Tutto ciò che è stato pianificato verrà eliminato. Ne resta una copia, così uno Steward potrà ripristinarla.
+  board_month_use: 'Questo mese: utilizzato {n}% del limite della bacheca di pianificazione.'
+  board_month_reached: La bacheca di pianificazione ha raggiunto il limite mensile. Si resetta il giorno 1.
   board_log_unpick: "{by} ha annullato la scelta di {square} per {tag}."
   board_log_landed: 'Caselle pianificate ora sulla mappa live: {n}.'
   board_log_lost: "{square} è passata a {owner} sulla mappa live, quindi il piano di {tag} per essa è stato eliminato."
@@ -1231,6 +1237,8 @@ map_planner:
   session_on_hold_line: Messo in pausa dallo Steward.
   session_on_hold_pick: Lo Steward ha messo in pausa le scelte.
   session_log: Cosa è successo ({n})
+  session_log_restart: "{by} ha riavviato la bacheca."
+  session_log_restored: 'La bacheca è stata ripristinata dalla sua copia. Caselle pianificate: {n}.'
   session_log_pick: "{by} ha scelto {square} per {tag}."
   session_log_set: "{by} ha assegnato {square} a {tag}."
   session_log_timeout: Tempo scaduto per {tag}.
@@ -1246,8 +1254,6 @@ map_planner:
   session_at_most: "{tag} ha già il massimo di caselle ({n})."
   session_here_count: "{n} qui"
   session_steward: Steward
-  session_month_use: 'Questo mese: usato il {n}% della quota gratuita per pianificare insieme.'
-  session_month_full: La quota gratuita di questo mese per pianificare insieme è finita. Torna il 1° del mese.
   no_changes: Nessuna modifica nella tua bozza del piano.
   proposal_title: Invia proposta di territori
   proposal_title_s2: Invia proposta per la mappa della Stagione 2
@@ -2315,7 +2321,7 @@ usage_card:
   col_upstash: Comandi Upstash
   line_upstash_help: Inserisci ciò che Upstash mostra ora. La scheda aggiungerà da lì il proprio conteggio e indicherà la differenza. Se il mese di Upstash non inizia il 1º, inserisci il giorno di inizio.
   upstash_form_title: 'Upstash: piano e valore reale'
-  upstash_plan_help: Il piano e l'obiettivo qui modificano solo ciò che mostra questa scheda. Il piano stesso viene modificato in Vercel.
+  upstash_plan_note: 'Il piano stesso si cambia in Vercel. Scegli lo stesso qui: imposta sia il limite mensile della bacheca di pianificazione sia questa scheda. L''obiettivo vale solo per questa scheda.'
   field_upstash_plan: Piano Upstash
   payg_plan: Pagamento a consumo
   about_cost: Circa {cost}

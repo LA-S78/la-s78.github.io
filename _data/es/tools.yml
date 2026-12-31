@@ -1185,6 +1185,12 @@ map_planner:
   board_leave_help: Volver a tu mapa. La pizarra permanece abierta.
   board_look_pick: Cambia a Pizarra para elegir.
   board_take_back: Retirar
+  board_always: Siempre abierta
+  board_restart: Empezar de nuevo
+  board_restart_hint: Limpia la pizarra de {season} para todos y abre una nueva al instante, con estas reglas. Elige la última pizarra cerrada para recuperar la anterior.
+  board_restart_confirm: "¿Empezar de nuevo la pizarra de planificación para todos? Todo lo planificado en ella se borrará. Se guarda una copia, para que un Administrador pueda recuperarla."
+  board_month_use: 'Este mes: {n}% del límite de la pizarra de planificación utilizado.'
+  board_month_reached: La pizarra de planificación ha alcanzado el límite de este mes. Volverá a estar disponible el día 1.
   board_log_unpick: "{by} retiró la elección de {tag} en {square}."
   board_log_landed: 'Casillas planificadas ahora en el mapa en vivo: {n}.'
   board_log_lost: "{square} pasó a manos de {owner} en el mapa en vivo, así que se descartó el plan de {tag} para ella."
@@ -1231,6 +1237,8 @@ map_planner:
   session_on_hold_line: En pausa por decisión del Administrador.
   session_on_hold_pick: El Administrador ha puesto en pausa las elecciones.
   session_log: Qué ha pasado ({n})
+  session_log_restart: "{by} ha reiniciado la pizarra."
+  session_log_restored: 'La pizarra se ha recuperado desde su copia. Casillas planificadas: {n}.'
   session_log_pick: "{by} eligió {square} para {tag}."
   session_log_set: "{by} asignó {square} a {tag}."
   session_log_timeout: "{tag} se quedó sin tiempo."
@@ -1246,8 +1254,6 @@ map_planner:
   session_at_most: "{tag} ya tiene el máximo de casillas ({n})."
   session_here_count: "{n} aquí"
   session_steward: Administrador
-  session_month_use: 'Este mes: usado el {n} % del cupo gratuito para planificar juntos.'
-  session_month_full: El cupo gratuito de este mes para planificar juntos se ha agotado. Se renueva el día 1.
   no_changes: No hay cambios en tu borrador del plan.
   proposal_title: Enviar propuesta de territorios
   proposal_title_s2: Enviar propuesta para el mapa de la Temporada 2
@@ -2315,7 +2321,7 @@ usage_card:
   col_upstash: Comandos de Upstash
   line_upstash_help: Escribe lo que muestra Upstash ahora. La tarjeta sumará su propio conteo a partir de ahí e indicará cuánta diferencia había. Si el mes de Upstash no empieza el día 1, indica su día de inicio.
   upstash_form_title: 'Upstash: su plan y cifra real'
-  upstash_plan_help: El plan y el objetivo aquí solo cambian lo que muestra esta tarjeta. El plan en sí se cambia en Vercel.
+  upstash_plan_note: 'El plan en sí se cambia en Vercel. Elige el mismo aquí: esto establece tanto el límite mensual de la pizarra de planificación como el de esta tarjeta. El objetivo es solo para esta tarjeta.'
   field_upstash_plan: Plan de Upstash
   payg_plan: Pago por uso
   about_cost: Alrededor de {cost}
