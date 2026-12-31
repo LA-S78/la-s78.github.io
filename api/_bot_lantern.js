@@ -170,6 +170,7 @@ import {
   altSpares,
   altNeeds,
   unlockAlt,
+  veiled,
   showAlt,
   reroll,
   fuelAt,
@@ -957,6 +958,7 @@ export function eventRow(ev) {
 /** The game's message for everyone (English, as every shared post). */
 const gameMessage = (b, now, site, theme, hearth) =>
   inLocale('en', () => {
+    if (veiled(b, now)) b = { ...b, drop: null }; // a spark round hides it
     const rows = buttons(b, now);
     // The page (portal/lantern.html, step L2): the beacon larger and the album as a book
     rows[0].components.push({
@@ -1150,8 +1152,9 @@ async function postRecaps(channel, beacon, now, env = process.env) {
  * A spark round has ended: the game's message restored, then its catches and stickers as a
  * lasting message (they were on the game's message until 🔄 or the next round). Errors logged.
  */
-export async function roundOver(site, env = process.env) {
+export async function roundOver(site, { drawn = () => {}, env = process.env } = {}) {
   await refreshPost(site, env);
+  drawn();
   try {
     const [post, last] = await Promise.all([readPost({ env }), lastRound({ env })]);
     if (!post?.channel || !last?.id || !(await firstRecap(`round:${last.id}`, { env }))) return;
@@ -1411,7 +1414,7 @@ const shownAs = (b, now, theme) => {
                   : ''
               : '';
   const told = ev ? `:${ev.kind}${ev.on ? '' : '-over'}${step}` : '';
-  return `${readiness(b, now)}:${theme}${b.drop ? ':drop' : ''}${told}`;
+  return `${readiness(b, now)}:${theme}${b.drop && !veiled(b, now) ? ':drop' : ''}${told}`;
 };
 
 /** The event roll with the kinds switched on for the scene shown; those that start on if that's unread. */
@@ -2049,7 +2052,17 @@ async function noteLateClaim(message, channel, lastClaim) {
 
 async function doClaim(ctx, { uid, name, site }) {
   const at = discordPressAt(ctx.interaction.id);
-  const out = await claim({ uid, name, avatar: avatarUrl(ctx.interaction), at, where: 'discord' });
+  const out = await claim({
+    uid,
+    name,
+    avatar: avatarUrl(ctx.interaction),
+    at,
+    where: 'discord',
+    privately: Boolean(ctx.interaction.message?.flags & 64),
+  });
+  // (hidden by a spark round: neither a claim nor a late one)
+  if (out.veiled)
+    return sendEphemeralMessage(ctx.res, claimNotice(out, { time: discordTime }).join('\n'));
   await (out.gone
     ? count(uid, 'late', { dropAt: out.lastClaim?.dropAt })
     : count(uid, 'claim', { ms: out.after, dropAt: out.dropAt }));
@@ -4063,7 +4076,7 @@ export async function handleLanternCommand(ctx) {
             body: JSON.stringify({ content: round ? words.ok : words.busy }),
             signal: AbortSignal.timeout(5000),
           }).catch((err) => console.error('Lantern: Discord could not be answered:', err.message));
-          if (round) await runRound(round, { restore: () => roundOver(site) });
+          if (round) await runRound(round, { restore: (drawn) => roundOver(site, { drawn }) });
         })(),
       );
       return res.status(200).json({
@@ -4236,7 +4249,7 @@ export async function sparksAfterStoke(site) {
       theme: theme.id,
       move: () => moveForRound(site),
     });
-    if (round) await runRound(round, { restore: () => roundOver(site) });
+    if (round) await runRound(round, { restore: (drawn) => roundOver(site, { drawn }) });
   } catch (err) {
     console.error('Spark round:', err.message);
   }

@@ -5724,7 +5724,7 @@ const SHOW_WAIT_MAX_MS = 400; // (a clock that's wrong can't keep a sticker back
 function showLater({ drop, lastClaim }, ms) {
   setTimeout(() => {
     const b = state.data?.beacon;
-    if (!b || b.drop || (b.lastClaim?.at || 0) !== (lastClaim?.at || 0)) return;
+    if (!b || b.drop || b.away || (b.lastClaim?.at || 0) !== (lastClaim?.at || 0)) return;
     b.drop = drop;
     drawFire();
   }, ms);
@@ -6247,6 +6247,8 @@ function endRound() {
     if (state.round === rd) $('ln-round-info').hidden = true;
   }, 20000);
   if (m.n) check();
+  // The sticker it hid is back a moment later: without the live news, looked for
+  if (!push.on) setTimeout(check, 3000);
   // The stickers found at the end: with Ably in the round's last word, else asked for
   setTimeout(async () => {
     if (rd.prized || state.round !== rd) return;

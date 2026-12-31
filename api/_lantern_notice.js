@@ -122,7 +122,8 @@ export function stokeNotice(out, { time, daily = true, brief = false }) {
     );
   }
   if (daily && out.daily) lines.push(dailyLine(out.daily));
-  if (out.dropped) lines.push(say('bot_lantern.n_dropped'));
+  if (out.dropped)
+    lines.push(say(`bot_lantern.n_dropped${out.beacon?.drop?.veiled ? '_veiled' : ''}`));
   if (out.rewarded)
     lines.push((brief ? levelUpLine : levelLine)(out.xpTotal, out.xp + (out.daily?.xp || 0)));
   lines.push(...earnedLines(out.achieved));
@@ -137,6 +138,7 @@ export function stokeNotice(out, { time, daily = true, brief = false }) {
 
 /** A claim (api/_lantern.js claim), or too late for one. `brief`: as stokeNotice's. */
 export function claimNotice(out, { time, now = Date.now(), brief = false }) {
+  if (out.veiled) return [say('bot_lantern.claim_veiled')];
   if (out.gone) {
     const last = out.lastClaim;
     return [
