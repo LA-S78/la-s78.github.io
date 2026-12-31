@@ -129,7 +129,7 @@ export const STICKERS = [
   { id: 'chaos', name: 'Cha0s', player: '-Cha0s-', rank: 'R3', rarity: 'epic', image: true, shinyFx: true },
   { id: 'elka', name: 'Elka', player: 'ElkArch', rank: 'R3', rarity: 'common', image: true },
   // Added 2026-12-14 (owner)
-  { id: 'smut', name: 'Smut', player: 'Smut', rank: 'R4', rarity: 'epic', image: true, shinyFx: true },
+  { id: 'smut', name: 'Smut', player: 'Smut', rank: 'R4', rarity: 'epic', image: true, shinyFx: true, alt: true },
   { id: 'mildchaos', name: 'Mild Chaos', player: 'MildChaos', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'rose', name: 'Rose Ritonya', player: 'ArchaicRose', rank: 'R3', rarity: 'common', image: true },
   { id: 'complacency', name: 'Complacency', player: 'CompIacency', rank: 'R3', rarity: 'rare', image: true },
@@ -249,7 +249,7 @@ export const STICKERS = [
   { id: 'modeerf', name: 'Modeerf', player: 'Modeerf', rank: 'R4', rarity: 'relic', image: true, tool: true },
   // Added 2026-12-23 from Steward Tools' New stickers
   { id: 'eilara', name: 'Eilara', player: 'Eilara', alliance: 'RÂVN', rank: 'R4', rarity: 'common', image: true, tool: true },
-  { id: 'penguin', name: 'Penguin', player: 'NotAPenguin', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true },
+  { id: 'penguin', name: 'Penguin', player: 'NotAPenguin', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true, shinyBase: 1798751080185 },
   // Added 2026-12-24 from Steward Tools' New stickers
   { id: 'spartanhug', name: 'Spartan Hug', extra: true, rarity: 'rare', image: true, tool: true },
   { id: 'warlockmommynicole', name: 'Warlock Mommy Nicole', hero: true, rarity: 'epic', image: true, tool: true },
