@@ -962,6 +962,9 @@ export function eventRow(ev) {
       ],
     };
   }
+  // An event without a button of its own (the frozen sticker: a stoke melts it) has no row:
+  // Discord refuses the whole message for an empty one (2026-12-31)
+  if (ev.kind !== 'thief') return null;
   return {
     type: 1,
     components: Array.from({ length: ev.spots }, (_, i) => ({
