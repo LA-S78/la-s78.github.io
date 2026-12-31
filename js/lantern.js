@@ -339,7 +339,7 @@ async function api(method, body, { place = false, what = '1' } = {}) {
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)
     const shown =
-      /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab|rocket|snowball|hoard|cat)$/.test(
+      /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab|rocket|snowball|hoard|cat|burn|merge|mile)$/.test(
         body?.action || '',
       );
     init.body = JSON.stringify({
@@ -3893,6 +3893,11 @@ function drawMiles() {
   $('ln-miles-when').textContent = m.next
     ? t('mile_when', { when: relative(m.next.at) })
     : t('mile_cold');
+  // A dot on the tab too, so it's found from the others (owner, 2026-12-31)
+  const tab = $('ln-tab-fire');
+  if (tab.classList.toggle('has-dot', Boolean(m.ready)))
+    tab.setAttribute('aria-label', t('mile_dot', { tab: t('tab_fire') }));
+  else tab.removeAttribute('aria-label');
   const btn = $('ln-miles-claim');
   btn.hidden = !m.ready;
   btn.disabled = Boolean(state.busy);
@@ -4128,10 +4133,20 @@ function preloadMerge(btn) {
   const up = state.data.shop?.merge?.up?.[btn.dataset.rarity];
   if (up && !stillMotion()) new Image().src = mergeSheet(mergeTone(up, Boolean(btn.dataset.shiny)));
 }
-/** A sticker's picture for an animation (its Shiny layer for a Shiny copy, its alt art if shown). */
-function fxPic(id, shiny) {
+/**
+ * A sticker's picture for an animation (its Shiny layer for a Shiny copy, its alt art if shown).
+ * `others`: another player's copy, so never this player's alt art, and a still picture for a
+ * Shiny (an animated one can be a megabyte).
+ */
+function fxPic(id, shiny, others = false) {
   const s = state.data.stickers.find((x) => x.id === id);
   if (!s?.image) return '';
+  if (others) {
+    const src = shinyStill(s, shiny)
+      ? shinySrc(s)
+      : `/images/lantern/stickers/${encodeURIComponent(id)}.webp`;
+    return `<img src="${src}" alt="">`;
+  }
   const got = state.data.me?.stickers?.[id];
   const src = altShown(s, got)
     ? altSrc(s)
@@ -4142,8 +4157,8 @@ function fxPic(id, shiny) {
         : `/images/lantern/stickers/${encodeURIComponent(id)}.webp`;
   return `<img src="${src}" alt="">`;
 }
-function mergeFx(out) {
-  const art = $('ln-inspect-art');
+/** The merge's moving parts (`others`: another player's, played small in the scene). */
+function mergeParts(out, others = false) {
   const still = stillMotion();
   const tone = mergeTone(out.rarity, out.shiny);
   const fx = document.createElement('div');
@@ -4160,14 +4175,19 @@ function mergeFx(out) {
       const orbit = document.createElement('div');
       orbit.className = 'ln-merge-orbit';
       orbit.style.cssText = `--a:${Math.round((i / copies.length) * 360)}deg;--delay:${i * 60}ms`;
-      orbit.innerHTML = `<div class="ln-merge-copy">${fxPic(id, out.shiny) || '<span class="ln-merge-blank"></span>'}</div>`;
+      orbit.innerHTML = `<div class="ln-merge-copy">${fxPic(id, out.shiny, others) || '<span class="ln-merge-blank"></span>'}</div>`;
       fx.append(orbit);
     });
   }
   const made = document.createElement('div');
   made.className = 'ln-merge-new';
-  made.innerHTML = fxPic(out.sticker, out.shiny);
+  made.innerHTML = fxPic(out.sticker, out.shiny, others);
   fx.append(made);
+  return fx;
+}
+function mergeFx(out) {
+  const art = $('ln-inspect-art');
+  const fx = mergeParts(out);
   $('ln-reroll')
     .querySelectorAll('button')
     .forEach((b) => (b.disabled = true));
@@ -4180,7 +4200,7 @@ function mergeFx(out) {
         fx.remove();
         done();
       },
-      still ? 1200 : MERGE_MS,
+      stillMotion() ? 1200 : MERGE_MS,
     ),
   );
 }
@@ -4275,8 +4295,8 @@ const BURN_EDGE = burnMask([
   [0.503, 1],
   [0.512, 0],
 ]);
-function burnFx(coins) {
-  const art = $('ln-inspect-art');
+/** The burn's moving parts, for a picture (its HTML) and what pops up after it. */
+function burnParts(picture, pop) {
   const still = stillMotion();
   const fx = document.createElement('div');
   fx.className = `ln-burn-fx${still ? ' is-still' : ''}`;
@@ -4287,13 +4307,13 @@ function burnFx(coins) {
   const layer = (name) => {
     const el = document.createElement('div');
     el.className = name;
-    el.innerHTML = art.innerHTML;
+    el.innerHTML = picture;
     return el;
   };
   fx.append(layer('ln-burn-copy'));
   if (!still) {
     // The edge: fire colours cut to the sticker's shape (its picture as a second mask)
-    const pic = art.querySelector('img')?.getAttribute('src');
+    const pic = fx.querySelector('img')?.getAttribute('src');
     const glow = document.createElement('div');
     glow.className = 'ln-burn-glow';
     const edge = document.createElement('div');
@@ -4312,10 +4332,18 @@ function burnFx(coins) {
       fx.append(e);
     }
   }
-  const pop = document.createElement('span');
-  pop.className = 'ln-burn-coins';
-  pop.innerHTML = `${ic('coins')}<span>+${esc(String(coins))}</span>`;
-  fx.append(pop);
+  if (pop) {
+    const el = document.createElement('span');
+    el.className = 'ln-burn-coins';
+    el.innerHTML = pop;
+    fx.append(el);
+  }
+  return fx;
+}
+const coinsPop = (coins) => `${ic('coins')}<span>+${esc(String(coins))}</span>`;
+function burnFx(coins) {
+  const art = $('ln-inspect-art');
+  const fx = burnParts(art.innerHTML, coinsPop(coins));
   $('ln-reroll')
     .querySelectorAll('button')
     .forEach((b) => (b.disabled = true));
@@ -4328,7 +4356,7 @@ function burnFx(coins) {
         fx.remove();
         done();
       },
-      still ? 700 : BURN_MS,
+      stillMotion() ? 700 : BURN_MS,
     ),
   );
 }
@@ -5353,6 +5381,9 @@ const FEED_KINDS = [
   'guess',
   'chip',
   'bought',
+  'burn',
+  'merge',
+  'mile',
 ];
 const FEED_MS = 4500; // how long a bubble rises and fades (the CSS animation's length)
 const FEED_GAP_MS = 700; // between bubbles arriving together
@@ -5362,7 +5393,7 @@ const FEED_TAB = Array.from(crypto.getRandomValues(new Uint8Array(6)), (x) =>
   x.toString(16).padStart(2, '0'),
 ).join('');
 const feedQueue = [];
-let feedAt = 0;
+let feedAt = 0; // (performance.now(): a clock set back held every bubble)
 
 /** Someone else's stoke, claim or help: a bubble over the image's left, queued if several. */
 function feed(act) {
@@ -5370,24 +5401,188 @@ function feed(act) {
   // This tab's own (its notice says it); the player's own from Discord or another tab show
   if (act.tab && act.tab === FEED_TAB) return;
   if (document.hidden) return;
+  if (act.kind === 'burn' || act.kind === 'merge') return gather(act);
+  queueFeed(act);
+}
+
+/**
+ * Spares are burned and merged several in a row (owner, 2026-12-31: "How does this handle
+ * multiple sticker burns, both in cases of a few, and cases of a lot"): a player's first shows at
+ * once; those after it are gathered and shown together, once they've stopped for RUN_QUIET_MS,
+ * then every RUN_MS while they go on.
+ */
+const RUN_MS = 15000;
+const RUN_QUIET_MS = 6000;
+const runs = new Map(); // kind and name → { at: last shown, shown: how often, acts, timer }
+function gather(act) {
+  const key = `${act.kind} ${act.name}`;
+  let run = runs.get(key);
+  if (!run) {
+    run = { at: performance.now(), shown: 1, acts: [], timer: null };
+    runs.set(key, run);
+    showAct(groupOf([act]));
+  } else run.acts.push(act);
+  const left = run.at + RUN_MS - performance.now();
+  const wait = run.acts.length && run.shown === 1 ? Math.min(left, RUN_QUIET_MS) : left;
+  clearTimeout(run.timer);
+  run.timer = setTimeout(() => flush(key), Math.max(0, wait));
+}
+function flush(key) {
+  const run = runs.get(key);
+  if (!run?.acts.length || document.hidden) return void runs.delete(key);
+  showAct(groupOf(run.acts));
+  Object.assign(run, { at: performance.now(), shown: run.shown + 1, acts: [] });
+  run.timer = setTimeout(() => flush(key), RUN_MS);
+}
+/** Acts of one kind by one player as one: the last burn, or the best sticker merged. */
+function groupOf(acts) {
+  const worth = (a) => (a.shiny ? 10 : 0) - (RANK_ORDER[a.rarity] ?? 5);
+  const main = acts.reduce((best, a) => (a.kind === 'merge' && worth(a) < worth(best) ? best : a));
+  const coins = acts.reduce((sum, a) => sum + (Number(a.coins) || 0), 0);
+  return { ...main, acts, n: acts.length, coins };
+}
+
+/**
+ * Another player's burn or merge, played small at the scene's right beside its bubble (owner,
+ * 2026-12-31: "Would it make more sense to animate it, as much work went into animating
+ * burning/merging"): the same moving parts as the player's own (burnParts, mergeParts). One at a
+ * time, each with its bubble and one place in the queue a player; past OTHERS_MAX waiting, the
+ * oldest is only a bubble. Only a bubble too for still motion, with the scene out of sight, or while a sticker, an event or a spark
+ * round is there to press.
+ */
+const OTHERS_MAX = 3;
+const OTHERS_LOAD_MS = 4000; // the pictures' wait, then only the bubble
+const othersQueue = [];
+let othersOn = false;
+function sceneFree() {
+  if (stillMotion() || document.hidden) return false;
+  if (state.data?.beacon?.event?.on || !$('ln-drop').hidden || !$('ln-round').hidden) return false;
+  const at = $('ln-others').getBoundingClientRect();
+  return at.width > 0 && at.bottom > 0 && at.top < innerHeight;
+}
+function showAct(act) {
+  const at = othersQueue.findIndex((o) => o.name === act.name);
+  const was = othersQueue[at];
+  if (was?.kind === act.kind) othersQueue[at] = groupOf([...was.acts, ...act.acts]);
+  else {
+    if (was) queueFeed(othersQueue.splice(at, 1)[0]);
+    othersQueue.push(act);
+  }
+  if (othersQueue.length > OTHERS_MAX) queueFeed(othersQueue.shift());
+  if (!othersOn) nextOther();
+}
+async function nextOther() {
+  othersOn = true;
+  while (othersQueue.length) {
+    // (one that goes wrong never stops those after it)
+    await playOther(othersQueue.shift()).catch((err) => console.warn('Lantern:', err.message));
+    $('ln-others').replaceChildren();
+  }
+  othersOn = false;
+}
+async function playOther(act) {
+  const fx = sceneFree() ? await otherParts(act).catch(() => null) : null;
+  queueFeed(act);
+  // (looked at again: the pictures took a moment to come)
+  if (!fx || !sceneFree()) return;
+  $('ln-others').replaceChildren(fx);
+  // Not by the clock, which a phone may set back meanwhile
+  const until = performance.now() + (act.kind === 'merge' ? MERGE_MS : BURN_MS);
+  // Something to press came meanwhile: out of its way at once
+  while (performance.now() < until && sceneFree()) await new Promise((r) => setTimeout(r, 200));
+}
+/** An act's moving parts with their pictures here, or null (no picture, or too slow). */
+async function otherParts(act) {
+  const late = new Promise((r) => setTimeout(r, OTHERS_LOAD_MS, null));
+  return Promise.race([act.kind === 'merge' ? otherMerge(act) : otherBurn(act), late]);
+}
+const srcOf = (html) => /src="([^"]+)"/.exec(html)?.[1];
+async function loaded(src) {
+  const img = new Image();
+  img.src = src;
+  await img.decode();
+  return img;
+}
+async function otherMerge(act) {
+  if (!fxPic(act.sticker, act.shiny, true)) return null;
+  const used = (Array.isArray(act.used) ? act.used : []).slice(0, 5);
+  const fx = mergeParts({ ...act, used }, true);
+  const need = [...fx.querySelectorAll('img')].map((i) => i.getAttribute('src'));
+  need.push(mergeSheet(mergeTone(act.rarity, act.shiny)));
+  await Promise.all([...new Set(need)].map(loaded));
+  return fx;
+}
+/** A burn; several burn together as a fan of up to FAN_MAX of them, with "×N" past that. */
+const FAN_MAX = 5;
+async function otherBurn(act) {
+  // Each different sticker once before any comes twice
+  const kinds = new Set();
+  const drawn = act.acts.filter((a) => fxPic(a.sticker, a.shiny, true)).reverse();
+  const first = drawn.filter((a) => {
+    const kind = `${a.sticker} ${Boolean(a.shiny)}`;
+    return !kinds.has(kind) && kinds.add(kind);
+  });
+  const fan = [...first, ...drawn.filter((a) => !first.includes(a))].slice(0, FAN_MAX);
+  if (!fan.length) return null;
+  const pics = await Promise.all(fan.map((a) => loaded(srcOf(fxPic(a.sticker, a.shiny, true)))));
+  const picture = `<img src="${fanPicture(pics, fan)}" alt="">`;
+  const fx = burnParts(picture, act.coins > 0 ? coinsPop(act.coins) : '');
+  await loaded(srcOf(picture));
+  if (act.n > FAN_MAX) {
+    const count = document.createElement('b');
+    count.className = 'ln-others-count';
+    count.textContent = `×${act.n}`;
+    fx.append(count);
+  }
+  return fx;
+}
+/** Stickers side by side like a hand of cards, as ONE picture: it burns at the cost of one. */
+function fanPicture(pics, fan) {
+  const side = 440; // twice the view's 220 px
+  const c = document.createElement('canvas');
+  c.width = c.height = side;
+  const g = c.getContext('2d');
+  const n = pics.length;
+  const size = side * [0.92, 0.66, 0.6, 0.54, 0.5][n - 1];
+  pics.forEach((img, i) => {
+    const off = n > 1 ? i / (n - 1) - 0.5 : 0; // -0.5 … 0.5 across
+    const fit = size / Math.max(img.naturalWidth, img.naturalHeight);
+    const [w, h] = [img.naturalWidth * fit, img.naturalHeight * fit];
+    g.save();
+    g.translate(side / 2 + off * (side - size * 1.08), side / 2 + off * off * side * 0.3);
+    g.rotate(off * 0.5);
+    g.shadowColor = fan[i].shiny ? 'rgba(251, 191, 36, 0.9)' : 'rgba(0, 0, 0, 0.5)';
+    g.shadowBlur = fan[i].shiny ? 20 : 8;
+    g.drawImage(img, -w / 2, -h / 2, w, h);
+    g.restore();
+  });
+  return c.toDataURL('image/webp', 0.9);
+}
+
+function queueFeed(act) {
   feedQueue.push(act);
   if (feedQueue.length > FEED_MAX) feedQueue.shift();
-  if (feedQueue.length === 1) setTimeout(nextFeed, Math.max(0, feedAt + FEED_GAP_MS - Date.now()));
+  if (feedQueue.length === 1)
+    setTimeout(nextFeed, Math.max(0, feedAt + FEED_GAP_MS - performance.now()));
 }
 
 function nextFeed() {
   const act = feedQueue[0];
   if (!act) return;
-  feedAt = Date.now();
+  feedAt = performance.now();
   const box = $('ln-feed');
   const s = act.sticker && state.data?.stickers.find((x) => x.id === act.sticker);
-  const key = act.kind === 'claim' && act.shiny ? 'feed_claim_shiny' : `feed_${act.kind}`;
+  const key = `feed_${act.kind}${act.shiny && ['claim', 'merge'].includes(act.kind) ? '_shiny' : ''}`;
   // Who on the first line (only the name shortened if it's long), what they did on the second,
   // never cut (owner, 2026-12-20: a long name hid what happened). The alliance tag is left out
   // here: nearly everyone on the page is in it.
   const who = act.name.replace(/^\[[^\]]{1,8}\]\s*/, '') || act.name;
   const MARK = '\u0001';
-  const said = t(key, { name: MARK, sticker: s?.name || act.sticker || '' });
+  const named = { name: MARK, sticker: s?.name || act.sticker || '' };
+  const said =
+    act.n > 1
+      ? tn(key.replace(`feed_${act.kind}`, `feed_${act.kind}s`), act.n, named)
+      : t(key, named);
   const item = document.createElement('div');
   item.className = `ln-feed-item is-${act.kind}`;
   const face = document.createElement('span');
@@ -5914,6 +6109,12 @@ async function startPush() {
       })
       ?.catch?.(() => {});
     channel.subscribe('beacon', (msg) => takeBeacon(msg.data))?.catch?.(() => {});
+    // (what others do away from the fire: burns, merges, streak rewards)
+    channel
+      .subscribe('act', (msg) => {
+        if (state.data && msg.data?.act && typeof msg.data.act === 'object') feed(msg.data.act);
+      })
+      ?.catch?.(() => {});
     // Connected but the channel refused (a channel rule or the token's rights): no news would
     // come while the page believed it was live, so it's closed and tried again later, the page
     // asking every 30 seconds meanwhile, and the reason shown under Info

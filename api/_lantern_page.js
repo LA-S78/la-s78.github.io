@@ -778,7 +778,7 @@ export async function lanternPage(req, res, { session, steward }) {
     }
     if (action === 'lantern-mile') {
       // A streak milestone's reward (api/_lantern_miles.js); `mile`: the one the button showed
-      const out = await claimMile({ uid, name, id: String(req.body?.mile || '') });
+      const out = await claimMile({ uid, name, avatar, tab, id: String(req.body?.mile || '') });
       if (out.result === 'ok') await countMileClaim();
       const notice = mileNotice(out);
       const result = out.sticker ? { ...out, sticker: out.sticker.id } : out;
@@ -922,7 +922,7 @@ export async function lanternPage(req, res, { session, steward }) {
       });
       if (out.result === 'ok') {
         await count('burn');
-        await announceBurn({ uid, name, out, site: siteOf(req) });
+        await announceBurn({ uid, name, avatar, tab, out, site: siteOf(req) });
       }
       const result = out.result === 'ok' ? { ...out, sticker: out.sticker.id } : out;
       return answer({ result }, out.result === 'ok');
@@ -937,7 +937,15 @@ export async function lanternPage(req, res, { session, steward }) {
       });
       if (out.result === 'ok') {
         await count('merge');
-        await announceMerge({ name, from: String(req.body?.rarity || ''), out, site: siteOf(req) });
+        await announceMerge({
+          uid,
+          name,
+          avatar,
+          tab,
+          from: String(req.body?.rarity || ''),
+          out,
+          site: siteOf(req),
+        });
       }
       const result =
         out.result === 'ok'

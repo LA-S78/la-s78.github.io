@@ -154,6 +154,8 @@
   backdrop-filter: blur(3px);
 }
 .ln-feed-item.is-claim,
+.ln-feed-item.is-merge,
+.ln-feed-item.is-mile,
 .ln-feed-item.is-calmed,
 .ln-feed-item.is-caught,
 .ln-feed-item.is-dried,
@@ -203,6 +205,11 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
 }
+/* (several merges name how many and the best sticker: more lines where they're needed) */
+.ln-feed-item.is-merge .ln-feed-did {
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
 @keyframes ln-feed-rise {
   0% {
     opacity: 0;
@@ -225,6 +232,60 @@
   .ln-feed-item {
     animation-name: ln-feed-fade;
   }
+}
+/* Another player's burn or merge (js/lantern.js showAct): the sticker view's animation (drawn for
+   its 220 px) at half size, at the scene's right, a soft dark glow behind it. Nothing to press. */
+.ln-others {
+  position: absolute;
+  right: 3%;
+  bottom: 16%;
+  z-index: 3;
+  width: 110px;
+  height: 110px;
+  pointer-events: none;
+}
+.ln-others:not(:empty)::before {
+  content: '';
+  position: absolute;
+  inset: -14%;
+  background: radial-gradient(closest-side, rgba(8, 10, 18, 0.72), rgba(8, 10, 18, 0.45) 60%, transparent);
+  animation: ln-others-in 0.3s ease-out;
+}
+@keyframes ln-others-in {
+  from {
+    opacity: 0;
+  }
+}
+.ln-others > * {
+  inset: 0 auto auto 0;
+  width: 220px;
+  height: 220px;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+}
+.ln-others .ln-burn-copy img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* How many burned, past the five shown */
+.ln-others-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: rgba(36, 21, 8, 0.85);
+  color: #ffe2a3;
+  font-size: 1.9rem;
+}
+/* (readable at half size) */
+.ln-others .ln-burn-coins {
+  font-size: 1.7rem;
+}
+.ln-others .ln-burn-coins .ui-ic {
+  width: 28px;
+  height: 28px;
 }
 @keyframes ln-feed-fade {
   0%,
@@ -2024,6 +2085,26 @@
   overflow: hidden;
   font-weight: 700;
   visibility: hidden;
+}
+/* A streak reward waits there */
+.ln-tab.has-dot {
+  position: relative;
+}
+.ln-tab.has-dot::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  inset-inline-end: calc(50% - 19px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e0a63c;
+  box-shadow: 0 0 0 2px #14242d;
+}
+@media (min-width: 641px) {
+  .ln-tab.has-dot::before {
+    inset-inline-end: 5px;
+  }
 }
 .ln-tab:hover {
   color: var(--text-main);
