@@ -672,7 +672,8 @@ function draw() {
   // On the live site its buttons are real: they stand with what affects everyone, and say so
   const live = d.test === 'live';
   const home = $(live ? 'ln-stew-all' : 'ln-stew-test');
-  if ($('ln-test').parentElement !== home) home.append($('ln-test'));
+  if ($('ln-test').parentElement !== home)
+    home.insertBefore($('ln-test'), home.querySelector('.ln-wip'));
   $('ln-test-title').textContent = t(live ? 'live_title' : 'test_title');
   $('ln-test-note').textContent = t(live ? 'live_note' : 'test_note');
   $('ln-test-wipe-all').textContent = t(live ? 'live_wipe' : 'test_wipe');
@@ -4642,14 +4643,8 @@ const SHAPE_WAIT_MS = 30 * 1000;
 // What is on this screen: the light it gives (a look the page knows), or null for the real fire
 const shapeOn = { light: null, asked: 0 };
 
-/** The sign over a look ('sign/<id>'), or '' (Stewards: the board is theirs alone). */
-function signOver(look) {
-  const up = state.data?.theme?.board?.up.find((s) => s.look === look);
-  return up ? `sign/${up.sign}` : '';
-}
-
-/** The choices in the testing box: { id ('storm/indigo-black'), shown (that, or the sign over
- * it), light }, or null. */
+/** The choices in the testing box: { id ('storm/indigo-black'), light }, or null. The fire itself,
+ * even with a sign over it: the sign is a surprise for whoever stokes in it (owner, 2026-12-31). */
 function shapePicked() {
   const shape = $('ln-shape').value;
   if (!FIRE_SHAPES[shape]) return null;
@@ -4657,14 +4652,13 @@ function shapePicked() {
   const dark = $('ln-shape-dark').checked;
   const star = $('ln-shape-star').checked;
   const look = `${colour}${star ? '-starfire' : ''}${dark ? '-black' : ''}`;
-  const id = `${shape}/${look}`;
-  return { id, shown: signOver(id) || id, light: shapeLight(look) };
+  return { id: `${shape}/${look}`, light: shapeLight(look) };
 }
 
 /** The small copy of the fire picked, in the testing box (on a phone the fire is out of view). */
 function drawLook() {
   const pick = shapePicked();
-  const src = pick && shapeSrc(pick.shown, $('ln-app').dataset.lnTheme, $('ln-shape-state').value);
+  const src = pick && shapeSrc(pick.id, $('ln-app').dataset.lnTheme, $('ln-shape-state').value);
   if (src) $('ln-shape-look').src = src;
 }
 
@@ -4739,7 +4733,7 @@ async function drawShape() {
   if (!pick) return shapeOff();
   const theme = $('ln-app').dataset.lnTheme;
   const st = $('ln-shape-state').value;
-  const src = shapeSrc(pick.shown, theme, st);
+  const src = shapeSrc(pick.id, theme, st);
   note.textContent = t('shape_loading');
   const next = new Image();
   next.referrerPolicy = 'no-referrer';
@@ -4858,9 +4852,6 @@ function drawWip() {
     )
     .join('');
   pickWip();
-  // (the testing box shows the sign too)
-  if (shapeOn.light !== null) drawShape();
-  else drawLook();
 }
 const signSrc = (id) => reach(shapeSrc(`sign/${id}`, $('ln-app').dataset.lnTheme, 'steady'));
 
