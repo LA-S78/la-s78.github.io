@@ -2231,6 +2231,7 @@ lantern_engage:
   kind_dragon: Dragon endormi
   kind_cat: Chat caché
   kind_shadow: À qui est cette ombre ?
+  kind_frozen: Autocollant gelé
   races_title: Courses serrées
   races_help: Autocollants, étincelles et alimentations tombés que deux joueurs ou plus ont réclamés à quelques instants d'intervalle, sur la même période et au même endroit. Si la synchronisation est équitable, les courses gagnées restent proches de la part équitable. Les petits nombres varient beaucoup. Comptabilisé en permanence, même lorsque ce suivi est en pause.
   races_none: Aucune course n'a encore été comptabilisée.
@@ -2766,6 +2767,7 @@ lantern:
   pool_dragon: Dragon endormi
   pool_cat: Chat caché
   pool_shadow: À qui est l'ombre ?
+  pool_frozen: Autocollant gelé
   rider_label: Qui est Kek ?
   rider_note: Kek peut chevaucher le dragon. Choisissez le joueur une fois ; un changement de nom n'a pas d'importance.
   rider_none: Personne
@@ -3013,6 +3015,12 @@ lantern:
   shadow_right: 'Bien deviné : +{coins} pièces.'
   shadow_wrong: Pas cette fois.
   shadow_over: L'ombre était celle de {name} !
+  frozen_title: Un autocollant est gelé dans la glace !
+  frozen_text: 'Alimentez le feu pour le faire fondre : chaque nouvelle alimentation de joueur fait fondre davantage. Il sera perdu {when}.'
+  frozen_mine: Vous avez aidé ! L'alimentation d'un nouveau joueur fait fondre davantage. Il sera perdu {when}.
+  frozen_pct: "{pct}% fondu"
+  frozen_free: 'La glace a fondu ! +{coins} pièces chacun : {names}.'
+  frozen_left: La glace n'a pas fondu à temps. L'autocollant est perdu.
   feed_handful: "{name} a pris une poignée d'or"
   imps_title: Bataille de boules de neige !
   imps_text: Frappez les diablotins du givre avant qu'ils ne lancent des boules de neige sur le feu {when}.
@@ -3038,6 +3046,7 @@ lantern:
   test_dragon: Dragon endormi maintenant
   test_cat: Chat caché maintenant
   test_shadow: "« À qui est l'ombre ? » maintenant"
+  test_frozen: Autocollant gelé maintenant
   test_imps: Bataille de boules de neige maintenant
   test_torches: Lanternes de signalisation maintenant
   test_chest: Coffre scellé maintenant

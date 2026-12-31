@@ -2231,6 +2231,7 @@ lantern_engage:
   kind_dragon: Schlafender Drache
   kind_cat: Versteckte Katze
   kind_shadow: Wessen Schatten?
+  kind_frozen: Eingefrorener Sticker
   races_title: Knappe Rennen
   races_help: Gefallene Sticker, Funken und Schür-Aktionen, die zwei oder mehr Spieler innerhalb eines Augenblicks nacheinander ausgelöst haben, über denselben Zeitraum, basierend auf ihrem Standort. Wenn das Timing fair ist, bleibt die Anzahl der gewonnenen Rennen nahe am fairen Anteil. Kleine Zahlen schwanken stark. Wird durchgehend gezählt, auch wenn dieser Tracker pausiert ist.
   races_none: Noch keine Rennen gezählt.
@@ -2766,6 +2767,7 @@ lantern:
   pool_dragon: Schlafender Drache
   pool_cat: Versteckte Katze
   pool_shadow: Wessen Schatten?
+  pool_frozen: Eingefrorener Sticker
   rider_label: Wer ist Kek?
   rider_note: Kek kann auf dem Drachen reiten. Wähle den Spieler einmal aus; eine Namensänderung spielt keine Rolle.
   rider_none: Niemand
@@ -3013,6 +3015,12 @@ lantern:
   shadow_right: 'Du hattest recht: +{coins} Münzen.'
   shadow_wrong: Dieses Mal nicht.
   shadow_over: Der Schatten war {name}!
+  frozen_title: Ein Sticker ist in Eis eingefroren!
+  frozen_text: 'Schüre das Feuer, um ihn zu schmelzen: das Schüren jedes neuen Spielers schmilzt am meisten. Er geht {when} verloren.'
+  frozen_mine: Du hast geholfen! Das Schüren eines neuen Spielers schmilzt am meisten. Er geht {when} verloren.
+  frozen_pct: "{pct}% geschmolzen"
+  frozen_free: 'Das Eis ist geschmolzen! Je +{coins} Münzen: {names}.'
+  frozen_left: Das Eis ist nicht rechtzeitig geschmolzen. Der Sticker ist verloren.
   feed_handful: "{name} hat eine Handvoll Gold genommen"
   imps_title: Schneeballschlacht!
   imps_text: Triff die Frostkobolde, bevor sie das Feuer {when} mit Schneebällen bewerfen.
@@ -3038,6 +3046,7 @@ lantern:
   test_dragon: Schlafender Drache jetzt
   test_cat: Versteckte Katze jetzt
   test_shadow: Wessen Schatten? jetzt
+  test_frozen: Eingefrorenen Sticker jetzt
   test_imps: Schneeballschlacht jetzt
   test_torches: Signallaternen jetzt
   test_chest: Versiegelte Truhe jetzt
