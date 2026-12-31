@@ -147,6 +147,7 @@ api_lantern:
   push_shadow: Un'ombra si staglia accanto al fuoco. Di chi è?
   push_frozen: Un adesivo è congelato nel ghiaccio! Alimenta il fuoco per scioglierlo.
   push_cracker: Cracker accanto al fuoco! Servono due persone per tirarlo.
+  push_swap: Uno scambio di regali accanto al fuoco! Mettine uno e prendi quello di qualcun altro.
   push_cat: Un gatto si nasconde accanto al fuoco. Riesci a trovarlo?
   push_imps: Folletti del gelo! Colpiscili prima che lancino palle di neve sul fuoco.
   push_low: "🔥 Il fuoco sta per spegnersi: circa {n} min di olio rimasti. Alimentalo!"
@@ -568,6 +569,18 @@ bot_lantern:
   cracker_already: "🎉 Hai già tirato il tuo. Gli altri sono per qualcun altro!"
   cracker_holding: "🎉 Ne stai tenendo uno. Qualcun altro deve tirare l'altra estremità!"
   cat_already: "🐈 Hai fatto la tua scelta. Ora aspetta che il gatto esca!"
+  swap_on: "🎁 **Scambio di regali!** Metti un regalo nel mucchio per {cost} monete e ottieni quello di qualcun altro, con almeno lo stesso valore all'interno. Scegli la confezione. Vengono aperti {when}."
+  swap_pile: 'Regali nel mucchio: {n}.'
+  swap_red: Rosso
+  swap_green: Verde
+  swap_blue: Blu
+  swap_brown: Marrone
+  swap_already: "🎁 Il tuo regalo è nel mucchio. Ora aspetta che vengano aperti!"
+  swap_over: "🎁 Regali scambiati: {n}."
+  swap_got: "{name} ha ricevuto 🪙 {coins} da {from}"
+  swap_merchant: "{name} ha ricevuto 🪙 {coins} dal mercante della carovana"
+  swap_more: e altri {n}
+  swap_nobody: "🎁 Nessuno ha messo un regalo nel mucchio stavolta."
   imps_on: "❄️ **Battaglia a palle di neve!** Colpisci i folletti del gelo prima che lancino palle di neve sul fuoco {when}. Hai {balls} palle di neve."
   imps_all: "❄️ Tutti i folletti del gelo sono stati scacciati! 🪙 +{coins} ciascuno per {names}."
   imps_some: "❄️ Folletti del gelo scacciati: {sent} su {all}. 🪙 +{coins} ciascuno per {names}."
@@ -979,6 +992,10 @@ bot_lantern:
   n_cracker_held: "🎉 Stai tenendo un cracker. Quando qualcuno tirerà l'altra estremità, riceverete entrambi qualcosa!"
   n_cracker_big: "💥 BANG! Hai ottenuto la metà più grande e una corona di carta: 🪙 +{coins} · +{xp} XP"
   n_cracker_small: "💥 BANG! Hai ottenuto la metà più piccola: 🪙 +{coins} · +{xp} XP"
+  n_swap_red: "🎁 Il tuo regalo rosso è nel mucchio (🪙 -{cost}). Riceverai quello di qualcun altro quando verranno aperti! +{xp} XP"
+  n_swap_green: "🎁 Il tuo regalo verde è nel mucchio (🪙 -{cost}). Riceverai quello di qualcun altro quando verranno aperti! +{xp} XP"
+  n_swap_blue: "🎁 Il tuo regalo blu è nel mucchio (🪙 -{cost}). Riceverai quello di qualcun altro quando verranno aperti! +{xp} XP"
+  n_swap_brown: "🎁 Il tuo regalo marrone è nel mucchio (🪙 -{cost}). Riceverai quello di qualcun altro quando verranno aperti! +{xp} XP"
   n_shadow: "👤 Hai scelto {pick}. La risposta arriva allo scadere del tempo! +{xp} XP"
   n_melt_first: "🧊 Il ghiaccio è sciolto al {pct}%! +{xp} XP"
   n_melt: "🧊 Il ghiaccio è sciolto al {pct}%!"
@@ -1285,6 +1302,7 @@ bot_practice:
   kind_frozen: Adesivo congelato
   kind_imps: Battaglia a palle di neve
   kind_cracker: Cracker
+  kind_swap: Scambio di doni
   kind_works: Fuochi d'artificio
   kind_sticker: Adesivo caduto
   kind_sparks: Round di scintille

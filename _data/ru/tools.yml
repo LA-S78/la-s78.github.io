@@ -2250,6 +2250,7 @@ lantern_engage:
   kind_works: Фейерверк
   kind_imps: Снежки
   kind_cracker: Крекеры
+  kind_swap: Обмен подарками
   kind_dragon: Спящий дракон
   kind_cat: Прячущийся кот
   kind_shadow: Чья тень?
@@ -2412,6 +2413,7 @@ coins_card:
   spent_title: Титулы
   spent_ember: Стили углей
   spent_shiny: Блестящие достижения
+  spent_events: Караваны, сухой хворост и подарки
   spent_reroll: Перебросы
   event_kindling: Сухой хворост
   figure_21: Ворон
@@ -2799,6 +2801,7 @@ lantern:
   pool_winter_note: В сценах «Рождество» и «Новый год»
   pool_imps: Игра в снежки
   pool_cracker: Хлопушки
+  pool_swap: Обмен подарками
   pool_newyear: Новый год
   pool_newyear_note: В сцене «Новый год»
   pool_works: Фейерверки
@@ -3079,6 +3082,24 @@ lantern:
   cracker_yours_small: 'Житель деревни потянул вашу хлопушку. Ваша половинка: +{coins} монет.'
   feed_cracker: "{name} держит хлопушку"
   feed_cracked: "{name} взорвал(а) хлопушку"
+  swap_title: Обмен подарками!
+  swap_text: Положите подарок в общую кучу за {cost} монет и получите чужой, в котором будет не меньше. Выберите упаковку. Открытие {when}.
+  swap_mine: Ваш подарок в куче. Вы получите другой {when}.
+  swap_red: Красная
+  swap_green: Зеленая
+  swap_blue: Синяя
+  swap_brown: Коричневая
+  swap_count: 'Подарков в куче: {n}'
+  swap_open: Подарки открыты!
+  swap_from: Ваш подарок был от {name}.
+  swap_from_merchant: Ваш подарок был от торговца каравана.
+  swap_tag: От {name}
+  swap_tag_merchant: От торговца
+  swap_over: 'Подарков обменено: {n}.'
+  swap_yours: 'Ваш подарок от {name}: +{coins} монет.'
+  swap_yours_merchant: 'Ваш подарок от торговца каравана: +{coins} монет.'
+  swap_nobody: В этот раз никто не положил подарок в кучу.
+  feed_swap: "{name} положил(а) подарок в кучу"
   feed_handful: "{name} взял(а) горсть золота"
   imps_title: Игра в снежки!
   imps_text: Поразите морозных бесов, прежде чем они закидают огонь снежками {when}.
@@ -3107,6 +3128,7 @@ lantern:
   test_frozen: Замороженная наклейка сейчас
   test_imps: Игра в снежки сейчас
   test_cracker: Хлопушки сейчас
+  test_swap: Обмен подарками сейчас
   test_torches: Сигнальные фонари сейчас
   test_chest: Запечатанный сундук сейчас
   test_wipe: Сбросить тестовую игру

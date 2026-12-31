@@ -2229,6 +2229,7 @@ lantern_engage:
   kind_works: Havai fişek
   kind_imps: Kartopu savaşı
   kind_cracker: Çatapatlar
+  kind_swap: Hediye takası
   kind_dragon: Uyuyan ejderha
   kind_cat: Saklanan kedi
   kind_shadow: Kimin gölgesi?
@@ -2391,6 +2392,7 @@ coins_card:
   spent_title: Unvanlar
   spent_ember: Köz stilleri
   spent_shiny: Parlak başarımlar
+  spent_events: Kervanlar, kuru çıra ve hediyeler
   spent_reroll: Yeniden zar atma
   event_kindling: Kuru çıra
   figure_21: Kuzgun
@@ -2777,6 +2779,7 @@ lantern:
   pool_winter_note: Noel ve Yeni Yıl sahnelerinde
   pool_imps: Kartopu savaşı
   pool_cracker: Çatapatlar
+  pool_swap: Hediye takası
   pool_newyear: Yeni Yıl
   pool_newyear_note: Yeni Yıl sahnesinde
   pool_works: Havai Fişekler
@@ -3054,6 +3057,24 @@ lantern:
   cracker_yours_small: 'Bir köylü sizinkiyle çekti. Sizin parçanız: +{coins} jeton.'
   feed_cracker: "{name} bir çatapat uzatıyor"
   feed_cracked: "{name} bir çatapat çekti"
+  swap_title: Hediye takası!
+  swap_text: "{cost} jeton karşılığında yığına bir hediye koyun ve en az o değerde başka birininkini alın. Ambalajınızı seçin. Hediyeler {when} açılacak."
+  swap_mine: Hediyeniz yığında. Başkasınınkini {when} alacaksınız.
+  swap_red: Kırmızı
+  swap_green: Yeşil
+  swap_blue: Mavi
+  swap_brown: Kahverengi
+  swap_count: 'Yığındaki hediyeler: {n}'
+  swap_open: Hediyeler açıldı!
+  swap_from: Hediyeniz {name}'den geldi.
+  swap_from_merchant: Hediyeniz kervan tüccarından geldi.
+  swap_tag: "{name}'den"
+  swap_tag_merchant: Tüccardan
+  swap_over: 'Takas edilen hediye: {n}.'
+  swap_yours: 'Sizinki {name}''den geldi: +{coins} jeton.'
+  swap_yours_merchant: 'Sizinki kervan tüccarından geldi: +{coins} jeton.'
+  swap_nobody: Bu sefer yığına kimse hediye koymadı.
+  feed_swap: "{name} yığına bir hediye koydu"
   feed_handful: "{name} bir avuç altın aldı"
   imps_title: Kartopu savaşı!
   imps_text: Don cüceleri {when} ateşi kartopuna tutmadan önce onları vurun.
@@ -3082,6 +3103,7 @@ lantern:
   test_frozen: Şimdi donmuş çıkartma
   test_imps: Şimdi kartopu savaşı
   test_cracker: Şimdi çatapatlar
+  test_swap: Şimdi hediye takası
   test_torches: Şimdi sinyal fenerleri
   test_chest: Şimdi mühürlü sandık
   test_wipe: Test oyununu sil

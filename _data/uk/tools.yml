@@ -2250,6 +2250,7 @@ lantern_engage:
   kind_works: Феєрверки
   kind_imps: Снігова битва
   kind_cracker: Крекери
+  kind_swap: Обмін подарунками
   kind_dragon: Сплячий дракон
   kind_cat: Кіт, що ховається
   kind_shadow: Чия тінь?
@@ -2412,6 +2413,7 @@ coins_card:
   spent_title: Титули
   spent_ember: Стилі вуглин
   spent_shiny: Блискучі досягнення
+  spent_events: Каравани, сухий хмиз і подарунки
   spent_reroll: Перекидання
   event_kindling: Сухий хмиз
   figure_21: Крук
@@ -2799,6 +2801,7 @@ lantern:
   pool_winter_note: У різдвяній і новорічній сценах
   pool_imps: Гра в сніжки
   pool_cracker: Крекери
+  pool_swap: Обмін подарунками
   pool_newyear: Новий рік
   pool_newyear_note: У новорічній сцені
   pool_works: Феєрверк
@@ -3079,6 +3082,24 @@ lantern:
   cracker_yours_small: 'Селянин потягнув ваш разом із вами. Ваша половина: +{coins} монет.'
   feed_cracker: "{name} пропонує крекер"
   feed_cracked: "{name} потягнув(ла) крекер"
+  swap_title: Обмін подарунками!
+  swap_text: Покладіть подарунок у купу за {cost} монет і отримайте інший, у якому щонайменше стільки ж. Оберіть упаковку. Їх відкриють {when}.
+  swap_mine: Ваш подарунок у купі. Ви отримаєте чужий {when}.
+  swap_red: Червона
+  swap_green: Зелена
+  swap_blue: Синя
+  swap_brown: Коричнева
+  swap_count: 'Подарунків у купі: {n}'
+  swap_open: Подарунки відкрито!
+  swap_from: Ваш подарунок був від {name}.
+  swap_from_merchant: Ваш подарунок був від торговця з каравану.
+  swap_tag: Від {name}
+  swap_tag_merchant: Від торговця
+  swap_over: 'Подарунками обмінялися: {n}.'
+  swap_yours: 'Ваш був від {name}: +{coins} монет.'
+  swap_yours_merchant: 'Ваш був від торговця з каравану: +{coins} монет.'
+  swap_nobody: Цього разу ніхто не поклав подарунок у купу.
+  feed_swap: "{name} поклав(ла) подарунок у купу"
   feed_handful: "{name} взяв(ла) жменю золота"
   imps_title: Гра в сніжки!
   imps_text: Влучте в морозних бісів, перш ніж вони закидають вогонь сніжками {when}.
@@ -3107,6 +3128,7 @@ lantern:
   test_frozen: Заморожена наклейка зараз
   test_imps: Гра в сніжки зараз
   test_cracker: Крекери зараз
+  test_swap: Обмін подарунками зараз
   test_torches: Сигнальні ліхтарі зараз
   test_chest: Запечатана скриня зараз
   test_wipe: Скинути тестову гру

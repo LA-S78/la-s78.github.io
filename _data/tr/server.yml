@@ -147,6 +147,7 @@ api_lantern:
   push_shadow: Ateşin yanında bir gölge duruyor. Kimin gölgesi?
   push_frozen: Bir çıkartma buzun içinde donmuş! Eritmek için ateşi körükleyin.
   push_cracker: Ateşin başında krakerler! Birini çekmek için iki kişi gerekir.
+  push_swap: Ateş başında hediye değişimi! Bir tane koyun, başkasınınkini alın.
   push_cat: Ateşin yanında bir kedi saklanıyor. Onu bulabilir misiniz?
   push_imps: Don cüceleri! Ateşi kartopuna tutmadan önce onları vurun.
   push_low: "🔥 Ateş neredeyse söndü: yaklaşık {n} dakikalık yağ kaldı. Körükleyin!"
@@ -568,6 +569,18 @@ bot_lantern:
   cracker_already: "🎉 Kendi çatapatını çektin. Diğerleri başkaları için!"
   cracker_holding: "🎉 Bir tane tutuyorsun. Başka birinin diğer ucunu çekmesi lazım!"
   cat_already: "🐈 Tahmininizi yaptınız. Şimdi kedinin çıkmasını bekleyin!"
+  swap_on: "🎁 **Hediye takası!** {cost} jeton karşılığında yığına bir hediye koyun ve en az o kadar değerli başka birinin hediyesini alın. Paketinizi seçin. {when} açılacaklar."
+  swap_pile: 'Yığındaki hediyeler: {n}.'
+  swap_red: Kırmızı
+  swap_green: Yeşil
+  swap_blue: Mavi
+  swap_brown: Kahverengi
+  swap_already: "🎁 Hediyen yığında. Şimdi açılmalarını bekle!"
+  swap_over: "🎁 Değiş tokuş edilen hediyeler: {n}."
+  swap_got: "{name}, {from} kişisinden 🪙 {coins} aldı"
+  swap_merchant: "{name}, kervan tüccarından 🪙 {coins} aldı"
+  swap_more: ve {n} tane daha
+  swap_nobody: "🎁 Bu sefer yığına kimse hediye koymadı."
   imps_on: "❄️ **Kartopu savaşı!** Don cüceleri {when} ateşi kartopuna tutmadan önce onları vurun. {balls} kartopunuz var."
   imps_all: "❄️ Tüm don cüceleri kovuldu! {names} için kişi başı 🪙 +{coins}."
   imps_some: "❄️ Kovulan don cüceleri: {sent}/{all}. {names} için kişi başı 🪙 +{coins}."
@@ -979,6 +992,10 @@ bot_lantern:
   n_cracker_held: "🎉 Bir çatapat tutuyorsun. Biri diğer ucunu çektiğinde ikiniz de bir şeyler alırsınız!"
   n_cracker_big: "💥 GÜM! Büyük yarıyı ve kağıttan tacı aldın: 🪙 +{coins} · +{xp} XP"
   n_cracker_small: "💥 GÜM! Küçük yarıyı aldın: 🪙 +{coins} · +{xp} XP"
+  n_swap_red: "🎁 Kırmızı hediyen yığında (🪙 -{cost}). Açıldıklarında başkasınınkini alacaksın! +{xp} XP"
+  n_swap_green: "🎁 Yeşil hediyen yığında (🪙 -{cost}). Açıldıklarında başkasınınkini alacaksın! +{xp} XP"
+  n_swap_blue: "🎁 Mavi hediyen yığında (🪙 -{cost}). Açıldıklarında başkasınınkini alacaksın! +{xp} XP"
+  n_swap_brown: "🎁 Kahverengi hediyen yığında (🪙 -{cost}). Açıldıklarında başkasınınkini alacaksın! +{xp} XP"
   n_shadow: "👤 Tahmininiz: {pick}. Cevap süre dolunca açıklanacak! +{xp} XP"
   n_melt_first: "🧊 Buzun {pct}%'si eridi! +{xp} XP"
   n_melt: "🧊 Buzun {pct}%'si eridi!"
@@ -1285,6 +1302,7 @@ bot_practice:
   kind_frozen: Donmuş çıkartma
   kind_imps: Kartopu savaşı
   kind_cracker: Krakerler
+  kind_swap: Hediye takası
   kind_works: Havai Fişekler
   kind_sticker: Düşen çıkartma
   kind_sparks: Kıvılcım turu

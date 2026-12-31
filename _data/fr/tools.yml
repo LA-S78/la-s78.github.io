@@ -2229,6 +2229,7 @@ lantern_engage:
   kind_works: Feux d'artifice
   kind_imps: Bataille de boules de neige
   kind_cracker: Pétards
+  kind_swap: Échange de cadeaux
   kind_dragon: Dragon endormi
   kind_cat: Chat caché
   kind_shadow: À qui est cette ombre ?
@@ -2391,6 +2392,7 @@ coins_card:
   spent_title: Titres
   spent_ember: Styles de braises
   spent_shiny: Succès brillants
+  spent_events: Caravanes, petit bois et cadeaux
   spent_reroll: Relances
   event_kindling: Petit bois
   figure_21: Corbeau
@@ -2777,6 +2779,7 @@ lantern:
   pool_winter_note: Dans les scènes de Noël et du Nouvel An
   pool_imps: Bataille de boules de neige
   pool_cracker: Crackers
+  pool_swap: Échange de cadeaux
   pool_newyear: Nouvel An
   pool_newyear_note: Dans la scène du Nouvel An
   pool_works: Feux d'artifice
@@ -3054,6 +3057,24 @@ lantern:
   cracker_yours_small: 'Un villageois a tiré le vôtre avec vous. Votre moitié : +{coins} pièces.'
   feed_cracker: "{name} tient un cracker"
   feed_cracked: "{name} a tiré un cracker"
+  swap_title: Échange de cadeaux !
+  swap_text: Placez un cadeau dans la pile pour {cost} pièces et recevez celui de quelqu'un d'autre, contenant au moins autant de valeur. Choisissez votre emballage. Ils sont ouverts {when}.
+  swap_mine: Votre cadeau est dans la pile. Vous recevrez celui de quelqu'un d'autre {when}.
+  swap_red: Rouge
+  swap_green: Vert
+  swap_blue: Bleu
+  swap_brown: Marron
+  swap_count: 'Cadeaux dans la pile : {n}'
+  swap_open: Les cadeaux sont ouverts !
+  swap_from: Votre cadeau venait de {name}.
+  swap_from_merchant: Votre cadeau venait du marchand de la caravane.
+  swap_tag: De {name}
+  swap_tag_merchant: Du marchand
+  swap_over: 'Cadeaux échangés : {n}.'
+  swap_yours: 'Le vôtre venait de {name} : +{coins} pièces.'
+  swap_yours_merchant: 'Le vôtre venait du marchand de la caravane : +{coins} pièces.'
+  swap_nobody: Personne n'a mis de cadeau dans la pile cette fois.
+  feed_swap: "{name} a mis un cadeau dans la pile"
   feed_handful: "{name} a pris une poignée d'or"
   imps_title: Bataille de boules de neige !
   imps_text: Frappez les diablotins du givre avant qu'ils ne lancent des boules de neige sur le feu {when}.
@@ -3082,6 +3103,7 @@ lantern:
   test_frozen: Autocollant gelé maintenant
   test_imps: Bataille de boules de neige maintenant
   test_cracker: Crackers maintenant
+  test_swap: Échange de cadeaux maintenant
   test_torches: Lanternes de signalisation maintenant
   test_chest: Coffre scellé maintenant
   test_wipe: Effacer le jeu de test
