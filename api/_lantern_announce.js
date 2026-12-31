@@ -291,7 +291,10 @@ function later(tell, what) {
   return waitUntil ? Promise.resolve() : run;
 }
 
-/** The pages' live feed: who burned or merged, and the sticker (burned, or the new one). */
+/**
+ * The pages' live feed: who burned or merged, and the sticker (burned, or the new one); for the
+ * animation (js/lantern.js showAct), a burn's coins, and a merge's new rarity and copies used.
+ */
 const tellPages = (kind, { uid, name, avatar, tab, out, env }) =>
   announceAct(
     actOf(
@@ -300,6 +303,12 @@ const tellPages = (kind, { uid, name, avatar, tab, out, env }) =>
       {
         sticker: out.sticker?.id || out.sticker,
         shiny: Boolean(out.shiny),
+        ...(kind === 'burn'
+          ? { coins: out.gained }
+          : {
+              rarity: out.rarity,
+              used: out.used.map((u) => ({ sticker: u.sticker?.id || u.sticker, n: u.n })),
+            }),
       },
     ),
     { env },
