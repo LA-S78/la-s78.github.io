@@ -92,7 +92,6 @@ alliance_plan:
 map_session:
   board_officers: Solo los R4, los R5 y los Administradores pueden ver la pizarra de planificación.
   board_already: Ya hay una pizarra de planificación abierta para este mapa.
-  board_month_full: Las pizarras de planificación han agotado el cupo gratuito de este mes. Volverán el mes que viene.
   board_none: No hay ninguna pizarra de planificación abierta para este mapa.
   board_failed: No se pudo acceder a la pizarra de planificación. Inténtalo de nuevo en un momento.
   board_not_listed: Tu alianza no está en el orden de alianzas de esta pizarra.

@@ -25,10 +25,10 @@ and mention nobody.
 
 ## Opening the board
 
-- [ ] Territory map (website or Activity) → Season 2 → **Plan together**.
+- [ ] Territory map (website or Activity) → Season 2 → **Join** → **Start again** (the board is always open).
 - [ ] Rules: **Rounds**, 1 or 2 picks per turn, **turn timer 4 or 8 hours**, **Ping each turn
       in Discord** on.
-- [ ] **Open board**. The first alliance is pinged within seconds.
+- [ ] **Start again**, and confirm. The first alliance is pinged within seconds.
 
 ## Day 1
 
@@ -82,9 +82,9 @@ Notes, day 2:
 
 ## Ending the test
 
-- [ ] **Close board.** A copy is saved, so the real planning can start from "The last closed
+- [ ] **Start again**, on Free pick. A copy is saved, so the real planning can start from "The last closed
       board".
-- [ ] Sent as a proposal, if the plan is worth keeping; otherwise just closed.
+- [ ] Sent as a proposal, if the plan is worth keeping; otherwise just started again.
 - [ ] Noted this month's use after the test: ____ %
 - [ ] Asked the testers: did the ping times make sense to them? Was anything confusing?
 
