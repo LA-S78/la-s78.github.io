@@ -113,7 +113,10 @@ public class SiteActivity extends Activity {
     }
     if (at == null || !"https".equals(at.getScheme()) || !"la-s78.app".equals(at.getAuthority()))
       at = Uri.parse(Settings.page(""));
-    return at.buildUpon().appendQueryParameter("app", "android").build(); // js/main.js
+    return at.buildUpon() // js/main.js
+        .appendQueryParameter("app", "android")
+        .appendQueryParameter("links", "1") // this version has ThemeActivity
+        .build();
   }
 
   /**
