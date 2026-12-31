@@ -130,6 +130,7 @@ api_lantern:
   steward_tools_off: Les outils d'intendant du jeu sont désactivés pendant que le jeu est testé (LANTERN_STEWARD_TOOLS dans Vercel).
   theme_denied: Seuls les intendants peuvent changer le thème.
   pool_denied: Seuls les intendants peuvent activer ou désactiver les événements.
+  sign_denied: Seuls les intendants peuvent utiliser le tableau des travaux en cours.
   push_title: Gardez la lanterne allumée
   push_round: "✨ Des étincelles montent de la balise ! Attrapez-les maintenant."
   push_gale: Un coup de vent souffle ! Aidez à protéger la flamme.

@@ -728,7 +728,10 @@ won't show. The game does nothing with it. **Pause** stops recording.
 players did over the last 7 or 30 days, split by the website, the Activity and Discord: how
 many different players, page opens, stokes, stickers claimed and claims pressed too late, the
 average time from a sticker falling to its claim, sparks caught, rerolls, the shop and so on,
-the busiest hours (UTC) and the players each day. Player counts are estimates and no IDs or
+the busiest hours (UTC) and the players each day. Its **Events** table (counted even while the tracker
+is paused) shows, for each kind of event, how often it ran, how many players joined on average, what
+share of those about that was, how often it went well and where they joined
+(`api/_lantern_results.js`). Player counts are estimates and no IDs or
 names are kept; each day's figures are dropped after 31 days. To stop it, ask Claude to remove
 `api/_lantern_engage.js` and its card. Its **Sticker timing** switch (on unless turned off)
 holds a sticker that just fell back from the website until a quarter of a second after Discord accepts
@@ -1126,6 +1129,16 @@ to `LOOKS` in `api/_lantern_looks.js`, `SHAPE_LOOKS` in `js/lantern.js`, `SHAPE_
 `api/_lantern_profile.js`, `COVER_PAGES` in `api/_lantern_book.js`, the sizes in
 `_css/portal/77-lantern.css` and its `look_frame_…` and `look_cover_…` names in `tools.yml` and
 `server.yml`. The trader sells them by himself in that shape's weeks. Changed pictures go in `v2`.
+
+**9. Add a sign to the WIP board**
+
+The WIP board (the Fire tab's **Steward tools**, under **Affects everyone**) hangs a sign over a fire
+that isn't finished. To add a sign, send Claude the picture: the sign on a plain background of one
+colour that isn't used in it. Claude cuts it out, uploads it to `lantern/signs/v1/<name>/` in the
+store, laid out as a fire shape's look (`brazier-<strength>.webp`, `christmas/` and `newyear/`, and
+`<scene>/post-<strength>.webp` for Discord), and adds a line to `SIGNS` in `api/_lantern_flames.js`.
+Discord's pictures and the plain brazier need 24 frames, even of a still sign: events draw their
+moving parts over them. The name is small letters and hyphens. A changed picture needs a new name.
 
 ## Test on dev.la-s78.app (test data)
 

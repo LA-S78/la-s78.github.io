@@ -115,6 +115,7 @@ const LIVE_TESTS = [
   'imps',
   'dragon',
   'cat',
+  'shadow',
   'torches',
   'chest',
   'end',
@@ -671,7 +672,8 @@ function draw() {
   // On the live site its buttons are real: they stand with what affects everyone, and say so
   const live = d.test === 'live';
   const home = $(live ? 'ln-stew-all' : 'ln-stew-test');
-  if ($('ln-test').parentElement !== home) home.append($('ln-test'));
+  if ($('ln-test').parentElement !== home)
+    home.insertBefore($('ln-test'), home.querySelector('.ln-wip'));
   $('ln-test-title').textContent = t(live ? 'live_title' : 'test_title');
   $('ln-test-note').textContent = t(live ? 'live_note' : 'test_note');
   $('ln-test-wipe-all').textContent = t(live ? 'live_wipe' : 'test_wipe');
@@ -1611,6 +1613,7 @@ const eventTitle = (ev) =>
           imps: 'imps_title',
           dragon: 'dragon_title',
           cat: 'cat_title',
+          shadow: 'shadow_title',
           torches: 'torches_title',
           chest: 'chest_title',
         }[ev.kind] || 'thief_title',
@@ -1639,10 +1642,14 @@ function drawEvent() {
   // (the fireworks' stays while they're in the sky, the imps' until their last
   // snowball lands, the cat's until it's out: its outcome takes its place)
   const open = Boolean(
-    ev?.on || worksUp(ev) || (ev?.kind === 'imps' && impsBusy(ev)) || catLeaping(ev),
+    ev?.on ||
+      worksUp(ev) ||
+      (ev?.kind === 'imps' && impsBusy(ev)) ||
+      catLeaping(ev) ||
+      shadeTold(ev),
   );
   box.hidden = !open;
-  if (!['imps', 'dragon', 'cat'].includes(ev?.kind) || !open) {
+  if (!['imps', 'dragon', 'cat', 'shadow'].includes(ev?.kind) || !open) {
     $('ln-event-said').textContent = '';
     for (const el of [$('ln-event-title'), $('ln-event-text'), box]) el.style.minHeight = '';
   }
@@ -1766,6 +1773,24 @@ function drawEvent() {
         const cls = `${ev.mine === i + 1 ? ' is-mine' : ''}${ev.home === i ? ' is-home' : ''}`;
         const name = esc(t(`cat_${id}`));
         return `<button type="button" class="btn ln-ev-btn ln-hide${cls}" data-ev="cat" data-spot="${i}" aria-label="${name}" title="${name}" aria-pressed="${ev.mine === i + 1}"${ev.mine || over ? ' disabled' : ''}><img src="${EVENT_ART}hide-${i}.webp" alt="" width="300" height="${[390, 350, 303, 333][i]}"></button>`;
+      })
+      .join('');
+    holdBox(box, ev);
+  } else if (ev.kind === 'shadow') {
+    // A button a name; once it's told, the right one lit
+    const name = ev.on ? '' : ev.choices[ev.home];
+    const right = ev.mine === ev.home + 1;
+    $('ln-event-title').textContent = ev.on ? eventTitle(ev) : t('shadow_was', { name });
+    $('ln-event-text').textContent = ev.on
+      ? t(ev.mine ? 'shadow_mine' : 'shadow_text', { when: until })
+      : ev.mine
+        ? t(right ? 'shadow_right' : 'shadow_wrong', { coins: ev.bonus })
+        : '';
+    acts.innerHTML = ev.choices
+      .map((who, i) => {
+        const cls = `${ev.mine === i + 1 ? ' is-mine' : ''}${!ev.on && ev.home === i ? ' is-right' : ''}`;
+        const off = ev.mine || !ev.on || serverNow() >= ev.until;
+        return `<button type="button" class="btn ln-ev-btn ln-who${cls}" data-ev="shadow" data-spot="${i}" aria-pressed="${ev.mine === i + 1}"${off ? ' disabled' : ''}>${esc(who)}</button>`;
       })
       .join('');
     holdBox(box, ev);
@@ -1903,19 +1928,24 @@ function eventOutcome(ev) {
                   ? dragonOutcome(ev)
                   : ev.kind === 'cat'
                     ? catOutcome(ev, names)
-                    : ev.kind === 'torches'
-                      ? solved
-                        ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
-                        : t('torches_dark')
-                      : ev.kind === 'chest'
-                        ? chestOutcome(ev, solved, names)
-                        : ev.kind === 'gale'
-                          ? solved
-                            ? t('gale_calmed', { names })
-                            : t('gale_passed')
-                          : ev.caught
-                            ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-                            : t('thief_escaped');
+                    : ev.kind === 'shadow'
+                      ? shadeOutcome(ev, names)
+                      : ev.kind === 'torches'
+                        ? solved
+                          ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', {
+                              oil: ev.oil,
+                              names,
+                            })
+                          : t('torches_dark')
+                        : ev.kind === 'chest'
+                          ? chestOutcome(ev, solved, names)
+                          : ev.kind === 'gale'
+                            ? solved
+                              ? t('gale_calmed', { names })
+                              : t('gale_passed')
+                            : ev.caught
+                              ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+                              : t('thief_escaped');
   // (a wish's or a grab's own sticker was told with it: again here, it would read as a second one)
   const gifts = (ev.gifts || [])
     .filter((g) => !(OWN_GIFTS.includes(ev.kind) && g.mine))
@@ -1962,6 +1992,8 @@ function tellEnded(ev) {
   if (ev?.kind === 'imps' && !ev.on && impsBusy(ev)) return;
   // (nor where the cat was before it's out)
   if (catLeaping(ev)) return;
+  // (the shadow's box tells first whose it was)
+  if (shadeTold(ev)) return;
   if (!ev || ev.on || state.toldEnd === ev.at || stored(TOLD_END_KEY) === String(ev.at)) return;
   toldEnd(ev.at);
   if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
@@ -1984,6 +2016,10 @@ const icon = (name, w, h) =>
 /** Where the cat was, and who guessed right. */
 const catOutcome = (ev, names) =>
   `${t(`cat_was_${ev.places[ev.home]}`)} ${names ? t('cat_right', { names, coins: ev.bonus }) : t('cat_nobody')}`;
+
+/** Whose the shadow was, and who guessed right. */
+const shadeOutcome = (ev, names) =>
+  `${t('shadow_over', { name: ev.choices[ev.home] })} ${names ? t('cat_right', { names, coins: ev.bonus }) : t('cat_nobody')}`;
 
 /** How the dragon's visit ended, and who has gold from it. */
 function dragonOutcome(ev) {
@@ -2885,6 +2921,41 @@ function pressCat(e) {
   if (btn && !btn.disabled) helpEvent(btn);
 }
 
+// Whose shadow? (api/_lantern_events.js 'shadow'; api/_lantern_shade.js): the event this page saw
+// running, and the next look at the clock (its time up; its answer told; the sticker gone again)
+const shade = { ran: 0, timer: 0 };
+const SHADE_TELL_MS = 6000; // the box shows whose it was, before the outcome's card
+const SHADE_OUT_MS = 14000; // the sticker stands there lit
+const shadeAge = (ev) => serverNow() - ev.ended;
+const shadeTold = (ev) =>
+  ev?.kind === 'shadow' && !ev.on && shade.ran === ev.at && shadeAge(ev) < SHADE_TELL_MS;
+
+/** The shadow by the fire (its address tells nothing), then the sticker it was. */
+function drawShade(ev) {
+  const box = $('ln-shade');
+  const mine = ev?.kind === 'shadow';
+  if (mine && ev.on) shade.ran = ev.at;
+  const lit = mine && !ev.on && shadeAge(ev) < SHADE_OUT_MS;
+  box.hidden = !(lit || (mine && ev.on && ev.code));
+  clearTimeout(shade.timer);
+  if (box.hidden && !(mine && ev.on)) return;
+  box.classList.toggle('is-lit', lit);
+  const [dark, whole] = box.querySelectorAll('img');
+  const show = (img, src) => img.getAttribute('src') !== src && (img.src = src);
+  if (ev.code) show(dark, `/lantern-pic/shade.${ev.code}.webp`);
+  if (lit) show(whole, `/images/lantern/stickers/${encodeURIComponent(ev.sticker)}.webp`);
+  else whole.removeAttribute('src');
+  // Its time up: the server says whose it was
+  const next = ev.on
+    ? ev.until + 300 - serverNow()
+    : (shadeTold(ev) ? SHADE_TELL_MS : SHADE_OUT_MS) - shadeAge(ev) + 50;
+  if (next > 0)
+    shade.timer = setTimeout(() => {
+      drawEvent();
+      if (ev.on) check();
+    }, next);
+}
+
 /** How the sealed chest ended: opened (by whom, what each got) or still sealed; its code told. */
 function chestOutcome(ev, solved, names) {
   const code = (ev.code || []).map((d) => CHEST_SYMS[d]).join(' ');
@@ -2941,6 +3012,7 @@ function drawEventArt(ev) {
   drawImps(ev);
   drawDragon(ev);
   drawCat(ev);
+  drawShade(ev);
   // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
   const caravan = $('ln-caravan');
   const stop =
@@ -3000,7 +3072,7 @@ async function helpEvent(btn) {
     if (kind === 'snowball') snow.mine = Number(btn.dataset.spot);
     const { ok, json } = await api(
       'POST',
-      ['search', 'torch', 'rocket', 'snowball', 'cat'].includes(kind)
+      ['search', 'torch', 'rocket', 'snowball', 'cat', 'shadow'].includes(kind)
         ? { action: `lantern-${kind}`, spot: Number(btn.dataset.spot) }
         : kind === 'chest'
           ? { action: 'lantern-chest', guess: chestPicked.picks.join('') }
@@ -3039,7 +3111,11 @@ async function helpEvent(btn) {
     }
     // A snowball's or a handful's result goes in the event's own line: as a card it came and went
     // between one line and two, and the page moved with it (owner, 2026-12-29). A sticker keeps its card
-    if (['snowball', 'hoard', 'cat'].includes(kind) && state.data.beacon.event?.on && !r.gift?.mine)
+    if (
+      ['snowball', 'hoard', 'cat', 'shadow'].includes(kind) &&
+      state.data.beacon.event?.on &&
+      !r.gift?.mine
+    )
       return eventSaid(r, json.notice);
     if (r.gift?.mine) state.toldGift = state.data.beacon.event?.at;
     if (!state.data.beacon.event?.on) toldEnd(state.data.beacon.event?.at);
@@ -4520,6 +4596,7 @@ function drawTheme() {
   $('ln-theme-row').hidden = !theme.canSet;
   $('ln-far-row').hidden = !theme.canSet || !storeBase();
   drawRider();
+  drawWip();
   if (theme.canSet && document.activeElement !== $('ln-theme')) $('ln-theme').value = theme.mode;
   drawStewards();
 }
@@ -4558,6 +4635,9 @@ const FIRE_SHAPES = {
 /** '<shape>/<look>' ('storm/indigo-black') as its picture's address; '' if there's no such one. */
 function shapeSrc(picked, theme, st) {
   const [shape, look = ''] = String(picked || '').split('/');
+  // (a sign over an unfinished one, 'sign/<id>': the server says so, api/_lantern_flames.js SIGNS)
+  if (shape === 'sign' && /^[a-z-]+$/.test(look) && storeBase())
+    return `${storeBase()}/lantern/signs/v1/${look}/${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
   const known = Object.hasOwn(FIRE_SHAPES, shape) && FIRE_SHAPES[shape];
   const colour = look.replace(/-black$/, '').replace(/-starfire$/, '');
   if (!known || !known.colours.includes(colour) || !storeBase()) return '';
@@ -4576,7 +4656,8 @@ const SHAPE_WAIT_MS = 30 * 1000;
 // What is on this screen: the light it gives (a look the page knows), or null for the real fire
 const shapeOn = { light: null, asked: 0 };
 
-/** The choices in the testing box: { id ('storm/indigo-black'), light }, or null. */
+/** The choices in the testing box: { id ('storm/indigo-black'), light }, or null. The fire itself,
+ * even with a sign over it: the sign is a surprise for whoever stokes in it (owner, 2026-12-31). */
 function shapePicked() {
   const shape = $('ln-shape').value;
   if (!FIRE_SHAPES[shape]) return null;
@@ -4717,6 +4798,115 @@ function pickShape() {
   if (!$('ln-shape').value) live.checked = false; // (back to the real fire: their stokes too)
   drawShape();
   if (was) saveTrial();
+}
+
+// The WIP board (owner, 2026-12-31: "Can this be built as reusable tooling?"): a Steward hangs a
+// sign over a look that isn't finished, and everyone sees the sign wherever that fire would show.
+// Only the shapes that aren't out yet are offered, as the server allows no others.
+const wip = { sign: '', sig: '' };
+const MIXES = ['', '-black', '-starfire', '-starfire-black'];
+const mixName = (mix) =>
+  mix
+    ? [mix.includes('black') && t('flame_black'), mix.includes('starfire') && t('flame_starfire')]
+        .filter(Boolean)
+        .join(' + ')
+    : t('wip_plain');
+/** A shape's colour by name (Indigo is the storm's own, not one of the game's). */
+const colourName = (c) => t(c === 'indigo' ? 'shape_indigo' : `flame_${c}`);
+/** 'lava/white-black' in parts: { base: 'lava/white', name: 'Lava, White', mix: '-black' }. */
+function lookParts(look) {
+  const mix = look.match(/(-starfire)?(-black)?$/)[0];
+  const base = look.slice(0, look.length - mix.length);
+  const [shape, colour] = base.split('/');
+  return { base, mix, name: `${t(`shape_${shape}`)}, ${colourName(colour)}` };
+}
+
+function drawWip() {
+  const { board: b, tries = [] } = state.data.theme;
+  const shapes = tries.filter((id) => Object.hasOwn(FIRE_SHAPES, id));
+  $('ln-wip').hidden = !b || !shapes.length || !storeBase();
+  if ($('ln-wip').hidden) return;
+  // (drawn anew only when something changed, so a menu in use isn't taken away)
+  const sig = JSON.stringify([b, shapes, $('ln-app').dataset.lnTheme]);
+  if (wip.sig === sig) return;
+  wip.sig = sig;
+  if (!b.signs.some((s) => s.id === wip.sign)) wip.sign = b.signs[0]?.id || '';
+  // The signs up, one row for each colour
+  const rows = new Map();
+  for (const s of b.up) {
+    const { base, mix, name } = lookParts(s.look);
+    const key = `${base} ${s.sign}`;
+    if (!rows.has(key)) rows.set(key, { name, sign: s.sign, looks: [], mixes: [] });
+    rows.get(key).looks.push(s.look);
+    rows.get(key).mixes.push(mix);
+  }
+  $('ln-wip-up').innerHTML = rows.size
+    ? [...rows.values()]
+        .map(
+          (r) =>
+            `<li><img src="${esc(signSrc(r.sign))}" alt="" width="330" height="391" referrerpolicy="no-referrer"><div><b>${esc(r.name)}</b><small>${esc(
+              MIXES.filter((m) => r.mixes.includes(m))
+                .map(mixName)
+                .join(', '),
+            )}</small></div><button type="button" class="btn" data-down="${esc(r.looks.join(' '))}" data-name="${esc(r.name)}">${esc(t('wip_down'))}</button></li>`,
+        )
+        .join('')
+    : `<li class="is-none">${esc(t('wip_none'))}</li>`;
+  const sel = $('ln-wip-shape');
+  const was = sel.value;
+  sel.innerHTML = shapes
+    .map((id) => `<option value="${esc(id)}">${esc(t(`shape_${id}`))}</option>`)
+    .join('');
+  if (shapes.includes(was)) sel.value = was;
+  $('ln-wip-signs').innerHTML = b.signs
+    .map(
+      (s) =>
+        `<button type="button" class="ln-wip-sign" data-sign="${esc(s.id)}" aria-label="${esc(s.name)}" aria-pressed="${s.id === wip.sign}"><img src="${esc(signSrc(s.id))}" alt="" width="330" height="391" referrerpolicy="no-referrer"></button>`,
+    )
+    .join('');
+  pickWip();
+}
+const signSrc = (id) => reach(shapeSrc(`sign/${id}`, $('ln-app').dataset.lnTheme, 'steady'));
+
+/** The look chosen on the board, as it is and with the sign. */
+function pickWip() {
+  const colours = FIRE_SHAPES[$('ln-wip-shape').value]?.colours || [];
+  const sel = $('ln-wip-colour');
+  const was = sel.value;
+  const options = colours
+    .map((c) => `<option value="${c}">${esc(colourName(c))}</option>`)
+    .join('');
+  if (sel.dataset.shape !== $('ln-wip-shape').value) {
+    sel.dataset.shape = $('ln-wip-shape').value;
+    sel.innerHTML = options;
+    if (colours.includes(was)) sel.value = was;
+  }
+  const looks = wipLooks();
+  const theme = $('ln-app').dataset.lnTheme;
+  $('ln-wip-now').src = reach(
+    shapeSrc(looks[0] || `${$('ln-wip-shape').value}/${sel.value}`, theme, 'roaring'),
+  );
+  $('ln-wip-then').src = signSrc(wip.sign);
+  $('ln-wip-hang').disabled = !looks.length || !wip.sign;
+}
+const wipLooks = () =>
+  [...$('ln-wip-mixes').querySelectorAll('input:checked')].map(
+    (x) => `${$('ln-wip-shape').value}/${$('ln-wip-colour').value}${x.value}`,
+  );
+
+/** A sign hung over these looks, or theirs taken down (`sign` ''). */
+async function setSign(btn, looks, sign, name) {
+  btn.disabled = true;
+  try {
+    const { ok, json } = await api('POST', { action: 'lantern-sign', looks, sign });
+    if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
+    take(json);
+    say([t(sign ? 'wip_hung' : 'wip_gone', { name })], 'ok');
+  } catch {
+    say([t('failed')], 'bad');
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 /** A Steward picks the theme for everyone. */
@@ -5576,6 +5766,7 @@ const FEED_KINDS = [
   'rode',
   'handful',
   'guess',
+  'shadow',
   'chip',
   'bought',
   'burn',
@@ -7180,6 +7371,20 @@ function start() {
   });
   $('ln-theme').addEventListener('change', (e) => pickTheme(e.target));
   $('ln-rider').addEventListener('change', (e) => setRider(e.target));
+  $('ln-wip').addEventListener('change', pickWip);
+  $('ln-wip').addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.dataset.sign) {
+      wip.sign = btn.dataset.sign;
+      for (const x of $('ln-wip-signs').children) x.setAttribute('aria-pressed', String(x === btn));
+      pickWip();
+    } else if (btn.dataset.down) setSign(btn, btn.dataset.down.split(' '), '', btn.dataset.name);
+    else if (btn.id === 'ln-wip-hang') {
+      const looks = wipLooks();
+      setSign(btn, looks, wip.sign, lookParts(looks[0]).name);
+    }
+  });
   $('ln-pool').addEventListener('change', (e) => e.target.dataset.pool && setPool(e.target));
   // The Stewards' card: as this device left it
   $('ln-steward').open = stored(STEWARD_KEY) === '1';

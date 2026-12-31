@@ -1275,7 +1275,7 @@
   text-align: center;
   color: var(--text-main);
 }
-.ln-event:is([data-kind='imps'], [data-kind='dragon'], [data-kind='cat']) .ln-event-said {
+.ln-event:is([data-kind='imps'], [data-kind='dragon'], [data-kind='cat'], [data-kind='shadow']) .ln-event-said {
   display: block;
 }
 /* This player's snowballs, those thrown only a ring */
@@ -1808,6 +1808,130 @@
 .ln-rider .ln-theme-note {
   flex: 1 1 100%;
   margin: 0;
+}
+/* The WIP board (Stewards; js/lantern.js drawWip) */
+.ln-wip {
+  margin-top: 14px;
+  border: 1px solid color-mix(in srgb, var(--stew) 45%, transparent);
+  border-radius: 10px;
+}
+.ln-wip[hidden] {
+  display: none;
+}
+.ln-wip > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 0.92rem;
+  list-style: none;
+  cursor: pointer;
+}
+.ln-wip > summary .ui-ic {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+.ln-wip:not([open]) > summary .ui-ic {
+  transform: rotate(-90deg);
+}
+.ln-wip-body {
+  display: grid;
+  gap: 10px;
+  padding: 0 10px 10px;
+}
+.ln-wip .ln-stew-note {
+  margin: 0;
+}
+.ln-wip img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 330 / 391;
+  object-fit: contain;
+}
+.ln-wip-up {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-wip-up li {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--stew) 45%, transparent);
+  border-radius: 10px;
+}
+.ln-wip-up .is-none {
+  display: block;
+  border-style: dashed;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.ln-wip-up b,
+.ln-wip-up small {
+  display: block;
+}
+.ln-wip-up small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.ln-wip-pick,
+.ln-wip-mixes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ln-wip-pick .site-select {
+  min-width: 0;
+}
+.ln-wip-mixes label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 0.85rem;
+}
+.ln-wip-mixes input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-color);
+}
+.ln-wip-signs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ln-wip-sign {
+  width: 5.25rem;
+  padding: 5px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+}
+.ln-wip-sign[aria-pressed='true'] {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color);
+}
+.ln-wip-show {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) 24px minmax(0, 8rem);
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.ln-wip-show .ui-ic {
+  width: 18px;
+  height: 18px;
+  transform: rotate(-90deg);
 }
 /* The event switches (Stewards; js/lantern.js drawPool) */
 .ln-pool {
@@ -3308,6 +3432,116 @@ dialog.ln-other[open] {
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), transparent);
 }
+/* Whose shadow?: before a warm light by the fire, then the sticker itself; the names, two by two */
+.ln-shade {
+  position: absolute;
+  left: -9%;
+  bottom: 4%;
+  z-index: 2;
+  width: 42%;
+  pointer-events: none;
+}
+.ln-shade[hidden] {
+  display: none;
+}
+.ln-shade i {
+  position: absolute;
+  inset: -24%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 196, 110, 0.95),
+    rgba(255, 150, 60, 0.55) 52%,
+    transparent
+  );
+  animation: ln-shade-glow 1.7s ease-in-out infinite alternate;
+}
+.ln-shade img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+  animation: ln-shade-sway 1.3s ease-in-out infinite alternate;
+}
+.ln-shade img:nth-of-type(2) {
+  position: absolute;
+  inset: 0;
+}
+.ln-shade img:not([src]) {
+  visibility: hidden;
+}
+.ln-shade.is-lit i {
+  opacity: 0.35;
+  animation: ln-shade-flare 1s ease-out;
+}
+.ln-shade.is-lit img {
+  filter: drop-shadow(0 0 7px rgba(255, 214, 140, 0.9));
+  animation: ln-shade-pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.ln-shade.is-lit img:nth-of-type(1) {
+  filter: none;
+}
+@keyframes ln-shade-glow {
+  from {
+    opacity: 0.62;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
+}
+@keyframes ln-shade-sway {
+  from {
+    transform: skewX(-1.6deg) scaleY(0.985);
+  }
+  to {
+    transform: skewX(1.8deg) scaleY(1.02);
+  }
+}
+@keyframes ln-shade-pop {
+  from {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.1);
+  }
+}
+@keyframes ln-shade-flare {
+  from {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-shade i,
+  .ln-shade img,
+  .ln-shade.is-lit i,
+  .ln-shade.is-lit img {
+    animation: none;
+  }
+}
+.ln-event[data-kind='shadow'] .ln-event-acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.ln-event-acts .ln-who {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ln-event-acts .ln-who.is-mine {
+  outline: 2px solid #e0a43a;
+}
+.ln-event-acts .ln-who.is-right {
+  border-color: #7ad08a;
+  background: #2f7a3d;
+  color: #fff;
+  opacity: 1;
+}
 /* In a scene, the gale fills it and the thief stands on its floor, left of the brazier */
 .ln-app.has-scene .ln-gale {
   inset: 0;
@@ -3321,6 +3555,11 @@ dialog.ln-other[open] {
   bottom: 13%;
   /* (a little smaller than at first, to the townsfolk's size: owner, 2026-12-23) */
   width: 24%;
+}
+.ln-app.has-scene .ln-shade {
+  left: 3%;
+  bottom: 11%;
+  width: 31%;
 }
 .ln-app.has-scene .ln-caravan {
   left: 4.5%;
@@ -3609,9 +3848,9 @@ dialog.ln-other[open] {
   font-weight: 700;
 }
 /* An event's thief or trader stands on the left: the townsfolk there step away */
-.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]))
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]), .ln-shade:not([hidden]))
   .ln-villager[data-side='l'],
-.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]))
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]), .ln-shade:not([hidden]))
   .ln-villager-name[data-side='l'] {
   display: none;
 }
