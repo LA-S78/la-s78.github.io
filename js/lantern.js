@@ -128,6 +128,7 @@ const LIVE_TESTS = [
   'cat',
   'shadow',
   'frozen',
+  'cracker',
   'torches',
   'chest',
   'end',
@@ -353,7 +354,7 @@ async function api(method, body, { place = false, what = '1' } = {}) {
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)
     const shown =
-      /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab|rocket|snowball|hoard|cat|burn|merge|mile)$/.test(
+      /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab|rocket|snowball|hoard|cat|cracker|burn|merge|mile)$/.test(
         body?.action || '',
       );
     init.body = JSON.stringify({
@@ -1554,6 +1555,7 @@ function drawCrowd() {
     }),
   );
   spreadNames();
+  drawHats();
   const more = all.length - want.size;
   box.dataset.more = more > 0 ? `+${more}` : '';
 }
@@ -1636,6 +1638,7 @@ const eventTitle = (ev) =>
           cat: 'cat_title',
           shadow: 'shadow_title',
           frozen: 'frozen_title',
+          cracker: 'cracker_title',
           torches: 'torches_title',
           chest: 'chest_title',
         }[ev.kind] || 'thief_title',
@@ -1669,10 +1672,11 @@ function drawEvent() {
       (ev?.kind === 'imps' && impsBusy(ev)) ||
       catLeaping(ev) ||
       shadeTold(ev) ||
-      iceBreaking(ev),
+      iceBreaking(ev) ||
+      crackBusy(ev),
   );
   box.hidden = !open;
-  if (!['imps', 'dragon', 'cat', 'shadow', 'frozen'].includes(ev?.kind) || !open) {
+  if (!['imps', 'dragon', 'cat', 'shadow', 'frozen', 'cracker'].includes(ev?.kind) || !open) {
     $('ln-event-said').textContent = '';
     for (const el of [$('ln-event-title'), $('ln-event-text'), box]) el.style.minHeight = '';
   }
@@ -1826,6 +1830,30 @@ function drawEvent() {
     acts.querySelector('.ln-melt i').style.width = `${ev.melt}%`;
     acts.querySelector('.ln-melt b').textContent = t('frozen_pct', { pct: ev.melt });
     holdBox(box, ev);
+  } else if (ev.kind === 'cracker') {
+    // One button: an end held out, or the other end of whoever's is held out; none once theirs is
+    const mine = crackMine(ev);
+    const name = ev.holder;
+    $('ln-event-title').textContent = ev.on ? eventTitle(ev) : t('cracker_bang');
+    $('ln-event-text').textContent = !ev.on
+      ? ev.last && !ev.last.names[1]
+        ? t('cracker_villager', { name: ev.last.names[0] })
+        : ''
+      : mine === 1
+        ? t('cracker_holding', { when: until })
+        : mine
+          ? t(name ? 'cracker_done' : 'cracker_done_free', { name })
+          : t(name ? 'cracker_waits' : 'cracker_free', { name, when: until });
+    acts.innerHTML =
+      (mine || !ev.on
+        ? ''
+        : btn(
+            'cracker',
+            'btn-primary',
+            `🎉 ${esc(name ? t('cracker_pull_btn', { name }) : t('cracker_hold_btn'))}`,
+          )) +
+      `<span class="ln-crk-count">${ev.pulled ? esc(t('cracker_count', { n: ev.pulled })) : ''}</span>`;
+    holdBox(box, ev);
   } else if (ev.kind === 'dragon') {
     // One button: what the next handful brings, or what this player has; Kek's is the ride
     const titles = ['dragon_title', 'dragon_title_1', 'dragon_title_2'];
@@ -1966,25 +1994,27 @@ function eventOutcome(ev) {
                         ? solved
                           ? t('frozen_free', { coins: ev.coins, names })
                           : t('frozen_left')
-                        : ev.kind === 'torches'
-                          ? solved
-                            ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', {
-                                oil: ev.oil,
-                                names,
-                              })
-                            : t('torches_dark')
-                          : ev.kind === 'chest'
-                            ? chestOutcome(ev, solved, names)
-                            : ev.kind === 'gale'
-                              ? solved
-                                ? t('gale_calmed', { names })
-                                : t('gale_passed')
-                              : ev.caught
-                                ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-                                : t('thief_escaped');
+                        : ev.kind === 'cracker'
+                          ? crackOutcome(ev, names)
+                          : ev.kind === 'torches'
+                            ? solved
+                              ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', {
+                                  oil: ev.oil,
+                                  names,
+                                })
+                              : t('torches_dark')
+                            : ev.kind === 'chest'
+                              ? chestOutcome(ev, solved, names)
+                              : ev.kind === 'gale'
+                                ? solved
+                                  ? t('gale_calmed', { names })
+                                  : t('gale_passed')
+                                : ev.caught
+                                  ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+                                  : t('thief_escaped');
   // (a wish's or a grab's own sticker was told with it: again here, it would read as a second one)
   const gifts = (ev.gifts || [])
-    .filter((g) => !(OWN_GIFTS.includes(ev.kind) && g.mine))
+    .filter((g) => !(g.mine && (OWN_GIFTS.includes(ev.kind) || crackTold(ev))))
     .map((g) => {
       const s = state.data.stickers.find((x) => x.id === g.sticker);
       return t(g.mine ? 'event_gift_mine' : 'event_gift', {
@@ -2033,10 +2063,13 @@ function tellEnded(ev) {
   if (shadeTold(ev)) return;
   // (nor who has the sticker before the ice has burst)
   if (iceBreaking(ev)) return;
+  // (nor how the crackers went before the last one's bang is over)
+  if (crackBusy(ev)) return;
   if (!ev || ev.on || state.toldEnd === ev.at || stored(TOLD_END_KEY) === String(ev.at)) return;
   toldEnd(ev.at);
   if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
-  const g = OWN_GIFTS.includes(ev.kind) ? null : (ev.gifts || []).find((x) => x.mine);
+  const g =
+    OWN_GIFTS.includes(ev.kind) || crackTold(ev) ? null : (ev.gifts || []).find((x) => x.mine);
   if (g && state.toldGift !== ev.at) markNew(g.sticker);
   tell(
     eventOutcome(ev),
@@ -3090,6 +3123,205 @@ function paintIced(box, still) {
   });
 }
 
+// The crackers (api/_lantern_events.js 'cracker'): the event this page watches, how many it has seen
+// pulled, this player's part (0 to 2: eventView's `mine`), and when the last one went bang
+const crack = { at: 0, seen: 0, mine: 0, bang: 0, raf: 0, timer: 0, hats: 0 };
+const BANG_MS = 3000; // the two halves apart, with whose was the bigger
+const HAT_MS = 700; // (from the bang until its crown is on)
+const HATS_OUT_MS = 12000; // the crowns stay on this long after the end
+const HAT_COLOURS = 6; // (cracker-crowns.webp: each one's back over its front)
+/** This player's part: by name too, as an end taken in Discord comes as everyone's news. */
+const crackMine = (ev) => ev.mine || (ev.holder && ev.holder === state.data.me?.name ? 1 : 0);
+/** Whether a cracker's bang is still to come or not over yet (its outcome waits for it). */
+const crackBusy = (ev) =>
+  ev?.kind === 'cracker' &&
+  crack.at === ev.at &&
+  (ev.pulled > crack.seen || Date.now() - crack.bang < BANG_MS);
+/** Whether this player's own sticker from their cracker has been told already. */
+const crackTold = (ev) => ev?.kind === 'cracker' && state.toldGift === ev.at;
+
+/** The cracker before the fire: whole, whose end it is, and the bang when it's pulled. */
+function drawCrackers(ev) {
+  const box = $('ln-crk');
+  const on = ev?.kind === 'cracker';
+  if (on && crack.at !== ev.at)
+    Object.assign(crack, { at: ev.at, seen: ev.pulled, mine: crackMine(ev), bang: 0 });
+  if (on && ev.pulled > crack.seen) {
+    Object.assign(crack, { seen: ev.pulled, bang: Date.now() });
+    if (crack.mine === 1 && ev.got) tellPulled(ev);
+    if (!calm() && !document.hidden && !crack.raf) crack.raf = requestAnimationFrame(crackFrame);
+  }
+  if (on) crack.mine = crackMine(ev);
+  const bang = crackBusy(ev);
+  const shown = on && (ev.on || bang);
+  clearTimeout(crack.timer);
+  drawHats(ev);
+  if (box.hidden !== !shown) box.hidden = !shown;
+  if (!shown) return;
+  const img = box.querySelector('img');
+  if (!img.getAttribute('src')) {
+    img.src = `${EVENT_ART}cracker.webp`;
+    // (the halves are ready before the first bang)
+    new Image().src = `${EVENT_ART}cracker-halves.webp`;
+    new Image().src = `${EVENT_ART}cracker-crowns.webp`;
+  }
+  box.classList.toggle('is-bang', bang);
+  box.classList.toggle('is-held', !bang && Boolean(ev.holder));
+  box.classList.toggle('is-open', !bang && !crackMine(ev));
+  const [left, right] = box.querySelectorAll('b');
+  const names = bang ? ev.last.names : [ev.holder, ''];
+  [left, right].forEach((el, i) => {
+    const name = names[i] ?? '';
+    el.textContent = bang && name && ev.last.big === i ? `👑 ${name}` : name;
+    el.hidden = !name;
+  });
+  // The bang over: the next one; its time up: the server says how it ended
+  const next = bang ? BANG_MS - (Date.now() - crack.bang) + 30 : ev.until + 300 - serverNow();
+  if (next > 0)
+    crack.timer = setTimeout(() => {
+      drawEvent();
+      if (!bang && ev.on) check();
+    }, next);
+}
+
+/** The cracker this player held out was pulled by someone else: what they got from it. */
+function tellPulled(ev) {
+  const { got } = ev;
+  eventSaid({ result: 'pulled', ...got });
+  if (!got.sticker || got.villager) return; // (the end's own outcome tells that one)
+  state.toldGift = ev.at;
+  const s = state.data.stickers.find((x) => x.id === got.sticker);
+  const words = { sticker: s?.name || got.sticker, rarity: rarityName(s?.rarity) };
+  tell([t('event_gift_mine', words)], 'ok', 'ln-toast', [{ id: got.sticker }]);
+  markNew(got.sticker);
+}
+
+/** How the crackers went, and this player's own if a villager pulled it at the end. */
+function crackOutcome(ev, names) {
+  if (!ev.pulled) return t('cracker_nobody');
+  const own = ev.got?.villager;
+  return [
+    t('cracker_over', { n: ev.pulled }),
+    names && t('cracker_bigs', { names, coins: ev.coins }),
+    own && t(ev.got.big ? 'cracker_yours_big' : 'cracker_yours_small', { coins: ev.got.coins }),
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
+// Where a crown sits on each figure (images/lantern/villagers/<n>.webp): its middle across the picture,
+// its foot down it, and its width (of the picture's height)
+const HATS = [
+  [0.57, 0.06, 0.165],
+  [0.5, 0.07, 0.18],
+  [0.49, 0.08, 0.2],
+  [0.48, 0.11, 0.29],
+  [0.5, 0.12, 0.16],
+  [0.42, 0.075, 0.157],
+  [0.475, 0.075, 0.18],
+  [0.42, 0.06, 0.162],
+  [0.515, 0.115, 0.19],
+  [0.545, 0.08, 0.19],
+  [0.51, 0.085, 0.19],
+  [0.54, 0.055, 0.162],
+  [0.545, 0.06, 0.157],
+  [0.455, 0.05, 0.157],
+  [0.5, 0.075, 0.168],
+  [0.53, 0.125, 0.28],
+  [0.255, 0.07, 0.3],
+  [0.26, 0.08, 0.29],
+  [0.235, 0.145, 0.224],
+  [0.265, 0.14, 0.224],
+  [0.71, 0.09, 0.224],
+  [0.55, 0.07, 0.157],
+  [0.62, 0.07, 0.157],
+  [0.66, 0.145, 0.19],
+  [0.69, 0.09, 0.29],
+];
+const HAT_SHAPE = 48 / 80; // (its height for its width)
+/** The paper crowns on the characters of those who got a bigger half, a colour each in turn. */
+function drawHats(ev = state.data?.beacon.event) {
+  clearTimeout(crack.hats);
+  const mine = ev?.kind === 'cracker';
+  const left = mine && !ev.on ? ev.ended + HATS_OUT_MS - serverNow() : 0;
+  const on = mine && (ev.on || crackBusy(ev) || left > 0);
+  // (the newest goes on just after its bang)
+  const wait = on && crack.bang ? HAT_MS - (Date.now() - crack.bang) : 0;
+  const crowns = !on ? [] : wait > 0 ? ev.crowns.slice(0, -1) : ev.crowns;
+  if (wait > 0 || left > 0)
+    crack.hats = setTimeout(drawHats, Math.max(wait, wait > 0 ? 0 : left) + 30);
+  for (const el of [...$('ln-crowd').children, ...$('ln-perched').children]) {
+    const n = crowns.indexOf(el.dataset.name);
+    const was = el.querySelector('.ln-crk-hat');
+    if ((was ? Number(was.dataset.n) : -1) === n) continue;
+    for (const x of el.querySelectorAll('.ln-crk-hat')) x.remove();
+    const at = HATS[Number(el.dataset.fig) - 1];
+    if (n < 0 || !at) continue;
+    const x = el.dataset.side === 'l' ? at[0] : 1 - at[0]; // (turned on the right, to face the fire)
+    // Its back goes behind the head, its front before it
+    for (const back of [true, false]) {
+      const hat = document.createElement('i');
+      hat.className = `ln-crk-hat${back ? ' is-back' : ''}`;
+      hat.dataset.n = String(n);
+      hat.style.cssText = `left:${x * 100}%;bottom:${(1 - at[1]) * 100}%;height:${at[2] * HAT_SHAPE * 100}%;background-position:${((n % HAT_COLOURS) / (HAT_COLOURS - 1)) * 100}% ${back ? 0 : 100}%`;
+      el.append(hat);
+    }
+  }
+}
+
+// The confetti: where each piece flies, worked out once (its way out, size, colour and spin)
+const CONFETTI = Array.from({ length: 80 }, (_, i) => {
+  const a = -Math.PI / 2 + (((i * 0.618) % 1) - 0.5) * 4.4;
+  const far = 0.16 + ((i * 0.377) % 1) * 0.36;
+  const colour = ['#ffd75e', '#e0483c', '#3f9b57', '#4d8fd6', '#fff3d0', '#b069d8'][i % 6];
+  return { x: Math.cos(a) * far, y: Math.sin(a) * far, w: 5 + (i % 4), h: 3 + (i % 3), colour, i };
+});
+function crackFrame() {
+  crack.raf = 0;
+  const canvas = $('ln-crk').querySelector('canvas');
+  const s = (Date.now() - crack.bang) / 1000;
+  const wide = canvas.clientWidth;
+  if (!wide || s > BANG_MS / 1000 || document.hidden) {
+    canvas.width = canvas.height = 0;
+    return;
+  }
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const [w, h] = [Math.round(wide * dpr), Math.round(canvas.clientHeight * dpr)];
+  if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, { width: w, height: h });
+  const g = canvas.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, w, h);
+  // Out fast, then down slowly, turning over
+  const out = 1 - Math.exp(-s * 5.5);
+  g.globalAlpha = Math.max(0, Math.min(1, (BANG_MS / 1000 - s) / 0.9));
+  const k = w / 420;
+  for (const p of CONFETTI) {
+    const sway = Math.sin(s * 3 + p.i) * 0.012 * Math.min(1, s * 2);
+    const x = (0.5 + p.x * out + sway) * w;
+    const y = 0.62 * h + (p.y * out + 0.13 * Math.max(0, s - 0.25) ** 1.3) * w;
+    g.setTransform(k, 0, 0, k, x, y);
+    g.rotate(p.i + s * (2 + (p.i % 5)));
+    g.scale(1, Math.cos(s * (5 + (p.i % 4)) + p.i));
+    g.fillStyle = p.colour;
+    g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+  }
+  crack.raf = requestAnimationFrame(crackFrame);
+}
+/** A press on the cracker is a press on its button. */
+function pressCracker(e) {
+  const box = $('ln-crk');
+  if (box.hidden || state.data?.beacon.event?.kind !== 'cracker') return;
+  if (e.target.closest('button, a, input')?.matches(':not(.ln-brazier)')) return;
+  const at = box.getBoundingClientRect();
+  if (e.clientX < at.left - 8 || e.clientX > at.right + 8) return;
+  if (e.clientY < at.top - 6 || e.clientY > at.bottom + 6) return;
+  const btn = $('ln-event-acts').querySelector('[data-ev="cracker"]');
+  if (!btn || btn.disabled) return;
+  e.preventDefault();
+  e.stopPropagation();
+  helpEvent(btn);
+}
+
 /** How the sealed chest ended: opened (by whom, what each got) or still sealed; its code told. */
 function chestOutcome(ev, solved, names) {
   const code = (ev.code || []).map((d) => CHEST_SYMS[d]).join(' ');
@@ -3148,6 +3380,7 @@ function drawEventArt(ev) {
   drawCat(ev);
   drawShade(ev);
   drawIce(ev);
+  drawCrackers(ev);
   // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
   const caravan = $('ln-caravan');
   const stop =
@@ -3182,6 +3415,14 @@ function drawEventArt(ev) {
  * or why it didn't count.
  */
 function eventSaid(r, lines) {
+  if (r.result === 'pulled')
+    return void ($('ln-event-said').textContent = [
+      t(r.big ? 'cracker_big' : 'cracker_small'),
+      `+${r.coins} 🪙`,
+      `+${r.xp} XP`,
+    ].join(' · '));
+  // (that they hold one out, the event's own words say)
+  if (r.result === 'held') return void ($('ln-event-said').textContent = '');
   if (r.result === 'guessed') return void ($('ln-event-said').textContent = `+${r.xp} XP`);
   const did = { snowed: 'imps_hit', routed: 'imps_sent', took: 'dragon_ok' }[r.result];
   const got = [r.coins ? `+${r.coins} 🪙` : '', r.xp ? `+${r.xp} XP` : ''];
@@ -3237,6 +3478,8 @@ async function helpEvent(btn) {
       'took',
       'rode',
       'handful',
+      'held',
+      'pulled',
       'guessed',
       'skipped',
       'opened',
@@ -3249,7 +3492,7 @@ async function helpEvent(btn) {
     // A snowball's or a handful's result goes in the event's own line: as a card it came and went
     // between one line and two, and the page moved with it (owner, 2026-12-29). A sticker keeps its card
     if (
-      ['snowball', 'hoard', 'cat', 'shadow'].includes(kind) &&
+      ['snowball', 'hoard', 'cat', 'shadow', 'cracker'].includes(kind) &&
       state.data.beacon.event?.on &&
       !r.gift?.mine
     )
@@ -6169,10 +6412,14 @@ function ownEvent(was, ev) {
     ...g,
     mine: (was.gifts || []).some((x) => x.mine && x.sticker === g.sticker && x.name === g.name),
   }));
-  const unsure = part && ((was.on && !ev.on) || (ev.gifts || []).length > (was.gifts || []).length);
+  // (and the cracker this player held out: which half is theirs)
+  const pulled = ev.kind === 'cracker' && crackMine(was) === 1 && ev.pulled > was.pulled;
+  const unsure =
+    pulled || (part && ((was.on && !ev.on) || (ev.gifts || []).length > (was.gifts || []).length));
   if (unsure) return { event: was, ask: true };
   const own = {};
   if ('mine' in was) own.mine = was.mine;
+  if ('got' in was) own.got = was.got;
   if ('mySearch' in was) own.mySearch = was.mySearch;
   // How many presses or tries this player has left (the lanterns, the chest): the news says
   // none, as it's nobody's, which took everyone's buttons until a reload (owner, 2026-12-27).
@@ -6214,6 +6461,8 @@ const FEED_KINDS = [
   'handful',
   'guess',
   'shadow',
+  'cracker',
+  'cracked',
   'chip',
   'bought',
   'burn',
@@ -7742,6 +7991,7 @@ function start() {
   document.querySelector('.ln-frame').addEventListener('click', pressImp, true);
   document.querySelector('.ln-frame').addEventListener('click', pressDragon, true);
   document.querySelector('.ln-frame').addEventListener('click', pressCat, true);
+  document.querySelector('.ln-frame').addEventListener('click', pressCracker, true);
   $('ln-signal').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-ev-btn');
     if (btn) helpEvent(btn);
