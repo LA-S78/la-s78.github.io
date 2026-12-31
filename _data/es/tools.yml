@@ -2211,6 +2211,25 @@ lantern_engage:
   busiest: 'Horas con más actividad (UTC): {hours}'
   busiest_none: Aún no se ha contado nada.
   days_title: Jugadores cada día
+  results_title: Eventos
+  results_help: Cómo ha ido cada tipo de evento durante el mismo periodo. Se cuenta todo el tiempo, incluso mientras este registro está pausado. Solo se conservan las cifras, durante 31 días.
+  results_none: Aún no se han contado eventos. Cada uno se cuenta cuando termina.
+  col_event: Evento
+  col_runs: Veces
+  col_joined: Jugadores cada vez
+  col_share: De los cuales
+  col_solved: Completado
+  results_note: Jugadores cada vez es el promedio. "De los cuales" son los jugadores que participaron, y cualquiera que avivara o reclamara una pegatina en los 15 minutos anteriores a la finalización del evento. El sitio web, la Actividad y Discord muestran dónde participaron los jugadores por primera vez, sumados. Cuando no hay nada que resolver, como con la estrella fugaz, un evento se considera completado si alguien se unió.
+  kind_gale: Vendaval
+  kind_thief: Ladrón de aceite
+  kind_caravan: Caravana
+  kind_damp: Madera húmeda
+  kind_star: Estrella fugaz
+  kind_mallow: Malvavisco
+  kind_works: Fuegos artificiales
+  kind_imps: Pelea de bolas de nieve
+  kind_dragon: Dragón durmiente
+  kind_cat: Gato escondido
   races_title: Carreras ajustadas
   races_help: Pegatinas, chispas y avivados caídos que dos o más jugadores presionaron casi al mismo tiempo, durante el mismo periodo, según donde estaban. Si la sincronización es justa, las carreras ganadas se mantienen cerca de la cuota justa. Los números pequeños fluctúan mucho. Se cuenta todo el tiempo, incluso mientras este registro está pausado.
   races_none: Aún no se han contado carreras.

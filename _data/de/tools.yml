@@ -2211,6 +2211,25 @@ lantern_engage:
   busiest: 'Stärkste Stunden (UTC): {hours}'
   busiest_none: Noch nichts gezählt.
   days_title: Spieler pro Tag
+  results_title: Events
+  results_help: Wie jede Event-Art im selben Zeitraum verlief. Wird durchgehend gezählt, auch wenn dieser Tracker pausiert ist. Es werden nur Zahlen gespeichert, für 31 Tage.
+  results_none: Noch keine Events gezählt. Jedes Event wird gezählt, sobald es endet.
+  col_event: Event
+  col_runs: Mal
+  col_joined: Spieler pro Mal
+  col_share: Davon ca.
+  col_solved: Erfolgreich
+  results_note: Spieler pro Mal ist der Durchschnittswert. „Davon ca.“ sind die Spieler, die teilgenommen haben, sowie jeder, der in den 15 Minuten vor Event-Ende geschürt oder einen Sticker gesammelt hat. Website, Aktivität und Discord zeigen die Summe der Erstteilnahmen der Spieler. Wo es nichts zu lösen gibt, wie bei der Sternschnuppe, gilt ein Event als erfolgreich, wenn jemand teilgenommen hat.
+  kind_gale: Sturm
+  kind_thief: Öldieb
+  kind_caravan: Karawane
+  kind_damp: Feuchtes Holz
+  kind_star: Sternschnuppe
+  kind_mallow: Marshmallow
+  kind_works: Feuerwerk
+  kind_imps: Schneeballschlacht
+  kind_dragon: Schlafender Drache
+  kind_cat: Versteckte Katze
   races_title: Knappe Rennen
   races_help: Gefallene Sticker, Funken und Schür-Aktionen, die zwei oder mehr Spieler innerhalb eines Augenblicks nacheinander ausgelöst haben, über denselben Zeitraum, basierend auf ihrem Standort. Wenn das Timing fair ist, bleibt die Anzahl der gewonnenen Rennen nahe am fairen Anteil. Kleine Zahlen schwanken stark. Wird durchgehend gezählt, auch wenn dieser Tracker pausiert ist.
   races_none: Noch keine Rennen gezählt.

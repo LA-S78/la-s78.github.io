@@ -2211,6 +2211,25 @@ lantern_engage:
   busiest: 'Heures d''affluence (UTC) : {hours}'
   busiest_none: Rien n'a encore été comptabilisé.
   days_title: Joueurs par jour
+  results_title: Événements
+  results_help: Déroulement de chaque type d'événement sur la même période. Comptabilisé en permanence, même lorsque ce suivi est en pause. Seuls les chiffres sont conservés, pendant 31 jours.
+  results_none: Aucun événement comptabilisé pour le moment. Chaque événement est comptabilisé à sa fin.
+  col_event: Événement
+  col_runs: Fois
+  col_joined: Joueurs par fois
+  col_share: Dont ceux ayant
+  col_solved: Réussis
+  results_note: "« Joueurs par fois » représente la moyenne. « Dont ceux ayant » correspond aux joueurs ayant participé, ainsi qu'à tous ceux ayant alimenté le feu ou réclamé un autocollant dans les 15 minutes précédant la fin de l'événement. Les chiffres du site web, de l'Activité et de Discord indiquent où les joueurs ont participé pour la première fois, additionnés. Lorsqu'il n'y a rien à résoudre, comme pour l'étoile filante, l'événement est considéré comme réussi si quelqu'un y a participé."
+  kind_gale: Tempête
+  kind_thief: Voleur d'huile
+  kind_caravan: Caravane
+  kind_damp: Bois humide
+  kind_star: Étoile filante
+  kind_mallow: Guimauve
+  kind_works: Feux d'artifice
+  kind_imps: Bataille de boules de neige
+  kind_dragon: Dragon endormi
+  kind_cat: Chat caché
   races_title: Courses serrées
   races_help: Autocollants, étincelles et alimentations tombés que deux joueurs ou plus ont réclamés à quelques instants d'intervalle, sur la même période et au même endroit. Si la synchronisation est équitable, les courses gagnées restent proches de la part équitable. Les petits nombres varient beaucoup. Comptabilisé en permanence, même lorsque ce suivi est en pause.
   races_none: Aucune course n'a encore été comptabilisée.
