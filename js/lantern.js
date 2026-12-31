@@ -4507,6 +4507,7 @@ function drawTheme() {
   $('ln-theme-row').hidden = !theme.canSet;
   $('ln-far-row').hidden = !theme.canSet || !storeBase();
   drawRider();
+  drawWip();
   if (theme.canSet && document.activeElement !== $('ln-theme')) $('ln-theme').value = theme.mode;
   drawStewards();
 }
@@ -4545,6 +4546,9 @@ const FIRE_SHAPES = {
 /** '<shape>/<look>' ('storm/indigo-black') as its picture's address; '' if there's no such one. */
 function shapeSrc(picked, theme, st) {
   const [shape, look = ''] = String(picked || '').split('/');
+  // (a sign over an unfinished one, 'sign/<id>': the server says so, api/_lantern_flames.js SIGNS)
+  if (shape === 'sign' && /^[a-z-]+$/.test(look) && storeBase())
+    return `${storeBase()}/lantern/signs/v1/${look}/${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
   const known = Object.hasOwn(FIRE_SHAPES, shape) && FIRE_SHAPES[shape];
   const colour = look.replace(/-black$/, '').replace(/-starfire$/, '');
   if (!known || !known.colours.includes(colour) || !storeBase()) return '';
@@ -4563,7 +4567,14 @@ const SHAPE_WAIT_MS = 30 * 1000;
 // What is on this screen: the light it gives (a look the page knows), or null for the real fire
 const shapeOn = { light: null, asked: 0 };
 
-/** The choices in the testing box: { id ('storm/indigo-black'), light }, or null. */
+/** The sign over a look ('sign/<id>'), or '' (Stewards: the board is theirs alone). */
+function signOver(look) {
+  const up = state.data?.theme?.board?.up.find((s) => s.look === look);
+  return up ? `sign/${up.sign}` : '';
+}
+
+/** The choices in the testing box: { id ('storm/indigo-black'), shown (that, or the sign over
+ * it), light }, or null. */
 function shapePicked() {
   const shape = $('ln-shape').value;
   if (!FIRE_SHAPES[shape]) return null;
@@ -4571,13 +4582,14 @@ function shapePicked() {
   const dark = $('ln-shape-dark').checked;
   const star = $('ln-shape-star').checked;
   const look = `${colour}${star ? '-starfire' : ''}${dark ? '-black' : ''}`;
-  return { id: `${shape}/${look}`, light: shapeLight(look) };
+  const id = `${shape}/${look}`;
+  return { id, shown: signOver(id) || id, light: shapeLight(look) };
 }
 
 /** The small copy of the fire picked, in the testing box (on a phone the fire is out of view). */
 function drawLook() {
   const pick = shapePicked();
-  const src = pick && shapeSrc(pick.id, $('ln-app').dataset.lnTheme, $('ln-shape-state').value);
+  const src = pick && shapeSrc(pick.shown, $('ln-app').dataset.lnTheme, $('ln-shape-state').value);
   if (src) $('ln-shape-look').src = src;
 }
 
@@ -4652,7 +4664,7 @@ async function drawShape() {
   if (!pick) return shapeOff();
   const theme = $('ln-app').dataset.lnTheme;
   const st = $('ln-shape-state').value;
-  const src = shapeSrc(pick.id, theme, st);
+  const src = shapeSrc(pick.shown, theme, st);
   note.textContent = t('shape_loading');
   const next = new Image();
   next.referrerPolicy = 'no-referrer';
@@ -4704,6 +4716,118 @@ function pickShape() {
   if (!$('ln-shape').value) live.checked = false; // (back to the real fire: their stokes too)
   drawShape();
   if (was) saveTrial();
+}
+
+// The WIP board (owner, 2026-12-31: "Can this be built as reusable tooling?"): a Steward hangs a
+// sign over a look that isn't finished, and everyone sees the sign wherever that fire would show.
+// Only the shapes that aren't out yet are offered, as the server allows no others.
+const wip = { sign: '', sig: '' };
+const MIXES = ['', '-black', '-starfire', '-starfire-black'];
+const mixName = (mix) =>
+  mix
+    ? [mix.includes('black') && t('flame_black'), mix.includes('starfire') && t('flame_starfire')]
+        .filter(Boolean)
+        .join(' + ')
+    : t('wip_plain');
+/** A shape's colour by name (Indigo is the storm's own, not one of the game's). */
+const colourName = (c) => t(c === 'indigo' ? 'shape_indigo' : `flame_${c}`);
+/** 'lava/white-black' in parts: { base: 'lava/white', name: 'Lava, White', mix: '-black' }. */
+function lookParts(look) {
+  const mix = look.match(/(-starfire)?(-black)?$/)[0];
+  const base = look.slice(0, look.length - mix.length);
+  const [shape, colour] = base.split('/');
+  return { base, mix, name: `${t(`shape_${shape}`)}, ${colourName(colour)}` };
+}
+
+function drawWip() {
+  const { board: b, tries = [] } = state.data.theme;
+  const shapes = tries.filter((id) => Object.hasOwn(FIRE_SHAPES, id));
+  $('ln-wip').hidden = !b || !shapes.length || !storeBase();
+  if ($('ln-wip').hidden) return;
+  // (drawn anew only when something changed, so a menu in use isn't taken away)
+  const sig = JSON.stringify([b, shapes, $('ln-app').dataset.lnTheme]);
+  if (wip.sig === sig) return;
+  wip.sig = sig;
+  if (!b.signs.some((s) => s.id === wip.sign)) wip.sign = b.signs[0]?.id || '';
+  // The signs up, one row for each colour
+  const rows = new Map();
+  for (const s of b.up) {
+    const { base, mix, name } = lookParts(s.look);
+    const key = `${base} ${s.sign}`;
+    if (!rows.has(key)) rows.set(key, { name, sign: s.sign, looks: [], mixes: [] });
+    rows.get(key).looks.push(s.look);
+    rows.get(key).mixes.push(mix);
+  }
+  $('ln-wip-up').innerHTML = rows.size
+    ? [...rows.values()]
+        .map(
+          (r) =>
+            `<li><img src="${esc(signSrc(r.sign))}" alt="" width="330" height="391" referrerpolicy="no-referrer"><div><b>${esc(r.name)}</b><small>${esc(
+              MIXES.filter((m) => r.mixes.includes(m))
+                .map(mixName)
+                .join(', '),
+            )}</small></div><button type="button" class="btn" data-down="${esc(r.looks.join(' '))}" data-name="${esc(r.name)}">${esc(t('wip_down'))}</button></li>`,
+        )
+        .join('')
+    : `<li class="is-none">${esc(t('wip_none'))}</li>`;
+  const sel = $('ln-wip-shape');
+  const was = sel.value;
+  sel.innerHTML = shapes
+    .map((id) => `<option value="${esc(id)}">${esc(t(`shape_${id}`))}</option>`)
+    .join('');
+  if (shapes.includes(was)) sel.value = was;
+  $('ln-wip-signs').innerHTML = b.signs
+    .map(
+      (s) =>
+        `<button type="button" class="ln-wip-sign" data-sign="${esc(s.id)}" aria-label="${esc(s.name)}" aria-pressed="${s.id === wip.sign}"><img src="${esc(signSrc(s.id))}" alt="" width="330" height="391" referrerpolicy="no-referrer"></button>`,
+    )
+    .join('');
+  pickWip();
+  // (the testing box shows the sign too)
+  if (shapeOn.light !== null) drawShape();
+  else drawLook();
+}
+const signSrc = (id) => reach(shapeSrc(`sign/${id}`, $('ln-app').dataset.lnTheme, 'steady'));
+
+/** The look chosen on the board, as it is and with the sign. */
+function pickWip() {
+  const colours = FIRE_SHAPES[$('ln-wip-shape').value]?.colours || [];
+  const sel = $('ln-wip-colour');
+  const was = sel.value;
+  const options = colours
+    .map((c) => `<option value="${c}">${esc(colourName(c))}</option>`)
+    .join('');
+  if (sel.dataset.shape !== $('ln-wip-shape').value) {
+    sel.dataset.shape = $('ln-wip-shape').value;
+    sel.innerHTML = options;
+    if (colours.includes(was)) sel.value = was;
+  }
+  const looks = wipLooks();
+  const theme = $('ln-app').dataset.lnTheme;
+  $('ln-wip-now').src = reach(
+    shapeSrc(looks[0] || `${$('ln-wip-shape').value}/${sel.value}`, theme, 'roaring'),
+  );
+  $('ln-wip-then').src = signSrc(wip.sign);
+  $('ln-wip-hang').disabled = !looks.length || !wip.sign;
+}
+const wipLooks = () =>
+  [...$('ln-wip-mixes').querySelectorAll('input:checked')].map(
+    (x) => `${$('ln-wip-shape').value}/${$('ln-wip-colour').value}${x.value}`,
+  );
+
+/** A sign hung over these looks, or theirs taken down (`sign` ''). */
+async function setSign(btn, looks, sign, name) {
+  btn.disabled = true;
+  try {
+    const { ok, json } = await api('POST', { action: 'lantern-sign', looks, sign });
+    if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
+    take(json);
+    say([t(sign ? 'wip_hung' : 'wip_gone', { name })], 'ok');
+  } catch {
+    say([t('failed')], 'bad');
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 /** A Steward picks the theme for everyone. */
@@ -6961,6 +7085,20 @@ function start() {
   });
   $('ln-theme').addEventListener('change', (e) => pickTheme(e.target));
   $('ln-rider').addEventListener('change', (e) => setRider(e.target));
+  $('ln-wip').addEventListener('change', pickWip);
+  $('ln-wip').addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.dataset.sign) {
+      wip.sign = btn.dataset.sign;
+      for (const x of $('ln-wip-signs').children) x.setAttribute('aria-pressed', String(x === btn));
+      pickWip();
+    } else if (btn.dataset.down) setSign(btn, btn.dataset.down.split(' '), '', btn.dataset.name);
+    else if (btn.id === 'ln-wip-hang') {
+      const looks = wipLooks();
+      setSign(btn, looks, wip.sign, lookParts(looks[0]).name);
+    }
+  });
   $('ln-pool').addEventListener('change', (e) => e.target.dataset.pool && setPool(e.target));
   // The Stewards' card: as this device left it
   $('ln-steward').open = stored(STEWARD_KEY) === '1';

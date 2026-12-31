@@ -21,7 +21,7 @@ let sharp = null;
 const loadSharp = async () => (sharp ||= (await import('sharp')).default);
 import { get, put } from './_blob.js';
 import { brazierPicture, postPicture, SCENES, THEMES } from './_lantern.js';
-import { FLAME_IDS, flameOf, lightOf, shapeLook } from './_lantern_flames.js';
+import { FLAME_IDS, flameOf, lightOf, pictureLook } from './_lantern_flames.js';
 import { fetchStored, fetchShape } from './_lantern_store.js';
 import {
   ROCKET_H,
@@ -168,7 +168,7 @@ const isMallow = (art) => /^mallow\d$/.test(String(art));
 const STATES = ['roaring', 'steady', 'smoldering', 'cold'];
 const FIRES = ['fire', ...FLAME_IDS.filter(Boolean)];
 // A fire shape's pictures (api/_lantern_flames.js shapeLook), their folder with _ for /, e.g.
-// phoenix_v1_white-black
+// phoenix_v1_white-black (or a sign's over one: signs_v1_bad-smut)
 const SHAPED = '[a-z]+_v\\d+_[a-z-]+';
 const NAME = new RegExp(
   `^${VERSION}\\.(${THEMES.join('|')})\\.(${FIRES.join('|')}|${SHAPED})\\.(${STATES.join('|')})\\.(${ARTS.join('|')}|fly${FLY}|imps(?=0*1)[01]{5})\\.webp$`,
@@ -183,7 +183,7 @@ const LIVE = 'https://la-s78.app';
  */
 export function eventPicture(theme, state, flame, art, shape = '') {
   const t = THEMES.includes(theme) ? theme : 'classic';
-  const look = state === 'cold' ? null : shapeLook(shape);
+  const look = state === 'cold' ? null : pictureLook(shape);
   const fire = look ? look.folder.replaceAll('/', '_') : flameOf(flame) || 'fire';
   return `/lantern-pic/${VERSION}.${t}.${fire}.${state}.${art}.webp`;
 }
@@ -196,7 +196,7 @@ export function parseName(file) {
   if (!fire.includes('_')) return { theme, flame: fire === 'fire' ? '' : fire, state, art };
   // (only a shape there is, and only its pictures of today)
   const [id, , colour] = fire.split('_');
-  const look = shapeLook(`${id}/${colour}`);
+  const look = pictureLook(id === 'signs' ? `sign/${colour}` : `${id}/${colour}`);
   if (state === 'cold' || look?.folder !== fire.replaceAll('_', '/')) return null;
   return { theme, flame: look.flame, shape: look.shape, state, art };
 }

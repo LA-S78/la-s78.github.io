@@ -56,6 +56,7 @@ import {
   shapeEmoji,
   shapeList,
   shapeOffer,
+  shapeShown,
 } from './_lantern_flames.js';
 import {
   LOOKS,
@@ -331,7 +332,7 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
       image: {
         url: madePath(b, theme, state, ev)
           ? `${site}${madePath(b, theme, state, ev)}`
-          : storedShape(theme, state, b.last?.shape) ||
+          : storedShape(theme, state, shapeShown(b, now)) ||
             fireUrl(site, postPicture(theme, state, b.last?.flame)),
       },
     },
@@ -398,14 +399,16 @@ const IMP_MARKS = ['🔴', '🔵', '🟢', '🟡', '🟣'];
 // message redrawn with it.
 const madePics = new Set();
 /** The event's picture in the last stoker's fire shape, or flame colour (no shape, or no store). */
-const eventPath = (b, theme, state, art) =>
-  eventPicture(
+const eventPath = (b, theme, state, art) => {
+  const shape = shapeShown(b);
+  return eventPicture(
     theme,
     state,
     b.last?.flame,
     art,
-    storedShape(theme, state, b.last?.shape) ? b.last.shape : '',
+    storedShape(theme, state, shape) ? shape : '',
   );
+};
 /**
  * The event's picture as it is now, once it's known to be made, or null. A snowball fight's is new
  * with every imp sent off: until it's made, the one with all five stands in for it.
