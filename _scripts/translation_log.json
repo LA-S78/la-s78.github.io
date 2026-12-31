@@ -275,5 +275,37 @@
         }
       }
     }
+  },
+  {
+    "at": "2026-12-31T17:50:11Z",
+    "branch": "main",
+    "commit": "ce11a72",
+    "run": "https://github.com/LA-S78/la-s78.github.io/actions/runs/53011359259",
+    "gemini": {
+      "too busy (503 UNAVAILABLE)": 1
+    },
+    "claude": {
+      "calls": 2,
+      "cost_usd": 0.0902,
+      "lines": {
+        "tr": {
+          "lantern": [
+            "wip_title",
+            "wip_note",
+            "wip_none",
+            "wip_plain",
+            "wip_mixes",
+            "wip_signs",
+            "wip_hang",
+            "wip_down",
+            "wip_hung",
+            "wip_gone"
+          ],
+          "api_lantern": [
+            "sign_denied"
+          ]
+        }
+      }
+    }
   }
 ]

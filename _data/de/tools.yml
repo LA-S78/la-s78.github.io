@@ -2669,6 +2669,16 @@ lantern:
   shape_here: Nur auf deinem Bildschirm.
   shape_live_on: Jeder sieht es ab deinem nächsten Schüren.
   shape_loading: Bild wird geladen…
+  wip_title: WIP-Tafel
+  wip_note: Hänge ein Schild über ein Feuer, das noch nicht fertig ist. Jeder sieht das Schild, wo auch immer dieses Feuer angezeigt wird, hier und in Discord.
+  wip_none: Keine Schilder hängen.
+  wip_plain: Einfach
+  wip_mixes: Welche Mischungen es abdeckt
+  wip_signs: Schild
+  wip_hang: Schild aufhängen
+  wip_down: Abhängen
+  wip_hung: 'Das Schild hängt: {name}.'
+  wip_gone: 'Das Schild wurde entfernt: {name}.'
   shape_bad: Das Bild wurde nicht geladen, daher hat sich nichts geändert.
   test_title: Test-Panel
   test_note: 'Nur für Stewards auf der Test-Seite: ändert das Test-Spiel für alle darauf. Nie auf der Live-Seite.'

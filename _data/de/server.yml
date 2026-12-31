@@ -130,6 +130,7 @@ api_lantern:
   steward_tools_off: Die Steward-Tools des Spiels sind während des Testens deaktiviert (LANTERN_STEWARD_TOOLS in Vercel).
   theme_denied: Nur Stewards können das Design ändern.
   pool_denied: Nur Stewards können Events ein- und ausschalten.
+  sign_denied: Nur Stewards können das WIP-Board benutzen.
   push_title: Lass die Laterne brennen
   push_round: "✨ Funken steigen vom Leuchtfeuer auf! Schnapp sie dir jetzt."
   push_gale: Ein Sturm zieht auf! Hilf, die Flamme zu schützen.

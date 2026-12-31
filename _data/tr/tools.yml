@@ -2669,6 +2669,16 @@ lantern:
   shape_here: Sadece sizin ekranınızda.
   shape_live_on: Bir sonraki körüklemenizden itibaren herkes tarafından görülür.
   shape_loading: Resim yükleniyor...
+  wip_title: Yapım aşaması panosu
+  wip_note: Henüz tamamlanmamış bir ateşin üzerine tabela asın. O ateşin görüneceği her yerde, hem burada hem de Discord'da, herkes tabelayı görür.
+  wip_none: Asılı tabela yok.
+  wip_plain: Düz
+  wip_mixes: Kapsadığı karışımlar
+  wip_signs: Tabela
+  wip_hang: Tabelayı as
+  wip_down: Kaldır
+  wip_hung: 'Tabela asıldı: {name}.'
+  wip_gone: 'Tabela kaldırıldı: {name}.'
   shape_bad: Resim yüklenemedi, bu yüzden hiçbir şey değişmedi.
   test_title: Test paneli
   test_note: 'Sadece test sitesindeki Görevliler için: test oyununu herkes için değiştirir. Canlı sitede asla geçerli değildir.'

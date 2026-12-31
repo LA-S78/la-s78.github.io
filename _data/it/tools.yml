@@ -2669,6 +2669,16 @@ lantern:
   shape_here: Solo sullo schermo.
   shape_live_on: Tutti lo vedranno dalla tua prossima alimentazione.
   shape_loading: Caricamento immagine…
+  wip_title: Bacheca WIP
+  wip_note: Appendi un cartello su un fuoco non ancora finito. Tutti vedranno il cartello ovunque quel fuoco apparirebbe, qui e su Discord.
+  wip_none: Nessun cartello affisso.
+  wip_plain: Semplice
+  wip_mixes: Quali mix copre
+  wip_signs: Cartello
+  wip_hang: Affiggi il cartello
+  wip_down: Rimuovi
+  wip_hung: 'Il cartello è affisso: {name}.'
+  wip_gone: 'Il cartello è rimosso: {name}.'
   shape_bad: L'immagine non è stata caricata, quindi non è cambiato nulla.
   test_title: Pannello test
   test_note: 'Solo per Stewards sul sito di test: cambia il gioco di test per tutti. Mai sul sito live.'

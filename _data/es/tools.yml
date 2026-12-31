@@ -2669,6 +2669,16 @@ lantern:
   shape_here: Solo en tu pantalla.
   shape_live_on: Todos lo verán a partir de tu próximo avivado.
   shape_loading: Cargando la imagen…
+  wip_title: Tablón de trabajos en curso
+  wip_note: Cuelga un cartel sobre un fuego que no está terminado. Todos ven el cartel dondequiera que se mostraría ese fuego, aquí y en Discord.
+  wip_none: No hay carteles colgados.
+  wip_plain: Simple
+  wip_mixes: Qué combinaciones cubre
+  wip_signs: Cartel
+  wip_hang: Colgar cartel
+  wip_down: Retirar
+  wip_hung: 'El cartel está colgado: {name}.'
+  wip_gone: 'El cartel ha sido retirado: {name}.'
   shape_bad: Esa imagen no se cargó, por lo que no ha cambiado nada.
   test_title: Panel de prueba
   test_note: 'Solo para administradores en el sitio de prueba: cambia el juego de prueba para todos los que están en él. Nunca en el sitio en vivo.'

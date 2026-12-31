@@ -2669,6 +2669,16 @@ lantern:
   shape_here: Uniquement sur votre écran.
   shape_live_on: Tout le monde le verra dès votre prochaine alimentation.
   shape_loading: Chargement de l'image…
+  wip_title: Panneau de travaux en cours
+  wip_note: Accrochez un panneau au-dessus d'un feu qui n'est pas terminé. Tout le monde voit le panneau partout où ce feu s'afficherait, ici et dans Discord.
+  wip_none: Aucun panneau n'est accroché.
+  wip_plain: Simple
+  wip_mixes: Quels mélanges cela couvre
+  wip_signs: Panneau
+  wip_hang: Accrocher le panneau
+  wip_down: Retirer
+  wip_hung: 'Le panneau est en place : {name}.'
+  wip_gone: 'Le panneau est retiré : {name}.'
   shape_bad: Cette image n'a pas pu être chargée, donc rien n'a été modifié.
   test_title: Panneau de test
   test_note: 'Intendants sur le site de test uniquement : modifie le jeu de test pour tout le monde. Jamais sur le site en ligne.'
