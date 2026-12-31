@@ -3471,8 +3471,7 @@ const mixOf = (colour, star, dark) =>
   `${colour || 'gold'}${star ? '-starfire' : ''}${dark ? '-black' : ''}`;
 /** The colours a fire shape's frame and book have for this player: its own (the storm's indigo)
  * only while they stoke in that. */
-function wornMix(id) {
-  const fl = state.data.flames;
+function wornMix(id, fl = state.data.flames) {
   if (!fl) return 'gold';
   const own = fl.shapes.worn === id && fl.shapes.own && FIRE_SHAPES[id]?.own;
   return mixOf(own || fl.worn, fl.star?.on, fl.dark?.on);
@@ -3489,21 +3488,52 @@ function pickedMix(id) {
  * A look the page can wear: a fire shape's comes from the store, so it is put on once its first
  * picture is here (its others follow), and the plain one stays if it can't be had.
  */
-const lookReady = new Map(); // address -> true, false (failed), or null (on its way)
-function wearable(kind, id) {
-  const src = shapeLookSrc(kind, id, wornMix(id), kind === 'frame' ? 'frame' : 'top');
+const lookReady = new Map(); // address -> true, false (failed), or who to tell (on its way)
+function wearable(kind, id, flames, again) {
+  const src = shapeLookSrc(kind, id, wornMix(id, flames), kind === 'frame' ? 'frame' : 'top');
   if (!src) return SHAPE_LOOKS.includes(id) ? '' : id;
-  if (!lookReady.has(src)) {
-    lookReady.set(src, null);
+  if (lookReady.get(src) === undefined || lookReady.get(src) instanceof Set) {
+    // (asked for by the page and by an album at once: both are told)
+    const waiting = lookReady.get(src);
+    if (waiting) {
+      waiting.add(again);
+      return '';
+    }
+    const told = new Set([again]);
+    lookReady.set(src, told);
     const img = new Image();
     img.referrerPolicy = 'no-referrer';
     img.onload = img.onerror = (e) => {
       lookReady.set(src, e.type === 'load');
-      if (state.data) drawLooks();
+      if (state.data) for (const f of told) f();
     };
     img.src = src;
   }
-  return lookReady.get(src) ? id : '';
+  return lookReady.get(src) === true ? id : '';
+}
+
+// (black over any colour but white: a black ring and book edged in it; over white the black ones)
+const lookFlame = (look) =>
+  !isDark(look) ? look : look !== 'white-black' && isFlame(look) ? look : 'black';
+/**
+ * A player's frame and album cover, in their own flame, put on `app`: the page (this player's),
+ * or another player's album (openAlbum). `again` is called when a shape's picture has come.
+ */
+function wearLooks(app, looks, flames, again) {
+  app.dataset.lnFrame = wearable('frame', looks?.frame?.worn || '', flames, again);
+  app.dataset.lnCover = wearable('cover', looks?.cover?.worn || '', flames, again);
+  // (the fire shapes' pictures, for their rules in _css/portal/77-lantern.css)
+  const put = (name, kind, file) => {
+    const id = looks?.[kind]?.worn;
+    const src = shapeLookSrc(kind, id, SHAPE_LOOKS.includes(id) ? wornMix(id, flames) : '', file);
+    if (src) app.style.setProperty(`--ln-look-${name}`, `url('${src}')`);
+    else app.style.removeProperty(`--ln-look-${name}`);
+  };
+  put('frame', 'frame', 'frame');
+  for (const part of ['top', 'mid', 'bot', 'page-top', 'page-mid', 'page-bot'])
+    put(part, 'cover', part);
+  // In the player's own flame (not the brazier's, data-ln-flame: the last stoker's)
+  app.dataset.lnLookFlame = lookFlame(flames?.look || '');
 }
 
 /**
@@ -3513,24 +3543,7 @@ function wearable(kind, id) {
 function drawLooks() {
   const d = state.data;
   const looks = d.looks;
-  const app = $('ln-app');
-  app.dataset.lnFrame = wearable('frame', looks?.frame?.worn || '');
-  app.dataset.lnCover = wearable('cover', looks?.cover?.worn || '');
-  // (the fire shapes' pictures, for their rules in _css/portal/77-lantern.css)
-  const put = (name, kind, file) => {
-    const id = looks?.[kind]?.worn;
-    const src = shapeLookSrc(kind, id, SHAPE_LOOKS.includes(id) ? wornMix(id) : '', file);
-    if (src) app.style.setProperty(`--ln-look-${name}`, `url('${src}')`);
-    else app.style.removeProperty(`--ln-look-${name}`);
-  };
-  put('frame', 'frame', 'frame');
-  for (const part of ['top', 'mid', 'bot', 'page-top', 'page-mid', 'page-bot'])
-    put(part, 'cover', part);
-  // In the player's own flame (not the brazier's, data-ln-flame: the last stoker's)
-  // (black over any colour but white: a black ring and book edged in it; over white the black ones)
-  const lookFlame = (look) =>
-    !isDark(look) ? look : look !== 'white-black' && isFlame(look) ? look : 'black';
-  app.dataset.lnLookFlame = lookFlame(d.flames?.look || '');
+  wearLooks($('ln-app'), looks, d.flames, drawLooks);
   // The shop's pictures follow the flame picked above (worn or not), so a colour and a book
   // can be seen together before either is bought (owner, 2026-12-23)
   const flame = lookFlame(d.flames ? picked.flameLook : '');
@@ -5012,6 +5025,17 @@ async function loadBoard() {
   drawBoard(board || kept, !board && !kept);
 }
 
+/** "21 – 27 December" in the player's language (the days are UTC's). */
+function weekSpan({ from, to }) {
+  const lang = document.documentElement.lang || 'en';
+  const days = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  });
+  return days.formatRange(new Date(`${from}T00:00:00Z`), new Date(`${to}T00:00:00Z`));
+}
+
 /** A leaderboard: the ten rows, then the player's own place when it's further down. */
 function drawBoard(board, failed = false) {
   const { stat, range } = state.board;
@@ -5021,6 +5045,12 @@ function drawBoard(board, failed = false) {
     b.setAttribute('aria-pressed', String(b.dataset.range === range));
   $('ln-board-note').textContent =
     t(`board_about_${stat}`) + (range === 'all' ? '' : ` ${t('board_utc')}`);
+  // Last week: its dates, and what everyone did together
+  const week = range === 'last' && board?.week;
+  $('ln-board-week').hidden = !week || !board.rows.length;
+  if (week)
+    $('ln-board-week').innerHTML =
+      `<strong>${esc(weekSpan(week))}</strong><span>${esc(t(`board_total_${stat}`, { n: num(week.total) }))}</span>`;
   const box = $('ln-board');
   // Being fetched: the last one stays, dimmed, so the page doesn't jump
   box.classList.toggle('is-loading', !board && !failed);
@@ -5031,16 +5061,183 @@ function drawBoard(board, failed = false) {
   }
   const best = board.rows[0].n;
   const row = (r) =>
-    `<li class="ln-board-row is-p${r.place}${r.me ? ' is-me' : ''}" value="${r.place}" style="--share:${Math.round((r.n / best) * 100)}%">
+    `<li class="ln-board-row is-p${r.place}${r.me ? ' is-me' : ''}${r.me || r.key ? ' is-open' : ''}" value="${r.place}" style="--share:${Math.round((r.n / best) * 100)}%">
       <span class="ln-board-place">${r.place}</span>
-      <span class="ln-board-who"><strong>${esc(r.name)}</strong>${r.me ? `<span class="ln-board-you">${esc(t('board_you'))}</span>` : ''}<span class="ln-board-rank">${esc(r.title)}</span></span>
+      ${boardWho(r)}
       <span class="ln-board-n">${esc(num(r.n))}</span>
+      ${r.me || r.key ? ic('chevron') : ''}
     </li>`;
   box.innerHTML =
     `<ol class="ln-board-list">${board.rows.map(row).join('')}</ol>` +
     (board.mine
       ? `<p class="ln-board-gap" aria-hidden="true">•••</p><ol class="ln-board-list">${row(board.mine)}</ol>`
       : '');
+}
+
+/** A player on a list: their name opens their album (openAlbum); one's own, the Album tab. */
+function boardWho(r) {
+  const name =
+    r.me || r.key
+      ? `<button type="button" class="ln-board-open" data-key="${esc(r.key || '')}" aria-label="${esc(r.me ? `${r.name}: ${t('tab_album')}` : t('board_see_album', { name: r.name }))}">${esc(r.name)}</button>`
+      : esc(r.name);
+  return `<span class="ln-board-who"><strong>${name}</strong>${r.me ? `<span class="ln-board-you">${esc(t('board_you'))}</span>` : ''}<span class="ln-board-rank">${esc(r.title)}</span></span>`;
+}
+
+// --- Finding a player by name (owner, 2026-12-31): everyone, not only a leaderboard's ten ---
+
+const FIND_MOST = 10;
+const FIND_MS = 5 * 60 * 1000; // everyone's names are asked for again after this long
+const find = { at: 0, players: null, asked: null };
+
+/** A name as it's compared: no capitals, accents or fancy letters (most use a phone's keys). */
+const plainName = (s) =>
+  String(s).normalize('NFKD').replace(/\p{M}/gu, '').toLocaleLowerCase().trim();
+
+/** Everyone's names, fetched when the box is first used. */
+function loadPlayers() {
+  if (find.asked || (find.players && Date.now() - find.at < FIND_MS)) return;
+  find.asked = api('GET', null, { what: 'players' })
+    .then(({ ok, json }) => {
+      if (!ok || !json.players) return;
+      find.players = json.players.map((p) => ({ ...p, plain: plainName(p.name) }));
+      find.at = Date.now();
+    })
+    .catch(() => {}) // (offline: said below)
+    .finally(() => {
+      find.asked = null;
+      drawFound();
+    });
+}
+
+/** The players whose name has what was typed, those starting with it first. */
+function drawFound() {
+  const typed = plainName($('ln-find').value);
+  const box = $('ln-found');
+  box.hidden = !typed;
+  $('ln-boards').hidden = Boolean(typed);
+  if (!typed) return;
+  if (!find.players) {
+    box.innerHTML = find.asked ? '' : `<p class="ln-board-none">${esc(t('find_failed'))}</p>`;
+    return;
+  }
+  const hits = find.players.filter((p) => p.plain.includes(typed));
+  const first = (p) => (p.plain === typed ? 0 : p.plain.startsWith(typed) ? 1 : 2);
+  hits.sort((a, b) => first(a) - first(b)); // (else by name, as sent)
+  if (!hits.length) {
+    box.innerHTML = `<p class="ln-board-none">${esc(t('find_none'))}</p>`;
+    return;
+  }
+  const row = (r) =>
+    `<li class="ln-board-row is-open${r.me ? ' is-me' : ''}" style="--share:0%">${boardWho(r)}${ic('chevron')}</li>`;
+  const more = hits.length - FIND_MOST;
+  box.innerHTML =
+    `<ul class="ln-board-list">${hits.slice(0, FIND_MOST).map(row).join('')}</ul>` +
+    (more > 0 ? `<p class="ln-shop-note">${esc(t('find_more', { n: num(more) }))}</p>` : '');
+}
+
+// --- Another player's album (owner, 2026-12-31), from the leaderboards or the search ---
+
+const albums = new Map(); // key -> { at, album }, kept as long as a leaderboard
+const other = { key: '', album: null, fresh: false };
+
+async function openAlbum(key, { found = false } = {}) {
+  const { stat, range } = state.board;
+  const box = $(found ? 'ln-found' : 'ln-board');
+  other.key = key; // (another pressed meanwhile: that one opens)
+  let kept = albums.get(key);
+  if (!kept || Date.now() - kept.at >= BOARD_MS) {
+    box.setAttribute('aria-busy', 'true');
+    kept = null;
+    try {
+      const { ok, json } = await api('GET', null, {
+        what: `album${found ? '' : `&stat=${stat}&range=${range}`}&who=${encodeURIComponent(key)}`,
+      });
+      if (ok && json.album) kept = { at: Date.now(), album: json.album };
+    } catch {
+      // (offline: said below)
+    }
+    if (other.key !== key) return;
+    box.removeAttribute('aria-busy');
+    if (!kept) {
+      // (they may have left it: asked for afresh next time)
+      if (found) find.at = 0;
+      else boards.delete(`${stat}:${range}`);
+      return say([t('other_failed')], 'bad', 'ln-shop-toast');
+    }
+    albums.set(key, kept);
+  }
+  // (gone to another tab while it was on its way)
+  if (state.tab !== 'ranking') return;
+  Object.assign(other, { album: kept.album, fresh: false });
+  drawOther();
+  const dlg = $('ln-other');
+  if (!dlg.open) dlg.showModal();
+  $('ln-other-scroll').scrollTop = 0;
+}
+
+/** Their card and their book: only the stickers they hold, rarest first, half on each page. */
+function drawOther() {
+  const a = other.album;
+  const d = state.data;
+  if (!a || !d) return;
+  wearLooks($('ln-other'), a.looks, a.flames, drawOther);
+  const face = $('ln-other-face');
+  if (face.dataset.of !== a.key) {
+    face.dataset.of = a.key;
+    const letter = document.createElement('span');
+    letter.textContent = [...a.name][0]?.toUpperCase() || '?';
+    face.replaceChildren(letter);
+    if (/^https:\/\/cdn\.discordapp\.com\//.test(a.avatar)) {
+      const img = new Image();
+      img.alt = '';
+      img.referrerPolicy = 'no-referrer';
+      img.onload = () => face.dataset.of === a.key && face.replaceChildren(img);
+      img.src = a.avatar;
+    }
+  }
+  $('ln-other-name').textContent = a.name;
+  $('ln-other-rank').textContent = t('other_level', { n: num(a.level), title: a.titleName });
+  const held = d.stickers
+    .filter((s) => a.stickers[s.id])
+    .sort((x, y) => RANK_ORDER[x.rarity] - RANK_ORDER[y.rarity] || x.name.localeCompare(y.name));
+  const mine = d.me.stickers || {};
+  const fresh = held.filter((s) => !mine[s.id]);
+  $('ln-other-stokes').textContent = num(a.stokes);
+  $('ln-other-relights').textContent = num(a.relights);
+  $('ln-other-stickers').textContent = t('stat_of', { n: held.length, all: d.stickers.length });
+  $('ln-other-shiny').textContent = num(held.filter((s) => a.stickers[s.id].shiny).length);
+  const [all, news] = $('ln-other-pick').children;
+  all.textContent = t('other_all', { n: num(held.length) });
+  news.textContent = t('other_fresh', { n: num(fresh.length) });
+  all.setAttribute('aria-pressed', String(!other.fresh));
+  news.setAttribute('aria-pressed', String(other.fresh));
+  const list = other.fresh ? fresh : held;
+  $('ln-other-none').hidden = list.length > 0;
+  $('ln-other-none').textContent = t(held.length ? 'other_none_fresh' : 'other_none');
+  $('ln-other-book').hidden = !list.length;
+  const slot = (s) => {
+    const got = a.stickers[s.id];
+    const src = altShown(s, got)
+      ? altSrc(s)
+      : shinyStill(s, got.shiny)
+        ? shinySrc(s)
+        : `/images/lantern/stickers/${encodeURIComponent(s.id)}.webp`;
+    return `<li class="ln-slot is-owned${got.shiny ? ' is-shiny' : ''}"><div class="ln-slot-btn">
+        <span class="ln-art">${s.image ? `<img src="${src}" alt="" loading="lazy" decoding="async">` : shield}${got.n > 1 ? `<span class="ln-count">${esc(t('owned_count', { n: got.n }))}</span>` : ''}${got.shiny ? `<span class="ln-star">${ic('sparkles')}<span class="ln-sr">${esc(t('shiny_word'))}</span></span>` : ''}${mine[s.id] ? '' : `<span class="ln-new">${esc(t('new_word'))}</span>`}</span>
+        <span class="ln-crown-row">${s.rank === 'R5' ? crown : ''}</span>
+        <span class="ln-name" style="--n:${longestWord(s.name)}">${esc(s.name)}</span>
+        <span class="ln-rarity ln-r-${esc(s.rarity)}">${esc(rarityName(s.rarity))}</span>
+      </div></li>`;
+  };
+  const half = Math.ceil(list.length / 2);
+  [...$('ln-other-book').querySelectorAll('.ln-page')].forEach((page, i) => {
+    const part = i ? list.slice(half) : list.slice(0, half);
+    page.hidden = !part.length;
+    const [name, n] = page.querySelector('.ln-page-meta').children;
+    name.textContent = t('page_rarity', { n: i ? 'II' : 'I', rarities: rarityRange(part) });
+    n.textContent = num(part.length);
+    page.querySelector('.ln-grid').innerHTML = part.map(slot).join('');
+  });
 }
 
 /** The Shop or the Trader: the choice is kept on this device. */
@@ -7119,6 +7316,28 @@ function start() {
       Object.assign(state.board, btn.dataset);
       loadBoard();
     });
+  for (const id of ['ln-board', 'ln-found'])
+    $(id).addEventListener('click', (e) => {
+      const btn = e.target.closest('.ln-board-open');
+      if (!btn) return;
+      if (btn.dataset.key) openAlbum(btn.dataset.key, { found: id === 'ln-found' });
+      else setTab('album', { focus: true });
+    });
+  $('ln-find').addEventListener('focus', loadPlayers);
+  $('ln-find').addEventListener('input', () => {
+    loadPlayers();
+    drawFound();
+  });
+  $('ln-other-pick').addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    other.fresh = Boolean(btn.dataset.fresh);
+    drawOther();
+  });
+  // A press beside it closes it, as the sticker's view
+  $('ln-other').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) e.currentTarget.close();
+  });
   $('ln-sides').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-side]');
     if (btn) setSide(btn.dataset.side);

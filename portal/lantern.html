@@ -256,6 +256,12 @@ strings: [lantern]
         <!-- The leaderboards (owner, 2026-12-27; as Discord's /fire-stats), loaded when opened -->
         <section class="ln-shop ln-board" aria-labelledby="ln-board-title">
           <div class="ln-shop-head"><h2 id="ln-board-title">{% include ui-icon.html name="trophy" %}{{ "lantern.board_title" | t }}</h2></div>
+          <div class="ln-find">
+            {% include ui-icon.html name="search" %}
+            <input type="search" id="ln-find" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="40" placeholder="{{ 'lantern.find_player' | t }}" aria-label="{{ 'lantern.find_player' | t }}">
+          </div>
+          <div id="ln-found" aria-live="polite" hidden></div>
+          <div id="ln-boards">
           <div class="ln-board-pick ln-board-stats" id="ln-board-stats" role="group" aria-label="{{ 'lantern.board_stat_label' | t }}">
             <button type="button" data-stat="stickers">{% include ui-icon.html name="image" %}{{ "lantern.stat_stickers" | t }}</button>
             <button type="button" data-stat="shiny">{% include ui-icon.html name="sparkles" %}{{ "lantern.stat_shiny" | t }}</button>
@@ -265,11 +271,14 @@ strings: [lantern]
           <div class="ln-board-pick" id="ln-board-ranges" role="group" aria-label="{{ 'lantern.board_range_label' | t }}">
             <button type="button" data-range="day">{{ "lantern.board_day" | t }}</button>
             <button type="button" data-range="week">{{ "lantern.board_week" | t }}</button>
+            <button type="button" data-range="last">{{ "lantern.board_last" | t }}</button>
             <button type="button" data-range="month">{{ "lantern.board_month" | t }}</button>
             <button type="button" data-range="all">{{ "lantern.board_all" | t }}</button>
           </div>
+          <p class="ln-board-week" id="ln-board-week" hidden></p>
           <div id="ln-board" aria-live="polite"></div>
           <p class="ln-shop-note" id="ln-board-note"></p>
+          </div>
         </section>
       </div>
       <div class="ln-panel" role="tabpanel" id="ln-panel-shop" aria-labelledby="ln-tab-shop" hidden>
@@ -580,5 +589,40 @@ strings: [lantern]
     <form method="dialog"><button class="btn" type="submit">{{ "lantern.inspect_close" | t }}</button></form>
   </dialog>
 </div>
+
+<!-- Another player's album, opened from the Ranking tab (js/lantern.js openAlbum). Outside #ln-app:
+     it wears its owner's frame, book and flame, not this player's -->
+<dialog class="ln-app ln-other" id="ln-other" aria-labelledby="ln-other-name">
+  <div class="ln-other-scroll" id="ln-other-scroll" tabindex="-1">
+    <section class="ln-me">
+      <div class="ln-banner" aria-hidden="true"></div>
+      <div class="ln-who">
+        <span class="ln-avatar" id="ln-other-face" aria-hidden="true"></span>
+        <div class="ln-who-text">
+          <h2 class="ln-me-name" id="ln-other-name"></h2>
+          <p class="ln-me-rank" id="ln-other-rank"></p>
+        </div>
+      </div>
+      <dl class="ln-stats">
+        <div>{% include ui-icon.html name="flame" %}<dt>{{ "lantern.stat_stokes" | t }}</dt><dd id="ln-other-stokes"></dd></div>
+        <div>{% include ui-icon.html name="refresh" %}<dt>{{ "lantern.stat_relights" | t }}</dt><dd id="ln-other-relights"></dd></div>
+        <div>{% include ui-icon.html name="image" %}<dt>{{ "lantern.stat_stickers" | t }}</dt><dd id="ln-other-stickers"></dd></div>
+        <div>{% include ui-icon.html name="sparkles" %}<dt>{{ "lantern.stat_shiny" | t }}</dt><dd id="ln-other-shiny"></dd></div>
+      </dl>
+    </section>
+    <div class="ln-other-pick" id="ln-other-pick" role="group" aria-label="{{ 'lantern.other_pick' | t }}">
+      <button type="button" data-fresh="" aria-pressed="true"></button>
+      <button type="button" data-fresh="1" aria-pressed="false"></button>
+    </div>
+    <p class="ln-other-none" id="ln-other-none" hidden></p>
+    <div class="ln-cover" id="ln-other-book">
+      <div class="ln-spread">
+        <div class="ln-page"><div class="ln-page-meta"><span></span><span></span></div><ul class="ln-grid"></ul></div>
+        <div class="ln-page"><div class="ln-page-meta"><span></span><span></span></div><ul class="ln-grid"></ul></div>
+      </div>
+    </div>
+  </div>
+  <form class="ln-other-foot" method="dialog"><button class="btn" type="submit">{{ "lantern.inspect_close" | t }}</button></form>
+</dialog>
 
 <script type="module" src="/js/lantern.js"></script>

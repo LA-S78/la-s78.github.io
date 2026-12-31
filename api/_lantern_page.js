@@ -3,6 +3,9 @@
 // the Discord Activity and on the website, through /api/dashboard (no new Vercel function).
 //
 //   GET  ?lantern=board&stat=&range=     a leaderboard's top ten, and the player's own place
+//   GET  ?lantern=players  everyone's names and titles, to find an album by name
+//   GET  ?lantern=album&stat=&range=&who=  the album of a player on that leaderboard (`who`: the
+//                                        row's `key`), to look at only
 //   GET  ?lantern=1[&place=1]            the beacon, the set and the player's own album and
 //                                        numbers (place=1: also their place in WLO by XP), and
 //                                        the spark round running now, if any (step S4b)
@@ -82,6 +85,7 @@
 // page and Discord share one album and one XP (and everyone shares the beacon's cooldown). After a stoke or claim, the
 // game's message in Discord is brought up to date too (after the answer where Vercel allows).
 
+import { createHmac } from 'node:crypto';
 import {
   chipIn,
   dry,
@@ -123,6 +127,7 @@ import {
   lanternReady,
   readBeacon,
   playerOf,
+  ownAvatar,
   readPlayer,
   REROLL_COST,
   rerollOn,
@@ -231,7 +236,7 @@ import {
   pushConfig,
   pushKeyInfo,
 } from './_board_push.js';
-import { RANGES, STATS, leaderboard } from './_lantern_stats.js';
+import { PAGE_RANGES, STATS, everyone, leaderboard } from './_lantern_stats.js';
 import { pagePressAt } from './_press_stamp.js';
 import { pageWhere, readRaces } from './_lantern_races.js';
 import { readResults } from './_lantern_results.js';
@@ -486,15 +491,72 @@ async function refreshDiscord(
 
 /** A leaderboard's top ten and the player's own place: names and titles only, never IDs. */
 async function boardView({ stat, range, uid }) {
-  const { rows, mine } = await leaderboard(lanternPrefix(), { stat, range, uid });
+  const env = process.env;
+  const { rows, mine, week } = await leaderboard(lanternPrefix(), { stat, range, uid });
   const row = (r) => ({
     name: r.name,
     title: boardTitle(r),
     n: r.n,
     place: r.place,
-    ...(uid && r.uid === String(uid) ? { me: true } : {}),
+    // (what the page asks for their album with; none for the view-only player)
+    ...(!uid ? {} : r.uid === String(uid) ? { me: true } : { key: albumKey(r.uid, env) }),
   });
-  return { rows: rows.map(row), mine: mine && row(mine) };
+  return { rows: rows.map(row), mine: mine && row(mine), ...(week ? { week } : {}) };
+}
+
+/** Everyone's names and titles, to find a player's album by name: `key`s as on a leaderboard. */
+async function playersView(uid) {
+  const env = process.env;
+  return (await everyone(lanternPrefix())).map((p) => ({
+    name: p.name,
+    title: boardTitle(p),
+    ...(p.uid === String(uid) ? { me: true } : { key: albumKey(p.uid, env) }),
+  }));
+}
+
+/**
+ * A player's album as others may see it (owner, 2026-12-31; as Discord's /stickers): their name,
+ * picture, title, numbers, stickers, and the book, frame and flame they wear. Never their coins
+ * or an ID: the page names them by `key`, a hash only this server can match to a leaderboard's
+ * players, or to everyone's when they were searched for (no `stat`). Null when they're not there.
+ */
+const albumSecret = (env) =>
+  env.PORTAL_HMAC_SECRET || env.DISCORD_BOT_TOKEN || (env.VERCEL ? '' : 'local');
+function albumKey(uid, env = process.env) {
+  const secret = albumSecret(env);
+  if (!secret) return '';
+  return createHmac('sha256', secret).update(`lantern-album:${uid}`).digest('hex').slice(0, 20);
+}
+async function albumView({ stat, range, uid, who }) {
+  if (!/^[0-9a-f]{20}$/.test(String(who || ''))) return null;
+  let among;
+  if (stat) {
+    const { rows, mine } = await leaderboard(lanternPrefix(), { stat, range, uid });
+    among = [...rows, ...(mine ? [mine] : [])];
+  } else among = await everyone(lanternPrefix());
+  const row = among.find((r) => albumKey(r.uid) === who);
+  if (!row) return null;
+  const p = await readPlayer(row.uid);
+  const { worn, look, dark, star } = flameList(p);
+  const shapes = shapeList(p);
+  return {
+    key: who,
+    name: p.name || row.name,
+    avatar: ownAvatar(p.avatar, row.uid) ? p.avatar : '',
+    titleName: say(titleKey(titleList(p).worn)),
+    level: p.level,
+    stokes: p.stokes,
+    relights: p.relights,
+    stickers: p.stickers,
+    looks: Object.fromEntries(LOOK_KINDS.map((k) => [k, { worn: lookList(p, k).worn }])),
+    flames: {
+      worn,
+      look,
+      dark: { on: Boolean(dark?.on) },
+      star: { on: Boolean(star?.on) },
+      shapes: { worn: shapes.worn, own: shapes.own },
+    },
+  };
 }
 
 /**
@@ -512,7 +574,7 @@ export async function lanternViewerPage(req, res, { uid, name, record }) {
     if (what === '1')
       return res.status(200).json(await view(uid, { name, viewer: playerOf(record) }));
     const { stat, range } = req.query;
-    if (!STATS.includes(stat) || !RANGES.includes(range))
+    if (!STATS.includes(stat) || !PAGE_RANGES.includes(range))
       return res.status(400).json({ error: say('api_lantern.unknown') });
     return res.status(200).json({ board: await boardView({ stat, range, uid: '' }) });
   } catch (err) {
@@ -558,11 +620,22 @@ export async function lanternPage(req, res, { session, steward }) {
       // The Ranking tab: /fire-stats' top tens (api/_lantern_stats.js), and the player's own
       // place. Names and titles only: never IDs.
       const { stat, range } = req.query;
-      if (!STATS.includes(stat) || !RANGES.includes(range))
+      if (!STATS.includes(stat) || !PAGE_RANGES.includes(range))
         return res.status(400).json({ error: say('api_lantern.unknown') });
       const board = await boardView({ stat, range, uid });
       await count('stats');
       return res.status(200).json({ board });
+    }
+    if (req.method === 'GET' && req.query?.lantern === 'players')
+      return res.status(200).json({ players: await playersView(uid) });
+    if (req.method === 'GET' && req.query?.lantern === 'album') {
+      const { stat, range, who } = req.query;
+      if (stat !== undefined && (!STATS.includes(stat) || !PAGE_RANGES.includes(range)))
+        return res.status(400).json({ error: say('api_lantern.unknown') });
+      const album = await albumView({ stat, range, uid, who });
+      if (!album) return res.status(404).json({ error: say('api_lantern.failed'), code: 'gone' });
+      await count('album');
+      return res.status(200).json({ album });
     }
     if (req.method === 'GET' && req.query?.lantern === 'rider') {
       // Who may ride the dragon (api/_lantern_rider.js): names only, asked for when a Steward
