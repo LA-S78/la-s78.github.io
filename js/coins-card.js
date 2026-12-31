@@ -75,7 +75,9 @@
       `<span class="us-row"><span>${esc(name)}</span><span><b>${esc(num(coins))}</b> ${end}</span></span>`;
     return rows
       .map((r) => {
-        const name = L(`${side}_${r.source}`);
+        const name = L(
+          side === 'spent' && r.source === 'event' ? 'spent_events' : `${side}_${r.source}`,
+        );
         if (!r.coins) return `<li class="co-zero">${line(name, 0, '')}</li>`;
         const head = `${line(name, r.coins, `<span class="co-share">${esc(share(r.coins, total))}</span>`)}
           <span class="co-bar"><i class="is-${side}" style="width:${((r.coins / most) * 100).toFixed(1)}%"></i></span>

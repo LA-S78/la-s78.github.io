@@ -68,6 +68,7 @@ import {
 } from './_lantern_looks.js';
 import {
   cracker,
+  swap,
   KINDLING_COST,
   THIEF_DRAIN,
   chipIn,
@@ -103,7 +104,14 @@ import {
 import { groupsFor, readPool } from './_lantern_pool.js';
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
-import { IMPS_ALL, eventPicture, flyArt, impsArt, signalArt } from './_lantern_eventpic.js';
+import {
+  IMPS_ALL,
+  eventPicture,
+  flyArt,
+  impsArt,
+  pileArt,
+  signalArt,
+} from './_lantern_eventpic.js';
 import { storedFlame, storedShape } from './_lantern_store.js';
 import { announceBurn, announceMerge, plain } from './_lantern_announce.js';
 import {
@@ -382,6 +390,9 @@ function buttons(b, now = Date.now()) {
   return [{ type: 1, components: row }];
 }
 
+// The gift swap's wrappings, as SWAP_WRAPS (api/_lantern_events.js), and how many gifts are told of
+const SWAP_MARKS = ['🟥', '🟩', '🟦', '🟫'];
+const SWAP_LINES = 12;
 // The marshmallow's stages: pale, golden, brown
 const MALLOW_MARKS = ['⚪', '🟡', '🟤'];
 // The fireworks' colours, as WORKS_COLOURS (api/_lantern_events.js)
@@ -501,6 +512,8 @@ export function eventArt(ev) {
   if (ev.kind === 'frozen') return ev.on ? iceArts(ev)[0] : ev.out ? `found-${ev.sticker}` : null;
   // One cracker lies before the fire while there are any (no picture of who holds it, nor of a crown)
   if (ev.kind === 'cracker') return ev.on ? 'cracker' : null;
+  // The pile, bigger as more join (always the same few pictures, whatever wrappings are in it)
+  if (ev.kind === 'swap') return ev.on ? pileArt(ev.have) : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
@@ -513,7 +526,8 @@ export function eventArt(ev) {
 /** An event's line on the message, with the stickers helpers found once it's solved. */
 export function eventLine(ev) {
   const gifts = (ev.gifts || []).map((g) => giftLine({ ...g, name: plain(g.name), mine: false }));
-  return [eventText(ev), ...gifts].filter(Boolean).join(' ');
+  // (the gift swap tells who has whose in lines of their own)
+  return [eventText(ev), ...gifts].filter(Boolean).join(ev.kind === 'swap' ? '\n' : ' ');
 }
 
 /** An event's text: running (what to do, until when) or how it ended. */
@@ -689,6 +703,32 @@ function eventText(ev) {
             name: plain(last.names[last.big]),
           })
         : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
+  if (ev.kind === 'swap') {
+    if (ev.on)
+      return [
+        say('bot_lantern.swap_on', { cost: ev.cost, when: ts(ev.until) }),
+        ev.have ? say('bot_lantern.swap_pile', { n: ev.have }) : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+    if (!ev.have) return say('bot_lantern.swap_nobody');
+    // Who has whose, a line each (the message has room for so many)
+    const lines = ev.opened.slice(0, SWAP_LINES).map((x) =>
+      say(x.from ? 'bot_lantern.swap_got' : 'bot_lantern.swap_merchant', {
+        name: plain(x.name),
+        from: plain(x.from || ''),
+        coins: x.coins,
+      }),
+    );
+    const more = ev.opened.length - lines.length;
+    return [
+      say('bot_lantern.swap_over', { n: ev.have }),
+      ...lines,
+      more > 0 ? say('bot_lantern.swap_more', { n: more }) : '',
     ]
       .filter(Boolean)
       .join('\n');
@@ -919,6 +959,19 @@ export function eventRow(ev) {
             : say('bot_lantern.cracker_hold_btn'),
         },
       ],
+    };
+  }
+  if (ev.kind === 'swap') {
+    // A button a wrapping
+    return {
+      type: 1,
+      components: ev.wraps.map((id, i) => ({
+        type: 2,
+        style: 2,
+        custom_id: `lantern:swap:${i}`,
+        emoji: { name: SWAP_MARKS[i] },
+        label: say(`bot_lantern.swap_${id}`),
+      })),
     };
   }
   if (ev.kind === 'cat') {
@@ -1983,6 +2036,7 @@ const HELP = {
   snowball,
   hoard,
   cracker,
+  swap,
   cat: guess,
   shadow,
 };
@@ -2010,6 +2064,7 @@ const HELPED = [
   'handful',
   'held',
   'pulled',
+  'wrapped',
 ];
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];

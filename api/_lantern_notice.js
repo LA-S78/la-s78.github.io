@@ -5,6 +5,7 @@
 // Discord does (the page shows it bold). Times through `time`: Discord's live timestamps, or
 // words for the page (pageTime).
 
+import { SWAP_WRAPS } from './_lantern_events.js';
 import { say, sayCount } from './_messages.js';
 import { newAchievements, playerLevel, shinyChance } from './_lantern.js';
 import {
@@ -286,6 +287,7 @@ export function eventNotice(kind, out, { spot } = {}) {
         cat: 'cat',
         shadow: 'shadow',
         cracker: 'cracker',
+        swap: 'swap',
       }[kind] || 'gale';
     return [say(`bot_lantern.${who}_already`)];
   }
@@ -331,6 +333,7 @@ export function eventNotice(kind, out, { spot } = {}) {
       rocket: `n_rocket_${out.colour}`,
       cat: `n_cat_${out.place}`,
       shadow: 'n_shadow',
+      swap: `n_swap_${SWAP_WRAPS[out.wrap]}`,
       cracker: out.big ? 'n_cracker_big' : 'n_cracker_small',
       snowball: `n_snow_${{ snowed: 'hit', routed: 'sent' }[r] || r}`,
       wish: out.gift ? 'n_wish_sticker' : out.coins ? 'n_wish_coins' : 'n_wish_xp',
