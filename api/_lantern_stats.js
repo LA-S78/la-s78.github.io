@@ -127,7 +127,8 @@ export async function countSnatch(prefix, { uid, lastClaim, now = Date.now(), en
   return true;
 }
 
-const scanPlayers = async (prefix, env) => {
+/** The keys of everyone's record. */
+export const scanPlayers = async (prefix, env) => {
   const found = [];
   let cursor = '0';
   do {

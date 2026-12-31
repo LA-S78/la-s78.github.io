@@ -724,6 +724,11 @@ needs 20 timed presses and two signs together (times that hardly vary, very quic
 as long as a night's sleep); the levels are `SIGNS` in `api/_lantern_timing.js`. It is a sign,
 never proof: quick players and shared accounts can look the same, and a macro with random delays
 won't show. The game does nothing with it. **Pause** stops recording.
+**Coins** on Steward Tools (Stickers tab, from 2026-12-31) shows how many coins players earned and
+spent, over 7 or 31 days, day by day, where they came from and what they went on, and what players
+hold now. Tap a day for its numbers, or a row with an arrow for what's in it. Always for everyone
+together, never by player. If far more is earned
+than spent, coins are piling up: prices may be low, or there's too little to buy.
 **Page crashes** on Steward Tools (Site tab, from 2026-12-31) lists what broke in the site's own
 scripts on people's screens, over 7 or 31 days: the page, how often, the browsers and languages,
 never whose screen. Press one for more; **Copy for Claude** copies what Claude needs to fix it, to
