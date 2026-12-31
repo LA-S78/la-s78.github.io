@@ -53,6 +53,7 @@ import {
   applyHoard,
   applyKindling,
   applyRocket,
+  applyMelt,
   applyShadow,
   applySearch,
   applyShield,
@@ -92,6 +93,7 @@ export const PRACTICE = [
   { id: 'dragon', icon: '🐉' },
   { id: 'cat', icon: '🐈' },
   { id: 'shadow', icon: '👤' },
+  { id: 'frozen', icon: '🧊' },
   { id: 'imps', icon: '❄️', scene: 'christmas' },
   { id: 'works', icon: '🎆', scene: 'newyear' },
   { id: 'sticker', icon: '✨' },
@@ -119,6 +121,7 @@ export const QUIET_MS = {
   dragon: 6 * SEC,
   cat: 7 * SEC,
   shadow: 7 * SEC,
+  frozen: 5 * SEC,
   imps: 5 * SEC,
   works: 6 * SEC,
 };
@@ -190,6 +193,7 @@ const PRESS = {
   rocket: { rule: applyRocket },
   cat: { rule: applyGuess },
   shadow: { rule: applyShadow },
+  melt: { rule: applyMelt },
   snowball: {
     rule: applySnowball,
     pays: (o) => ({
@@ -263,6 +267,7 @@ export function finish(s, now, rand = Math.random) {
     if (wrong.length) all((p) => applySearch(b, { ...p, spot: pickOf(wrong, rand) }), [PRETEND[0]]);
     all((p) => applySearch(b, { ...p, spot }), [PRETEND[1]]);
   }
+  if (s.kind === 'frozen') all((p) => applyMelt(b, p));
   if (s.kind === 'star') all((p) => applyWish(b, p), PRETEND.slice(0, 2));
   if (s.kind === 'works') {
     all((p) => applyRocket(b, { ...p, spot: Math.floor(rand() * WORKS_COLOURS.length) }));
@@ -420,7 +425,9 @@ function partsOf(s, now) {
   }
   const ev = eventView(s.b, null, now);
   if (!ev) return { lines: [again], rows: [] };
-  const row = eventRow(ev);
+  // (the ice has no button of its own in the game: a stoke melts it)
+  const stoke = { type: 2, style: 1, custom_id: 'practice:melt', emoji: { name: '🔥' } };
+  const row = ev.on && ev.kind === 'frozen' ? { type: 1, components: [stoke] } : eventRow(ev);
   return {
     lines: [eventLine(ev), ev.on ? '' : again],
     rows: row
@@ -473,8 +480,8 @@ async function makePicture(path, site, env) {
   await res.arrayBuffer();
   if (!res.ok || !/immutable/.test(res.headers.get('cache-control') || '')) return false;
   made.add(path);
-  // (a shadow's is this practice's alone: not worth noting)
-  if (!/\.(shade|found)-/.test(path))
+  // (a shadow's or the ice's is this practice's alone: not worth noting)
+  if (!/\.(shade|found|ice\d)-/.test(path))
     await store([['SADD', `${lanternPrefix(env)}pics`, path]], { env });
   return true;
 }

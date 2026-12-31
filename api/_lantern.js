@@ -101,7 +101,7 @@ import {
 } from './_lantern_flames.js';
 import { emberOf, wornEmber } from './_lantern_embers.js';
 // (A cycle: the events use the oil's rules here; only functions cross it, called later)
-import { dampOn, eventView, relitEvent } from './_lantern_events.js';
+import { dampOn, eventView, meltIce, payMelt, relitEvent } from './_lantern_events.js';
 // (Likewise: the streak's milestones)
 import { countStoke, mileNext, newStreak, streakId } from './_lantern_miles.js';
 
@@ -2009,6 +2009,7 @@ export async function stoke({
   now = Date.now(),
   at = now,
   where = '??',
+  via = '',
   rand = Math.random,
   env = process.env,
 }) {
@@ -2096,6 +2097,9 @@ export async function stoke({
     if (held) out.beacon.drop = markHeld(out.beacon.drop, now, uid);
     if (out.dropped && veiled(out.beacon, now))
       out.beacon.drop = { ...out.beacon.drop, veiled: true };
+    // A frozen sticker by the fire: every stoke melts it (api/_lantern_events.js)
+    const melt = meltIce(out.beacon, { uid, name, via, now, rand });
+    if (melt) out.beacon = melt.beacon;
     const [saved] = await store(
       [['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(out.beacon)]],
       { env },
@@ -2108,6 +2112,7 @@ export async function stoke({
       act: actOf(out.relit ? 'relight' : 'stoke', { name, avatar, uid, tab }),
       hold: out.held,
     });
+    if (melt) out.melt = await payMelt(melt, { uid, now, env });
     const coins = out.rewarded ? (out.relit ? COINS.relight : COINS.stoke) : 0;
     // An Ember Market booster multiplies the XP
     const boost = out.rewarded ? boostOf({ boost: mine?.[0], boostUntil: mine?.[1] }, now) : null;
@@ -2193,14 +2198,15 @@ export async function wildDrop({
     { env },
   );
   const before = { ...newBeacon(), ...(parse(raw) || {}) };
+  const all = withRarities(rarity);
   const fell = applyWildDrop(before, {
     now,
     rand,
-    stickers: withRarities(rarity),
+    stickers: all,
     hearth: hearthNow(flatHash(hearth), now),
   });
   // `also`: more for the same check, in the same save (an event starting: api/_lantern_events.js)
-  const b = (also && also(fell || before, { now, rand })) || fell;
+  const b = (also && also(fell || before, { now, rand, stickers: all })) || fell;
   if (!b) return null;
   const held = Boolean(fell?.drop) && holdOff !== '0'; // revealDrop, by the caller
   if (held && b.drop) b.drop = markHeld(b.drop, now);
@@ -2842,6 +2848,7 @@ export const LIVE_TESTS = [
   'dragon',
   'cat',
   'shadow',
+  'frozen',
   'torches',
   'chest',
   'end',

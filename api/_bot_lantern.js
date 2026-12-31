@@ -419,7 +419,9 @@ const eventPath = (b, theme, state, art) => {
 function madePath(b, theme, state, ev) {
   const art = eventArt(ev);
   if (!art) return null;
-  const paths = [art, ...(ev.kind === 'imps' ? [IMPS_ALL] : [])];
+  // (nor is the ice's until it's made: the block as it was stands in, or whole)
+  const less = ev.kind === 'frozen' && ev.on ? iceArts(ev) : [];
+  const paths = [art, ...(ev.kind === 'imps' ? [IMPS_ALL] : less)];
   return paths.map((x) => eventPath(b, theme, state, x)).find((p) => madePics.has(p)) || null;
 }
 /**
@@ -440,8 +442,8 @@ async function artReady(b, now, site, theme, env = process.env) {
   const waitUntil = getWaitUntil();
   // (nowhere to make it behind the answer: shown as before)
   if (!waitUntil) return void madePics.add(path);
-  // (a shadow's pictures are its event's alone: remembered for an hour, not for good)
-  const brief = ev.kind === 'shadow';
+  // (a shadow's or the ice's pictures are its event's alone: remembered for an hour, not for good)
+  const brief = ['shadow', 'frozen'].includes(ev.kind);
   const key = `${lanternPrefix(env)}pics${brief ? ':brief' : ''}`;
   const all = ev.kind === 'imps' ? eventPath(b, theme, state, IMPS_ALL) : path;
   const [known, whole] = await store(
@@ -469,6 +471,12 @@ async function artReady(b, now, site, theme, env = process.env) {
   );
 }
 
+/** The ice's pictures so far, the newest first: one for each fifth of it gone. */
+const iceArts = (ev) => {
+  const step = Math.min(4, Math.floor(ev.melt / 20));
+  return Array.from({ length: step + 1 }, (_, i) => `ice${step - i}-${ev.sticker}`);
+};
+
 export function eventArt(ev) {
   if (!ev) return null;
   if (ev.kind === 'gale') return ev.on ? 'gale' : null;
@@ -488,6 +496,8 @@ export function eventArt(ev) {
   // The shadow, by a code that doesn't tell whose it is; then the sticker itself
   if (ev.kind === 'shadow')
     return ev.on ? ev.code && `shade-${ev.code}` : ev.out ? `found-${ev.sticker}` : null;
+  // The block of ice as melted as it is, the sticker in it; then the sticker, free
+  if (ev.kind === 'frozen') return ev.on ? iceArts(ev)[0] : ev.out ? `found-${ev.sticker}` : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
@@ -637,6 +647,16 @@ function eventText(ev) {
         ? say('bot_lantern.cat_right', { coins: ev.bonus, names: ev.names.map(plain).join(', ') })
         : say('bot_lantern.cat_nobody'),
     ].join(' ');
+  }
+  if (ev.kind === 'frozen') {
+    const names = ev.names.map(plain).join(', ');
+    if (ev.on)
+      return [
+        say('bot_lantern.frozen_on', { when: ts(ev.until) }),
+        `${'▰'.repeat(Math.round(ev.melt / 10))}${'▱'.repeat(10 - Math.round(ev.melt / 10))} ${ev.melt}%${names ? ` · ${names}` : ''}`,
+      ].join('\n');
+    if (ev.result === 'solved') return say('bot_lantern.frozen_free', { coins: ev.coins, names });
+    return say('bot_lantern.frozen_left');
   }
   if (ev.kind === 'chest') {
     if (ev.on) {
@@ -1402,7 +1422,7 @@ const shownAs = (b, now, theme) => {
         ? '-flying'
         : ev?.awake
           ? '-awake'
-          : ev?.kind === 'shadow'
+          : ['shadow', 'frozen'].includes(ev?.kind)
             ? ev.out
               ? '-out'
               : ''
@@ -1828,6 +1848,7 @@ async function doStoke(ctx, { uid, name, site }) {
     steward: isSteward(uid),
     at: discordPressAt(ctx.interaction.id),
     where: 'discord',
+    via: 'discord',
   });
   if (out.wait) {
     // The message they pressed still shows the fire ready (its 🔥 blue) though it's been
@@ -1846,6 +1867,11 @@ async function doStoke(ctx, { uid, name, site }) {
   // after the answer, one after the other (without waitUntil: the update only, first)
   // A sticker that fell: told to the open pages once Discord has the message (revealDrop)
   const waitUntil = getWaitUntil();
+  // (at a frozen sticker: where to tell them if it turns out to be theirs)
+  if (out.melt) {
+    const { application_id: app, token } = ctx.interaction || {};
+    await rememberHelper(uid, { lang: language(), app, token });
+  }
   const edit = refreshPost(site);
   const shown = out.dropped
     ? followDrop({ edit, drop: out.beacon?.drop, from: 'discord', held: out.held, uid })
@@ -1855,28 +1881,29 @@ async function doStoke(ctx, { uid, name, site }) {
       Promise.all([
         (async () => {
           await edit;
+          await tellWinners(out.melt, { site, presser: uid });
           await sparksAfterStoke(site);
         })(),
         shown,
       ]),
     );
   } else await Promise.all([edit, shown]);
+  const cards = [
+    // The daily bonus's sticker: its card, as a claim's
+    out.daily &&
+      stickerCard({
+        site,
+        sticker: out.daily.sticker,
+        shiny: out.daily.shiny,
+        icon: '🎁',
+        text: dailyLine(out.daily),
+      }),
+    // The one out of the ice, theirs
+    out.melt?.gift && stickerCard({ site, sticker: out.melt.gift.sticker, icon: '🧊' }),
+  ].filter(Boolean);
   return privately(ctx.res, {
     content: stokeNotice(out, { time: discordTime, daily: false }).join('\n'),
-    // The daily bonus's sticker: its card, as a claim's
-    ...(out.daily
-      ? {
-          embeds: [
-            stickerCard({
-              site,
-              sticker: out.daily.sticker,
-              shiny: out.daily.shiny,
-              icon: '🎁',
-              text: dailyLine(out.daily),
-            }),
-          ],
-        }
-      : {}),
+    ...(cards.length ? { embeds: cards } : {}),
     // A sticker that fell out can be claimed right here too
     components: out.dropped ? buttons(out.beacon) : [],
   });

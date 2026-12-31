@@ -73,6 +73,17 @@ import {
   startleAt,
 } from './lantern-dragon.js';
 import {
+  BURST,
+  CRACK,
+  ICE,
+  ICE_ROOM,
+  INSIDE,
+  iceBlur,
+  iceColour,
+  iceLift,
+  paintIce,
+} from './lantern-ice.js';
+import {
   DEEP,
   FLAME,
   FLIGHT,
@@ -116,6 +127,7 @@ const LIVE_TESTS = [
   'dragon',
   'cat',
   'shadow',
+  'frozen',
   'torches',
   'chest',
   'end',
@@ -1617,6 +1629,7 @@ const eventTitle = (ev) =>
           dragon: 'dragon_title',
           cat: 'cat_title',
           shadow: 'shadow_title',
+          frozen: 'frozen_title',
           torches: 'torches_title',
           chest: 'chest_title',
         }[ev.kind] || 'thief_title',
@@ -1649,10 +1662,11 @@ function drawEvent() {
       worksUp(ev) ||
       (ev?.kind === 'imps' && impsBusy(ev)) ||
       catLeaping(ev) ||
-      shadeTold(ev),
+      shadeTold(ev) ||
+      iceBreaking(ev),
   );
   box.hidden = !open;
-  if (!['imps', 'dragon', 'cat', 'shadow'].includes(ev?.kind) || !open) {
+  if (!['imps', 'dragon', 'cat', 'shadow', 'frozen'].includes(ev?.kind) || !open) {
     $('ln-event-said').textContent = '';
     for (const el of [$('ln-event-title'), $('ln-event-text'), box]) el.style.minHeight = '';
   }
@@ -1797,6 +1811,15 @@ function drawEvent() {
       })
       .join('');
     holdBox(box, ev);
+  } else if (ev.kind === 'frozen') {
+    // No button: stoking melts it. How much of it is gone, in a bar (kept, so that it slides)
+    $('ln-event-title').textContent = eventTitle(ev);
+    $('ln-event-text').textContent = t(ev.mine ? 'frozen_mine' : 'frozen_text', { when: until });
+    if (!acts.querySelector('.ln-melt'))
+      acts.innerHTML = '<div class="ln-melt"><i></i><b></b></div>';
+    acts.querySelector('.ln-melt i').style.width = `${ev.melt}%`;
+    acts.querySelector('.ln-melt b').textContent = t('frozen_pct', { pct: ev.melt });
+    holdBox(box, ev);
   } else if (ev.kind === 'dragon') {
     // One button: what the next handful brings, or what this player has; Kek's is the ride
     const titles = ['dragon_title', 'dragon_title_1', 'dragon_title_2'];
@@ -1933,22 +1956,26 @@ function eventOutcome(ev) {
                     ? catOutcome(ev, names)
                     : ev.kind === 'shadow'
                       ? shadeOutcome(ev, names)
-                      : ev.kind === 'torches'
+                      : ev.kind === 'frozen'
                         ? solved
-                          ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', {
-                              oil: ev.oil,
-                              names,
-                            })
-                          : t('torches_dark')
-                        : ev.kind === 'chest'
-                          ? chestOutcome(ev, solved, names)
-                          : ev.kind === 'gale'
-                            ? solved
-                              ? t('gale_calmed', { names })
-                              : t('gale_passed')
-                            : ev.caught
-                              ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-                              : t('thief_escaped');
+                          ? t('frozen_free', { coins: ev.coins, names })
+                          : t('frozen_left')
+                        : ev.kind === 'torches'
+                          ? solved
+                            ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', {
+                                oil: ev.oil,
+                                names,
+                              })
+                            : t('torches_dark')
+                          : ev.kind === 'chest'
+                            ? chestOutcome(ev, solved, names)
+                            : ev.kind === 'gale'
+                              ? solved
+                                ? t('gale_calmed', { names })
+                                : t('gale_passed')
+                              : ev.caught
+                                ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+                                : t('thief_escaped');
   // (a wish's or a grab's own sticker was told with it: again here, it would read as a second one)
   const gifts = (ev.gifts || [])
     .filter((g) => !(OWN_GIFTS.includes(ev.kind) && g.mine))
@@ -1997,6 +2024,8 @@ function tellEnded(ev) {
   if (catLeaping(ev)) return;
   // (the shadow's box tells first whose it was)
   if (shadeTold(ev)) return;
+  // (nor who has the sticker before the ice has burst)
+  if (iceBreaking(ev)) return;
   if (!ev || ev.on || state.toldEnd === ev.at || stored(TOLD_END_KEY) === String(ev.at)) return;
   toldEnd(ev.at);
   if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
@@ -2959,6 +2988,101 @@ function drawShade(ev) {
     }, next);
 }
 
+// The frozen sticker (api/_lantern_events.js 'frozen'; js/lantern-ice.js): the event this page
+// saw, how much is melted (`to`, and `melt` on its way there), and when it last cracked and burst
+const iced = { at: 0, ran: 0, to: 0, melt: 0, hit: 0, burst: 0, raf: 0, drew: 0, timer: 0 };
+const ICE_OUT_MS = 14000; // the sticker stands there free
+const iceBreaking = (ev) =>
+  ev?.kind === 'frozen' &&
+  !ev.on &&
+  ev.result === 'solved' &&
+  iced.ran === ev.at &&
+  (!iced.burst || since(iced.burst) < BURST);
+/** The ice is gone, and the sticker still stands there. */
+const iceOut = (ev) => ev.result === 'solved' && serverNow() - ev.ended < ICE_OUT_MS;
+
+/** The block of ice by the fire with its sticker, and the sticker once it's free. */
+function drawIce(ev) {
+  const box = $('ln-ice');
+  const mine = ev?.kind === 'frozen';
+  if (mine && iced.at !== ev.at)
+    Object.assign(iced, { at: ev.at, to: ev.melt, melt: ev.melt, hit: 0, burst: 0 });
+  if (mine && ev.melt > iced.to) Object.assign(iced, { to: ev.melt, hit: Date.now() });
+  if (mine && ev.on) iced.ran = ev.at;
+  const free = mine && !ev.on && iceOut(ev);
+  clearTimeout(iced.timer);
+  if (free && !iced.burst) iced.burst = iced.ran === ev.at ? Date.now() : ev.ended;
+  box.hidden = !(free || (mine && ev.on));
+  if (box.hidden) return;
+  box.classList.toggle('is-free', free);
+  const src = `/images/lantern/stickers/${encodeURIComponent(ev.sticker)}.webp`;
+  const pic = box.querySelector('img');
+  if (pic.getAttribute('src') !== src) {
+    pic.onload = () => drawEvent(); // (its height says how far up it hangs: iceLift)
+    pic.src = src;
+  }
+  // Burst: who has it is told; later the sticker goes
+  if (free) {
+    const left = iceBreaking(ev)
+      ? BURST * 1000 - (Date.now() - iced.burst)
+      : ICE_OUT_MS - (serverNow() - ev.ended);
+    iced.timer = setTimeout(drawEvent, left + 50);
+  }
+  if (!iced.raf) iced.raf = requestAnimationFrame(iceFrameOn);
+}
+
+function iceFrameOn(time) {
+  iced.raf = 0;
+  const box = $('ln-ice');
+  if (box.hidden) return;
+  const still = calm();
+  const gap = Math.min(0.1, (time - iced.drew) / 1000);
+  if (still || gap > 0.028) {
+    iced.drew = time;
+    // (slower at the end of its way, as a thaw is)
+    iced.melt = still ? iced.to : iced.melt + (iced.to - iced.melt) * Math.min(1, gap * 2.6);
+    if (iced.to - iced.melt < 0.05) iced.melt = iced.to;
+    paintIced(box, still);
+  }
+  // (still, it's drawn once for each change: drawIce)
+  if (!still && !document.hidden) iced.raf = requestAnimationFrame(iceFrameOn);
+}
+
+function paintIced(box, still) {
+  const strip = snowPic(`${EVENT_ART}ice.webp`, drawEvent);
+  const pic = box.querySelector('img');
+  const wide = box.clientWidth;
+  const free = box.classList.contains('is-free');
+  pic.style.filter = free
+    ? ''
+    : `blur(${(wide * iceBlur(iced.melt)).toFixed(2)}px) saturate(${iceColour(iced.melt).toFixed(2)})`;
+  // (its own height in its place there: `object-fit: contain`)
+  const tall = box.clientHeight;
+  const fit = Math.min(pic.clientWidth / pic.naturalWidth, pic.clientHeight / pic.naturalHeight);
+  pic.style.bottom = tall
+    ? `${(100 * (INSIDE.bottom + (free ? 0 : iceLift(iced.melt, (fit * pic.naturalHeight) / tall || 1)))).toFixed(2)}%`
+    : '';
+  if (!strip || !wide) return;
+  const canvas = box.querySelector('canvas');
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const scale = (wide * dpr) / ICE.w;
+  const room = ICE.w * ICE_ROOM;
+  const w = Math.round((ICE.w + 2 * room) * scale);
+  const h = Math.round((ICE.h + 2 * room) * scale);
+  if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, { width: w, height: h });
+  const g = canvas.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, w, h);
+  g.setTransform(scale, 0, 0, scale, room * scale, room * scale);
+  const hit = iced.hit && since(iced.hit) < CRACK ? since(iced.hit) : null;
+  paintIce(g, strip, {
+    melt: iced.melt,
+    t: still ? null : (Date.now() % 3600000) / 1000,
+    hit,
+    burst: !free ? null : still ? BURST : since(iced.burst),
+  });
+}
+
 /** How the sealed chest ended: opened (by whom, what each got) or still sealed; its code told. */
 function chestOutcome(ev, solved, names) {
   const code = (ev.code || []).map((d) => CHEST_SYMS[d]).join(' ');
@@ -3016,6 +3140,7 @@ function drawEventArt(ev) {
   drawDragon(ev);
   drawCat(ev);
   drawShade(ev);
+  drawIce(ev);
   // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
   const caravan = $('ln-caravan');
   const stop =
