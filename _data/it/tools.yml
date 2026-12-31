@@ -2254,6 +2254,40 @@ lantern_engage:
   col_day: Giorno (UTC)
   col_players: Giocatori
   note: 'Il numero di giocatori è una stima di quante persone diverse hanno giocato: non vengono salvati ID o nomi, solo conteggi. Un giocatore che usa due posti conta una volta in "Giocatori" e una volta in ogni posto. I controlli automatici della pagina non vengono contati, solo ciò che fanno i giocatori; album e negozio nella pagina sono sempre visibili, quindi vengono contati solo su Discord.'
+press_timing:
+  title: Tempismo di pressione
+  loading: Caricamento…
+  failed: 'I tempi di pressione non sono stati caricati: {error}'
+  help: Quanto tempo impiega ogni giocatore a premere Ritiro non appena appare un adesivo. Un segnale per guardare meglio, mai una prova. Il gioco non lo usa e solo gli Steward possono vederlo.
+  state_on: Registrazione in corso. Conservati per {days} giorni.
+  state_off: 'In pausa: nessuna registrazione in corso.'
+  pause: Pausa
+  resume: Riprendi
+  range: Periodo
+  range_days: "{n} giorni"
+  reload: Aggiorna
+  none: Nessuna pressione ancora cronometrata.
+  seconds: "{n} s"
+  hours: "{n} h"
+  usual: tempo abituale
+  varies: varia di
+  break: pausa più lunga
+  look: Vale la pena dare un'occhiata
+  too_few: 'Pressioni cronometrate: {n}. Troppo poche per dirlo.'
+  why: Perché risalta
+  details: Dettagli
+  sign_even: 'I tempi variano a malapena: la metà rientra in circa {n} da quello abituale.'
+  sign_fast: 'Il tempo abituale è molto rapido: {n}.'
+  sign_nobreak: 'La pausa più lunga è stata inferiore a una notte di sonno: {n}.'
+  long_session: 'In sessioni lunghe: {early} nella prima ora, {late} dopo tre ore.'
+  fast_count: 'Sotto 0,2 secondi, più rapido di quanto la maggior parte delle persone riesca a reagire: {n} di {all}.'
+  slowest: Il più lento ha impiegato {n}.
+  hours_title: Ore di attività (UTC)
+  hours_of_day: 'Ore di attività: {n} su 24'
+  places_title: Tempo abituale per luogo
+  place_page: 'sito web e Attività (pressioni: {n})'
+  place_discord: 'Discord (pressioni: {n})'
+  note: 'Anche le pressioni che hanno perso la gara contano; un adesivo derivante dalla propria attivazione non conta, poiché lo si vede per primi. I tempi di Discord sono meno precisi: Discord non indica quando il pulsante è apparso sullo schermo di qualcuno. Le cifre in alto si riferiscono al luogo utilizzato maggiormente dal giocatore.'
 usage_card:
   loading: Caricamento…
   failed: 'Impossibile caricare le statistiche di utilizzo: {error}'

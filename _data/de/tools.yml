@@ -2254,6 +2254,40 @@ lantern_engage:
   col_day: Tag (UTC)
   col_players: Spieler
   note: 'Die Spielerzahlen sind Schätzungen, wie viele verschiedene Personen gespielt haben: Es werden keine IDs oder Namen gespeichert, nur Anzahlen. Ein Spieler, der zwei Orte nutzt, zählt einmal bei „Spieler“ und einmal an jedem Ort. Die automatischen Prüfungen der Seite werden nicht gezählt, nur was Spieler tun; Album und Shop sind auf der Seite immer sichtbar, daher werden sie nur in Discord gezählt.'
+press_timing:
+  title: Reaktionszeit
+  loading: Lade...
+  failed: 'Die Reaktionszeiten konnten nicht geladen werden: {error}'
+  help: Wie lange jeder Spieler braucht, um auf „Beanspruchen“ zu drücken, sobald ein Sticker erscheint. Ein Hinweis zum genaueren Hinsehen, niemals ein Beweis. Das Spiel nutzt diese Daten nicht und nur Stewards können sie sehen.
+  state_on: Wird aufgezeichnet. Bleibt {days} Tage gespeichert.
+  state_off: 'Pausiert: Es wird nichts aufgezeichnet.'
+  pause: Pause
+  resume: Fortsetzen
+  range: Zeitraum
+  range_days: "{n} Tage"
+  reload: Aktualisieren
+  none: Noch keine Reaktionszeiten gemessen.
+  seconds: "{n} s"
+  hours: "{n} h"
+  usual: durchschnittliche Zeit
+  varies: variiert um
+  break: längste Pause
+  look: Einen Blick wert
+  too_few: 'Gemessene Reaktionen: {n}. Zu wenige für eine Aussage.'
+  why: Warum es auffällt
+  details: Details
+  sign_even: 'Die Zeiten schwanken kaum: Die Hälfte liegt innerhalb von etwa {n} um die durchschnittliche Zeit.'
+  sign_fast: 'Die durchschnittliche Zeit ist sehr schnell: {n}.'
+  sign_nobreak: 'Die längste Pause lag unter einer Nacht Schlaf: {n}.'
+  long_session: 'In langen Sitzungen: {early} in der ersten Stunde, {late} nach drei Stunden.'
+  fast_count: 'Unter 0,2 Sekunden, schneller als die meisten Menschen reagieren können: {n} von {all}.'
+  slowest: Die langsamste Reaktion dauerte {n}.
+  hours_title: Aktive Stunden (UTC)
+  hours_of_day: 'Aktive Stunden: {n} von 24'
+  places_title: Durchschnittliche Zeit nach Ort
+  place_page: 'Webseite und Aktivität (Reaktionen: {n})'
+  place_discord: 'Discord (Reaktionen: {n})'
+  note: 'Reaktionen, die das Rennen verloren haben, zählen ebenfalls; ein Sticker aus dem eigenen Stoke zählt nicht, da man ihn zuerst sieht. Discord-Zeiten sind weniger exakt: Discord gibt nicht an, wann der Button auf dem Bildschirm des Spielers erschien. Die Werte oben beziehen sich auf den Ort, den ein Spieler am häufigsten nutzt.'
 usage_card:
   loading: Lädt...
   failed: 'Die Nutzungsdaten konnten nicht geladen werden: {error}'

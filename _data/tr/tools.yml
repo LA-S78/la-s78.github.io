@@ -2254,6 +2254,40 @@ lantern_engage:
   col_day: Gün (UTC)
   col_players: Oyuncular
   note: 'Oyuncu sayıları, kaç farklı kişinin oynadığına dair tahminlerdir: Kimlik veya isim tutulmaz, sadece sayı tutulur. İki farklı yerden oynayan bir oyuncu "Oyuncular" kısmında bir kez, her bir yer için de birer kez sayılır. Sayfanın otomatik kontrolleri sayılmaz, sadece oyuncuların yaptıkları sayılır; albüm ve mağaza sayfada her zaman ekranda olduğu için sadece Discord''da sayılırlar.'
+press_timing:
+  title: Basma zamanlaması
+  loading: Yükleniyor…
+  failed: 'Basma zamanları yüklenemedi: {error}'
+  help: Bir çıkartma göründükten sonra her oyuncunun Al butonuna basmasının ne kadar sürdüğü. Yakından bakmak için bir işaret, asla kanıt değil. Oyun bununla ilgili bir işlem yapmaz ve sadece Görevliler görür.
+  state_on: Kaydediliyor. {days} gün boyunca saklanır.
+  state_off: 'Duraklatıldı: hiçbir şey kaydedilmiyor.'
+  pause: Duraklat
+  resume: Devam et
+  range: Dönem
+  range_days: "{n} gün"
+  reload: Yenile
+  none: Henüz zamanlanmış basma yok.
+  seconds: "{n} sn"
+  hours: "{n} sa"
+  usual: olağan zaman
+  varies: değişim aralığı
+  break: en uzun mola
+  look: Bakmaya değer
+  too_few: 'Zamanlanan basma sayısı: {n}. Bir şey söylemek için çok az.'
+  why: Neden dikkat çekiyor
+  details: Detaylar
+  sign_even: 'Zamanlar neredeyse hiç değişmiyor: yarısı olağan sürenin yaklaşık {n} civarında.'
+  sign_fast: 'Olağan süre çok hızlı: {n}.'
+  sign_nobreak: 'En uzun mola bir gecelik uykudan kısaydı: {n}.'
+  long_session: 'Uzun oturumlarda: ilk saatte {early}, üç saatten sonra {late}.'
+  fast_count: '0,2 saniyenin altında, insanların çoğunun tepki verebileceğinden daha hızlı: {all} içinden {n}.'
+  slowest: En yavaş olanı {n} sürdü.
+  hours_title: Aktif olunan saatler (UTC)
+  hours_of_day: 'Aktif olunan saat: 24 saatten {n}''i'
+  places_title: Yere göre olağan süre
+  place_page: 'web sitesi ve Aktivite (basma sayısı: {n})'
+  place_discord: 'Discord (basma sayısı: {n})'
+  note: 'Yarışı kaybeden basmalar da sayılır; oyuncunun kendi stoke''undan gelen bir çıkartma sayılmaz çünkü onu ilk onlar görür. Discord zamanları daha az kesindir: Discord, butonun birinin ekranında ne zaman göründüğünü söylemez. Üstteki rakamlar, oyuncunun en çok kullandığı yer içindir.'
 usage_card:
   loading: Yükleniyor…
   failed: 'Kullanım rakamları yüklenemedi: {error}'

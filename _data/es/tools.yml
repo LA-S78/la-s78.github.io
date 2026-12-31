@@ -2254,6 +2254,40 @@ lantern_engage:
   col_day: Día (UTC)
   col_players: Jugadores
   note: 'Las cifras de jugadores son estimaciones de cuántas personas distintas jugaron: no se guardan ID ni nombres, solo cantidades. Un jugador que usa dos sitios cuenta una vez en "Jugadores" y una vez en cada sitio. Las comprobaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda siempre están a la vista en la página, por lo que solo se cuentan en Discord.'
+press_timing:
+  title: Tiempo de reacción
+  loading: Cargando…
+  failed: 'No se pudieron cargar los tiempos de reacción: {error}'
+  help: El tiempo que tarda cada jugador en presionar Reclamar una vez que aparece una pegatina. Es una señal para investigar, nunca una prueba definitiva. El juego no hace nada con esto y solo los administradores (Stewards) pueden verlo.
+  state_on: Grabando. Se guarda durante {days} días.
+  state_off: 'Pausado: no se está grabando nada.'
+  pause: Pausar
+  resume: Reanudar
+  range: Periodo
+  range_days: "{n} días"
+  reload: Actualizar
+  none: Aún no hay tiempos registrados.
+  seconds: "{n} s"
+  hours: "{n} h"
+  usual: tiempo habitual
+  varies: varía por
+  break: descanso más largo
+  look: Vale la pena revisar
+  too_few: 'Reacciones registradas: {n}. Muy pocas para determinar algo.'
+  why: Por qué destaca
+  details: Detalles
+  sign_even: 'Los tiempos apenas varían: la mitad se encuentra dentro de un margen de {n} respecto al tiempo habitual.'
+  sign_fast: 'El tiempo habitual es muy rápido: {n}.'
+  sign_nobreak: 'El descanso más largo fue menor al tiempo de sueño nocturno: {n}.'
+  long_session: 'En sesiones largas: {early} en la primera hora, {late} después de tres horas.'
+  fast_count: 'Menos de 0.2 segundos, más rápido de lo que la mayoría puede reaccionar: {n} de {all}.'
+  slowest: La más lenta tomó {n}.
+  hours_title: Horas activo (UTC)
+  hours_of_day: 'Horas activo: {n} de 24'
+  places_title: Tiempo habitual por lugar
+  place_page: 'sitio web y Actividad (reacciones: {n})'
+  place_discord: 'Discord (reacciones: {n})'
+  note: 'Las reacciones que perdieron la carrera también cuentan; una pegatina de la propia acción del jugador no cuenta, ya que la ve primero. Los tiempos de Discord son menos precisos: Discord no indica cuándo apareció el botón en la pantalla de alguien. Las cifras en la parte superior corresponden al lugar que más utilizó el jugador.'
 usage_card:
   loading: Cargando…
   failed: 'Las cifras de uso no se pudieron cargar: {error}'

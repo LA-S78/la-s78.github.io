@@ -2254,6 +2254,40 @@ lantern_engage:
   col_day: Jour (UTC)
   col_players: Joueurs
   note: 'Les nombres de joueurs sont des estimations du nombre de personnes distinctes ayant joué : aucun identifiant ni nom n''est conservé, seuls les totaux. Un joueur utilisant deux plateformes compte une fois dans « Joueurs » et une fois pour chaque plateforme. Les vérifications automatiques de la page ne sont pas comptabilisées, seules les actions des joueurs le sont ; l''album et la boutique sur la page étant toujours à l''écran, ils ne sont comptabilisés que sur Discord.'
+press_timing:
+  title: Temps de réaction
+  loading: Chargement…
+  failed: 'Impossible de charger les temps de réaction : {error}'
+  help: Temps mis par chaque joueur pour appuyer sur Récupérer après l'apparition d'un autocollant. C'est un indice pour enquêter, jamais une preuve. Le jeu n'en tient pas compte et seuls les intendants peuvent le voir.
+  state_on: Enregistrement en cours. Conservé pendant {days} jours.
+  state_off: 'En pause : rien n''est enregistré.'
+  pause: Pause
+  resume: Reprendre
+  range: Période
+  range_days: "{n} jours"
+  reload: Actualiser
+  none: Aucun temps enregistré pour le moment.
+  seconds: "{n} s"
+  hours: "{n} h"
+  usual: temps habituel
+  varies: varie de
+  break: plus longue pause
+  look: À surveiller
+  too_few: 'Temps enregistrés : {n}. Trop peu pour conclure.'
+  why: Pourquoi cela se démarque
+  details: Détails
+  sign_even: 'Les temps varient peu : la moitié se situe à environ {n} du temps habituel.'
+  sign_fast: 'Le temps habituel est très rapide : {n}.'
+  sign_nobreak: 'La plus longue pause était inférieure à une nuit de sommeil : {n}.'
+  long_session: 'Lors de longues sessions : {early} durant la première heure, {late} après trois heures.'
+  fast_count: 'Moins de 0,2 seconde, plus rapide que la plupart des réactions humaines : {n} sur {all}.'
+  slowest: Le plus lent a pris {n}.
+  hours_title: Heures d'activité (UTC)
+  hours_of_day: 'Heures d''activité : {n} sur 24'
+  places_title: Temps habituel par support
+  place_page: 'site web et Activité (pressions : {n})'
+  place_discord: 'Discord (pressions : {n})'
+  note: 'Les pressions ayant perdu la course sont également comptées ; un autocollant provenant de la propre réserve du joueur ne l''est pas, car il le voit en premier. Les temps Discord sont moins précis : Discord n''indique pas quand le bouton apparaît sur l''écran d''un utilisateur. Les chiffres en haut correspondent au support le plus utilisé par le joueur.'
 usage_card:
   loading: Chargement…
   failed: 'Les chiffres d''utilisation n''ont pas pu être chargés : {error}'
