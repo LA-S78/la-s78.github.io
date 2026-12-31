@@ -122,7 +122,8 @@ export function stokeNotice(out, { time, daily = true, brief = false }) {
     );
   }
   if (daily && out.daily) lines.push(dailyLine(out.daily));
-  if (out.dropped) lines.push(say('bot_lantern.n_dropped'));
+  if (out.dropped)
+    lines.push(say(`bot_lantern.n_dropped${out.beacon?.drop?.veiled ? '_veiled' : ''}`));
   // (the page tells the ice's end itself, as any event's)
   if (out.melt && !(brief && out.melt.result === 'freed')) lines.push(...meltLines(out.melt));
   const more = (out.melt?.xp || 0) + (out.melt?.gift?.xp || 0);
@@ -149,6 +150,7 @@ function meltLines({ result, first, melt, xp, coins, gift, gifts = [] }) {
 
 /** A claim (api/_lantern.js claim), or too late for one. `brief`: as stokeNotice's. */
 export function claimNotice(out, { time, now = Date.now(), brief = false }) {
+  if (out.veiled) return [say('bot_lantern.claim_veiled')];
   if (out.gone) {
     const last = out.lastClaim;
     return [

@@ -58,10 +58,12 @@ import {
   DROP_REVEAL_MARGIN_MS,
   RACE_MS,
   lanternPrefix,
+  liftVeil,
   pressRace,
   queueAchievements,
   readBeacon,
   rollSticker,
+  setVeil,
   stickerXp,
 } from './_lantern.js';
 import { countCmds } from './_lantern_stats.js';
@@ -491,6 +493,11 @@ export async function startRound({
     ],
     { env },
   );
+  // The waiting sticker goes until the end (owner, 2026-12-31): Discord's message has no Claim
+  // button now, and the pages did. The lock's own time, should the round never get there
+  await setVeil({ id: round.id, from: round.start, until: round.start + runMs, env }).catch((err) =>
+    console.error('Spark round: the sticker was not hidden:', err.message),
+  );
   await publishRound(round, EMPTY, { env });
   // Phone alerts (api/_lantern_alerts.js): only worth it while the round runs (30 s)
   await alertLater('round', {
@@ -550,7 +557,7 @@ export function summaryCards(state, uid, site) {
 
 /**
  * Runs a round to its end: a picture every STEP_MS with the sparks and the catches, then
- * `restore()` (the game's message as it was) and everyone's private summary. For Vercel's
+ * `restore(drawn)` (the game's message as it was; liftVeil) and everyone's private summary. For Vercel's
  * waitUntil.
  */
 export async function runRound(round, { restore, env = process.env } = {}) {
@@ -590,7 +597,10 @@ export async function runRound(round, { restore, env = process.env } = {}) {
     ],
     { env },
   ).catch(() => null);
-  if (restore) await restore().catch((err) => console.error('Spark round restore:', err));
+  // (with the message, any sticker the round hid)
+  await liftVeil({ id: round.id, restore, env }).catch((err) =>
+    console.error('Spark round restore:', err),
+  );
   // The pages: the round's end; everyone who pressed in Discord: privately, what they caught
   // (the page tells its own players)
   await publishRound(round, state, { over: true, env });

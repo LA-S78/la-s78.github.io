@@ -874,7 +874,7 @@ export async function lanternPage(req, res, { session, steward }) {
         where: pageWhere(req),
       });
       // (`early`: before the sticker was shown, or straight after a miss; not a late press)
-      if (!out.early)
+      if (!out.early && !out.veiled)
         await (out.gone
           ? count('late', { dropAt: out.lastClaim?.dropAt })
           : count('claim', { ms: out.after, dropAt: out.dropAt }));
@@ -1142,7 +1142,7 @@ export async function lanternPage(req, res, { session, steward }) {
                 move: () => moveForRound(site),
               })
             : null;
-        if (round) waitUntil(runRound(round, { restore: () => roundOver(site) }));
+        if (round) waitUntil(runRound(round, { restore: (drawn) => roundOver(site, { drawn }) }));
         return answer({ result: { test: what, started: Boolean(round) } });
       }
       const isEvent = [

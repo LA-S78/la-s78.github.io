@@ -2709,6 +2709,7 @@ lantern:
   drop_heading: "{rarity} sticker!"
   drop_heading_shiny: "Shiny {rarity} sticker!"
   drop_claim: "Tap to claim"
+  press_sent: "Pressed!"
   drop_announce: "A sticker fell from the beacon. The first to claim it keeps it."
   shiny_word: "Shiny"
   new_word: "New"
