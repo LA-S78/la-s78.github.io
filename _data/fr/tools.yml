@@ -2302,6 +2302,18 @@ press_timing:
   long_session: 'Lors de longues sessions : {early} durant la première heure, {late} après trois heures.'
   fast_count: 'Moins de 0,2 seconde, plus rapide que la plupart des réactions humaines : {n} sur {all}.'
   slowest: Le plus lent a pris {n}.
+  sign_steady: 'Les clics précédant l''apparition d''un autocollant sont aussi réguliers que ceux d''une machine : ils varient de {n}.'
+  sign_script: 'Récupérations sans pression réelle derrière : {n}.'
+  how_title: Comment ils appuient (site web et Activité)
+  how_seen: Le bouton était généralement présent sur leur écran depuis {n}.
+  how_rapid: 'Clics rapides déjà en cours avant la récupération : {n} sur {all} récupérations, généralement tous les {each}.'
+  how_evenly: Le temps entre ces clics varie de {n}. Une main humaine varie généralement de 0,010 s ou plus, un auto-cliqueur simple beaucoup moins.
+  how_single: Une seule pression à chaque fois, pas de clics rapides.
+  how_key: 'Appuyé avec le clavier : {n}.'
+  how_real: Chaque récupération provient d'une pression réelle, autant que le navigateur puisse le dire. Les programmes d'auto-clic semblent aussi réels.
+  how_script: 'Aucune pression réelle derrière {n} sur {all} récupérations : un script dans la page ou un outil d''accessibilité.'
+  how_untold: 'Récupérations sans ces détails : {n}. Les pages ouvertes avant la mise à jour ne les envoient pas, pas plus qu''un script fonctionnant sans la page.'
+  how_none: Aucun détail pour le moment. Les pages ouvertes avant la mise à jour ne les envoient pas, pas plus qu'un script fonctionnant sans la page.
   hours_title: Heures d'activité (UTC)
   hours_of_day: 'Heures d''activité : {n} sur 24'
   places_title: Temps habituel par support

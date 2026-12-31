@@ -724,6 +724,10 @@ needs 20 timed presses and two signs together (times that hardly vary, very quic
 as long as a night's sleep); the levels are `SIGNS` in `api/_lantern_timing.js`. It is a sign,
 never proof: quick players and shared accounts can look the same, and a macro with random delays
 won't show. The game does nothing with it. **Pause** stops recording.
+Under **How they press** is what the player's own page says of each claim: how long the button had
+been on their screen, whether they were already clicking rapidly and how evenly, and whether a real
+press was behind it. Rapid clicking by hand is uneven, a simple auto-clicker's is even, and a script
+in the page has no real press. A determined cheat can fake all of it.
 **Coins** on Steward Tools (Stickers tab, from 2026-12-31) shows how many coins players earned and
 spent, over 7 or 31 days, day by day, where they came from and what they went on, and what players
 hold now. Tap a day for its numbers, or a row with an arrow for what's in it. Always for everyone

@@ -2302,6 +2302,18 @@ press_timing:
   long_session: 'Uzun oturumlarda: ilk saatte {early}, üç saatten sonra {late}.'
   fast_count: '0,2 saniyenin altında, insanların çoğunun tepki verebileceğinden daha hızlı: {all} içinden {n}.'
   slowest: En yavaş olanı {n} sürdü.
+  sign_steady: 'Bir çıkartma görünmeden önceki tıklamalar makine gibi düzenli: {n} kadar değişiyor.'
+  sign_script: 'Ardında gerçek bir basma olmayan talepler: {n}.'
+  how_title: Nasıl basıyorlar (web sitesi ve Aktivite)
+  how_seen: Buton genellikle ekranlarında {n} boyunca durdu.
+  how_rapid: 'Talep öncesinde zaten hızlıca tıklıyorlar: {all} talepten {n}''i, genellikle her {each} saniyede bir.'
+  how_evenly: Bu tıklamalar arasındaki süre {n} kadar değişiyor. Bir el genellikle 0,010 sn veya daha fazla değişkenlik gösterirken, basit bir otomatik tıklayıcı çok daha az değişkenlik gösterir.
+  how_single: Hızlı tıklama değil, her seferinde tek bir basma.
+  how_key: 'Klavye ile basıldı: {n}.'
+  how_real: Tarayıcının söyleyebildiği kadarıyla her talep gerçek bir basmadan geldi. Otomatik tıklayıcı programlar da gerçek görünebilir.
+  how_script: 'Ardında gerçek bir basma olmayan {all} talepten {n}''i: sayfadaki bir komut dosyası veya bir erişilebilirlik aracı.'
+  how_untold: 'Bu detayları içermeyen talepler: {n}. Güncellemeden önce açılan sayfalar bunları göndermez, sayfa olmadan çalışan bir komut dosyası da göndermez.'
+  how_none: Henüz detay yok. Güncellemeden önce açılan sayfalar bunları göndermez, sayfa olmadan çalışan bir komut dosyası da göndermez.
   hours_title: Aktif olunan saatler (UTC)
   hours_of_day: 'Aktif olunan saat: 24 saatten {n}''i'
   places_title: Yere göre olağan süre

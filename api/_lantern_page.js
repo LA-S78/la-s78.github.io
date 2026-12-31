@@ -26,7 +26,8 @@
 //                                        saved or forgotten (api/_lantern_alerts.js)
 //   POST { action: 'lantern-catch', round, col }   a lantern pressed in a spark round
 //   POST { action: 'lantern-stoke' }     a stoke, as Discord's Stoke button
-//   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
+//   POST { action: 'lantern-claim', press }   a claim, as Discord's Claim button (press: how it was
+//                                        pressed, for the Stewards' press timing card)
 //   POST { action: 'lantern-mile', mile }   a streak milestone's reward claimed (api/_lantern_miles.js)
 //   POST { action: 'lantern-shield' }    🛡️ against a gale (api/_lantern_events.js)
 //   POST { action: 'lantern-search', spot }   a barrel searched for the oil thief (0–4)
@@ -875,7 +876,7 @@ export async function lanternPage(req, res, { session, steward }) {
           ? count('late', { dropAt: out.lastClaim?.dropAt })
           : count('claim', { ms: out.after, dropAt: out.dropAt }));
       const dropAt = out.gone ? out.lastClaim?.dropAt : out.dropAt;
-      await noteClaim(lanternPrefix(), { uid, via, at, dropAt });
+      await noteClaim(lanternPrefix(), { uid, via, at, dropAt, press: req.body?.press });
       if (!out.gone) await refreshDiscord(req);
       const notice = claimNotice(out, { time: pageTime, brief: true });
       const result = out.gone

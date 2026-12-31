@@ -21,6 +21,10 @@
     L('seconds', {
       n: (ms / 1000).toLocaleString(lang(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
     });
+  const thousandths = (ms) =>
+    L('seconds', {
+      n: (ms / 1000).toLocaleString(lang(), { minimumFractionDigits: 3, maximumFractionDigits: 3 }),
+    });
   const hours = (ms) => L('hours', { n: Math.floor(ms / 3600000) });
   const dayName = (day) =>
     new Date(`${day}T12:00:00Z`).toLocaleDateString(lang(), { weekday: 'short', timeZone: 'UTC' });
@@ -42,10 +46,30 @@
     if (p.signs.includes('even')) out.push(L('sign_even', { n: secs(p.varies) }));
     if (p.signs.includes('fast')) out.push(L('sign_fast', { n: secs(p.usual) }));
     if (p.signs.includes('nobreak')) out.push(L('sign_nobreak', { n: hours(p.away) }));
+    if (p.signs.includes('steady')) out.push(L('sign_steady', { n: thousandths(p.how.evenly) }));
+    if (p.signs.includes('script')) out.push(L('sign_script', { n: num(p.how.script) }));
     if (p.early != null) out.push(L('long_session', { early: secs(p.early), late: secs(p.late) }));
     out.push(L('fast_count', { n: num(p.fast), all: num(p.n) }));
     out.push(L('slowest', { n: secs(p.slowest) }));
     return out.map((x) => `<li>${esc(x)}</li>`).join('');
+  }
+
+  /** What their page said of how they pressed: the button's time on their screen, their clicks. */
+  function how(p) {
+    const h = p.how;
+    const out = [];
+    if (h) {
+      out.push(L('how_seen', { n: secs(h.seen) }));
+      if (h.rapid) {
+        out.push(L('how_rapid', { n: num(h.rapid), all: num(h.n), each: secs(h.each) }));
+        if (h.evenly != null) out.push(L('how_evenly', { n: thousandths(h.evenly) }));
+      } else out.push(L('how_single'));
+      if (h.key) out.push(L('how_key', { n: num(h.key) }));
+      out.push(L(h.script ? 'how_script' : 'how_real', { n: num(h.script), all: num(h.n) }));
+      if (h.untold) out.push(L('how_untold', { n: num(h.untold) }));
+    } else if (p.places.some((x) => x.place === 'page')) out.push(L('how_none'));
+    if (!out.length) return '';
+    return `<h4 class="le-h">${esc(L('how_title'))}</h4><ul class="st-small">${out.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
   }
 
   function hourRows(p) {
@@ -71,6 +95,7 @@
       <div class="pt-more">
         <h4 class="le-h">${esc(L(p.look ? 'why' : 'details'))}</h4>
         <ul class="st-small">${notes(p)}</ul>
+        ${how(p)}
         <h4 class="le-h">${esc(L('hours_title'))}</h4>
         <div class="pt-days">${hourRows(p)}<b></b><div class="pt-axis" aria-hidden="true"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div>
         <h4 class="le-h">${esc(L('places_title'))}</h4>

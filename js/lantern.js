@@ -732,7 +732,10 @@ function drawFire() {
     $('ln-drop-title').textContent = t(b.drop.shiny ? 'drop_heading_shiny' : 'drop_heading', {
       rarity: rarityName(b.drop.rarity),
     });
-    if (!had) announce(t('drop_announce'));
+    if (!had) {
+      presses.shown = performance.now();
+      announce(t('drop_announce'));
+    }
   }
   // The event's buttons are made again: the keyboard's place among them is kept
   const at = document.activeElement?.closest?.('#ln-event-acts [data-ev]');
@@ -5561,12 +5564,12 @@ const levelUp = (before, after) => {
   ].join(' ');
 };
 
-async function act(action) {
+async function act(action, more = {}) {
   if (state.busy) return;
   state.busy = true;
   tick();
   try {
-    const { ok, json } = await api('POST', { action: `lantern-${action}` });
+    const { ok, json } = await api('POST', { action: `lantern-${action}`, ...more });
     if (!ok || !json.beacon) {
       say([json.error || t('failed')], 'bad');
       return;
@@ -5691,6 +5694,29 @@ function takeBeacon(d) {
   drawFire();
   if (d.act && typeof d.act === 'object') feed(d.act);
   if (ask) check();
+}
+
+/**
+ * How a Claim was pressed, sent with it for the Stewards' press timing card (owner, 2026-12-31;
+ * api/_lantern_timing.js): how long the button had been on this screen, the times between the
+ * presses anywhere on the page in the PRESSES_MS before (this one last), and what pressed it.
+ */
+const PRESSES_MS = 2000;
+const presses = { shown: 0, at: [] };
+function notePointer(e) {
+  presses.at = presses.at.filter((x) => e.timeStamp - x < PRESSES_MS + 1000).slice(-59);
+  presses.at.push(e.timeStamp);
+}
+function howPressed(e) {
+  const list = presses.at.filter((x) => e.timeStamp - x <= PRESSES_MS);
+  // (a pointer's click comes with the press that made it; a key's or a script's has none)
+  const by = !e.isTrusted ? 'script' : e.detail === 0 ? 'key' : list.length ? 'pointer' : 'none';
+  const gaps = by === 'pointer' ? list.slice(1).map((x, i) => x - list[i]) : [];
+  return {
+    seen: Math.round(e.timeStamp - presses.shown),
+    gaps: gaps.map((ms) => Math.round(ms * 10) / 10),
+    by,
+  };
 }
 
 /** A sticker shown in `ms`, unless it has been claimed (or shown) by then. */
@@ -7265,7 +7291,8 @@ function start() {
     true,
   );
   $('ln-brazier').addEventListener('click', () => act('stoke'));
-  $('ln-drop').addEventListener('click', () => act('claim'));
+  $('ln-drop').addEventListener('click', (e) => act('claim', { press: howPressed(e) }));
+  document.addEventListener('pointerdown', notePointer, { capture: true, passive: true });
   $('ln-miles-claim').addEventListener('click', claimMile);
   // (before the brazier's own press: an imp may stand in front of it; the whole frame, as on
   // Classic they stand beside the stage)
