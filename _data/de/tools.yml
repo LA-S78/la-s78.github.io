@@ -2302,6 +2302,18 @@ press_timing:
   long_session: 'In langen Sitzungen: {early} in der ersten Stunde, {late} nach drei Stunden.'
   fast_count: 'Unter 0,2 Sekunden, schneller als die meisten Menschen reagieren können: {n} von {all}.'
   slowest: Die langsamste Reaktion dauerte {n}.
+  sign_steady: 'Die Klicks, bevor ein Sticker erscheint, sind so gleichmäßig wie bei einer Maschine: Sie variieren um {n}.'
+  sign_script: 'Beanspruchungen ohne echten Tastendruck: {n}.'
+  how_title: Wie sie drücken (Webseite und Aktivität)
+  how_seen: Der Button war für gewöhnlich {n} auf ihrem Bildschirm.
+  how_rapid: 'Schnelles Klicken schon vor der Beanspruchung: {n} von {all} Beanspruchungen, meist alle {each}.'
+  how_evenly: Die Zeit zwischen diesen Klicks variiert um {n}. Eine menschliche Hand variiert üblicherweise um 0,010 s oder mehr, ein einfacher Auto-Klicker um deutlich weniger.
+  how_single: Jedes Mal ein einzelner Druck, kein schnelles Klicken.
+  how_key: 'Per Tastatur gedrückt: {n}.'
+  how_real: Jede Beanspruchung erfolgte durch einen echten Tastendruck, soweit der Browser dies beurteilen kann. Auto-Klicker-Programme wirken ebenfalls echt.
+  how_script: 'Kein echter Tastendruck bei {n} von {all} Beanspruchungen: ein Skript auf der Seite oder eine Eingabehilfe.'
+  how_untold: 'Beanspruchungen ohne diese Details: {n}. Seiten, die vor dem Update geöffnet wurden, senden diese nicht, ebenso wenig wie ein Skript, das ohne die Seite funktioniert.'
+  how_none: Noch keine Details. Seiten, die vor dem Update geöffnet wurden, senden diese nicht, ebenso wenig wie ein Skript, das ohne die Seite funktioniert.
   hours_title: Aktive Stunden (UTC)
   hours_of_day: 'Aktive Stunden: {n} von 24'
   places_title: Durchschnittliche Zeit nach Ort

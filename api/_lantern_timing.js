@@ -6,6 +6,9 @@
 //
 // Kept while recording is on (it is unless a Steward pauses it), for KEEP_DAYS days:
 //   <prefix>pt:<day>      list, a press each: "<uid>|<p, d or s>|<when, ms, base 36>|<ms>"
+//                         and for a page's, what the page said of it (readHow): "|<how long the
+//                         button was on their screen, ms>|<presses in the 2 s before>|<the usual
+//                         time between those, ms>|<how much that varies, ms>|<by>"
 //                         p: Claim on a page (the website or the Activity), d: Claim in Discord,
 //                         s: a stoke (no ms: only to tell when they were playing)
 //   <prefix>pt-shown:<at> JSON { page, discord, by }: when a sticker (named by when it fell)
@@ -17,6 +20,7 @@
 // Whoever lost the race is timed too. Not timed: the stoker's own sticker (they see it first), and
 // presses over LONGEST_MS (not a race for it). Discord doesn't say when its message reached the
 // player, so its times start when it took the message's edit, and are longer and less even.
+// What the page says is the page's word: someone determined could make it up.
 
 import { store } from './_map_session.js';
 import { getWaitUntil } from './_after_response.js';
@@ -29,6 +33,7 @@ const SHOWN_S = 300;
 
 const dayOf = (at) => new Date(at).toISOString().slice(0, 10);
 const listKey = (prefix, day) => `${prefix}pt:${day}`;
+const BYS = ['pointer', 'key', 'script', 'none'];
 const shownKey = (prefix, at) => `${prefix}pt-shown:${at}`;
 const switchKey = (prefix) => `${prefix}pt-on`;
 
@@ -86,8 +91,23 @@ export async function noteShown(prefix, { drop, edit, told, by }, { env = proces
   }
 }
 
+/** What the page said of a press, as kept ('' when it said nothing usable: an old page, or no page). */
+export function howOf(press) {
+  const seen = Number(press?.seen);
+  if (!BYS.includes(press?.by) || !Number.isFinite(seen) || seen < 0) return '';
+  const gaps = (Array.isArray(press.gaps) ? press.gaps : [])
+    .slice(0, 60)
+    .map(Number)
+    .filter((ms) => ms >= 0 && ms <= 3000);
+  const up = sortUp(gaps);
+  // (how much they vary needs a few of them)
+  const each = up.length ? quantile(up, 0.5).toFixed(1) : '';
+  const varies = up.length >= 4 ? spread(up).toFixed(1) : '';
+  return `|${Math.min(Math.round(seen), 600000)}|${gaps.length}|${each}|${varies}|${press.by}`;
+}
+
 /** A Claim pressed at `at` for the sticker that fell at `dropAt`, won or lost. `via`: as the tracker's. */
-export function noteClaim(prefix, { uid, via, at, dropAt, env = process.env }) {
+export function noteClaim(prefix, { uid, via, at, dropAt, press, env = process.env }) {
   if (!dropAt || at - dropAt > LONGEST_MS * 2) return Promise.resolve();
   return later(
     (async () => {
@@ -99,7 +119,9 @@ export function noteClaim(prefix, { uid, via, at, dropAt, env = process.env }) {
       const ms = Math.max(0, Math.round(at - from)); // (0: sent before it showed)
       if (ms > LONGEST_MS) return;
       const kind = via === 'discord' ? 'd' : 'p';
-      await store(add(prefix, at, `${uid}|${kind}|${Math.round(at).toString(36)}|${ms}`), { env });
+      const how = kind === 'p' ? howOf(press) : '';
+      const entry = `${uid}|${kind}|${Math.round(at).toString(36)}|${ms}${how}`;
+      await store(add(prefix, at, entry), { env });
     })(),
   );
 }
@@ -122,9 +144,10 @@ export const ENOUGH = 20;
 const SESSION_GAP_MS = 30 * 60 * 1000;
 /**
  * The signs, set carefully before there was any real data (2026-12-31): to be looked at again once
- * there is. Two together mark a player "Worth a look".
+ * there is. Two together mark a player "Worth a look", or 'script' alone: no hand makes those. Clicks
+ * 'steady' to a few thousandths of a second are a machine's: a hand's vary by 10 or more.
  */
-export const SIGNS = { evenMs: 50, fastMs: 250, breakH: 4, breakDays: 3 };
+export const SIGNS = { evenMs: 50, fastMs: 250, breakH: 4, breakDays: 3, steadyMs: 3, scripts: 3 };
 
 const quantile = (sorted, q) => {
   const i = (sorted.length - 1) * q;
@@ -132,14 +155,40 @@ const quantile = (sorted, q) => {
   return sorted[low] + ((sorted[low + 1] ?? sorted[low]) - sorted[low]) * (i - low);
 };
 const sortUp = (list) => [...list].sort((a, b) => a - b);
+/** How much sorted times vary: half of them are about this near the middle one. */
+const spread = (sorted) => (quantile(sorted, 0.75) - quantile(sorted, 0.25)) / 2;
 const usual = (list) => (list.length ? Math.round(quantile(sortUp(list), 0.5)) : null);
 
 /** A press as kept, read back (null for anything else). */
 export function readPress(line) {
-  const [uid, kind, at, ms] = String(line).split('|');
+  const [uid, kind, at, ms, seen, before, each, evenly, by] = String(line).split('|');
   const when = parseInt(at, 36);
   if (!uid || !['p', 'd', 's'].includes(kind) || !Number.isFinite(when)) return null;
-  return { uid, kind, at: when, ms: kind === 's' ? null : Number(ms) };
+  const num = (v) => (v ? Number(v) : null);
+  const how = BYS.includes(by)
+    ? { seen: Number(seen), before: Number(before), each: num(each), evenly: num(evenly), by }
+    : null;
+  return { uid, kind, at: when, ms: kind === 's' ? null : Number(ms), how };
+}
+
+/** What the pages said of a player's presses, added up (null when they said nothing). */
+function howTheyPress(presses) {
+  const told = presses.map((p) => p.how).filter(Boolean);
+  if (!told.length) return null;
+  // Pressing before the button showed: two presses or more in the 2 seconds up to the claim's
+  const rapid = told.filter((h) => h.before >= 2);
+  const evenly = rapid.map((h) => h.evenly).filter((v) => v != null);
+  const one = (list) => (list.length ? Math.round(quantile(sortUp(list), 0.5) * 10) / 10 : null);
+  return {
+    n: told.length,
+    untold: presses.length - told.length,
+    seen: usual(told.map((h) => h.seen)),
+    rapid: rapid.length,
+    each: one(rapid.map((h) => h.each)),
+    evenly: evenly.length >= 5 ? one(evenly) : null,
+    script: told.filter((h) => h.by === 'script' || h.by === 'none').length,
+    key: told.filter((h) => h.by === 'key').length,
+  };
 }
 
 /** One player's figures, from their presses. */
@@ -175,7 +224,8 @@ export function playerTiming(presses, now, days) {
 
   const firstHour = main.filter((p) => session.get(p) < HOUR_MS).map((p) => p.ms);
   const threeHours = main.filter((p) => session.get(p) >= 3 * HOUR_MS).map((p) => p.ms);
-  const varies = n ? Math.round((quantile(list, 0.75) - quantile(list, 0.25)) / 2) : null;
+  const varies = n ? Math.round(spread(list)) : null;
+  const how = howTheyPress(page);
   const out = {
     n,
     place: main === discord ? 'discord' : 'page',
@@ -190,6 +240,7 @@ export function playerTiming(presses, now, days) {
       { place: 'page', n: page.length, usual: usual(page.map((p) => p.ms)) },
       { place: 'discord', n: discord.length, usual: usual(discord.map((p) => p.ms)) },
     ].filter((x) => x.n),
+    how,
     dots: main.slice(-80).map((p) => p.ms),
     // The last days' hours (UTC) with a press, today last: a 0 or 1 an hour
     hours: Array.from({ length: Math.min(7, days) }, (_, i, day = dayOf(now - i * DAY_MS)) => {
@@ -206,8 +257,10 @@ export function playerTiming(presses, now, days) {
         varies < SIGNS.evenMs && 'even',
         out.usual < SIGNS.fastMs && 'fast',
         seen >= SIGNS.breakDays * DAY_MS && away < SIGNS.breakH * HOUR_MS && 'nobreak',
+        how?.evenly != null && how.evenly < SIGNS.steadyMs && 'steady',
+        how?.script >= SIGNS.scripts && 'script',
       ].filter(Boolean);
-  out.look = out.signs.length >= 2;
+  out.look = out.signs.length >= 2 || out.signs.includes('script');
   return out;
 }
 

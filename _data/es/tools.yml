@@ -2302,6 +2302,18 @@ press_timing:
   long_session: 'En sesiones largas: {early} en la primera hora, {late} después de tres horas.'
   fast_count: 'Menos de 0.2 segundos, más rápido de lo que la mayoría puede reaccionar: {n} de {all}.'
   slowest: La más lenta tomó {n}.
+  sign_steady: 'Los clics antes de que aparezca una pegatina son tan uniformes como los de una máquina: varían en {n}.'
+  sign_script: 'Reclamaciones sin una pulsación real detrás: {n}.'
+  how_title: Cómo presionan (sitio web y Actividad)
+  how_seen: El botón suele haber estado en su pantalla durante {n}.
+  how_rapid: 'Ya hacían clic rápidamente antes de la reclamación: {n} de {all} reclamaciones, generalmente cada {each}.'
+  how_evenly: El tiempo entre esos clics varía en {n}. Una mano humana suele variar en 0.010 s o más, un autoclicker simple mucho menos.
+  how_single: Una pulsación cada vez, sin clics rápidos.
+  how_key: 'Presionado con el teclado: {n}.'
+  how_real: Cada reclamación provino de una pulsación real, según lo que puede detectar el navegador. Los programas de autoclicker también parecen reales.
+  how_script: 'Sin pulsación real detrás de {n} de {all} reclamaciones: un script en la página o una herramienta de accesibilidad.'
+  how_untold: 'Reclamaciones sin estos detalles: {n}. Las páginas abiertas antes de la actualización no los envían, ni tampoco un script que funcione sin la página.'
+  how_none: Aún no hay detalles. Las páginas abiertas antes de la actualización no los envían, ni tampoco un script que funcione sin la página.
   hours_title: Horas activo (UTC)
   hours_of_day: 'Horas activo: {n} de 24'
   places_title: Tiempo habitual por lugar
