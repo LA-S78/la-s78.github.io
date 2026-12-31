@@ -2231,6 +2231,7 @@ lantern_engage:
   kind_dragon: Uyuyan ejderha
   kind_cat: Saklanan kedi
   kind_shadow: Kimin gölgesi?
+  kind_frozen: Donmuş çıkartma
   races_title: Yakın yarışlar
   races_help: İki veya daha fazla oyuncunun, aynı dönem içerisinde ve bulundukları konuma göre, birbirine çok yakın anlarda bastığı düşen çıkartmalar, kıvılcımlar ve körüklemeler. Zamanlama adilse, kazanılan yarışlar adil paya yakın kalır. Küçük sayılar çok dalgalanır. Bu sayaç duraklatılmış olsa bile her zaman sayılır.
   races_none: Henüz yarış kaydedilmedi.
@@ -2766,6 +2767,7 @@ lantern:
   pool_dragon: Uyuyan ejderha
   pool_cat: Saklanan kedi
   pool_shadow: Kimin gölgesi?
+  pool_frozen: Donmuş çıkartma
   rider_label: Kek kim?
   rider_note: Kek ejderhaya binebilir. Oyuncuyu bir kez seçin; isim değişikliği fark etmez.
   rider_none: Hiç kimse
@@ -3013,6 +3015,12 @@ lantern:
   shadow_right: 'Doğru bildiniz: +{coins} jeton.'
   shadow_wrong: Bu sefer olmadı.
   shadow_over: 'Gölgenin sahibi: {name}!'
+  frozen_title: Bir çıkartma buzun içinde donmuş!
+  frozen_text: 'Onu eritmek için ateşi körükleyin: her yeni oyuncunun körüklemesi en çok eritendir. {when} kaybolur.'
+  frozen_mine: Yardım ettiniz! Yeni bir oyuncunun körüklemesi en çok eritendir. {when} kaybolur.
+  frozen_pct: "%{pct} eridi"
+  frozen_free: Buz eridi! {names} için kişi başı +{coins} jeton.
+  frozen_left: Buz vaktinde erimedi. Çıkartma kayboldu.
   feed_handful: "{name} bir avuç altın aldı"
   imps_title: Kartopu savaşı!
   imps_text: Don cüceleri {when} ateşi kartopuna tutmadan önce onları vurun.
@@ -3038,6 +3046,7 @@ lantern:
   test_dragon: Şimdi uyuyan ejderha
   test_cat: Şimdi saklanan kedi
   test_shadow: Şimdi "Kimin gölgesi?"
+  test_frozen: Şimdi donmuş çıkartma
   test_imps: Şimdi kartopu savaşı
   test_torches: Şimdi sinyal fenerleri
   test_chest: Şimdi mühürlü sandık

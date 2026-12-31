@@ -2231,6 +2231,7 @@ lantern_engage:
   kind_dragon: Dragón durmiente
   kind_cat: Gato escondido
   kind_shadow: "¿De quién es la sombra?"
+  kind_frozen: Pegatina congelada
   races_title: Carreras ajustadas
   races_help: Pegatinas, chispas y avivados caídos que dos o más jugadores presionaron casi al mismo tiempo, durante el mismo periodo, según donde estaban. Si la sincronización es justa, las carreras ganadas se mantienen cerca de la cuota justa. Los números pequeños fluctúan mucho. Se cuenta todo el tiempo, incluso mientras este registro está pausado.
   races_none: Aún no se han contado carreras.
@@ -2766,6 +2767,7 @@ lantern:
   pool_dragon: Dragón durmiente
   pool_cat: Gato escondido
   pool_shadow: "¿De quién es la sombra?"
+  pool_frozen: Pegatina congelada
   rider_label: "¿Quién es Kek?"
   rider_note: Kek puede montar al dragón. Elige al jugador una vez; un cambio de nombre no importa.
   rider_none: Nadie
@@ -3013,6 +3015,12 @@ lantern:
   shadow_right: 'Has acertado: +{coins} monedas.'
   shadow_wrong: Esta vez no.
   shadow_over: La sombra era de {name}!
+  frozen_title: "¡Una pegatina está congelada en el hielo!"
+  frozen_text: 'Aviva el fuego para derretirlo: el avivado de cada jugador nuevo es el que más derrite. Se pierde {when}.'
+  frozen_mine: "¡Has ayudado! El avivado de cada jugador nuevo es el que más derrite. Se pierde {when}."
+  frozen_pct: "{pct}% derretido"
+  frozen_free: "¡El hielo se ha derretido! +{coins} monedas para cada uno: {names}."
+  frozen_left: El hielo no se derritió a tiempo. La pegatina se perdió.
   feed_handful: "{name} tomó un puñado de oro"
   imps_title: "¡Batalla de bolas de nieve!"
   imps_text: Golpea a los duendes de escarcha antes de que lancen bolas de nieve al fuego {when}.
@@ -3038,6 +3046,7 @@ lantern:
   test_dragon: Dragón durmiente ahora
   test_cat: Gato escondido ahora
   test_shadow: "¿De quién es la sombra? ahora"
+  test_frozen: Pegatina congelada ahora
   test_imps: Batalla de bolas de nieve ahora
   test_torches: Linternas de señal ahora
   test_chest: Cofre sellado ahora

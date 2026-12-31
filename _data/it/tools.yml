@@ -2231,6 +2231,7 @@ lantern_engage:
   kind_dragon: Drago dormiente
   kind_cat: Gatto nascosto
   kind_shadow: Di chi è l'ombra?
+  kind_frozen: Adesivo congelato
   races_title: Gare serrate
   races_help: Adesivi, scintille e alimentazioni caduti che due o più giocatori hanno premuto a breve distanza l'uno dall'altro, nello stesso periodo, in base al luogo da cui hanno agito. Se la sincronizzazione è equa, le gare vinte rimangono vicine alla quota equa. I numeri piccoli oscillano molto. Conteggiato costantemente, anche mentre questo registro è in pausa.
   races_none: Nessuna gara ancora conteggiata.
@@ -2766,6 +2767,7 @@ lantern:
   pool_dragon: Drago addormentato
   pool_cat: Gatto nascosto
   pool_shadow: Di chi è l'ombra?
+  pool_frozen: Adesivo congelato
   rider_label: Chi è Kek?
   rider_note: Kek può cavalcare il drago. Scegli il giocatore una volta sola; se cambia nome non importa.
   rider_none: Nessuno
@@ -3013,6 +3015,12 @@ lantern:
   shadow_right: 'Hai indovinato: +{coins} monete.'
   shadow_wrong: Non questa volta.
   shadow_over: L'ombra era di {name}!
+  frozen_title: Un adesivo è congelato nel ghiaccio!
+  frozen_text: 'Alimenta il fuoco per scioglierlo: l''alimentazione di ogni nuovo giocatore scioglie di più. Si perde {when}.'
+  frozen_mine: Hai dato una mano! L'alimentazione di ogni nuovo giocatore scioglie di più. Si perde {when}.
+  frozen_pct: "{pct}% sciolto"
+  frozen_free: 'Il ghiaccio si è sciolto! +{coins} monete ciascuno: {names}.'
+  frozen_left: Il ghiaccio non si è sciolto in tempo. L'adesivo è andato perduto.
   feed_handful: "{name} ha preso una manciata d'oro"
   imps_title: Battaglia a palle di neve!
   imps_text: Colpisci i folletti del gelo prima che lancino palle di neve sul fuoco {when}.
@@ -3038,6 +3046,7 @@ lantern:
   test_dragon: Drago addormentato ora
   test_cat: Gatto nascosto ora
   test_shadow: "«Di chi è l'ombra?» ora"
+  test_frozen: Adesivo congelato ora
   test_imps: Battaglia a palle di neve ora
   test_torches: Lanterne di segnalazione ora
   test_chest: Scrigno sigillato ora

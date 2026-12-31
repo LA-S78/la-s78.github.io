@@ -145,6 +145,7 @@ api_lantern:
   push_works: Feux d'artifice ! Choisissez une couleur avant qu'ils ne soient lancés.
   push_dragon: Un dragon dort près du feu. Prenez un peu d'or avant qu'il ne se réveille !
   push_shadow: Une ombre se tient près du feu. À qui est-elle ?
+  push_frozen: Un autocollant est pris dans la glace ! Alimentez le feu pour le faire fondre.
   push_cat: Un chat se cache près du feu. Saurez-vous le trouver ?
   push_imps: Des diablotins de givre ! Frappez-les avant qu'ils ne recouvrent le feu de neige.
   push_low: "🔥 Le feu est presque éteint : il reste environ {n} min d'huile. Alimentez-le !"
@@ -551,6 +552,9 @@ bot_lantern:
   shadow_on: "👤 **À qui est cette ombre ?** Un seul essai chacun ! La réponse arrive {when}."
   shadow_was: "👤 L'ombre était celle de {name} !"
   shadow_already: "👤 Vous avez fait votre choix. Attendez maintenant la réponse !"
+  frozen_on: "🧊 **Un autocollant est gelé dans la glace !** Alimentez le feu pour le faire fondre : chaque nouvelle alimentation d'un joueur le fait fondre davantage. Il est perdu {when}."
+  frozen_free: "🧊 La glace a fondu ! 🪙 +{coins} chacun : {names}."
+  frozen_left: "🧊 La glace n'a pas fondu à temps. L'autocollant est perdu."
   cat_already: "🐈 Vous avez fait votre choix. Attendez maintenant que le chat sorte !"
   imps_on: "❄️ **Bataille de boules de neige !** Touchez les diablotins de givre avant qu'ils ne lancent des boules de neige sur le feu {when}. Vous avez {balls} boules de neige."
   imps_all: "❄️ Tous les diablotins de givre ont été renvoyés ! 🪙 +{coins} chacun pour {names}."
@@ -959,6 +963,9 @@ bot_lantern:
   n_hoard: "🐉 Il ne s'est pas réveillé : 🪙 +{coins} · +{xp} XP"
   n_hoard_sticker: "🐉 Il ne s'est pas réveillé, et il y avait un autocollant dans l'or ! 🪙 +{coins} · +{xp} XP"
   n_shadow: "👤 Vous avez choisi {pick}. La réponse arrive quand le temps est écoulé ! +{xp} XP"
+  n_melt_first: "🧊 La glace est fondue à {pct}% ! +{xp} XP"
+  n_melt: "🧊 La glace est fondue à {pct}% !"
+  n_melt_free: "🧊 Vous avez fait fondre le reste de la glace ! 🪙 +{coins} pour tous ceux qui ont aidé"
   n_cat_barrel: "🐈 Vous avez choisi le tonneau. Le chat se montrera si vous avez raison ! +{xp} XP"
   n_cat_sack: "🐈 Vous avez choisi le sac. Le chat se montrera si vous avez raison ! +{xp} XP"
   n_cat_crate: "🐈 Vous avez choisi la caisse. Le chat se montrera si vous avez raison ! +{xp} XP"
@@ -1258,6 +1265,7 @@ bot_practice:
   kind_dragon: Dragon endormi
   kind_cat: Chat caché
   kind_shadow: À qui l'ombre ?
+  kind_frozen: Autocollant gelé
   kind_imps: Bataille de boules de neige
   kind_works: Feux d'artifice
   kind_sticker: Autocollant tombé
