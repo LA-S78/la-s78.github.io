@@ -2249,6 +2249,7 @@ lantern_engage:
   kind_mallow: Маршмелоу
   kind_works: Феєрверки
   kind_imps: Снігова битва
+  kind_cracker: Крекери
   kind_dragon: Сплячий дракон
   kind_cat: Кіт, що ховається
   kind_shadow: Чия тінь?
@@ -2798,6 +2799,7 @@ lantern:
   pool_winter: Зима
   pool_winter_note: У різдвяній і новорічній сценах
   pool_imps: Гра в сніжки
+  pool_cracker: Крекери
   pool_newyear: Новий рік
   pool_newyear_note: У новорічній сцені
   pool_works: Феєрверк
@@ -3058,6 +3060,26 @@ lantern:
   frozen_pct: "{pct}% розтоплено"
   frozen_free: 'Лід розтанув! +{coins} монет кожному: {names}.'
   frozen_left: Лід не розтанув вчасно. Наклейка втрачена.
+  cracker_title: Крекери!
+  cracker_free: Потрібно двоє! Запропонуйте один, і хтось інший потягне за інший кінець. Вони зникнуть {when}.
+  cracker_waits: "{name} пропонує один. Потягніть за інший кінець! Вони зникнуть {when}."
+  cracker_holding: Ви пропонуєте один. Якщо ніхто не потягне, це зробить селянин {when}.
+  cracker_done: Ви потягнули свій. {name} пропонує інший для когось ще.
+  cracker_done_free: Ви потягнули свій. Хтось інший може запропонувати ще один.
+  cracker_hold_btn: Запропонувати
+  cracker_pull_btn: Потягнути з {name}
+  cracker_count: 'Крекерів потягнуто: {n}'
+  cracker_bang: БАХ!
+  cracker_villager: Селянин потягнув останній разом із {name}.
+  cracker_big: БАХ! Велика половина і корона
+  cracker_small: БАХ! Менша половина
+  cracker_over: 'Крекерів потягнуто: {n}.'
+  cracker_bigs: 'Більші половини: {names}. +{coins} монет кожному.'
+  cracker_nobody: Цього разу ніхто не потягнув крекер.
+  cracker_yours_big: 'Селянин потягнув ваш разом із вами, і більша половина була вашою: +{coins} монет.'
+  cracker_yours_small: 'Селянин потягнув ваш разом із вами. Ваша половина: +{coins} монет.'
+  feed_cracker: "{name} пропонує крекер"
+  feed_cracked: "{name} потягнув(ла) крекер"
   feed_handful: "{name} взяв(ла) жменю золота"
   imps_title: Гра в сніжки!
   imps_text: Влучте в морозних бісів, перш ніж вони закидають вогонь сніжками {when}.
@@ -3085,6 +3107,7 @@ lantern:
   test_shadow: Чия тінь? зараз
   test_frozen: Заморожена наклейка зараз
   test_imps: Гра в сніжки зараз
+  test_cracker: Крекери зараз
   test_torches: Сигнальні ліхтарі зараз
   test_chest: Запечатана скриня зараз
   test_wipe: Скинути тестову гру

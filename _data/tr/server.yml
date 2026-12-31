@@ -146,6 +146,7 @@ api_lantern:
   push_dragon: Ateşin yanında bir ejderha uyuyor. Uyanmadan önce biraz altın alın!
   push_shadow: Ateşin yanında bir gölge duruyor. Kimin gölgesi?
   push_frozen: Bir çıkartma buzun içinde donmuş! Eritmek için ateşi körükleyin.
+  push_cracker: Ateşin başında krakerler! Birini çekmek için iki kişi gerekir.
   push_cat: Ateşin yanında bir kedi saklanıyor. Onu bulabilir misiniz?
   push_imps: Don cüceleri! Ateşi kartopuna tutmadan önce onları vurun.
   push_low: "🔥 Ateş neredeyse söndü: yaklaşık {n} dakikalık yağ kaldı. Körükleyin!"
@@ -555,6 +556,17 @@ bot_lantern:
   frozen_on: "🧊 **Bir çıkartma buzun içinde donmuş!** Eritmek için ateşi körükle: her yeni oyuncunun körüklemesi en çok eritendir. {when} kaybolacak."
   frozen_free: "🧊 Buz eridi! Herkes için 🪙 +{coins}: {names}."
   frozen_left: "🧊 Buz vaktinde erimedi. Çıkartma kayboldu."
+  cracker_on: "🎉 **Çatapatlar!** Birini çekmek iki kişi gerektirir, herkes bir kez. Büyük yarısında daha fazla jeton, kağıttan bir taç ve belki bir çıkartma bulunur. {when} biterler."
+  cracker_waits: "**{name} bir tane tutuyor.** Diğer ucunu çek!"
+  cracker_free: Bir tane tut, başkası diğer ucunu çeksin.
+  cracker_last: "💥 GÜM! {a} ve {b} bir tane çekti, {name} büyük yarısını aldı."
+  cracker_over: "🎉 Çekilen çatapat: {n}."
+  cracker_bigs: "Büyük yarıyı alanlar: {names}. Kişi başı 🪙 +{coins}."
+  cracker_nobody: "🎉 Bu sefer kimse çatapat çekmedi."
+  cracker_hold_btn: Bir tane tut
+  cracker_pull_btn: "{name} ile çek"
+  cracker_already: "🎉 Kendi çatapatını çektin. Diğerleri başkaları için!"
+  cracker_holding: "🎉 Bir tane tutuyorsun. Başka birinin diğer ucunu çekmesi lazım!"
   cat_already: "🐈 Tahmininizi yaptınız. Şimdi kedinin çıkmasını bekleyin!"
   imps_on: "❄️ **Kartopu savaşı!** Don cüceleri {when} ateşi kartopuna tutmadan önce onları vurun. {balls} kartopunuz var."
   imps_all: "❄️ Tüm don cüceleri kovuldu! {names} için kişi başı 🪙 +{coins}."
@@ -964,6 +976,9 @@ bot_lantern:
   n_wish_sticker: "🌠 Dileğin gerçek oldu: bir çıkartma! · +{xp} XP"
   n_hoard: "🐉 Uyanmadı: 🪙 +{coins} · +{xp} XP"
   n_hoard_sticker: "🐉 Uyanmadı, üstelik altınların arasında bir çıkartma vardı! 🪙 +{coins} · +{xp} XP"
+  n_cracker_held: "🎉 Bir çatapat tutuyorsun. Biri diğer ucunu çektiğinde ikiniz de bir şeyler alırsınız!"
+  n_cracker_big: "💥 GÜM! Büyük yarıyı ve kağıttan tacı aldın: 🪙 +{coins} · +{xp} XP"
+  n_cracker_small: "💥 GÜM! Küçük yarıyı aldın: 🪙 +{coins} · +{xp} XP"
   n_shadow: "👤 Tahmininiz: {pick}. Cevap süre dolunca açıklanacak! +{xp} XP"
   n_melt_first: "🧊 Buzun {pct}%'si eridi! +{xp} XP"
   n_melt: "🧊 Buzun {pct}%'si eridi!"
@@ -1269,6 +1284,7 @@ bot_practice:
   kind_shadow: Kimin gölgesi?
   kind_frozen: Donmuş çıkartma
   kind_imps: Kartopu savaşı
+  kind_cracker: Krakerler
   kind_works: Havai Fişekler
   kind_sticker: Düşen çıkartma
   kind_sparks: Kıvılcım turu

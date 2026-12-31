@@ -2228,6 +2228,7 @@ lantern_engage:
   kind_mallow: Marshmallow
   kind_works: Feuerwerk
   kind_imps: Schneeballschlacht
+  kind_cracker: Kracher
   kind_dragon: Schlafender Drache
   kind_cat: Versteckte Katze
   kind_shadow: Wessen Schatten?
@@ -2776,6 +2777,7 @@ lantern:
   pool_winter: Winter
   pool_winter_note: In der Weihnachts- und Neujahrsszene
   pool_imps: Schneeballschlacht
+  pool_cracker: Knallbonbons
   pool_newyear: Neujahr
   pool_newyear_note: In der Neujahrsszene
   pool_works: Feuerwerk
@@ -3033,6 +3035,26 @@ lantern:
   frozen_pct: "{pct}% geschmolzen"
   frozen_free: 'Das Eis ist geschmolzen! Je +{coins} Münzen: {names}.'
   frozen_left: Das Eis ist nicht rechtzeitig geschmolzen. Der Sticker ist verloren.
+  cracker_title: Knallbonbons!
+  cracker_free: Dazu braucht es zwei! Halte eines bereit und jemand anderes zieht am anderen Ende. Sie sind weg {when}.
+  cracker_waits: "{name} hält eines bereit. Zieh am anderen Ende! Sie sind weg {when}."
+  cracker_holding: Du hältst eines bereit. Wenn niemand daran zieht, wird es ein Dorfbewohner {when} tun.
+  cracker_done: Du hast deines gezogen. {name} hält eines für jemand anderen bereit.
+  cracker_done_free: Du hast deines gezogen. Jemand anderes kann eines bereithalten.
+  cracker_hold_btn: Eines bereithalten
+  cracker_pull_btn: Zieh mit {name}
+  cracker_count: 'Knallbonbons gezogen: {n}'
+  cracker_bang: KNALL!
+  cracker_villager: Ein Dorfbewohner hat das letzte mit {name} gezogen.
+  cracker_big: KNALL! Die größere Hälfte und eine Krone
+  cracker_small: KNALL! Die kleinere Hälfte
+  cracker_over: 'Knallbonbons gezogen: {n}.'
+  cracker_bigs: 'Die größeren Hälften: {names}. Je +{coins} Münzen.'
+  cracker_nobody: Diesmal hat niemand ein Knallbonbon gezogen.
+  cracker_yours_big: 'Ein Dorfbewohner hat deines mit dir gezogen und die größere Hälfte war deine: +{coins} Münzen.'
+  cracker_yours_small: 'Ein Dorfbewohner hat deines mit dir gezogen. Deine Hälfte: +{coins} Münzen.'
+  feed_cracker: "{name} hält ein Knallbonbon bereit"
+  feed_cracked: "{name} hat ein Knallbonbon gezogen"
   feed_handful: "{name} hat eine Handvoll Gold genommen"
   imps_title: Schneeballschlacht!
   imps_text: Triff die Frostkobolde, bevor sie das Feuer {when} mit Schneebällen bewerfen.
@@ -3060,6 +3082,7 @@ lantern:
   test_shadow: Wessen Schatten? jetzt
   test_frozen: Eingefrorenen Sticker jetzt
   test_imps: Schneeballschlacht jetzt
+  test_cracker: Knallbonbons jetzt
   test_torches: Signallaternen jetzt
   test_chest: Versiegelte Truhe jetzt
   test_wipe: Test-Spiel löschen
