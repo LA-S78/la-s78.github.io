@@ -292,6 +292,7 @@ const state = {
   skew: 0, // the server's clock minus this one's
   got: 0, // when (here) the last answer came
   busy: false,
+  sent: '', // 'stoke' or 'claim' while that press is being answered (showSent)
   timer: 0,
   failed: 0,
   input: Date.now(), // the player's last touch, key or mouse move
@@ -486,16 +487,19 @@ function tick() {
   stokeBtn.style.setProperty('--ln-over', `${Math.round(Math.min(1, Math.max(0, over)) * 100)}%`);
   stokeBtn.disabled = Boolean(wait) || state.busy;
   $('ln-brazier').disabled = Boolean(wait) || state.busy;
-  $('ln-stoke-text').textContent = until
-    ? t('stoke_wait', { when: relative(until) })
-    : twice
-      ? t('stoke_others')
-      : lit
-        ? // Damp wood: half the oil
-          t('stoke_now', {
-            n: b.event?.on && b.event.kind === 'damp' ? b.stokeFuel / 2 : b.stokeFuel,
-          })
-        : t('relight_now', { n: b.relightFuel });
+  $('ln-stoke-text').textContent =
+    state.sent === 'stoke'
+      ? t('press_sent')
+      : until
+        ? t('stoke_wait', { when: relative(until) })
+        : twice
+          ? t('stoke_others')
+          : lit
+            ? // Damp wood: half the oil
+              t('stoke_now', {
+                n: b.event?.on && b.event.kind === 'damp' ? b.stokeFuel / 2 : b.stokeFuel,
+              })
+            : t('relight_now', { n: b.relightFuel });
   drawDaily(lit);
   drawMiles();
   if (b.last)
@@ -5564,9 +5568,24 @@ const levelUp = (before, after) => {
   ].join(' ');
 };
 
+/**
+ * A Stoke or Claim pressed: the button says so at once (its look, `is-sent`, and its words) and
+ * until the answer is here, which takes 0.3 s and the way there and back, as the earliest press
+ * is found first (RACE_MS, api/_lantern.js). It says only that it was pressed, never that it won.
+ */
+function showSent(action) {
+  state.sent = action;
+  $('ln-stoke').classList.toggle('is-sent', action === 'stoke');
+  for (const sub of document.querySelectorAll('.ln-drop-sub')) {
+    sub.textContent = t(action === 'claim' ? 'press_sent' : 'drop_claim');
+    sub.parentElement.classList.toggle('is-sent', action === 'claim');
+  }
+}
+
 async function act(action, more = {}) {
   if (state.busy) return;
   state.busy = true;
+  showSent(action);
   tick();
   try {
     const { ok, json } = await api('POST', { action: `lantern-${action}`, ...more });
@@ -5599,6 +5618,7 @@ async function act(action, more = {}) {
     say([t('failed')], 'bad');
   } finally {
     state.busy = false;
+    showSent('');
     tick();
     freeButtons(); // they wait while a stoke or claim is on its way
   }
@@ -6266,7 +6286,7 @@ async function catchAt(col) {
   const btn = document.querySelector(`.ln-lantern[data-col="${col}"]`);
   btn?.classList.remove('is-pressed');
   void btn?.offsetWidth;
-  btn?.classList.add('is-pressed');
+  btn?.classList.add('is-pressed', 'is-sent');
   try {
     const { ok, json } = await api('POST', { action: 'lantern-catch', round: rd.id, col });
     if (!ok) return say([json.error || t('failed')], 'bad', 'ln-round-toast');
@@ -6306,6 +6326,8 @@ async function catchAt(col) {
     else if (r.result === 'over') endRound();
   } catch {
     say([t('failed')], 'bad', 'ln-round-toast');
+  } finally {
+    btn?.classList.remove('is-sent');
   }
 }
 

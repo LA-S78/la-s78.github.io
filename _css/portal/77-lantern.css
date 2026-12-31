@@ -6902,6 +6902,63 @@ dialog.ln-other[open] {
   );
 }
 
+/* Pressed, and being answered (js/lantern.js showSent): lit and pushed in, not greyed as in the
+   wait, with a light running round its edge until the answer is here */
+@property --ln-turn {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes ln-turn {
+  to {
+    --ln-turn: 360deg;
+  }
+}
+#ln-app .is-sent:is(.ln-stoke, .ln-drop) {
+  transform: scale(0.96);
+  cursor: progress;
+}
+#ln-app .ln-stoke.is-sent:disabled {
+  opacity: 1;
+  box-shadow:
+    0 0 0 3px rgba(var(--ln-fire), 0.55),
+    0 0 26px rgba(var(--ln-fire), 0.7);
+}
+#ln-app .ln-stoke.is-sent .ln-fx-wait {
+  display: none;
+}
+#ln-app .is-sent:has(> .ln-drop-sub) {
+  animation: none;
+  background: color-mix(in srgb, var(--accent-color) 30%, #0b0f16);
+}
+#ln-app .is-sent > .ln-drop-sub {
+  color: var(--text-main);
+  font-weight: 600;
+}
+#ln-app .is-sent:is(.ln-stoke, .ln-drop)::after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 3px;
+  background: conic-gradient(from var(--ln-turn), transparent 55%, #fff 95%, transparent);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: ln-turn 0.7s linear infinite;
+  pointer-events: none;
+}
+.ln-lantern.is-sent .ln-lamp {
+  filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #fff3b0) brightness(1.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  #ln-app .is-sent:is(.ln-stoke, .ln-drop)::after {
+    animation: none;
+    background: #fff;
+  }
+}
+
 /* The oil */
 .ln-app .ln-track {
   position: relative;
