@@ -2745,6 +2745,7 @@ export const LIVE_TESTS = [
   'imps',
   'dragon',
   'cat',
+  'shadow',
   'torches',
   'chest',
   'end',
