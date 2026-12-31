@@ -278,6 +278,7 @@ import {
   signBoard,
   withSigns,
 } from './_lantern_flames.js';
+import { readDay, stampBook, stampCounts } from './_lantern_stamps.js';
 import { poolView, readPool, savePool } from './_lantern_pool.js';
 import { chooseEmber, emberList, setEmberMatch } from './_lantern_embers.js';
 import { LOOK_KINDS, chooseLook, lookList, lookOffers } from './_lantern_looks.js';
@@ -335,7 +336,7 @@ async function view(
 ) {
   // The place in WLO reads every player, so only when asked (the page's first look, and
   // after the player's own stokes and claims), not on its 30-second checks
-  let [{ beacon }, me, stickers, standing, theme, hearth, round, pool] = await Promise.all([
+  let [{ beacon }, me, stickers, standing, theme, hearth, round, pool, counts] = await Promise.all([
     readBeacon(),
     viewer || readPlayer(uid),
     currentStickers(),
@@ -346,6 +347,10 @@ async function view(
     // (a Steward's card alone: without it, the card has no event switches)
     steward
       ? readPool().catch((err) => console.error('Lantern: the event switches:', err.message))
+      : null,
+    // How many have each stamp: as seldom as the place
+    place || viewer
+      ? stampCounts().catch((err) => console.error('Lantern: the stamps:', err.message))
       : null,
   ]);
   // An event whose time is up but not yet paid: now, not at the next check (up to 5 minutes)
@@ -435,6 +440,12 @@ async function view(
     },
     // The streak's milestones, and where they stand (api/_lantern_miles.js)
     miles: milesView(beacon, me, now),
+    // The stamp book (api/_lantern_stamps.js), each stamp named in the player's language
+    stamps: stampBook(me.stamps, now).map((y) => ({
+      ...y,
+      stamps: y.stamps.map((s) => ({ ...s, name: say(`bot_lantern.stamp_${s.kind}`) })),
+    })),
+    ...(counts ? { stampCounts: counts } : {}),
     titles: titlesView(me),
     // The achievements (api/_lantern_titles.js achievementList): one for each level title, held
     // from its level, and the earned titles' (with how far along), named in the player's language
@@ -814,6 +825,7 @@ export async function lanternPage(req, res, { session, steward }) {
         at: pagePressAt(req),
         where: pageWhere(req),
         via,
+        day: readDay(req.body?.day),
       });
       if (out.wait) {
         const notice = waitNotice(out, { time: pageTime });

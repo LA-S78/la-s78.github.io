@@ -209,7 +209,13 @@ strings: [lantern]
     <div class="ln-toast ln-tabs-toast" id="ln-shop-toast" role="status" aria-live="polite"></div>
     <div class="ln-panels" id="ln-panels">
       <div class="ln-panel" role="tabpanel" id="ln-panel-album" aria-labelledby="ln-tab-album" hidden>
-        <section class="ln-journal" aria-labelledby="ln-journal-title">
+        <!-- The stickers' album and the stamp book share this tab (owner, 2026-12-31) -->
+        <div class="ln-sides" id="ln-book-sides" role="group" aria-label="{{ 'lantern.album_sides' | t }}">
+          <button type="button" class="ln-side-btn" data-book="stickers" aria-pressed="true">{% include ui-icon.html name="image" %}<span>{{ "lantern.side_stickers" | t }}</span></button>
+          <button type="button" class="ln-side-btn" data-book="stamps" id="ln-side-stamps" aria-pressed="false">{% include ui-icon.html name="calendar" %}<span>{{ "lantern.side_stamps" | t }}</span></button>
+        </div>
+        <section class="ln-stamps" id="ln-stamps" aria-labelledby="ln-side-stamps" hidden></section>
+        <section class="ln-journal" id="ln-journal" aria-labelledby="ln-journal-title">
           <div class="ln-journal-head">
             <h2 id="ln-journal-title"></h2>
             <span class="ln-collected" id="ln-collected"></span>

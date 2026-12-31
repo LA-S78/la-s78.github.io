@@ -869,6 +869,19 @@ the journal on the page, their own spreads at the end of the Discord book). To a
 Claude the picture, the name and their alliance's tag; their rarity and rank are read from that
 alliance's list on the tracker (one more tracker request a day for each guest alliance).
 
+## Add a stamp's picture (Keep the Lantern Lit)
+
+The stamp book's days and rules are in `api/_lantern_stamps.js`. A stamp is given on its day
+whether or not its picture is ready, and shows as a plain brown stamp with its name until it is.
+
+1. Cut the stamp out (nothing round it), on a transparent picture of 850 × 780. The stamp itself
+   is at the right, 84 pixels in from the left edge; the postmark hangs over into that space.
+2. Save it as `images/lantern/stamps/<kind>-<year>.webp`, such as `spring-2027.webp`. The kinds are
+   in `KINDS`: first, spring, midsummer, halloween, birthday, christmas.
+3. Add its name (`spring-2027`) to `PICTURES` in `api/_lantern_stamps.js`.
+
+A picture belongs to one year, as its postmark carries the date.
+
 ## Choose who may play Keep the Lantern Lit on the website
 
 Steward Tools → **Stickers** → **Who may play Keep the Lantern Lit**. This sets who may play on

@@ -152,6 +152,7 @@ const TYPE_ORDER = { R5: 0, R4: 1, R3: 2, R2: 3, R1: 4 };
 const SORT_KEY = 'lantern-sort';
 const FOLD_KEY = 'lantern-open';
 const SEEN_KEY = 'lantern-seen'; // { who, ids: { <sticker>: 1, or 2 with its Shiny } }
+const STAMPS_KEY = 'lantern-stamps'; // { who, ids: [stamp] }: the earned stamps seen here
 const TAB_KEY = 'lantern-tab';
 const STEWARD_KEY = 'lantern-steward'; // '1': the Stewards' card is open
 // The tabs under the game (owner, 2026-12-18), in order; the album first
@@ -324,6 +325,8 @@ const state = {
   unseen: new Set(),
   marked: new Set(),
   tab: 'album',
+  book: 'stickers', // the Album tab's side: 'stickers' or 'stamps'
+  stampCounts: null, // how many players have each stamp (sent with the page's first look and stokes)
   board: { stat: 'stickers', range: 'week' }, // the leaderboard on show
   shop: 'shop', // the Shop tab's side: 'shop' or 'trader'
   // The spark round on show: { id, seed, start, steps, caught: Set, scores, list (its sparks),
@@ -688,6 +691,7 @@ function draw() {
   drawProfile();
   drawShop();
   drawAlbum();
+  drawStamps();
   $('ln-test').hidden = !d.test;
   // On the live site its buttons are real: they stand with what affects everyone, and say so
   const live = d.test === 'live';
@@ -5513,6 +5517,7 @@ function drawTabs() {
   }
   // The Shop's two sides; no trader this week: the Shop alone, without the switch
   const noTrader = $('ln-trader').hidden;
+  drawBookSide();
   $('ln-sides').hidden = noTrader;
   const side = noTrader ? 'shop' : state.shop;
   for (const btn of $('ln-sides').querySelectorAll('[data-side]')) {
@@ -5762,6 +5767,153 @@ function drawOther() {
   });
 }
 
+// --- The stamp book (owner, 2026-12-31): a stamp for a stoke on its day, never given again. The
+// server says which there are and which are held (api/_lantern_stamps.js); what day it is, is the
+// player's own clock's. ---
+
+/** The date where the player is, 'YYYY-MM-DD' (sent with a stoke: a stamp's day must agree). */
+function today() {
+  const d = new Date(serverNow());
+  const two = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
+const stampList = () => (realData()?.stamps || []).flatMap((y) => y.stamps);
+const stampName = (s) => t('stamp_name', { name: s.name, year: s.date.slice(0, 4) });
+const stampSrc = (s) => `/images/lantern/stamps/${encodeURIComponent(s.id)}.webp`;
+/** A stamp's date, in words ("1 January", with its year if `year`). */
+const stampDate = (s, year = false) =>
+  new Intl.DateTimeFormat(lang() === 'en' ? 'en-GB' : lang(), {
+    timeZone: 'UTC',
+    day: 'numeric',
+    month: 'long',
+    ...(year ? { year: 'numeric' } : {}),
+  }).format(Date.parse(`${s.date}T00:00:00Z`));
+
+/** The earned stamps not yet looked at on this device. */
+function newStamps() {
+  let seen = [];
+  try {
+    const kept = JSON.parse(stored(STAMPS_KEY) || 'null');
+    if (kept?.who === stored('auth-username') && Array.isArray(kept.ids)) seen = kept.ids;
+  } catch {
+    // (begun again)
+  }
+  return stampList().filter((s) => s.at && !seen.includes(s.id));
+}
+function seeStamps() {
+  if (!newStamps().length) return;
+  const ids = stampList()
+    .filter((s) => s.at)
+    .map((s) => s.id);
+  try {
+    localStorage.setItem(STAMPS_KEY, JSON.stringify({ who: stored('auth-username'), ids }));
+  } catch {
+    // (private windows: the dot comes back)
+  }
+}
+
+/** The Album tab's two sides, with a dot on the tab and on Stamps for a stamp not yet seen. */
+function drawBookSide() {
+  const stamps = state.book === 'stamps';
+  if (stamps && state.tab === 'album' && !document.hidden) seeStamps();
+  for (const btn of $('ln-book-sides').children)
+    btn.setAttribute('aria-pressed', String((btn.dataset.book === 'stamps') === stamps));
+  $('ln-journal').hidden = stamps;
+  $('ln-stamps').hidden = !stamps;
+  const fresh = Boolean(state.data) && newStamps().length > 0;
+  for (const [btn, name] of [
+    [$('ln-side-stamps'), 'side_stamps'],
+    [$('ln-tab-album'), 'tab_album'],
+  ]) {
+    if (btn.classList.toggle('has-dot', fresh))
+      btn.setAttribute('aria-label', t('stamps_dot', { name: t(name) }));
+    else btn.removeAttribute('aria-label');
+  }
+}
+
+/** Stickers or stamps: for this visit (the album opens on the stickers). */
+function setBook(side) {
+  state.book = side;
+  holdTabs(drawTabs);
+}
+
+/** The stamp book: a page a year, a stamp or its empty space for each of the year's days. */
+function drawStamps() {
+  const day = today();
+  const days = new Intl.RelativeTimeFormat(lang(), { numeric: 'auto' });
+  const slot = (s) => {
+    const name = stampName(s);
+    const under = `<b>${esc(s.name)}</b><span>${esc(stampDate(s))}</span>`;
+    if (s.at)
+      return `<li class="ln-stamp is-held"><button type="button" class="ln-stamp-art" data-stamp="${esc(s.id)}" aria-label="${esc(name)}">${
+        s.pic
+          ? `<img src="${stampSrc(s)}" alt="" width="850" height="780" loading="lazy" decoding="async">`
+          : `<i></i><em>${esc(name)}</em>`
+      }</button>${under}</li>`;
+    const away = Math.round((Date.parse(s.date) - Date.parse(day)) / 86400000);
+    const word =
+      away < 0
+        ? t('stamp_missed')
+        : !away
+          ? t('stamp_today')
+          : away <= 30
+            ? days.format(away, 'day')
+            : '';
+    const kind = away < 0 ? 'is-missed' : away ? 'is-ahead' : 'is-today';
+    return `<li class="ln-stamp ${kind}"><div class="ln-stamp-art"><i></i><em>${word ? esc(word) : `<span class="ln-sr">${esc(t('stamp_ahead'))}</span>`}</em></div>${under}</li>`;
+  };
+  $('ln-stamps').innerHTML =
+    `<p class="ln-guest-note">${esc(t('stamps_note'))}</p>` +
+    (state.data.stamps || [])
+      .map(({ year, stamps }) => {
+        const have = stamps.filter((s) => s.at).length;
+        return `<div class="ln-page-meta" role="heading" aria-level="3"><span>${year}</span><span class="ln-fold-n">${esc(t('guests_count', { have, all: stamps.length }))}</span></div><ul class="ln-stamp-grid">${stamps.map(slot).join('')}</ul>`;
+      })
+      .join('');
+  $('ln-book-sides').hidden = !(state.data.stamps || []).length;
+}
+
+/** An earned stamp in the viewer, as a sticker: what it was for, how many have it, and to keep. */
+function inspectStamp(id) {
+  const s = stampList().find((x) => x.id === id);
+  if (!s?.at) return;
+  viewing = `stamp:${id}`;
+  const dlg = $('ln-inspect');
+  const name = stampName(s);
+  dlg.classList.remove('is-shiny');
+  $('ln-inspect-art').innerHTML = s.pic
+    ? `<img src="${stampSrc(s)}" alt="">`
+    : `<div class="ln-stamp is-held"><div class="ln-stamp-art"><i></i></div></div>`;
+  $('ln-inspect-name').textContent = name;
+  const n = state.stampCounts?.[id];
+  $('ln-inspect-meta').textContent = [
+    `${t('stamp_for', { date: stampDate(s, true) })}.`,
+    t('stamp_never'),
+    n ? tn('stamp_players', n) : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+  for (const part of ['ln-reroll', 'ln-alt']) {
+    $(part).hidden = true;
+    $(part).innerHTML = '';
+  }
+  const box = $('ln-dl');
+  box.hidden = !s.pic;
+  const inDiscord = document.documentElement.classList.contains('in-discord');
+  box.innerHTML = s.pic
+    ? `<a class="btn ln-dl-btn" href="${inDiscord ? 'https://la-s78.app' : ''}${stampSrc(s)}" download="${esc(name)}.webp"${inDiscord ? ' target="_blank" rel="noopener"' : ''}>${ic('download')}${esc(t('download'))}</a>`
+    : '';
+  say([], '', 'ln-inspect-toast');
+  if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
+}
+
+/** 📮 the stamps a stoke earned, named. */
+const stampLines = (ids) =>
+  (ids || []).map((id) => {
+    const s = stampList().find((x) => x.id === id);
+    return s ? t('stamp_new', { name: stampName(s) }) : '';
+  });
+
 /** The Shop or the Trader: the choice is kept on this device. */
 function setSide(side) {
   state.shop = side === 'trader' ? 'trader' : 'shop';
@@ -6008,9 +6160,23 @@ function notice(toast, lines, tone = '', pics = []) {
   toast.dataset.tone = tone;
   toast.classList.remove('has-pic');
   if (!list.length) return void (toast.textContent = '');
-  const imgs = pics.map(toastPic).filter(Boolean);
-  const free = list.map((l) => /\*\*/.test(l) && !l.startsWith('🏆'));
+  const imgs = pics
+    .filter((p) => !p?.stamp)
+    .map(toastPic)
+    .filter(Boolean);
+  const free = list.map((l) => /\*\*/.test(l) && !/^(🏆|📮)/u.test(l));
   const picFor = list.map(() => []);
+  // A stamp's picture goes in the row that names it
+  const stampRows = list.map((l, i) => (l.startsWith('📮') ? i : -1)).filter((i) => i >= 0);
+  pics
+    .filter((p) => p?.stamp)
+    .forEach(({ stamp }, n) => {
+      const s = stampList().find((x) => x.id === stamp);
+      if (s?.pic && stampRows[n] != null)
+        picFor[stampRows[n]].push(
+          `<img class="ln-toast-pic is-stamp" src="${stampSrc(s)}" alt="" width="85" height="78">`,
+        );
+    });
   for (const img of imgs) {
     const at = free.indexOf(true);
     if (at >= 0) free[at] = false;
@@ -6023,7 +6189,7 @@ function notice(toast, lines, tone = '', pics = []) {
       .map((x) => `<span class="ln-sep"> · </span><span class="ln-chip">${bold(x)}</span>`)
       .join('');
     const pic = picFor[i].length ? `<span class="ln-card-pics">${picFor[i].join('')}</span>` : '';
-    const find = pic || l.startsWith('🏆') ? ' is-find' : '';
+    const find = pic || /^(🏆|📮)/u.test(l) ? ' is-find' : '';
     return `<div class="ln-card-row${find}" data-line="${esc(l)}">${pic}<div class="ln-card-body"><span class="ln-card-head">${bold(head)}</span>${chips}</div></div>`;
   });
   toast.innerHTML = `<div class="ln-card"><div class="ln-card-rows">${rows.join('')}</div>${close}</div>`;
@@ -6105,6 +6271,7 @@ async function act(action, more = {}) {
   tick();
   try {
     const send = prac.real ? practisePress : api;
+    if (action === 'stoke') more = { ...more, day: today() };
     const { ok, json, left } = await send('POST', { action: `lantern-${action}`, ...more });
     if (left) return;
     if (!ok || !json.beacon) {
@@ -6131,7 +6298,10 @@ async function act(action, more = {}) {
           : null;
     // (a press before the sticker shows, or straight after a miss, says nothing: the server
     // sends no words for it, and "Something went wrong" was shown in their place)
-    if (!r.early) tell(json.notice, r.wait || r.gone ? '' : 'ok', 'ln-toast', found ? [found] : []);
+    const stamps = stampLines(r.stamps).filter(Boolean);
+    const lines = stamps.length ? [...(json.notice || []), ...stamps] : json.notice;
+    const pics = [...(found ? [found] : []), ...(r.stamps || []).map((stamp) => ({ stamp }))];
+    if (!r.early) tell(lines, r.wait || r.gone ? '' : 'ok', 'ln-toast', pics);
     if (found) markNew(found.id);
   } catch {
     say([t('failed')], 'bad');
@@ -6442,6 +6612,7 @@ function practiceRoundOver(rd) {
 // --- Checking the beacon ---
 
 function take(json) {
+  if (json.stampCounts) state.stampCounts = json.stampCounts;
   if (json.practice) return takePractice(json);
   if (prac.real) {
     // Practising: the real fire's news is kept, and told of over the practice
@@ -8218,6 +8389,14 @@ function start() {
     if (!to) return;
     e.preventDefault();
     setTab(to, { focus: true });
+  });
+  $('ln-book-sides').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-book]');
+    if (btn) setBook(btn.dataset.book);
+  });
+  $('ln-stamps').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-stamp]');
+    if (btn) inspectStamp(btn.dataset.stamp);
   });
   $('ln-dupes').addEventListener('click', () => setDupes(!state.dupes));
   $('ln-owned').addEventListener('click', () => {
