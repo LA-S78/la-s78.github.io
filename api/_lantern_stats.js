@@ -11,8 +11,10 @@
 // fewer per count, for the free store's monthly limit). Weeks and months that began before
 // DAYS_FROM still have their own set, which each count went into as well. Days,
 // weeks (from Monday) and months follow UTC.
-// All time comes from the players' records (stickers and Shiny held, stokes and relights),
-// except stickers snatched, which have their own all-time set: they weren't counted before.
+// All time: stokes come from the players' records (stokes and relights); the others have an
+// all-time set of their own. Stickers and Shiny were the copies held until 2026-12-31, so burns
+// and merges put All time below the month (owner: "Count every sticker ever found"); their sets
+// are started once from what was already counted (START).
 //
 // - stickers: stickers found (a claimed drop, or a Shiny caught in a spark round)
 // - shiny: Shiny stickers found (the same, Shiny ones)
@@ -86,7 +88,7 @@ export const forgetExpiries = () => expiresSet.clear();
 
 /**
  * Store commands adding `n` to a player's `stat` for today, this week and this month (and, for
- * snatches, all time). Sent with the action's own commands, so it costs no extra trip.
+ * all but stokes, all time). Sent with the action's own commands, so it costs no extra trip.
  */
 export function countCmds(prefix, uid, stat, n = 1, now = Date.now()) {
   if (!STATS.includes(stat) || !/^\d{1,25}$/.test(String(uid)) || !n) return [];
@@ -104,7 +106,7 @@ export function countCmds(prefix, uid, stat, n = 1, now = Date.now()) {
       expiresSet.set(k, now);
     }
   }
-  if (stat === 'stolen') cmds.push(['ZINCRBY', key(prefix, stat, 'all'), n, String(uid)]);
+  if (stat !== 'stokes') cmds.push(['ZINCRBY', key(prefix, stat, 'all'), n, String(uid)]);
   return cmds;
 }
 
@@ -165,16 +167,12 @@ export async function everyone(prefix, { now = Date.now(), env = process.env } =
   return all;
 }
 
-/** All time from the players' records: [{ uid, n }] (stickers, shiny, stokes). */
-async function fromPlayers(prefix, stat, env) {
+/** Stokes of all time, from the players' records: [{ uid, n }]. */
+async function stokesEver(prefix, env) {
   const found = await scanPlayers(prefix, env);
   if (!found.length) return [];
-  const fields =
-    stat === 'stokes'
-      ? ['stokes', 'relights']
-      : STICKERS.map((s) => `${stat === 'shiny' ? 's' : 'c'}:${s.id}`);
   const rows = await store(
-    found.map((k) => ['HMGET', k, ...fields]),
+    found.map((k) => ['HMGET', k, 'stokes', 'relights']),
     { env },
   );
   return found.map((k, i) => ({
@@ -182,6 +180,53 @@ async function fromPlayers(prefix, stat, env) {
     n: (rows[i] || []).reduce((sum, v) => sum + (Number(v) || 0), 0),
   }));
 }
+
+/**
+ * Starts an all-time set of stickers or Shiny found, once: for each player the most of the
+ * copies they hold, what was counted since the leaderboards began (December's set and the days
+ * after it) and what the set has already. In one script, so a find meanwhile is counted once.
+ * It only reads the players' records. KEYS: the mark that it's done, the set, December's set;
+ * then ARGV[1] days' sets, then the players. ARGV: that number, the length of `<prefix>p:`, the
+ * fields that hold the copies.
+ */
+const START = `
+if redis.call('EXISTS', KEYS[1]) == 1 then return 0 end
+local days = tonumber(ARGV[1])
+local fields = {}
+for i = 3, #ARGV do fields[#fields + 1] = ARGV[i] end
+for i = 4 + days, #KEYS do
+  local uid = string.sub(KEYS[i], tonumber(ARGV[2]) + 1)
+  local held = 0
+  for _, v in ipairs(redis.call('HMGET', KEYS[i], unpack(fields))) do
+    held = held + (tonumber(v or '0') or 0)
+  end
+  local counted = 0
+  for j = 3, 3 + days do
+    counted = counted + tonumber(redis.call('ZSCORE', KEYS[j], uid) or '0')
+  end
+  local n = math.max(held, counted, tonumber(redis.call('ZSCORE', KEYS[2], uid) or '0'))
+  if n > 0 then redis.call('ZADD', KEYS[2], n, uid) end
+end
+redis.call('SET', KEYS[1], '1')
+return 1`;
+async function startAllTime(prefix, stat, now, env) {
+  const players = [...new Set(await scanPlayers(prefix, env))];
+  const days = [];
+  const first = Date.parse(`${DAYS_FROM.month}-01T00:00:00Z`);
+  for (let t = Math.max(first, now - KEEP_S.day * 1000); t <= now; t += DAY_MS)
+    days.push(key(prefix, stat, 'day', ymd(new Date(t))));
+  const today = key(prefix, stat, 'day', periods(now).day);
+  if (now >= first && !days.includes(today)) days.push(today);
+  const keys = [startedKey(prefix, stat), key(prefix, stat, 'all'), DEC(prefix, stat)];
+  const fields = STICKERS.map((s) => `${stat === 'shiny' ? 's' : 'c'}:${s.id}`);
+  const all = [...keys, ...days, ...players];
+  await store([['EVAL', START, all.length, ...all, days.length, `${prefix}p:`.length, ...fields]], {
+    env,
+  });
+}
+// (named as the set, so a wipe of the stickers takes both)
+const startedKey = (prefix, stat) => `${prefix}top:${stat}:started`;
+const DEC = (prefix, stat) => key(prefix, stat, 'month', '2026-12');
 
 // All time reads every player, so the page's looks share one reading for a minute (per server;
 // on Vercel only, as the store's own memory)
@@ -200,11 +245,15 @@ export async function leaderboard(
 ) {
   if (!STATS.includes(stat) || !PAGE_RANGES.includes(range)) throw new Error('Unknown leaderboard');
   let all;
-  if (range === 'all' && stat !== 'stolen') {
+  if (range === 'all' && stat === 'stokes') {
     const seen = uid && memoOn(env) ? allSeen.get(prefix + stat) : null;
-    all = seen && now - seen.at < ALL_MS ? seen.all : await fromPlayers(prefix, stat, env);
+    all = seen && now - seen.at < ALL_MS ? seen.all : await stokesEver(prefix, env);
     if (all !== seen?.all && memoOn(env)) allSeen.set(prefix + stat, { at: now, all });
   } else {
+    if (range === 'all' && stat !== 'stolen') {
+      const [started] = await store([['EXISTS', startedKey(prefix, stat)]], { env });
+      if (!started) await startAllTime(prefix, stat, now, env);
+    }
     const period = periods(now)[range];
     const last = uid ? -1 : TOP * 3; // (their own place needs the whole board)
     let cmd = ['ZREVRANGE', key(prefix, stat, range, period), 0, last, 'WITHSCORES'];
