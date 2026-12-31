@@ -2826,6 +2826,17 @@ lantern:
   test_rarity_unlinked: 'Non ancora trovato nel gioco (rinominato o non in queste alleanze?): {names}'
   notice_close: Chiudi
   info_toggle: Info
+  practise: Allenati con gli eventi
+  practice_title: Fuoco di allenamento
+  practice_note: Solo tu e giocatori fittizi. Nulla conta.
+  practice_leave: Esci
+  practice_choose: Scegli cosa allenare
+  practice_another: Provane un altro
+  practice_wait: "✨ Osserva il fuoco: un adesivo cadrà da un momento all'altro. Premilo appena lo vedi!"
+  practice_back: Torna indietro
+  practice_real_event: 'Ora al fuoco reale: {event}'
+  practice_real_drop: Un adesivo è caduto al fuoco reale!
+  practice_real_round: Un round di scintille è iniziato al fuoco reale!
   live_on: 'Aggiornamenti live: attivi.'
   live_connecting: 'Aggiornamenti live: connessione…'
   live_off: 'Aggiornamenti live: disattivi ({why}). La pagina controlla ogni 30 secondi.'

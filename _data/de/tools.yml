@@ -2826,6 +2826,17 @@ lantern:
   test_rarity_unlinked: 'Noch nicht im Spiel gefunden (umbenannt oder nicht in diesen Allianzen?): {names}'
   notice_close: Schließen
   info_toggle: Info
+  practise: Events üben
+  practice_title: Übungsfeuer
+  practice_note: Nur du und fiktive Spieler. Nichts zählt.
+  practice_leave: Verlassen
+  practice_choose: Wähle, was du üben möchtest
+  practice_another: Ein anderes versuchen
+  practice_wait: "✨ Beobachte das Feuer: Jeden Moment kann ein Sticker fallen. Tippe darauf, sobald du ihn siehst!"
+  practice_back: Zurück
+  practice_real_event: 'Gerade am echten Feuer: {event}'
+  practice_real_drop: Ein Sticker ist am echten Feuer gefallen!
+  practice_real_round: Eine Funkenrunde hat am echten Feuer begonnen!
   live_on: 'Live-Updates: an.'
   live_connecting: 'Live-Updates: verbinde…'
   live_off: 'Live-Updates: aus ({why}). Die Seite prüft stattdessen alle 30 Sekunden.'

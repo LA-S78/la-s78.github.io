@@ -2826,6 +2826,17 @@ lantern:
   test_rarity_unlinked: 'Aún no encontrado en el juego (¿renombrado o no en estas alianzas?): {names}'
   notice_close: Cerrar
   info_toggle: Información
+  practise: Practicar eventos
+  practice_title: Fuego de práctica
+  practice_note: Solo tú y jugadores simulados. Nada cuenta.
+  practice_leave: Salir
+  practice_choose: Elige qué practicar
+  practice_another: Probar otro
+  practice_wait: "✨ Observa el fuego: una pegatina caerá en cualquier momento. ¡Presiónala tan pronto como la veas!"
+  practice_back: Volver
+  practice_real_event: 'Activo ahora en el fuego real: {event}'
+  practice_real_drop: "¡Ha caído una pegatina en el fuego real!"
+  practice_real_round: "¡Ha comenzado una ronda de chispas en el fuego real!"
   live_on: 'Actualizaciones en vivo: activadas.'
   live_connecting: 'Actualizaciones en vivo: conectando...'
   live_off: 'Actualizaciones en vivo: desactivadas ({why}). En su lugar, la página verifica cada 30 segundos.'

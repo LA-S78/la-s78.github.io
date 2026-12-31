@@ -2826,6 +2826,17 @@ lantern:
   test_rarity_unlinked: 'Non trouvé dans le jeu pour le moment (renommé, ou pas dans ces alliances ?) : {names}'
   notice_close: Fermer
   info_toggle: Infos
+  practise: S'entraîner aux événements
+  practice_title: Feu d'entraînement
+  practice_note: Juste vous et des joueurs fictifs. Rien ne compte.
+  practice_leave: Quitter
+  practice_choose: Choisir ce qu'il faut pratiquer
+  practice_another: Essayer un autre
+  practice_wait: "✨ Observez le feu : un autocollant tombera à tout moment. Appuyez dessus dès que vous le voyez !"
+  practice_back: Retour
+  practice_real_event: 'Actuellement au feu réel : {event}'
+  practice_real_drop: Un autocollant est tombé au feu réel !
+  practice_real_round: Un round d'étincelles a commencé au feu réel !
   live_on: 'Mises à jour en direct : activées.'
   live_connecting: 'Mises à jour en direct : connexion…'
   live_off: 'Mises à jour en direct : désactivées ({why}). La page vérifie toutes les 30 secondes à la place.'

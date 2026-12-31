@@ -2826,6 +2826,17 @@ lantern:
   test_rarity_unlinked: 'Oyunda henüz bulunamadı (adı değişmiş veya bu ittifaklarda değil?): {names}'
   notice_close: Kapat
   info_toggle: Bilgi
+  practise: Etkinlik pratiği yap
+  practice_title: Pratik ateşi
+  practice_note: Sadece siz ve hayali oyuncular. Hiçbir şey sayılmaz.
+  practice_leave: Ayrıl
+  practice_choose: Ne pratiği yapacağınızı seçin
+  practice_another: Başka bir tane dene
+  practice_wait: "✨ Ateşi izleyin: her an bir çıkartma düşebilir. Gördüğünüz an basın!"
+  practice_back: Geri dön
+  practice_real_event: 'Gerçek ateşte şu an devam eden: {event}'
+  practice_real_drop: Gerçek ateşe bir çıkartma düştü!
+  practice_real_round: Gerçek ateşte bir kıvılcım turu başladı!
   live_on: 'Canlı güncellemeler: açık.'
   live_connecting: 'Canlı güncellemeler: bağlanıyor...'
   live_off: 'Canlı güncellemeler: kapalı ({why}). Sayfa bunun yerine her 30 saniyede bir kontrol eder.'
