@@ -502,6 +502,33 @@ strings: [lantern]
               <select id="ln-rider" data-site-select></select>
               <p class="ln-theme-note" id="ln-rider-note" role="status">{{ "lantern.rider_note" | t }}</p>
             </div>
+            <!-- The WIP board (owner, 2026-12-31; js/lantern.js drawWip): a sign over a fire that
+                 isn't finished, wherever it would show. Last in the card and folded each time, so the sign
+                 is a surprise (owner, the same day) -->
+            <details class="ln-wip" id="ln-wip" hidden>
+              <summary><b>{{ "lantern.wip_title" | t }}</b>{% include ui-icon.html name="chevron" %}</summary>
+              <div class="ln-wip-body">
+              <p class="ln-stew-note">{{ "lantern.wip_note" | t }}</p>
+              <ul class="ln-wip-up" id="ln-wip-up"></ul>
+              <div class="ln-wip-pick">
+                <select id="ln-wip-shape" data-site-select aria-label="{{ "lantern.shape_label" | t | escape }}"></select>
+                <select id="ln-wip-colour" data-site-select aria-label="{{ "lantern.shape_colour" | t | escape }}"></select>
+              </div>
+              <div class="ln-wip-mixes" id="ln-wip-mixes" role="group" aria-label="{{ "lantern.wip_mixes" | t | escape }}">
+                <label><input type="checkbox" value="" checked> {{ "lantern.wip_plain" | t }}</label>
+                <label><input type="checkbox" value="-black"> {{ "lantern.flame_black" | t }}</label>
+                <label><input type="checkbox" value="-starfire"> {{ "lantern.flame_starfire" | t }}</label>
+                <label><input type="checkbox" value="-starfire-black"> {{ "lantern.flame_black" | t }} + {{ "lantern.flame_starfire" | t }}</label>
+              </div>
+              <div class="ln-wip-signs" id="ln-wip-signs" role="group" aria-label="{{ "lantern.wip_signs" | t | escape }}"></div>
+              <div class="ln-wip-show" aria-hidden="true">
+                <img id="ln-wip-now" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
+                <span>{% include ui-icon.html name="chevron" %}</span>
+                <img id="ln-wip-then" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
+              </div>
+              <button type="button" class="btn btn-primary" id="ln-wip-hang">{{ "lantern.wip_hang" | t }}</button>
+              </div>
+            </details>
           </section>
           </details>
 

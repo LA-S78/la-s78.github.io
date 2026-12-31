@@ -130,6 +130,7 @@ api_lantern:
   steward_tools_off: Las herramientas de Administrador del juego están desactivadas mientras se prueba el juego (LANTERN_STEWARD_TOOLS en Vercel).
   theme_denied: Solo los Administradores pueden cambiar el tema.
   pool_denied: Solo los Administradores pueden activar o desactivar eventos.
+  sign_denied: Solo los Administradores pueden usar el panel de trabajo en curso (WIP).
   push_title: Mantén la linterna encendida
   push_round: "✨ ¡Saltan chispas de la baliza! Atrápalas ahora."
   push_gale: "¡Sopla un vendaval! Ayuda a proteger la llama."

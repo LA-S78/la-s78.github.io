@@ -56,6 +56,7 @@ import {
   shapeEmoji,
   shapeList,
   shapeOffer,
+  shapeShown,
 } from './_lantern_flames.js';
 import {
   LOOKS,
@@ -140,6 +141,7 @@ import {
   prizeOf,
   readMileCard,
 } from './_lantern_miles.js';
+import { noteResult } from './_lantern_results.js';
 import { catchSpark, lastRound, roundRunning, runRound, startRound } from './_lantern_round.js';
 import {
   RARITIES,
@@ -331,7 +333,7 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
       image: {
         url: madePath(b, theme, state, ev)
           ? `${site}${madePath(b, theme, state, ev)}`
-          : storedShape(theme, state, b.last?.shape) ||
+          : storedShape(theme, state, shapeShown(b, now)) ||
             fireUrl(site, postPicture(theme, state, b.last?.flame)),
       },
     },
@@ -398,14 +400,16 @@ const IMP_MARKS = ['🔴', '🔵', '🟢', '🟡', '🟣'];
 // message redrawn with it.
 const madePics = new Set();
 /** The event's picture in the last stoker's fire shape, or flame colour (no shape, or no store). */
-const eventPath = (b, theme, state, art) =>
-  eventPicture(
+const eventPath = (b, theme, state, art) => {
+  const shape = shapeShown(b);
+  return eventPicture(
     theme,
     state,
     b.last?.flame,
     art,
-    storedShape(theme, state, b.last?.shape) ? b.last.shape : '',
+    storedShape(theme, state, shape) ? shape : '',
   );
+};
 /**
  * The event's picture as it is now, once it's known to be made, or null. A snowball fight's is new
  * with every imp sent off: until it's made, the one with all five stands in for it.
@@ -1103,6 +1107,7 @@ async function postRecaps(channel, beacon, now, env = process.env) {
     // (the fireworks' and the snowball fight's once they're paid, so it has the stickers found)
     if (PAID_AFTER.includes(ev?.kind) && unsettled(beacon, now)) return;
     if (!ev || ev.on || !(await firstRecap(`ev:${ev.kind}:${ev.at}`, { env }))) return;
+    await noteResult(lanternPrefix(env), beacon, ev, { env }); // for Steward Tools
     await recap(
       channel,
       inLocale('en', () => [`📜 ${eventLine(ev)}`]),
@@ -1891,7 +1896,13 @@ const HELPED = [
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];
 async function doHelp(ctx, kind, { uid, name, site, spot }) {
-  const out = await HELP[kind]({ uid, name, spot, avatar: avatarUrl(ctx.interaction) });
+  const out = await HELP[kind]({
+    uid,
+    name,
+    spot,
+    avatar: avatarUrl(ctx.interaction),
+    via: 'discord',
+  });
   // (too late for the marshmallow: the message may still show it toasting)
   if ([...SKIPPED, 'burnt'].includes(out?.result)) await afterAnswer(() => refreshPost(site));
   if (HELPED.includes(out?.result)) {

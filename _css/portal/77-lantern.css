@@ -1809,6 +1809,130 @@
   flex: 1 1 100%;
   margin: 0;
 }
+/* The WIP board (Stewards; js/lantern.js drawWip) */
+.ln-wip {
+  margin-top: 14px;
+  border: 1px solid color-mix(in srgb, var(--stew) 45%, transparent);
+  border-radius: 10px;
+}
+.ln-wip[hidden] {
+  display: none;
+}
+.ln-wip > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 0.92rem;
+  list-style: none;
+  cursor: pointer;
+}
+.ln-wip > summary .ui-ic {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+.ln-wip:not([open]) > summary .ui-ic {
+  transform: rotate(-90deg);
+}
+.ln-wip-body {
+  display: grid;
+  gap: 10px;
+  padding: 0 10px 10px;
+}
+.ln-wip .ln-stew-note {
+  margin: 0;
+}
+.ln-wip img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 330 / 391;
+  object-fit: contain;
+}
+.ln-wip-up {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-wip-up li {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--stew) 45%, transparent);
+  border-radius: 10px;
+}
+.ln-wip-up .is-none {
+  display: block;
+  border-style: dashed;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.ln-wip-up b,
+.ln-wip-up small {
+  display: block;
+}
+.ln-wip-up small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.ln-wip-pick,
+.ln-wip-mixes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ln-wip-pick .site-select {
+  min-width: 0;
+}
+.ln-wip-mixes label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 0.85rem;
+}
+.ln-wip-mixes input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-color);
+}
+.ln-wip-signs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ln-wip-sign {
+  width: 5.25rem;
+  padding: 5px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+}
+.ln-wip-sign[aria-pressed='true'] {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color);
+}
+.ln-wip-show {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) 24px minmax(0, 8rem);
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.ln-wip-show .ui-ic {
+  width: 18px;
+  height: 18px;
+  transform: rotate(-90deg);
+}
 /* The event switches (Stewards; js/lantern.js drawPool) */
 .ln-pool {
   display: grid;

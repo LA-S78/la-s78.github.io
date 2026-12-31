@@ -103,6 +103,7 @@ import {
 import { newStreak } from './_lantern_miles.js';
 import { STICKERS } from './_lantern_stickers.js';
 import { countCmds } from './_lantern_stats.js';
+import { joined } from './_lantern_results.js';
 import { store } from './_map_session.js';
 import { alertEvent } from './_lantern_alerts.js';
 import { isRider, readRider } from './_lantern_rider.js';
@@ -1420,16 +1421,20 @@ export async function wish({
   name,
   avatar = '',
   tab = '',
+  via = '',
   now = Date.now(),
   env = process.env,
   rand,
 }) {
   const stickers = await currentStickers({ env });
-  const out = await changeBeacon((b) => applyWish(b, { uid, name, now, rand, stickers }), {
-    env,
-    now,
-    act: actOf('wish', { name, avatar, uid, tab }),
-  });
+  const out = await changeBeacon(
+    (b) => joined(applyWish(b, { uid, name, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: actOf('wish', { name, avatar, uid, tab }),
+    },
+  );
   if (!out?.beacon) return out || { result: 'none' };
   return {
     result: out.result,
@@ -1448,16 +1453,20 @@ export async function grab({
   name,
   avatar = '',
   tab = '',
+  via = '',
   now = Date.now(),
   env = process.env,
   rand,
 }) {
   const stickers = await currentStickers({ env });
-  const out = await changeBeacon((b) => applyGrab(b, { uid, name, now, rand, stickers }), {
-    env,
-    now,
-    act: actOf('grab', { name, avatar, uid, tab }),
-  });
+  const out = await changeBeacon(
+    (b) => joined(applyGrab(b, { uid, name, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: actOf('grab', { name, avatar, uid, tab }),
+    },
+  );
   if (!out?.beacon) return out || { result: 'none' };
   return {
     result: out.result,
@@ -1476,15 +1485,19 @@ export async function rocket({
   name,
   avatar = '',
   tab = '',
+  via = '',
   spot,
   now = Date.now(),
   env = process.env,
 }) {
-  const out = await changeBeacon((b) => applyRocket(b, { uid, name, spot, now }), {
-    env,
-    now,
-    act: actOf('rocket', { name, avatar, uid, tab }),
-  });
+  const out = await changeBeacon(
+    (b) => joined(applyRocket(b, { uid, name, spot, now }), uid, via),
+    {
+      env,
+      now,
+      act: actOf('rocket', { name, avatar, uid, tab }),
+    },
+  );
   if (!out?.beacon) return out || { result: 'none' };
   return {
     result: out.result,
@@ -1502,11 +1515,12 @@ export async function guess({
   name,
   avatar = '',
   tab = '',
+  via = '',
   spot,
   now = Date.now(),
   env = process.env,
 }) {
-  const out = await changeBeacon((b) => applyGuess(b, { uid, name, spot, now }), {
+  const out = await changeBeacon((b) => joined(applyGuess(b, { uid, name, spot, now }), uid, via), {
     env,
     now,
     act: actOf('guess', { name, avatar, uid, tab }),
@@ -1528,6 +1542,7 @@ export async function hoard({
   name,
   avatar = '',
   tab = '',
+  via = '',
   now = Date.now(),
   env = process.env,
   rand,
@@ -1538,7 +1553,12 @@ export async function hoard({
     readRider({ env }).catch(() => ''),
   ]);
   const out = await changeBeacon(
-    (b) => applyHoard(b, { uid, name, rider: isRider(rider, uid), now, rand, stickers }),
+    (b) =>
+      joined(
+        applyHoard(b, { uid, name, rider: isRider(rider, uid), now, rand, stickers }),
+        uid,
+        via,
+      ),
     {
       env,
       now,
@@ -1565,6 +1585,7 @@ export async function snowball({
   name,
   avatar = '',
   tab = '',
+  via = '',
   spot,
   now = Date.now(),
   env = process.env,
@@ -1572,7 +1593,7 @@ export async function snowball({
 }) {
   const stickers = await currentStickers({ env });
   const out = await changeBeacon(
-    (b) => applySnowball(b, { uid, name, spot, now, rand, stickers }),
+    (b) => joined(applySnowball(b, { uid, name, spot, now, rand, stickers }), uid, via),
     { env, now, act: actOf('snowball', { name, avatar, uid, tab }) },
   );
   if (!out?.beacon) return out || { result: 'none' };
@@ -1591,16 +1612,20 @@ export async function shield({
   name,
   avatar = '',
   tab = '',
+  via = '',
   now = Date.now(),
   env = process.env,
   rand,
 }) {
   const stickers = await currentStickers({ env });
-  const out = await changeBeacon((b) => applyShield(b, { uid, name, now, rand, stickers }), {
-    env,
-    now,
-    act: (o) => actOf(o.result === 'calmed' ? 'calmed' : 'shield', { name, avatar, uid, tab }),
-  });
+  const out = await changeBeacon(
+    (b) => joined(applyShield(b, { uid, name, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: (o) => actOf(o.result === 'calmed' ? 'calmed' : 'shield', { name, avatar, uid, tab }),
+    },
+  );
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
   return {
@@ -1616,17 +1641,21 @@ export async function search({
   name,
   avatar = '',
   tab = '',
+  via = '',
   spot,
   now = Date.now(),
   env = process.env,
   rand,
 }) {
   const stickers = await currentStickers({ env });
-  const out = await changeBeacon((b) => applySearch(b, { uid, name, spot, now, rand, stickers }), {
-    env,
-    now,
-    act: (o) => actOf(o.result === 'caught' ? 'caught' : 'search', { name, avatar, uid, tab }),
-  });
+  const out = await changeBeacon(
+    (b) => joined(applySearch(b, { uid, name, spot, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: (o) => actOf(o.result === 'caught' ? 'caught' : 'search', { name, avatar, uid, tab }),
+    },
+  );
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
   return rest.result === 'caught'
@@ -1644,17 +1673,21 @@ export async function torch({
   name,
   avatar = '',
   tab = '',
+  via = '',
   spot,
   now = Date.now(),
   env = process.env,
   rand,
 }) {
   const stickers = await currentStickers({ env });
-  const out = await changeBeacon((b) => applyTorch(b, { uid, name, spot, now, rand, stickers }), {
-    env,
-    now,
-    act: (o) => actOf(o.result === 'lit' ? 'torchlit' : 'torch', { name, avatar, uid, tab }),
-  });
+  const out = await changeBeacon(
+    (b) => joined(applyTorch(b, { uid, name, spot, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: (o) => actOf(o.result === 'lit' ? 'torchlit' : 'torch', { name, avatar, uid, tab }),
+    },
+  );
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
   if (rest.trial) return rest; // (a Steward's trial: nothing earned)
@@ -1674,6 +1707,7 @@ export async function chest({
   name,
   avatar = '',
   tab = '',
+  via = '',
   guess,
   spot,
   now = Date.now(),
@@ -1682,7 +1716,8 @@ export async function chest({
 }) {
   const stickers = await currentStickers({ env });
   const out = await changeBeacon(
-    (b) => applyChest(b, { uid, name, guess: guess ?? spot, now, rand, stickers }),
+    (b) =>
+      joined(applyChest(b, { uid, name, guess: guess ?? spot, now, rand, stickers }), uid, via),
     {
       env,
       now,
@@ -1714,16 +1749,20 @@ export async function dry({
   name,
   avatar = '',
   tab = '',
+  via = '',
   now = Date.now(),
   env = process.env,
   rand,
 }) {
   const stickers = await currentStickers({ env });
-  const out = await changeBeacon((b) => applyDry(b, { uid, name, now, rand, stickers }), {
-    env,
-    now,
-    act: (o) => actOf(o.result === 'dried' ? 'dried' : 'dry', { name, avatar, uid, tab }),
-  });
+  const out = await changeBeacon(
+    (b) => joined(applyDry(b, { uid, name, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: (o) => actOf(o.result === 'dried' ? 'dried' : 'dry', { name, avatar, uid, tab }),
+    },
+  );
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
   return {
@@ -1743,6 +1782,7 @@ export async function kindling({
   name,
   avatar = '',
   tab = '',
+  via = '',
   now = Date.now(),
   env = process.env,
   rand,
@@ -1750,11 +1790,14 @@ export async function kindling({
   const paid = await pay(uid, KINDLING_COST, env);
   if (!paid.paid) return { result: 'poor', coins: paid.coins, cost: KINDLING_COST };
   const stickers = await currentStickers({ env });
-  const out = await changeBeacon((b) => applyKindling(b, { uid, name, now, rand, stickers }), {
-    env,
-    now,
-    act: actOf('kindling', { name, avatar, uid, tab }),
-  }).catch(async (err) => {
+  const out = await changeBeacon(
+    (b) => joined(applyKindling(b, { uid, name, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: actOf('kindling', { name, avatar, uid, tab }),
+    },
+  ).catch(async (err) => {
     await payBack(uid, KINDLING_COST, env);
     throw err;
   });
@@ -1781,6 +1824,7 @@ export async function chipIn({
   name,
   avatar = '',
   tab = '',
+  via = '',
   now = Date.now(),
   env = process.env,
   rand,
@@ -1797,7 +1841,7 @@ export async function chipIn({
       (b) => {
         const o = applyChip(b, { uid, name, n: paid.n, now, rand, stickers });
         // (no beacon: nothing saved, `back` still told)
-        return o.beacon ? o : { ...o, beacon: null };
+        return o.beacon ? joined(o, uid, via) : { ...o, beacon: null };
       },
       {
         env,
