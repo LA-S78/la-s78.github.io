@@ -144,6 +144,7 @@ api_lantern:
   push_mallow: Bir marşmelov kızarıyor! Yanmadan önce kapın.
   push_works: Havai fişekler! Göğe yükselmeden önce bir renk seçin.
   push_dragon: Ateşin yanında bir ejderha uyuyor. Uyanmadan önce biraz altın alın!
+  push_shadow: Ateşin yanında bir gölge duruyor. Kimin gölgesi?
   push_cat: Ateşin yanında bir kedi saklanıyor. Onu bulabilir misiniz?
   push_imps: Don cüceleri! Ateşi kartopuna tutmadan önce onları vurun.
   push_low: "🔥 Ateş neredeyse söndü: yaklaşık {n} dakikalık yağ kaldı. Körükleyin!"
@@ -547,6 +548,9 @@ bot_lantern:
   cat_was_basket: "🐈 Kedi sepetin arkasındaydı!"
   cat_right: "Doğru tahmin edenler: {names}. Kişi başı 🪙 +{coins}."
   cat_nobody: Bu sefer kimse doğru tahmin edemedi.
+  shadow_on: "👤 **Bu kimin gölgesi?** Herkese tek tahmin! Cevap {when} açıklanacak."
+  shadow_was: "👤 Gölgenin sahibi: {name}!"
+  shadow_already: "👤 Tahmininizi yaptınız. Şimdi cevabı bekleyin!"
   cat_already: "🐈 Tahmininizi yaptınız. Şimdi kedinin çıkmasını bekleyin!"
   imps_on: "❄️ **Kartopu savaşı!** Don cüceleri {when} ateşi kartopuna tutmadan önce onları vurun. {balls} kartopunuz var."
   imps_all: "❄️ Tüm don cüceleri kovuldu! {names} için kişi başı 🪙 +{coins}."
@@ -954,6 +958,7 @@ bot_lantern:
   n_wish_sticker: "🌠 Dileğin gerçek oldu: bir çıkartma! · +{xp} XP"
   n_hoard: "🐉 Uyanmadı: 🪙 +{coins} · +{xp} XP"
   n_hoard_sticker: "🐉 Uyanmadı, üstelik altınların arasında bir çıkartma vardı! 🪙 +{coins} · +{xp} XP"
+  n_shadow: "👤 Tahmininiz: {pick}. Cevap süre dolunca açıklanacak! +{xp} XP"
   n_cat_barrel: "🐈 Fıçıyı seçtiniz. Haklıysanız kedi ortaya çıkacak! +{xp} XP"
   n_cat_sack: "🐈 Çuvalı seçtiniz. Haklıysanız kedi ortaya çıkacak! +{xp} XP"
   n_cat_crate: "🐈 Kasayı seçtiniz. Haklıysanız kedi ortaya çıkacak! +{xp} XP"
@@ -1252,6 +1257,7 @@ bot_practice:
   kind_mallow: Marşmelov
   kind_dragon: Uyuyan ejderha
   kind_cat: Saklanan kedi
+  kind_shadow: Kimin gölgesi?
   kind_imps: Kartopu savaşı
   kind_works: Havai Fişekler
   kind_sticker: Düşen çıkartma

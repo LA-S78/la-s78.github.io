@@ -2230,6 +2230,7 @@ lantern_engage:
   kind_imps: Battaglia a palle di neve
   kind_dragon: Drago dormiente
   kind_cat: Gatto nascosto
+  kind_shadow: Di chi è l'ombra?
   races_title: Gare serrate
   races_help: Adesivi, scintille e alimentazioni caduti che due o più giocatori hanno premuto a breve distanza l'uno dall'altro, nello stesso periodo, in base al luogo da cui hanno agito. Se la sincronizzazione è equa, le gare vinte rimangono vicine alla quota equa. I numeri piccoli oscillano molto. Conteggiato costantemente, anche mentre questo registro è in pausa.
   races_none: Nessuna gara ancora conteggiata.
@@ -2307,6 +2308,37 @@ press_timing:
   place_page: 'sito web e Attività (pressioni: {n})'
   place_discord: 'Discord (pressioni: {n})'
   note: 'Anche le pressioni che hanno perso la gara contano; un adesivo derivante dalla propria attivazione non conta, poiché lo si vede per primi. I tempi di Discord sono meno precisi: Discord non indica quando il pulsante è apparso sullo schermo di qualcuno. Le cifre in alto si riferiscono al luogo utilizzato maggiormente dal giocatore.'
+crash_card:
+  title: Arresti anomali delle pagine
+  loading: Caricamento...
+  failed: 'Impossibile caricare gli arresti anomali delle pagine: {error}'
+  help: 'Cosa si è rotto sugli schermi delle persone, su quale pagina e in quale browser. Mai a chi è successo: non vengono conservati nomi, ID o indirizzi. Visibile solo agli Steward.'
+  state_on: Registrazione attiva. Dati conservati per {days} giorni.
+  state_off: 'In pausa: nulla viene registrato.'
+  pause: Metti in pausa
+  resume: Riprendi
+  range: Periodo
+  range_days: "{n} giorni"
+  reload: Aggiorna
+  none: Nessun arresto anomalo in questo periodo.
+  new: Nuovo
+  times: 'Volte: {n}'
+  last: 'Visto l''ultima volta: {when}'
+  each_day: Giorno per giorno
+  where: Dove è successo
+  counted: "{what}: {n}"
+  languages: 'Lingua del sito: {list}'
+  first: 'Visto la prima volta: {when}'
+  browser_on: "{browser} su {device}"
+  browser_inapp: Browser di un'altra app
+  browser_other: Un altro browser
+  device_other: un altro dispositivo
+  for_claude: Per Claude
+  copy: Copia per Claude
+  copied: Copiato
+  fixed: Segna come risolto
+  home: Home
+  note: Lo stesso arresto anomalo conta una sola volta per visita, così una pagina bloccata non può riempire l'elenco. Se uno segnato come risolto si ripresenta, torna come nuovo.
 usage_card:
   loading: Caricamento…
   failed: 'Impossibile caricare le statistiche di utilizzo: {error}'
@@ -2653,6 +2685,7 @@ lantern:
   pool_mallow: Marshmallow
   pool_dragon: Drago addormentato
   pool_cat: Gatto nascosto
+  pool_shadow: Di chi è l'ombra?
   rider_label: Chi è Kek?
   rider_note: Kek può cavalcare il drago. Scegli il giocatore una volta sola; se cambia nome non importa.
   rider_none: Nessuno
@@ -2892,6 +2925,14 @@ lantern:
   cat_right: 'Hanno indovinato: {names}. +{coins} monete ciascuno.'
   cat_nobody: Stavolta non ha indovinato nessuno.
   feed_guess: "{name} ha cercato il gatto"
+  feed_shadow: "{name} ha provato a indovinare di chi è l'ombra"
+  shadow_title: Di chi è quest'ombra?
+  shadow_text: Un solo tentativo a testa! La risposta arriva {when}.
+  shadow_mine: Hai fatto la tua scelta. La risposta arriva {when}.
+  shadow_was: È {name}!
+  shadow_right: 'Hai indovinato: +{coins} monete.'
+  shadow_wrong: Non questa volta.
+  shadow_over: L'ombra era di {name}!
   feed_handful: "{name} ha preso una manciata d'oro"
   imps_title: Battaglia a palle di neve!
   imps_text: Colpisci i folletti del gelo prima che lancino palle di neve sul fuoco {when}.
@@ -2916,6 +2957,7 @@ lantern:
   test_works: Fuochi d'artificio ora
   test_dragon: Drago addormentato ora
   test_cat: Gatto nascosto ora
+  test_shadow: "«Di chi è l'ombra?» ora"
   test_imps: Battaglia a palle di neve ora
   test_torches: Lanterne di segnalazione ora
   test_chest: Scrigno sigillato ora

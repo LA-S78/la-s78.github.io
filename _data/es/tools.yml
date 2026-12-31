@@ -2230,6 +2230,7 @@ lantern_engage:
   kind_imps: Pelea de bolas de nieve
   kind_dragon: Dragón durmiente
   kind_cat: Gato escondido
+  kind_shadow: "¿De quién es la sombra?"
   races_title: Carreras ajustadas
   races_help: Pegatinas, chispas y avivados caídos que dos o más jugadores presionaron casi al mismo tiempo, durante el mismo periodo, según donde estaban. Si la sincronización es justa, las carreras ganadas se mantienen cerca de la cuota justa. Los números pequeños fluctúan mucho. Se cuenta todo el tiempo, incluso mientras este registro está pausado.
   races_none: Aún no se han contado carreras.
@@ -2307,6 +2308,37 @@ press_timing:
   place_page: 'sitio web y Actividad (reacciones: {n})'
   place_discord: 'Discord (reacciones: {n})'
   note: 'Las reacciones que perdieron la carrera también cuentan; una pegatina de la propia acción del jugador no cuenta, ya que la ve primero. Los tiempos de Discord son menos precisos: Discord no indica cuándo apareció el botón en la pantalla de alguien. Las cifras en la parte superior corresponden al lugar que más utilizó el jugador.'
+crash_card:
+  title: Bloqueos de página
+  loading: Cargando…
+  failed: 'No se pudieron cargar los bloqueos de página: {error}'
+  help: 'Lo que falló en las pantallas de los usuarios, en qué página y en qué navegador. Nunca quién: no se guardan nombres, ID ni direcciones. Solo los Administradores lo ven.'
+  state_on: Registrando. Conservado durante {days} días.
+  state_off: 'Pausado: no se está registrando nada.'
+  pause: Pausar
+  resume: Reanudar
+  range: Periodo
+  range_days: "{n} días"
+  reload: Actualizar
+  none: No hay bloqueos en este periodo.
+  new: Nuevo
+  times: 'Veces: {n}'
+  last: 'Visto por última vez: {when}'
+  each_day: Cada día
+  where: Dónde ocurrió
+  counted: "{what}: {n}"
+  languages: 'Idioma del sitio: {list}'
+  first: 'Visto por primera vez: {when}'
+  browser_on: "{browser} en {device}"
+  browser_inapp: Navegador de otra aplicación
+  browser_other: Otro navegador
+  device_other: otro dispositivo
+  for_claude: Para Claude
+  copy: Copiar para Claude
+  copied: Copiado
+  fixed: Marcar como arreglado
+  home: Inicio
+  note: El mismo bloqueo cuenta una vez por visita, por lo que una página atascada no puede llenar la lista. Uno marcado como arreglado vuelve a aparecer como nuevo si vuelve a ocurrir.
 usage_card:
   loading: Cargando…
   failed: 'Las cifras de uso no se pudieron cargar: {error}'
@@ -2653,6 +2685,7 @@ lantern:
   pool_mallow: Malvavisco
   pool_dragon: Dragón durmiente
   pool_cat: Gato escondido
+  pool_shadow: "¿De quién es la sombra?"
   rider_label: "¿Quién es Kek?"
   rider_note: Kek puede montar al dragón. Elige al jugador una vez; un cambio de nombre no importa.
   rider_none: Nadie
@@ -2892,6 +2925,14 @@ lantern:
   cat_right: 'Acertaron: {names}. +{coins} monedas para cada uno.'
   cat_nobody: Esta vez no acertó nadie.
   feed_guess: "{name} buscó al gato"
+  feed_shadow: "{name} adivinó de quién es la sombra"
+  shadow_title: "¿De quién es esta sombra?"
+  shadow_text: "¡Un intento cada uno! La respuesta llegará {when}."
+  shadow_mine: Ya has hecho tu elección. La respuesta llegará {when}.
+  shadow_was: "¡Es {name}!"
+  shadow_right: 'Has acertado: +{coins} monedas.'
+  shadow_wrong: Esta vez no.
+  shadow_over: La sombra era de {name}!
   feed_handful: "{name} tomó un puñado de oro"
   imps_title: "¡Batalla de bolas de nieve!"
   imps_text: Golpea a los duendes de escarcha antes de que lancen bolas de nieve al fuego {when}.
@@ -2916,6 +2957,7 @@ lantern:
   test_works: Fuegos artificiales ahora
   test_dragon: Dragón durmiente ahora
   test_cat: Gato escondido ahora
+  test_shadow: "¿De quién es la sombra? ahora"
   test_imps: Batalla de bolas de nieve ahora
   test_torches: Linternas de señal ahora
   test_chest: Cofre sellado ahora

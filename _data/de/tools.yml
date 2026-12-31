@@ -2230,6 +2230,7 @@ lantern_engage:
   kind_imps: Schneeballschlacht
   kind_dragon: Schlafender Drache
   kind_cat: Versteckte Katze
+  kind_shadow: Wessen Schatten?
   races_title: Knappe Rennen
   races_help: Gefallene Sticker, Funken und Schür-Aktionen, die zwei oder mehr Spieler innerhalb eines Augenblicks nacheinander ausgelöst haben, über denselben Zeitraum, basierend auf ihrem Standort. Wenn das Timing fair ist, bleibt die Anzahl der gewonnenen Rennen nahe am fairen Anteil. Kleine Zahlen schwanken stark. Wird durchgehend gezählt, auch wenn dieser Tracker pausiert ist.
   races_none: Noch keine Rennen gezählt.
@@ -2307,6 +2308,37 @@ press_timing:
   place_page: 'Webseite und Aktivität (Reaktionen: {n})'
   place_discord: 'Discord (Reaktionen: {n})'
   note: 'Reaktionen, die das Rennen verloren haben, zählen ebenfalls; ein Sticker aus dem eigenen Stoke zählt nicht, da man ihn zuerst sieht. Discord-Zeiten sind weniger exakt: Discord gibt nicht an, wann der Button auf dem Bildschirm des Spielers erschien. Die Werte oben beziehen sich auf den Ort, den ein Spieler am häufigsten nutzt.'
+crash_card:
+  title: Seitenabstürze
+  loading: Laden…
+  failed: 'Die Seitenabstürze konnten nicht geladen werden: {error}'
+  help: 'Was auf den Bildschirmen der Leute, auf welcher Seite und in welchem Browser kaputtgegangen ist. Niemals wer: Es werden keine Namen, IDs oder Adressen gespeichert. Nur Stewards sehen das.'
+  state_on: Aufzeichnung läuft. Wird {days} Tage aufbewahrt.
+  state_off: 'Pausiert: Es wird nichts aufgezeichnet.'
+  pause: Pause
+  resume: Fortsetzen
+  range: Zeitraum
+  range_days: "{n} Tage"
+  reload: Aktualisieren
+  none: Keine Abstürze in diesem Zeitraum.
+  new: Neu
+  times: 'Häufigkeit: {n}'
+  last: 'Zuletzt gesehen: {when}'
+  each_day: Jeden Tag
+  where: Wo es passierte
+  counted: "{what}: {n}"
+  languages: 'Seitensprache: {list}'
+  first: 'Zuerst gesehen: {when}'
+  browser_on: "{browser} auf {device}"
+  browser_inapp: Browser einer anderen App
+  browser_other: Anderer Browser
+  device_other: anderes Gerät
+  for_claude: Für Claude
+  copy: Für Claude kopieren
+  copied: Kopiert
+  fixed: Als behoben markieren
+  home: Startseite
+  note: Derselbe Absturz zählt einmal pro Besuch, damit eine hängengebliebene Seite die Liste nicht füllen kann. Ein als behoben markierter Absturz erscheint als neu, wenn er erneut auftritt.
 usage_card:
   loading: Lädt...
   failed: 'Die Nutzungsdaten konnten nicht geladen werden: {error}'
@@ -2653,6 +2685,7 @@ lantern:
   pool_mallow: Marshmallow
   pool_dragon: Schlafender Drache
   pool_cat: Versteckte Katze
+  pool_shadow: Wessen Schatten?
   rider_label: Wer ist Kek?
   rider_note: Kek kann auf dem Drachen reiten. Wähle den Spieler einmal aus; eine Namensänderung spielt keine Rolle.
   rider_none: Niemand
@@ -2892,6 +2925,14 @@ lantern:
   cat_right: 'Richtig geraten: {names}. Je +{coins} Münzen.'
   cat_nobody: Diesmal hat niemand richtig geraten.
   feed_guess: "{name} hat nach der Katze gesucht"
+  feed_shadow: "{name} hat geraten, wessen Schatten das ist"
+  shadow_title: Wessen Schatten ist das?
+  shadow_text: Jeder darf einmal raten! Die Antwort kommt {when}.
+  shadow_mine: Du hast geraten. Die Antwort kommt {when}.
+  shadow_was: Es ist {name}!
+  shadow_right: 'Du hattest recht: +{coins} Münzen.'
+  shadow_wrong: Dieses Mal nicht.
+  shadow_over: Der Schatten war {name}!
   feed_handful: "{name} hat eine Handvoll Gold genommen"
   imps_title: Schneeballschlacht!
   imps_text: Triff die Frostkobolde, bevor sie das Feuer {when} mit Schneebällen bewerfen.
@@ -2916,6 +2957,7 @@ lantern:
   test_works: Feuerwerk jetzt
   test_dragon: Schlafender Drache jetzt
   test_cat: Versteckte Katze jetzt
+  test_shadow: Wessen Schatten? jetzt
   test_imps: Schneeballschlacht jetzt
   test_torches: Signallaternen jetzt
   test_chest: Versiegelte Truhe jetzt
