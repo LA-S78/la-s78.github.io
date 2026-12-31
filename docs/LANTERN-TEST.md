@@ -128,6 +128,11 @@ There are two places to test:
       private and ends "Just practice", and pretend players (🎭) finish it a few seconds later. Your
       coins, XP and stickers, and the real fire, are as before. A player who isn't a Steward can type
       `/fire-demo` there to bring it down (the older post goes), but can't start it anywhere else.
+- [ ] **Practice fire (the page):** **Practise events**, beside Info. Pick each of the fourteen and
+      press its buttons: it looks and answers as the real one, and the pretend players (🎭) finish it a
+      few seconds later. The oil, the tabs and Stoke are away (Stoke comes back for the frozen
+      sticker). Start a real event meanwhile: a bar says so, and **Go back** takes you to it. After
+      **Leave**, your coins, XP, stickers and the real fire are as before.
 - [ ] **Marshmallow:** test panel **Marshmallow now**: it's held over the fire, pale for
       30 seconds, then browns smoothly at its own speed (golden by 1:10 to 1:50, brown by 2:10 to
       3:50; Discord's picture in steps, a few seconds after each), and catches fire at a secret moment, 1:25

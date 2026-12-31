@@ -792,7 +792,8 @@ pretend players (🎭) help, and nothing counts. Once it's there, anyone can typ
 same place to bring it back to the bottom (the older post is removed), unless someone is
 practising. To take it away, delete the message: then only a Steward can start it again. Discord
 hides a quiet thread after a while, so link to it from the game's channel. The bot must be able to
-see the thread.
+see the thread. On the game page, **Practise events** (beside Info) opens the same for one player
+alone.
 
 **A flame colour for Stewards only.** In `api/_lantern_flames.js`, add `steward: true` to a
 colour's entry in `FLAMES` to offer it to Stewards alone (page and Discord); everyone still

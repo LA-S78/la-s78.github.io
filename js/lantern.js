@@ -491,7 +491,8 @@ function tick() {
   clearTimeout(state.opens);
   if (until && until - exactNow() < 1500) state.opens = setTimeout(tick, until - exactNow() + 1);
   const twice = lit && Boolean(b.last?.mine);
-  const wait = Boolean(until) || twice;
+  // (practising, only the ice is stoked)
+  const wait = Boolean(until) || twice || Boolean(prac.real && !practiceMelts());
   const stokeBtn = $('ln-stoke');
   // (how much of the wait is over, which the button fills with; all of it while others must stoke)
   const since = Math.max(b.last?.at || 0, b.next - (b.cooldown || 0));
@@ -521,6 +522,7 @@ function tick() {
     });
   embers.level = now === 'roaring' ? 1 : now === 'steady' ? 0.55 : now === 'smoldering' ? 0.18 : 0;
   embers.start?.();
+  if (prac.real) drawReal();
 }
 
 /**
@@ -2001,6 +2003,7 @@ function eventOutcome(ev) {
 const TOLD_END_KEY = 'ln-told-end';
 function toldEnd(at) {
   state.toldEnd = at;
+  if (prac.real) return; // (a practice event's isn't remembered)
   try {
     localStorage.setItem(TOLD_END_KEY, String(at));
   } catch {
@@ -3202,7 +3205,8 @@ async function helpEvent(btn) {
   try {
     const kind = btn.dataset.ev;
     if (kind === 'snowball') snow.mine = Number(btn.dataset.spot);
-    const { ok, json } = await api(
+    const send = prac.real ? practisePress : api;
+    const { ok, json, left } = await send(
       'POST',
       ['search', 'torch', 'rocket', 'snowball', 'cat', 'shadow'].includes(kind)
         ? { action: `lantern-${kind}`, spot: Number(btn.dataset.spot) }
@@ -3210,6 +3214,7 @@ async function helpEvent(btn) {
           ? { action: 'lantern-chest', guess: chestPicked.picks.join('') }
           : { action: `lantern-${kind}` },
     );
+    if (left) return;
     if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
     take(json);
     done = true;
@@ -5665,6 +5670,7 @@ function toastPic(p) {
 
 /** A sticker just added to the album: its slot marked new. */
 function markNew(id) {
+  if (prac.real) return; // (nothing found in a practice is in the album)
   const slot = document.querySelector(`.ln-slot-btn[data-id="${CSS.escape(id)}"]`);
   slot?.closest('.ln-slot')?.classList.add('is-new');
 }
@@ -5708,12 +5714,14 @@ function showSent(action) {
 }
 
 async function act(action, more = {}) {
-  if (state.busy) return;
+  if (state.busy || (prac.real && action === 'stoke' && !practiceMelts())) return;
   state.busy = true;
   showSent(action);
   tick();
   try {
-    const { ok, json } = await api('POST', { action: `lantern-${action}`, ...more });
+    const send = prac.real ? practisePress : api;
+    const { ok, json, left } = await send('POST', { action: `lantern-${action}`, ...more });
+    if (left) return;
     if (!ok || !json.beacon) {
       say([json.error || t('failed')], 'bad');
       return;
@@ -5726,7 +5734,8 @@ async function act(action, more = {}) {
       if ($('ln-shape-live').checked) shapeOff();
       flare();
       // A stoke can start a spark round (after the answer): Ably says so; else asked soon
-      if (!push.on) [2500, 5000].forEach((ms) => setTimeout(() => pollRound(true), ms));
+      if (!push.on && !prac.real)
+        [2500, 5000].forEach((ms) => setTimeout(() => pollRound(true), ms));
     }
     // A claim's sticker, or the daily bonus's (the first rewarded stoke of the day)
     const found =
@@ -5798,9 +5807,266 @@ async function test(btn) {
   }
 }
 
+// --- The practice fire (owner, 2026-12-31: "Discord's practice fire, on the website"): any event,
+// a fallen sticker or a spark round, for this player alone with pretend players. The scene, the
+// event's box and the buttons are the game's own, drawn from a made-up fire: the server works out
+// each step from the note this page keeps (practiceOnPage, api/_lantern_practice.js), and nothing
+// is stored there or remembered here. The real fire's last answer waits in `prac.real` meanwhile,
+// kept up to date, and what starts there is told of in a bar. ---
+
+const prac = {
+  real: null, // the real fire's last answer (null: not practising)
+  got: 0, // and when it came
+  round: null, // a spark round at the real fire
+  told: '', // what the bar last said of the real fire
+  note: null, // the practice, as the server left it
+  asked: 0, // (one more with each question: an answer overtaken by a newer one is dropped)
+  tries: 0,
+  timer: 0,
+  before: {}, // what the page knew of the real event's ending
+};
+/** The real fire's data, practising or not. */
+const realData = () => prac.real || state.data;
+/** The frozen sticker melts with the Stoke button, as in the game. */
+const practiceMelts = () => {
+  const ev = state.data?.beacon.event;
+  return ev?.kind === 'frozen' && ev.on;
+};
+
+/** A question to the practice fire; `left`: its answer is no longer wanted. */
+async function askPractice(what, more = {}) {
+  const asked = (prac.asked += 1);
+  const body = { action: 'lantern-practice', what, ...more };
+  if (prac.note) body.note = prac.note;
+  const out = await api('POST', body);
+  return { ...out, left: !prac.real || asked !== prac.asked };
+}
+/** A press on one of the game's buttons while practising, in place of the real one. */
+const practisePress = (_method, { action, spot }) =>
+  action === 'lantern-claim'
+    ? askPractice('claim')
+    : askPractice('press', { press: action === 'lantern-stoke' ? 'melt' : action.slice(8), spot });
+
+/** The link beside Info: into the practice fire. */
+async function practise() {
+  const btn = $('ln-practise');
+  if (prac.real || state.busy || !state.data || btn.disabled) return;
+  // (not in the middle of a real round)
+  if (state.round && !state.round.over) return;
+  btn.disabled = true;
+  try {
+    const { ok, json } = await api('POST', { action: 'lantern-practice', what: 'open' });
+    if (!ok || !json.practice) return say([json.error || t('failed')], 'bad');
+    if (state.busy || (state.round && !state.round.over)) return;
+    dropRound();
+    Object.assign(prac, { real: state.data, got: state.got, round: null, told: '', note: null });
+    prac.before = { evRunning: state.evRunning, toldEnd: state.toldEnd };
+    $('ln-prac-grid').innerHTML = json.practice.list
+      .map(
+        (x) =>
+          `<button type="button" class="btn btn-secondary" data-prac="${esc(x.id)}" aria-pressed="false"><span aria-hidden="true">${esc(x.icon)}</span>${esc(x.name)}</button>`,
+      )
+      .join('');
+    $('ln-prac-pick').textContent = t('practice_choose');
+    $('ln-app').classList.add('is-practice');
+    for (const id of ['ln-prac-bar', 'ln-prac-box']) $(id).hidden = false;
+    say([]);
+    takePractice(json);
+    $('ln-prac-leave').focus({ preventScroll: true });
+    showScene();
+    announce(`${t('practice_title')}. ${t('practice_note')}`);
+  } catch {
+    say([t('failed')], 'bad');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/** The scene brought back into view (the list is under it, off a phone's screen). */
+function showScene() {
+  const bar = $('ln-prac-bar');
+  if (bar.getBoundingClientRect().top < 0 || bar.getBoundingClientRect().top > innerHeight / 2)
+    bar.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
+}
+
+async function startPractice(kind) {
+  if (!prac.real || state.busy) return;
+  state.busy = true;
+  clearTimeout(prac.timer);
+  dropRound();
+  prac.note = null;
+  say([]);
+  try {
+    const { ok, json, left } = await askPractice('start', { kind });
+    if (left) return;
+    if (!ok || !json.practice) return say([json.error || t('failed')], 'bad');
+    for (const b of $('ln-prac-grid').children)
+      b.setAttribute('aria-pressed', String(b.dataset.prac === kind));
+    $('ln-prac-pick').textContent = t('practice_another');
+    takePractice(json);
+    if (kind === 'sticker') say([t('practice_wait')]);
+    else if (kind === 'sparks') runPracticeRound(json.practice);
+    else announce(`${$('ln-event-title').textContent} ${$('ln-event-text').textContent}`);
+    showScene();
+  } catch {
+    say([t('failed')], 'bad');
+  } finally {
+    state.busy = false;
+    if (state.data) tick();
+  }
+}
+
+/** The practice as the server has worked it out: drawn as the game is, on the real page's facts. */
+function takePractice(json) {
+  if (!prac.real) return;
+  const { note, scene, next } = json.practice;
+  prac.note = note;
+  prac.tries = 0;
+  state.data = { ...prac.real, now: json.now, beacon: json.beacon, theme: { id: scene } };
+  state.got = Date.now();
+  state.skew = json.now - state.got;
+  $('ln-app').classList.toggle('is-melting', practiceMelts());
+  drawFire();
+  clearTimeout(prac.timer);
+  if (next) prac.timer = setTimeout(() => goOnPractice(next.what), next.ms);
+}
+
+/** What happens there by itself: the pretend players' turn, a sticker's fall, a time that's up. */
+async function goOnPractice(what) {
+  if (!prac.real) return;
+  // (a press is on its way: its answer says what comes next)
+  if (state.busy) return void (prac.timer = setTimeout(() => goOnPractice(what), 400));
+  const again = () => {
+    prac.tries += 1;
+    if (prac.tries < 4) prac.timer = setTimeout(() => goOnPractice(what), 2000 * prac.tries);
+  };
+  try {
+    const { ok, json, left } = await askPractice(what);
+    if (left) return;
+    if (!ok || !json.practice) return again();
+    takePractice(json);
+    if (what === 'fall') say([]);
+    if (json.notice) tell(json.notice);
+  } catch {
+    if (prac.real) again();
+  }
+}
+
+/** Something at the real fire that the player would want to go back for, in a bar of its own. */
+function drawReal() {
+  if (!prac.real) return;
+  const b = prac.real.beacon;
+  const ev = b.event;
+  const rd = prac.round;
+  const [id, said] =
+    rd && !rd.over && serverNow() < roundEnd(rd)
+      ? [`rd:${rd.id}`, t('practice_real_round')]
+      : b.drop
+        ? ['drop', t('practice_real_drop')]
+        : ev?.on && serverNow() < ev.until
+          ? [`ev:${ev.at}`, t('practice_real_event', { event: t(`pool_${ev.kind}`) })]
+          : ['', ''];
+  if (prac.told === id) return;
+  prac.told = id;
+  $('ln-prac-real').hidden = !id;
+  $('ln-prac-real-text').textContent = said;
+  if (said) announce(said);
+}
+
+/** Back to the real fire, as it is now. */
+function leavePractice() {
+  if (!prac.real) return;
+  clearTimeout(prac.timer);
+  dropRound();
+  const { real, got, round, before } = prac;
+  Object.assign(prac, { real: null, round: null, note: null, told: '' });
+  Object.assign(state, before, { data: real, got, skew: state.skew });
+  $('ln-app').classList.remove('is-practice', 'is-melting');
+  for (const id of ['ln-prac-bar', 'ln-prac-box', 'ln-prac-real']) $(id).hidden = true;
+  say([]);
+  draw();
+  if (round) showRound(round);
+  check();
+  $('ln-practise').focus({ preventScroll: true });
+  $('ln-title').scrollIntoView({ block: 'nearest' });
+}
+
+/** A round on show, or its summary, taken away at once. */
+function dropRound() {
+  if (state.round) state.round.over = true;
+  clearTimeout(state.roundTimer);
+  clearInterval(prac.sparks);
+  state.round = null;
+  $('ln-app').classList.remove('is-round');
+  for (const id of ['ln-round', 'ln-round-info']) $(id).hidden = true;
+  say([], '', 'ln-round-toast');
+}
+
+/** A practice spark round, all in the page: the pretend players take some of what's left. */
+function runPracticeRound({ round, pays, chance, names }) {
+  showRound({ ...round, practice: { pays, scores: {} } });
+  const rd = state.round;
+  if (!rd) return;
+  const seen = new Set();
+  clearInterval(prac.sparks);
+  prac.sparks = setInterval(() => {
+    if (state.round !== rd || rd.over) return clearInterval(prac.sparks);
+    const step = Math.floor((serverNow() - rd.start) / STEP_MS);
+    // (each spark once, as its time at the lanterns runs out: the player's go comes first)
+    rd.list.forEach((x, i) => {
+      if (seen.has(i) || step < x.born + ROWS + 1) return;
+      seen.add(i);
+      if (!rd.caught.has(i) && Math.random() < chance)
+        practiceCaught(rd, i, names[Math.floor(Math.random() * names.length)]);
+    });
+  }, 250);
+}
+function practiceCaught(rd, i, name) {
+  const { scores } = rd.practice;
+  scores[name] = (scores[name] || 0) + 1;
+  showRound({
+    id: rd.id,
+    practice: rd.practice,
+    caught: [i],
+    scores: Object.entries(scores)
+      .map(([who, n]) => ({ name: who, n }))
+      .sort((a, b) => b.n - a.n),
+  });
+}
+/** A lantern pressed in it: the game's reach (sparkInReach, api/_lantern_sparks.js) and rests. */
+function practiceCatch(rd, col) {
+  const step = Math.floor((serverNow() - rd.start) / STEP_MS);
+  const at = (s) => rd.list.findIndex((x) => x.col === col && s - x.born === ROWS - 1);
+  const i = [step, step - 1].map(at).find((x) => x >= 0) ?? -1;
+  if (i < 0) return restLanterns(rd);
+  if (rd.caught.has(i)) return say([t('round_taken')], '', 'ln-round-toast');
+  const { xp, coins } = rd.practice.pays;
+  rd.mine.n += 1;
+  rd.mine.xp += xp;
+  rd.mine.coins += coins;
+  tell([t('round_caught', { xp, coins })], 'ok', 'ln-round-toast');
+  practiceCaught(rd, i, state.data.me.name);
+}
+function practiceRoundOver(rd) {
+  clearInterval(prac.sparks);
+  setTimeout(() => {
+    if (state.round === rd) $('ln-round-info').hidden = true;
+  }, 20000);
+}
+
 // --- Checking the beacon ---
 
 function take(json) {
+  if (json.practice) return takePractice(json);
+  if (prac.real) {
+    // Practising: the real fire's news is kept, and told of over the practice
+    prac.real = json;
+    prac.got = Date.now();
+    state.failed = 0;
+    $('ln-status').hidden = true;
+    if (json.round) showRound(json.round);
+    return drawReal();
+  }
   state.data = json;
   state.got = Date.now();
   state.skew = json.now - state.got;
@@ -5820,20 +6086,29 @@ function take(json) {
  */
 function takeBeacon(d) {
   if (!state.data || !d || typeof d !== 'object' || !d.beacon || typeof d.now !== 'number') return;
-  if (d.now < state.data.now) return;
-  const was = state.data.beacon?.event;
+  const data = realData();
+  if (d.now < data.now) return;
+  const was = data.beacon?.event;
   const ev = d.beacon.event;
   if (ev?.on && (!was?.on || was.at !== ev.at)) alertAway(`ev:${ev.at}`, eventTitle(ev));
-  const old = state.data.beacon?.last;
+  const old = data.beacon?.last;
   const last = d.beacon.last
     ? { ...d.beacon.last, mine: Boolean(old?.mine && old.at === d.beacon.last.at) }
     : null;
   const { event, ask } = ownEvent(was, ev);
   // A sticker told ahead of its moment (`show`): kept back until then, as on every other page
   const early = d.beacon.drop && d.show ? d.show - (Date.now() + clock.off) : 0;
-  const drop = early > 0 && !state.data.beacon?.drop ? null : d.beacon.drop;
+  const drop = early > 0 && !data.beacon?.drop ? null : d.beacon.drop;
   if (d.beacon.drop && !drop) showLater(d.beacon, Math.min(early, SHOW_WAIT_MAX_MS));
-  state.data = { ...state.data, now: d.now, beacon: { ...d.beacon, last, event, drop } };
+  const news = { ...data, now: d.now, beacon: { ...d.beacon, last, event, drop } };
+  if (prac.real) {
+    prac.real = news;
+    prac.got = Date.now();
+    drawReal();
+    if (ask) check();
+    return;
+  }
+  state.data = news;
   state.got = Date.now();
   state.skew = d.now - state.got;
   drawFire();
@@ -5868,10 +6143,11 @@ function howPressed(e) {
 const SHOW_WAIT_MAX_MS = 400; // (a clock that's wrong can't keep a sticker back for long)
 function showLater({ drop, lastClaim }, ms) {
   setTimeout(() => {
-    const b = state.data?.beacon;
+    const b = realData()?.beacon;
     if (!b || b.drop || b.away || (b.lastClaim?.at || 0) !== (lastClaim?.at || 0)) return;
     b.drop = drop;
-    drawFire();
+    if (prac.real) drawReal();
+    else drawFire();
   }, ms);
 }
 
@@ -6204,7 +6480,7 @@ async function check() {
     gate('');
     // (An answer older than what the page already shows, overtaken by a press's own answer
     // or the live news while it was on its way, isn't put back)
-    if (!state.data || !(json.now < state.data.now)) take(json);
+    if (!state.data || !(json.now < realData().now)) take(json);
     // A sticker fell a moment ago and isn't shown yet (the server holds it until Discord has
     // it): look again when it is, in case this page missed the news
     if (json.beacon.recheck > 0) {
@@ -6263,6 +6539,13 @@ const roundEnd = (rd) => rd.start + rd.steps * STEP_MS;
 /** A round as the server tells it (from a check, a press or Ably): shown, or brought up to date. */
 function showRound(feed) {
   if (!feed?.id) return;
+  if (prac.real && !feed.practice) {
+    // (the real fire's: told of, and joined on the way back)
+    if (prac.round?.id !== feed.id && !feed.over && serverNow() < roundEnd(feed))
+      alertAway(`rd:${feed.id}`, t('round_title'));
+    prac.round = feed;
+    return drawReal();
+  }
   let rd = state.round;
   if (!rd || rd.id !== feed.id) {
     if (rd && !rd.over) endRound();
@@ -6279,15 +6562,16 @@ function showRound(feed) {
       blockedUntil: 0,
       bursts: [],
       over: false,
+      ...(feed.practice ? { practice: feed.practice } : {}),
     };
     $('ln-app').classList.add('is-round');
     $('ln-round').hidden = false;
     $('ln-round-info').hidden = false;
     say([], '', 'ln-round-toast');
     announce(t('round_started'));
-    alertAway(`rd:${feed.id}`, t('round_title'));
+    if (!rd.practice) alertAway(`rd:${feed.id}`, t('round_title'));
     runRound();
-    pollRound();
+    if (!rd.practice) pollRound();
   }
   for (const i of feed.caught || []) {
     if (!rd.caught.has(i)) {
@@ -6350,7 +6634,7 @@ function showPrizes(rd, prizes, shiny = []) {
 async function pollRound(look = false) {
   clearTimeout(state.roundTimer);
   const rd = state.round;
-  if (push.on || document.hidden || (!rd && !look) || rd?.over) return;
+  if (prac.real || push.on || document.hidden || (!rd && !look) || rd?.over) return;
   try {
     const { ok, json } = await api('GET', null, { what: 'round' });
     if (ok) {
@@ -6387,6 +6671,7 @@ function endRound() {
     ? `🏮 ${rd.scores.map((x) => `${x.name} ${x.n}`).join(' · ')}`
     : '';
   announce(lines.join(' '));
+  if (rd.practice) return practiceRoundOver(rd);
   // The player's numbers (XP, coins, album) brought up to date; the summary stays a while
   setTimeout(() => {
     if (state.round === rd) $('ln-round-info').hidden = true;
@@ -6406,6 +6691,15 @@ function endRound() {
   }, 6000);
 }
 
+/** A press with no spark there: every lantern rests a moment. */
+function restLanterns(rd) {
+  rd.blockedUntil = Date.now() + 1500;
+  const all = document.querySelector('.ln-lanterns');
+  all.classList.add('is-resting');
+  setTimeout(() => all.classList.remove('is-resting'), 1500);
+  say([t('round_none')], 'bad', 'ln-round-toast');
+}
+
 /** A lantern pressed: the spark there now (or a moment ago), if nobody was quicker. */
 async function catchAt(col) {
   const rd = state.round;
@@ -6413,7 +6707,9 @@ async function catchAt(col) {
   const btn = document.querySelector(`.ln-lantern[data-col="${col}"]`);
   btn?.classList.remove('is-pressed');
   void btn?.offsetWidth;
-  btn?.classList.add('is-pressed', 'is-sent');
+  btn?.classList.add('is-pressed');
+  if (rd.practice) return practiceCatch(rd, col);
+  btn?.classList.add('is-sent');
   try {
     const { ok, json } = await api('POST', { action: 'lantern-catch', round: rd.id, col });
     if (!ok) return say([json.error || t('failed')], 'bad', 'ln-round-toast');
@@ -6444,10 +6740,7 @@ async function catchAt(col) {
       say([t('round_taken')], '', 'ln-round-toast');
     } else if (r.result === 'none' || r.result === 'quick') {
       // Pressing every lantern doesn't pay: a miss rests them all a moment (as the server)
-      rd.blockedUntil = Date.now() + 1500;
-      document.querySelector('.ln-lanterns').classList.add('is-resting');
-      setTimeout(() => document.querySelector('.ln-lanterns').classList.remove('is-resting'), 1500);
-      say([t('round_none')], 'bad', 'ln-round-toast');
+      restLanterns(rd);
     }
     if (json.round) showRound(json.round);
     else if (r.result === 'over') endRound();
@@ -6485,7 +6778,8 @@ function runRound() {
     if (!rd || rd.over) return;
     if (serverNow() >= roundEnd(rd)) {
       // The last sparks have flown; the server's word ends it (or the poll / a moment later)
-      setTimeout(() => state.round === rd && endRound(), push.on ? 4000 : 2500);
+      const wait = rd.practice ? 500 : push.on ? 4000 : 2500;
+      setTimeout(() => state.round === rd && endRound(), wait);
       ctx?.clearRect(0, 0, canvas.width, canvas.height);
       return;
     }
@@ -7653,6 +7947,13 @@ function start() {
     if (w && !w.disabled) return wear(w);
     const b = e.target.closest('.ln-buy');
     if (b && !b.disabled) buy(b);
+  });
+  $('ln-practise').addEventListener('click', practise);
+  $('ln-prac-leave').addEventListener('click', () => leavePractice());
+  $('ln-prac-back').addEventListener('click', () => leavePractice());
+  $('ln-prac-grid').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-prac]');
+    if (btn) startPractice(btn.dataset.prac);
   });
   $('ln-round').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-lantern');

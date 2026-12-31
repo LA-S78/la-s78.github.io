@@ -18,16 +18,22 @@
 //   - Every edit goes through the press's own token (good for 15 minutes), so the bot needs no
 //     permission in the thread (but to see it, to remove the old post when it's brought down). One function at most waits for each practice, half a minute at most.
 //
+// The game's page has one too (owner, 2026-12-31), for one player alone, behind "Practise events":
+// `practiceOnPage` below. Nothing at all is stored for it: the page keeps the note, sends it with
+// each press, and gets the next one back.
+//
 // Buttons: practice:pick (the menu) | practice:<the game's own button>[:<spot>] |
 // practice:claim | practice:catch:<run>:<lantern>
 
 import { InteractionResponseType } from 'discord-interactions';
 import { getWaitUntil } from './_after_response.js';
 import { resolveActorName, resolveUserId, sendEphemeralMessage } from './_bot_common.js';
-import { eventArt, eventLine, eventRow, refusal } from './_bot_lantern.js';
+import { eventArt, eventLine, eventRow, iceArts, refusal } from './_bot_lantern.js';
 import {
+  COINS,
   PICTURE_V,
   beaconState,
+  beaconView,
   dropRarity,
   fuelAt,
   lanternPrefix,
@@ -68,7 +74,8 @@ import {
   startEvent,
 } from './_lantern_events.js';
 import { plain } from './_lantern_announce.js';
-import { eventNotice, stickerCard } from './_lantern_notice.js';
+import { claimNotice, eventNotice, pageTime, stickerCard } from './_lantern_notice.js';
+import { CATCH_XP } from './_lantern_round.js';
 import { LANTERN_EMOJI, drawSparkFrame } from './_lantern_sparkpic.js';
 import { ROUND_STEPS, STEP_MS, sparkInReach, sparks, rowAt, stepAt } from './_lantern_sparks.js';
 import { STICKERS } from './_lantern_stickers.js';
@@ -456,9 +463,9 @@ async function pictureOf(s, now, site, env) {
   const ev = s?.b?.event ? eventView(s.b, null, now) : null;
   const art = ev && eventArt(ev);
   if (!art) return { url: plain };
-  const paths = [art, ...(ev.kind === 'imps' ? [IMPS_ALL] : [])].map((x) =>
-    eventPicture(scene, state, '', x),
-  );
+  // (until the newest is made: all five imps, or the ice as it was a step before; as madePath)
+  const older = ev.kind === 'imps' ? [IMPS_ALL] : ev.kind === 'frozen' && ev.on ? iceArts(ev) : [];
+  const paths = [art, ...older].map((x) => eventPicture(scene, state, '', x));
   const ask = paths.filter((p) => !made.has(p));
   if (ask.length) {
     const known = await store(
@@ -860,4 +867,131 @@ export async function handlePracticeButton(ctx) {
     console.error('Practice:', err);
     return sendEphemeralMessage(res, say('bot_lantern.failed'));
   }
+}
+
+// --- The page's own practice (js/lantern.js, "The practice fire") ---
+
+/** The player, in a note their own page keeps: never their ID. */
+const YOU = 'you';
+const NOTE_MAX = 20000; // (letters; a snowball fight's, the longest, is under 3,000)
+/** The pretend players stand about this fire, each their own of the townsfolk. */
+const AROUND = PRETEND.map((p, i) => ({ name: p.name, fig: i + 1 }));
+
+/** A note as a page sent it back, or null when it's not one of ours. */
+function noteFrom(s) {
+  if (!s || typeof s !== 'object' || JSON.stringify(s).length > NOTE_MAX) return null;
+  if (!kindOf(s.kind) || ![s.at, s.touched, s.n].every(Number.isFinite)) return null;
+  if (s.kind === 'sticker') return s.b ? s : null;
+  return s.b?.event?.kind === s.kind ? s : null;
+}
+
+/** What happens next by itself, and in how long: the page asks for it then. */
+function nextUp(s, now) {
+  if (!s?.b || !practiceOn(s, now)) return null;
+  if (s.kind === 'sticker')
+    return s.drop
+      ? { what: 'late', ms: Math.max(300, s.touched + CLAIM_MS - now) }
+      : { what: 'fall', ms: Math.max(300, s.falls - now) };
+  const left = s.b.event.until - now;
+  // (before its time is up: after it, nobody would finish it)
+  if (s.n && QUIET_MS[s.kind])
+    return {
+      what: 'finish',
+      ms: Math.max(100, Math.min(s.touched + QUIET_MS[s.kind] - now, left - 1500)),
+    };
+  return { what: 'look', ms: Math.max(100, left + 150) };
+}
+
+/**
+ * One step of the page's practice fire, worked out from what the page sent and nothing else: no
+ * player, no fire and no store is read or written. `what`: open (the list, a quiet fire), start
+ * (`kind`), press (`press`, `spot`), claim, or what `nextUp` said comes next (finish, fall, late,
+ * look). Null when it makes no sense.
+ */
+export function practiceOnPage(
+  { what, kind, press, spot, note } = {},
+  { name, now = Date.now(), rand = Math.random } = {},
+) {
+  let s = null;
+  let out = null;
+  let notice = null;
+  const added = say('bot_practice.nothing_added');
+  if (what === 'start') {
+    if (!kindOf(kind)) return null;
+    s = startPractice(String(kind), { uid: YOU, now, rand });
+  } else if (what !== 'open') {
+    s = noteFrom(note);
+    if (!s) return null;
+    if (what === 'press') {
+      const action = String(press);
+      const done = pressPractice(s, action, { uid: YOU, name, spot, now, rand });
+      s = done.s || s;
+      out = done.out;
+      notice = eventNotice(action, out, { spot });
+      if (out.gift) notice = [...notice, added];
+    } else if (what === 'finish') s = finish(s, now, rand) || s;
+    else if (what === 'fall') s = fallen(s, now, rand) || s;
+    else if (what === 'late') {
+      const { name: who, uid } = PRETEND[0];
+      const late = claimed(s, { uid, name: who, now });
+      if (late)
+        notice = [
+          say('bot_practice.sticker_claimed', {
+            name: who,
+            sticker: STICKERS.find((x) => x.id === s.drop)?.name,
+          }),
+        ];
+      s = late || s;
+    } else if (what === 'claim') {
+      const mine = claimed(s, { uid: YOU, name, now });
+      if (mine) {
+        const sticker = STICKERS.find((x) => x.id === s.drop);
+        const rarity = dropRarity({ sticker: s.drop });
+        out = { sticker: s.drop, rarity };
+        notice = [
+          ...claimNotice(
+            { sticker, rarity, xp: stickerXp(rarity) },
+            { time: pageTime, brief: true },
+          ),
+          added,
+        ];
+      } else {
+        out = { gone: true };
+        notice = claimNotice({ gone: true, lastClaim: s.claimed }, { time: pageTime, now });
+      }
+      s = mine || s;
+    } else if (what !== 'look') return null;
+  }
+  const fire = s?.b || { ...newBeacon(), fuel: 70, at: now, litSince: now };
+  const beacon = beaconView(fire, YOU, now);
+  return {
+    now,
+    beacon: {
+      ...beacon,
+      crowd: AROUND.map((p) => ({ ...p, at: now })),
+      drop:
+        s?.kind === 'sticker' && s.drop && !s.claimed
+          ? { rarity: dropRarity({ sticker: s.drop }), shiny: false }
+          : null,
+    },
+    ...(out ? { result: out } : {}),
+    ...(notice ? { notice } : {}),
+    practice: {
+      note: s,
+      scene: sceneOf(s?.kind),
+      next: nextUp(s, now),
+      // A round: the page runs it from its seed
+      ...(s?.kind === 'sparks'
+        ? {
+            round: { id: s.run, seed: s.seed, start: now + SEC, steps: ROUND_STEPS },
+            pays: { xp: CATCH_XP, coins: COINS.spark },
+            chance: PRETEND_CATCH,
+            names: PRETEND.map((p) => p.name),
+          }
+        : {}),
+      ...(what === 'open'
+        ? { list: PRACTICE.map(({ id, icon }) => ({ id, icon, name: nameOf(id) })) }
+        : {}),
+    },
+  };
 }

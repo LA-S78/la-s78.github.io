@@ -472,7 +472,7 @@ async function artReady(b, now, site, theme, env = process.env) {
 }
 
 /** The ice's pictures so far, the newest first: one for each fifth of it gone. */
-const iceArts = (ev) => {
+export const iceArts = (ev) => {
   const step = Math.min(4, Math.floor(ev.melt / 20));
   return Array.from({ length: step + 1 }, (_, i) => `ice${step - i}-${ev.sticker}`);
 };

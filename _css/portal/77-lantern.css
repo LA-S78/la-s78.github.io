@@ -1362,6 +1362,92 @@
 .ln-info-btn[aria-expanded='true'] .ln-info-arrow {
   transform: rotate(90deg);
 }
+/* The practice fire (js/lantern.js): its bar over the scene, the list of what to practise, and a
+   bar when something starts at the real fire. What's the real fire's alone is out of the way. */
+.ln-prac-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 10px;
+  padding: 9px 12px;
+  border: 1px solid #6fb7d8;
+  border-radius: 12px;
+  background: #10344a;
+  color: #eaf7ff;
+  text-align: start;
+  scroll-margin-top: 12px;
+}
+.ln-prac-bar[hidden],
+.ln-prac-box[hidden] {
+  display: none;
+}
+.ln-prac-bar strong,
+.ln-prac-bar strong + span {
+  display: block;
+}
+.ln-prac-bar strong + span {
+  font-size: 0.8rem;
+  opacity: 0.88;
+}
+.ln-prac-bar .btn {
+  flex: none;
+  min-height: 40px;
+  margin: 0 0 0 auto;
+  padding: 6px 14px;
+}
+.ln-prac-bar.is-real {
+  border-color: #f0812a;
+  background: #6b2a12;
+  color: #fff;
+  font-size: 0.88rem;
+}
+.ln-prac-box {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 45%, transparent);
+  border-radius: 12px;
+  text-align: start;
+}
+.ln-prac-box > p {
+  margin: 0 0 9px;
+  font-weight: 700;
+}
+.ln-prac-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(130px, 24%), 1fr));
+  gap: 7px;
+}
+.ln-prac-grid .btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  text-align: start;
+}
+.ln-prac-grid .btn[aria-pressed='true'] {
+  outline: 2px solid var(--ln-brass);
+}
+.ln-app.is-practice
+  :is(
+    .ln-ribbon,
+    .ln-state-row,
+    .ln-fuel,
+    .ln-daily,
+    .ln-info-btn,
+    .ln-alerts-menu,
+    .ln-hint,
+    .ln-tabs,
+    .ln-tabs-toast,
+    .ln-panels
+  ),
+.ln-app.is-practice:not(.is-melting) .ln-stoke {
+  display: none;
+}
 .ln-alerts-btn[hidden] {
   display: none;
 }
