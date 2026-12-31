@@ -108,6 +108,11 @@ There are two places to test:
       Kek?** in the Steward card and start another: your button is **Ride the dragon**, it flies off
       over the fire, and everyone can take one safe handful of 8. In Discord: one button, the picture
       follows, and Kek's press is the ride.
+- [ ] **Frozen sticker:** test panel **Frozen sticker now**: a block of ice with a blurred sticker in
+      it stands left of the fire, dripping, and the characters there step away. Stoke: it cracks and
+      steams, 20% is gone (5% for a later stoke of yours) and the sticker is clearer. At 100% it bursts,
+      then one helper is told they have the sticker. Discord: no new button, a bar in the message, the
+      ice in the picture.
 - [ ] **Whose shadow?:** test panel **Whose shadow? now**: a black outline stands in a warm light left
       of the fire, with four names. One guess each (+10 XP), and nobody's guess shows. After 2 minutes
       it lights up as the sticker, the right name turns green, and right guesses get 10 coins (and,

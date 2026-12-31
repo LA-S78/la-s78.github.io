@@ -123,8 +123,13 @@ export function stokeNotice(out, { time, daily = true, brief = false }) {
   }
   if (daily && out.daily) lines.push(dailyLine(out.daily));
   if (out.dropped) lines.push(say('bot_lantern.n_dropped'));
-  if (out.rewarded)
-    lines.push((brief ? levelUpLine : levelLine)(out.xpTotal, out.xp + (out.daily?.xp || 0)));
+  // (the page tells the ice's end itself, as any event's)
+  if (out.melt && !(brief && out.melt.result === 'freed')) lines.push(...meltLines(out.melt));
+  const more = (out.melt?.xp || 0) + (out.melt?.gift?.xp || 0);
+  if (out.rewarded || more)
+    lines.push(
+      (brief ? levelUpLine : levelLine)(out.xpTotal, out.xp + (out.daily?.xp || 0) + more),
+    );
   lines.push(...earnedLines(out.achieved));
   if (brief) return lines.filter(Boolean);
   lines.push(
@@ -133,6 +138,13 @@ export function stokeNotice(out, { time, daily = true, brief = false }) {
       : say('bot_lantern.n_next', { when: time(out.next) }),
   );
   return lines;
+}
+
+/** What a stoke did to the frozen sticker's ice (api/_lantern_events.js payMelt). */
+function meltLines({ result, first, melt, xp, coins, gift, gifts = [] }) {
+  if (result === 'freed')
+    return [say('bot_lantern.n_melt_free', { coins }), giftLine(gift), ...gifts.map(giftLine)];
+  return [say(first ? 'bot_lantern.n_melt_first' : 'bot_lantern.n_melt', { pct: melt, xp })];
 }
 
 /** A claim (api/_lantern.js claim), or too late for one. `brief`: as stokeNotice's. */
@@ -255,6 +267,7 @@ export function giftLine(gift) {
 export function eventNotice(kind, out, { spot } = {}) {
   const r = out?.result || 'none';
   if (r === 'none') return [say('bot_lantern.event_over')];
+  if (kind === 'melt') return meltLines(out);
   if (r === 'poor' && kind === 'chip') return [say('bot_lantern.chip_poor')];
   if (r === 'poor') return [say('bot_lantern.event_poor', { cost: out.cost, coins: out.coins })];
   if (r === 'already') {

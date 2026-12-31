@@ -20,8 +20,9 @@ const PLAIN = new Set(
 );
 export const NAMES = 4;
 
-/** A player, one of the game's heroes, or a thing: the wrong names are of the same kind. */
-const sortOf = (s) => (s.hero ? 'hero' : s.era || s.extra ? 'thing' : 'player');
+/** A player, one of the game's heroes, a creature or an odd thing: the wrong names are of the same
+ *  kind (owner, 2026-12-31: creatures and things were one kind before). */
+const sortOf = (s) => (s.hero ? 'hero' : s.era ? 'creature' : s.extra ? 'thing' : 'player');
 
 /** A sticker for the shadow, and the names (pure): { four: [{ id, name }], home: whose it is }. */
 export function pickShadow({ rand = Math.random, stickers = STICKERS } = {}) {

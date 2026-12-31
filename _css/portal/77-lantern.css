@@ -3522,6 +3522,109 @@ dialog.ln-other[open] {
     animation: none;
   }
 }
+/* The frozen sticker (an event, 2026-12-31; js/lantern.js drawIce): the sticker behind, its ice on a
+   canvas that reaches past it for the drips and chips. The places: INSIDE, ICE_ROOM (js/lantern-ice.js) */
+.ln-ice {
+  position: absolute;
+  left: -8%;
+  bottom: 3%;
+  z-index: 2;
+  width: 40%;
+  aspect-ratio: 300 / 340;
+  pointer-events: none;
+}
+.ln-ice[hidden] {
+  display: none;
+}
+.ln-ice canvas {
+  position: absolute;
+  left: -35%;
+  /* (0.35 of its width, as a part of its height) */
+  top: -30.88%;
+  width: 170%;
+  height: 161.76%;
+}
+.ln-ice img {
+  position: absolute;
+  left: 20%;
+  bottom: 13%;
+  width: 54%;
+  height: 56%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.ln-ice i {
+  position: absolute;
+  inset: 0 -14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 226, 150, 0.85),
+    rgba(255, 180, 80, 0.35) 55%,
+    transparent
+  );
+  opacity: 0;
+}
+.ln-ice.is-free i {
+  opacity: 0.8;
+  animation: ln-ice-glow 1.4s ease-in-out infinite alternate;
+}
+.ln-ice.is-free img {
+  z-index: 1;
+  filter: drop-shadow(0 0 7px rgba(255, 214, 140, 0.9));
+  transform: scale(1.18);
+  transform-origin: 50% 100%;
+  animation: ln-ice-free 0.9s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+@keyframes ln-ice-free {
+  from {
+    transform: scale(1);
+  }
+  45% {
+    transform: translateY(-16%) scale(1.3) rotate(-4deg);
+  }
+}
+@keyframes ln-ice-glow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+/* How much of the ice is gone */
+.ln-event-acts .ln-melt {
+  position: relative;
+  flex: 1 1 100%;
+  overflow: hidden;
+  height: 28px;
+  border: 1px solid #6fb7d8;
+  border-radius: 999px;
+  background: #10344a;
+}
+.ln-melt i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, #2f86b4, #1f6f9c);
+  transition: width 1.2s ease-out;
+}
+.ln-melt b {
+  position: relative;
+  display: block;
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 26px;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-ice.is-free i,
+  .ln-ice.is-free img {
+    animation: none;
+  }
+  .ln-melt i {
+    transition: none;
+  }
+}
 .ln-event[data-kind='shadow'] .ln-event-acts {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3560,6 +3663,11 @@ dialog.ln-other[open] {
   left: 3%;
   bottom: 11%;
   width: 31%;
+}
+.ln-app.has-scene .ln-ice {
+  left: 5%;
+  bottom: 11%;
+  width: 30%;
 }
 .ln-app.has-scene .ln-caravan {
   left: 4.5%;
@@ -3848,9 +3956,9 @@ dialog.ln-other[open] {
   font-weight: 700;
 }
 /* An event's thief or trader stands on the left: the townsfolk there step away */
-.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]), .ln-whose:not([hidden]))
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]), .ln-whose:not([hidden]), .ln-ice:not([hidden]))
   .ln-villager[data-side='l'],
-.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]), .ln-whose:not([hidden]))
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]), .ln-whose:not([hidden]), .ln-ice:not([hidden]))
   .ln-villager-name[data-side='l'] {
   display: none;
 }
