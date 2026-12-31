@@ -80,6 +80,7 @@ import {
   INSIDE,
   iceBlur,
   iceColour,
+  iceLift,
   paintIce,
 } from './lantern-ice.js';
 import {
@@ -3016,7 +3017,10 @@ function drawIce(ev) {
   box.classList.toggle('is-free', free);
   const src = `/images/lantern/stickers/${encodeURIComponent(ev.sticker)}.webp`;
   const pic = box.querySelector('img');
-  if (pic.getAttribute('src') !== src) pic.src = src;
+  if (pic.getAttribute('src') !== src) {
+    pic.onload = () => drawEvent(); // (its height says how far up it hangs: iceLift)
+    pic.src = src;
+  }
   // Burst: who has it is told; later the sticker goes
   if (free) {
     const left = iceBreaking(ev)
@@ -3052,6 +3056,12 @@ function paintIced(box, still) {
   pic.style.filter = free
     ? ''
     : `blur(${(wide * iceBlur(iced.melt)).toFixed(2)}px) saturate(${iceColour(iced.melt).toFixed(2)})`;
+  // (its own height in its place there: `object-fit: contain`)
+  const tall = box.clientHeight;
+  const fit = Math.min(pic.clientWidth / pic.naturalWidth, pic.clientHeight / pic.naturalHeight);
+  pic.style.bottom = tall
+    ? `${(100 * (INSIDE.bottom + (free ? 0 : iceLift(iced.melt, (fit * pic.naturalHeight) / tall || 1)))).toFixed(2)}%`
+    : '';
   if (!strip || !wide) return;
   const canvas = box.querySelector('canvas');
   const dpr = Math.min(2, window.devicePixelRatio || 1);

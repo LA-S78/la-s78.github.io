@@ -8,12 +8,18 @@
 export const ICE = { n: 16, w: 300, h: 340 };
 /** The sticker in the block, of a picture's size: from the left and the bottom, its room. */
 export const INSIDE = { left: 0.2, bottom: 0.13, w: 0.54, h: 0.56 };
+/**
+ * How far up from there it is (of a picture's height): in the middle of the whole block, sinking to
+ * the floor as the ice melts (owner, 2026-12-31). `high`: the sticker's own height, the same way.
+ */
+export const iceLift = (melt, high) =>
+  Math.max(0, 0.47 - high / 2 - INSIDE.bottom) * (1 - melt / 100);
 /** The picture for this much melted (0–100). */
 export const iceFrame = (melt) =>
   Math.min(ICE.n - 1, Math.max(0, Math.round((melt / 100) * (ICE.n - 1))));
 /** How blurred the sticker still is (of the block's width), and how grey (1: its own colours). */
-export const iceBlur = (melt) => 0.0085 * (1 - melt / 100) ** 2;
-export const iceColour = (melt) => 0.45 + (0.55 * melt) / 100;
+export const iceBlur = (melt) => 0.0075 * (1 - melt / 100) ** 2;
+export const iceColour = (melt) => 0.7 + (0.3 * melt) / 100;
 
 // --- What moves on the page (a canvas over the sticker: js/lantern.js drawIce) ---
 

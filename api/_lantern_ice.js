@@ -3,7 +3,7 @@
 // of ice as far melted as it is, the sticker inside, laid out as the page's (js/lantern-ice.js).
 // Drawn into the scene by api/_lantern_eventpic.js, as the thief is.
 
-import { ICE, INSIDE, iceBlur, iceColour, iceFrame } from '../js/lantern-ice.js';
+import { ICE, INSIDE, iceBlur, iceColour, iceFrame, iceLift } from '../js/lantern-ice.js';
 
 const W = 480; // the figure's width: more than it's ever drawn at
 
@@ -27,7 +27,7 @@ export async function iceFigure(strip, pic, melt) {
     .png()
     .toBuffer({ resolveWithObject: true });
   const left = Math.round(W * (INSIDE.left + INSIDE.w / 2) - info.width / 2);
-  const top = Math.round(H * (1 - INSIDE.bottom) - info.height);
+  const top = Math.round(H * (1 - INSIDE.bottom - iceLift(melt, info.height / H)) - info.height);
   // (blurred on the whole canvas, so its edges aren't cut)
   const blank = { width: W, height: H, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } };
   const placed = await sharp({ create: blank })
