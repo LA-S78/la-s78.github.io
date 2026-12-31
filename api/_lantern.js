@@ -73,6 +73,7 @@
 import { SANDBOX_PREFIX, inSandbox } from './_sandbox.js';
 import SEASONS from './_seasons_data.js';
 import { STICKERS } from './_lantern_stickers.js';
+import { noteEarned, noteSpent } from './_lantern_coins.js';
 import { forgetMemo, memoOn, store } from './_map_session.js';
 import { countCmds, countSnatch, statOfKey } from './_lantern_stats.js';
 import { getWaitUntil } from './_after_response.js';
@@ -90,7 +91,14 @@ import {
   boosted,
   hearthNow,
 } from './_lantern_shop.js';
-import { flameOf, shapeLook, shapeShown, trialOf, wornFlame, wornShape } from './_lantern_flames.js';
+import {
+  flameOf,
+  shapeLook,
+  shapeShown,
+  trialOf,
+  wornFlame,
+  wornShape,
+} from './_lantern_flames.js';
 import { emberOf, wornEmber } from './_lantern_embers.js';
 // (A cycle: the events use the oil's rules here; only functions cross it, called later)
 import { dampOn, eventView, relitEvent } from './_lantern_events.js';
@@ -503,6 +511,8 @@ export async function chooseVillager({ uid, id, env = process.env }) {
     if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: paid.cost };
     // (the script puts on the number it's kept under: the other of the pair goes on now)
     if (paid.with) await store([['HSET', key, 'villager', String(n)]], { env });
+    if (Number(done) === 1)
+      await noteSpent('figure', paid.cost, { item: String(paid.with || n), env });
     return { result: 'ok', villager: n, bought: Number(done) === 1 };
   }
   await store([['HSET', key, 'villager', n ? String(n) : '']], { env });
@@ -846,6 +856,7 @@ export async function readPlayer(uid, { env = process.env } = {}) {
       { env },
     );
     h.coins = (Number(h.coins) || 0) + (Number(back) || 0);
+    await noteEarned('refund', back, { env });
     h.titles = String(h.titles || '')
       .split(',')
       .filter((id) => id && !hasRetired(id))
@@ -1185,6 +1196,7 @@ export async function reroll({
       ? { result: 'poor', coins: Number(coinsNow) || 0, cost }
       : { result: 'none' };
   }
+  await noteSpent('reroll', cost, { now, env });
   const { duplicate, xp, xpTotal, boost } = got;
   const achieved = await tellAchievements(uid, {
     check: !duplicate || shiny,
@@ -1238,6 +1250,7 @@ export async function burn({ uid, name, sticker: id, shiny = false, env = proces
     { env },
   );
   if (Number(done) !== 1) return { result: 'none' };
+  await noteEarned('burn', gained, { env });
   await store([['HSET', k.player, 'name', String(name).slice(0, 60)]], { env });
   return { result: 'ok', sticker, shiny: Boolean(shiny), gained, coins: Number(coins) || 0 };
 }
@@ -1471,6 +1484,7 @@ export async function unlockAlt({ uid, name, sticker: id, env = process.env }) {
   if (code === -2) return { result: 'already' };
   if (code === -1) return { result: 'copies' };
   if (code === 0) return { result: 'poor', coins: left, cost: ALT_COST.coins };
+  await noteSpent('alt', ALT_COST.coins, { item: sticker.id, env });
   await store([['HSET', k.player, 'name', String(name).slice(0, 60)]], { env });
   return { result: 'ok', sticker, coins: left };
 }
@@ -2064,6 +2078,7 @@ export async function stoke({
       ],
       { env },
     );
+    await noteEarned(out.relit ? 'relight' : 'stoke', coins, { now, env });
     // Earned-title achievements: this stoke's count past one, the daily sticker a new kind or a
     // Shiny, or some waiting from a gift or spark round
     const { reachesAchievement } = await import('./_lantern_titles.js');

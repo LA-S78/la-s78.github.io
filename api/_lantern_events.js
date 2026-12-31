@@ -108,6 +108,7 @@ import { newStreak } from './_lantern_miles.js';
 import { STICKERS } from './_lantern_stickers.js';
 import { countCmds } from './_lantern_stats.js';
 import { joined } from './_lantern_results.js';
+import { noteEarned, noteSpent } from './_lantern_coins.js';
 import { store } from './_map_session.js';
 import { alertEvent } from './_lantern_alerts.js';
 import { isRider, readRider } from './_lantern_rider.js';
@@ -1392,8 +1393,8 @@ export function eventView(b, uid, now) {
   return view;
 }
 
-/** Rewards to a player's record: XP, coins and their name. Returns their totals. */
-async function reward(uid, name, { xp, coins }, env) {
+/** Rewards to a player's record: XP, coins (from an event of this `kind`) and their name. Returns their totals. */
+async function reward(uid, name, { xp, coins }, env, kind) {
   const k = playerKey(uid, env);
   const [xpTotal, coinsTotal] = await store(
     [
@@ -1403,6 +1404,7 @@ async function reward(uid, name, { xp, coins }, env) {
     ],
     { env },
   );
+  await noteEarned('event', coins, { item: kind, env });
   return { xp, coins, xpTotal: Number(xpTotal), coinsTotal: Number(coinsTotal) };
 }
 
@@ -1504,7 +1506,7 @@ export async function wish({
   if (!out?.beacon) return out || { result: 'none' };
   return {
     result: out.result,
-    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env, out.beacon.event.kind)),
     // (theirs only: the event holds everyone's so far)
     ...(await giveGifts({ gifts: out.gift ? [out.gift] : [] }, uid, env, now)),
   };
@@ -1537,7 +1539,7 @@ export async function grab({
   return {
     result: out.result,
     stage: out.stage,
-    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env, out.beacon.event.kind)),
     ...(await giveGifts({ gifts: out.gift ? [out.gift] : [] }, uid, env, now)),
   };
 }
@@ -1568,7 +1570,7 @@ export async function rocket({
   return {
     result: out.result,
     colour: out.colour,
-    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env, out.beacon.event.kind)),
   };
 }
 
@@ -1595,7 +1597,7 @@ export async function guess({
   return {
     result: out.result,
     place: out.place,
-    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env, out.beacon.event.kind)),
   };
 }
 
@@ -1618,7 +1620,7 @@ export async function shadow({
   return {
     result: out.result,
     pick: out.pick,
-    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env, out.beacon.event.kind)),
   };
 }
 
@@ -1659,7 +1661,7 @@ export async function hoard({
   if (result === 'woke' || result === 'rode') return { result };
   return {
     result,
-    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env, out.beacon.event.kind)),
     ...(await giveGifts({ gifts: out.gift ? [out.gift] : [] }, uid, env, now)),
   };
 }
@@ -1688,10 +1690,11 @@ export async function snowball({
   if (!out?.beacon) return out || { result: 'none' };
   const { beacon, first, ...rest } = out;
   const got = { xp: first ? REWARD.snowball.xp : 0, coins: 0 };
-  if (out.result !== 'cleared') return { ...rest, ...(await reward(uid, name, got, env)) };
+  if (out.result !== 'cleared')
+    return { ...rest, ...(await reward(uid, name, got, env, beacon.event.kind)) };
   got.xp += out.sent * IMPS_PAY.xp;
   got.coins += out.sent * IMPS_PAY.coins;
-  const mine = await reward(uid, name, got, env);
+  const mine = await reward(uid, name, got, env, beacon.event.kind);
   return { ...rest, ...mine, ...(await payImps(beacon.event, { now, env, but: uid })) };
 }
 
@@ -1719,7 +1722,7 @@ export async function shield({
   const { beacon, ...rest } = out;
   return {
     ...rest,
-    ...(await reward(uid, name, REWARD.shield, env)),
+    ...(await reward(uid, name, REWARD.shield, env, beacon.event.kind)),
     ...(rest.result === 'calmed' ? await giveGifts(beacon.event, uid, env, now) : {}),
   };
 }
@@ -1750,7 +1753,7 @@ export async function search({
   return rest.result === 'caught'
     ? {
         ...rest,
-        ...(await reward(uid, name, REWARD.catch, env)),
+        ...(await reward(uid, name, REWARD.catch, env, beacon.event.kind)),
         ...(await giveGifts(beacon.event, uid, env, now)),
       }
     : rest;
@@ -1782,7 +1785,7 @@ export async function torch({
   if (rest.trial) return rest; // (a Steward's trial: nothing earned)
   return {
     ...rest,
-    ...(await reward(uid, name, REWARD.torch, env)),
+    ...(await reward(uid, name, REWARD.torch, env, beacon.event.kind)),
     ...(rest.result === 'lit' ? await giveGifts(beacon.event, uid, env, now) : {}),
   };
 }
@@ -1816,7 +1819,7 @@ export async function chest({
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
   if (rest.trial) return rest;
-  const earned = await reward(uid, name, REWARD.chest, env);
+  const earned = await reward(uid, name, REWARD.chest, env, beacon.event.kind);
   if (rest.result !== 'opened') return { ...rest, ...earned };
   // The chest's coins, to each who tried (the opener too)
   const who = [...new Set(beacon.event.tries.map((x) => x.uid))];
@@ -1824,6 +1827,7 @@ export async function chest({
     who.map((id) => ['HINCRBY', playerKey(id, env), 'coins', CHEST_COINS]),
     { env },
   );
+  await noteEarned('event', who.length * CHEST_COINS, { item: 'chest', times: who.length, env });
   return {
     ...rest,
     ...earned,
@@ -1856,7 +1860,7 @@ export async function dry({
   const { beacon, ...rest } = out;
   return {
     ...rest,
-    ...(await reward(uid, name, REWARD.dry, env)),
+    ...(await reward(uid, name, REWARD.dry, env, beacon.event.kind)),
     ...(rest.result === 'dried' ? await giveGifts(beacon.event, uid, env, now) : {}),
   };
 }
@@ -1894,10 +1898,11 @@ export async function kindling({
     await payBack(uid, KINDLING_COST, env);
     return { result: 'none' };
   }
+  await noteSpent('event', KINDLING_COST, { item: 'kindling', now, env });
   return {
     result: 'dried',
     cost: KINDLING_COST,
-    ...(await reward(uid, name, REWARD.kindling, env)),
+    ...(await reward(uid, name, REWARD.kindling, env, out.beacon.event.kind)),
     ...(await giveGifts(out.beacon.event, uid, env, now)),
   };
 }
@@ -1945,9 +1950,15 @@ export async function chipIn({
   await payBack(uid, out?.back ?? paid.n, env);
   if (!out?.beacon) return { result: 'none' };
   const { beacon, back: _back, ...rest } = out;
+  // (counted once it's bought: one that leaves gives the coins back)
+  if (rest.result === 'bought') {
+    const { paid: chips } = beacon.event;
+    const all = chips.reduce((t, x) => t + x.n, 0);
+    await noteSpent('event', all, { item: 'caravan', times: chips.length, now, env });
+  }
   return {
     ...rest,
-    ...(await reward(uid, name, REWARD.chip, env)),
+    ...(await reward(uid, name, REWARD.chip, env, beacon.event.kind)),
     ...(rest.result === 'bought' ? await giveGifts(beacon.event, uid, env, now) : {}),
   };
 }
@@ -1993,11 +2004,15 @@ export function flownWorks(b, now, { rand = Math.random, stickers = STICKERS } =
 /** The favourite's pickers, or the right guesses, paid, the event marked settled already. How many were (at least 1: told even so). */
 async function payWorks(ev, { now, env }) {
   const won = wonBy(ev);
-  if (won.length)
+  if (won.length) {
+    const { coins } = bonusOf(ev);
     await store(
-      won.map((x) => ['HINCRBY', playerKey(x.uid, env), 'coins', bonusOf(ev).coins]),
+      won.map((x) => ['HINCRBY', playerKey(x.uid, env), 'coins', coins]),
       { env },
     );
+    const more = { item: ev.kind, times: won.length, now, env };
+    await noteEarned('event', won.length * coins, more);
+  }
   await giveGifts(ev, null, env, now);
   return Math.max(1, won.length);
 }
@@ -2009,7 +2024,7 @@ async function payWorks(ev, { now, env }) {
 async function payImps(ev, { now, env, but = null }) {
   const sent = ev.gone.filter(Boolean).length;
   const others = sent ? ev.by.filter((x) => x.uid !== but) : [];
-  if (others.length)
+  if (others.length) {
     await store(
       others.flatMap((x) => [
         ['HINCRBY', playerKey(x.uid, env), 'coins', sent * IMPS_PAY.coins],
@@ -2017,6 +2032,9 @@ async function payImps(ev, { now, env, but = null }) {
       ]),
       { env },
     );
+    const more = { item: ev.kind, times: others.length, now, env };
+    await noteEarned('event', others.length * sent * IMPS_PAY.coins, more);
+  }
   return giveGifts(ev, but, env, now);
 }
 

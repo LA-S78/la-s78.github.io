@@ -19,6 +19,7 @@
 //                                        days; set: resume or pause it (paused by default)
 //                                        (api/_lantern_engage.js; the page sends `via`:
 //                                        activity in Discord's Activity, else the website)
+//   GET  ?lantern=coins[&days=7|31]  Stewards: coins earned and spent (api/_lantern_coins.js)
 //   GET  ?lantern=timing[&days=7|14][&set=on|off]  Stewards: how quickly each player claims
 //                                        (api/_lantern_timing.js); set: resume or pause it
 //   POST { action: 'lantern-device', sub, drops, quiet, lang, path | off }   phone alerts: this device
@@ -241,6 +242,7 @@ import { pagePressAt } from './_press_stamp.js';
 import { pageWhere, readRaces } from './_lantern_races.js';
 import { readResults } from './_lantern_results.js';
 import { engagement, readDropLog, setTracking, track, viaOf } from './_lantern_engage.js';
+import { readCoins } from './_lantern_coins.js';
 import { noteClaim, noteStoke, readTiming, setRecording } from './_lantern_timing.js';
 import { listWloRoles, mayPlayWith, readAccess, saveAccess, MAX_ROLES } from './_lantern_access.js';
 import { say } from './_messages.js';
@@ -407,7 +409,10 @@ async function view(
     beacon: seen,
     // The theme (Classic, Christmas, New Year): by the site's season dates unless a Steward
     // chose one; Stewards get the picker
-    theme: { ...theme, ...(steward ? { canSet: true, tries: shapesToCome(), board: signBoard(beacon) } : {}) },
+    theme: {
+      ...theme,
+      ...(steward ? { canSet: true, tries: shapesToCome(), board: signBoard(beacon) } : {}),
+    },
     // Which events may come by chance (Stewards switch them: api/_lantern_pool.js)
     ...(pool ? { pool: poolView(pool) } : {}),
     // The profile card (step R3): their name, the title their level earns, and their numbers
@@ -636,6 +641,11 @@ export async function lanternPage(req, res, { session, steward }) {
       if (!album) return res.status(404).json({ error: say('api_lantern.failed'), code: 'gone' });
       await count('album');
       return res.status(200).json({ album });
+    }
+    if (req.method === 'GET' && req.query?.lantern === 'coins') {
+      // Stewards only: coins earned and spent, for everyone together (js/coins-card.js)
+      if (!steward) return res.status(403).json({ error: say('api_lantern.test_denied') });
+      return res.status(200).json(await readCoins({ days: req.query?.days }));
     }
     if (req.method === 'GET' && req.query?.lantern === 'rider') {
       // Who may ride the dragon (api/_lantern_rider.js): names only, asked for when a Steward

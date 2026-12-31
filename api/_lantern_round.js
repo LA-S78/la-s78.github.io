@@ -47,6 +47,7 @@
 //                      on the game's message until 🔄 or the next round (owner, 2026-12-16)
 // The round's other keys expire after a day.
 
+import { noteEarned } from './_lantern_coins.js';
 import { store } from './_map_session.js';
 import { outgoingBody, outgoingChannel } from './_discord_send.js';
 import { inLocale, say } from './_messages.js';
@@ -716,6 +717,7 @@ export async function catchSpark({
   }
   cmds.push(['HINCRBY', player, 'xp', xp]);
   await store(cmds, { env });
+  await noteEarned('spark', COINS.spark, { env });
   // A Shiny could bring an achievement: told with their next stoke or claim
   if (shiny) await queueAchievements(uid, { env });
   // The open pages see the catch at once

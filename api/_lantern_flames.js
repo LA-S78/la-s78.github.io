@@ -33,6 +33,7 @@
 // the colour). Before black was a switch it was worn as a colour: `flame` 'black' with no
 // `dark` reads as gold with black on. The beacon keeps the last stoker's look in `last.flame`.
 
+import { noteSpent } from './_lantern_coins.js';
 import { store } from './_map_session.js';
 import { lanternPrefix } from './_lantern.js';
 import { BUY_COSMETIC, weekOf } from './_lantern_shop.js';
@@ -385,6 +386,7 @@ export async function chooseShape({ uid, id, player, now = Date.now(), env = pro
     { env },
   );
   if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: SHAPE_COST };
+  if (Number(done) === 1) await noteSpent('shape', SHAPE_COST, { item: want, env });
   return { result: 'ok', id: want, bought: Number(done) === 1, coins: Number(coins) || 0 };
 }
 
@@ -642,6 +644,7 @@ export async function chooseFlame({
     )
   ).slice(-2);
   if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: f.cost };
+  if (Number(done) === 1) await noteSpent('flame', f.cost, { item: want, env });
   if (theirs.length && want !== DARK && want !== STAR) await store(theirs, { env });
   return {
     result: 'ok',

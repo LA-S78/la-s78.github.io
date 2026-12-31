@@ -30,6 +30,7 @@ export const FOLDS = [
   'lantern-access',
   'engage',
   'press-timing',
+  'coins',
   'costs',
   'crashes',
   'key-maker',

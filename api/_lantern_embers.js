@@ -17,6 +17,7 @@
 // (those bought, comma-separated) and `emberMatch` ('1': on). The beacon keeps the last
 // stoker's in `last.ember` (a style only: sparks aren't written) and `last.match` (1: on).
 
+import { noteSpent } from './_lantern_coins.js';
 import { store } from './_map_session.js';
 import { lanternPrefix } from './_lantern.js';
 import { BUY_COSMETIC } from './_lantern_shop.js';
@@ -86,6 +87,7 @@ export async function chooseEmber({ uid, id, player, env = process.env }) {
     { env },
   );
   if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: e.cost };
+  if (Number(done) === 1) await noteSpent('ember', e.cost, { item: want, env });
   return { result: 'ok', id: want, bought: Number(done) === 1, coins: Number(coins) || 0 };
 }
 
