@@ -2592,6 +2592,15 @@ lantern:
   board_week: Semana
   board_month: Mes
   board_all: Todo el tiempo
+  board_last: Semana pasada
+  board_total_stickers: 'Pegatinas reclamadas por todos: {n}'
+  board_total_shiny: 'Pegatinas Brillantes reclamadas por todos: {n}'
+  board_total_stokes: 'Avivados por todos: {n}'
+  board_total_stolen: 'Pegatinas arrebatadas por todos: {n}'
+  find_player: Buscar un jugador
+  find_none: No hay ningún jugador con ese nombre.
+  find_more: "{n} más. Escribe más parte del nombre para encontrarlo."
+  find_failed: No se pudieron cargar los jugadores. Por favor, inténtalo de nuevo.
   board_you: Tú
   board_empty: Todavía nadie.
   board_failed: No se pudo cargar la tabla de clasificación. Toca Ranking para intentarlo de nuevo.
@@ -2599,6 +2608,14 @@ lantern:
   board_about_shiny: Pegatinas Brillantes reclamadas o atrapadas en rondas de chispas.
   board_about_stokes: Avivados y reencendidos.
   board_about_stolen: Pegatinas reclamadas cuando alguien más presionó Reclamar en el siguiente minuto.
+  board_see_album: "{name}: abrir su álbum"
+  other_failed: No se pudo abrir ese álbum. Por favor, inténtalo de nuevo.
+  other_level: Nivel {n} · {title}
+  other_pick: Qué pegatinas mostrar
+  other_all: Todas {n}
+  other_fresh: Nuevas para ti {n}
+  other_none: Aún no hay pegatinas.
+  other_none_fresh: Tienes todas las pegatinas de este álbum.
   board_utc: Los días, semanas (desde el lunes) y meses siguen UTC.
   page_rarity: Página {n} · {rarities}
   guests_title: "[{tag}] Pegatinas invitadas"

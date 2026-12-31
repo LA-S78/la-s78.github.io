@@ -2592,6 +2592,15 @@ lantern:
   board_week: Woche
   board_month: Monat
   board_all: Gesamt
+  board_last: Letzte Woche
+  board_total_stickers: 'Von allen gesammelte Sticker: {n}'
+  board_total_shiny: 'Von allen gesammelte glänzende Sticker: {n}'
+  board_total_stokes: 'Von allen durchgeführte Schübe: {n}'
+  board_total_stolen: 'Von allen weggeschnappte Sticker: {n}'
+  find_player: Spieler suchen
+  find_none: Kein Spieler mit diesem Namen.
+  find_more: "{n} weitere. Gib mehr vom Namen ein, um sie zu finden."
+  find_failed: Die Spieler konnten nicht geladen werden. Bitte versuche es erneut.
   board_you: Du
   board_empty: Noch niemand.
   board_failed: Die Bestenliste konnte nicht geladen werden. Tippe auf Ranking, um es erneut zu versuchen.
@@ -2599,6 +2608,14 @@ lantern:
   board_about_shiny: Gesammelte oder in Funkenrunden gefangene glänzende Sticker.
   board_about_stokes: Schüren und Neuentzünden.
   board_about_stolen: Sticker, die gesammelt wurden, kurz bevor jemand anderes innerhalb der nächsten Minute auf Sammeln gedrückt hat.
+  board_see_album: "{name}: Album öffnen"
+  other_failed: Das Album konnte nicht geöffnet werden. Bitte versuche es erneut.
+  other_level: Stufe {n} · {title}
+  other_pick: Welche Sticker sollen angezeigt werden
+  other_all: Alle {n}
+  other_fresh: Neu für dich {n}
+  other_none: Noch keine Sticker.
+  other_none_fresh: Du hast jeden Sticker in diesem Album.
   board_utc: Tage, Wochen (ab Montag) und Monate folgen UTC.
   page_rarity: Seite {n} · {rarities}
   guests_title: "[{tag}] Gast-Sticker"

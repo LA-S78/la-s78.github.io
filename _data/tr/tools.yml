@@ -2592,6 +2592,15 @@ lantern:
   board_week: Hafta
   board_month: Ay
   board_all: Tüm zamanlar
+  board_last: Geçen hafta
+  board_total_stickers: 'Herkesin aldığı çıkartmalar: {n}'
+  board_total_shiny: 'Herkesin aldığı Parlak çıkartmalar: {n}'
+  board_total_stokes: 'Herkesin körüklemeleri: {n}'
+  board_total_stolen: 'Herkesin kaptığı çıkartmalar: {n}'
+  find_player: Oyuncu bul
+  find_none: Bu isimde bir oyuncu yok.
+  find_more: "{n} oyuncu daha var. Onları bulmak için ismin daha fazlasını yazın."
+  find_failed: Oyuncular yüklenemedi. Lütfen tekrar deneyin.
   board_you: Siz
   board_empty: Henüz kimse yok.
   board_failed: Liderlik tablosu yüklenemedi. Tekrar denemek için Sıralama'ya dokunun.
@@ -2599,6 +2608,14 @@ lantern:
   board_about_shiny: Alınan veya kıvılcım turlarında yakalanan Parlak çıkartmalar.
   board_about_stokes: Körüklemeler ve yeniden yakmalar.
   board_about_stolen: Alındıktan sonraki bir dakika içinde başka birinin de Al'a bastığı çıkartmalar.
+  board_see_album: "{name}: albümünü aç"
+  other_failed: O albüm açılamadı. Lütfen tekrar deneyin.
+  other_level: Seviye {n} · {title}
+  other_pick: Gösterilecek çıkartmalar
+  other_all: Tümü {n}
+  other_fresh: Sizde olmayanlar {n}
+  other_none: Henüz çıkartma yok.
+  other_none_fresh: Bu albümdeki tüm çıkartmalar sizde var.
   board_utc: Günler, haftalar (Pazartesi'den itibaren) ve aylar UTC'ye göre takip edilir.
   page_rarity: Sayfa {n} · {rarities}
   guests_title: "[{tag}] Misafir çıkartmaları"

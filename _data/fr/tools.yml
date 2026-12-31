@@ -2592,6 +2592,15 @@ lantern:
   board_week: Semaine
   board_month: Mois
   board_all: Depuis toujours
+  board_last: Semaine dernière
+  board_total_stickers: 'Autocollants réclamés par tout le monde : {n}'
+  board_total_shiny: 'Autocollants Brillants réclamés par tout le monde : {n}'
+  board_total_stokes: 'Alimentations par tout le monde : {n}'
+  board_total_stolen: 'Autocollants volés par tout le monde : {n}'
+  find_player: Trouver un joueur
+  find_none: Aucun joueur sous ce nom.
+  find_more: "{n} de plus. Tapez plus de caractères du nom pour les trouver."
+  find_failed: Les joueurs n'ont pas pu être chargés. Veuillez réessayer.
   board_you: Vous
   board_empty: Personne pour l'instant.
   board_failed: Le classement n'a pas pu être chargé. Appuyez sur Classement pour réessayer.
@@ -2599,6 +2608,14 @@ lantern:
   board_about_shiny: Autocollants Brillants réclamés ou attrapés lors des rounds d'étincelles.
   board_about_stokes: Alimentations et rallumages.
   board_about_stolen: Autocollants réclamés alors que quelqu'un d'autre a appuyé sur Réclamer dans la minute qui suit.
+  board_see_album: "{name} : ouvrir son album"
+  other_failed: Cet album n'a pas pu être ouvert. Veuillez réessayer.
+  other_level: Niveau {n} · {title}
+  other_pick: Quels autocollants afficher
+  other_all: Tous les {n}
+  other_fresh: Nouveaux pour vous {n}
+  other_none: Aucun autocollant pour l'instant.
+  other_none_fresh: Vous avez tous les autocollants de cet album.
   board_utc: Les jours, semaines (à partir du lundi) et mois suivent l'UTC.
   page_rarity: Page {n} · {rarities}
   guests_title: "[{tag}] Autocollants invités"

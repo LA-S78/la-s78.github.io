@@ -2592,6 +2592,15 @@ lantern:
   board_week: Settimana
   board_month: Mese
   board_all: Sempre
+  board_last: Settimana scorsa
+  board_total_stickers: 'Adesivi reclamati da tutti: {n}'
+  board_total_shiny: 'Adesivi Brillanti reclamati da tutti: {n}'
+  board_total_stokes: 'Alimentazioni fatte da tutti: {n}'
+  board_total_stolen: 'Adesivi sottratti da tutti: {n}'
+  find_player: Trova un giocatore
+  find_none: Nessun giocatore con quel nome.
+  find_more: "{n} altri. Digita più caratteri del nome per trovarli."
+  find_failed: Impossibile caricare i giocatori. Riprova.
   board_you: Tu
   board_empty: Ancora nessuno.
   board_failed: Impossibile caricare la classifica. Tocca Classifica per riprovare.
@@ -2599,6 +2608,14 @@ lantern:
   board_about_shiny: Adesivi Brillanti reclamati o catturati nei round di scintille.
   board_about_stokes: Alimentazioni e riaccensioni.
   board_about_stolen: Adesivi reclamati quando qualcun altro ha premuto Reclama entro il minuto successivo.
+  board_see_album: "{name}: apri il suo album"
+  other_failed: Impossibile aprire l'album. Riprova.
+  other_level: Livello {n} · {title}
+  other_pick: Quali adesivi mostrare
+  other_all: Tutti {n}
+  other_fresh: Nuovi per te {n}
+  other_none: Ancora nessun adesivo.
+  other_none_fresh: Hai ogni adesivo in questo album.
   board_utc: Giorni, settimane (da lunedì) e mesi seguono l'UTC.
   page_rarity: Pagina {n} · {rarities}
   guests_title: "[{tag}] Adesivi ospiti"
