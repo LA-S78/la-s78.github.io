@@ -52,6 +52,10 @@
 //     that one gets nothing, and it's over. The owner's idea for one player, Kek: their press
 //     is a ride (readRider, a Steward's setting). The dragon flies off with them, and everyone may
 //     take one safe handful of what it leaves (DRAGON_HANDFUL). The oil is left alone.
+//   - 👤 Whose shadow? (owner, 2026-12-31): for SHADOW_MS a sticker's shadow stands by the fire, with
+//     four names (api/_lantern_shade.js). One guess each (REWARD.shadow), nobody sees the others';
+//     then it lights up, and right guesses get the cat's coins and a share of a sticker pool that
+//     every guess adds to (shadowChance). The oil is left alone.
 //   - 🐈 The hiding cat (owner, 2026-12-29): for CAT_MS a cat hides behind one of four things, and
 //     its tail pops up now here, now there, but most behind the one it likes (catPeeks). One guess
 //     each (REWARD.cat). Then it comes out, and those who guessed right get CAT_BONUS and a chance
@@ -107,6 +111,7 @@ import { joined } from './_lantern_results.js';
 import { store } from './_map_session.js';
 import { alertEvent } from './_lantern_alerts.js';
 import { isRider, readRider } from './_lantern_rider.js';
+import { pickShadow, shadeCode } from './_lantern_shade.js';
 import { PEEK_EVERY, PEEK_FIRST, PEEK_FOR, PLACES } from '../js/lantern-cat.js';
 
 const MIN = 60 * 1000;
@@ -195,8 +200,8 @@ export function worksCount(ev) {
   return { counts, faves: most ? counts.flatMap((n, c) => (n === most ? [c] : [])) : [] };
 }
 /** Events whose rewards come at their end (settleEvents), told and recapped only then. */
-export const PAID_AFTER = ['works', 'imps', 'cat'];
-/** When such an event ends (the fireworks go up, the last imps throw, the cat comes out), or 0 if none is on. */
+export const PAID_AFTER = ['works', 'imps', 'cat', 'shadow'];
+/** When such an event ends (the fireworks go up, the last imps throw, the cat comes out, the shadow is told), or 0 if none is on. */
 export const settlesAt = (b, now) =>
   PAID_AFTER.includes(b?.event?.kind) && !b.event.end && now < b.event.until ? b.event.until : 0;
 /**
@@ -245,6 +250,18 @@ export const CAT_MS = 3 * MIN;
 export const CAT_PLACES = PLACES.map((p) => p.id);
 export const CAT_BONUS = { coins: 10, sticker: 0.1 };
 const CAT_SHOW_MS = 2 * MIN;
+/** Whose shadow: how long it stands there (a right guess gets the cat's coins: CAT_BONUS). */
+export const SHADOW_MS = 2 * MIN;
+/**
+ * Its stickers (owner, 2026-12-31), in %: a pool each player who guesses adds SHADOW_ADDS to, up to
+ * 100, shared among the right guesses, SHADOW_MOST each at most. So the harder it was, the better a
+ * right guess's chance.
+ */
+export const SHADOW_ADDS = 10;
+export const SHADOW_MOST = 60;
+/** A right guess's chance of a sticker (0–1), of `guessed` players who guessed and `right` right. */
+export const shadowChance = (guessed, right) =>
+  right > 0 ? Math.min(SHADOW_MOST, Math.min(100, guessed * SHADOW_ADDS) / right) / 100 : 0;
 /**
  * Where its tail pops up each time, a digit each: of every five, three where it is (`home`) and two
  * elsewhere, mixed. So the first one seen is right more often than not, and a few of them tell.
@@ -270,13 +287,19 @@ export const catSeen = (ev, now) => {
   const n = Math.floor((now - ev.at - PEEK_FIRST) / PEEK_EVERY);
   return Number(ev.peeks[Math.min(ev.peeks.length - 1, Math.max(0, n))]);
 };
-/** Those paid at the end of the fireworks (the favourite's pickers) or of the cat's hiding (right guesses). */
+/** The events with one guess each at a secret place (`home`): the cat's, and whose shadow it is. */
+const GUESSED = ['cat', 'shadow'];
+/** Those paid at the end of the fireworks (the favourite's pickers) or of a guess (the right ones). */
 const wonBy = (ev) => {
-  if (ev.kind === 'cat') return ev.by.filter((x) => x.s === ev.home);
+  if (GUESSED.includes(ev.kind)) return ev.by.filter((x) => x.s === ev.home);
   const { faves } = worksCount(ev);
   return ev.by.filter((x) => faves.includes(x.c));
 };
-const bonusOf = (ev) => (ev.kind === 'cat' ? CAT_BONUS : WORKS_BONUS);
+const bonusOf = (ev) => {
+  if (ev.kind === 'shadow')
+    return { ...CAT_BONUS, sticker: shadowChance(ev.by.length, wonBy(ev).length) };
+  return GUESSED.includes(ev.kind) ? CAT_BONUS : WORKS_BONUS;
+};
 /** The stage it's at (0 pale, 1 golden, 2 brown), burnt or not. */
 export const mallowStage = (ev, now) =>
   Math.max(0, ev.turns.filter((ms) => now >= ev.at + ms).length - 1);
@@ -317,6 +340,7 @@ export const REWARD = {
   rocket: { xp: 10, coins: 5 },
   hoard: { xp: 10, coins: 0 },
   cat: { xp: 10, coins: 0 },
+  shadow: { xp: 10, coins: 0 },
   snowball: { xp: 10, coins: 0 }, // (the first one; the rest comes at the end)
 };
 /**
@@ -342,6 +366,7 @@ export const EVENT_KINDS = [
   'imps',
   'dragon',
   'cat',
+  'shadow',
   'torches',
   'chest',
 ];
@@ -357,7 +382,7 @@ export const EVENT_KINDS = [
 export const EVENT_GROUPS = [
   {
     id: 'everyday',
-    kinds: ['gale', 'thief', 'caravan', 'damp', 'star', 'mallow', 'dragon', 'cat'],
+    kinds: ['gale', 'thief', 'caravan', 'damp', 'star', 'mallow', 'dragon', 'cat', 'shadow'],
   },
   { id: 'winter', scenes: ['christmas', 'newyear'], kinds: ['imps'] },
   { id: 'newyear', scenes: ['newyear'], kinds: ['works'] },
@@ -574,6 +599,25 @@ export function applyGuess(b, { uid, name, spot, now }) {
 }
 
 /**
+ * A guess at whose shadow it is (pure): { beacon, result: 'guessed', pick: the name, xp, coins }, or
+ * { result: 'none' | 'already' } with no beacon. `spot`: the name's place among the four.
+ */
+export function applyShadow(b, { uid, name, spot, now }) {
+  if (!eventOn(b, now) || b.event.kind !== 'shadow') return { result: 'none' };
+  const ev = b.event;
+  const s = /^\d$/.test(String(spot)) ? Number(spot) : -1;
+  if (!ev.four[s]) return { result: 'none' };
+  if (ev.by.some((x) => x.uid === uid)) return { result: 'already' };
+  const by = [...ev.by, { uid, name: String(name).slice(0, 60), s }];
+  return {
+    beacon: { ...b, event: { ...ev, by } },
+    result: 'guessed',
+    pick: ev.four[s].name,
+    ...REWARD.shadow,
+  };
+}
+
+/**
  * Gold taken from under the dragon (pure): { beacon, result: 'took', coins, xp, gift } (gift: as
  * a wish's), { beacon, result: 'woke' } (nothing for them, and it's over), { beacon, result:
  * 'rode' } (`rider`: this player is Kek; the dragon is gone, and the gold is everyone's), or
@@ -689,13 +733,13 @@ export const dampOn = (b, now) => b?.event?.kind === 'damp' && eventOn(b, now);
 
 /**
  * A caravan that left unpaid with coins still to give back, fireworks whose favourite's pickers
- * are still to be paid, or a cat's hiding or a snowball fight still to be told and paid (waiting at a cold fire
+ * are still to be paid, or a guess (GUESSED) or a snowball fight still to be told and paid (waiting at a cold fire
  * too, so nothing takes their place).
  */
 export const unsettled = (b, now) => {
   const ev = b?.event;
   if (ev?.kind === 'works') return Boolean(ev.by.length && !ev.settled && !eventOn(b, now));
-  if (['imps', 'cat'].includes(ev?.kind)) return !ev.settled && !eventOn(b, now);
+  if (['imps', ...GUESSED].includes(ev?.kind)) return !ev.settled && !eventOn(b, now);
   return Boolean(
     ev?.kind === 'caravan' && !ev.end && !ev.refunded && ev.paid?.length && !eventOn(b, now),
   );
@@ -776,6 +820,10 @@ export function startEvent(b, kind, { now, rand = Math.random }) {
   if (kind === 'cat') {
     const home = Math.floor(rand() * CAT_PLACES.length);
     return { ...base, until: now + CAT_MS, home, peeks: catPeeks(home, rand), by: [] };
+  }
+  if (kind === 'shadow') {
+    const { four, home } = pickShadow({ rand });
+    return { ...base, until: now + SHADOW_MS, four, home, code: shadeCode(four[home].id), by: [] };
   }
   if (kind === 'imps') {
     const each = (v) => IMPS_COLOURS.map(() => v);
@@ -1222,6 +1270,24 @@ export function eventView(b, uid, now) {
       names: on ? [] : right.map((x) => x.name),
       out: !on && now - endedAt(ev) < CAT_SHOW_MS,
     });
+  } else if (ev.kind === 'shadow') {
+    const got = uid ? ev.by.find((x) => x.uid === uid) : null;
+    const right = wonBy(ev);
+    Object.assign(view, {
+      result: on ? null : right.length ? 'solved' : 'failed',
+      have: ev.by.length,
+      choices: ev.four.map((x) => x.name),
+      // The outline's picture, whose name tells nothing (api/_lantern_shade.js)
+      code: ev.code,
+      // The name this player guessed, counted from 1 (0: not yet)
+      mine: got ? got.s + 1 : 0,
+      bonus: CAT_BONUS.coins,
+      // Once its time is up: whose it was, and who guessed right
+      home: on ? null : ev.home,
+      sticker: on ? null : ev.four[ev.home].id,
+      names: on ? [] : right.map((x) => x.name),
+      out: !on && now - endedAt(ev) < CAT_SHOW_MS,
+    });
   } else if (ev.kind === 'imps') {
     const need = impsNeed(ev.by.length);
     const sent = ev.gone.filter(Boolean).length;
@@ -1529,6 +1595,29 @@ export async function guess({
   return {
     result: out.result,
     place: out.place,
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+  };
+}
+
+/** A player's guess at whose shadow it is (applyShadow): as `guess`, with `pick` for the place. */
+export async function shadow({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  via = '',
+  spot,
+  now = Date.now(),
+  env = process.env,
+}) {
+  const out = await changeBeacon(
+    (b) => joined(applyShadow(b, { uid, name, spot, now }), uid, via),
+    { env, now, act: actOf('shadow', { name, avatar, uid, tab }) },
+  );
+  if (!out?.beacon) return out || { result: 'none' };
+  return {
+    result: out.result,
+    pick: out.pick,
     ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
   };
 }
@@ -1889,10 +1978,12 @@ return left`;
  */
 export function flownWorks(b, now, { rand = Math.random, stickers = STICKERS } = {}) {
   const ev = b?.event;
-  if (!['works', 'cat'].includes(ev?.kind) || now < ev.until || !unsettled(b, now)) return null;
+  if (!['works', ...GUESSED].includes(ev?.kind) || now < ev.until || !unsettled(b, now))
+    return null;
   const gifts = [];
+  const { sticker: chance } = bonusOf(ev);
   for (const who of wonBy(ev)) {
-    if (!(rand() < bonusOf(ev).sticker)) continue;
+    if (!(rand() < chance)) continue;
     const s = rollSticker(rand, stickers);
     gifts.push({ uid: who.uid, name: who.name, sticker: s.id, rarity: s.rarity });
   }
@@ -1942,8 +2033,8 @@ export async function settleEvents({ now = Date.now(), env = process.env, rand }
     (b) => {
       if (!unsettled(b, now)) return null;
       // (a fire gone cold may be relit before the fight's time is up: it goes on then)
-      if (['imps', 'cat'].includes(b.event.kind) && now < b.event.until) return null;
-      const beacon = ['works', 'cat'].includes(b.event.kind)
+      if (['imps', ...GUESSED].includes(b.event.kind) && now < b.event.until) return null;
+      const beacon = ['works', ...GUESSED].includes(b.event.kind)
         ? flownWorks(b, now, { rand, stickers })
         : b.event.kind === 'imps'
           ? overImps(b, now, { rand, stickers })
@@ -1953,7 +2044,7 @@ export async function settleEvents({ now = Date.now(), env = process.env, rand }
     { env, now },
   );
   if (!out?.beacon) return 0;
-  if (['works', 'cat'].includes(out.beacon.event.kind))
+  if (['works', ...GUESSED].includes(out.beacon.event.kind))
     return payWorks(out.beacon.event, { now, env });
   if (out.beacon.event.kind === 'imps') {
     await payImps(out.beacon.event, { now, env });

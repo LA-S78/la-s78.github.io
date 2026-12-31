@@ -80,6 +80,7 @@ import { inLanguage, say, utcTime } from './_messages.js';
 import { keepRosters } from './_phone_roster.js';
 import { setPart, withUsage } from './_usage.js';
 import { isUsageRequest, usageSteward } from './_usage_steward.js';
+import { crashSteward, isCrashReport, isCrashRequest, takeCrash } from './_crashes.js';
 
 const calendarConfig = (gist) => ({
   ...DEFAULT_CALENDAR_CONFIG,
@@ -95,6 +96,8 @@ async function respond(req, res) {
   if (!['GET', 'POST'].includes(req.method)) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+  // A page's script broke (api/_crashes.js): anyone's page, signed in or not
+  if (isCrashReport(req)) return takeCrash(req, res);
   const botToken = process.env.DISCORD_BOT_TOKEN;
   if (!botToken || !isGistConfigured()) {
     return res.status(500).json({ error: 'The server is not configured.' });
@@ -149,6 +152,8 @@ async function respond(req, res) {
   }
   // The Steward usage card (api/_usage.js): Stewards only, before the Gist is read
   if (isUsageRequest(req)) return usageSteward(req, res, { steward });
+  // The page crashes card (api/_crashes.js): Stewards only
+  if (isCrashRequest(req)) return crashSteward(req, res, { steward });
 
   let gist;
   try {

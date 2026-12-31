@@ -31,6 +31,7 @@ export const FOLDS = [
   'engage',
   'press-timing',
   'costs',
+  'crashes',
   'key-maker',
   'quota',
 ];
