@@ -151,6 +151,7 @@ import {
   prizeOf,
   readMileCard,
 } from './_lantern_miles.js';
+import { givePast, heldStamps } from './_lantern_stamps.js';
 import { noteResult } from './_lantern_results.js';
 import { catchSpark, lastRound, roundRunning, runRound, startRound } from './_lantern_round.js';
 import {
@@ -1572,6 +1573,10 @@ export async function checkLanternPost({
   // Today's copy of the albums in the Gist and today's rarities: here, not on every button and
   // page check (owner, 2026-12-17: two store commands each, for a once-a-day job)
   if (!dryRun) await dailyCopy({ env });
+  if (!dryRun)
+    await givePast({ env }).catch((err) =>
+      console.error('Lantern: the first stamps were not given:', err.message),
+    );
   // A caravan that left unpaid gives its coins back, and the fireworks' favourite pays, before the roll (which waits for that)
   const settled = dryRun
     ? 0
@@ -3555,6 +3560,15 @@ function dailyWord(p, now = Date.now()) {
   return say(`bot_lantern.daily_${state}`, { when: ts(at) });
 }
 
+/** A player's stamps by name, newest first (api/_lantern_stamps.js); nothing before the first. */
+function stampLines(p) {
+  const held = heldStamps(p.stamps);
+  if (!held.length) return [];
+  const names = held.slice(0, 6).map((s) => `**${say(`bot_lantern.stamp_${s.kind}`)} ${s.year}**`);
+  const more = held.length > names.length ? ` +${held.length - names.length}` : '';
+  return [say('bot_lantern.stamps_line', { names: `${names.join(', ')}${more}` })];
+}
+
 /** The album's heading: level, XP, stickers held and Shiny. */
 function albumEmbed(p, name, have, shiny, { open = false } = {}) {
   return {
@@ -3575,6 +3589,7 @@ function albumEmbed(p, name, have, shiny, { open = false } = {}) {
       }),
       // (a player's coins stay theirs: not on a shared album)
       ...(open ? [] : [say('bot_lantern.album_coins', { coins: p.coins }), dailyWord(p)]),
+      ...stampLines(p),
       ...(have ? [] : ['', say('bot_lantern.album_empty')]),
     ].join('\n'),
   };
@@ -4071,7 +4086,7 @@ async function showProfile(
     { type: 1, components: open ? [album] : [album, shareButton('profile')] },
     ...(mile ? [mile.row] : []),
   ];
-  const own = () => [dailyWord(p), mile?.line].filter(Boolean);
+  const own = () => [dailyWord(p), ...stampLines(p), mile?.line].filter(Boolean);
   return pictureAnswer(ctx, {
     turn,
     share,

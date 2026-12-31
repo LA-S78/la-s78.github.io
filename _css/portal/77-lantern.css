@@ -4561,6 +4561,129 @@ dialog.ln-other[open] {
   color: var(--text-muted);
 }
 
+/* The stamp book (owner, 2026-12-31): a page of the same paper, a stamp or its empty space for
+   each day. A stamp's postmark hangs over its left edge, so the picture is wider than the stamp */
+#ln-book-sides {
+  margin: 0 0 12px;
+}
+.ln-journal[hidden],
+.ln-stamps[hidden] {
+  display: none;
+}
+.ln-side-btn.has-dot > span::after {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-inline-start: 8px;
+  border-radius: 50%;
+  background: #e0a63c;
+}
+.ln-stamps {
+  padding: 16px 16px 20px;
+  border: 2px solid #5b3a1a;
+  border-radius: 12px;
+  color: #3a2614;
+  background: radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.4),
+    inset 0 0 30px rgba(68, 43, 18, 0.35);
+}
+.ln-stamps .ln-guest-note {
+  margin: 0 0 16px;
+}
+.ln-stamps .ln-page-meta {
+  margin-top: 0;
+  font-size: 0.85rem;
+  color: #4a2c12;
+  border-bottom: 2px solid rgba(74, 44, 18, 0.5);
+}
+.ln-stamp-grid + .ln-page-meta {
+  margin-top: 24px;
+}
+.ln-stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 16px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-stamp {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  text-align: center;
+}
+.ln-stamp > b {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.88rem;
+}
+.ln-stamp > span {
+  color: #5c3e1e;
+}
+.ln-stamp-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 850 / 780;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #55391c;
+  font: inherit;
+}
+button.ln-stamp-art {
+  cursor: pointer;
+}
+button.ln-stamp-art:focus-visible {
+  outline: 2px solid #8a6939;
+  outline-offset: 2px;
+}
+.ln-stamp-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 3px rgba(34, 17, 0, 0.5));
+}
+/* An empty space: the stamp's own outline, with a dashed line in it */
+.ln-stamp-art i {
+  position: absolute;
+  inset: 0;
+  background: rgba(107, 74, 36, 0.2);
+  -webkit-mask: url('/images/lantern/stamps/blank.webp') center / 100% 100% no-repeat;
+  mask: url('/images/lantern/stamps/blank.webp') center / 100% 100% no-repeat;
+}
+.ln-stamp.is-ahead .ln-stamp-art i {
+  background: rgba(107, 74, 36, 0.12);
+}
+.ln-stamp.is-today .ln-stamp-art i {
+  background: rgba(224, 138, 30, 0.42);
+}
+/* (one whose picture isn't ready) */
+.ln-stamp.is-held .ln-stamp-art i {
+  background: #6d3a1c;
+}
+.ln-stamp.is-held .ln-stamp-art em {
+  color: #fff3d8;
+}
+.ln-stamp-art i + em {
+  position: absolute;
+  inset: 11% 9% 11% 18%;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: 1.5px dashed rgba(107, 74, 36, 0.55);
+  font-size: 0.82rem;
+  font-style: normal;
+  font-weight: 600;
+}
+.ln-toast-pic.is-stamp {
+  height: 64px;
+  max-width: 70px;
+}
+
 /* Guests (owner, 2026-12-15): another alliance's players on a loose leaf of their own under
    the journal, edged in ember so they read as apart from the set's pages */
 .ln-guests[hidden] {

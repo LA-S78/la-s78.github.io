@@ -126,6 +126,21 @@ export function noteClaim(prefix, { uid, via, at, dropAt, press, env = process.e
   );
 }
 
+/** The stokes noted between two times: [{ uid, at }] (for the stamp book, api/_lantern_stamps.js). */
+export async function readStokes(prefix, { from, to, env = process.env }) {
+  const days = [];
+  for (let at = from; dayOf(at) <= dayOf(to); at += DAY_MS) days.push(dayOf(at));
+  const lists = await store(
+    days.map((day) => ['LRANGE', listKey(prefix, day), 0, -1]),
+    { env },
+  );
+  return lists
+    .flat()
+    .map(readPress)
+    .filter((x) => x?.kind === 's' && x.at >= from && x.at < to)
+    .map(({ uid, at }) => ({ uid, at }));
+}
+
 /** A stoke, for when a player was playing. */
 export function noteStoke(prefix, { uid, at = Date.now(), env = process.env }) {
   return later(
