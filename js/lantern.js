@@ -2932,7 +2932,7 @@ const shadeTold = (ev) =>
 
 /** The shadow by the fire (its address tells nothing), then the sticker it was. */
 function drawShade(ev) {
-  const box = $('ln-shade');
+  const box = $('ln-whose');
   const mine = ev?.kind === 'shadow';
   if (mine && ev.on) shade.ran = ev.at;
   const lit = mine && !ev.on && shadeAge(ev) < SHADE_OUT_MS;
