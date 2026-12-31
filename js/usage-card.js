@@ -362,7 +362,7 @@
         ${more(
           'line',
           L('upstash_form_title'),
-          `<p class="st-small">${esc(L('line_upstash_help'))} ${esc(L('upstash_plan_help'))}</p>
+          `<p class="st-small">${esc(L('line_upstash_help'))} ${esc(L('upstash_plan_note'))}</p>
         <form class="us-form">
           <label>${esc(L('field_upstash_plan'))}<select name="upstashPlan">
             <option value="free">${esc(L('free_plan'))}</option>

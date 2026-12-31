@@ -207,7 +207,7 @@ export function forgetUsage() {
 
 // --- Reading it back (Stewards) ---
 
-const CAL_KEY = 'use:cal';
+export const CAL_KEY = 'use:cal';
 const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
 /** The days of the cycle that started on `startDay` (1–28) and contains `now`, oldest first. */
@@ -299,7 +299,8 @@ export async function usageReport({ env = process.env, now = Date.now() } = {}) 
 /**
  * Lines the card up with Upstash's real figure, typed in by a Steward (blank ones keep the
  * last): the month's commands, the day its month starts, which plan it's on and the
- * month's target spending (these two only change what the card shows). Kept with what the site had
+ * month's target spending (these change what the card shows; the plan also sets the planning
+ * board's monthly limit, boardCaps in api/_map_session.js). Kept with what the site had
  * counted by then, so the card can add on from there and say how far apart they were.
  */
 export async function calibrate(body, { env = process.env, now = Date.now() } = {}) {

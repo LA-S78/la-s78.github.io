@@ -1246,8 +1246,6 @@ map_planner:
   session_at_most: "{tag} en fazla kare sayısına ({n}) ulaştı."
   session_here_count: Burada {n} kişi
   session_steward: Görevli
-  session_month_use: 'Bu ay: birlikte planlama için ücretsiz hakkın %{n} kadarı kullanıldı.'
-  session_month_full: Bu ayın birlikte planlama için ücretsiz hakkı bitti. Ayın 1'inde yenilenir.
   no_changes: Plan taslağınızda değişiklik yok.
   proposal_title: Bölge teklifi gönder
   proposal_title_s2: 2. Sezon haritası teklifi gönder
@@ -2315,7 +2313,6 @@ usage_card:
   col_upstash: Upstash komutları
   line_upstash_help: Upstash'in şu an gösterdiği rakamı girin. Kart, kendi sayımını oradan ekleyerek aralarındaki farkı belirtecektir. Eğer Upstash'in ayı ayın 1'inde başlamıyorsa, başlangıç gününü belirtin.
   upstash_form_title: 'Upstash: planı ve gerçek rakamı'
-  upstash_plan_help: Buradaki plan ve hedef yalnızca bu kartın neyi gösterdiğini değiştirir. Planın kendisi Vercel üzerinden değiştirilir.
   field_upstash_plan: Upstash planı
   payg_plan: Kullandıkça öde
   about_cost: Yaklaşık {cost}

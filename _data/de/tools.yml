@@ -1246,8 +1246,6 @@ map_planner:
   session_at_most: "{tag} hat die Höchstzahl an Feldern erreicht ({n})."
   session_here_count: "{n} hier"
   session_steward: Steward
-  session_month_use: 'Diesen Monat: {n} % des kostenlosen Kontingents für gemeinsames Planen verbraucht.'
-  session_month_full: Das kostenlose Kontingent für gemeinsames Planen ist diesen Monat aufgebraucht. Am 1. gibt es ein neues.
   no_changes: Dein Planentwurf enthält keine Änderungen.
   proposal_title: Vorschlag für Gebiete einreichen
   proposal_title_s2: Vorschlag für die Karte von Saison 2 einreichen
@@ -2315,7 +2313,6 @@ usage_card:
   col_upstash: Upstash-Befehle
   line_upstash_help: Gib den aktuellen Wert von Upstash ein. Die Karte berechnet dann von dort an weiter und zeigt die Abweichung an. Falls der Upstash-Monat nicht am 1. beginnt, gib den Starttag an.
   upstash_form_title: 'Upstash: Plan und tatsächlicher Wert'
-  upstash_plan_help: Der Plan und das Ziel hier ändern nur die Anzeige dieser Karte. Der eigentliche Plan wird in Vercel geändert.
   field_upstash_plan: Upstash-Plan
   payg_plan: Pay as you go
   about_cost: Etwa {cost}
