@@ -1201,6 +1201,9 @@ map_planner:
   board_look_pick: Перемкніться на дошку, щоб зробити вибір.
   board_take_back: Скасувати вибір
   board_log_unpick: "{by}: скасовано вибір {square} для {tag}."
+  board_log_landed: 'Заплановані клітинки тепер на поточній карті: {n}.'
+  board_log_lost: Клітинка {square} перейшла до {owner} на поточній карті, тому план {tag} щодо неї скасовано.
+  board_log_lost_freed: Клітинка {square} перейшла до {owner} на поточній карті, тому план звільнити її скасовано.
   board_log_unpick_undone: "{by}: {tag} знову на {square}."
   session_hours: "{n} год"
   session_log_copy: "{by}: продовження з останньої закритої дошки (клітинок: {n})."

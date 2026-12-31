@@ -1201,6 +1201,9 @@ map_planner:
   board_look_pick: Переключитесь на «Доску», чтобы сделать выбор.
   board_take_back: Отменить выбор
   board_log_unpick: "{by} отменил(а) выбор {tag} для {square}."
+  board_log_landed: 'Запланированные клетки теперь на текущей карте: {n}.'
+  board_log_lost: Клетка {square} перешла к {owner} на текущей карте, поэтому план {tag} для нее был отменен.
+  board_log_lost_freed: Клетка {square} перешла к {owner} на текущей карте, поэтому план по ее освобождению был отменен.
   board_log_unpick_undone: "{by} вернул(а) {tag} на {square}."
   session_hours: "{n} ч"
   session_log_copy: "{by}: продолжение с последней закрытой доски (клеток: {n})."

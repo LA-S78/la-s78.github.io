@@ -1186,6 +1186,9 @@ map_planner:
   board_look_pick: Seçim yapmak için Tahta'ya geçin.
   board_take_back: Geri al
   board_log_unpick: "{by}, {tag} ittifakının {square} karesi seçimini geri aldı."
+  board_log_landed: 'Planlanan kareler artık canlı haritada: {n}.'
+  board_log_lost: "{square} canlı haritada {owner} tarafına geçti, bu yüzden {tag} ittifakının o kareye dair planı silindi."
+  board_log_lost_freed: "{square} canlı haritada {owner} tarafına geçti, bu yüzden o kareyi boşaltma planı silindi."
   board_log_unpick_undone: "{by}, {tag} ittifakını tekrar {square} karesine yerleştirdi."
   session_hours: "{n} sa"
   session_log_copy: "{by}, son kapatılan tahtadan devam etti ({n} kare)."

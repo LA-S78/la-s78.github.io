@@ -1186,6 +1186,9 @@ map_planner:
   board_look_pick: Passez au Tableau pour choisir.
   board_take_back: Récupérer
   board_log_unpick: "{by} a annulé le choix de {square} pour {tag}."
+  board_log_landed: 'Cases planifiées désormais sur la carte en direct : {n}.'
+  board_log_lost: "{square} est revenu à {owner} sur la carte en direct, le plan de {tag} pour cette case a donc été abandonné."
+  board_log_lost_freed: "{square} est revenu à {owner} sur la carte en direct, le plan pour le libérer a donc été abandonné."
   board_log_unpick_undone: "{by} a rétabli {tag} sur {square}."
   session_hours: "{n} h"
   session_log_copy: "{by} a repris le dernier tableau fermé ({n} cases)."
