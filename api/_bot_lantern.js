@@ -1975,18 +1975,31 @@ export async function tellWinners(out, { site, presser, env = process.env } = {}
 
 /**
  * A Claim pressed well after the sticker went, in the log: whether Discord's own copy of the
- * message (sent with the press) still had the button, or only the player's app did. No names.
+ * message (sent with the press) still had the button, or only the player's app did, and
+ * whether that was the game's current message or another (owner, 2026-12-30: "An old copy of
+ * the message shouldn't exist"; most late presses were on one that wasn't). No names or IDs.
  */
 const LATE_CLAIM_MS = 3000; // (sooner is the ordinary race for a sticker)
-function noteLateClaim(message, lastClaim) {
+async function noteLateClaim(message, channel, lastClaim) {
   const late = Date.now() - (lastClaim?.at || Date.now());
   if (late < LATE_CLAIM_MS) return;
   const kept = (message.components || [])
     .flatMap((row) => row.components || [])
     .some((c) => c.custom_id === 'lantern:claim');
+  const post = await readPost({ fresh: true }).catch(() => null);
+  let which = 'the current message';
+  if (!post?.message) which = 'no current message known';
+  else if (String(post.message) !== String(message.id)) {
+    // (Discord's IDs count up with time)
+    const older = BigInt(message.id) < BigInt(post.message);
+    const days = (Date.now() - Date.parse(message.timestamp)) / 86400000;
+    which =
+      `${older ? 'an older' : 'a newer'} message, posted ${days.toFixed(1)} days ago, ` +
+      `${String(channel) === String(post.channel) ? 'same' : 'another'} channel`;
+  }
   console.warn(
     `Lantern: Claim pressed ${Math.round(late / 1000)} s after the last claim;`,
-    kept ? 'Discord still had the button' : 'only their app still showed it',
+    `${kept ? 'Discord still had the button' : 'only their app still showed it'}; ${which}`,
   );
 }
 
@@ -2002,8 +2015,12 @@ async function doClaim(ctx, { uid, name, site }) {
     // for a late stoke (owner, 2026-12-29: "the option remains long after a user's failed claim")
     const { message } = ctx.interaction;
     if (message?.id) {
-      noteLateClaim(message, out.lastClaim);
-      await afterAnswer(() => redrawStale(site, message.id));
+      await afterAnswer(async () => {
+        await noteLateClaim(message, ctx.interaction.channel_id, out.lastClaim).catch((err) =>
+          console.warn('Lantern: a late claim not noted:', err.message),
+        );
+        await redrawStale(site, message.id);
+      });
     }
     return sendEphemeralMessage(ctx.res, text);
   }
