@@ -92,6 +92,7 @@ alliance_plan:
 map_session:
   board_officers: Solo gli R4, gli R5 e gli Steward possono vedere la bacheca di pianificazione.
   board_already: Per questa mappa è già aperta una bacheca di pianificazione.
+  board_month_reached: La bacheca di pianificazione ha raggiunto il limite mensile. Si resetta il giorno 1.
   board_none: Per questa mappa non è aperta nessuna bacheca di pianificazione.
   board_failed: Impossibile raggiungere la bacheca di pianificazione. Riprova tra poco.
   board_not_listed: La tua alleanza non è nell'ordine delle alleanze di questa bacheca.

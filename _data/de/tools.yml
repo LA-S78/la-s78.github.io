@@ -1185,6 +1185,12 @@ map_planner:
   board_leave_help: Zurück zu deiner eigenen Karte. Das Board bleibt offen.
   board_look_pick: Wechsle zum Board, um zu wählen.
   board_take_back: Zurücknehmen
+  board_always: Immer offen
+  board_restart: Von vorne beginnen
+  board_restart_hint: Löscht das {season}-Board für alle und öffnet sofort ein neues mit denselben Regeln. Wähle das zuletzt geschlossene Board, um das davor wiederherzustellen.
+  board_restart_confirm: Das Planungsboard für alle neu starten? Alles, was darauf geplant wurde, wird gelöscht. Eine Kopie bleibt erhalten, damit ein Steward es wiederherstellen kann.
+  board_month_use: 'Diesen Monat: {n}% des Limits für das Planungsboard verbraucht.'
+  board_month_reached: Das Planungsboard hat das Limit für diesen Monat erreicht. Es steht am 1. wieder zur Verfügung.
   board_log_unpick: "{by} hat die Wahl von {square} für {tag} zurückgenommen."
   board_log_landed: 'Geplante Felder sind jetzt auf der Live-Karte: {n}.'
   board_log_lost: "{square} ging auf der Live-Karte an {owner}, daher wurde der Plan von {tag} dafür verworfen."
@@ -1231,6 +1237,8 @@ map_planner:
   session_on_hold_line: Vom Steward pausiert.
   session_on_hold_pick: Der Steward hat das Wählen pausiert.
   session_log: Was passiert ist ({n})
+  session_log_restart: "{by} hat das Board neu gestartet."
+  session_log_restored: 'Das Board wurde aus seiner Kopie wiederhergestellt. Geplante Felder: {n}.'
   session_log_pick: "{by} hat {square} für {tag} gewählt."
   session_log_set: "{by} hat {square} an {tag} vergeben."
   session_log_timeout: Die Zeit von {tag} ist abgelaufen.
@@ -2313,6 +2321,7 @@ usage_card:
   col_upstash: Upstash-Befehle
   line_upstash_help: Gib den aktuellen Wert von Upstash ein. Die Karte berechnet dann von dort an weiter und zeigt die Abweichung an. Falls der Upstash-Monat nicht am 1. beginnt, gib den Starttag an.
   upstash_form_title: 'Upstash: Plan und tatsächlicher Wert'
+  upstash_plan_note: 'Der Plan selbst wird in Vercel geändert. Wähle hier den gleichen aus: Er legt das monatliche Limit des Planungsboards sowie dieser Karte fest. Das Ziel gilt nur für diese Karte.'
   field_upstash_plan: Upstash-Plan
   payg_plan: Pay as you go
   about_cost: Etwa {cost}
