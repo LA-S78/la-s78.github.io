@@ -2617,6 +2617,7 @@ lantern:
   drop_heading: Adesivo {rarity}!
   drop_heading_shiny: Adesivo {rarity} Brillante!
   drop_claim: Tocca per reclamare
+  press_sent: Premuto!
   drop_announce: Un adesivo è caduto dal faro. Il primo a reclamarlo lo terrà.
   shiny_word: Brillante
   new_word: Nuovo

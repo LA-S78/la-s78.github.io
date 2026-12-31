@@ -2617,6 +2617,7 @@ lantern:
   drop_heading: "¡Pegatina {rarity}!"
   drop_heading_shiny: "¡Pegatina {rarity} Brillante!"
   drop_claim: Toca para reclamar
+  press_sent: "¡Presionado!"
   drop_announce: Una pegatina cayó de la baliza. El primero en reclamarla se la queda.
   shiny_word: Brillante
   new_word: Nuevo

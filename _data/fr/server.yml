@@ -567,6 +567,7 @@ bot_lantern:
   event_poor: "🪙 Cela coûte {cost} pièces, et vous en avez {coins}."
   shiny_word: ", Brillant"
   too_late: 'Trop tard : **{name}** l''a réclamé {when}.'
+  claim_veiled: "✨ Les autocollants sont cachés pendant un round d'étincelles. Tout autocollant en attente sera de retour pour tout le monde dès que le round sera terminé."
   nothing_to_claim: Il n'y a pas d'autocollant en attente pour le moment. Alimentez la balise et un pourrait tomber.
   your_level: 'Votre niveau : **{level}** ({into}/{need} XP)'
   level_up: "⭐ Vous avez atteint le niveau {level} !"
@@ -925,6 +926,7 @@ bot_lantern:
   n_boost: "⚡ XP ×{mult} · finit {when}"
   n_beacon_up: "🎉 Niveau de balise {level} : chance de Brillant {pct}%"
   n_dropped: "✨ Un autocollant est tombé : réclamez-le avant que quelqu'un d'autre ne le fasse !"
+  n_dropped_veiled: "✨ Un autocollant est tombé : il sera disponible dès que le round d'étincelles sera terminé !"
   n_daily_new: "🎁 Bonus quotidien, votre première alimentation aujourd'hui : **{name}** ({rarity}), nouveau dans votre album ! +{xp} XP"
   n_daily_dupe: "🎁 Bonus quotidien, votre première alimentation aujourd'hui : **{name}** ({rarity}), un doublon. +{xp} XP"
   daily_ready: "🎁 Autocollant quotidien prêt : alimentez pour l'obtenir"

@@ -2617,6 +2617,7 @@ lantern:
   drop_heading: Sticker ({rarity})!
   drop_heading_shiny: Glänzender {rarity} Sticker!
   drop_claim: Zum Sammeln tippen
+  press_sent: Gedrückt!
   drop_announce: Ein Sticker ist vom Leuchtfeuer gefallen. Wer ihn zuerst sammelt, behält ihn.
   shiny_word: Glänzend
   new_word: Neu

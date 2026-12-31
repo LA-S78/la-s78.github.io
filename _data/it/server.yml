@@ -567,6 +567,7 @@ bot_lantern:
   event_poor: "🪙 Questo richiede {cost} monete, e tu ne hai {coins}."
   shiny_word: ", Brillante"
   too_late: 'Troppo tardi: **{name}** l''ha reclamato {when}.'
+  claim_veiled: "✨ Gli adesivi sono nascosti durante un round di scintille. Qualsiasi adesivo in attesa torna disponibile per tutti non appena il round termina."
   nothing_to_claim: Non ci sono adesivi in attesa al momento. Alimenta il faro e qualcuno potrebbe cadere.
   your_level: 'Il tuo livello: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Hai raggiunto il livello {level}!"
@@ -925,6 +926,7 @@ bot_lantern:
   n_boost: "⚡ XP ×{mult} · termina {when}"
   n_beacon_up: "🎉 Faro al livello {level}: probabilità Brillante {pct}%"
   n_dropped: "✨ Un adesivo è caduto: reclamalo prima che lo faccia qualcun altro!"
+  n_dropped_veiled: "✨ Un adesivo è caduto: sarà disponibile per essere reclamato non appena termina il round di scintille!"
   n_daily_new: "🎁 Bonus giornaliero, la tua prima alimentazione oggi: **{name}** ({rarity}), nuovo nel tuo album! +{xp} XP"
   n_daily_dupe: "🎁 Bonus giornaliero, la tua prima alimentazione oggi: **{name}** ({rarity}), un duplicato. +{xp} XP"
   daily_ready: "🎁 Adesivo giornaliero pronto: alimenta per prenderlo"

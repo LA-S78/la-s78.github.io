@@ -2617,6 +2617,7 @@ lantern:
   drop_heading: Autocollant {rarity} !
   drop_heading_shiny: Autocollant {rarity} Brillant !
   drop_claim: Appuyez pour réclamer
+  press_sent: Appuyé !
   drop_announce: Un autocollant est tombé de la balise. Le premier à le réclamer le garde.
   shiny_word: Brillant
   new_word: Nouveau

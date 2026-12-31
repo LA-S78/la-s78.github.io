@@ -2638,6 +2638,7 @@ lantern:
   drop_heading: "{rarity} наклейка!"
   drop_heading_shiny: Блестящая {rarity} наклейка!
   drop_claim: Нажмите, чтобы забрать
+  press_sent: Нажато!
   drop_announce: С маяка упала наклейка. Кто первый заберет, тот и владелец.
   shiny_word: Блестящая
   new_word: Новая

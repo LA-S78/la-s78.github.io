@@ -567,6 +567,7 @@ bot_lantern:
   event_poor: "🪙 Eso cuesta {cost} monedas, y tú tienes {coins}."
   shiny_word: ", Brillante"
   too_late: 'Demasiado tarde: **{name}** la reclamó {when}.'
+  claim_veiled: "✨ Las pegatinas están ocultas durante una ronda de chispas. Cualquier pegatina pendiente vuelve para todos tan pronto como termine la ronda."
   nothing_to_claim: No hay ninguna pegatina esperando en este momento. Aviva la baliza y puede que caiga una.
   your_level: 'Tu nivel: **{level}** ({into}/{need} XP)'
   level_up: "⭐ ¡Alcanzaste el nivel {level}!"
@@ -925,6 +926,7 @@ bot_lantern:
   n_boost: "⚡ XP ×{mult} · termina {when}"
   n_beacon_up: "🎉 Nivel de baliza {level}: probabilidad de Brillante {pct}%"
   n_dropped: "✨ Una pegatina cayó: ¡reclámala antes de que alguien más lo haga!"
+  n_dropped_veiled: "✨ Una pegatina ha caído: ¡estará disponible para reclamar tan pronto como termine la ronda de chispas!"
   n_daily_new: "🎁 Bono diario, tu primer avivado de hoy: **{name}** ({rarity}), ¡nueva en tu álbum! +{xp} XP"
   n_daily_dupe: "🎁 Bono diario, tu primer avivado de hoy: **{name}** ({rarity}), un duplicado. +{xp} XP"
   daily_ready: "🎁 Pegatina diaria lista: aviva para obtenerla"

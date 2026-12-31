@@ -567,6 +567,7 @@ bot_lantern:
   event_poor: "🪙 Bu {cost} jeton tutar, sende ise {coins} var."
   shiny_word: ", Parlak"
   too_late: 'Çok geç: **{name}** {when} aldı.'
+  claim_veiled: "✨ Kıvılcım turu sırasında çıkartmalar gizlenir. Bekleyen tüm çıkartmalar tur biter bitmez herkes için tekrar görünür hale gelir."
   nothing_to_claim: Şu an bekleyen çıkartma yok. Feneri körükle, belki bir tane düşer.
   your_level: 'Seviyen: **{level}** ({into}/{need} XP)'
   level_up: "⭐ {level}. seviyeye ulaştın!"
@@ -925,6 +926,7 @@ bot_lantern:
   n_boost: "⚡ XP ×{mult} · {when} sona eriyor"
   n_beacon_up: "🎉 Fener seviyesi {level}: Parlak şansı {pct}%"
   n_dropped: "✨ Bir çıkartma düştü: başkası almadan sen al!"
+  n_dropped_veiled: "✨ Bir çıkartma düştü: kıvılcım turu biter bitmez alınabilir olacak!"
   n_daily_new: "🎁 Günlük bonus, bugünkü ilk körüklemen: **{name}** ({rarity}), albümüne eklendi! +{xp} XP"
   n_daily_dupe: "🎁 Günlük bonus, bugünkü ilk körüklemen: **{name}** ({rarity}), bir kopya. +{xp} XP"
   daily_ready: "🎁 Günlük çıkartma hazır: almak için körükle"

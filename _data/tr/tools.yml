@@ -2617,6 +2617,7 @@ lantern:
   drop_heading: "{rarity} çıkartma!"
   drop_heading_shiny: Parlak {rarity} çıkartma!
   drop_claim: Almak için dokun
+  press_sent: Basıldı!
   drop_announce: Fenerden bir çıkartma düştü. İlk kapan alır.
   shiny_word: Parlak
   new_word: Yeni

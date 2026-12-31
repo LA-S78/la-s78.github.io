@@ -567,6 +567,7 @@ bot_lantern:
   event_poor: "🪙 Das kostet {cost} Münzen, und du hast {coins}."
   shiny_word: ", glänzend"
   too_late: 'Zu spät: **{name}** hat es {when} beansprucht.'
+  claim_veiled: "✨ Sticker werden während einer Funkenrunde versteckt. Jeder wartende Sticker ist wieder für alle verfügbar, sobald die Runde endet."
   nothing_to_claim: Momentan wartet kein Sticker. Schüre das Leuchtfeuer und vielleicht fällt einer heraus.
   your_level: 'Dein Level: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Du hast Level {level} erreicht!"
@@ -925,6 +926,7 @@ bot_lantern:
   n_boost: "⚡ XP ×{mult} · endet {when}"
   n_beacon_up: "🎉 Leuchtfeuer-Level {level}: glänzende Chance {pct}%"
   n_dropped: "✨ Ein Sticker ist herausgefallen: Beanspruche ihn, bevor es jemand anderes tut!"
+  n_dropped_veiled: "✨ Ein Sticker ist herausgefallen: Er ist verfügbar, sobald die Funkenrunde endet!"
   n_daily_new: "🎁 Tägliche Belohnung, dein erster Schürvorgang heute: **{name}** ({rarity}), neu in deinem Album! +{xp} XP"
   n_daily_dupe: "🎁 Tägliche Belohnung, dein erster Schürvorgang heute: **{name}** ({rarity}), ein Duplikat. +{xp} XP"
   daily_ready: "🎁 Täglicher Sticker bereit: Schüre, um ihn zu erhalten"
