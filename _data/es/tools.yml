@@ -1090,6 +1090,7 @@ map_planner:
   compare_label: Comparar el plan con el mapa en vivo
   show_live: En vivo
   show_plan: Mi plan
+  show_board: Pizarra
   discard: Descartar
   discard_confirm: "¿Descartar tus cambios planificados ({n})? Esto no se puede deshacer."
   discard_ok: Descartar plan
@@ -1177,6 +1178,15 @@ map_planner:
   board_ping: Notificar cada turno en Discord
   board_proposal_note: Desde la pizarra de planificación.
   board_live_on: 'En vivo: los cambios se ven al momento.'
+  board_name: Pizarra de planificación
+  board_join: Unirse
+  board_join_help: Mostrar la pizarra de planificación en este mapa
+  board_leave: Salir
+  board_leave_help: Volver a tu mapa. La pizarra permanece abierta.
+  board_look_pick: Cambia a Pizarra para elegir.
+  board_take_back: Retirar
+  board_log_unpick: "{by} retiró la elección de {tag} en {square}."
+  board_log_unpick_undone: "{by} volvió a colocar a {tag} en {square}."
   session_hours: "{n} h"
   session_log_copy: "{by} continuó desde la última pizarra cerrada ({n} casillas)."
   session_start: Planificar juntos

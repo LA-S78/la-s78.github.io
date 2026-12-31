@@ -1090,6 +1090,7 @@ map_planner:
   compare_label: Plan mit der Live-Karte vergleichen
   show_live: Live
   show_plan: Mein Plan
+  show_board: Board
   discard: Verwerfen
   discard_confirm: Deine geplanten Änderungen ({n}) verwerfen? Das kann nicht rückgängig gemacht werden.
   discard_ok: Plan verwerfen
@@ -1177,6 +1178,15 @@ map_planner:
   board_ping: Jeden Zug in Discord pingen
   board_proposal_note: Vom Planungsboard.
   board_live_on: 'Live: Änderungen erscheinen sofort.'
+  board_name: Planungsboard
+  board_join: Beitreten
+  board_join_help: Das Planungsboard auf dieser Karte anzeigen
+  board_leave: Verlassen
+  board_leave_help: Zurück zu deiner eigenen Karte. Das Board bleibt offen.
+  board_look_pick: Wechsle zum Board, um zu wählen.
+  board_take_back: Zurücknehmen
+  board_log_unpick: "{by} hat die Wahl von {square} für {tag} zurückgenommen."
+  board_log_unpick_undone: "{by} hat {tag} wieder auf {square} gesetzt."
   session_hours: "{n} Std."
   session_log_copy: "{by} hat mit dem zuletzt geschlossenen Board weitergemacht ({n} Felder)."
   session_start: Gemeinsam planen

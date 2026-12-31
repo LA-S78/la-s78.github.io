@@ -97,6 +97,8 @@ map_session:
   board_failed: Planlama tahtasına şu an ulaşılamadı. Birazdan tekrar deneyin.
   board_not_listed: İttifakınız bu tahtanın ittifak sırasında yer almıyor.
   board_max_reached: İttifakınız bu tahtada izin verilen en fazla kare sayısına ulaştı.
+  board_not_your_pick: Sadece kendi ittifakınızın seçimlerini geri alabilirsiniz. Diğer her şey için bir Görevliye danışın.
+  board_moved_on: O seçimden bu yana turlar ilerledi. Değiştirmek için bir Görevliye danışın.
   board_no_copy: Devam edilecek kayıtlı bir tahta yok.
   board_copy_failed: Tahta Gist'e kopyalanamadı, bu yüzden hâlâ açık. Birazdan yeniden kapatmayı deneyin.
   ping_turn_round: "{who}, {season}. Sezon planlama tahtasında sıra sizde ({round}. tur). Seçilecek kare: {n}."

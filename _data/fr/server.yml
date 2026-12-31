@@ -97,6 +97,8 @@ map_session:
   board_failed: Le tableau de planification est injoignable pour le moment. Réessayez dans un instant.
   board_not_listed: Votre alliance ne figure pas dans l'ordre des alliances de ce tableau.
   board_max_reached: Votre alliance a déjà le maximum de cases autorisé sur ce tableau.
+  board_not_your_pick: Seuls les choix de votre propre alliance peuvent être annulés. Pour toute autre modification, demandez à un Intendant.
+  board_moved_on: Les tours ont avancé depuis ce choix. Demandez à un Intendant de le modifier.
   board_no_copy: Il n'y a aucun tableau enregistré à reprendre.
   board_copy_failed: Le tableau n'a pas pu être copié vers le Gist, il reste donc ouvert. Essayez de le fermer à nouveau dans un instant.
   ping_turn_round: "{who}, c'est à vous de choisir sur le tableau de planification de la Saison {season} (manche {round}). Reste à choisir : {n}."

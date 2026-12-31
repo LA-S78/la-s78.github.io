@@ -97,6 +97,8 @@ map_session:
   board_failed: Impossibile raggiungere la bacheca di pianificazione. Riprova tra poco.
   board_not_listed: La tua alleanza non è nell'ordine delle alleanze di questa bacheca.
   board_max_reached: La tua alleanza ha già il massimo di caselle consentito su questa bacheca.
+  board_not_your_pick: Si possono annullare solo le scelte della propria alleanza. Per altro, chiedi a uno Steward.
+  board_moved_on: I turni sono avanzati dopo quella scelta. Chiedi a uno Steward di modificarla.
   board_no_copy: Non c'è nessuna bacheca salvata da cui riprendere.
   board_copy_failed: Non è stato possibile copiare la bacheca nel Gist, quindi è ancora aperta. Riprova a chiuderla tra poco.
   ping_turn_round: "{who}, tocca a voi scegliere sulla bacheca di pianificazione della Stagione {season} (round {round}). Da scegliere: {n}."

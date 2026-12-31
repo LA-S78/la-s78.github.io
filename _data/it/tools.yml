@@ -1090,6 +1090,7 @@ map_planner:
   compare_label: Confronta il piano con la mappa live
   show_live: Live
   show_plan: Il mio piano
+  show_board: Bacheca
   discard: Scarta
   discard_confirm: Scartare le modifiche pianificate ({n})? Questa operazione è irreversibile.
   discard_ok: Scarta piano
@@ -1177,6 +1178,15 @@ map_planner:
   board_ping: Notifica ogni turno su Discord
   board_proposal_note: Dalla bacheca di pianificazione.
   board_live_on: 'Live: le modifiche appaiono subito.'
+  board_name: Bacheca di pianificazione
+  board_join: Partecipa
+  board_join_help: Mostra la bacheca di pianificazione su questa mappa
+  board_leave: Lascia
+  board_leave_help: Torna alla tua mappa. La bacheca rimane aperta.
+  board_look_pick: Passa alla Bacheca per scegliere.
+  board_take_back: Annulla scelta
+  board_log_unpick: "{by} ha annullato la scelta di {square} per {tag}."
+  board_log_unpick_undone: "{by} ha ripristinato {tag} su {square}."
   session_hours: "{n} h"
   session_log_copy: "{by} ha ripreso dall'ultima bacheca chiusa ({n} caselle)."
   session_start: Pianifica insieme

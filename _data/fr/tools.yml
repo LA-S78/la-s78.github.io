@@ -1090,6 +1090,7 @@ map_planner:
   compare_label: Comparer le plan avec la carte en direct
   show_live: En direct
   show_plan: Mon plan
+  show_board: Tableau
   discard: Abandonner
   discard_confirm: Abandonner vos modifications prévues ({n}) ? Cette action est irréversible.
   discard_ok: Abandonner le plan
@@ -1177,6 +1178,15 @@ map_planner:
   board_ping: Notifier chaque tour sur Discord
   board_proposal_note: Depuis le tableau de planification.
   board_live_on: 'En direct : les changements s''affichent aussitôt.'
+  board_name: Tableau de planification
+  board_join: Rejoindre
+  board_join_help: Afficher le tableau de planification sur cette carte
+  board_leave: Quitter
+  board_leave_help: Retour à votre propre carte. Le tableau reste ouvert.
+  board_look_pick: Passez au Tableau pour choisir.
+  board_take_back: Récupérer
+  board_log_unpick: "{by} a annulé le choix de {square} pour {tag}."
+  board_log_unpick_undone: "{by} a rétabli {tag} sur {square}."
   session_hours: "{n} h"
   session_log_copy: "{by} a repris le dernier tableau fermé ({n} cases)."
   session_start: Planifier ensemble

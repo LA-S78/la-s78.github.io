@@ -1090,6 +1090,7 @@ map_planner:
   compare_label: Planı canlı haritayla karşılaştır
   show_live: Canlı
   show_plan: Planım
+  show_board: Tahta
   discard: Sil
   discard_confirm: Planladığınız değişiklikler ({n}) silinsin mi? Bu işlem geri alınamaz.
   discard_ok: Planı sil
@@ -1177,6 +1178,15 @@ map_planner:
   board_ping: Her sırayı Discord'da bildir
   board_proposal_note: Planlama tahtasından.
   board_live_on: 'Canlı: değişiklikler hemen görünür.'
+  board_name: Planlama tahtası
+  board_join: Katıl
+  board_join_help: Bu haritada planlama tahtasını göster
+  board_leave: Ayrıl
+  board_leave_help: Kendi haritanıza dönün. Tahta açık kalmaya devam eder.
+  board_look_pick: Seçim yapmak için Tahta'ya geçin.
+  board_take_back: Geri al
+  board_log_unpick: "{by}, {tag} ittifakının {square} karesi seçimini geri aldı."
+  board_log_unpick_undone: "{by}, {tag} ittifakını tekrar {square} karesine yerleştirdi."
   session_hours: "{n} sa"
   session_log_copy: "{by}, son kapatılan tahtadan devam etti ({n} kare)."
   session_start: Birlikte planla

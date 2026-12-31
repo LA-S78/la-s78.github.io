@@ -1103,6 +1103,7 @@ map_planner:
   compare_label: Сравнить план с текущей картой
   show_live: Карта
   show_plan: Мой план
+  show_board: Доска
   discard: Сбросить
   discard_confirm: Сбросить запланированные изменения ({n})? Вернуть их будет нельзя.
   discard_ok: Сбросить план
@@ -1192,6 +1193,15 @@ map_planner:
   board_ping: Уведомлять о каждом ходе в Discord
   board_proposal_note: С доски планирования.
   board_live_on: 'Онлайн: изменения видны сразу.'
+  board_name: Доска планирования
+  board_join: Присоединиться
+  board_join_help: Показать доску планирования на этой карте
+  board_leave: Покинуть
+  board_leave_help: Вернуться к своей карте. Доска останется открытой.
+  board_look_pick: Переключитесь на «Доску», чтобы сделать выбор.
+  board_take_back: Отменить выбор
+  board_log_unpick: "{by} отменил(а) выбор {tag} для {square}."
+  board_log_unpick_undone: "{by} вернул(а) {tag} на {square}."
   session_hours: "{n} ч"
   session_log_copy: "{by}: продолжение с последней закрытой доски (клеток: {n})."
   session_start: Планировать вместе

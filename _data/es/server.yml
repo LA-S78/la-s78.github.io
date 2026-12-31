@@ -97,6 +97,8 @@ map_session:
   board_failed: No se pudo acceder a la pizarra de planificación. Inténtalo de nuevo en un momento.
   board_not_listed: Tu alianza no está en el orden de alianzas de esta pizarra.
   board_max_reached: Tu alianza ya tiene el máximo de casillas permitido en esta pizarra.
+  board_not_your_pick: Solo se pueden retirar las elecciones de tu propia alianza. Para cualquier otra cosa, consulta a un Administrador.
+  board_moved_on: Los turnos han avanzado desde esa elección. Consulta a un Administrador para cambiarla.
   board_no_copy: No hay ninguna pizarra guardada con la que continuar.
   board_copy_failed: La pizarra no se pudo copiar al Gist, así que sigue abierta. Intenta cerrarla de nuevo en un momento.
   ping_turn_round: "{who}, os toca elegir en la pizarra de planificación de la Temporada {season} (ronda {round}). Por elegir: {n}."
