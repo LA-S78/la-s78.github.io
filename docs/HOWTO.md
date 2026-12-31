@@ -724,6 +724,12 @@ needs 20 timed presses and two signs together (times that hardly vary, very quic
 as long as a night's sleep); the levels are `SIGNS` in `api/_lantern_timing.js`. It is a sign,
 never proof: quick players and shared accounts can look the same, and a macro with random delays
 won't show. The game does nothing with it. **Pause** stops recording.
+**Page crashes** on Steward Tools (Site tab, from 2026-12-31) lists what broke in the site's own
+scripts on people's screens, over 7 or 31 days: the page, how often, the browsers and languages,
+never whose screen. Press one for more; **Copy for Claude** copies what Claude needs to fix it, to
+paste into a chat. Once the fix is live, **Mark as fixed** takes it off the list; it comes back as
+**New** if it happens again. **Pause** stops recording. A figure of 1,000 in one day is that day's
+limit, not the real count.
 **Lantern engagement** on Steward Tools (a temporary tracker, from 2026-12-17) shows what
 players did over the last 7 or 30 days, split by the website, the Activity and Discord: how
 many different players, page opens, stokes, stickers claimed and claims pressed too late, the
