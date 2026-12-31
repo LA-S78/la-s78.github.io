@@ -4835,6 +4835,17 @@ async function loadBoard() {
   drawBoard(board || kept, !board && !kept);
 }
 
+/** "21 – 27 December" in the player's language (the days are UTC's). */
+function weekSpan({ from, to }) {
+  const lang = document.documentElement.lang || 'en';
+  const days = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  });
+  return days.formatRange(new Date(`${from}T00:00:00Z`), new Date(`${to}T00:00:00Z`));
+}
+
 /** A leaderboard: the ten rows, then the player's own place when it's further down. */
 function drawBoard(board, failed = false) {
   const { stat, range } = state.board;
@@ -4844,6 +4855,12 @@ function drawBoard(board, failed = false) {
     b.setAttribute('aria-pressed', String(b.dataset.range === range));
   $('ln-board-note').textContent =
     t(`board_about_${stat}`) + (range === 'all' ? '' : ` ${t('board_utc')}`);
+  // Last week: its dates, and what everyone did together
+  const week = range === 'last' && board?.week;
+  $('ln-board-week').hidden = !week || !board.rows.length;
+  if (week)
+    $('ln-board-week').innerHTML =
+      `<strong>${esc(weekSpan(week))}</strong><span>${esc(t(`board_total_${stat}`, { n: num(week.total) }))}</span>`;
   const box = $('ln-board');
   // Being fetched: the last one stays, dimmed, so the page doesn't jump
   box.classList.toggle('is-loading', !board && !failed);
@@ -4853,15 +4870,10 @@ function drawBoard(board, failed = false) {
     return;
   }
   const best = board.rows[0].n;
-  // Their name opens their album (openAlbum); the player's own, the Album tab
-  const who = (r) =>
-    r.me || r.key
-      ? `<button type="button" class="ln-board-open" data-key="${esc(r.key || '')}" aria-label="${esc(r.me ? `${r.name}: ${t('tab_album')}` : t('board_see_album', { name: r.name }))}">${esc(r.name)}</button>`
-      : esc(r.name);
   const row = (r) =>
     `<li class="ln-board-row is-p${r.place}${r.me ? ' is-me' : ''}${r.me || r.key ? ' is-open' : ''}" value="${r.place}" style="--share:${Math.round((r.n / best) * 100)}%">
       <span class="ln-board-place">${r.place}</span>
-      <span class="ln-board-who"><strong>${who(r)}</strong>${r.me ? `<span class="ln-board-you">${esc(t('board_you'))}</span>` : ''}<span class="ln-board-rank">${esc(r.title)}</span></span>
+      ${boardWho(r)}
       <span class="ln-board-n">${esc(num(r.n))}</span>
       ${r.me || r.key ? ic('chevron') : ''}
     </li>`;
@@ -4872,30 +4884,94 @@ function drawBoard(board, failed = false) {
       : '');
 }
 
-// --- Another player's album (owner, 2026-12-31), from the leaderboards ---
+/** A player on a list: their name opens their album (openAlbum); one's own, the Album tab. */
+function boardWho(r) {
+  const name =
+    r.me || r.key
+      ? `<button type="button" class="ln-board-open" data-key="${esc(r.key || '')}" aria-label="${esc(r.me ? `${r.name}: ${t('tab_album')}` : t('board_see_album', { name: r.name }))}">${esc(r.name)}</button>`
+      : esc(r.name);
+  return `<span class="ln-board-who"><strong>${name}</strong>${r.me ? `<span class="ln-board-you">${esc(t('board_you'))}</span>` : ''}<span class="ln-board-rank">${esc(r.title)}</span></span>`;
+}
+
+// --- Finding a player by name (owner, 2026-12-31): everyone, not only a leaderboard's ten ---
+
+const FIND_MOST = 10;
+const FIND_MS = 5 * 60 * 1000; // everyone's names are asked for again after this long
+const find = { at: 0, players: null, asked: null };
+
+/** A name as it's compared: no capitals, accents or fancy letters (most use a phone's keys). */
+const plainName = (s) =>
+  String(s).normalize('NFKD').replace(/\p{M}/gu, '').toLocaleLowerCase().trim();
+
+/** Everyone's names, fetched when the box is first used. */
+function loadPlayers() {
+  if (find.asked || (find.players && Date.now() - find.at < FIND_MS)) return;
+  find.asked = api('GET', null, { what: 'players' })
+    .then(({ ok, json }) => {
+      if (!ok || !json.players) return;
+      find.players = json.players.map((p) => ({ ...p, plain: plainName(p.name) }));
+      find.at = Date.now();
+    })
+    .catch(() => {}) // (offline: said below)
+    .finally(() => {
+      find.asked = null;
+      drawFound();
+    });
+}
+
+/** The players whose name has what was typed, those starting with it first. */
+function drawFound() {
+  const typed = plainName($('ln-find').value);
+  const box = $('ln-found');
+  box.hidden = !typed;
+  $('ln-boards').hidden = Boolean(typed);
+  if (!typed) return;
+  if (!find.players) {
+    box.innerHTML = find.asked ? '' : `<p class="ln-board-none">${esc(t('find_failed'))}</p>`;
+    return;
+  }
+  const hits = find.players.filter((p) => p.plain.includes(typed));
+  const first = (p) => (p.plain === typed ? 0 : p.plain.startsWith(typed) ? 1 : 2);
+  hits.sort((a, b) => first(a) - first(b)); // (else by name, as sent)
+  if (!hits.length) {
+    box.innerHTML = `<p class="ln-board-none">${esc(t('find_none'))}</p>`;
+    return;
+  }
+  const row = (r) =>
+    `<li class="ln-board-row is-open${r.me ? ' is-me' : ''}" style="--share:0%">${boardWho(r)}${ic('chevron')}</li>`;
+  const more = hits.length - FIND_MOST;
+  box.innerHTML =
+    `<ul class="ln-board-list">${hits.slice(0, FIND_MOST).map(row).join('')}</ul>` +
+    (more > 0 ? `<p class="ln-shop-note">${esc(t('find_more', { n: num(more) }))}</p>` : '');
+}
+
+// --- Another player's album (owner, 2026-12-31), from the leaderboards or the search ---
 
 const albums = new Map(); // key -> { at, album }, kept as long as a leaderboard
 const other = { key: '', album: null, fresh: false };
 
-async function openAlbum(key) {
+async function openAlbum(key, { found = false } = {}) {
   const { stat, range } = state.board;
+  const box = $(found ? 'ln-found' : 'ln-board');
   other.key = key; // (another pressed meanwhile: that one opens)
   let kept = albums.get(key);
   if (!kept || Date.now() - kept.at >= BOARD_MS) {
-    $('ln-board').setAttribute('aria-busy', 'true');
+    box.setAttribute('aria-busy', 'true');
     kept = null;
     try {
       const { ok, json } = await api('GET', null, {
-        what: `album&stat=${stat}&range=${range}&who=${encodeURIComponent(key)}`,
+        what: `album${found ? '' : `&stat=${stat}&range=${range}`}&who=${encodeURIComponent(key)}`,
       });
       if (ok && json.album) kept = { at: Date.now(), album: json.album };
     } catch {
       // (offline: said below)
     }
     if (other.key !== key) return;
-    $('ln-board').removeAttribute('aria-busy');
+    box.removeAttribute('aria-busy');
     if (!kept) {
-      boards.delete(`${stat}:${range}`); // they may have left it: asked for afresh next time
+      // (they may have left it: asked for afresh next time)
+      if (found) find.at = 0;
+      else boards.delete(`${stat}:${range}`);
       return say([t('other_failed')], 'bad', 'ln-shop-toast');
     }
     albums.set(key, kept);
@@ -7049,11 +7125,17 @@ function start() {
       Object.assign(state.board, btn.dataset);
       loadBoard();
     });
-  $('ln-board').addEventListener('click', (e) => {
-    const btn = e.target.closest('.ln-board-open');
-    if (!btn) return;
-    if (btn.dataset.key) openAlbum(btn.dataset.key);
-    else setTab('album', { focus: true });
+  for (const id of ['ln-board', 'ln-found'])
+    $(id).addEventListener('click', (e) => {
+      const btn = e.target.closest('.ln-board-open');
+      if (!btn) return;
+      if (btn.dataset.key) openAlbum(btn.dataset.key, { found: id === 'ln-found' });
+      else setTab('album', { focus: true });
+    });
+  $('ln-find').addEventListener('focus', loadPlayers);
+  $('ln-find').addEventListener('input', () => {
+    loadPlayers();
+    drawFound();
   });
   $('ln-other-pick').addEventListener('click', (e) => {
     const btn = e.target.closest('button');

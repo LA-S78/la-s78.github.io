@@ -254,6 +254,12 @@ strings: [lantern]
         <!-- The leaderboards (owner, 2026-12-27; as Discord's /fire-stats), loaded when opened -->
         <section class="ln-shop ln-board" aria-labelledby="ln-board-title">
           <div class="ln-shop-head"><h2 id="ln-board-title">{% include ui-icon.html name="trophy" %}{{ "lantern.board_title" | t }}</h2></div>
+          <div class="ln-find">
+            {% include ui-icon.html name="search" %}
+            <input type="search" id="ln-find" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="40" placeholder="{{ 'lantern.find_player' | t }}" aria-label="{{ 'lantern.find_player' | t }}">
+          </div>
+          <div id="ln-found" aria-live="polite" hidden></div>
+          <div id="ln-boards">
           <div class="ln-board-pick ln-board-stats" id="ln-board-stats" role="group" aria-label="{{ 'lantern.board_stat_label' | t }}">
             <button type="button" data-stat="stickers">{% include ui-icon.html name="image" %}{{ "lantern.stat_stickers" | t }}</button>
             <button type="button" data-stat="shiny">{% include ui-icon.html name="sparkles" %}{{ "lantern.stat_shiny" | t }}</button>
@@ -263,11 +269,14 @@ strings: [lantern]
           <div class="ln-board-pick" id="ln-board-ranges" role="group" aria-label="{{ 'lantern.board_range_label' | t }}">
             <button type="button" data-range="day">{{ "lantern.board_day" | t }}</button>
             <button type="button" data-range="week">{{ "lantern.board_week" | t }}</button>
+            <button type="button" data-range="last">{{ "lantern.board_last" | t }}</button>
             <button type="button" data-range="month">{{ "lantern.board_month" | t }}</button>
             <button type="button" data-range="all">{{ "lantern.board_all" | t }}</button>
           </div>
+          <p class="ln-board-week" id="ln-board-week" hidden></p>
           <div id="ln-board" aria-live="polite"></div>
           <p class="ln-shop-note" id="ln-board-note"></p>
+          </div>
         </section>
       </div>
       <div class="ln-panel" role="tabpanel" id="ln-panel-shop" aria-labelledby="ln-tab-shop" hidden>

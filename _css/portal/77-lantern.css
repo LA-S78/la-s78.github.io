@@ -2181,6 +2181,64 @@
   outline: 2px solid var(--accent-color);
   outline-offset: 2px;
 }
+/* Finding a player by name; what is found takes the leaderboard's place */
+.ln-find {
+  position: relative;
+  margin-top: 10px;
+}
+.ln-find .ui-ic {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 12px;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.ln-find input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  padding-inline-start: 38px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 30%, var(--border-color));
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 16px; /* (smaller, and iPhones zoom in) */
+}
+.ln-find input:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.ln-find input::-webkit-search-cancel-button {
+  filter: grayscale(1) brightness(1.6);
+  cursor: pointer;
+}
+#ln-found {
+  min-height: 120px;
+  margin-top: 10px;
+}
+#ln-found .ln-board-row.is-open {
+  grid-template-columns: minmax(0, 1fr) 14px;
+  padding-inline-start: 12px;
+}
+.ln-board-week {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 12px 2px 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.ln-board-week[hidden] {
+  display: none;
+}
+.ln-board-week strong {
+  color: var(--text-main);
+}
 #ln-board {
   min-height: 120px;
   margin-top: 10px;

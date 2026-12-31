@@ -25,6 +25,8 @@ import { STICKERS } from './_lantern_stickers.js';
 
 export const STATS = ['stickers', 'shiny', 'stokes', 'stolen'];
 export const RANGES = ['day', 'week', 'month', 'all'];
+/** The page's: also the week that ended last Sunday (Discord has it as Monday's card). */
+export const PAGE_RANGES = [...RANGES, 'last'];
 export const TOP = 10;
 /** A late Claim counts as a snatch this long after the claim. */
 export const SNATCH_MS = 60 * 1000;
@@ -66,6 +68,12 @@ export function daysOf(range, now = Date.now()) {
   )
     out.push(ymd(new Date(t)));
   return out;
+}
+
+/** The seven days of the week that ended last Sunday (UTC), Monday first. */
+export function lastWeekDays(now = Date.now()) {
+  const monday = Date.parse(`${periods(now).week}T00:00:00Z`);
+  return Array.from({ length: 7 }, (_, i) => ymd(new Date(monday - (7 - i) * DAY_MS)));
 }
 
 const key = (prefix, stat, range, period) =>
@@ -130,6 +138,33 @@ const scanPlayers = async (prefix, env) => {
   return found;
 };
 
+/** Everyone who has played, for the page's search: [{ uid, name, title, xp }], by name. */
+export async function everyone(prefix, { now = Date.now(), env = process.env } = {}) {
+  const seen = memoOn(env) ? allSeen.get(`${prefix}everyone`) : null;
+  if (seen && now - seen.at < ALL_MS) return seen.all;
+  const found = [...new Set(await scanPlayers(prefix, env))];
+  const rows = found.length
+    ? await store(
+        found.map((k) => ['HMGET', k, 'name', 'title', 'xp']),
+        { env },
+      )
+    : [];
+  const all = found
+    .map((k, i) => {
+      const [name, title, xp] = rows[i] || [];
+      return {
+        uid: k.slice(`${prefix}p:`.length),
+        name: name || '',
+        title: title || '',
+        xp: Number(xp) || 0,
+      };
+    })
+    .filter((p) => p.name && /^\d{1,25}$/.test(p.uid))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.uid.localeCompare(b.uid));
+  if (memoOn(env)) allSeen.set(`${prefix}everyone`, { at: now, all });
+  return all;
+}
+
 /** All time from the players' records: [{ uid, n }] (stickers, shiny, stokes). */
 async function fromPlayers(prefix, stat, env) {
   const found = await scanPlayers(prefix, env);
@@ -157,12 +192,13 @@ const allSeen = new Map(); // `<prefix><stat>` -> { at, all }
  * A leaderboard: { rows: [{ uid, name, title, xp, n, place }] } with the top ten (ties share
  * a place), names, chosen titles ('' = their level's) and XP from the players' records. With
  * `uid` (the page): also `mine`, that player's own row when they're outside the ten, or null.
+ * Last week's also has its `week`: { from, to (its Monday and Sunday), total (everyone's) }.
  */
 export async function leaderboard(
   prefix,
   { stat, range, uid = '', now = Date.now(), env = process.env } = {},
 ) {
-  if (!STATS.includes(stat) || !RANGES.includes(range)) throw new Error('Unknown leaderboard');
+  if (!STATS.includes(stat) || !PAGE_RANGES.includes(range)) throw new Error('Unknown leaderboard');
   let all;
   if (range === 'all' && stat !== 'stolen') {
     const seen = uid && memoOn(env) ? allSeen.get(prefix + stat) : null;
@@ -172,8 +208,9 @@ export async function leaderboard(
     const period = periods(now)[range];
     const last = uid ? -1 : TOP * 3; // (their own place needs the whole board)
     let cmd = ['ZREVRANGE', key(prefix, stat, range, period), 0, last, 'WITHSCORES'];
-    if (fromDays(range, period)) {
-      const days = daysOf(range, now).map((d) => key(prefix, stat, 'day', d));
+    if (range === 'last' || fromDays(range, period)) {
+      const its = range === 'last' ? lastWeekDays(now) : daysOf(range, now);
+      const days = its.map((d) => key(prefix, stat, 'day', d));
       cmd = ['ZUNION', days.length, ...days, 'WITHSCORES'];
     }
     const [flat] = await store([cmd], { env });
@@ -197,7 +234,11 @@ export async function leaderboard(
     const place = ranked.findIndex((x) => x.n === r.n) + 1;
     return { ...r, name: name || '?', title: title || '', xp: Number(xp) || 0, place };
   });
-  return { rows: rows.slice(0, top.length), mine: own ? rows.at(-1) : null };
+  const board = { rows: rows.slice(0, top.length), mine: own ? rows.at(-1) : null };
+  if (range !== 'last') return board;
+  const days = lastWeekDays(now);
+  const total = ranked.reduce((sum, r) => sum + r.n, 0);
+  return { ...board, week: { from: days[0], to: days[6], total } };
 }
 
 /**
@@ -207,8 +248,7 @@ export async function leaderboard(
  * `more` counts the rest). Null when nothing was counted that week.
  */
 export async function lastWeek(prefix, { now = Date.now(), most = 5, env = process.env } = {}) {
-  const monday = Date.parse(`${periods(now).week}T00:00:00Z`);
-  const days = Array.from({ length: 7 }, (_, i) => ymd(new Date(monday - (7 - i) * DAY_MS)));
+  const days = lastWeekDays(now);
   const flat = await store(
     STATS.map((stat) => {
       const from = days.map((d) => key(prefix, stat, 'day', d));
