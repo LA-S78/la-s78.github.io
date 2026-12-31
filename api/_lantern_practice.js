@@ -53,6 +53,7 @@ import {
   applyHoard,
   applyKindling,
   applyRocket,
+  applyShadow,
   applySearch,
   applyShield,
   applySkip,
@@ -90,6 +91,7 @@ export const PRACTICE = [
   { id: 'mallow', icon: '🍡' },
   { id: 'dragon', icon: '🐉' },
   { id: 'cat', icon: '🐈' },
+  { id: 'shadow', icon: '👤' },
   { id: 'imps', icon: '❄️', scene: 'christmas' },
   { id: 'works', icon: '🎆', scene: 'newyear' },
   { id: 'sticker', icon: '✨' },
@@ -116,6 +118,7 @@ export const QUIET_MS = {
   star: 6 * SEC,
   dragon: 6 * SEC,
   cat: 7 * SEC,
+  shadow: 7 * SEC,
   imps: 5 * SEC,
   works: 6 * SEC,
 };
@@ -186,6 +189,7 @@ const PRESS = {
   hoard: { rule: applyHoard },
   rocket: { rule: applyRocket },
   cat: { rule: applyGuess },
+  shadow: { rule: applyShadow },
   snowball: {
     rule: applySnowball,
     pays: (o) => ({
@@ -265,9 +269,11 @@ export function finish(s, now, rand = Math.random) {
     end();
     b = flownWorks(b, now, { rand }) || b;
   }
-  if (s.kind === 'cat') {
+  if (['cat', 'shadow'].includes(s.kind)) {
+    // (four places, and four names)
+    const rule = s.kind === 'cat' ? applyGuess : applyShadow;
     all(
-      (p) => applyGuess(b, { ...p, spot: Math.floor(rand() * CAT_PLACES.length) }),
+      (p) => rule(b, { ...p, spot: Math.floor(rand() * CAT_PLACES.length) }),
       PRETEND.slice(0, 2),
     );
     end();
@@ -467,7 +473,9 @@ async function makePicture(path, site, env) {
   await res.arrayBuffer();
   if (!res.ok || !/immutable/.test(res.headers.get('cache-control') || '')) return false;
   made.add(path);
-  await store([['SADD', `${lanternPrefix(env)}pics`, path]], { env });
+  // (a shadow's is this practice's alone: not worth noting)
+  if (!/\.(shade|found)-/.test(path))
+    await store([['SADD', `${lanternPrefix(env)}pics`, path]], { env });
   return true;
 }
 
