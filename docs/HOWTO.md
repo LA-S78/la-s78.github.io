@@ -878,7 +878,10 @@ whether or not its picture is ready, and shows as a plain brown stamp with its n
    is at the right, 84 pixels in from the left edge; the postmark hangs over into that space.
 2. Save it as `images/lantern/stamps/<kind>-<year>.webp`, such as `spring-2027.webp`. The kinds are
    in `KINDS`: first, spring, midsummer, halloween, birthday, christmas.
-3. Add its name (`spring-2027`) to `PICTURES` in `api/_lantern_stamps.js`.
+3. Save a second one with a sticker's white edge (about 21 pixels round the stamp and its postmark)
+   as `images/lantern/stamps/<kind>-<year>-edge.webp`. The stamp book shows the first; the pop-up,
+   its download, the page's cards and Discord show this one.
+4. Add its name (`spring-2027`) to `PICTURES` in `api/_lantern_stamps.js`.
 
 A picture belongs to one year, as its postmark carries the date.
 

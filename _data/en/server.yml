@@ -647,6 +647,7 @@ bot_lantern:
   album_fire: "🔥 **Fire game**"
   album_achievements: "🏆 **Achievements**"
   stamps_line: "📮 Stamps: {names}"
+  stamp_given: "**You have a new stamp!** It's for stoking the fire on the day, and it will never be given again. Your stamps are on the website, in the game's album."
   stamp_first: "First Stoke"
   stamp_spring: "First Day of Spring"
   stamp_midsummer: "Midsummer"

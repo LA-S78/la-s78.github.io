@@ -5780,6 +5780,8 @@ function today() {
 const stampList = () => (realData()?.stamps || []).flatMap((y) => y.stamps);
 const stampName = (s) => t('stamp_name', { name: s.name, year: s.date.slice(0, 4) });
 const stampSrc = (s) => `/images/lantern/stamps/${encodeURIComponent(s.id)}.webp`;
+/** The same with a sticker's white edge: everywhere but in the stamp book (owner, 2026-12-31). */
+const stampEdged = (s) => stampSrc(s).replace(/\.webp$/, '-edge.webp');
 /** A stamp's date, in words ("1 January", with its year if `year`). */
 const stampDate = (s, year = false) =>
   new Intl.DateTimeFormat(lang() === 'en' ? 'en-GB' : lang(), {
@@ -5810,6 +5812,33 @@ function seeStamps() {
   } catch {
     // (private windows: the dot comes back)
   }
+}
+
+/**
+ * A stamp they were given while away (for an earlier stoke, or one in Discord): told as a stoke's,
+ * once, here or in Discord, whichever comes first (owner, 2026-12-31). Not in the background or
+ * over the practice fire: then at a later check.
+ */
+const stampsTold = new Set();
+function tellStamps() {
+  if (document.hidden || state.busy || prac.real) return;
+  const due = stampList().filter((s) => s.fresh && s.at && !stampsTold.has(s.id));
+  if (!due.length) return;
+  for (const s of due) stampsTold.add(s.id);
+  api('POST', { action: 'lantern-stamps', stamps: due.map((s) => s.id) }).catch(() => {});
+  // (looked at in the album already: nothing new to them)
+  const unseen = newStamps().map((s) => s.id);
+  const show = due.filter((s) => unseen.includes(s.id));
+  if (!show.length) return;
+  tell(
+    show.map((s) => {
+      const [head, ...rest] = t('stamp_new', { name: stampName(s) }).split(' · ');
+      return [head, t('stamp_for', { date: stampDate(s, true) }), ...rest].join(' · ');
+    }),
+    'ok',
+    'ln-toast',
+    show.map((s) => ({ stamp: s.id })),
+  );
 }
 
 /** The Album tab's two sides, with a dot on the tab and on Stamps for a stamp not yet seen. */
@@ -5882,7 +5911,7 @@ function inspectStamp(id) {
   const name = stampName(s);
   dlg.classList.remove('is-shiny');
   $('ln-inspect-art').innerHTML = s.pic
-    ? `<img src="${stampSrc(s)}" alt="">`
+    ? `<img src="${stampEdged(s)}" alt="">`
     : `<div class="ln-stamp is-held"><div class="ln-stamp-art"><i></i></div></div>`;
   $('ln-inspect-name').textContent = name;
   const n = state.stampCounts?.[id];
@@ -5901,7 +5930,7 @@ function inspectStamp(id) {
   box.hidden = !s.pic;
   const inDiscord = document.documentElement.classList.contains('in-discord');
   box.innerHTML = s.pic
-    ? `<a class="btn ln-dl-btn" href="${inDiscord ? 'https://la-s78.app' : ''}${stampSrc(s)}" download="${esc(name)}.webp"${inDiscord ? ' target="_blank" rel="noopener"' : ''}>${ic('download')}${esc(t('download'))}</a>`
+    ? `<a class="btn ln-dl-btn" href="${inDiscord ? 'https://la-s78.app' : ''}${stampEdged(s)}" download="${esc(name)}.webp"${inDiscord ? ' target="_blank" rel="noopener"' : ''}>${ic('download')}${esc(t('download'))}</a>`
     : '';
   say([], '', 'ln-inspect-toast');
   if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
@@ -6174,7 +6203,7 @@ function notice(toast, lines, tone = '', pics = []) {
       const s = stampList().find((x) => x.id === stamp);
       if (s?.pic && stampRows[n] != null)
         picFor[stampRows[n]].push(
-          `<img class="ln-toast-pic is-stamp" src="${stampSrc(s)}" alt="" width="85" height="78">`,
+          `<img class="ln-toast-pic is-stamp" src="${stampEdged(s)}" alt="" width="88" height="80">`,
         );
     });
   for (const img of imgs) {
@@ -6629,6 +6658,7 @@ function take(json) {
   state.failed = 0;
   $('ln-status').hidden = true;
   draw();
+  tellStamps();
   if (json.round) showRound(json.round);
   if (json.push) startPush();
   if (!device.synced && 'devicePush' in json) syncDevice();

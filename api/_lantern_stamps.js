@@ -11,11 +11,15 @@
 //   - For keeping only: no coins, XP, ranking or trading. A missed one stays an empty space.
 //   - The private answer to a stoke in Discord says nothing of it: anything that makes it taller
 //     moves the sticker's Claim button (owner, 2026-12-30). Their album and profile there do.
+//   - A player is told of a new stamp once (owner, 2026-12-31): with the stoke on the page that
+//     earned it, else by the page when they next look at it, or privately in Discord after a press
+//     of theirs while nothing is up for grabs (tellStamps, api/_bot_lantern.js).
 //   - A stamp is given on its day even if its picture isn't made yet (PICTURES): it can't be
 //     earned later, and the picture can come later.
 //
 // In the store:
 //   p:<uid>      `st:<stamp>`: when they earned it (ms). Never taken away but by a wipe of everything
+//                `stt:<stamp>`: '1' once they've been told of it (takeStamps)
 //   stamps       hash { stamp: how many players have it }
 //   stamps-past  set once the stokes made before the stamp book was there have been read (givePast)
 
@@ -34,7 +38,7 @@ export const KINDS = [
   { kind: 'birthday', on: '12-14' },
   { kind: 'christmas', on: '12-25' },
 ];
-/** Those with a picture: images/lantern/stamps/<id>.webp. */
+/** Those with a picture: images/lantern/stamps/<id>.webp (the book's), <id>-edge.webp (elsewhere). */
 const PICTURES = new Set(['first-2027']);
 
 /** A year's stamps: [{ id, kind, year, date: 'YYYY-MM-DD' }]. */
@@ -137,6 +141,43 @@ export async function givePast({ now = Date.now(), env = process.env } = {}) {
   return given;
 }
 
+// The stamps a player has but hasn't been told of (KEYS[1] the player).
+const UNTOLD = `
+local out = {}
+local h = redis.call('HGETALL', KEYS[1])
+local told = {}
+for i = 1, #h, 2 do if string.sub(h[i], 1, 4) == 'stt:' then told[string.sub(h[i], 5)] = true end end
+for i = 1, #h, 2 do
+  if string.sub(h[i], 1, 3) == 'st:' and not told[string.sub(h[i], 4)] then
+    out[#out + 1] = string.sub(h[i], 4)
+  end
+end
+return out`;
+export async function untoldStamps(uid, { env = process.env } = {}) {
+  const [ids] = await store([['EVAL', UNTOLD, 1, playerKey(uid, env)]], { env });
+  return ids || [];
+}
+
+// Told now, by whoever asks first (ARGV the stamps): only those they have. Returns those taken.
+const TAKE = `
+local out = {}
+for _, id in ipairs(ARGV) do
+  if redis.call('HEXISTS', KEYS[1], 'st:' .. id) == 1
+    and redis.call('HSETNX', KEYS[1], 'stt:' .. id, '1') == 1 then out[#out + 1] = id end
+end
+return out`;
+export async function takeStamps(uid, ids, { env = process.env } = {}) {
+  const asked = (Array.isArray(ids) ? ids : [])
+    .filter((id) => typeof id === 'string' && /^[a-z]+-\d{4}$/.test(id))
+    .slice(0, 20);
+  if (!asked.length) return [];
+  const [got] = await store([['EVAL', TAKE, 1, playerKey(uid, env), ...asked]], { env });
+  return got || [];
+}
+/** Not told after all (Discord didn't take it): they'll be told another time. */
+export const giveBackStamps = (uid, ids, { env = process.env } = {}) =>
+  store([['HDEL', playerKey(uid, env), ...ids.map((id) => `stt:${id}`)]], { env });
+
 /** How many players have each stamp: { stamp: n }. */
 export async function stampCounts({ env = process.env } = {}) {
   const [flat] = await store([['HGETALL', `${lanternPrefix(env)}stamps`]], { env });
@@ -148,9 +189,10 @@ export async function stampCounts({ env = process.env } = {}) {
 /**
  * The stamp book for the page (pure): the years, this one first, next year's from December, then
  * those before. [{ year, stamps: [{ id, kind, date, to, at?, pic? }] }]; `to`: when it can no longer
- * be earned anywhere, `at`: when this player earned it. (The page knows the player's own date.)
+ * be earned anywhere, `at`: when this player earned it, `fresh`: not told of it yet (`told`: those
+ * they were). (The page knows the player's own date.)
  */
-export function stampBook(mine, now) {
+export function stampBook(mine, now, told = null) {
   // (New Year's stamp opens on 31 December for the first places to reach it)
   const year = new Date(now + 14 * HOUR).getUTCFullYear();
   const december = new Date(now).getUTCMonth() === 11 && new Date(now).getUTCFullYear() === year;
@@ -165,11 +207,19 @@ export function stampBook(mine, now) {
         date,
         to: stampWindow(date).to,
         ...(mine?.[id] ? { at: mine[id] } : {}),
+        ...(mine?.[id] && told && !told.includes(id) ? { fresh: true } : {}),
         // (its picture isn't given away before it's earned)
         ...(mine?.[id] && PICTURES.has(id) ? { pic: true } : {}),
       })),
     }))
     .filter((y) => y.stamps.length);
+}
+
+/** A stamp in Discord (its kind, year and picture's path, if it has one), or null. */
+export function stampOf(id) {
+  const [, kind, year] = /^([a-z]+)-(\d{4})$/.exec(id) || [];
+  if (!KINDS.some((k) => k.kind === kind)) return null;
+  return { id, kind, year, pic: PICTURES.has(id) ? `/images/lantern/stamps/${id}-edge.webp` : '' };
 }
 
 /** A player's stamps for the private and shared albums, newest first: [{ id, kind, year }]. */

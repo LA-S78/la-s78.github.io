@@ -151,7 +151,14 @@ import {
   prizeOf,
   readMileCard,
 } from './_lantern_miles.js';
-import { givePast, heldStamps } from './_lantern_stamps.js';
+import {
+  giveBackStamps,
+  givePast,
+  heldStamps,
+  stampOf,
+  takeStamps,
+  untoldStamps,
+} from './_lantern_stamps.js';
 import { noteResult } from './_lantern_results.js';
 import { catchSpark, lastRound, roundRunning, runRound, startRound } from './_lantern_round.js';
 import {
@@ -1427,6 +1434,15 @@ const mileButton = (id) => ({
   label: say('bot_lantern.mile_btn'),
 });
 
+/** Something to race for is on, or about to pay: nothing may move the message's buttons. */
+const upForGrabs = async (beacon, now, env = process.env) =>
+  Boolean(
+    beacon.drop ||
+      eventView(beacon, null, now)?.on ||
+      unsettled(beacon, now) ||
+      (await roundRunning({ env })),
+  );
+
 /**
  * A milestone just reached: its card posted once, by whichever check comes first. A new message
  * moves the game's own up, so it waits while players may be pressing there (a sticker, an event
@@ -1443,11 +1459,7 @@ async function postMile(channel, beacon, now, env = process.env) {
   const mine = lanternPrefix(env) + tag;
   if (mileTold === mine) return;
   try {
-    const busy =
-      beacon.drop ||
-      eventView(beacon, null, now)?.on ||
-      unsettled(beacon, now) ||
-      (await roundRunning({ env }));
+    const busy = await upForGrabs(beacon, now, env);
     if (busy && now - m.at < MILE_WAIT_MS) return;
     if (await firstRecap(tag, { env })) {
       const card = await readMileCard({ env });
@@ -1738,6 +1750,50 @@ function followStoke({ beacon, site, env, now }) {
   );
 }
 
+/**
+ * 📮 A stamp they have and weren't told of (given for an earlier stoke, or earned in Discord): a
+ * private message of its own with its picture, as a sticker's card, after a press of theirs
+ * (owner, 2026-12-31: "a private Discord reply, with the attached stamp, like with sticker
+ * claims"). Never in the stoke's own answer, and only while nothing is up for grabs, as it could
+ * move a Claim button; else it waits for a later press, or the page. Never fails the press.
+ */
+const STAMP_AFTER_MS = 1500; // (Discord takes more only once it has the press's own answer)
+async function tellStamps(ctx, { uid, site, env = process.env }) {
+  const { application_id: app, token } = ctx.interaction || {};
+  if (!app || !token) return;
+  let taken = [];
+  try {
+    const ids = (await untoldStamps(uid, { env })).filter(stampOf);
+    if (!ids.length) return;
+    await new Promise((done) => setTimeout(done, STAMP_AFTER_MS));
+    const { beacon } = await readBeacon({ env });
+    if (await upForGrabs(beacon, Date.now(), env)) return;
+    taken = await takeStamps(uid, ids, { env });
+    if (!taken.length) return;
+    const embeds = taken.map(stampOf).map((s) => ({
+      title: `📮 ${say(`bot_lantern.stamp_${s.kind}`)} ${s.year}`,
+      color: GOLD,
+      description: say('bot_lantern.stamp_given'),
+      ...(s.pic ? { image: { url: `${site}${s.pic}` } } : {}),
+    }));
+    const r = await fetch(`${API}/webhooks/${app}/${token}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ embeds, flags: 64, allowed_mentions: { parse: [] } }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!r.ok) throw new Error(`Discord responded with ${r.status}`);
+  } catch (err) {
+    console.warn('Lantern: a player not told of a stamp:', err.message);
+    if (taken.length) await giveBackStamps(uid, taken, { env }).catch(() => null);
+  }
+}
+/** The same, behind an answer nobody races in (the album, the profile, the shop). */
+function followStamps(ctx, who) {
+  const waitUntil = getWaitUntil();
+  if (waitUntil) waitUntil(tellStamps(ctx, who));
+}
+
 /** Runs the message's update after the answer where Vercel allows it, else before. */
 async function afterAnswer(job) {
   const waitUntil = getWaitUntil();
@@ -1835,7 +1891,10 @@ export async function handleLanternButton(ctx) {
       const [, , id, kind] = custom_id.split(':');
       return await doBurn(ctx, { uid, name, id, shiny: kind === 's', site });
     }
-    if (action === 'shop') return privately(ctx.res, await shopView(uid));
+    if (action === 'shop') {
+      followStamps(ctx, { uid, site });
+      return privately(ctx.res, await shopView(uid));
+    }
     if (action === 'shopgive') return await doGive(ctx, { uid, name, site });
     if (action === 'shopbuy') return await doBuy(ctx, { uid });
     if (action === 'shoptitle') return await doTitle(ctx, { uid });
@@ -1995,6 +2054,7 @@ async function doStoke(ctx, { uid, name, site }) {
           await edit;
           await tellWinners(out.melt, { site, presser: uid });
           await sparksAfterStoke(site);
+          await tellStamps(ctx, { uid, site });
         })(),
         shown,
       ]),
@@ -2229,6 +2289,7 @@ async function doClaim(ctx, { uid, name, site }) {
   }
   const { sticker, shiny, spare } = out;
   await afterAnswer(() => refreshPost(site));
+  followStamps(ctx, { uid, site });
   return privately(ctx.res, {
     embeds: [stickerCard({ site, sticker, shiny, text })],
     // A spare of its kind can be traded at once (step S3; a duplicate of the other kind can't)
@@ -3964,6 +4025,7 @@ async function showAlbum(
   // Shared, or a look at someone's: their ◀ ▶ / Profile only (no coins, no shop)
   const open = share || view || pub;
   const mile = open ? null : await mileWaiting(p);
+  if (!open) followStamps(ctx, { uid, site });
   const embed = albumEmbed(p, name, have, shiny, { open });
   if (mile) embed.description += `\n${mile.line}`;
   const mileRow = mile ? [mile.row] : [];
@@ -4082,6 +4144,7 @@ async function showProfile(
     label: say('bot_lantern.btn_album_short'),
   };
   const mile = open ? null : await mileWaiting(p);
+  if (!open) followStamps(ctx, { uid, site });
   const buttonsRow = [
     { type: 1, components: open ? [album] : [album, shareButton('profile')] },
     ...(mile ? [mile.row] : []),

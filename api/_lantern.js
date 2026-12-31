@@ -58,7 +58,7 @@
 //              can't both win
 //   rarity     JSON { at, rarity: { sticker: rarity }, might: { sticker: might } }: today's
 //   p:<uid>    a player's hash: xp, name, c:<sticker> (how many), s:<sticker> (how many Shiny),
-//              st:<stamp> (when it was earned: api/_lantern_stamps.js),
+//              st:<stamp> (when it was earned), stt:<stamp> (told of it: api/_lantern_stamps.js),
 //              stokes, relights (how many of each, since 2026-12-14: the profile card), coins
 //   post       JSON { channel, message }: the game's message in Discord
 //   rarity-job set while the rarities are being worked out (an hour at most)
@@ -949,6 +949,10 @@ export function playerOf(h) {
         .filter(([f, v]) => f.startsWith('st:') && Number(v))
         .map(([f, v]) => [f.slice(3), Number(v)]),
     ),
+    // Those they've been told of
+    stampsTold: Object.keys(h)
+      .filter((f) => f.startsWith('stt:'))
+      .map((f) => f.slice(4)),
     // Earned-title achievements they've been told of (noteAchievements), and those still to tell
     ach: String(h.ach || '')
       .split(',')
