@@ -2322,7 +2322,7 @@ crash_card:
   reload: Aggiorna
   none: Nessun arresto anomalo in questo periodo.
   new: Nuovo
-  times: 'Volte: {n}'
+  times: "{n}×"
   last: 'Visto l''ultima volta: {when}'
   each_day: Giorno per giorno
   where: Dove è successo
@@ -2339,6 +2339,57 @@ crash_card:
   fixed: Segna come risolto
   home: Home
   note: Lo stesso arresto anomalo conta una sola volta per visita, così una pagina bloccata non può riempire l'elenco. Se uno segnato come risolto si ripresenta, torna come nuovo.
+coins_card:
+  title: Monete
+  loading: Caricamento...
+  failed: 'Impossibile caricare le monete: {error}'
+  help: Da dove provengono le monete e dove vanno, per tutti insieme. Non vengono conservati nomi.
+  range: Periodo
+  range_days: "{n} giorni"
+  reload: Aggiorna
+  none: Ancora nulla da conteggiare in questi giorni.
+  earned: Guadagnate
+  spent: Spese
+  held: In possesso dei giocatori
+  typical: Un giocatore tipico possiede
+  rate: Per ogni 100 monete guadagnate, ne sono state spese {n}.
+  each_day: Giorno per giorno
+  day_hint: Tocca un giorno per visualizzare i suoi numeri.
+  day_told: "{day}: {earned} guadagnate, {spent} spese"
+  earned_from: Guadagnate da
+  spent_on: Spese in
+  times: "{n}×"
+  earned_stoke: Alimentazioni
+  earned_relight: Riaccensioni
+  earned_burn: Bruciare adesivi in eccesso
+  earned_event: Eventi
+  earned_spark: Scintille catturate
+  earned_mile: Traguardi serie
+  earned_refund: Rimborsi per titoli ritirati
+  spent_shape: Forme del fuoco
+  spent_flame: Colori della fiamma
+  spent_hearth: Il Focolare
+  spent_goal: Obiettivo settimanale del mercante
+  spent_alt: Arte alternativa
+  spent_booster: Booster
+  spent_look: Copertine e cornici
+  spent_figure: Personaggi
+  spent_title: Titoli
+  spent_ember: Stili braci
+  spent_shiny: Risultati brillanti
+  spent_event: Carovane ed esca secca
+  spent_reroll: Rilanci
+  event_kindling: Esca secca
+  figure_21: Corvo
+  figure_22: Dottori della peste
+  figure_24: Cucciolo di drago
+  figure_25: Civetta delle nevi
+  ember_petals: Petali
+  ember_stars: Stelle
+  ember_snow: Neve
+  ember_fireflies: Lucciole
+  ember_runes: Rune
+  note: I giorni sono in UTC, dati conservati per {days} giorni. Le monete di una carovana vengono conteggiate una volta acquistata; le monete restituite non contano né come guadagnate né come spese.
 usage_card:
   loading: Caricamento…
   failed: 'Impossibile caricare le statistiche di utilizzo: {error}'

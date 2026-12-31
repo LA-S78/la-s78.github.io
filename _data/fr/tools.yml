@@ -2322,7 +2322,7 @@ crash_card:
   reload: Actualiser
   none: Aucun plantage sur cette période.
   new: Nouveau
-  times: 'Occurrences : {n}'
+  times: "{n}×"
   last: 'Vu pour la dernière fois : {when}'
   each_day: Par jour
   where: Où cela s'est produit
@@ -2339,6 +2339,57 @@ crash_card:
   fixed: Marquer comme corrigé
   home: Accueil
   note: Un même plantage compte une seule fois par visite, pour qu'une page bloquée ne puisse pas remplir la liste. Un plantage marqué comme corrigé réapparaît comme nouveau s'il se reproduit.
+coins_card:
+  title: Pièces
+  loading: Chargement…
+  failed: 'Les pièces n''ont pas pu être chargées : {error}'
+  help: D'où viennent les pièces et où elles vont, pour tout le monde ensemble. Aucun nom n'est conservé.
+  range: Période
+  range_days: "{n} jours"
+  reload: Actualiser
+  none: Rien n'a encore été comptabilisé pour ces jours.
+  earned: Gagnées
+  spent: Dépensées
+  held: Possessions actuelles des joueurs
+  typical: Un joueur typique possède
+  rate: Pour 100 pièces gagnées, {n} ont été dépensées.
+  each_day: Par jour
+  day_hint: Appuyez sur un jour pour voir ses chiffres.
+  day_told: "{day} : {earned} gagnées, {spent} dépensées"
+  earned_from: Provenant de
+  spent_on: Dépensées dans
+  times: "{n}×"
+  earned_stoke: Alimentations
+  earned_relight: Rallumages
+  earned_burn: Brûlage de stickers en double
+  earned_event: Événements
+  earned_spark: Étincelles attrapées
+  earned_mile: Jalons de série
+  earned_refund: Remboursements pour titres retirés
+  spent_shape: Formes de feu
+  spent_flame: Couleurs de flamme
+  spent_hearth: Le Foyer
+  spent_goal: Objectif hebdomadaire du marchand
+  spent_alt: Art alternatif
+  spent_booster: Boosters
+  spent_look: Couvertures et cadres
+  spent_figure: Personnages
+  spent_title: Titres
+  spent_ember: Styles de braises
+  spent_shiny: Succès brillants
+  spent_event: Caravanes et petit bois
+  spent_reroll: Relances
+  event_kindling: Petit bois
+  figure_21: Corbeau
+  figure_22: Médecins de peste
+  figure_24: Bébé dragon
+  figure_25: Harfang des neiges
+  ember_petals: Pétales
+  ember_stars: Étoiles
+  ember_snow: Neige
+  ember_fireflies: Lucioles
+  ember_runes: Runes
+  note: Les jours sont en UTC, conservés pendant {days} jours. Les pièces d'une caravane comptent une fois achetée ; les pièces remboursées ne comptent ni comme gagnées ni comme dépensées.
 usage_card:
   loading: Chargement…
   failed: 'Les chiffres d''utilisation n''ont pas pu être chargés : {error}'

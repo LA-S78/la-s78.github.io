@@ -2322,7 +2322,7 @@ crash_card:
   reload: Actualizar
   none: No hay bloqueos en este periodo.
   new: Nuevo
-  times: 'Veces: {n}'
+  times: "{n}×"
   last: 'Visto por última vez: {when}'
   each_day: Cada día
   where: Dónde ocurrió
@@ -2339,6 +2339,57 @@ crash_card:
   fixed: Marcar como arreglado
   home: Inicio
   note: El mismo bloqueo cuenta una vez por visita, por lo que una página atascada no puede llenar la lista. Uno marcado como arreglado vuelve a aparecer como nuevo si vuelve a ocurrir.
+coins_card:
+  title: Monedas
+  loading: Cargando…
+  failed: 'No se pudieron cargar las monedas: {error}'
+  help: De dónde vienen las monedas y a dónde van, para todos en conjunto. No se guardan nombres.
+  range: Periodo
+  range_days: "{n} días"
+  reload: Actualizar
+  none: Aún no se ha contabilizado nada en estos días.
+  earned: Ganadas
+  spent: Gastadas
+  held: Los jugadores tienen ahora
+  typical: Un jugador típico tiene
+  rate: Por cada 100 monedas ganadas, se gastaron {n}.
+  each_day: Cada día
+  day_hint: Toca un día para ver sus números.
+  day_told: "{day}: {earned} ganadas, {spent} gastadas"
+  earned_from: Ganadas de
+  spent_on: Gastadas en
+  times: "{n}×"
+  earned_stoke: Avivamientos
+  earned_relight: Reencendidos
+  earned_burn: Quema de pegatinas sobrantes
+  earned_event: Eventos
+  earned_spark: Chispas capturadas
+  earned_mile: Hitos de racha
+  earned_refund: Reembolsos por títulos retirados
+  spent_shape: Formas de fuego
+  spent_flame: Colores de llama
+  spent_hearth: El Hogar
+  spent_goal: Objetivo semanal del comerciante
+  spent_alt: Arte alternativo
+  spent_booster: Potenciadores
+  spent_look: Cubiertas y marcos
+  spent_figure: Personajes
+  spent_title: Títulos
+  spent_ember: Estilos de brasa
+  spent_shiny: Logros brillantes
+  spent_event: Caravanas y leña seca
+  spent_reroll: Relanzamientos
+  event_kindling: Leña seca
+  figure_21: Cuervo
+  figure_22: Médicos de la plaga
+  figure_24: Bebé dragón
+  figure_25: Búho nival
+  ember_petals: Pétalos
+  ember_stars: Estrellas
+  ember_snow: Nieve
+  ember_fireflies: Luciérnagas
+  ember_runes: Runas
+  note: Los días están en UTC y se conservan durante {days} días. Las monedas de una caravana cuentan una vez comprada; las monedas que devolvió no cuentan ni como ganadas ni como gastadas.
 usage_card:
   loading: Cargando…
   failed: 'Las cifras de uso no se pudieron cargar: {error}'
