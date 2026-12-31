@@ -54,7 +54,8 @@
 //     take one safe handful of what it leaves (DRAGON_HANDFUL). The oil is left alone.
 //   - 👤 Whose shadow? (owner, 2026-12-31): for SHADOW_MS a sticker's shadow stands by the fire, with
 //     four names (api/_lantern_shade.js). One guess each (REWARD.shadow), nobody sees the others';
-//     then it lights up, and right guesses get what the cat's do. The oil is left alone
+//     then it lights up, and right guesses get the cat's coins and a share of a sticker pool that
+//     every guess adds to (shadowChance). The oil is left alone.
 //   - 🐈 The hiding cat (owner, 2026-12-29): for CAT_MS a cat hides behind one of four things, and
 //     its tail pops up now here, now there, but most behind the one it likes (catPeeks). One guess
 //     each (REWARD.cat). Then it comes out, and those who guessed right get CAT_BONUS and a chance
@@ -249,8 +250,18 @@ export const CAT_MS = 3 * MIN;
 export const CAT_PLACES = PLACES.map((p) => p.id);
 export const CAT_BONUS = { coins: 10, sticker: 0.1 };
 const CAT_SHOW_MS = 2 * MIN;
-/** Whose shadow: how long it stands there (a right guess gets what the cat's does: CAT_BONUS). */
+/** Whose shadow: how long it stands there (a right guess gets the cat's coins: CAT_BONUS). */
 export const SHADOW_MS = 2 * MIN;
+/**
+ * Its stickers (owner, 2026-12-31), in %: a pool each player who guesses adds SHADOW_ADDS to, up to
+ * 100, shared among the right guesses, SHADOW_MOST each at most. So the harder it was, the better a
+ * right guess's chance.
+ */
+export const SHADOW_ADDS = 10;
+export const SHADOW_MOST = 60;
+/** A right guess's chance of a sticker (0–1), of `guessed` players who guessed and `right` right. */
+export const shadowChance = (guessed, right) =>
+  right > 0 ? Math.min(SHADOW_MOST, Math.min(100, guessed * SHADOW_ADDS) / right) / 100 : 0;
 /**
  * Where its tail pops up each time, a digit each: of every five, three where it is (`home`) and two
  * elsewhere, mixed. So the first one seen is right more often than not, and a few of them tell.
@@ -284,7 +295,11 @@ const wonBy = (ev) => {
   const { faves } = worksCount(ev);
   return ev.by.filter((x) => faves.includes(x.c));
 };
-const bonusOf = (ev) => (GUESSED.includes(ev.kind) ? CAT_BONUS : WORKS_BONUS);
+const bonusOf = (ev) => {
+  if (ev.kind === 'shadow')
+    return { ...CAT_BONUS, sticker: shadowChance(ev.by.length, wonBy(ev).length) };
+  return GUESSED.includes(ev.kind) ? CAT_BONUS : WORKS_BONUS;
+};
 /** The stage it's at (0 pale, 1 golden, 2 brown), burnt or not. */
 export const mallowStage = (ev, now) =>
   Math.max(0, ev.turns.filter((ms) => now >= ev.at + ms).length - 1);
@@ -1966,8 +1981,9 @@ export function flownWorks(b, now, { rand = Math.random, stickers = STICKERS } =
   if (!['works', ...GUESSED].includes(ev?.kind) || now < ev.until || !unsettled(b, now))
     return null;
   const gifts = [];
+  const { sticker: chance } = bonusOf(ev);
   for (const who of wonBy(ev)) {
-    if (!(rand() < bonusOf(ev).sticker)) continue;
+    if (!(rand() < chance)) continue;
     const s = rollSticker(rand, stickers);
     gifts.push({ uid: who.uid, name: who.name, sticker: s.id, rarity: s.rarity });
   }

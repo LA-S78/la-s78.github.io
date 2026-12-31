@@ -110,7 +110,8 @@ There are two places to test:
       follows, and Kek's press is the ride.
 - [ ] **Whose shadow?:** test panel **Whose shadow? now**: a black outline stands in a warm light left
       of the fire, with four names. One guess each (+10 XP), and nobody's guess shows. After 2 minutes
-      it lights up as the sticker, the right name turns green, and right guesses get 10 coins. In
+      it lights up as the sticker, the right name turns green, and right guesses get 10 coins (and,
+      in a real one, a share of the sticker pool: 10% a player who guessed, 60% each at most). In
       Discord: four buttons, the shadow in the picture, then the sticker.
 - [ ] **Hiding cat:** test panel **Hiding cat now**: a barrel, a sack, a crate and a basket stand in
       front of the fire, and a tail pops up behind one every few seconds, most behind the same one.
