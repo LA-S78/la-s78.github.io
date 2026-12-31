@@ -7,7 +7,7 @@
 /** The strip: how many pictures, and the size of one. */
 export const ICE = { n: 16, w: 300, h: 340 };
 /** The sticker in the block, of a picture's size: from the left and the bottom, its room. */
-export const INSIDE = { left: 0.13, bottom: 0.1, w: 0.54, h: 0.62 };
+export const INSIDE = { left: 0.2, bottom: 0.13, w: 0.54, h: 0.56 };
 /** The picture for this much melted (0–100). */
 export const iceFrame = (melt) =>
   Math.min(ICE.n - 1, Math.max(0, Math.round((melt / 100) * (ICE.n - 1))));
@@ -31,7 +31,7 @@ const some = (i) => {
   return x - Math.floor(x);
 };
 /** The block's top edge and its sides at the front, as it melts (parts of a picture). */
-const topAt = (m) => 0.19 + 0.4 * m;
+const topAt = (m) => 0.19 + 0.33 * m;
 const LEFT = 0.12;
 const RIGHT = 0.68;
 const FLOOR = 0.92;

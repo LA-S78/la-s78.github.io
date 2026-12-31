@@ -3546,10 +3546,10 @@ dialog.ln-other[open] {
 }
 .ln-ice img {
   position: absolute;
-  left: 13%;
-  bottom: 10%;
+  left: 20%;
+  bottom: 13%;
   width: 54%;
-  height: 62%;
+  height: 56%;
   object-fit: contain;
   object-position: 50% 100%;
 }
