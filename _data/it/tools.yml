@@ -2302,6 +2302,18 @@ press_timing:
   long_session: 'In sessioni lunghe: {early} nella prima ora, {late} dopo tre ore.'
   fast_count: 'Sotto 0,2 secondi, più rapido di quanto la maggior parte delle persone riesca a reagire: {n} di {all}.'
   slowest: Il più lento ha impiegato {n}.
+  sign_steady: 'I clic prima che appaia un adesivo sono regolari come quelli di una macchina: variano di {n}.'
+  sign_script: 'Ritiro senza una pressione reale: {n}.'
+  how_title: Come premono (sito web e Attività)
+  how_seen: Il pulsante era solitamente sullo schermo da {n}.
+  how_rapid: 'Clic rapidi prima del ritiro: {n} su {all} ritiri, solitamente ogni {each}.'
+  how_evenly: Il tempo tra quei clic varia di {n}. Una mano di solito varia di 0,010 s o più, un semplice auto-clicker molto meno.
+  how_single: Una pressione alla volta, nessun clic rapido.
+  how_key: 'Premuto con la tastiera: {n}.'
+  how_real: Ogni ritiro proviene da una pressione reale, per quanto il browser possa rilevare. Anche i programmi auto-clicker sembrano reali.
+  how_script: 'Nessuna pressione reale dietro {n} su {all} ritiri: uno script nella pagina o uno strumento di accessibilità.'
+  how_untold: 'Ritiri senza questi dettagli: {n}. Le pagine aperte prima dell''aggiornamento non li inviano, così come uno script che funziona senza la pagina.'
+  how_none: Ancora nessun dettaglio. Le pagine aperte prima dell'aggiornamento non li inviano, così come uno script che funziona senza la pagina.
   hours_title: Ore di attività (UTC)
   hours_of_day: 'Ore di attività: {n} su 24'
   places_title: Tempo abituale per luogo
