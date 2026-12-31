@@ -1321,7 +1321,7 @@ export const countMileClaim = (env = process.env) =>
 
 /** 🏅 Claim, on the card or in the private album and profile: a private answer, with any sticker. */
 async function doMile(ctx, { uid, name, site, id }) {
-  const out = await claimMile({ uid, name, id });
+  const out = await claimMile({ uid, name, avatar: avatarUrl(ctx.interaction), id });
   if (out.result === 'ok') await countMileClaim();
   const text = mileNotice(out).join('\n');
   if (!out.sticker) return sendEphemeralMessage(ctx.res, text);
@@ -2424,7 +2424,7 @@ async function doMerge(ctx, { uid, name, rarity, shiny, site }) {
     ...earnedLines(out.achieved),
   ].join('\n');
   // The card and the menus at once; the merge plays in the channel's message
-  await announceMerge({ name, from: rarity, out, site });
+  await announceMerge({ uid, name, avatar: avatarUrl(ctx.interaction), from: rarity, out, site });
   return updateWith(ctx, {
     content: next.content,
     embeds: [
@@ -2463,7 +2463,7 @@ async function doBurn(ctx, { uid, name, id, shiny, site }) {
     embeds: [],
   });
   // The menus back at once; the burn plays in the channel's message (api/_lantern_announce.js)
-  await announceBurn({ uid, name, out, site });
+  await announceBurn({ uid, name, avatar: avatarUrl(ctx.interaction), out, site });
   return updateWith(ctx, back(next));
 }
 

@@ -1771,6 +1771,21 @@ export function actOf(kind, { name, avatar, uid, tab }, more = {}) {
   };
 }
 
+/**
+ * Something done away from the fire (a spare burned, a merge, a streak reward claimed), told to
+ * the open pages for their live feed alone (owner, 2026-12-31: the site didn't show others
+ * merging or burning). Its own kind of news: the beacon hasn't changed, so it isn't read or sent.
+ * Nothing without Ably; finished after the answer where Vercel allows.
+ */
+export async function announceAct(act, { env = process.env } = {}) {
+  const cfg = pushConfig(env);
+  if (!cfg) return;
+  const job = publishBoard(cfg, lanternChannel(env), { act }, 'act');
+  const waitUntil = getWaitUntil();
+  if (waitUntil) waitUntil(job);
+  else await job;
+}
+
 /** A Discord picture address of this player's own (or Discord's default ones), else false. */
 export function ownAvatar(url, uid) {
   if (!AVATAR.test(String(url || '')) || !/^\d{1,25}$/.test(String(uid || ''))) return false;

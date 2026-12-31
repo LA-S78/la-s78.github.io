@@ -25,6 +25,8 @@
 import { store } from './_map_session.js';
 import { countCmds } from './_lantern_stats.js';
 import {
+  actOf,
+  announceAct,
   currentStickers,
   fuelAt,
   lanternPrefix,
@@ -194,6 +196,8 @@ const cardKey = (env) => `${lanternPrefix(env)}mile-card`;
 export async function claimMile({
   uid,
   name,
+  avatar = '',
+  tab = '',
   id = '',
   now = Date.now(),
   rand = Math.random,
@@ -240,6 +244,7 @@ export async function claimMile({
     { env },
   );
   if (Number(ok) !== 1) return { result: 'already' };
+  await announceAct(actOf('mile', { uid, name, avatar, tab }), { env });
   const out = {
     result: 'ok',
     day: ready.day,
