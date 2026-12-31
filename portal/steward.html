@@ -5,7 +5,7 @@ title: Steward Tools
 title_key: "steward.page_title"
 permalink: /steward.html
 lang: "en"
-strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_seasons, board_pings, sticker_check, sticker_new, lantern_engage, press_timing, lantern_access, key_maker, usage_card]
+strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_seasons, board_pings, sticker_check, sticker_new, lantern_engage, press_timing, lantern_access, key_maker, usage_card, crash_card]
 ---
 
 <!-- The Stewards' own page (owner request, 2026-11-20): what's waiting for them, and a live
@@ -110,6 +110,8 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       <div class="st-grid">
       <!-- What the site's services cost this month (js/usage-card.js) -->
       <section class="st-card st-stickers" id="st-plan-usage" data-fold="costs"></section>
+      <!-- What broke on people's screens (js/crash-card.js) -->
+      <section class="st-card st-stickers" id="st-crashes" data-fold="crashes"></section>
       <!-- Keys and secrets for Vercel, made in the browser (js/key-maker.js) -->
       <section class="st-card st-stickers" id="st-key-maker" data-fold="key-maker"></section>
       <!-- The tracker's requests used today -->
@@ -141,6 +143,17 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
 <script src="/js/lantern-access.js"></script>
 <script src="/js/key-maker.js"></script>
 <script src="/js/usage-card.js"></script>
+<script src="/js/crash-card.js"></script>
+{% comment %} The pages' titles, for the page crashes card {% endcomment %}
+<script type="application/json" id="st-page-names">{
+{%- assign ui_pages = site.data[site.active_lang].ui.pages %}
+{%- for p in site.pages %}
+{%- assign name = ui_pages[p.page_key].title | default: p.title %}
+{%- if p.title_key %}{% assign name = p.title_key | t | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&amp;', '&' %}{% endif %}
+{%- assign last = p.url | slice: -1 %}
+{%- if name and p.page_key != 'home' and p.url != '/' %}
+{% if last == '/' %}{{ p.url | append: 'index.html' | jsonify }}{% else %}{{ p.url | jsonify }}{% endif %}: {{ name | strip_html | jsonify }},{% endif %}{% endfor %}
+"/index.html": {{ "crash_card.home" | t | jsonify }}}</script>
 <script>
   (function () {
     const $ = (s) => document.getElementById(s);
@@ -832,6 +845,12 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       if (!keyMaker) keyMaker = window.KeyMaker.mount($('st-key-maker'));
       // And the costs card
       if (!planUsage) planUsage = window.UsageCard.mount($('st-plan-usage'), { ask });
+      // And what broke on people's screens
+      if (!crashes)
+        crashes = window.CrashCard.mount($('st-crashes'), {
+          ask,
+          pages: JSON.parse($('st-page-names').textContent),
+        });
       // The migration tool loads its own data (its rows can be long)
       if (!migration) {
         migration = window.MigrationTool.mount($('st-migration'), {
@@ -856,6 +875,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       }
     }
     let folds = null;
+    let crashes = null;
     let migration = null;
     let pauses = null;
     let mapSeasons = null;
