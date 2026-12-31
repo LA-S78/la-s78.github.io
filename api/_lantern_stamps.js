@@ -38,7 +38,7 @@ export const KINDS = [
   { kind: 'birthday', on: '12-14' },
   { kind: 'christmas', on: '12-25' },
 ];
-/** Those with a picture: images/lantern/stamps/<id>.webp (the book's), <id>-edge.webp (elsewhere). */
+/** Those with a picture: images/lantern/stamps/<id>-edge.webp. */
 const PICTURES = new Set(['first-2027']);
 
 /** A year's stamps: [{ id, kind, year, date: 'YYYY-MM-DD' }]. */

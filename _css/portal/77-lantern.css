@@ -4642,9 +4642,13 @@ button.ln-stamp-art:focus-visible {
   outline: 2px solid #8a6939;
   outline-offset: 2px;
 }
+/* (its white edge reaches past the space, so the stamp itself fills the outline of an empty one) */
 .ln-stamp-art img {
-  display: block;
-  width: 100%;
+  position: absolute;
+  top: -0.7%;
+  left: -1.5%;
+  width: 103.4%;
+  max-width: none;
   height: auto;
   filter: drop-shadow(0 2px 3px rgba(34, 17, 0, 0.5));
 }

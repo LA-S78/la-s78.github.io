@@ -5779,9 +5779,8 @@ function today() {
 }
 const stampList = () => (realData()?.stamps || []).flatMap((y) => y.stamps);
 const stampName = (s) => t('stamp_name', { name: s.name, year: s.date.slice(0, 4) });
-const stampSrc = (s) => `/images/lantern/stamps/${encodeURIComponent(s.id)}.webp`;
-/** The same with a sticker's white edge: everywhere but in the stamp book (owner, 2026-12-31). */
-const stampEdged = (s) => stampSrc(s).replace(/\.webp$/, '-edge.webp');
+/** Its picture, with a sticker's white edge (owner, 2026-12-31). */
+const stampSrc = (s) => `/images/lantern/stamps/${encodeURIComponent(s.id)}-edge.webp`;
 /** A stamp's date, in words ("1 January", with its year if `year`). */
 const stampDate = (s, year = false) =>
   new Intl.DateTimeFormat(lang() === 'en' ? 'en-GB' : lang(), {
@@ -5876,7 +5875,7 @@ function drawStamps() {
     if (s.at)
       return `<li class="ln-stamp is-held"><button type="button" class="ln-stamp-art" data-stamp="${esc(s.id)}" aria-label="${esc(name)}">${
         s.pic
-          ? `<img src="${stampSrc(s)}" alt="" width="850" height="780" loading="lazy" decoding="async">`
+          ? `<img src="${stampSrc(s)}" alt="" width="879" height="798" loading="lazy" decoding="async">`
           : `<i></i><em>${esc(name)}</em>`
       }</button>${under}</li>`;
     const away = Math.round((Date.parse(s.date) - Date.parse(day)) / 86400000);
@@ -5911,7 +5910,7 @@ function inspectStamp(id) {
   const name = stampName(s);
   dlg.classList.remove('is-shiny');
   $('ln-inspect-art').innerHTML = s.pic
-    ? `<img src="${stampEdged(s)}" alt="">`
+    ? `<img src="${stampSrc(s)}" alt="">`
     : `<div class="ln-stamp is-held"><div class="ln-stamp-art"><i></i></div></div>`;
   $('ln-inspect-name').textContent = name;
   const n = state.stampCounts?.[id];
@@ -5930,7 +5929,7 @@ function inspectStamp(id) {
   box.hidden = !s.pic;
   const inDiscord = document.documentElement.classList.contains('in-discord');
   box.innerHTML = s.pic
-    ? `<a class="btn ln-dl-btn" href="${inDiscord ? 'https://la-s78.app' : ''}${stampEdged(s)}" download="${esc(name)}.webp"${inDiscord ? ' target="_blank" rel="noopener"' : ''}>${ic('download')}${esc(t('download'))}</a>`
+    ? `<a class="btn ln-dl-btn" href="${inDiscord ? 'https://la-s78.app' : ''}${stampSrc(s)}" download="${esc(name)}.webp"${inDiscord ? ' target="_blank" rel="noopener"' : ''}>${ic('download')}${esc(t('download'))}</a>`
     : '';
   say([], '', 'ln-inspect-toast');
   if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
@@ -6203,7 +6202,7 @@ function notice(toast, lines, tone = '', pics = []) {
       const s = stampList().find((x) => x.id === stamp);
       if (s?.pic && stampRows[n] != null)
         picFor[stampRows[n]].push(
-          `<img class="ln-toast-pic is-stamp" src="${stampEdged(s)}" alt="" width="88" height="80">`,
+          `<img class="ln-toast-pic is-stamp" src="${stampSrc(s)}" alt="" width="88" height="80">`,
         );
     });
   for (const img of imgs) {

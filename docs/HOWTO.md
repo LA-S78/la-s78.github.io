@@ -874,14 +874,13 @@ alliance's list on the tracker (one more tracker request a day for each guest al
 The stamp book's days and rules are in `api/_lantern_stamps.js`. A stamp is given on its day
 whether or not its picture is ready, and shows as a plain brown stamp with its name until it is.
 
-1. Cut the stamp out (nothing round it), on a transparent picture of 850 × 780. The stamp itself
-   is at the right, 84 pixels in from the left edge; the postmark hangs over into that space.
-2. Save it as `images/lantern/stamps/<kind>-<year>.webp`, such as `spring-2027.webp`. The kinds are
-   in `KINDS`: first, spring, midsummer, halloween, birthday, christmas.
-3. Save a second one with a sticker's white edge (about 21 pixels round the stamp and its postmark)
-   as `images/lantern/stamps/<kind>-<year>-edge.webp`. The stamp book shows the first; the pop-up,
-   its download, the page's cards and Discord show this one.
-4. Add its name (`spring-2027`) to `PICTURES` in `api/_lantern_stamps.js`.
+1. Cut the stamp out with a sticker's white edge, on a transparent picture of 879 × 798. The stamp
+   itself is at the right, 96 pixels in from the left; the postmark hangs over into that space. The
+   edge is 21 pixels round both and touches the picture's sides, so the stamp fills the outline of
+   an empty space in the book.
+2. Save it as `images/lantern/stamps/<kind>-<year>-edge.webp`, such as `spring-2027-edge.webp`. The
+   kinds are in `KINDS`: first, spring, midsummer, halloween, birthday, christmas.
+3. Add its name (`spring-2027`) to `PICTURES` in `api/_lantern_stamps.js`.
 
 A picture belongs to one year, as its postmark carries the date.
 
