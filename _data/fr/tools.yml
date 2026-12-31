@@ -1090,7 +1090,6 @@ map_planner:
   compare_label: Comparer le plan avec la carte en direct
   show_live: En direct
   show_plan: Mon plan
-  show_session: Session
   discard: Abandonner
   discard_confirm: Abandonner vos modifications prévues ({n}) ? Cette action est irréversible.
   discard_ok: Abandonner le plan
@@ -1232,7 +1231,6 @@ map_planner:
   session_pick_for: Choisir pour {tag}
   session_picked: Choisi pour {tag}.
   session_at_most: "{tag} a atteint son maximum de cases ({n})."
-  session_look_pick: Passez sur « Session » pour choisir.
   session_here_count: "{n} ici"
   session_steward: Intendant
   session_month_use: 'Ce mois-ci : {n} % du quota gratuit pour planifier ensemble utilisés.'

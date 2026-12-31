@@ -1103,7 +1103,6 @@ map_planner:
   compare_label: Сравнить план с текущей картой
   show_live: Карта
   show_plan: Мой план
-  show_session: Сессия
   discard: Сбросить
   discard_confirm: Сбросить запланированные изменения ({n})? Вернуть их будет нельзя.
   discard_ok: Сбросить план
@@ -1247,7 +1246,6 @@ map_planner:
   session_pick_for: Выбрать для {tag}
   session_picked: Выбрано для {tag}.
   session_at_most: У {tag} уже максимум клеток ({n}).
-  session_look_pick: Переключитесь на «Сессия», чтобы выбирать.
   session_here_count: "{n} здесь"
   session_steward: Стюард
   session_month_use: В этом месяце использовано {n}% бесплатного лимита совместного планирования.

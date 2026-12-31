@@ -637,6 +637,66 @@ svg #layer1 path:hover {
   font-size: 0.75rem;
 }
 
+/* An officer's bar has only Leave: it stays at the end of the line */
+.map-session-turn.is-officer {
+  flex-wrap: nowrap;
+}
+.map-session-turn.is-officer .map-session-leave {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* An open board this person hasn't joined (js/map-session.js strip): one line over the normal
+   map, two on phones, with Join at the end */
+.map-session-row.map-session-strip {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+.map-session-strip.is-mine {
+  border-radius: var(--control-radius);
+  outline: 2px solid var(--accent-color);
+}
+.map-session-strip-text {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 2px 12px;
+  min-width: 0;
+}
+.map-session-strip-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.map-session-strip-here,
+.map-session-strip-news {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+.map-session-strip-news {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.map-session .map-session-join {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 4px 16px;
+  border-color: var(--accent-color);
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+@media (max-width: 639px) {
+  .map-session-strip-text {
+    flex-wrap: wrap;
+  }
+  .map-session-strip-head {
+    flex-basis: 100%;
+  }
+}
+
 /* During a session (js/map.js showBoard): the season and the planner's own buttons are locked,
    so they're hidden; the views stay, and Session / Live / My plan compares the board with the
    live map and this device's plan; a Steward keeps the "Change to" box, and Submit Plan to

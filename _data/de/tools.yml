@@ -1090,7 +1090,6 @@ map_planner:
   compare_label: Plan mit der Live-Karte vergleichen
   show_live: Live
   show_plan: Mein Plan
-  show_session: Sitzung
   discard: Verwerfen
   discard_confirm: Deine geplanten Änderungen ({n}) verwerfen? Das kann nicht rückgängig gemacht werden.
   discard_ok: Plan verwerfen
@@ -1232,7 +1231,6 @@ map_planner:
   session_pick_for: Wählen für {tag}
   session_picked: Für {tag} gewählt.
   session_at_most: "{tag} hat die Höchstzahl an Feldern erreicht ({n})."
-  session_look_pick: Wechsle zu „Sitzung“, um zu wählen.
   session_here_count: "{n} hier"
   session_steward: Steward
   session_month_use: 'Diesen Monat: {n} % des kostenlosen Kontingents für gemeinsames Planen verbraucht.'

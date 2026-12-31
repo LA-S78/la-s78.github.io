@@ -1090,7 +1090,6 @@ map_planner:
   compare_label: Confronta il piano con la mappa live
   show_live: Live
   show_plan: Il mio piano
-  show_session: Sessione
   discard: Scarta
   discard_confirm: Scartare le modifiche pianificate ({n})? Questa operazione è irreversibile.
   discard_ok: Scarta piano
@@ -1232,7 +1231,6 @@ map_planner:
   session_pick_for: Scegli per {tag}
   session_picked: Scelto per {tag}.
   session_at_most: "{tag} ha già il massimo di caselle ({n})."
-  session_look_pick: Passa a “Sessione” per scegliere.
   session_here_count: "{n} qui"
   session_steward: Steward
   session_month_use: 'Questo mese: usato il {n}% della quota gratuita per pianificare insieme.'

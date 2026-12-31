@@ -109,6 +109,7 @@ const state = {
   season: 0, // the map the board is for (the page's season)
   every: 0, // the wait before the next check (grows while nothing changes)
   rev: 0,
+  joined: '', // the board this person joined (sessionId): kept for this tab
   board: null, // as the server sent it: { season, by, at, order, changes, turn, log }
   here: [],
   steward: false,
@@ -174,6 +175,44 @@ function leftFullscreen() {
     return false;
   }
 }
+// An open board waits in a strip above the map until someone joins it (owner, 2026-12-30: it took
+// over the map of every R4, R5 and Steward, so it couldn't stay open for good). Kept for this
+// tab, so a reload or another page and back stays on the board.
+const JOIN_KEY = 'map-board-joined';
+function joined() {
+  const id = sessionId();
+  if (!id) return false;
+  if (state.joined === id) return true;
+  try {
+    if (sessionStorage.getItem(JOIN_KEY) === id) state.joined = id;
+  } catch {
+    // storage refused: this page only
+  }
+  return state.joined === id;
+}
+function setJoined(on) {
+  state.joined = on ? sessionId() : '';
+  try {
+    if (on) sessionStorage.setItem(JOIN_KEY, state.joined);
+    else sessionStorage.removeItem(JOIN_KEY);
+  } catch {
+    // storage refused: this page only
+  }
+}
+/** Onto the board, or back to this person's own map (the board stays open for the rest). */
+function join(on) {
+  setJoined(on);
+  state.setup = false;
+  state.lastHere = 0;
+  applyBoard();
+  presence();
+  render(true);
+  container()
+    ?.querySelector(`.map-session [data-session="${on ? 'leave' : 'join'}"]`)
+    ?.focus({ preventScroll: true });
+  if (!state.pushed) schedule(0); // counted among those here at once
+}
+
 function openFullscreen() {
   const id = sessionId();
   if (!inActivity || !id || state.fullFor === id) return;
@@ -196,7 +235,7 @@ document.addEventListener('map:fullscreen', (e) => {
 });
 
 function applyBoard() {
-  if (!state.board) {
+  if (!joined()) {
     if (boardShown()) {
       hideBoard();
       closeOwnFullscreen();
@@ -278,17 +317,19 @@ function cardAction() {
     box.className = 'info-action';
     card.append(box);
     box.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-pick]');
-      if (btn && !btn.disabled) pick(btn.dataset.pick);
+      const btn = e.target.closest('button[data-pick], button[data-unpick]');
+      if (!btn || btn.disabled) return;
+      if (btn.dataset.unpick) unpick(btn.dataset.unpick);
+      else pick(btn.dataset.pick);
     });
   }
   const square = heldTerritory();
   const t = turnState();
   let html = '';
-  if (square && state.board && t && !state.steward && state.me.officer) {
+  if (square && joined() && t && !state.steward && state.me.officer) {
     const look = boardLooking();
     if (look && look !== 'board') {
-      html = `<span class="info-action-note">${esc(tm('session_look_pick'))}</span>`;
+      html = `<span class="info-action-note">${esc(tm('board_look_pick'))}</span>`;
       if (box.innerHTML !== html) box.innerHTML = html;
       return;
     }
@@ -296,20 +337,38 @@ function cardAction() {
       getCityOwner(square) === state.me.tag &&
       (state.pending[square] || state.board.changes?.[square]?.to === state.me.tag);
     const problem = mine ? tm('session_picked', { tag: state.me.tag }) : pickProblem(square);
+    const back = mine && mayUnpick(square);
     html = problem
-      ? `<span class="info-action-note${mine ? ' is-done' : ''}">${esc(problem)}</span>`
+      ? `<span class="info-action-note${mine ? ' is-done' : ''}">${esc(problem)}</span>${back ? `<button type="button" class="draft-btn" data-unpick="${esc(square)}"${state.picking ? ' disabled' : ''}>${esc(tm('board_take_back'))}</button>` : ''}`
       : `<button type="button" class="draft-btn info-pick" data-pick="${esc(square)}"${state.picking ? ' disabled' : ''}>${esc(tm('session_pick_for', { tag: state.me.tag }))}</button>`;
   }
   if (box.innerHTML !== html) box.innerHTML = html;
 }
 
-async function pick(square) {
+/**
+ * Whether this officer may take the pick back: their alliance's, in the server's copy. When
+ * alliances take turns, only the latest change (the server checks the turn hasn't moved on).
+ */
+function mayUnpick(square) {
+  const c = state.board.changes?.[square];
+  if (!c?.pick || c.to !== state.me.tag || state.pending[square] !== undefined) return false;
+  const t = turnState();
+  if (t.paused) return false;
+  const last = state.board.log?.[0];
+  return t.mode === 'free' || (last?.kind === 'pick' && last.square === square);
+}
+
+const pick = (square) => officerChange('map-session-pick', square, state.me.tag);
+/** The square as it was before the pick: free (only unclaimed squares can be picked). */
+const unpick = (square) => officerChange('map-session-unpick', square, 'Unclaimed');
+
+async function officerChange(action, square, to) {
   state.picking = true;
-  state.pending[square] = state.me.tag;
+  state.pending[square] = to;
   delete state.sent[square];
   applyBoard();
   cardAction();
-  const r = await api('POST', { action: 'map-session-pick', square }).catch(() => null);
+  const r = await api('POST', { action, square }).catch(() => null);
   state.picking = false;
   if (!r?.ok) failed(square, r);
   else saved(square, r);
@@ -355,7 +414,10 @@ async function poll() {
   state.pollsSinceHere += 1;
   const hereDue = state.board && Date.now() - state.lastHere >= HERE_MS;
   if (hereDue) {
-    Object.assign(query, { here: '1', polls: String(state.pollsSinceHere), avatar: avatar() });
+    // Not joined: who's on it, without being counted among them
+    query.polls = String(state.pollsSinceHere);
+    query.here = joined() ? '1' : 'look';
+    if (joined()) query.avatar = avatar();
   }
   let r = null;
   try {
@@ -408,6 +470,7 @@ async function poll() {
 /** The board from the server (a check, or a live update): shown, with our own picks settled. */
 function takeBoard(j) {
   const had = Boolean(state.board);
+  const was = joined();
   state.board = j.board;
   // Our own squares are in the server's copy now
   // …or were, and someone has changed or undone them since (2026-12-24: a square of ours
@@ -431,6 +494,7 @@ function takeBoard(j) {
     if (j.board && !state.pushed) state.lastHere = 0; // who's here at once
     state.setup = false;
   }
+  if (was !== joined()) presence(); // the board joined was closed
   applyBoard();
 }
 
@@ -554,10 +618,22 @@ async function startPush() {
         render();
       })
       .catch(() => {});
+  live.refreshHere = refreshHere;
   channel.presence.subscribe(refreshHere).catch(() => {});
-  channel.presence
-    .enter({ name: userName(), avatar: avatar(), tag: state.me.tag, steward: state.steward })
-    .then(refreshHere)
+  if (joined()) presence();
+  else refreshHere();
+}
+
+/** Counted among those on the board only once joined (and no longer after Leave). */
+function presence() {
+  const live = state.live;
+  if (!live?.channel) return;
+  const p = live.channel.presence;
+  (joined()
+    ? p.enter({ name: userName(), avatar: avatar(), tag: state.me.tag, steward: state.steward })
+    : p.leave()
+  )
+    .then(live.refreshHere)
     .catch(() => {});
 }
 
@@ -617,6 +693,7 @@ function scrollOrder(bar, scrolled) {
 /** Whether this page should check often: Stewards, and officers whose alliance may pick now. */
 function busy() {
   const t = turnState();
+  if (!joined()) return false;
   if (state.steward) return true;
   if (!t || t.done || !state.me.officer) return false;
   return t.mode === 'free' || t.turn?.tag === state.me.tag;
@@ -672,6 +749,8 @@ async function start(form) {
   } else {
     state.board = r.json.board;
     state.rev = r.json.rev;
+    setJoined(true); // whoever opens it is on it
+    presence();
     state.lastHere = 0;
     state.setup = false;
     applyBoard();
@@ -793,7 +872,45 @@ function logLine(e) {
   const vars = { tag: e.tag || '', by: e.by || '', square: e.square ? squareName(e.square) : '' };
   if (e.kind === 'settings') vars.mode = tm(`session_mode_${e.mode}`);
   if (e.n !== undefined) vars.n = e.n;
+  if (e.kind === 'unpick') return tm('board_log_unpick', vars);
+  if (e.kind === 'undo' && e.was === 'unpick') return tm('board_log_unpick_undone', vars);
   return tm(`session_log_${e.kind}`, vars);
+}
+
+/** "5 minutes ago", in the page's language. */
+function ago(at) {
+  const rtf = new Intl.RelativeTimeFormat(document.documentElement.lang || 'en', {
+    numeric: 'auto',
+    style: 'short',
+  });
+  const min = Math.round((at - (Date.now() + state.clock)) / 60000);
+  if (min > -1) return rtf.format(0, 'minute');
+  if (min > -60) return rtf.format(min, 'minute');
+  if (min > -1440) return rtf.format(Math.round(min / 60), 'hour');
+  return rtf.format(Math.round(min / 1440), 'day');
+}
+
+/** The strip over the normal map while a board is open and this person isn't on it. */
+function strip(b, t, mineNow) {
+  const last = b.log?.[0];
+  // Whose turn it is when alliances take turns, else the latest change
+  const news = state.full
+    ? tm('session_month_full')
+    : state.failing
+      ? tm('board_failed')
+      : t && (t.mode !== 'free' || t.paused || t.done)
+        ? turnLine(t)
+        : last
+          ? `${logLine(last)} ${last.at ? ago(last.at) : ''}`
+          : turnLine(t);
+  return `<div class="map-session-row map-session-strip${mineNow && t.mode !== 'free' ? ' is-mine' : ''}">
+    <span class="map-session-strip-text">
+      <span class="map-session-strip-head">${ic('users')}<strong>${esc(tm('board_name'))}</strong><span class="map-session-strip-here">${esc(tm('session_here_count', { n: state.here.length }))}</span></span>
+      <span class="map-session-strip-news" title="${esc(news)}">${esc(news)}</span>
+      <span class="map-session-timer">${esc(countdown(t))}</span>
+    </span>
+    <button type="button" class="draft-btn map-session-join" data-session="join" title="${esc(tm('board_join_help'))}">${esc(tm('board_join'))}</button>
+  </div>`;
 }
 
 /**
@@ -834,6 +951,13 @@ function render(force = false) {
   if (!force && state.setup && bar.querySelector('form')) return;
   const b = state.board;
   const t = b?.turn;
+  const mineNow =
+    t &&
+    !t.done &&
+    !t.paused &&
+    !state.steward &&
+    state.me.officer &&
+    (t.mode === 'free' || t.turn?.tag === state.me.tag);
   let html;
   if (!b && state.full) {
     html = `<div class="map-session-row"><span class="map-session-note">${esc(tm('session_month_full'))}</span></div>`;
@@ -841,6 +965,8 @@ function render(force = false) {
     html = state.setup
       ? rulesForm(null, { starting: true })
       : `<div class="map-session-row"><button type="button" class="draft-btn map-session-start" data-session="start"${state.busy ? ' disabled' : ''}>${ic('users')}<span>${esc(tm('session_start'))}</span></button><span class="map-session-hint">${esc(tm('board_open_hint'))}</span></div>`;
+  } else if (!joined()) {
+    html = strip(b, t, mineNow);
   } else {
     // Who's here: a count that opens the list (owner: the faces' initials said nothing)
     const people = state.here.length
@@ -868,12 +994,6 @@ function render(force = false) {
           .map((e) => `<li>${esc(logLine(e))}</li>`)
           .join('')}</ol></details>`
       : '';
-    const mineNow =
-      t &&
-      !t.done &&
-      !state.steward &&
-      state.me.officer &&
-      (t.mode === 'free' || t.turn?.tag === state.me.tag);
     const season = tm(`season_${b.season}`);
     const about = `${tm('session_title', { season })} · ${tm('board_by', { name: b.by?.name || '' })}`;
     const note = state.full
@@ -885,7 +1005,7 @@ function render(force = false) {
           : '';
     // Two rows (owner, 2026-12-14: room for the map): whose turn it is, with the Steward's
     // buttons; then the alliances, who's here and what happened
-    html = `<div class="map-session-row map-session-turn${mineNow ? ' is-mine' : ''}">
+    html = `<div class="map-session-row map-session-turn${mineNow ? ' is-mine' : ''}${state.steward ? '' : ' is-officer'}">
       <span class="map-session-title" title="${esc(about)}">${ic('users')}<strong>${esc(season)}</strong>${state.pushed ? `<span class="map-session-live-dot" title="${esc(tm('board_live_on'))}"><span class="map-session-sr">${esc(tm('board_live_on'))}</span></span>` : ''}<span class="map-session-sr">${esc(about)}</span></span>
       <strong class="map-session-mode">${esc(tm(`session_mode_${t?.mode || 'rounds'}`))}</strong>
       <span class="map-session-turn-text">${esc(turnLine(t))}</span>
@@ -899,6 +1019,7 @@ function render(force = false) {
             }${t?.turn ? `<button type="button" class="draft-btn" data-session="skip">${esc(tm('session_skip'))}</button>` : ''}<button type="button" class="draft-btn" data-session="rules" aria-expanded="${state.setup}">${esc(tm('session_rules'))}</button><button type="button" class="draft-btn map-session-end" data-session="end" title="${esc(tm('board_close'))}">${ic('cross')}<span>${esc(tm('board_close'))}</span></button></span>`
           : ''
       }
+      <button type="button" class="draft-btn map-session-leave" data-session="leave" title="${esc(tm('board_leave_help'))}">${esc(tm('board_leave'))}</button>
     </div>
     ${state.setup && state.steward ? rulesForm(t, { starting: false }) : ''}
     <div class="map-session-row map-session-meta">
@@ -918,7 +1039,7 @@ function render(force = false) {
   for (const keep of open)
     bar.querySelector(`details[data-keep="${keep}"]`)?.setAttribute('open', '');
   scrollOrder(bar, scrolled);
-  bar.classList.toggle('is-open', Boolean(b));
+  bar.classList.toggle('is-open', Boolean(b) && joined());
   cardAction();
   bar.classList.toggle('is-failing', state.failing);
 }
@@ -927,7 +1048,8 @@ function onClick(e) {
   const btn = e.target.closest('button[data-session]');
   if (!btn || btn.disabled) return;
   const what = btn.dataset.session;
-  if (what === 'start' || what === 'rules') {
+  if (what === 'join' || what === 'leave') join(what === 'join');
+  else if (what === 'start' || what === 'rules') {
     state.setup = what === 'start' ? true : !state.setup;
     if (what === 'start') {
       // How much of the month is used, for the form (on the next check, at once)
@@ -1008,6 +1130,12 @@ function followSeason() {
  */
 function awake() {
   state.lastInput = Date.now();
+  if (state.paused && !joined()) {
+    // Not on the board: nothing to carry on with, so its strip just wakes up
+    state.paused = false;
+    schedule(0);
+    return;
+  }
   if (state.timer && !state.pushed && state.every > SLOW_MS * 2) schedule(SLOW_MS);
 }
 

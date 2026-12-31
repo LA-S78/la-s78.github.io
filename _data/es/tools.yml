@@ -1090,7 +1090,6 @@ map_planner:
   compare_label: Comparar el plan con el mapa en vivo
   show_live: En vivo
   show_plan: Mi plan
-  show_session: Sesión
   discard: Descartar
   discard_confirm: "¿Descartar tus cambios planificados ({n})? Esto no se puede deshacer."
   discard_ok: Descartar plan
@@ -1232,7 +1231,6 @@ map_planner:
   session_pick_for: Elegir para {tag}
   session_picked: Elegido para {tag}.
   session_at_most: "{tag} ya tiene el máximo de casillas ({n})."
-  session_look_pick: Cambia a «Sesión» para elegir.
   session_here_count: "{n} aquí"
   session_steward: Administrador
   session_month_use: 'Este mes: usado el {n} % del cupo gratuito para planificar juntos.'

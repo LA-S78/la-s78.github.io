@@ -494,7 +494,7 @@ board: close it at the end, and a test proposal is simply rejected.
    turn by tapping an alliance in the order, **Undo** and **Pause** / **Resume**.
 4. On a phone: turn it sideways, and try fullscreen both ways. Nothing should be hidden under
    Discord's buttons at the top, and every button should be easy to tap.
-5. Look at **Live**, **My plan** and (R4/R5) **Alliance plan**, then back to **Session**.
+5. Look at **Live**, **My plan** and (R4/R5) **Alliance plan**, then back to **Board**.
 6. Everyone leaves the Activity. A while later, an R4 opens it again: the board is still there.
    With live updates set up, everyone should see the green dot, and each pick should show on the
    other screens straight away.

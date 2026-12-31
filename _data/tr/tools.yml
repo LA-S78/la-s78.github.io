@@ -1090,7 +1090,6 @@ map_planner:
   compare_label: Planı canlı haritayla karşılaştır
   show_live: Canlı
   show_plan: Planım
-  show_session: Oturum
   discard: Sil
   discard_confirm: Planladığınız değişiklikler ({n}) silinsin mi? Bu işlem geri alınamaz.
   discard_ok: Planı sil
@@ -1232,7 +1231,6 @@ map_planner:
   session_pick_for: "{tag} için seç"
   session_picked: "{tag} için seçildi."
   session_at_most: "{tag} en fazla kare sayısına ({n}) ulaştı."
-  session_look_pick: Seçim yapmak için “Oturum”a geçin.
   session_here_count: Burada {n} kişi
   session_steward: Görevli
   session_month_use: 'Bu ay: birlikte planlama için ücretsiz hakkın %{n} kadarı kullanıldı.'

@@ -1103,7 +1103,6 @@ map_planner:
   compare_label: Порівняти план з поточною картою
   show_live: Поточна
   show_plan: Мій план
-  show_session: Сесія
   discard: Скинути
   discard_confirm: Скинути заплановані зміни ({n})? Повернути їх буде неможливо.
   discard_ok: Скинути план
@@ -1247,7 +1246,6 @@ map_planner:
   session_pick_for: Обрати для {tag}
   session_picked: Обрано для {tag}.
   session_at_most: У {tag} вже максимум клітинок ({n}).
-  session_look_pick: Перемкніться на «Сесія», щоб обирати.
   session_here_count: "{n} тут"
   session_steward: Стюард
   session_month_use: Цього місяця використано {n}% безкоштовного ліміту спільного планування.
