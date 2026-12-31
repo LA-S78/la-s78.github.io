@@ -137,7 +137,10 @@ public final class SiteLink extends Binder {
     return true;
   }
 
-  /** Asked again after each page: a page loaded in full has lost the last one's port. */
+  /**
+   * Asked again after each page, though a browser may give a port only to the first: the
+   * others use a link (ThemeActivity).
+   */
   private void ready(boolean nowTrusted, boolean nowLoaded) {
     boolean ask;
     synchronized (this) {
