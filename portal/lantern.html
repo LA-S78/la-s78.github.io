@@ -551,4 +551,39 @@ strings: [lantern]
   </dialog>
 </div>
 
+<!-- Another player's album, opened from the Ranking tab (js/lantern.js openAlbum). Outside #ln-app:
+     it wears its owner's frame, book and flame, not this player's -->
+<dialog class="ln-app ln-other" id="ln-other" aria-labelledby="ln-other-name">
+  <div class="ln-other-scroll" id="ln-other-scroll" tabindex="-1">
+    <section class="ln-me">
+      <div class="ln-banner" aria-hidden="true"></div>
+      <div class="ln-who">
+        <span class="ln-avatar" id="ln-other-face" aria-hidden="true"></span>
+        <div class="ln-who-text">
+          <h2 class="ln-me-name" id="ln-other-name"></h2>
+          <p class="ln-me-rank" id="ln-other-rank"></p>
+        </div>
+      </div>
+      <dl class="ln-stats">
+        <div>{% include ui-icon.html name="flame" %}<dt>{{ "lantern.stat_stokes" | t }}</dt><dd id="ln-other-stokes"></dd></div>
+        <div>{% include ui-icon.html name="refresh" %}<dt>{{ "lantern.stat_relights" | t }}</dt><dd id="ln-other-relights"></dd></div>
+        <div>{% include ui-icon.html name="image" %}<dt>{{ "lantern.stat_stickers" | t }}</dt><dd id="ln-other-stickers"></dd></div>
+        <div>{% include ui-icon.html name="sparkles" %}<dt>{{ "lantern.stat_shiny" | t }}</dt><dd id="ln-other-shiny"></dd></div>
+      </dl>
+    </section>
+    <div class="ln-other-pick" id="ln-other-pick" role="group" aria-label="{{ 'lantern.other_pick' | t }}">
+      <button type="button" data-fresh="" aria-pressed="true"></button>
+      <button type="button" data-fresh="1" aria-pressed="false"></button>
+    </div>
+    <p class="ln-other-none" id="ln-other-none" hidden></p>
+    <div class="ln-cover" id="ln-other-book">
+      <div class="ln-spread">
+        <div class="ln-page"><div class="ln-page-meta"><span></span><span></span></div><ul class="ln-grid"></ul></div>
+        <div class="ln-page"><div class="ln-page-meta"><span></span><span></span></div><ul class="ln-grid"></ul></div>
+      </div>
+    </div>
+  </div>
+  <form class="ln-other-foot" method="dialog"><button class="btn" type="submit">{{ "lantern.inspect_close" | t }}</button></form>
+</dialog>
+
 <script type="module" src="/js/lantern.js"></script>
