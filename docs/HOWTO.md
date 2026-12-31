@@ -377,10 +377,17 @@ The planning board (planning the map together in the Discord Activity) lives in 
 3. They reach the site on its next deployment.
 
 One database serves both sites: every key starts with `ms:live:` or `ms:dev:`, set by the
-deployment itself. The free plan has 500,000 commands a month (testing on dev counts too);
-no new board opens past 420,000 (`MONTHLY_CAP` in `api/_map_session.js`), and open boards stop
-at 470,000 (`HARD_CAP`). Use the store for the planning board only: the free plan allows one
-database. A Steward sees the month's use when opening one.
+deployment itself. Boards stop at a monthly limit (`CAPS` in `api/_map_session.js`), which follows
+the plan chosen on the **Costs** card (Steward Tools, Site tab, "Upstash: its plan and real
+figure"): 470,000 commands on the free plan (it has 500,000 a month, dev's included), or
+2,500,000, about $5, on pay as you go. No new board opens a little before that (420,000 or
+2,400,000). **Choose the plan Upstash is really on**: on the free plan, a higher limit could stop
+the game's store too.
+
+**Season 2's board is always open.** It opens by itself, on Free pick, when an R4, R5 or Steward
+looks at Season 2's map. Instead of closing it, a Steward presses **Start again**: the old board
+is copied and a new one opens, from the live map or the last closed board. The rest of this
+section, opening and closing, is Season 1's.
 
 To use it (step 6a, docs/STANDING-BOARD-PLAN.md): open the Territory map in the Activity as a
 Steward, press **Plan together**, choose where to start from (the live map, or the last closed
@@ -481,13 +488,13 @@ For the longer test across time zones (a board open for a day or two, with pings
 updates), work through the checklist in `docs/BOARD-TIME-ZONE-TEST.md`.
 
 The Activity opens the live site (its URL mapping is `la-s78.app`), so a real test is a real
-board: close it at the end, and a test proposal is simply rejected.
+board: start it again on Free pick at the end, and a test proposal is simply rejected.
 
 1. In a voice channel, a Steward starts the Activity and opens **Territory map**; two or three
    R4s/R5s from different alliances and one member join it, at least one on a phone and one
    on a computer.
-2. Steward: **Plan together** → the live map, Rounds, 1 pick a turn, a 2-minute timer → **Open
-   board**. The R4s and R5s should see the bar within a few seconds, with the map in
+2. Steward: on Season 2, **Join** → **Start again** → the live map, Rounds, 1 pick a turn, a
+   2-minute timer. The R4s and R5s should see the bar within a few seconds, with the map in
    fullscreen, and "N here" should count them; the member should see only the regular map.
    Someone who presses Exit should stay out of fullscreen.
 3. Each alliance picks a square on its turn; other alliances can't. Try **Skip turn**, give a
@@ -500,9 +507,9 @@ board: close it at the end, and a test proposal is simply rejected.
    other screens straight away.
 7. Steward: **Rules** → a 1-hour timer. Leave it for a few hours: the log should show the turns
    that ran out, one an hour, and the right alliance's turn now.
-8. Steward: **Submit Plan**, then reject the proposal in Discord: the board stays. **Close
-   board**, then **Plan together** → the last closed board → **Open board**: the squares are back.
-   Close it again.
+8. Steward: **Submit Plan**, then reject the proposal in Discord: the board stays. **Start
+   again** from the live map (the squares are gone), then **Start again** from the last closed
+   board: they are back.
 
 Note what looked wrong and on which device, with a screenshot if you can, for the next fixes.
 
@@ -709,11 +716,37 @@ Translate (see "Turn on Translate in Discord"). **Undo last edit** (on Sticker a
 for the picture before to come back, shown in the list beside today's; it needs approval and an
 update too, and can be pressed again to go back further. The old pictures are kept in
 `images/lantern/stickers/old/`. One edit or undo of a sticker waits at a time.
+**Press timing** on Steward Tools (from 2026-12-31) helps spot auto-clickers and macros: for each
+player, the time they usually take to press Claim once a sticker shows, how much it varies and
+their longest break, over 7 or 14 days. Press a player for more: their first hour against after
+three hours, the hours they were active (UTC), and the website and Discord apart. **Worth a look**
+needs 20 timed presses and two signs together (times that hardly vary, very quick ones, no break
+as long as a night's sleep); the levels are `SIGNS` in `api/_lantern_timing.js`. It is a sign,
+never proof: quick players and shared accounts can look the same, and a macro with random delays
+won't show. The game does nothing with it. **Pause** stops recording.
+Under **How they press** is what the player's own page says of each claim: how long the button had
+been on their screen, whether they were already clicking rapidly and how evenly, and whether a real
+press was behind it. Rapid clicking by hand is uneven, a simple auto-clicker's is even, and a script
+in the page has no real press. A determined cheat can fake all of it.
+**Coins** on Steward Tools (Stickers tab, from 2026-12-31) shows how many coins players earned and
+spent, over 7 or 31 days, day by day, where they came from and what they went on, and what players
+hold now. Tap a day for its numbers, or a row with an arrow for what's in it. Always for everyone
+together, never by player. If far more is earned
+than spent, coins are piling up: prices may be low, or there's too little to buy.
+**Page crashes** on Steward Tools (Site tab, from 2026-12-31) lists what broke in the site's own
+scripts on people's screens, over 7 or 31 days: the page, how often, the browsers and languages,
+never whose screen. Press one for more; **Copy for Claude** copies what Claude needs to fix it, to
+paste into a chat. Once the fix is live, **Mark as fixed** takes it off the list; it comes back as
+**New** if it happens again. **Pause** stops recording. A figure of 1,000 in one day is that day's
+limit, not the real count.
 **Lantern engagement** on Steward Tools (a temporary tracker, from 2026-12-17) shows what
 players did over the last 7 or 30 days, split by the website, the Activity and Discord: how
 many different players, page opens, stokes, stickers claimed and claims pressed too late, the
 average time from a sticker falling to its claim, sparks caught, rerolls, the shop and so on,
-the busiest hours (UTC) and the players each day. Player counts are estimates and no IDs or
+the busiest hours (UTC) and the players each day. Its **Events** table (counted even while the tracker
+is paused) shows, for each kind of event, how often it ran, how many players joined on average, what
+share of those about that was, how often it went well and where they joined
+(`api/_lantern_results.js`). Player counts are estimates and no IDs or
 names are kept; each day's figures are dropped after 31 days. To stop it, ask Claude to remove
 `api/_lantern_engage.js` and its card. Its **Sticker timing** switch (on unless turned off)
 holds a sticker that just fell back from the website until a quarter of a second after Discord accepts
@@ -759,7 +792,8 @@ pretend players (🎭) help, and nothing counts. Once it's there, anyone can typ
 same place to bring it back to the bottom (the older post is removed), unless someone is
 practising. To take it away, delete the message: then only a Steward can start it again. Discord
 hides a quiet thread after a while, so link to it from the game's channel. The bot must be able to
-see the thread.
+see the thread. On the game page, **Practise events** (beside Info) opens the same for one player
+alone.
 
 **A flame colour for Stewards only.** In `api/_lantern_flames.js`, add `steward: true` to a
 colour's entry in `FLAMES` to offer it to Stewards alone (page and Discord); everyone still
@@ -1111,6 +1145,16 @@ to `LOOKS` in `api/_lantern_looks.js`, `SHAPE_LOOKS` in `js/lantern.js`, `SHAPE_
 `api/_lantern_profile.js`, `COVER_PAGES` in `api/_lantern_book.js`, the sizes in
 `_css/portal/77-lantern.css` and its `look_frame_…` and `look_cover_…` names in `tools.yml` and
 `server.yml`. The trader sells them by himself in that shape's weeks. Changed pictures go in `v2`.
+
+**9. Add a sign to the WIP board**
+
+The WIP board (the Fire tab's **Steward tools**, under **Affects everyone**) hangs a sign over a fire
+that isn't finished. To add a sign, send Claude the picture: the sign on a plain background of one
+colour that isn't used in it. Claude cuts it out, uploads it to `lantern/signs/v1/<name>/` in the
+store, laid out as a fire shape's look (`brazier-<strength>.webp`, `christmas/` and `newyear/`, and
+`<scene>/post-<strength>.webp` for Discord), and adds a line to `SIGNS` in `api/_lantern_flames.js`.
+Discord's pictures and the plain brazier need 24 frames, even of a still sign: events draw their
+moving parts over them. The name is small letters and hyphens. A changed picture needs a new name.
 
 ## Test on dev.la-s78.app (test data)
 

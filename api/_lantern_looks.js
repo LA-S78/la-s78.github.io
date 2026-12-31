@@ -17,6 +17,7 @@
 // In the player's hash (api/_lantern.js): `frame` and `cover` (the ones worn) and `frames`
 // and `covers` (those bought, comma-separated). Helpers, not an endpoint.
 
+import { noteSpent } from './_lantern_coins.js';
 import { store } from './_map_session.js';
 import { lanternPrefix } from './_lantern.js';
 import { BUY_COSMETIC } from './_lantern_shop.js';
@@ -168,5 +169,6 @@ export async function chooseLook({ uid, kind, id, player, now = Date.now(), env 
     { env },
   );
   if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: x.cost };
+  if (Number(done) === 1) await noteSpent('look', x.cost, { item: `${kind}_${want}`, env });
   return { result: 'ok', kind, id: want, bought: Number(done) === 1, coins: Number(coins) || 0 };
 }

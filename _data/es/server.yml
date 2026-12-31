@@ -92,7 +92,7 @@ alliance_plan:
 map_session:
   board_officers: Solo los R4, los R5 y los Administradores pueden ver la pizarra de planificación.
   board_already: Ya hay una pizarra de planificación abierta para este mapa.
-  board_month_full: Las pizarras de planificación han agotado el cupo gratuito de este mes. Volverán el mes que viene.
+  board_month_reached: La pizarra de planificación ha alcanzado el límite de este mes. Volverá a estar disponible el día 1.
   board_none: No hay ninguna pizarra de planificación abierta para este mapa.
   board_failed: No se pudo acceder a la pizarra de planificación. Inténtalo de nuevo en un momento.
   board_not_listed: Tu alianza no está en el orden de alianzas de esta pizarra.
@@ -130,6 +130,7 @@ api_lantern:
   steward_tools_off: Las herramientas de Administrador del juego están desactivadas mientras se prueba el juego (LANTERN_STEWARD_TOOLS en Vercel).
   theme_denied: Solo los Administradores pueden cambiar el tema.
   pool_denied: Solo los Administradores pueden activar o desactivar eventos.
+  sign_denied: Solo los Administradores pueden usar el panel de trabajo en curso (WIP).
   push_title: Mantén la linterna encendida
   push_round: "✨ ¡Saltan chispas de la baliza! Atrápalas ahora."
   push_gale: "¡Sopla un vendaval! Ayuda a proteger la llama."
@@ -143,6 +144,8 @@ api_lantern:
   push_mallow: "¡Un malvavisco se está tostando! Atrápalo antes de que se queme."
   push_works: "¡Fuegos artificiales! Elige un color antes de que exploten."
   push_dragon: Un dragón duerme junto al fuego. ¡Toma algo de oro antes de que despierte!
+  push_shadow: Una sombra se encuentra junto al fuego. ¿De quién será?
+  push_frozen: "¡Una pegatina está congelada en hielo! Aviva el fuego para derretirlo."
   push_cat: Un gato se esconde junto al fuego. ¿Puedes encontrarlo?
   push_imps: "¡Duendes de escarcha! Golpéalos antes de que lancen bolas de nieve al fuego."
   push_low: "🔥 El fuego casi se apaga: queda aproximadamente {n} min de aceite. ¡Avívalo!"
@@ -546,6 +549,12 @@ bot_lantern:
   cat_was_basket: "🐈 ¡El gato estaba detrás de la cesta!"
   cat_right: "Acertaron: {names}. 🪙 +{coins} para cada uno."
   cat_nobody: Esta vez no acertó nadie.
+  shadow_on: "👤 **¿De quién es esta sombra?** ¡Un intento por persona! La respuesta llega {when}."
+  shadow_was: "👤 ¡La sombra era de {name}!"
+  shadow_already: "👤 Ya has elegido. ¡Ahora espera la respuesta!"
+  frozen_on: "🧊 **¡Hay una pegatina congelada en el hielo!** Aviva el fuego para derretirlo: el avivado de cada nuevo jugador derrite la mayor parte. Se pierde {when}."
+  frozen_free: "🧊 ¡El hielo se ha derretido! 🪙 +{coins} para cada uno: {names}."
+  frozen_left: "🧊 El hielo no se derritió a tiempo. La pegatina se perdió."
   cat_already: "🐈 Ya has elegido. ¡Ahora espera a que salga el gato!"
   imps_on: "❄️ **¡Pelea de bolas de nieve!** Golpea a los duendes de escarcha antes de que lancen bolas de nieve al fuego {when}. Tienes {balls} bolas de nieve."
   imps_all: "❄️ ¡Todos los duendes de escarcha fueron enviados lejos! 🪙 +{coins} para cada uno para {names}."
@@ -558,6 +567,7 @@ bot_lantern:
   event_poor: "🪙 Eso cuesta {cost} monedas, y tú tienes {coins}."
   shiny_word: ", Brillante"
   too_late: 'Demasiado tarde: **{name}** la reclamó {when}.'
+  claim_veiled: "✨ Las pegatinas están ocultas durante una ronda de chispas. Cualquier pegatina pendiente vuelve para todos tan pronto como termine la ronda."
   nothing_to_claim: No hay ninguna pegatina esperando en este momento. Aviva la baliza y puede que caiga una.
   your_level: 'Tu nivel: **{level}** ({into}/{need} XP)'
   level_up: "⭐ ¡Alcanzaste el nivel {level}!"
@@ -916,6 +926,7 @@ bot_lantern:
   n_boost: "⚡ XP ×{mult} · termina {when}"
   n_beacon_up: "🎉 Nivel de baliza {level}: probabilidad de Brillante {pct}%"
   n_dropped: "✨ Una pegatina cayó: ¡reclámala antes de que alguien más lo haga!"
+  n_dropped_veiled: "✨ Una pegatina ha caído: ¡estará disponible para reclamar tan pronto como termine la ronda de chispas!"
   n_daily_new: "🎁 Bono diario, tu primer avivado de hoy: **{name}** ({rarity}), ¡nueva en tu álbum! +{xp} XP"
   n_daily_dupe: "🎁 Bono diario, tu primer avivado de hoy: **{name}** ({rarity}), un duplicado. +{xp} XP"
   daily_ready: "🎁 Pegatina diaria lista: aviva para obtenerla"
@@ -953,6 +964,10 @@ bot_lantern:
   n_wish_sticker: "🌠 Tu deseo se hizo realidad: ¡una pegatina! · +{xp} XP"
   n_hoard: "🐉 No se despertó: 🪙 +{coins} · +{xp} XP"
   n_hoard_sticker: "🐉 No se despertó, ¡y había una pegatina entre el oro! 🪙 +{coins} · +{xp} XP"
+  n_shadow: "👤 Has elegido {pick}. ¡La respuesta llega cuando se acabe el tiempo! +{xp} XP"
+  n_melt_first: "🧊 ¡El hielo está derretido al {pct}%! +{xp} XP"
+  n_melt: "🧊 ¡El hielo está derretido al {pct}%!"
+  n_melt_free: "🧊 ¡Derretiste lo último del hielo! 🪙 +{coins} para todos los que ayudaron"
   n_cat_barrel: "🐈 Has elegido el barril. ¡El gato aparecerá si aciertas! +{xp} XP"
   n_cat_sack: "🐈 Has elegido el saco. ¡El gato aparecerá si aciertas! +{xp} XP"
   n_cat_crate: "🐈 Has elegido la caja. ¡El gato aparecerá si aciertas! +{xp} XP"
@@ -1251,6 +1266,8 @@ bot_practice:
   kind_mallow: Malvavisco
   kind_dragon: Dragón durmiente
   kind_cat: Gato escondido
+  kind_shadow: "¿De quién es la sombra?"
+  kind_frozen: Pegatina congelada
   kind_imps: Batalla de bolas de nieve
   kind_works: Fuegos artificiales
   kind_sticker: Pegatina caída

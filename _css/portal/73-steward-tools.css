@@ -1197,6 +1197,169 @@
   opacity: 0.45;
 }
 
+/* --- Press timing (js/press-timing.js; owner, 2026-12-31): a row for each player, opened for more --- */
+.pt-list {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+}
+
+.pt-list > li {
+  margin: 0;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.pt-player > summary {
+  display: block;
+  cursor: pointer;
+}
+
+.pt-player > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pt-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0.3rem 0 0.5rem;
+  font-size: 0.85rem;
+}
+
+.pt-facts b {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-strip {
+  padding: 4px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+.pt-strip > div {
+  position: relative;
+  height: 10px;
+}
+
+.pt-strip i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #3b9eff;
+  opacity: 0.45;
+}
+
+.pt-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.pt-more {
+  margin-top: 0.6rem;
+  padding: 0.2rem 0.8rem 0.7rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.pt-more ul {
+  margin: 0.2rem 0;
+  padding-left: 1.1rem;
+}
+
+.pt-days {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 0.8rem;
+}
+
+.pt-hours {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 2px;
+}
+
+.pt-hours i {
+  height: 14px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.pt-hours i.is-on {
+  background: #3b9eff;
+}
+
+/* --- Page crashes (js/crash-card.js; owner, 2026-12-31): the rows as press timing's --- */
+.cr-more ul {
+  display: block; /* (.st-small is a wrapping row) */
+}
+
+.cr-bars {
+  display: grid;
+  grid-template-columns: repeat(var(--days), 1fr);
+  align-items: end;
+  gap: 6px;
+  max-width: 420px;
+  font-size: 0.75rem;
+}
+
+.cr-bars.is-long {
+  gap: 2px;
+}
+
+.cr-bars.is-long b {
+  font-size: 0.6rem;
+}
+
+.cr-bars span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.cr-bars i {
+  width: 100%;
+  height: 2px;
+  border-radius: 3px 3px 0 0;
+  background: #3b9eff;
+}
+
+.cr-bars b:empty + i {
+  background: color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.cr-bars em {
+  height: 1.3em;
+  margin-top: 3px;
+  font-style: normal;
+  opacity: 0.8;
+}
+
+.cr-what {
+  margin: 0.3rem 0 0.7rem;
+  padding: 0.6rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cr-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 /* --- Costs (js/usage-card.js; owner, 2026-12-27): the month's total, then a row for each
    service, with a bar where there's a limit: used, and where the month is heading --- */
 .us-total {
@@ -1748,4 +1911,181 @@
   display: flex;
   gap: 6px;
   align-items: flex-start;
+}
+
+/* The Coins card (js/coins-card.js). Its two colours are told apart in every kind of colour vision. */
+.co-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 0.8rem 0;
+}
+.co-tiles div {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+.co-tiles span {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+.co-tiles b {
+  font-size: 1.45rem;
+}
+#st-coins i.is-earned {
+  background: #3987e5;
+}
+#st-coins i.is-spent {
+  background: #d95926;
+}
+.co-key {
+  display: flex;
+  gap: 16px;
+  font-size: 0.8rem;
+  margin: 0.3rem 0 0.6rem;
+}
+.co-key span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.co-key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.co-chart {
+  position: relative;
+  max-width: 620px;
+  padding-left: 46px;
+}
+.co-grid {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 110px;
+}
+.co-grid b {
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 0.7rem;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.co-grid b:nth-child(2) {
+  top: 50%;
+}
+.co-grid b:nth-child(3) {
+  top: 100%;
+  border-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.co-days {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--days), minmax(0, 1fr));
+}
+.co-day {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.co-day.is-told {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.co-pair {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2px;
+  height: 110px;
+}
+.co-pair i {
+  flex: 0 1 12px;
+  min-width: 0;
+  border-radius: 4px 4px 0 0;
+}
+.co-chart.is-long .co-pair {
+  gap: 1px;
+  padding: 0 1px;
+}
+.co-chart.is-long .co-pair i {
+  border-radius: 2px 2px 0 0;
+}
+.co-day em {
+  display: block;
+  height: 20px;
+  font-style: normal;
+  font-size: 0.75rem;
+  line-height: 20px;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+.co-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 0 36px;
+}
+.co-list,
+.co-items {
+  list-style: none;
+  margin: 0.2rem 0 1rem;
+  padding: 0;
+  font-size: 0.9rem;
+}
+.co-list li {
+  margin: 0;
+  padding: 0.45rem 0;
+}
+.co-list .co-zero {
+  padding: 0.2rem 0;
+  opacity: 0.75;
+}
+.co-list summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+}
+.co-list summary::-webkit-details-marker {
+  display: none;
+}
+.co-list summary .us-row > span:first-child::after {
+  content: ' ▾';
+}
+.co-list b {
+  font-variant-numeric: tabular-nums;
+}
+.co-share {
+  display: inline-block;
+  min-width: 2.8em;
+  text-align: right;
+  opacity: 0.8;
+}
+.co-bar {
+  display: block;
+  height: 8px;
+  margin: 4px 0 3px;
+}
+.co-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+}
+.co-times {
+  font-size: 0.78rem;
+  opacity: 0.75;
+}
+.co-items {
+  margin: 0.4rem 0 0;
+  padding: 0 0.8rem;
+  border-left: 2px solid var(--border-color);
+  font-size: 0.85rem;
+}
+.co-items li {
+  padding: 0.2rem 0;
 }

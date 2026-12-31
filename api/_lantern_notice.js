@@ -122,9 +122,15 @@ export function stokeNotice(out, { time, daily = true, brief = false }) {
     );
   }
   if (daily && out.daily) lines.push(dailyLine(out.daily));
-  if (out.dropped) lines.push(say('bot_lantern.n_dropped'));
-  if (out.rewarded)
-    lines.push((brief ? levelUpLine : levelLine)(out.xpTotal, out.xp + (out.daily?.xp || 0)));
+  if (out.dropped)
+    lines.push(say(`bot_lantern.n_dropped${out.beacon?.drop?.veiled ? '_veiled' : ''}`));
+  // (the page tells the ice's end itself, as any event's)
+  if (out.melt && !(brief && out.melt.result === 'freed')) lines.push(...meltLines(out.melt));
+  const more = (out.melt?.xp || 0) + (out.melt?.gift?.xp || 0);
+  if (out.rewarded || more)
+    lines.push(
+      (brief ? levelUpLine : levelLine)(out.xpTotal, out.xp + (out.daily?.xp || 0) + more),
+    );
   lines.push(...earnedLines(out.achieved));
   if (brief) return lines.filter(Boolean);
   lines.push(
@@ -135,8 +141,16 @@ export function stokeNotice(out, { time, daily = true, brief = false }) {
   return lines;
 }
 
+/** What a stoke did to the frozen sticker's ice (api/_lantern_events.js payMelt). */
+function meltLines({ result, first, melt, xp, coins, gift, gifts = [] }) {
+  if (result === 'freed')
+    return [say('bot_lantern.n_melt_free', { coins }), giftLine(gift), ...gifts.map(giftLine)];
+  return [say(first ? 'bot_lantern.n_melt_first' : 'bot_lantern.n_melt', { pct: melt, xp })];
+}
+
 /** A claim (api/_lantern.js claim), or too late for one. `brief`: as stokeNotice's. */
 export function claimNotice(out, { time, now = Date.now(), brief = false }) {
+  if (out.veiled) return [say('bot_lantern.claim_veiled')];
   if (out.gone) {
     const last = out.lastClaim;
     return [
@@ -255,6 +269,7 @@ export function giftLine(gift) {
 export function eventNotice(kind, out, { spot } = {}) {
   const r = out?.result || 'none';
   if (r === 'none') return [say('bot_lantern.event_over')];
+  if (kind === 'melt') return meltLines(out);
   if (r === 'poor' && kind === 'chip') return [say('bot_lantern.chip_poor')];
   if (r === 'poor') return [say('bot_lantern.event_poor', { cost: out.cost, coins: out.coins })];
   if (r === 'already') {
@@ -269,6 +284,7 @@ export function eventNotice(kind, out, { spot } = {}) {
         rocket: 'works',
         hoard: 'dragon',
         cat: 'cat',
+        shadow: 'shadow',
       }[kind] || 'gale';
     return [say(`bot_lantern.${who}_already`)];
   }
@@ -295,6 +311,7 @@ export function eventNotice(kind, out, { spot } = {}) {
     fuel: out.fuel,
     level: out.level,
     left: out.left,
+    pick: out.pick,
   };
   const key =
     {
@@ -310,6 +327,7 @@ export function eventNotice(kind, out, { spot } = {}) {
       hoard: r === 'handful' ? 'n_handful' : out.gift ? 'n_hoard_sticker' : 'n_hoard',
       rocket: `n_rocket_${out.colour}`,
       cat: `n_cat_${out.place}`,
+      shadow: 'n_shadow',
       snowball: `n_snow_${{ snowed: 'hit', routed: 'sent' }[r] || r}`,
       wish: out.gift ? 'n_wish_sticker' : out.coins ? 'n_wish_coins' : 'n_wish_xp',
       chip:

@@ -92,7 +92,7 @@ alliance_plan:
 map_session:
   board_officers: Seuls les R4, les R5 et les Intendants peuvent voir le tableau de planification.
   board_already: Un tableau de planification est déjà ouvert pour cette carte.
-  board_month_full: Les tableaux de planification ont épuisé le quota gratuit de ce mois-ci. Ils seront de nouveau disponibles le mois prochain.
+  board_month_reached: Le tableau de planification a atteint la limite de ce mois. Il sera de nouveau disponible le 1er.
   board_none: Aucun tableau de planification n'est ouvert pour cette carte.
   board_failed: Le tableau de planification est injoignable pour le moment. Réessayez dans un instant.
   board_not_listed: Votre alliance ne figure pas dans l'ordre des alliances de ce tableau.
@@ -130,6 +130,7 @@ api_lantern:
   steward_tools_off: Les outils d'intendant du jeu sont désactivés pendant que le jeu est testé (LANTERN_STEWARD_TOOLS dans Vercel).
   theme_denied: Seuls les intendants peuvent changer le thème.
   pool_denied: Seuls les intendants peuvent activer ou désactiver les événements.
+  sign_denied: Seuls les intendants peuvent utiliser le tableau des travaux en cours.
   push_title: Gardez la lanterne allumée
   push_round: "✨ Des étincelles montent de la balise ! Attrapez-les maintenant."
   push_gale: Un coup de vent souffle ! Aidez à protéger la flamme.
@@ -143,6 +144,8 @@ api_lantern:
   push_mallow: Une guimauve grille ! Attrapez-la avant qu'elle ne brûle.
   push_works: Feux d'artifice ! Choisissez une couleur avant qu'ils ne soient lancés.
   push_dragon: Un dragon dort près du feu. Prenez un peu d'or avant qu'il ne se réveille !
+  push_shadow: Une ombre se tient près du feu. À qui est-elle ?
+  push_frozen: Un autocollant est pris dans la glace ! Alimentez le feu pour le faire fondre.
   push_cat: Un chat se cache près du feu. Saurez-vous le trouver ?
   push_imps: Des diablotins de givre ! Frappez-les avant qu'ils ne recouvrent le feu de neige.
   push_low: "🔥 Le feu est presque éteint : il reste environ {n} min d'huile. Alimentez-le !"
@@ -546,6 +549,12 @@ bot_lantern:
   cat_was_basket: "🐈 Le chat était derrière le panier !"
   cat_right: "Bien deviné : {names}. 🪙 +{coins} chacun."
   cat_nobody: Personne n'a deviné cette fois.
+  shadow_on: "👤 **À qui est cette ombre ?** Un seul essai chacun ! La réponse arrive {when}."
+  shadow_was: "👤 L'ombre était celle de {name} !"
+  shadow_already: "👤 Vous avez fait votre choix. Attendez maintenant la réponse !"
+  frozen_on: "🧊 **Un autocollant est gelé dans la glace !** Alimentez le feu pour le faire fondre : chaque nouvelle alimentation d'un joueur le fait fondre davantage. Il est perdu {when}."
+  frozen_free: "🧊 La glace a fondu ! 🪙 +{coins} chacun : {names}."
+  frozen_left: "🧊 La glace n'a pas fondu à temps. L'autocollant est perdu."
   cat_already: "🐈 Vous avez fait votre choix. Attendez maintenant que le chat sorte !"
   imps_on: "❄️ **Bataille de boules de neige !** Touchez les diablotins de givre avant qu'ils ne lancent des boules de neige sur le feu {when}. Vous avez {balls} boules de neige."
   imps_all: "❄️ Tous les diablotins de givre ont été renvoyés ! 🪙 +{coins} chacun pour {names}."
@@ -558,6 +567,7 @@ bot_lantern:
   event_poor: "🪙 Cela coûte {cost} pièces, et vous en avez {coins}."
   shiny_word: ", Brillant"
   too_late: 'Trop tard : **{name}** l''a réclamé {when}.'
+  claim_veiled: "✨ Les autocollants sont cachés pendant un round d'étincelles. Tout autocollant en attente sera de retour pour tout le monde dès que le round sera terminé."
   nothing_to_claim: Il n'y a pas d'autocollant en attente pour le moment. Alimentez la balise et un pourrait tomber.
   your_level: 'Votre niveau : **{level}** ({into}/{need} XP)'
   level_up: "⭐ Vous avez atteint le niveau {level} !"
@@ -916,6 +926,7 @@ bot_lantern:
   n_boost: "⚡ XP ×{mult} · finit {when}"
   n_beacon_up: "🎉 Niveau de balise {level} : chance de Brillant {pct}%"
   n_dropped: "✨ Un autocollant est tombé : réclamez-le avant que quelqu'un d'autre ne le fasse !"
+  n_dropped_veiled: "✨ Un autocollant est tombé : il sera disponible dès que le round d'étincelles sera terminé !"
   n_daily_new: "🎁 Bonus quotidien, votre première alimentation aujourd'hui : **{name}** ({rarity}), nouveau dans votre album ! +{xp} XP"
   n_daily_dupe: "🎁 Bonus quotidien, votre première alimentation aujourd'hui : **{name}** ({rarity}), un doublon. +{xp} XP"
   daily_ready: "🎁 Autocollant quotidien prêt : alimentez pour l'obtenir"
@@ -953,6 +964,10 @@ bot_lantern:
   n_wish_sticker: "🌠 Votre vœu a été exaucé : un autocollant ! · +{xp} XP"
   n_hoard: "🐉 Il ne s'est pas réveillé : 🪙 +{coins} · +{xp} XP"
   n_hoard_sticker: "🐉 Il ne s'est pas réveillé, et il y avait un autocollant dans l'or ! 🪙 +{coins} · +{xp} XP"
+  n_shadow: "👤 Vous avez choisi {pick}. La réponse arrive quand le temps est écoulé ! +{xp} XP"
+  n_melt_first: "🧊 La glace est fondue à {pct}% ! +{xp} XP"
+  n_melt: "🧊 La glace est fondue à {pct}% !"
+  n_melt_free: "🧊 Vous avez fait fondre le reste de la glace ! 🪙 +{coins} pour tous ceux qui ont aidé"
   n_cat_barrel: "🐈 Vous avez choisi le tonneau. Le chat se montrera si vous avez raison ! +{xp} XP"
   n_cat_sack: "🐈 Vous avez choisi le sac. Le chat se montrera si vous avez raison ! +{xp} XP"
   n_cat_crate: "🐈 Vous avez choisi la caisse. Le chat se montrera si vous avez raison ! +{xp} XP"
@@ -1251,6 +1266,8 @@ bot_practice:
   kind_mallow: Guimauve
   kind_dragon: Dragon endormi
   kind_cat: Chat caché
+  kind_shadow: À qui l'ombre ?
+  kind_frozen: Autocollant gelé
   kind_imps: Bataille de boules de neige
   kind_works: Feux d'artifice
   kind_sticker: Autocollant tombé

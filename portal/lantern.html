@@ -33,6 +33,11 @@ strings: [lantern]
         <div class="ln-ribbon" id="ln-ribbon"></div>
       </header>
 
+      <!-- The practice fire (js/lantern.js, "The practice fire"): what this is, and the way out -->
+      <div class="ln-prac-bar" id="ln-prac-bar" role="group" aria-labelledby="ln-prac-title" hidden>
+        <div><strong id="ln-prac-title"><span aria-hidden="true">🎓</span> {{ "lantern.practice_title" | t }}</strong><span>{{ "lantern.practice_note" | t }}</span></div>
+        <button type="button" class="btn btn-secondary" id="ln-prac-leave">{{ "lantern.practice_leave" | t }}</button>
+      </div>
       <div class="ln-stage">
         <!-- Who's been at the fire lately: townsfolk on a scene's floor (js/lantern.js drawCrowd) -->
         <div class="ln-crowd" id="ln-crowd" aria-hidden="true"></div>
@@ -74,6 +79,10 @@ strings: [lantern]
         <img class="ln-caravan" id="ln-caravan" alt="" width="480" height="447" decoding="async" hidden>
         <!-- The sealed chest on the floor (thrown open once its code is found) -->
         <img class="ln-strongbox" id="ln-strongbox" alt="" width="420" height="352" decoding="async" hidden>
+        <!-- The frozen sticker (an event, js/lantern.js drawIce): its light once free, the sticker, the ice -->
+        <div class="ln-ice" id="ln-ice" aria-hidden="true" hidden><i></i><img alt="" decoding="async"><canvas></canvas></div>
+        <!-- Whose shadow? (an event, js/lantern.js drawShade): its light, the outline, then the sticker -->
+        <div class="ln-whose" id="ln-whose" aria-hidden="true" hidden><i></i><img alt="" decoding="async"><img alt="" decoding="async"></div>
         <!-- A scene's nearest crates and gifts, drawn again over the figures so they stand behind them -->
         <span class="ln-front" aria-hidden="true"></span>
         <!-- The ravens and cats sitting on the scene's things (drawCrowd) -->
@@ -149,7 +158,18 @@ strings: [lantern]
         <p class="ln-event-said" id="ln-event-said" role="status"></p>
       </div>
 
+      <!-- While practising: what's on at the real fire, then what there is to practise -->
+      <div class="ln-prac-bar is-real" id="ln-prac-real" hidden>
+        <div><span aria-hidden="true">🔥</span> <span id="ln-prac-real-text"></span></div>
+        <button type="button" class="btn btn-primary" id="ln-prac-back">{{ "lantern.practice_back" | t }}</button>
+      </div>
+      <div class="ln-prac-box" id="ln-prac-box" role="group" aria-labelledby="ln-prac-pick" hidden>
+        <p id="ln-prac-pick"></p>
+        <div class="ln-prac-grid" id="ln-prac-grid"></div>
+      </div>
+
       <button type="button" class="ln-info-btn" id="ln-info" aria-expanded="false" aria-controls="ln-hint">{{ "lantern.info_toggle" | t }}<span class="ln-info-arrow" aria-hidden="true">›</span></button>
+      <button type="button" class="ln-info-btn" id="ln-practise"><span aria-hidden="true">🎓</span>{{ "lantern.practise" | t }}<span class="ln-info-arrow" aria-hidden="true">›</span></button>
       <!-- In the background (js/lantern.js, alertAway): a notification when an event or a round starts -->
       <button type="button" class="ln-info-btn ln-alerts-btn" id="ln-alerts" aria-expanded="false" aria-controls="ln-alerts-menu" hidden><span class="ln-alerts-bell" aria-hidden="true">🔔</span><span id="ln-alerts-text"></span><span class="ln-info-arrow" aria-hidden="true">›</span></button>
       <div class="ln-alerts-menu" id="ln-alerts-menu" role="group" aria-labelledby="ln-alerts-text" hidden>
@@ -254,6 +274,12 @@ strings: [lantern]
         <!-- The leaderboards (owner, 2026-12-27; as Discord's /fire-stats), loaded when opened -->
         <section class="ln-shop ln-board" aria-labelledby="ln-board-title">
           <div class="ln-shop-head"><h2 id="ln-board-title">{% include ui-icon.html name="trophy" %}{{ "lantern.board_title" | t }}</h2></div>
+          <div class="ln-find">
+            {% include ui-icon.html name="search" %}
+            <input type="search" id="ln-find" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="40" placeholder="{{ 'lantern.find_player' | t }}" aria-label="{{ 'lantern.find_player' | t }}">
+          </div>
+          <div id="ln-found" aria-live="polite" hidden></div>
+          <div id="ln-boards">
           <div class="ln-board-pick ln-board-stats" id="ln-board-stats" role="group" aria-label="{{ 'lantern.board_stat_label' | t }}">
             <button type="button" data-stat="stickers">{% include ui-icon.html name="image" %}{{ "lantern.stat_stickers" | t }}</button>
             <button type="button" data-stat="shiny">{% include ui-icon.html name="sparkles" %}{{ "lantern.stat_shiny" | t }}</button>
@@ -263,11 +289,14 @@ strings: [lantern]
           <div class="ln-board-pick" id="ln-board-ranges" role="group" aria-label="{{ 'lantern.board_range_label' | t }}">
             <button type="button" data-range="day">{{ "lantern.board_day" | t }}</button>
             <button type="button" data-range="week">{{ "lantern.board_week" | t }}</button>
+            <button type="button" data-range="last">{{ "lantern.board_last" | t }}</button>
             <button type="button" data-range="month">{{ "lantern.board_month" | t }}</button>
             <button type="button" data-range="all">{{ "lantern.board_all" | t }}</button>
           </div>
+          <p class="ln-board-week" id="ln-board-week" hidden></p>
           <div id="ln-board" aria-live="polite"></div>
           <p class="ln-shop-note" id="ln-board-note"></p>
+          </div>
         </section>
       </div>
       <div class="ln-panel" role="tabpanel" id="ln-panel-shop" aria-labelledby="ln-tab-shop" hidden>
@@ -440,6 +469,8 @@ strings: [lantern]
                 <button type="button" class="btn" data-test="mallow">{{ "lantern.test_mallow" | t }}</button>
                 <button type="button" class="btn" data-test="dragon">{{ "lantern.test_dragon" | t }}</button>
                 <button type="button" class="btn" data-test="cat">{{ "lantern.test_cat" | t }}</button>
+                <button type="button" class="btn" data-test="shadow">{{ "lantern.test_shadow" | t }}</button>
+                <button type="button" class="btn" data-test="frozen">{{ "lantern.test_frozen" | t }}</button>
                 <button type="button" class="btn" data-test="works">{{ "lantern.test_works" | t }}</button>
                 <button type="button" class="btn" data-test="imps">{{ "lantern.test_imps" | t }}</button>
                 {% comment %} On hold (owner, 2026-12-27; EVENT_HOLD, api/_lantern_events.js): not offered {% endcomment %}
@@ -502,6 +533,33 @@ strings: [lantern]
               <select id="ln-rider" data-site-select></select>
               <p class="ln-theme-note" id="ln-rider-note" role="status">{{ "lantern.rider_note" | t }}</p>
             </div>
+            <!-- The WIP board (owner, 2026-12-31; js/lantern.js drawWip): a sign over a fire that
+                 isn't finished, wherever it would show. Last in the card and folded each time, so the sign
+                 is a surprise (owner, the same day) -->
+            <details class="ln-wip" id="ln-wip" hidden>
+              <summary><b>{{ "lantern.wip_title" | t }}</b>{% include ui-icon.html name="chevron" %}</summary>
+              <div class="ln-wip-body">
+              <p class="ln-stew-note">{{ "lantern.wip_note" | t }}</p>
+              <ul class="ln-wip-up" id="ln-wip-up"></ul>
+              <div class="ln-wip-pick">
+                <select id="ln-wip-shape" data-site-select aria-label="{{ "lantern.shape_label" | t | escape }}"></select>
+                <select id="ln-wip-colour" data-site-select aria-label="{{ "lantern.shape_colour" | t | escape }}"></select>
+              </div>
+              <div class="ln-wip-mixes" id="ln-wip-mixes" role="group" aria-label="{{ "lantern.wip_mixes" | t | escape }}">
+                <label><input type="checkbox" value="" checked> {{ "lantern.wip_plain" | t }}</label>
+                <label><input type="checkbox" value="-black"> {{ "lantern.flame_black" | t }}</label>
+                <label><input type="checkbox" value="-starfire"> {{ "lantern.flame_starfire" | t }}</label>
+                <label><input type="checkbox" value="-starfire-black"> {{ "lantern.flame_black" | t }} + {{ "lantern.flame_starfire" | t }}</label>
+              </div>
+              <div class="ln-wip-signs" id="ln-wip-signs" role="group" aria-label="{{ "lantern.wip_signs" | t | escape }}"></div>
+              <div class="ln-wip-show" aria-hidden="true">
+                <img id="ln-wip-now" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
+                <span>{% include ui-icon.html name="chevron" %}</span>
+                <img id="ln-wip-then" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
+              </div>
+              <button type="button" class="btn btn-primary" id="ln-wip-hang">{{ "lantern.wip_hang" | t }}</button>
+              </div>
+            </details>
           </section>
           </details>
 
@@ -550,5 +608,40 @@ strings: [lantern]
     <form method="dialog"><button class="btn" type="submit">{{ "lantern.inspect_close" | t }}</button></form>
   </dialog>
 </div>
+
+<!-- Another player's album, opened from the Ranking tab (js/lantern.js openAlbum). Outside #ln-app:
+     it wears its owner's frame, book and flame, not this player's -->
+<dialog class="ln-app ln-other" id="ln-other" aria-labelledby="ln-other-name">
+  <div class="ln-other-scroll" id="ln-other-scroll" tabindex="-1">
+    <section class="ln-me">
+      <div class="ln-banner" aria-hidden="true"></div>
+      <div class="ln-who">
+        <span class="ln-avatar" id="ln-other-face" aria-hidden="true"></span>
+        <div class="ln-who-text">
+          <h2 class="ln-me-name" id="ln-other-name"></h2>
+          <p class="ln-me-rank" id="ln-other-rank"></p>
+        </div>
+      </div>
+      <dl class="ln-stats">
+        <div>{% include ui-icon.html name="flame" %}<dt>{{ "lantern.stat_stokes" | t }}</dt><dd id="ln-other-stokes"></dd></div>
+        <div>{% include ui-icon.html name="refresh" %}<dt>{{ "lantern.stat_relights" | t }}</dt><dd id="ln-other-relights"></dd></div>
+        <div>{% include ui-icon.html name="image" %}<dt>{{ "lantern.stat_stickers" | t }}</dt><dd id="ln-other-stickers"></dd></div>
+        <div>{% include ui-icon.html name="sparkles" %}<dt>{{ "lantern.stat_shiny" | t }}</dt><dd id="ln-other-shiny"></dd></div>
+      </dl>
+    </section>
+    <div class="ln-other-pick" id="ln-other-pick" role="group" aria-label="{{ 'lantern.other_pick' | t }}">
+      <button type="button" data-fresh="" aria-pressed="true"></button>
+      <button type="button" data-fresh="1" aria-pressed="false"></button>
+    </div>
+    <p class="ln-other-none" id="ln-other-none" hidden></p>
+    <div class="ln-cover" id="ln-other-book">
+      <div class="ln-spread">
+        <div class="ln-page"><div class="ln-page-meta"><span></span><span></span></div><ul class="ln-grid"></ul></div>
+        <div class="ln-page"><div class="ln-page-meta"><span></span><span></span></div><ul class="ln-grid"></ul></div>
+      </div>
+    </div>
+  </div>
+  <form class="ln-other-foot" method="dialog"><button class="btn" type="submit">{{ "lantern.inspect_close" | t }}</button></form>
+</dialog>
 
 <script type="module" src="/js/lantern.js"></script>

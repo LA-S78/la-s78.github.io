@@ -22,6 +22,7 @@
 //
 // Helpers, not an endpoint.
 
+import { noteEarned } from './_lantern_coins.js';
 import { store } from './_map_session.js';
 import { countCmds } from './_lantern_stats.js';
 import {
@@ -244,6 +245,7 @@ export async function claimMile({
     { env },
   );
   if (Number(ok) !== 1) return { result: 'already' };
+  await noteEarned('mile', ready.coins, { now, env });
   await announceAct(actOf('mile', { uid, name, avatar, tab }), { env });
   const out = {
     result: 'ok',

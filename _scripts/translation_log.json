@@ -275,5 +275,418 @@
         }
       }
     }
+  },
+  {
+    "at": "2026-12-31T17:50:11Z",
+    "branch": "main",
+    "commit": "ce11a72",
+    "run": "https://github.com/LA-S78/la-s78.github.io/actions/runs/53011359259",
+    "gemini": {
+      "too busy (503 UNAVAILABLE)": 1
+    },
+    "claude": {
+      "calls": 2,
+      "cost_usd": 0.0902,
+      "lines": {
+        "tr": {
+          "lantern": [
+            "wip_title",
+            "wip_note",
+            "wip_none",
+            "wip_plain",
+            "wip_mixes",
+            "wip_signs",
+            "wip_hang",
+            "wip_down",
+            "wip_hung",
+            "wip_gone"
+          ],
+          "api_lantern": [
+            "sign_denied"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-31T18:57:57Z",
+    "branch": "main",
+    "commit": "5212d5e",
+    "run": "https://github.com/LA-S78/la-s78.github.io/actions/runs/53020941555",
+    "gemini": {
+      "too busy (503 UNAVAILABLE)": 1
+    },
+    "claude": {
+      "calls": 30,
+      "cost_usd": 1.2286,
+      "lines": {
+        "de": {
+          "api_lantern": [
+            "push_shadow"
+          ],
+          "bot_lantern": [
+            "shadow_on",
+            "shadow_was",
+            "shadow_already",
+            "n_shadow"
+          ],
+          "bot_practice": [
+            "kind_shadow"
+          ]
+        },
+        "es": {
+          "bot_lantern": [
+            "shadow_on",
+            "shadow_was",
+            "shadow_already",
+            "n_shadow"
+          ],
+          "bot_practice": [
+            "kind_shadow"
+          ]
+        },
+        "fr": {
+          "lantern_engage": [
+            "kind_shadow"
+          ],
+          "crash_card": [
+            "title",
+            "loading",
+            "failed",
+            "help",
+            "state_on",
+            "state_off",
+            "pause",
+            "resume",
+            "range",
+            "range_days",
+            "reload",
+            "none",
+            "new",
+            "times",
+            "last",
+            "each_day",
+            "where",
+            "counted",
+            "languages",
+            "first",
+            "browser_on",
+            "browser_inapp",
+            "browser_other",
+            "device_other",
+            "for_claude",
+            "copy",
+            "copied",
+            "fixed",
+            "home",
+            "note"
+          ],
+          "lantern": [
+            "pool_shadow",
+            "feed_shadow",
+            "shadow_title",
+            "shadow_text",
+            "shadow_mine",
+            "shadow_was",
+            "shadow_right",
+            "shadow_wrong",
+            "shadow_over",
+            "test_shadow"
+          ],
+          "api_lantern": [
+            "push_shadow"
+          ],
+          "bot_lantern": [
+            "shadow_on",
+            "shadow_was",
+            "shadow_already",
+            "n_shadow"
+          ],
+          "bot_practice": [
+            "kind_shadow"
+          ]
+        },
+        "it": {
+          "lantern_engage": [
+            "kind_shadow"
+          ],
+          "crash_card": [
+            "title",
+            "loading",
+            "failed",
+            "help",
+            "state_on",
+            "state_off",
+            "pause",
+            "resume",
+            "range",
+            "range_days",
+            "reload",
+            "none",
+            "new",
+            "times",
+            "last",
+            "each_day",
+            "where",
+            "counted",
+            "languages",
+            "first",
+            "browser_on",
+            "browser_inapp",
+            "browser_other",
+            "device_other",
+            "for_claude",
+            "copy",
+            "copied",
+            "fixed",
+            "home",
+            "note"
+          ],
+          "lantern": [
+            "pool_shadow",
+            "feed_shadow",
+            "shadow_title",
+            "shadow_text",
+            "shadow_mine",
+            "shadow_was",
+            "shadow_right",
+            "shadow_wrong",
+            "shadow_over",
+            "test_shadow"
+          ],
+          "api_lantern": [
+            "push_shadow"
+          ],
+          "bot_lantern": [
+            "shadow_on",
+            "shadow_was",
+            "shadow_already",
+            "n_shadow"
+          ],
+          "bot_practice": [
+            "kind_shadow"
+          ]
+        },
+        "ru": {
+          "lantern_engage": [
+            "kind_shadow"
+          ],
+          "crash_card": [
+            "title",
+            "loading",
+            "failed",
+            "help",
+            "state_on",
+            "state_off",
+            "pause",
+            "resume",
+            "range",
+            "range_days",
+            "reload",
+            "none",
+            "new",
+            "times",
+            "last",
+            "each_day",
+            "where",
+            "counted",
+            "languages",
+            "first",
+            "browser_on",
+            "browser_inapp",
+            "browser_other",
+            "device_other",
+            "for_claude",
+            "copy",
+            "copied",
+            "fixed",
+            "home",
+            "note"
+          ],
+          "lantern": [
+            "pool_shadow",
+            "feed_shadow",
+            "shadow_title",
+            "shadow_text",
+            "shadow_mine",
+            "shadow_was",
+            "shadow_right",
+            "shadow_wrong",
+            "shadow_over",
+            "test_shadow"
+          ],
+          "api_lantern": [
+            "push_shadow"
+          ],
+          "bot_lantern": [
+            "shadow_on",
+            "shadow_was",
+            "shadow_already",
+            "n_shadow"
+          ],
+          "bot_practice": [
+            "kind_shadow"
+          ]
+        },
+        "tr": {
+          "lantern_engage": [
+            "kind_shadow"
+          ],
+          "crash_card": [
+            "title",
+            "loading",
+            "failed",
+            "help",
+            "state_on",
+            "state_off",
+            "pause",
+            "resume",
+            "range",
+            "range_days",
+            "reload",
+            "none",
+            "new",
+            "times",
+            "last",
+            "each_day",
+            "where",
+            "counted",
+            "languages",
+            "first",
+            "browser_on",
+            "browser_inapp",
+            "browser_other",
+            "device_other",
+            "for_claude",
+            "copy",
+            "copied",
+            "fixed",
+            "home",
+            "note"
+          ],
+          "lantern": [
+            "pool_shadow",
+            "feed_shadow",
+            "shadow_title",
+            "shadow_text",
+            "shadow_mine",
+            "shadow_was",
+            "shadow_right",
+            "shadow_wrong",
+            "shadow_over",
+            "test_shadow"
+          ],
+          "api_lantern": [
+            "push_shadow"
+          ],
+          "bot_lantern": [
+            "shadow_on",
+            "shadow_was",
+            "shadow_already",
+            "n_shadow"
+          ],
+          "bot_practice": [
+            "kind_shadow"
+          ]
+        },
+        "uk": {
+          "lantern_engage": [
+            "kind_shadow"
+          ],
+          "crash_card": [
+            "title",
+            "loading",
+            "failed",
+            "help",
+            "state_on",
+            "state_off",
+            "pause",
+            "resume",
+            "range",
+            "range_days",
+            "reload",
+            "none",
+            "new",
+            "times",
+            "last",
+            "each_day",
+            "where",
+            "counted",
+            "languages",
+            "first",
+            "browser_on",
+            "browser_inapp",
+            "browser_other",
+            "device_other",
+            "for_claude",
+            "copy",
+            "copied",
+            "fixed",
+            "home",
+            "note"
+          ],
+          "lantern": [
+            "pool_shadow",
+            "feed_shadow",
+            "shadow_title",
+            "shadow_text",
+            "shadow_mine",
+            "shadow_was",
+            "shadow_right",
+            "shadow_wrong",
+            "shadow_over",
+            "test_shadow"
+          ],
+          "api_lantern": [
+            "push_shadow"
+          ],
+          "bot_lantern": [
+            "shadow_on",
+            "shadow_was",
+            "shadow_already",
+            "n_shadow"
+          ],
+          "bot_practice": [
+            "kind_shadow"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-31T19:01:51Z",
+    "branch": "main",
+    "commit": "1d0849c",
+    "run": "https://github.com/LA-S78/la-s78.github.io/actions/runs/53021515570",
+    "gemini": {
+      "too busy (503 UNAVAILABLE)": 1
+    },
+    "claude": {
+      "calls": 1,
+      "cost_usd": 0.0845,
+      "lines": {
+        "tr": {
+          "lantern": [
+            "board_last",
+            "board_total_stickers",
+            "board_total_shiny",
+            "board_total_stokes",
+            "board_total_stolen",
+            "find_player",
+            "find_none",
+            "find_more",
+            "find_failed",
+            "board_see_album",
+            "other_failed",
+            "other_level",
+            "other_pick",
+            "other_all",
+            "other_fresh",
+            "other_none",
+            "other_none_fresh"
+          ]
+        }
+      }
+    }
   }
 ]

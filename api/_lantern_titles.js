@@ -16,6 +16,7 @@
 // In the player's hash (api/_lantern.js): `title` (the one worn; empty: their level's) and
 // `titles` (bought ones, comma-separated). Helpers, not an endpoint.
 
+import { noteSpent } from './_lantern_coins.js';
 import { store } from './_map_session.js';
 import { ACHIEVEMENTS, ACH_SHINY_COST, TITLES, lanternPrefix } from './_lantern.js';
 import { STICKERS } from './_lantern_stickers.js';
@@ -148,6 +149,7 @@ export async function buyShinyAchievement({ uid, id, player, env = process.env }
     { env },
   );
   if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: a.cost };
+  if (Number(done) === 1) await noteSpent('shiny', a.cost, { item: a.id, env });
   if (Number(done) === 2) return { result: 'have', id: a.id };
   return { result: 'ok', id: a.id, coins: Number(coins) || 0 };
 }
@@ -239,5 +241,6 @@ export async function chooseTitle({ uid, id, player, now = Date.now(), env = pro
     { env },
   );
   if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: t.cost };
+  if (Number(done) === 1) await noteSpent('title', t.cost, { item: want, env });
   return { result: 'ok', id: want, bought: Number(done) === 1, coins: Number(coins) || 0 };
 }

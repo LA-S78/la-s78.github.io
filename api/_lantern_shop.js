@@ -25,6 +25,7 @@
 // goal lives in the Hearth's hash (`week`, `weekGiven`, `favourUntil`), which every stoke
 // reads already, so the favour costs no extra store command.
 
+import { noteSpent } from './_lantern_coins.js';
 import { store } from './_map_session.js';
 import { lanternPrefix } from './_lantern.js';
 import { periods } from './_lantern_stats.js';
@@ -193,6 +194,7 @@ export async function giveToHearth({ uid, name, upgrade, amount, env = process.e
   );
   if (Number(n) < 0) return { result: 'maxed' };
   if (Number(n) === 0) return { result: 'poor', coins: Number(coins) || 0 };
+  await noteSpent('hearth', n, { item: upgrade, env });
   const before = hearthLevel(Number(total) - Number(n)).level;
   const { level } = hearthLevel(Number(total));
   return {
@@ -246,6 +248,7 @@ export async function giveToGoal({ uid, name, amount, now = Date.now(), env = pr
   );
   if (Number(n) < 0) return { result: 'done' };
   if (Number(n) === 0) return { result: 'poor', coins: Number(coins) || 0 };
+  await noteSpent('goal', n, { now, env });
   return {
     result: 'ok',
     given: Number(n),
@@ -303,5 +306,6 @@ export async function buyBooster({ uid, booster, now = Date.now(), env = process
   const [coins, boost, boostUntil] = mine || [];
   if (Number(done) === -1) return { result: 'active', boost: boostOf({ boost, boostUntil }, now) };
   if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: b.cost };
+  await noteSpent('booster', b.cost, { item: b.id, now, env });
   return { result: 'ok', booster: b, until, coins: Number(coins) || 0 };
 }

@@ -1185,6 +1185,12 @@ map_planner:
   board_leave_help: Kendi haritanıza dönün. Tahta açık kalmaya devam eder.
   board_look_pick: Seçim yapmak için Tahta'ya geçin.
   board_take_back: Geri al
+  board_always: Her zaman açık
+  board_restart: Yeniden başlat
+  board_restart_hint: "{season} tahtasını herkes için temizler ve bu kurallarla hemen yenisini açar. Bir öncekini geri getirmek için en son kapatılan tahtayı seçin."
+  board_restart_confirm: Planlama tahtası herkes için yeniden başlatılsın mı? Üzerinde planlanan her şey temizlenir. Bir kopyası saklanır, böylece bir Görevli onu geri getirebilir.
+  board_month_use: 'Bu ay: Planlama tahtası limitinin %{n}''i kullanıldı.'
+  board_month_reached: Planlama tahtası bu ayın limitine ulaştı. Limit ayın 1'inde yenilenir.
   board_log_unpick: "{by}, {tag} ittifakının {square} karesi seçimini geri aldı."
   board_log_landed: 'Planlanan kareler artık canlı haritada: {n}.'
   board_log_lost: "{square} canlı haritada {owner} tarafına geçti, bu yüzden {tag} ittifakının o kareye dair planı silindi."
@@ -1231,6 +1237,8 @@ map_planner:
   session_on_hold_line: Görevli duraklattı.
   session_on_hold_pick: Görevli seçimleri duraklattı.
   session_log: Neler oldu ({n})
+  session_log_restart: "{by}, tahtayı yeniden başlattı."
+  session_log_restored: 'Tahta, kopyasından geri getirildi. Planlanan kare sayısı: {n}.'
   session_log_pick: "{by}, {tag} için {square} karesini seçti."
   session_log_set: "{by}, {square} karesini {tag} ittifakına verdi."
   session_log_timeout: "{tag} ittifakının süresi doldu."
@@ -1246,8 +1254,6 @@ map_planner:
   session_at_most: "{tag} en fazla kare sayısına ({n}) ulaştı."
   session_here_count: Burada {n} kişi
   session_steward: Görevli
-  session_month_use: 'Bu ay: birlikte planlama için ücretsiz hakkın %{n} kadarı kullanıldı.'
-  session_month_full: Bu ayın birlikte planlama için ücretsiz hakkı bitti. Ayın 1'inde yenilenir.
   no_changes: Plan taslağınızda değişiklik yok.
   proposal_title: Bölge teklifi gönder
   proposal_title_s2: 2. Sezon haritası teklifi gönder
@@ -2205,6 +2211,27 @@ lantern_engage:
   busiest: 'En yoğun saatler (UTC): {hours}'
   busiest_none: Henüz bir veri sayılmadı.
   days_title: Günlük oyuncu sayısı
+  results_title: Etkinlikler
+  results_help: Her bir etkinlik türünün aynı dönemde nasıl geçtiği. Bu sayaç duraklatılmış olsa bile her zaman sayılır. Sadece sayılar 31 gün boyunca saklanır.
+  results_none: Henüz etkinlik kaydedilmedi. Her biri bittiğinde sayılır.
+  col_event: Etkinlik
+  col_runs: Sayı
+  col_joined: Etkinlik başı oyuncu
+  col_share: Yaklaşık katılım
+  col_solved: Başarıyla tamamlandı
+  results_note: Etkinlik başı oyuncu sayısı ortalamadır. Yaklaşık katılım, etkinliğe katılan oyuncuları ve etkinlik bitiminden önceki 15 dakika içinde körükleme yapan veya çıkartma alan herkesi kapsar. Web sitesi, Etkinlik ve Discord, oyuncuların ilk katıldıkları yerleri toplayarak gösterir. Kayan yıldızda olduğu gibi çözülecek bir şeyin olmadığı durumlarda, birinin katılması etkinliğin başarılı sayılması için yeterlidir.
+  kind_gale: Fırtına
+  kind_thief: Yağ hırsızı
+  kind_caravan: Kervan
+  kind_damp: Nemli odun
+  kind_star: Kayan yıldız
+  kind_mallow: Marşmelov
+  kind_works: Havai fişek
+  kind_imps: Kartopu savaşı
+  kind_dragon: Uyuyan ejderha
+  kind_cat: Saklanan kedi
+  kind_shadow: Kimin gölgesi?
+  kind_frozen: Donmuş çıkartma
   races_title: Yakın yarışlar
   races_help: İki veya daha fazla oyuncunun, aynı dönem içerisinde ve bulundukları konuma göre, birbirine çok yakın anlarda bastığı düşen çıkartmalar, kıvılcımlar ve körüklemeler. Zamanlama adilse, kazanılan yarışlar adil paya yakın kalır. Küçük sayılar çok dalgalanır. Bu sayaç duraklatılmış olsa bile her zaman sayılır.
   races_none: Henüz yarış kaydedilmedi.
@@ -2248,6 +2275,134 @@ lantern_engage:
   col_day: Gün (UTC)
   col_players: Oyuncular
   note: 'Oyuncu sayıları, kaç farklı kişinin oynadığına dair tahminlerdir: Kimlik veya isim tutulmaz, sadece sayı tutulur. İki farklı yerden oynayan bir oyuncu "Oyuncular" kısmında bir kez, her bir yer için de birer kez sayılır. Sayfanın otomatik kontrolleri sayılmaz, sadece oyuncuların yaptıkları sayılır; albüm ve mağaza sayfada her zaman ekranda olduğu için sadece Discord''da sayılırlar.'
+press_timing:
+  title: Basma zamanlaması
+  loading: Yükleniyor…
+  failed: 'Basma zamanları yüklenemedi: {error}'
+  help: Bir çıkartma göründükten sonra her oyuncunun Al butonuna basmasının ne kadar sürdüğü. Yakından bakmak için bir işaret, asla kanıt değil. Oyun bununla ilgili bir işlem yapmaz ve sadece Görevliler görür.
+  state_on: Kaydediliyor. {days} gün boyunca saklanır.
+  state_off: 'Duraklatıldı: hiçbir şey kaydedilmiyor.'
+  pause: Duraklat
+  resume: Devam et
+  range: Dönem
+  range_days: "{n} gün"
+  reload: Yenile
+  none: Henüz zamanlanmış basma yok.
+  seconds: "{n} sn"
+  hours: "{n} sa"
+  usual: olağan zaman
+  varies: değişim aralığı
+  break: en uzun mola
+  look: Bakmaya değer
+  too_few: 'Zamanlanan basma sayısı: {n}. Bir şey söylemek için çok az.'
+  why: Neden dikkat çekiyor
+  details: Detaylar
+  sign_even: 'Zamanlar neredeyse hiç değişmiyor: yarısı olağan sürenin yaklaşık {n} civarında.'
+  sign_fast: 'Olağan süre çok hızlı: {n}.'
+  sign_nobreak: 'En uzun mola bir gecelik uykudan kısaydı: {n}.'
+  long_session: 'Uzun oturumlarda: ilk saatte {early}, üç saatten sonra {late}.'
+  fast_count: '0,2 saniyenin altında, insanların çoğunun tepki verebileceğinden daha hızlı: {all} içinden {n}.'
+  slowest: En yavaş olanı {n} sürdü.
+  sign_steady: 'Bir çıkartma görünmeden önceki tıklamalar makine gibi düzenli: {n} kadar değişiyor.'
+  sign_script: 'Ardında gerçek bir basma olmayan talepler: {n}.'
+  how_title: Nasıl basıyorlar (web sitesi ve Aktivite)
+  how_seen: Buton genellikle ekranlarında {n} boyunca durdu.
+  how_rapid: 'Talep öncesinde zaten hızlıca tıklıyorlar: {all} talepten {n}''i, genellikle her {each} saniyede bir.'
+  how_evenly: Bu tıklamalar arasındaki süre {n} kadar değişiyor. Bir el genellikle 0,010 sn veya daha fazla değişkenlik gösterirken, basit bir otomatik tıklayıcı çok daha az değişkenlik gösterir.
+  how_single: Hızlı tıklama değil, her seferinde tek bir basma.
+  how_key: 'Klavye ile basıldı: {n}.'
+  how_real: Tarayıcının söyleyebildiği kadarıyla her talep gerçek bir basmadan geldi. Otomatik tıklayıcı programlar da gerçek görünebilir.
+  how_script: 'Ardında gerçek bir basma olmayan {all} talepten {n}''i: sayfadaki bir komut dosyası veya bir erişilebilirlik aracı.'
+  how_untold: 'Bu detayları içermeyen talepler: {n}. Güncellemeden önce açılan sayfalar bunları göndermez, sayfa olmadan çalışan bir komut dosyası da göndermez.'
+  how_none: Henüz detay yok. Güncellemeden önce açılan sayfalar bunları göndermez, sayfa olmadan çalışan bir komut dosyası da göndermez.
+  hours_title: Aktif olunan saatler (UTC)
+  hours_of_day: 'Aktif olunan saat: 24 saatten {n}''i'
+  places_title: Yere göre olağan süre
+  place_page: 'web sitesi ve Aktivite (basma sayısı: {n})'
+  place_discord: 'Discord (basma sayısı: {n})'
+  note: 'Yarışı kaybeden basmalar da sayılır; oyuncunun kendi stoke''undan gelen bir çıkartma sayılmaz çünkü onu ilk onlar görür. Discord zamanları daha az kesindir: Discord, butonun birinin ekranında ne zaman göründüğünü söylemez. Üstteki rakamlar, oyuncunun en çok kullandığı yer içindir.'
+crash_card:
+  title: Sayfa çökmeleri
+  loading: Yükleniyor…
+  failed: 'Sayfa çökmeleri yüklenemedi: {error}'
+  help: 'İnsanların ekranlarında neyin, hangi sayfada ve hangi tarayıcıda bozulduğu. Kimde olduğu asla tutulmaz: Ad, kimlik veya adres saklanmaz. Bunu sadece Görevliler görür.'
+  state_on: Kayıt açık. {days} gün saklanır.
+  state_off: 'Duraklatıldı: Hiçbir şey kaydedilmiyor.'
+  pause: Duraklat
+  resume: Devam ettir
+  range: Dönem
+  range_days: "{n} gün"
+  reload: Yenile
+  none: Bu dönemde çökme yok.
+  new: Yeni
+  times: "{n}×"
+  last: 'Son görülme: {when}'
+  each_day: Günlük
+  where: Gerçekleştiği yer
+  counted: "{what}: {n}"
+  languages: 'Site dili: {list}'
+  first: 'İlk görülme: {when}'
+  browser_on: "{device} üzerinde {browser}"
+  browser_inapp: Başka bir uygulamanın tarayıcısı
+  browser_other: Başka bir tarayıcı
+  device_other: başka bir cihaz
+  for_claude: Claude için
+  copy: Claude için kopyala
+  copied: Kopyalandı
+  fixed: Düzeltildi işaretle
+  home: Ana sayfa
+  note: Aynı çökme her ziyarette bir kez sayılır, böylece takılıp kalan tek bir sayfa listeyi dolduramaz. Düzeltildi olarak işaretlenen bir çökme tekrar yaşanırsa yeni olarak geri gelir.
+coins_card:
+  title: Paralar
+  loading: Yükleniyor…
+  failed: 'Paralar yüklenemedi: {error}'
+  help: Paraların nereden gelip nereye gittiği, herkes için toplu halde. İsimler saklanmaz.
+  range: Dönem
+  range_days: "{n} gün"
+  reload: Yenile
+  none: Bu günlerde henüz hiçbir şey sayılmadı.
+  earned: Kazanılan
+  spent: Harcanan
+  held: Oyuncuların şu an elindeki
+  typical: Tipik bir oyuncunun elindeki
+  rate: Kazanılan her 100 para için {n} tanesi harcandı.
+  each_day: Günlük
+  day_hint: Rakamları görmek için bir güne dokunun.
+  day_told: "{day}: {earned} kazanıldı, {spent} harcandı"
+  earned_from: 'Kazanıldığı yer:'
+  spent_on: 'Harcandığı yer:'
+  times: "{n}×"
+  earned_stoke: Harlamalar
+  earned_relight: Yeniden yakmalar
+  earned_burn: Fazla çıkartmaları yakma
+  earned_event: Etkinlikler
+  earned_spark: Yakalanan kıvılcımlar
+  earned_mile: Seri kilometre taşları
+  earned_refund: Emekli unvanlar için iadeler
+  spent_shape: Alev şekilleri
+  spent_flame: Alev renkleri
+  spent_hearth: Ocak
+  spent_goal: Tüccarın haftalık hedefi
+  spent_alt: Alternatif görseller
+  spent_booster: Güçlendiriciler
+  spent_look: Kapaklar ve çerçeveler
+  spent_figure: Karakterler
+  spent_title: Unvanlar
+  spent_ember: Köz stilleri
+  spent_shiny: Parlak başarımlar
+  spent_event: Kervanlar ve kuru çıra
+  spent_reroll: Yeniden zar atma
+  event_kindling: Kuru çıra
+  figure_21: Kuzgun
+  figure_22: Veba doktorları
+  figure_24: Yavru ejderha
+  figure_25: Kar baykuşu
+  ember_petals: Yapraklar
+  ember_stars: Yıldızlar
+  ember_snow: Kar
+  ember_fireflies: Ateş böcekleri
+  ember_runes: Rünler
+  note: Günler UTC saatidir, {days} gün boyunca saklanır. Bir kervanın paraları, satın alındığında sayılır; geri verdiği paralar ne kazanılan ne de harcanan olarak sayılır.
 usage_card:
   loading: Yükleniyor…
   failed: 'Kullanım rakamları yüklenemedi: {error}'
@@ -2315,7 +2470,7 @@ usage_card:
   col_upstash: Upstash komutları
   line_upstash_help: Upstash'in şu an gösterdiği rakamı girin. Kart, kendi sayımını oradan ekleyerek aralarındaki farkı belirtecektir. Eğer Upstash'in ayı ayın 1'inde başlamıyorsa, başlangıç gününü belirtin.
   upstash_form_title: 'Upstash: planı ve gerçek rakamı'
-  upstash_plan_help: Buradaki plan ve hedef yalnızca bu kartın neyi gösterdiğini değiştirir. Planın kendisi Vercel üzerinden değiştirilir.
+  upstash_plan_note: 'Planın kendisi Vercel üzerinden değiştirilir. Burada aynı planı seçin: bu hem planlama tahtasının aylık limitini hem de bu kartı ayarlar. Hedef sadece bu kart içindir.'
   field_upstash_plan: Upstash planı
   payg_plan: Kullandıkça öde
   about_cost: Yaklaşık {cost}
@@ -2462,6 +2617,7 @@ lantern:
   drop_heading: "{rarity} çıkartma!"
   drop_heading_shiny: Parlak {rarity} çıkartma!
   drop_claim: Almak için dokun
+  press_sent: Basıldı!
   drop_announce: Fenerden bir çıkartma düştü. İlk kapan alır.
   shiny_word: Parlak
   new_word: Yeni
@@ -2501,6 +2657,15 @@ lantern:
   board_week: Hafta
   board_month: Ay
   board_all: Tüm zamanlar
+  board_last: Geçen hafta
+  board_total_stickers: 'Herkesin aldığı çıkartmalar: {n}'
+  board_total_shiny: 'Herkesin aldığı Parlak çıkartmalar: {n}'
+  board_total_stokes: 'Herkesin körüklemeleri: {n}'
+  board_total_stolen: 'Herkesin kaptığı çıkartmalar: {n}'
+  find_player: Oyuncu bul
+  find_none: Bu isimde bir oyuncu yok.
+  find_more: "{n} oyuncu daha var. Onları bulmak için ismin daha fazlasını yazın."
+  find_failed: Oyuncular yüklenemedi. Lütfen tekrar deneyin.
   board_you: Siz
   board_empty: Henüz kimse yok.
   board_failed: Liderlik tablosu yüklenemedi. Tekrar denemek için Sıralama'ya dokunun.
@@ -2508,6 +2673,14 @@ lantern:
   board_about_shiny: Alınan veya kıvılcım turlarında yakalanan Parlak çıkartmalar.
   board_about_stokes: Körüklemeler ve yeniden yakmalar.
   board_about_stolen: Alındıktan sonraki bir dakika içinde başka birinin de Al'a bastığı çıkartmalar.
+  board_see_album: "{name}: albümünü aç"
+  other_failed: O albüm açılamadı. Lütfen tekrar deneyin.
+  other_level: Seviye {n} · {title}
+  other_pick: Gösterilecek çıkartmalar
+  other_all: Tümü {n}
+  other_fresh: Sizde olmayanlar {n}
+  other_none: Henüz çıkartma yok.
+  other_none_fresh: Bu albümdeki tüm çıkartmalar sizde var.
   board_utc: Günler, haftalar (Pazartesi'den itibaren) ve aylar UTC'ye göre takip edilir.
   page_rarity: Sayfa {n} · {rarities}
   guests_title: "[{tag}] Misafir çıkartmaları"
@@ -2594,6 +2767,8 @@ lantern:
   pool_mallow: Marşmelov
   pool_dragon: Uyuyan ejderha
   pool_cat: Saklanan kedi
+  pool_shadow: Kimin gölgesi?
+  pool_frozen: Donmuş çıkartma
   rider_label: Kek kim?
   rider_note: Kek ejderhaya binebilir. Oyuncuyu bir kez seçin; isim değişikliği fark etmez.
   rider_none: Hiç kimse
@@ -2629,6 +2804,16 @@ lantern:
   shape_here: Sadece sizin ekranınızda.
   shape_live_on: Bir sonraki körüklemenizden itibaren herkes tarafından görülür.
   shape_loading: Resim yükleniyor...
+  wip_title: Yapım aşaması panosu
+  wip_note: Henüz tamamlanmamış bir ateşin üzerine tabela asın. O ateşin görüneceği her yerde, hem burada hem de Discord'da, herkes tabelayı görür.
+  wip_none: Asılı tabela yok.
+  wip_plain: Düz
+  wip_mixes: Kapsadığı karışımlar
+  wip_signs: Tabela
+  wip_hang: Tabelayı as
+  wip_down: Kaldır
+  wip_hung: 'Tabela asıldı: {name}.'
+  wip_gone: 'Tabela kaldırıldı: {name}.'
   shape_bad: Resim yüklenemedi, bu yüzden hiçbir şey değişmedi.
   test_title: Test paneli
   test_note: 'Sadece test sitesindeki Görevliler için: test oyununu herkes için değiştirir. Canlı sitede asla geçerli değildir.'
@@ -2641,6 +2826,17 @@ lantern:
   test_rarity_unlinked: 'Oyunda henüz bulunamadı (adı değişmiş veya bu ittifaklarda değil?): {names}'
   notice_close: Kapat
   info_toggle: Bilgi
+  practise: Etkinlik pratiği yap
+  practice_title: Pratik ateşi
+  practice_note: Sadece siz ve hayali oyuncular. Hiçbir şey sayılmaz.
+  practice_leave: Ayrıl
+  practice_choose: Ne pratiği yapacağınızı seçin
+  practice_another: Başka bir tane dene
+  practice_wait: "✨ Ateşi izleyin: her an bir çıkartma düşebilir. Gördüğünüz an basın!"
+  practice_back: Geri dön
+  practice_real_event: 'Gerçek ateşte şu an devam eden: {event}'
+  practice_real_drop: Gerçek ateşe bir çıkartma düştü!
+  practice_real_round: Gerçek ateşte bir kıvılcım turu başladı!
   live_on: 'Canlı güncellemeler: açık.'
   live_connecting: 'Canlı güncellemeler: bağlanıyor...'
   live_off: 'Canlı güncellemeler: kapalı ({why}). Sayfa bunun yerine her 30 saniyede bir kontrol eder.'
@@ -2823,6 +3019,20 @@ lantern:
   cat_right: 'Doğru tahmin edenler: {names}. Kişi başı +{coins} jeton.'
   cat_nobody: Bu sefer kimse doğru tahmin edemedi.
   feed_guess: "{name} kediyi aradı"
+  feed_shadow: "{name} gölgenin kime ait olduğunu tahmin etti"
+  shadow_title: Bu kimin gölgesi?
+  shadow_text: Herkese tek tahmin hakkı! Cevap {when} açıklanacak.
+  shadow_mine: Tahmininizi yaptınız. Cevap {when} açıklanacak.
+  shadow_was: 'Cevap: {name}!'
+  shadow_right: 'Doğru bildiniz: +{coins} jeton.'
+  shadow_wrong: Bu sefer olmadı.
+  shadow_over: 'Gölgenin sahibi: {name}!'
+  frozen_title: Bir çıkartma buzun içinde donmuş!
+  frozen_text: 'Onu eritmek için ateşi körükleyin: her yeni oyuncunun körüklemesi en çok eritendir. {when} kaybolur.'
+  frozen_mine: Yardım ettiniz! Yeni bir oyuncunun körüklemesi en çok eritendir. {when} kaybolur.
+  frozen_pct: "%{pct} eridi"
+  frozen_free: Buz eridi! {names} için kişi başı +{coins} jeton.
+  frozen_left: Buz vaktinde erimedi. Çıkartma kayboldu.
   feed_handful: "{name} bir avuç altın aldı"
   imps_title: Kartopu savaşı!
   imps_text: Don cüceleri {when} ateşi kartopuna tutmadan önce onları vurun.
@@ -2847,6 +3057,8 @@ lantern:
   test_works: Havai Fişekler şimdi
   test_dragon: Şimdi uyuyan ejderha
   test_cat: Şimdi saklanan kedi
+  test_shadow: Şimdi "Kimin gölgesi?"
+  test_frozen: Şimdi donmuş çıkartma
   test_imps: Şimdi kartopu savaşı
   test_torches: Şimdi sinyal fenerleri
   test_chest: Şimdi mühürlü sandık

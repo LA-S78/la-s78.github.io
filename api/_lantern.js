@@ -73,11 +73,13 @@
 import { SANDBOX_PREFIX, inSandbox } from './_sandbox.js';
 import SEASONS from './_seasons_data.js';
 import { STICKERS } from './_lantern_stickers.js';
+import { noteEarned, noteSpent } from './_lantern_coins.js';
 import { forgetMemo, memoOn, store } from './_map_session.js';
 import { countCmds, countSnatch, statOfKey } from './_lantern_stats.js';
 import { getWaitUntil } from './_after_response.js';
 import { logDrop } from './_lantern_engage.js';
 import { raceCmds } from './_lantern_races.js';
+import { noteShown } from './_lantern_timing.js';
 import { alertEvent, alertLater } from './_lantern_alerts.js';
 import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
 import {
@@ -89,10 +91,17 @@ import {
   boosted,
   hearthNow,
 } from './_lantern_shop.js';
-import { flameOf, shapeLook, trialOf, wornFlame, wornShape } from './_lantern_flames.js';
+import {
+  flameOf,
+  shapeLook,
+  shapeShown,
+  trialOf,
+  wornFlame,
+  wornShape,
+} from './_lantern_flames.js';
 import { emberOf, wornEmber } from './_lantern_embers.js';
 // (A cycle: the events use the oil's rules here; only functions cross it, called later)
-import { dampOn, eventView, relitEvent } from './_lantern_events.js';
+import { dampOn, eventView, meltIce, payMelt, relitEvent } from './_lantern_events.js';
 // (Likewise: the streak's milestones)
 import { countStoke, mileNext, newStreak, streakId } from './_lantern_miles.js';
 
@@ -438,6 +447,8 @@ export const CROWD_MS = 15 * MIN;
 // Kept on the beacon, and all sent to the page, which knows its scene's places (six on the floor
 // and the perches, js/lantern.js drawCrowd) and counts those left over
 export const CROWD_KEEP = 12;
+// Kept on the beacon, for how many were about when an event ended (api/_lantern_results.js)
+const CROWD_STORED = 40;
 // The figures a player can choose: the townsfolk (1 to TOWNSFOLK), then the animals (owner,
 // 2026-12-26: a St Bernard, a sheepdog, a fox and a cat). The game itself only ever gives one
 // of the townsfolk to a player who hasn't chosen, so nobody's figure changed when the animals came.
@@ -475,7 +486,7 @@ const crowdWith = (crowd, { uid, name, fig }, now) =>
           // The one they chose (the Style tab), else the one that follows from their ID
           ...(villagerPick(fig) ? { fig: villagerPick(fig) } : {}),
         },
-      ].slice(-CROWD_KEEP)
+      ].slice(-CROWD_STORED)
     : crowd || [];
 /**
  * A player chooses which of the townsfolk stands for them (owner, 2026-12-23), 0 for "chosen
@@ -500,6 +511,8 @@ export async function chooseVillager({ uid, id, env = process.env }) {
     if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: paid.cost };
     // (the script puts on the number it's kept under: the other of the pair goes on now)
     if (paid.with) await store([['HSET', key, 'villager', String(n)]], { env });
+    if (Number(done) === 1)
+      await noteSpent('figure', paid.cost, { item: String(paid.with || n), env });
     return { result: 'ok', villager: n, bought: Number(done) === 1 };
   }
   await store([['HSET', key, 'villager', n ? String(n) : '']], { env });
@@ -843,6 +856,7 @@ export async function readPlayer(uid, { env = process.env } = {}) {
       { env },
     );
     h.coins = (Number(h.coins) || 0) + (Number(back) || 0);
+    await noteEarned('refund', back, { env });
     h.titles = String(h.titles || '')
       .split(',')
       .filter((id) => id && !hasRetired(id))
@@ -1182,6 +1196,7 @@ export async function reroll({
       ? { result: 'poor', coins: Number(coinsNow) || 0, cost }
       : { result: 'none' };
   }
+  await noteSpent('reroll', cost, { now, env });
   const { duplicate, xp, xpTotal, boost } = got;
   const achieved = await tellAchievements(uid, {
     check: !duplicate || shiny,
@@ -1235,6 +1250,7 @@ export async function burn({ uid, name, sticker: id, shiny = false, env = proces
     { env },
   );
   if (Number(done) !== 1) return { result: 'none' };
+  await noteEarned('burn', gained, { env });
   await store([['HSET', k.player, 'name', String(name).slice(0, 60)]], { env });
   return { result: 'ok', sticker, shiny: Boolean(shiny), gained, coins: Number(coins) || 0 };
 }
@@ -1468,6 +1484,7 @@ export async function unlockAlt({ uid, name, sticker: id, env = process.env }) {
   if (code === -2) return { result: 'already' };
   if (code === -1) return { result: 'copies' };
   if (code === 0) return { result: 'poor', coins: left, cost: ALT_COST.coins };
+  await noteSpent('alt', ALT_COST.coins, { item: sticker.id, env });
   await store([['HSET', k.player, 'name', String(name).slice(0, 60)]], { env });
   return { result: 'ok', sticker, coins: left };
 }
@@ -1566,8 +1583,15 @@ function crowdView(b, uid, now) {
     })),
   };
 }
+/**
+ * A spark round hides the waiting sticker everywhere, its stoker included (owner, 2026-12-31):
+ * `veil` on the beacon, { id: the round's, from, until }. The round takes it off as it ends
+ * (liftVeil); `until` is for a round that never got to its end.
+ */
+export const veiled = (b, now) => Boolean(b?.veil && now < b.veil.until);
 export function beaconView(b, uid, now, { reveal = false } = {}) {
   const fuel = fuelAt(b, now);
+  const away = veiled(b, now);
   // A sticker that just fell, held back from the pages until Discord has it (markHeld): kept
   // out of what a page fetches for itself too, except the stoker's and `revealDrop`'s news
   const hidden =
@@ -1616,7 +1640,8 @@ export function beaconView(b, uid, now, { reveal = false } = {}) {
           mine: Boolean(uid) && b.last.uid === uid,
           // The last stoker's flame colour: the brazier burns in it
           ...(flameOf(b.last.flame) ? { flame: flameOf(b.last.flame) } : {}),
-          ...(shapeLook(b.last.shape) ? { shape: b.last.shape } : {}),
+          // (the fire shape's, or the sign's a Steward hung over it)
+          ...(shapeShown(b, now) ? { shape: shapeShown(b, now) } : {}),
           // and their ember style, with whether it takes their flame's colours
           ...(emberOf(b.last.ember)
             ? { ember: emberOf(b.last.ember), ...(b.last.match ? { emberMatch: true } : {}) }
@@ -1628,7 +1653,12 @@ export function beaconView(b, uid, now, { reveal = false } = {}) {
     roaring: ROARING,
     // A waiting drop shows its rarity, not who it is (as in Discord)
     // (the rarity it fell with: rarities follow might and can change from day to day)
-    drop: b.drop && !hidden ? { rarity: dropRarity(b.drop), shiny: Boolean(b.drop.shiny) } : null,
+    drop:
+      b.drop && !hidden && !away
+        ? { rarity: dropRarity(b.drop), shiny: Boolean(b.drop.shiny) }
+        : null,
+    // A spark round hides stickers (said whether or not one waits)
+    ...(away ? { away } : {}),
     // A page that looked while one is hidden looks again once it shows (it may have missed
     // the news); says nothing of what fell
     ...(hidden ? { recheck: b.drop.hold.until - now } : {}),
@@ -1715,8 +1745,79 @@ export const DROP_REVEAL_MAX_MS = 2000;
 const DROP_HIDE_MS = DROP_REVEAL_MARGIN_MS + 300;
 /** After a page's claim that took nothing, how long before that player's next is looked at. */
 export const CLAIM_MISS_MS = 1000;
+/**
+ * A script that sent claims without waiting for a sticker beat a quick person to 11 of 12
+ * (2026-12-31, tried locally): one that landed in the hold counted from the hold's end. A page
+ * offers Claim only while a sticker shows, so a person misses about once a sticker; each further
+ * miss since the same last claim doubles the wait, up to this, and a claim sent during the wait
+ * is one more miss, so sending them without a break never gets a look.
+ */
+export const CLAIM_MISS_MAX_MS = 30 * 1000;
+const CLAIM_MISSES_KEEP_MS = 10 * 60 * 1000;
+/** The last part of a hold, when a page may just have been told: a claim then waits for its end. */
+const HOLD_GRACE_MS = 300;
+// KEYS: the wait, the misses since the last claim; ARGV: the first wait, the longest, how long
+// the misses are kept
+const CLAIM_MISS_SCRIPT = `
+local n = redis.call('INCR', KEYS[2])
+redis.call('PEXPIRE', KEYS[2], ARGV[3])
+local ms = math.min(tonumber(ARGV[1]) * 2 ^ math.min(n - 1, 10), tonumber(ARGV[2]))
+redis.call('SET', KEYS[1], '1', 'PX', string.format('%d', ms))
+return n`;
 const markHeld = (drop, now, uid = '') => ({ ...drop, hold: { uid, until: now + DROP_HIDE_MS } });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/** How long a page may go on showing a sticker after a round hid it: a press then is honest. */
+const VEIL_LATE_MS = 1500;
+/** About how long Discord takes to show the Claim button again (as in DROP_HIDE_MS). */
+const VEIL_BACK_MS = 300;
+/** A press on a private answer's button, there all along, waits about as long as it takes to see it. */
+const VEIL_PRIVATE_MS = 400;
+
+/** A spark round has started: the sticker hidden (`veiled`) from `from`, when it began. */
+export const setVeil = ({ id, from, until, env = process.env }) =>
+  changeBeacon((b) => ({ beacon: { ...b, veil: { id, from, until } } }), { env });
+
+/**
+ * The round has ended: a waiting sticker comes back as one that just fell, for everyone at once
+ * (its stoker has no head start by now). `restore(drawn)` puts Discord's message back, calling
+ * `drawn` once it's there. A press from before that (`back`: the Claim button in the stoker's
+ * private answer) takes nothing. One that fell during the round has its phone alert now.
+ */
+export async function liftVeil({ id, restore = null, env = process.env }) {
+  const [off] = await store([['GET', keys(env).dropHold]], { env }).catch(() => []);
+  const held = off !== '0';
+  let fell = false;
+  const out = await changeBeacon(
+    ({ veil, ...b }) => {
+      if (veil?.id !== id) return null;
+      if (!b.drop) return { beacon: b };
+      const { hold: _h, veiled: during, ...drop } = b.drop;
+      const now = Date.now();
+      fell = Boolean(during);
+      const back = { ...drop, back: now + VEIL_BACK_MS };
+      return { beacon: { ...b, drop: held ? markHeld(back, now) : back } };
+    },
+    { env },
+  ).catch((err) => {
+    console.error('Lantern: the sticker was not brought back:', err.message);
+    return null;
+  });
+  let drawn;
+  const edit = new Promise((r) => (drawn = r));
+  const restored = Promise.resolve(restore?.(drawn)).finally(drawn);
+  const drop = out?.beacon?.drop;
+  if (drop) {
+    const told = held ? revealDrop({ env, edit }) : null;
+    await Promise.all([
+      noteShown(lanternPrefix(env), { drop: { at: drop.at }, edit, told, by: '' }, { env }),
+      fell &&
+        Promise.resolve(told).then(() =>
+          alertLater('drop', { prefix: lanternPrefix(env), env, ttl: 60 }),
+        ),
+    ]);
+  }
+  await restored;
+}
 export async function revealDrop({ env = process.env, edit = null } = {}) {
   try {
     await Promise.race([
@@ -1739,6 +1840,7 @@ export async function revealDrop({ env = process.env, edit = null } = {}) {
  * tracker counts (api/_lantern_engage.js logDrop). `edit`: Discord's game message being updated.
  */
 export async function followDrop({ env = process.env, edit = null, drop, from, held, uid = '' }) {
+  if (drop?.veiled) return; // it fell during a spark round, which tells of it at its end
   const told = held ? revealDrop({ env, edit }) : null;
   // Phone alerts (api/_lantern_alerts.js), for devices that asked for stickers: once the pages
   // have it, so a phone is never ahead of Discord either
@@ -1750,6 +1852,7 @@ export async function followDrop({ env = process.env, edit = null, drop, from, h
     told,
     alert,
     logDrop(lanternPrefix(env), { drop, from, held, edit, told }, { env }),
+    noteShown(lanternPrefix(env), { drop, edit, told, by: uid }, { env }), // the press timing
   ]);
 }
 
@@ -1906,6 +2009,7 @@ export async function stoke({
   now = Date.now(),
   at = now,
   where = '??',
+  via = '',
   rand = Math.random,
   env = process.env,
 }) {
@@ -1991,6 +2095,11 @@ export async function stoke({
     // unless a Steward turned that off (Steward Tools' engagement card)
     const held = Boolean(out.dropped) && holdOff !== '0';
     if (held) out.beacon.drop = markHeld(out.beacon.drop, now, uid);
+    if (out.dropped && veiled(out.beacon, now))
+      out.beacon.drop = { ...out.beacon.drop, veiled: true };
+    // A frozen sticker by the fire: every stoke melts it (api/_lantern_events.js)
+    const melt = meltIce(out.beacon, { uid, name, via, now, rand });
+    if (melt) out.beacon = melt.beacon;
     const [saved] = await store(
       [['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(out.beacon)]],
       { env },
@@ -2003,6 +2112,7 @@ export async function stoke({
       act: actOf(out.relit ? 'relight' : 'stoke', { name, avatar, uid, tab }),
       hold: out.held,
     });
+    if (melt) out.melt = await payMelt(melt, { uid, now, env });
     const coins = out.rewarded ? (out.relit ? COINS.relight : COINS.stoke) : 0;
     // An Ember Market booster multiplies the XP
     const boost = out.rewarded ? boostOf({ boost: mine?.[0], boostUntil: mine?.[1] }, now) : null;
@@ -2040,6 +2150,7 @@ export async function stoke({
       ],
       { env },
     );
+    await noteEarned(out.relit ? 'relight' : 'stoke', coins, { now, env });
     // Earned-title achievements: this stoke's count past one, the daily sticker a new kind or a
     // Shiny, or some waiting from a gift or spark round
     const { reachesAchievement } = await import('./_lantern_titles.js');
@@ -2087,17 +2198,19 @@ export async function wildDrop({
     { env },
   );
   const before = { ...newBeacon(), ...(parse(raw) || {}) };
+  const all = withRarities(rarity);
   const fell = applyWildDrop(before, {
     now,
     rand,
-    stickers: withRarities(rarity),
+    stickers: all,
     hearth: hearthNow(flatHash(hearth), now),
   });
   // `also`: more for the same check, in the same save (an event starting: api/_lantern_events.js)
-  const b = (also && also(fell || before, { now, rand })) || fell;
+  const b = (also && also(fell || before, { now, rand, stickers: all })) || fell;
   if (!b) return null;
   const held = Boolean(fell?.drop) && holdOff !== '0'; // revealDrop, by the caller
   if (held && b.drop) b.drop = markHeld(b.drop, now);
+  if (fell?.drop && veiled(b, now)) b.drop = { ...b.drop, veiled: true };
   const [saved] = await store([['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(b)]], {
     env,
   });
@@ -2214,13 +2327,19 @@ export async function claim({
   now = Date.now(),
   at = now, // when they pressed (api/_press_stamp.js), which the race goes by
   where = '??', // from where (api/_lantern_races.js)
+  privately = false, // the Claim button in the stoker's private answer
   env = process.env,
 }) {
   const k = keys(env, uid);
   // A page's claim (2026-12-23: the hold was only kept by what a page is shown, so a request
   // sent by hand could take a sticker before any page or Discord showed it): not until the
-  // sticker's hold is over, and not within a second of a miss
+  // sticker's hold is over, and not straight after a miss (CLAIM_MISS_MAX_MS)
   const missed = `${lanternPrefix(env)}cm:${uid}`;
+  const miss = (last) => {
+    const since = `${missed}:${last?.dropAt || last?.at || 0}`;
+    const waits = [CLAIM_MISS_MS, CLAIM_MISS_MAX_MS, CLAIM_MISSES_KEEP_MS];
+    return store([['EVAL', CLAIM_MISS_SCRIPT, 2, missed, since, ...waits]], { env });
+  };
   let won = 0; // the sticker (when it fell) whose race they have won
   for (let until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
     // (their chosen one of the townsfolk, for the scene's list)
@@ -2228,12 +2347,29 @@ export async function claim({
       [['GET', k.beacon], ['HGET', k.player, 'villager'], ...(page ? [['GET', missed]] : [])],
       { env },
     );
+    // Hidden by a spark round, unless they pressed before it began. No page shows the button
+    // by then, but for a moment: a later claim from one is a guess, so a miss
+    const seen = parse(raw);
+    if (veiled(seen, now) && at >= seen.veil.from) {
+      if (page && (quick || at > seen.veil.from + VEIL_LATE_MS)) {
+        await miss(seen.lastClaim);
+        return { gone: true, lastClaim: null, early: true };
+      }
+      return { gone: true, lastClaim: null, veiled: true };
+    }
+    if (!page && at - (privately ? VEIL_PRIVATE_MS : 0) < (seen?.drop?.back || 0))
+      return { gone: true, lastClaim: null, veiled: true };
     if (page) {
-      if (quick) return { gone: true, lastClaim: null, early: true };
+      const hold = seen?.drop?.hold;
+      const held = hold && now < hold.until && hold.uid !== uid;
+      // (pressed before any page can have shown it: a guess, so a miss)
+      if (quick || (held && at < hold.until - HOLD_GRACE_MS)) {
+        await miss(parse(raw)?.lastClaim);
+        return { gone: true, lastClaim: null, early: true };
+      }
       // Still held: the claim waits its turn rather than being refused, since the pages may
       // be told a moment before the hold's end and a quick honest press mustn't lose by it
-      const hold = parse(raw)?.drop?.hold;
-      if (hold && now < hold.until && hold.uid !== uid) {
+      if (held) {
         const ms = Math.min(hold.until - now, DROP_REVEAL_MAX_MS);
         await wait(ms);
         now += ms;
@@ -2258,8 +2394,8 @@ export async function claim({
     }
     const out = lost ? null : applyClaim(parse(raw), { now, name, uid, fig });
     if (!out) {
-      if (page) await store([['SET', missed, '1', 'PX', CLAIM_MISS_MS]], { env });
       const lastClaim = lost || parse(raw)?.lastClaim || null;
+      if (page) await miss(lastClaim);
       // Pressed just after someone else's claim: a snatch on the leaderboard
       await countSnatch(lanternPrefix(env), { uid, lastClaim, now, env }).catch((err) =>
         console.warn('Lantern: snatch not counted:', err.message),
@@ -2520,6 +2656,7 @@ export const WIPE_KEEPS = [
   'uids',
   'push:subs',
   'eng-on',
+  'pt-on',
   'drop-hold',
   'rarity',
   'new',
@@ -2710,6 +2847,8 @@ export const LIVE_TESTS = [
   'imps',
   'dragon',
   'cat',
+  'shadow',
+  'frozen',
   'torches',
   'chest',
   'end',

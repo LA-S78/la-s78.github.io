@@ -33,6 +33,7 @@ import { inLocale, language, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
 import { RANGES, STATS, lastWeek, leaderboard, periods } from './_lantern_stats.js';
 import { track } from './_lantern_engage.js';
+import { noteClaim, noteStoke } from './_lantern_timing.js';
 import { discordPressAt } from './_press_stamp.js';
 import {
   TITLE_IDS,
@@ -55,6 +56,7 @@ import {
   shapeEmoji,
   shapeList,
   shapeOffer,
+  shapeShown,
 } from './_lantern_flames.js';
 import {
   LOOKS,
@@ -83,6 +85,7 @@ import {
   stewardEvent,
   search,
   settleEvents,
+  shadow,
   shield,
   skipCaravan,
   wish,
@@ -139,6 +142,7 @@ import {
   prizeOf,
   readMileCard,
 } from './_lantern_miles.js';
+import { noteResult } from './_lantern_results.js';
 import { catchSpark, lastRound, roundRunning, runRound, startRound } from './_lantern_round.js';
 import {
   RARITIES,
@@ -166,6 +170,7 @@ import {
   altSpares,
   altNeeds,
   unlockAlt,
+  veiled,
   showAlt,
   reroll,
   fuelAt,
@@ -330,7 +335,7 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
       image: {
         url: madePath(b, theme, state, ev)
           ? `${site}${madePath(b, theme, state, ev)}`
-          : storedShape(theme, state, b.last?.shape) ||
+          : storedShape(theme, state, shapeShown(b, now)) ||
             fireUrl(site, postPicture(theme, state, b.last?.flame)),
       },
     },
@@ -397,14 +402,16 @@ const IMP_MARKS = ['🔴', '🔵', '🟢', '🟡', '🟣'];
 // message redrawn with it.
 const madePics = new Set();
 /** The event's picture in the last stoker's fire shape, or flame colour (no shape, or no store). */
-const eventPath = (b, theme, state, art) =>
-  eventPicture(
+const eventPath = (b, theme, state, art) => {
+  const shape = shapeShown(b);
+  return eventPicture(
     theme,
     state,
     b.last?.flame,
     art,
-    storedShape(theme, state, b.last?.shape) ? b.last.shape : '',
+    storedShape(theme, state, shape) ? shape : '',
   );
+};
 /**
  * The event's picture as it is now, once it's known to be made, or null. A snowball fight's is new
  * with every imp sent off: until it's made, the one with all five stands in for it.
@@ -412,7 +419,9 @@ const eventPath = (b, theme, state, art) =>
 function madePath(b, theme, state, ev) {
   const art = eventArt(ev);
   if (!art) return null;
-  const paths = [art, ...(ev.kind === 'imps' ? [IMPS_ALL] : [])];
+  // (nor is the ice's until it's made: the block as it was stands in, or whole)
+  const less = ev.kind === 'frozen' && ev.on ? iceArts(ev) : [];
+  const paths = [art, ...(ev.kind === 'imps' ? [IMPS_ALL] : less)];
   return paths.map((x) => eventPath(b, theme, state, x)).find((p) => madePics.has(p)) || null;
 }
 /**
@@ -433,7 +442,9 @@ async function artReady(b, now, site, theme, env = process.env) {
   const waitUntil = getWaitUntil();
   // (nowhere to make it behind the answer: shown as before)
   if (!waitUntil) return void madePics.add(path);
-  const key = `${lanternPrefix(env)}pics`;
+  // (a shadow's or the ice's pictures are its event's alone: remembered for an hour, not for good)
+  const brief = ['shadow', 'frozen'].includes(ev.kind);
+  const key = `${lanternPrefix(env)}pics${brief ? ':brief' : ''}`;
   const all = ev.kind === 'imps' ? eventPath(b, theme, state, IMPS_ALL) : path;
   const [known, whole] = await store(
     [path, ...(all === path ? [] : [all])].map((p) => ['SISMEMBER', key, p]),
@@ -451,7 +462,7 @@ async function artReady(b, now, site, theme, env = process.env) {
         // (the plain fire sent in its place, when it couldn't be drawn, isn't the picture)
         if (!res.ok || !/immutable/.test(res.headers.get('cache-control') || '')) return;
         madePics.add(path);
-        await store([['SADD', key, path]], { env });
+        await store([['SADD', key, path], ...(brief ? [['EXPIRE', key, 3600]] : [])], { env });
         await refreshPost(site, env);
       } catch (err) {
         console.warn('Lantern: the event picture was not made:', err.message);
@@ -459,6 +470,12 @@ async function artReady(b, now, site, theme, env = process.env) {
     })(),
   );
 }
+
+/** The ice's pictures so far, the newest first: one for each fifth of it gone. */
+export const iceArts = (ev) => {
+  const step = Math.min(4, Math.floor(ev.melt / 20));
+  return Array.from({ length: step + 1 }, (_, i) => `ice${step - i}-${ev.sticker}`);
+};
 
 export function eventArt(ev) {
   if (!ev) return null;
@@ -476,6 +493,11 @@ export function eventArt(ev) {
     return ev.on ? (ev.rode ? 'dragon4' : `dragon${ev.stage}`) : ev.awake ? 'dragon3' : null;
   // Its tail where it was last seen; then the cat itself, out from behind its place
   if (ev.kind === 'cat') return ev.on ? `cat${ev.seen}` : ev.out ? `cat${4 + ev.home}` : null;
+  // The shadow, by a code that doesn't tell whose it is; then the sticker itself
+  if (ev.kind === 'shadow')
+    return ev.on ? ev.code && `shade-${ev.code}` : ev.out ? `found-${ev.sticker}` : null;
+  // The block of ice as melted as it is, the sticker in it; then the sticker, free
+  if (ev.kind === 'frozen') return ev.on ? iceArts(ev)[0] : ev.out ? `found-${ev.sticker}` : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
@@ -616,6 +638,25 @@ function eventText(ev) {
         ? say('bot_lantern.cat_right', { coins: ev.bonus, names: ev.names.map(plain).join(', ') })
         : say('bot_lantern.cat_nobody'),
     ].join(' ');
+  }
+  if (ev.kind === 'shadow') {
+    if (ev.on) return say('bot_lantern.shadow_on', { when: ts(ev.until) });
+    return [
+      say('bot_lantern.shadow_was', { name: plain(ev.choices[ev.home]) }),
+      ev.names.length
+        ? say('bot_lantern.cat_right', { coins: ev.bonus, names: ev.names.map(plain).join(', ') })
+        : say('bot_lantern.cat_nobody'),
+    ].join(' ');
+  }
+  if (ev.kind === 'frozen') {
+    const names = ev.names.map(plain).join(', ');
+    if (ev.on)
+      return [
+        say('bot_lantern.frozen_on', { when: ts(ev.until) }),
+        `${'▰'.repeat(Math.round(ev.melt / 10))}${'▱'.repeat(10 - Math.round(ev.melt / 10))} ${ev.melt}%${names ? ` · ${names}` : ''}`,
+      ].join('\n');
+    if (ev.result === 'solved') return say('bot_lantern.frozen_free', { coins: ev.coins, names });
+    return say('bot_lantern.frozen_left');
   }
   if (ev.kind === 'chest') {
     if (ev.on) {
@@ -841,6 +882,17 @@ export function eventRow(ev) {
       })),
     };
   }
+  if (ev.kind === 'shadow') {
+    return {
+      type: 1,
+      components: ev.choices.map((label, i) => ({
+        type: 2,
+        style: 2,
+        custom_id: `lantern:shadow:${i}`,
+        label,
+      })),
+    };
+  }
   if (ev.kind === 'works') {
     // A button a colour, with how many have picked it
     return {
@@ -910,6 +962,9 @@ export function eventRow(ev) {
       ],
     };
   }
+  // An event without a button of its own (the frozen sticker: a stoke melts it) has no row:
+  // Discord refuses the whole message for an empty one (2026-12-31)
+  if (ev.kind !== 'thief') return null;
   return {
     type: 1,
     components: Array.from({ length: ev.spots }, (_, i) => ({
@@ -926,6 +981,7 @@ export function eventRow(ev) {
 /** The game's message for everyone (English, as every shared post). */
 const gameMessage = (b, now, site, theme, hearth) =>
   inLocale('en', () => {
+    if (veiled(b, now)) b = { ...b, drop: null }; // a spark round hides it
     const rows = buttons(b, now);
     // The page (portal/lantern.html, step L2): the beacon larger and the album as a book
     rows[0].components.push({
@@ -1102,6 +1158,7 @@ async function postRecaps(channel, beacon, now, env = process.env) {
     // (the fireworks' and the snowball fight's once they're paid, so it has the stickers found)
     if (PAID_AFTER.includes(ev?.kind) && unsettled(beacon, now)) return;
     if (!ev || ev.on || !(await firstRecap(`ev:${ev.kind}:${ev.at}`, { env }))) return;
+    await noteResult(lanternPrefix(env), beacon, ev, { env }); // for Steward Tools
     await recap(
       channel,
       inLocale('en', () => [`📜 ${eventLine(ev)}`]),
@@ -1118,8 +1175,9 @@ async function postRecaps(channel, beacon, now, env = process.env) {
  * A spark round has ended: the game's message restored, then its catches and stickers as a
  * lasting message (they were on the game's message until 🔄 or the next round). Errors logged.
  */
-export async function roundOver(site, env = process.env) {
+export async function roundOver(site, { drawn = () => {}, env = process.env } = {}) {
   await refreshPost(site, env);
+  drawn();
   try {
     const [post, last] = await Promise.all([readPost({ env }), lastRound({ env })]);
     if (!post?.channel || !last?.id || !(await firstRecap(`round:${last.id}`, { env }))) return;
@@ -1367,15 +1425,19 @@ const shownAs = (b, now, theme) => {
         ? '-flying'
         : ev?.awake
           ? '-awake'
-          : ev?.kind === 'cat'
-            ? ev.on
-              ? ev.seen // (redrawn by the next check once its tail has moved)
-              : ev.out
-                ? '-out'
-                : ''
-            : '';
+          : ['shadow', 'frozen'].includes(ev?.kind)
+            ? ev.out
+              ? '-out'
+              : ''
+            : ev?.kind === 'cat'
+              ? ev.on
+                ? ev.seen // (redrawn by the next check once its tail has moved)
+                : ev.out
+                  ? '-out'
+                  : ''
+              : '';
   const told = ev ? `:${ev.kind}${ev.on ? '' : '-over'}${step}` : '';
-  return `${readiness(b, now)}:${theme}${b.drop ? ':drop' : ''}${told}`;
+  return `${readiness(b, now)}:${theme}${b.drop && !veiled(b, now) ? ':drop' : ''}${told}`;
 };
 
 /** The event roll with the kinds switched on for the scene shown; those that start on if that's unread. */
@@ -1789,6 +1851,7 @@ async function doStoke(ctx, { uid, name, site }) {
     steward: isSteward(uid),
     at: discordPressAt(ctx.interaction.id),
     where: 'discord',
+    via: 'discord',
   });
   if (out.wait) {
     // The message they pressed still shows the fire ready (its 🔥 blue) though it's been
@@ -1802,10 +1865,16 @@ async function doStoke(ctx, { uid, name, site }) {
     return sendEphemeralMessage(ctx.res, waitNotice(out, { time: discordTime }).join('\n'));
   }
   await count(uid, 'stoke');
+  await noteStoke(lanternPrefix(), { uid });
   // The message brought up to date, then now and then a spark round in it (step S2): both
   // after the answer, one after the other (without waitUntil: the update only, first)
   // A sticker that fell: told to the open pages once Discord has the message (revealDrop)
   const waitUntil = getWaitUntil();
+  // (at a frozen sticker: where to tell them if it turns out to be theirs)
+  if (out.melt) {
+    const { application_id: app, token } = ctx.interaction || {};
+    await rememberHelper(uid, { lang: language(), app, token });
+  }
   const edit = refreshPost(site);
   const shown = out.dropped
     ? followDrop({ edit, drop: out.beacon?.drop, from: 'discord', held: out.held, uid })
@@ -1815,28 +1884,29 @@ async function doStoke(ctx, { uid, name, site }) {
       Promise.all([
         (async () => {
           await edit;
+          await tellWinners(out.melt, { site, presser: uid });
           await sparksAfterStoke(site);
         })(),
         shown,
       ]),
     );
   } else await Promise.all([edit, shown]);
+  const cards = [
+    // The daily bonus's sticker: its card, as a claim's
+    out.daily &&
+      stickerCard({
+        site,
+        sticker: out.daily.sticker,
+        shiny: out.daily.shiny,
+        icon: '🎁',
+        text: dailyLine(out.daily),
+      }),
+    // The one out of the ice, theirs
+    out.melt?.gift && stickerCard({ site, sticker: out.melt.gift.sticker, icon: '🧊' }),
+  ].filter(Boolean);
   return privately(ctx.res, {
     content: stokeNotice(out, { time: discordTime, daily: false }).join('\n'),
-    // The daily bonus's sticker: its card, as a claim's
-    ...(out.daily
-      ? {
-          embeds: [
-            stickerCard({
-              site,
-              sticker: out.daily.sticker,
-              shiny: out.daily.shiny,
-              icon: '🎁',
-              text: dailyLine(out.daily),
-            }),
-          ],
-        }
-      : {}),
+    ...(cards.length ? { embeds: cards } : {}),
     // A sticker that fell out can be claimed right here too
     components: out.dropped ? buttons(out.beacon) : [],
   });
@@ -1862,6 +1932,7 @@ const HELP = {
   snowball,
   hoard,
   cat: guess,
+  shadow,
 };
 const HELPED = [
   'shielded',
@@ -1889,7 +1960,13 @@ const HELPED = [
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];
 async function doHelp(ctx, kind, { uid, name, site, spot }) {
-  const out = await HELP[kind]({ uid, name, spot, avatar: avatarUrl(ctx.interaction) });
+  const out = await HELP[kind]({
+    uid,
+    name,
+    spot,
+    avatar: avatarUrl(ctx.interaction),
+    via: 'discord',
+  });
   // (too late for the marshmallow: the message may still show it toasting)
   if ([...SKIPPED, 'burnt'].includes(out?.result)) await afterAnswer(() => refreshPost(site));
   if (HELPED.includes(out?.result)) {
@@ -2005,10 +2082,22 @@ async function noteLateClaim(message, channel, lastClaim) {
 
 async function doClaim(ctx, { uid, name, site }) {
   const at = discordPressAt(ctx.interaction.id);
-  const out = await claim({ uid, name, avatar: avatarUrl(ctx.interaction), at, where: 'discord' });
+  const out = await claim({
+    uid,
+    name,
+    avatar: avatarUrl(ctx.interaction),
+    at,
+    where: 'discord',
+    privately: Boolean(ctx.interaction.message?.flags & 64),
+  });
+  // (hidden by a spark round: neither a claim nor a late one)
+  if (out.veiled)
+    return sendEphemeralMessage(ctx.res, claimNotice(out, { time: discordTime }).join('\n'));
   await (out.gone
     ? count(uid, 'late', { dropAt: out.lastClaim?.dropAt })
     : count(uid, 'claim', { ms: out.after, dropAt: out.dropAt }));
+  const dropAt = out.gone ? out.lastClaim?.dropAt : out.dropAt;
+  await noteClaim(lanternPrefix(), { uid, via: 'discord', at, dropAt });
   const text = claimNotice(out, { time: discordTime }).join('\n');
   if (out.gone) {
     // They were shown a Claim button for a sticker that's gone, so the message is redrawn, as
@@ -4017,7 +4106,7 @@ export async function handleLanternCommand(ctx) {
             body: JSON.stringify({ content: round ? words.ok : words.busy }),
             signal: AbortSignal.timeout(5000),
           }).catch((err) => console.error('Lantern: Discord could not be answered:', err.message));
-          if (round) await runRound(round, { restore: () => roundOver(site) });
+          if (round) await runRound(round, { restore: (drawn) => roundOver(site, { drawn }) });
         })(),
       );
       return res.status(200).json({
@@ -4190,7 +4279,7 @@ export async function sparksAfterStoke(site) {
       theme: theme.id,
       move: () => moveForRound(site),
     });
-    if (round) await runRound(round, { restore: () => roundOver(site) });
+    if (round) await runRound(round, { restore: (drawn) => roundOver(site, { drawn }) });
   } catch (err) {
     console.error('Spark round:', err.message);
   }

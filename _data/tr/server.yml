@@ -92,7 +92,7 @@ alliance_plan:
 map_session:
   board_officers: Planlama tahtasını yalnızca R4'ler, R5'ler ve Görevliler görebilir.
   board_already: Bu harita için zaten açık bir planlama tahtası var.
-  board_month_full: Planlama tahtaları bu ayın ücretsiz kullanım hakkını doldurdu. Gelecek ay tekrar açılırlar.
+  board_month_reached: Planlama tahtası bu ayın limitine ulaştı. Limit ayın 1'inde yenilenir.
   board_none: Bu harita için açık bir planlama tahtası yok.
   board_failed: Planlama tahtasına şu an ulaşılamadı. Birazdan tekrar deneyin.
   board_not_listed: İttifakınız bu tahtanın ittifak sırasında yer almıyor.
@@ -130,6 +130,7 @@ api_lantern:
   steward_tools_off: Oyun test edilirken oyunun Görevli araçları kapatılmıştır (Vercel'de LANTERN_STEWARD_TOOLS).
   theme_denied: Temayı yalnızca Görevliler değiştirebilir.
   pool_denied: Etkinlikleri yalnızca Görevliler açıp kapatabilir.
+  sign_denied: WIP panosunu yalnızca Görevliler kullanabilir.
   push_title: Feneri Yanık Tut
   push_round: "✨ Fenerden kıvılcımlar yükseliyor! Hemen yakalayın."
   push_gale: Fırtına esiyor! Alevi korumaya yardım edin.
@@ -143,6 +144,8 @@ api_lantern:
   push_mallow: Bir marşmelov kızarıyor! Yanmadan önce kapın.
   push_works: Havai fişekler! Göğe yükselmeden önce bir renk seçin.
   push_dragon: Ateşin yanında bir ejderha uyuyor. Uyanmadan önce biraz altın alın!
+  push_shadow: Ateşin yanında bir gölge duruyor. Kimin gölgesi?
+  push_frozen: Bir çıkartma buzun içinde donmuş! Eritmek için ateşi körükleyin.
   push_cat: Ateşin yanında bir kedi saklanıyor. Onu bulabilir misiniz?
   push_imps: Don cüceleri! Ateşi kartopuna tutmadan önce onları vurun.
   push_low: "🔥 Ateş neredeyse söndü: yaklaşık {n} dakikalık yağ kaldı. Körükleyin!"
@@ -546,6 +549,12 @@ bot_lantern:
   cat_was_basket: "🐈 Kedi sepetin arkasındaydı!"
   cat_right: "Doğru tahmin edenler: {names}. Kişi başı 🪙 +{coins}."
   cat_nobody: Bu sefer kimse doğru tahmin edemedi.
+  shadow_on: "👤 **Bu kimin gölgesi?** Herkese tek tahmin! Cevap {when} açıklanacak."
+  shadow_was: "👤 Gölgenin sahibi: {name}!"
+  shadow_already: "👤 Tahmininizi yaptınız. Şimdi cevabı bekleyin!"
+  frozen_on: "🧊 **Bir çıkartma buzun içinde donmuş!** Eritmek için ateşi körükle: her yeni oyuncunun körüklemesi en çok eritendir. {when} kaybolacak."
+  frozen_free: "🧊 Buz eridi! Herkes için 🪙 +{coins}: {names}."
+  frozen_left: "🧊 Buz vaktinde erimedi. Çıkartma kayboldu."
   cat_already: "🐈 Tahmininizi yaptınız. Şimdi kedinin çıkmasını bekleyin!"
   imps_on: "❄️ **Kartopu savaşı!** Don cüceleri {when} ateşi kartopuna tutmadan önce onları vurun. {balls} kartopunuz var."
   imps_all: "❄️ Tüm don cüceleri kovuldu! {names} için kişi başı 🪙 +{coins}."
@@ -558,6 +567,7 @@ bot_lantern:
   event_poor: "🪙 Bu {cost} jeton tutar, sende ise {coins} var."
   shiny_word: ", Parlak"
   too_late: 'Çok geç: **{name}** {when} aldı.'
+  claim_veiled: "✨ Kıvılcım turu sırasında çıkartmalar gizlenir. Bekleyen tüm çıkartmalar tur biter bitmez herkes için tekrar görünür hale gelir."
   nothing_to_claim: Şu an bekleyen çıkartma yok. Feneri körükle, belki bir tane düşer.
   your_level: 'Seviyen: **{level}** ({into}/{need} XP)'
   level_up: "⭐ {level}. seviyeye ulaştın!"
@@ -916,6 +926,7 @@ bot_lantern:
   n_boost: "⚡ XP ×{mult} · {when} sona eriyor"
   n_beacon_up: "🎉 Fener seviyesi {level}: Parlak şansı {pct}%"
   n_dropped: "✨ Bir çıkartma düştü: başkası almadan sen al!"
+  n_dropped_veiled: "✨ Bir çıkartma düştü: kıvılcım turu biter bitmez alınabilir olacak!"
   n_daily_new: "🎁 Günlük bonus, bugünkü ilk körüklemen: **{name}** ({rarity}), albümüne eklendi! +{xp} XP"
   n_daily_dupe: "🎁 Günlük bonus, bugünkü ilk körüklemen: **{name}** ({rarity}), bir kopya. +{xp} XP"
   daily_ready: "🎁 Günlük çıkartma hazır: almak için körükle"
@@ -953,6 +964,10 @@ bot_lantern:
   n_wish_sticker: "🌠 Dileğin gerçek oldu: bir çıkartma! · +{xp} XP"
   n_hoard: "🐉 Uyanmadı: 🪙 +{coins} · +{xp} XP"
   n_hoard_sticker: "🐉 Uyanmadı, üstelik altınların arasında bir çıkartma vardı! 🪙 +{coins} · +{xp} XP"
+  n_shadow: "👤 Tahmininiz: {pick}. Cevap süre dolunca açıklanacak! +{xp} XP"
+  n_melt_first: "🧊 Buzun {pct}%'si eridi! +{xp} XP"
+  n_melt: "🧊 Buzun {pct}%'si eridi!"
+  n_melt_free: "🧊 Buzun son kısmını erittin! Yardım eden herkes için 🪙 +{coins}"
   n_cat_barrel: "🐈 Fıçıyı seçtiniz. Haklıysanız kedi ortaya çıkacak! +{xp} XP"
   n_cat_sack: "🐈 Çuvalı seçtiniz. Haklıysanız kedi ortaya çıkacak! +{xp} XP"
   n_cat_crate: "🐈 Kasayı seçtiniz. Haklıysanız kedi ortaya çıkacak! +{xp} XP"
@@ -1251,6 +1266,8 @@ bot_practice:
   kind_mallow: Marşmelov
   kind_dragon: Uyuyan ejderha
   kind_cat: Saklanan kedi
+  kind_shadow: Kimin gölgesi?
+  kind_frozen: Donmuş çıkartma
   kind_imps: Kartopu savaşı
   kind_works: Havai Fişekler
   kind_sticker: Düşen çıkartma

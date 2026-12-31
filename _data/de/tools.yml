@@ -1185,6 +1185,12 @@ map_planner:
   board_leave_help: Zurück zu deiner eigenen Karte. Das Board bleibt offen.
   board_look_pick: Wechsle zum Board, um zu wählen.
   board_take_back: Zurücknehmen
+  board_always: Immer offen
+  board_restart: Von vorne beginnen
+  board_restart_hint: Löscht das {season}-Board für alle und öffnet sofort ein neues mit denselben Regeln. Wähle das zuletzt geschlossene Board, um das davor wiederherzustellen.
+  board_restart_confirm: Das Planungsboard für alle neu starten? Alles, was darauf geplant wurde, wird gelöscht. Eine Kopie bleibt erhalten, damit ein Steward es wiederherstellen kann.
+  board_month_use: 'Diesen Monat: {n}% des Limits für das Planungsboard verbraucht.'
+  board_month_reached: Das Planungsboard hat das Limit für diesen Monat erreicht. Es steht am 1. wieder zur Verfügung.
   board_log_unpick: "{by} hat die Wahl von {square} für {tag} zurückgenommen."
   board_log_landed: 'Geplante Felder sind jetzt auf der Live-Karte: {n}.'
   board_log_lost: "{square} ging auf der Live-Karte an {owner}, daher wurde der Plan von {tag} dafür verworfen."
@@ -1231,6 +1237,8 @@ map_planner:
   session_on_hold_line: Vom Steward pausiert.
   session_on_hold_pick: Der Steward hat das Wählen pausiert.
   session_log: Was passiert ist ({n})
+  session_log_restart: "{by} hat das Board neu gestartet."
+  session_log_restored: 'Das Board wurde aus seiner Kopie wiederhergestellt. Geplante Felder: {n}.'
   session_log_pick: "{by} hat {square} für {tag} gewählt."
   session_log_set: "{by} hat {square} an {tag} vergeben."
   session_log_timeout: Die Zeit von {tag} ist abgelaufen.
@@ -1246,8 +1254,6 @@ map_planner:
   session_at_most: "{tag} hat die Höchstzahl an Feldern erreicht ({n})."
   session_here_count: "{n} hier"
   session_steward: Steward
-  session_month_use: 'Diesen Monat: {n} % des kostenlosen Kontingents für gemeinsames Planen verbraucht.'
-  session_month_full: Das kostenlose Kontingent für gemeinsames Planen ist diesen Monat aufgebraucht. Am 1. gibt es ein neues.
   no_changes: Dein Planentwurf enthält keine Änderungen.
   proposal_title: Vorschlag für Gebiete einreichen
   proposal_title_s2: Vorschlag für die Karte von Saison 2 einreichen
@@ -2205,6 +2211,27 @@ lantern_engage:
   busiest: 'Stärkste Stunden (UTC): {hours}'
   busiest_none: Noch nichts gezählt.
   days_title: Spieler pro Tag
+  results_title: Events
+  results_help: Wie jede Event-Art im selben Zeitraum verlief. Wird durchgehend gezählt, auch wenn dieser Tracker pausiert ist. Es werden nur Zahlen gespeichert, für 31 Tage.
+  results_none: Noch keine Events gezählt. Jedes Event wird gezählt, sobald es endet.
+  col_event: Event
+  col_runs: Mal
+  col_joined: Spieler pro Mal
+  col_share: Davon ca.
+  col_solved: Erfolgreich
+  results_note: Spieler pro Mal ist der Durchschnittswert. „Davon ca.“ sind die Spieler, die teilgenommen haben, sowie jeder, der in den 15 Minuten vor Event-Ende geschürt oder einen Sticker gesammelt hat. Website, Aktivität und Discord zeigen die Summe der Erstteilnahmen der Spieler. Wo es nichts zu lösen gibt, wie bei der Sternschnuppe, gilt ein Event als erfolgreich, wenn jemand teilgenommen hat.
+  kind_gale: Sturm
+  kind_thief: Öldieb
+  kind_caravan: Karawane
+  kind_damp: Feuchtes Holz
+  kind_star: Sternschnuppe
+  kind_mallow: Marshmallow
+  kind_works: Feuerwerk
+  kind_imps: Schneeballschlacht
+  kind_dragon: Schlafender Drache
+  kind_cat: Versteckte Katze
+  kind_shadow: Wessen Schatten?
+  kind_frozen: Eingefrorener Sticker
   races_title: Knappe Rennen
   races_help: Gefallene Sticker, Funken und Schür-Aktionen, die zwei oder mehr Spieler innerhalb eines Augenblicks nacheinander ausgelöst haben, über denselben Zeitraum, basierend auf ihrem Standort. Wenn das Timing fair ist, bleibt die Anzahl der gewonnenen Rennen nahe am fairen Anteil. Kleine Zahlen schwanken stark. Wird durchgehend gezählt, auch wenn dieser Tracker pausiert ist.
   races_none: Noch keine Rennen gezählt.
@@ -2248,6 +2275,134 @@ lantern_engage:
   col_day: Tag (UTC)
   col_players: Spieler
   note: 'Die Spielerzahlen sind Schätzungen, wie viele verschiedene Personen gespielt haben: Es werden keine IDs oder Namen gespeichert, nur Anzahlen. Ein Spieler, der zwei Orte nutzt, zählt einmal bei „Spieler“ und einmal an jedem Ort. Die automatischen Prüfungen der Seite werden nicht gezählt, nur was Spieler tun; Album und Shop sind auf der Seite immer sichtbar, daher werden sie nur in Discord gezählt.'
+press_timing:
+  title: Reaktionszeit
+  loading: Lade...
+  failed: 'Die Reaktionszeiten konnten nicht geladen werden: {error}'
+  help: Wie lange jeder Spieler braucht, um auf „Beanspruchen“ zu drücken, sobald ein Sticker erscheint. Ein Hinweis zum genaueren Hinsehen, niemals ein Beweis. Das Spiel nutzt diese Daten nicht und nur Stewards können sie sehen.
+  state_on: Wird aufgezeichnet. Bleibt {days} Tage gespeichert.
+  state_off: 'Pausiert: Es wird nichts aufgezeichnet.'
+  pause: Pause
+  resume: Fortsetzen
+  range: Zeitraum
+  range_days: "{n} Tage"
+  reload: Aktualisieren
+  none: Noch keine Reaktionszeiten gemessen.
+  seconds: "{n} s"
+  hours: "{n} h"
+  usual: durchschnittliche Zeit
+  varies: variiert um
+  break: längste Pause
+  look: Einen Blick wert
+  too_few: 'Gemessene Reaktionen: {n}. Zu wenige für eine Aussage.'
+  why: Warum es auffällt
+  details: Details
+  sign_even: 'Die Zeiten schwanken kaum: Die Hälfte liegt innerhalb von etwa {n} um die durchschnittliche Zeit.'
+  sign_fast: 'Die durchschnittliche Zeit ist sehr schnell: {n}.'
+  sign_nobreak: 'Die längste Pause lag unter einer Nacht Schlaf: {n}.'
+  long_session: 'In langen Sitzungen: {early} in der ersten Stunde, {late} nach drei Stunden.'
+  fast_count: 'Unter 0,2 Sekunden, schneller als die meisten Menschen reagieren können: {n} von {all}.'
+  slowest: Die langsamste Reaktion dauerte {n}.
+  sign_steady: 'Die Klicks, bevor ein Sticker erscheint, sind so gleichmäßig wie bei einer Maschine: Sie variieren um {n}.'
+  sign_script: 'Beanspruchungen ohne echten Tastendruck: {n}.'
+  how_title: Wie sie drücken (Webseite und Aktivität)
+  how_seen: Der Button war für gewöhnlich {n} auf ihrem Bildschirm.
+  how_rapid: 'Schnelles Klicken schon vor der Beanspruchung: {n} von {all} Beanspruchungen, meist alle {each}.'
+  how_evenly: Die Zeit zwischen diesen Klicks variiert um {n}. Eine menschliche Hand variiert üblicherweise um 0,010 s oder mehr, ein einfacher Auto-Klicker um deutlich weniger.
+  how_single: Jedes Mal ein einzelner Druck, kein schnelles Klicken.
+  how_key: 'Per Tastatur gedrückt: {n}.'
+  how_real: Jede Beanspruchung erfolgte durch einen echten Tastendruck, soweit der Browser dies beurteilen kann. Auto-Klicker-Programme wirken ebenfalls echt.
+  how_script: 'Kein echter Tastendruck bei {n} von {all} Beanspruchungen: ein Skript auf der Seite oder eine Eingabehilfe.'
+  how_untold: 'Beanspruchungen ohne diese Details: {n}. Seiten, die vor dem Update geöffnet wurden, senden diese nicht, ebenso wenig wie ein Skript, das ohne die Seite funktioniert.'
+  how_none: Noch keine Details. Seiten, die vor dem Update geöffnet wurden, senden diese nicht, ebenso wenig wie ein Skript, das ohne die Seite funktioniert.
+  hours_title: Aktive Stunden (UTC)
+  hours_of_day: 'Aktive Stunden: {n} von 24'
+  places_title: Durchschnittliche Zeit nach Ort
+  place_page: 'Webseite und Aktivität (Reaktionen: {n})'
+  place_discord: 'Discord (Reaktionen: {n})'
+  note: 'Reaktionen, die das Rennen verloren haben, zählen ebenfalls; ein Sticker aus dem eigenen Stoke zählt nicht, da man ihn zuerst sieht. Discord-Zeiten sind weniger exakt: Discord gibt nicht an, wann der Button auf dem Bildschirm des Spielers erschien. Die Werte oben beziehen sich auf den Ort, den ein Spieler am häufigsten nutzt.'
+crash_card:
+  title: Seitenabstürze
+  loading: Laden…
+  failed: 'Die Seitenabstürze konnten nicht geladen werden: {error}'
+  help: 'Was auf den Bildschirmen der Leute, auf welcher Seite und in welchem Browser kaputtgegangen ist. Niemals wer: Es werden keine Namen, IDs oder Adressen gespeichert. Nur Stewards sehen das.'
+  state_on: Aufzeichnung läuft. Wird {days} Tage aufbewahrt.
+  state_off: 'Pausiert: Es wird nichts aufgezeichnet.'
+  pause: Pause
+  resume: Fortsetzen
+  range: Zeitraum
+  range_days: "{n} Tage"
+  reload: Aktualisieren
+  none: Keine Abstürze in diesem Zeitraum.
+  new: Neu
+  times: "{n}×"
+  last: 'Zuletzt gesehen: {when}'
+  each_day: Jeden Tag
+  where: Wo es passierte
+  counted: "{what}: {n}"
+  languages: 'Seitensprache: {list}'
+  first: 'Zuerst gesehen: {when}'
+  browser_on: "{browser} auf {device}"
+  browser_inapp: Browser einer anderen App
+  browser_other: Anderer Browser
+  device_other: anderes Gerät
+  for_claude: Für Claude
+  copy: Für Claude kopieren
+  copied: Kopiert
+  fixed: Als behoben markieren
+  home: Startseite
+  note: Derselbe Absturz zählt einmal pro Besuch, damit eine hängengebliebene Seite die Liste nicht füllen kann. Ein als behoben markierter Absturz erscheint als neu, wenn er erneut auftritt.
+coins_card:
+  title: Münzen
+  loading: Laden…
+  failed: 'Die Münzen konnten nicht geladen werden: {error}'
+  help: Woher Münzen kommen und wohin sie gehen, für alle zusammen. Es werden keine Namen gespeichert.
+  range: Zeitraum
+  range_days: "{n} Tage"
+  reload: Aktualisieren
+  none: In diesen Tagen wurde noch nichts gezählt.
+  earned: Verdient
+  spent: Ausgegeben
+  held: Spieler besitzen jetzt
+  typical: Ein typischer Spieler besitzt
+  rate: Für jeweils 100 verdiente Münzen wurden {n} ausgegeben.
+  each_day: Jeden Tag
+  day_hint: Tippe auf einen Tag für dessen Zahlen.
+  day_told: "{day}: {earned} verdient, {spent} ausgegeben"
+  earned_from: Verdient durch
+  spent_on: Ausgegeben für
+  times: "{n}×"
+  earned_stoke: Anheizen
+  earned_relight: Wiederanzünden
+  earned_burn: Überzählige Sticker verbrennen
+  earned_event: Events
+  earned_spark: Funken gefangen
+  earned_mile: Meilensteine der Serie
+  earned_refund: Rückerstattungen für ausgemusterte Titel
+  spent_shape: Feuerformen
+  spent_flame: Flammenfarben
+  spent_hearth: Der Herd
+  spent_goal: Wöchentliches Ziel des Händlers
+  spent_alt: Alternative Grafik
+  spent_booster: Booster
+  spent_look: Cover und Rahmen
+  spent_figure: Charaktere
+  spent_title: Titel
+  spent_ember: Glut-Stile
+  spent_shiny: Glänzende Erfolge
+  spent_event: Karawanen und trockenes Reisig
+  spent_reroll: Neuwürfeln
+  event_kindling: Trockenes Reisig
+  figure_21: Rabe
+  figure_22: Pestarzt
+  figure_24: Drachenbaby
+  figure_25: Schnee-Eule
+  ember_petals: Blütenblätter
+  ember_stars: Sterne
+  ember_snow: Schnee
+  ember_fireflies: Glühwürmchen
+  ember_runes: Runen
+  note: Tage basieren auf UTC und werden {days} Tage lang gespeichert. Münzen einer Karawane zählen, sobald sie gekauft wurde; zurückgegebene Münzen zählen weder als verdient noch als ausgegeben.
 usage_card:
   loading: Lädt...
   failed: 'Die Nutzungsdaten konnten nicht geladen werden: {error}'
@@ -2315,7 +2470,7 @@ usage_card:
   col_upstash: Upstash-Befehle
   line_upstash_help: Gib den aktuellen Wert von Upstash ein. Die Karte berechnet dann von dort an weiter und zeigt die Abweichung an. Falls der Upstash-Monat nicht am 1. beginnt, gib den Starttag an.
   upstash_form_title: 'Upstash: Plan und tatsächlicher Wert'
-  upstash_plan_help: Der Plan und das Ziel hier ändern nur die Anzeige dieser Karte. Der eigentliche Plan wird in Vercel geändert.
+  upstash_plan_note: 'Der Plan selbst wird in Vercel geändert. Wähle hier den gleichen aus: Er legt das monatliche Limit des Planungsboards sowie dieser Karte fest. Das Ziel gilt nur für diese Karte.'
   field_upstash_plan: Upstash-Plan
   payg_plan: Pay as you go
   about_cost: Etwa {cost}
@@ -2462,6 +2617,7 @@ lantern:
   drop_heading: Sticker ({rarity})!
   drop_heading_shiny: Glänzender {rarity} Sticker!
   drop_claim: Zum Sammeln tippen
+  press_sent: Gedrückt!
   drop_announce: Ein Sticker ist vom Leuchtfeuer gefallen. Wer ihn zuerst sammelt, behält ihn.
   shiny_word: Glänzend
   new_word: Neu
@@ -2501,6 +2657,15 @@ lantern:
   board_week: Woche
   board_month: Monat
   board_all: Gesamt
+  board_last: Letzte Woche
+  board_total_stickers: 'Von allen gesammelte Sticker: {n}'
+  board_total_shiny: 'Von allen gesammelte glänzende Sticker: {n}'
+  board_total_stokes: 'Von allen durchgeführte Schübe: {n}'
+  board_total_stolen: 'Von allen weggeschnappte Sticker: {n}'
+  find_player: Spieler suchen
+  find_none: Kein Spieler mit diesem Namen.
+  find_more: "{n} weitere. Gib mehr vom Namen ein, um sie zu finden."
+  find_failed: Die Spieler konnten nicht geladen werden. Bitte versuche es erneut.
   board_you: Du
   board_empty: Noch niemand.
   board_failed: Die Bestenliste konnte nicht geladen werden. Tippe auf Ranking, um es erneut zu versuchen.
@@ -2508,6 +2673,14 @@ lantern:
   board_about_shiny: Gesammelte oder in Funkenrunden gefangene glänzende Sticker.
   board_about_stokes: Schüren und Neuentzünden.
   board_about_stolen: Sticker, die gesammelt wurden, kurz bevor jemand anderes innerhalb der nächsten Minute auf Sammeln gedrückt hat.
+  board_see_album: "{name}: Album öffnen"
+  other_failed: Das Album konnte nicht geöffnet werden. Bitte versuche es erneut.
+  other_level: Stufe {n} · {title}
+  other_pick: Welche Sticker sollen angezeigt werden
+  other_all: Alle {n}
+  other_fresh: Neu für dich {n}
+  other_none: Noch keine Sticker.
+  other_none_fresh: Du hast jeden Sticker in diesem Album.
   board_utc: Tage, Wochen (ab Montag) und Monate folgen UTC.
   page_rarity: Seite {n} · {rarities}
   guests_title: "[{tag}] Gast-Sticker"
@@ -2594,6 +2767,8 @@ lantern:
   pool_mallow: Marshmallow
   pool_dragon: Schlafender Drache
   pool_cat: Versteckte Katze
+  pool_shadow: Wessen Schatten?
+  pool_frozen: Eingefrorener Sticker
   rider_label: Wer ist Kek?
   rider_note: Kek kann auf dem Drachen reiten. Wähle den Spieler einmal aus; eine Namensänderung spielt keine Rolle.
   rider_none: Niemand
@@ -2629,6 +2804,16 @@ lantern:
   shape_here: Nur auf deinem Bildschirm.
   shape_live_on: Jeder sieht es ab deinem nächsten Schüren.
   shape_loading: Bild wird geladen…
+  wip_title: WIP-Tafel
+  wip_note: Hänge ein Schild über ein Feuer, das noch nicht fertig ist. Jeder sieht das Schild, wo auch immer dieses Feuer angezeigt wird, hier und in Discord.
+  wip_none: Keine Schilder hängen.
+  wip_plain: Einfach
+  wip_mixes: Welche Mischungen es abdeckt
+  wip_signs: Schild
+  wip_hang: Schild aufhängen
+  wip_down: Abhängen
+  wip_hung: 'Das Schild hängt: {name}.'
+  wip_gone: 'Das Schild wurde entfernt: {name}.'
   shape_bad: Das Bild wurde nicht geladen, daher hat sich nichts geändert.
   test_title: Test-Panel
   test_note: 'Nur für Stewards auf der Test-Seite: ändert das Test-Spiel für alle darauf. Nie auf der Live-Seite.'
@@ -2641,6 +2826,17 @@ lantern:
   test_rarity_unlinked: 'Noch nicht im Spiel gefunden (umbenannt oder nicht in diesen Allianzen?): {names}'
   notice_close: Schließen
   info_toggle: Info
+  practise: Events üben
+  practice_title: Übungsfeuer
+  practice_note: Nur du und fiktive Spieler. Nichts zählt.
+  practice_leave: Verlassen
+  practice_choose: Wähle, was du üben möchtest
+  practice_another: Ein anderes versuchen
+  practice_wait: "✨ Beobachte das Feuer: Jeden Moment kann ein Sticker fallen. Tippe darauf, sobald du ihn siehst!"
+  practice_back: Zurück
+  practice_real_event: 'Gerade am echten Feuer: {event}'
+  practice_real_drop: Ein Sticker ist am echten Feuer gefallen!
+  practice_real_round: Eine Funkenrunde hat am echten Feuer begonnen!
   live_on: 'Live-Updates: an.'
   live_connecting: 'Live-Updates: verbinde…'
   live_off: 'Live-Updates: aus ({why}). Die Seite prüft stattdessen alle 30 Sekunden.'
@@ -2823,6 +3019,20 @@ lantern:
   cat_right: 'Richtig geraten: {names}. Je +{coins} Münzen.'
   cat_nobody: Diesmal hat niemand richtig geraten.
   feed_guess: "{name} hat nach der Katze gesucht"
+  feed_shadow: "{name} hat geraten, wessen Schatten das ist"
+  shadow_title: Wessen Schatten ist das?
+  shadow_text: Jeder darf einmal raten! Die Antwort kommt {when}.
+  shadow_mine: Du hast geraten. Die Antwort kommt {when}.
+  shadow_was: Es ist {name}!
+  shadow_right: 'Du hattest recht: +{coins} Münzen.'
+  shadow_wrong: Dieses Mal nicht.
+  shadow_over: Der Schatten war {name}!
+  frozen_title: Ein Sticker ist in Eis eingefroren!
+  frozen_text: 'Schüre das Feuer, um ihn zu schmelzen: das Schüren jedes neuen Spielers schmilzt am meisten. Er geht {when} verloren.'
+  frozen_mine: Du hast geholfen! Das Schüren eines neuen Spielers schmilzt am meisten. Er geht {when} verloren.
+  frozen_pct: "{pct}% geschmolzen"
+  frozen_free: 'Das Eis ist geschmolzen! Je +{coins} Münzen: {names}.'
+  frozen_left: Das Eis ist nicht rechtzeitig geschmolzen. Der Sticker ist verloren.
   feed_handful: "{name} hat eine Handvoll Gold genommen"
   imps_title: Schneeballschlacht!
   imps_text: Triff die Frostkobolde, bevor sie das Feuer {when} mit Schneebällen bewerfen.
@@ -2847,6 +3057,8 @@ lantern:
   test_works: Feuerwerk jetzt
   test_dragon: Schlafender Drache jetzt
   test_cat: Versteckte Katze jetzt
+  test_shadow: Wessen Schatten? jetzt
+  test_frozen: Eingefrorenen Sticker jetzt
   test_imps: Schneeballschlacht jetzt
   test_torches: Signallaternen jetzt
   test_chest: Versiegelte Truhe jetzt

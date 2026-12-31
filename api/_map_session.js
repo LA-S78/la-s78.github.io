@@ -1,7 +1,7 @@
 // api/_map_session.js
 // The planning board (owner, 2026-12-14; Season 2's map, steps 5 and 6, docs/STANDING-BOARD-PLAN.md).
 // One board per season's map for the whole server (step 6a: it replaced the Activity's
-// sessions), open until a Steward closes it, so alliances in other time zones drop in, take
+// sessions), open until a Steward closes it (Season 2's always), so alliances in other time zones drop in, take
 // their turn and leave. R4s, R5s and Stewards only: the server refuses everyone else, who see
 // the regular maps. The page checks it every few seconds, slowing to a minute while nothing
 // changes (no live connection yet: Vercel can't hold one; step 6b adds push).
@@ -22,17 +22,21 @@
 //        Stewards: take back the latest change (again for the one before); stop and restart
 //        picks and the turn timer
 //   POST { action: 'map-session-end', season }    Stewards: close the board (copied first)
+//   POST { action: 'map-session-restart', season, settings, from }  Stewards: close it and open
+//        a new one at once ('copy': from the board closed before it)
+// Season 2's board is always open (owner, 2026-12-31): when there is none, the first check by
+// someone who may see it opens one, on Free pick (openStanding).
 // Whose turn it is: api/_map_session_turns.js. A turn whose time ran out moves on when anyone
 // next touches the board (a check, a pick): nobody needs to be watching.
 //
 // The store is Upstash Redis (Vercel's Marketplace; KV_REST_API_URL and KV_REST_API_TOKEN),
-// spoken to over its REST API with fetch (no package). Its free plan has 500,000 commands a
-// month, so a check is one command (MGET of the board's revision, its turn and its copy mark);
+// spoken to over its REST API with fetch (no package). Every command counts (a free plan's limit,
+// or $0.20 per 100,000: boardCaps), so a check is one command (MGET of the board's revision, its turn and its copy mark);
 // who's here is sent every 2 minutes (`here=1`), and the board only when its revision has
 // changed. Live and the test site share the store: every key starts with the deployment
 // (`ms:live:`, `ms:dev:`), set here, never by the page.
 //
-// Keys, per board (<id>: s1 or s2, the season's map; kept 30 days after the last change or copy):
+// Keys, per board (<id>: s1 or s2, the season's map; kept a year after the last change or copy):
 //   b:<id>   the board: { season, by, at, order, live, followed } (JSON): the alliances in
 //            NAP rank order and the live map's owners, kept up with the live map
 //            (followLiveMap, api/_board_follow.js; followed: when its owners last changed)
@@ -50,14 +54,15 @@
 //   h:<id>   who's here, one field per person: { name, avatar, tag, steward, seen }
 //   f:<id>   compared with the live map lately (an hour; followLiveMap)
 //   k:<id>   copied to the Gist today (a day; an hour after a failed copy)
-//   u:<YYYY-MM>  this month's use, so boards stop before the free plan's limit
+//   o:<id>   a board is being opened (a minute at most), so one check at a time opens one
+//   u:<YYYY-MM>  this month's use, so boards stop at a limit (boardCaps)
 //
 // The Gist keeps a copy of each board (map-boards.json, by <id>), made once a day while it's
-// open and when it closes, so nothing is lost if the store forgets it; a Steward can open a new
-// board from the last copy. No other endpoint sends that file, and the test site's copy of the
+// open and when it closes, so nothing is lost if the store forgets it (Season 2's then opens from
+// it again by itself); a Steward can open a new board from the last one closed (`closed`, by <id>). No other endpoint sends that file, and the test site's copy of the
 // live data leaves it out (api/_gist.js NOT_COPIED).
 
-import { countCommands } from './_usage.js';
+import { CAL_KEY, countCommands } from './_usage.js';
 import { SEASON2_SQUARE } from './_map_seasons.js';
 import s1Cities from './_cities_data.js';
 import { say } from './_messages.js';
@@ -92,14 +97,36 @@ const DAY = 24 * 3600;
  *  at once; this catches the rest, and a change read back too early: FOLLOW_AGAIN). */
 const FOLLOW_EVERY = 3600;
 const FOLLOW_AGAIN = 60;
-/** How long a board's keys are kept after its last change or daily copy. */
-const KEEP = 30 * DAY;
+/** How long a board's keys are kept after its last change or daily copy (30 days until
+ *  2026-12-31: a standing board nobody opened for a month lost its last day's picks). */
+const KEEP = 365 * DAY;
+/** How long one check may take to open Season 2's board; after a failure, when it's tried again. */
+const OPENING = 60;
 const HERE_FRESH_MS = 150 * 1000; // not heard from for longer: gone (pages say so every 2 min)
-/** The month's use (store commands, roughly) past which no board opens. */
-export const MONTHLY_CAP = 420000;
-// …and open boards stop at this, before the free plan's 500,000 (the pages stop asking;
-// a check is about one command, so this also keeps boards well inside Vercel's monthly calls)
-export const HARD_CAP = 470000;
+/**
+ * The month's use (store commands, roughly) past which no board opens, and at which open boards
+ * stop (the pages stop asking), by Upstash's plan: before the free plan's 500,000, or at about $5
+ * on pay as you go (owner, 2026-12-31; $0.20 per 100,000).
+ */
+export const CAPS = {
+  free: { open: 420000, stop: 470000 },
+  payg: { open: 2400000, stop: 2500000 },
+};
+/** A pick or a Steward's change, in commands (measured: 22 to 26). */
+const CHANGE_USE = 25;
+const CAPS_MS = 10 * 60 * 1000;
+let capsRead = null; // { at, caps }: the plan hardly ever changes
+/** The limits for the plan a Steward chose on the costs card (api/_usage.js); free until then. */
+async function boardCaps(run, now) {
+  if (capsRead && Math.abs(now - capsRead.at) < CAPS_MS) return capsRead.caps;
+  const [cal] = await run([['GET', CAL_KEY]]);
+  capsRead = { at: now, caps: parse(cal)?.upstashPlan === 'payg' ? CAPS.payg : CAPS.free };
+  return capsRead.caps;
+}
+/** Forgets the plan as read (tests). */
+export const forgetCaps = () => {
+  capsRead = null;
+};
 /** The Gist file with the boards' copies. */
 export const BOARDS_FILE = 'map-boards.json';
 // Problems whose words name the board (the rest are the turn rules' own)
@@ -126,7 +153,7 @@ export function keyPrefix(env = process.env) {
 // stale data after its own change. Other servers may for up to MEMO_MS (a theme change or a
 // Hearth level showing a minute late). On Vercel only (or STORE_MEMO=1), so tests that write
 // the store directly read it back as before.
-const MEMO = /^ln:[a-z]+:(rarity|theme|hearth|post|eng-on|access)$/;
+const MEMO = /^ln:[a-z]+:(rarity|theme|hearth|post|eng-on|pt-on|access)$/;
 const MEMO_MS = 60 * 1000;
 const MEMO_READS = new Set(['GET', 'HGETALL']);
 const memo = new Map(); // `${command} ${key}` -> { at, value }
@@ -325,6 +352,31 @@ local rev = redis.call('INCR', KEYS[3])
 redis.call('EXPIRE', KEYS[3], ARGV[6])
 return rev`;
 
+// Opening, in one step, unless a board is open already (-1). KEYS: rev, board, changes, turn, log,
+// undo list, copied, followed, ping channel. ARGV: board, turn, ttl, until the first copy, until
+// compared with the live map, ping channel ('' none), log line ('' none); then square, change pairs.
+const OPEN_SCRIPT = `
+if redis.call('EXISTS', KEYS[2]) == 1 then return -1 end
+redis.call('DEL', KEYS[3], KEYS[5], KEYS[6])
+redis.call('SET', KEYS[2], ARGV[1], 'EX', ARGV[3])
+redis.call('SET', KEYS[4], ARGV[2], 'EX', ARGV[3])
+redis.call('SET', KEYS[7], '1', 'EX', ARGV[4])
+redis.call('SET', KEYS[8], '1', 'EX', ARGV[5])
+if ARGV[6] ~= '' then redis.call('SET', KEYS[9], ARGV[6]) else redis.call('DEL', KEYS[9]) end
+if ARGV[7] ~= '' then
+  redis.call('LPUSH', KEYS[5], ARGV[7])
+  redis.call('EXPIRE', KEYS[5], ARGV[3])
+end
+if ARGV[8] then
+  local pairs = {}
+  for i = 8, #ARGV do pairs[#pairs + 1] = ARGV[i] end
+  redis.call('HSET', KEYS[3], unpack(pairs))
+  redis.call('EXPIRE', KEYS[3], ARGV[3])
+end
+local rev = redis.call('INCR', KEYS[1])
+redis.call('EXPIRE', KEYS[1], ARGV[3])
+return rev`;
+
 // Closing: the board's keys go only if its revision is still the one read before its last copy
 // was made. KEYS: rev, board, changes, turn, log, undo, copied. ARGV: rev as read, ttl.
 const END_SCRIPT = `
@@ -383,8 +435,8 @@ return rev`;
 const isOfficer = (session) => ['R4', 'R5'].includes(session.role);
 
 /**
- * The alliances in NAP rank order, the live map's owners (by tag) for that season, and the
- * board's last copy (or null).
+ * The alliances in NAP rank order, the live map's owners (by tag) for that season, the board's
+ * last copy, and the last board closed with something planned on it (each or null).
  */
 export async function readMapForSession(season) {
   const gist = await readGist({ timeoutMs: 5000 });
@@ -401,11 +453,12 @@ export async function readMapForSession(season) {
   }
   const file = gistJson(gist, BOARDS_FILE, {});
   const copy = file.boards?.[`s${season}`] || null;
+  const closed = file.closed?.[`s${season}`] || (copy?.closed ? copy : null);
   // The planning channel for turn pings (step 6c), copied to the store when a board opens
   const pingChannel = cleanChannel(file.pings?.channel);
   // A tag from before a rename, as it is now
   const register = readRegister(gist);
-  return { order, live, copy, pingChannel, tagNow: (tag) => currentTagFor(register, tag) };
+  return { order, live, copy, closed, pingChannel, tagNow: (tag) => currentTagFor(register, tag) };
 }
 
 /** A board's keys in the store (the deployment's own, by board). */
@@ -421,6 +474,7 @@ function boardKeys(env, id, now) {
     here: `${p}h:${id}`,
     copied: `${p}k:${id}`,
     follow: `${p}f:${id}`,
+    opening: `${p}o:${id}`,
     ping: `${p}ping`, // the planning channel for turn pings (api/_board_pings.js)
     use: `${p}u:${month(new Date(now))}`,
   };
@@ -548,12 +602,41 @@ export async function followLiveMap(deps = {}) {
   }
 }
 
-/** Saves a board's copy in the Gist (map-boards.json, by board), leaving the others as they are. */
+/** Whether a board (or its copy) has anything planned on it. */
+const planned = (board) => Object.keys(board?.changes || {}).length > 0;
+
+/**
+ * A copied board's changes, on today's live map: under the alliances' tags as they are now, and
+ * without the squares that are on the live map by now (they aren't changes any more).
+ */
+function carriedOn(copy, season, { live, tagNow = (tag) => tag }) {
+  const changes = {};
+  for (const [square, c] of Object.entries(copy?.changes || {})) {
+    if (!validSquare(season, square) || !c || !validTag(c.to)) continue;
+    const to = c.to === 'Unclaimed' ? c.to : tagNow(c.to);
+    if (to !== (live[square] || 'Unclaimed')) changes[square] = { ...c, to };
+  }
+  return changes;
+}
+
+/**
+ * Saves a board's copy in the Gist (map-boards.json, by board), leaving the others as they are.
+ * The last board closed with something on it is kept beside it: the new board's daily copies
+ * would replace it, and a board closed empty says nothing.
+ */
 export async function saveBoardCopy(id, copy) {
   await updateGist((gist) => {
     const file = gistJson(gist, BOARDS_FILE, {});
+    const was = file.boards?.[id];
+    const last = [copy, file.closed?.[id], was].find((c) => c?.closed && planned(c));
     return {
-      files: { [BOARDS_FILE]: { ...file, boards: { ...(file.boards || {}), [id]: copy } } },
+      files: {
+        [BOARDS_FILE]: {
+          ...file,
+          boards: { ...(file.boards || {}), [id]: copy },
+          ...(last ? { closed: { ...(file.closed || {}), [id]: last } } : {}),
+        },
+      },
       description: `Planning board ${id} copied`,
     };
   });
@@ -702,13 +785,107 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     }
   };
 
+  /**
+   * Opens a board on the live map as read, with these changes (none: an empty one); null when one
+   * is open already. note: its log line, from how many squares it starts with. paused: opened
+   * with picking stopped.
+   */
+  const openBoard = async (map, { changes, settings, by, note, paused = false }) => {
+    const { order, live, pingChannel = '' } = map;
+    const meta = { season, by, at: now, order, live };
+    let turn = firstTurn(cleanSettings(settings), order, boardFacts(season, live, changes), now);
+    if (paused) turn = pauseTurn(turn, now);
+    const squares = Object.entries(changes);
+    const line = note ? note(squares.length) : '';
+    const [r] = await run([
+      [
+        'EVAL',
+        OPEN_SCRIPT,
+        9,
+        k.rev,
+        k.board,
+        k.changes,
+        k.turn,
+        k.log,
+        k.undo,
+        k.copied,
+        k.follow,
+        k.ping,
+        JSON.stringify(meta),
+        JSON.stringify(turn),
+        KEEP,
+        DAY, // the first copy a day from now
+        FOLLOW_EVERY,
+        pingChannel,
+        line,
+        ...squares.flatMap(([square, c]) => [square, JSON.stringify(c)]),
+      ],
+    ]);
+    if (Number(r) < 0) return null;
+    track.turns = { before: null, after: turn };
+    return {
+      rev: Number(r),
+      turn,
+      board: boardOf(meta, changes, turn, line ? [parse(line)] : []),
+    };
+  };
+
+  /**
+   * Season 2's board is always open (owner, 2026-12-31): the first check that finds none opens
+   * one, on Free pick, from the live map; or, when the last one was never closed (the store
+   * forgot it), from its copy, with the rules it had. One check at a time; one that fails is
+   * tried again a minute later, and never fails the check.
+   */
+  const openStanding = async () => {
+    try {
+      const [mark] = await run([['SET', k.opening, '1', 'NX', 'EX', OPENING]]);
+      if (mark !== 'OK') return null;
+      const [used] = await run([['GET', k.use]]);
+      if ((Number(used) || 0) >= (await boardCaps(run, now)).open) return null;
+      const map = await readMap(season);
+      // (a Gist read that came back without the alliances: not a board to start from)
+      if (!map.order.length) throw new Error('no alliances in the NAP order');
+      const lost = map.copy && !map.copy.closed ? map.copy : null;
+      const opened = await openBoard(map, {
+        changes: lost ? carriedOn(lost, season, map) : {},
+        settings: lost?.turn || { mode: 'free' },
+        by: null,
+        note: lost ? (n) => JSON.stringify({ kind: 'restored', by: '', at: now, n }) : null,
+        paused: Boolean(lost?.turn?.paused),
+      });
+      await run([['DEL', k.opening]]);
+      return opened;
+    } catch (err) {
+      console.error('Planning board, opening:', err.message);
+      return null;
+    }
+  };
+
   try {
     // One command: the revision, whose turn, whether today's copy is made, and whether it was
-    // compared with the live map in the last hour
+    // compared with the live map in the last hour. (A change is counted as the month's use here;
+    // checks are counted below, with who's here.)
     let [revRaw, turnRaw, copied, compared] = await run([
       ['MGET', k.rev, k.turn, k.copied, k.follow],
+      ...(isGet
+        ? []
+        : [
+            ['INCRBY', k.use, CHANGE_USE],
+            ['EXPIRE', k.use, 40 * DAY],
+          ]),
     ]).then((r) => r[0]);
     let rev = Number(revRaw) || 0;
+
+    if (isGet && season === 2 && !turnRaw) {
+      const opened = await openStanding();
+      if (opened) {
+        rev = opened.rev;
+        turnRaw = JSON.stringify(opened.turn);
+        copied = '1';
+        compared = '1';
+        track.changed = true; // everyone listening hears of it
+      }
+    }
 
     // Turns whose time ran out since the board was last touched move on now (owner: nobody
     // needs to be watching). Only the first request to see it counts; the rest read its result.
@@ -830,8 +1007,9 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
         }
         if (usage) out.used = Number(r[at]) || 0;
         if (out.used !== undefined) {
-          out.cap = MONTHLY_CAP;
-          out.full = out.used >= HARD_CAP; // the pages stop asking until next month
+          const caps = await boardCaps(run, now);
+          out.cap = caps.stop;
+          out.full = out.used >= caps.stop; // the pages stop asking until next month
         }
       }
       return res.status(200).json(out);
@@ -856,52 +1034,30 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
       if (parse(existing)) {
         return res.status(409).json({ error: say('map_session.board_already'), code: 'already' });
       }
-      if ((Number(used) || 0) >= MONTHLY_CAP) {
+      if ((Number(used) || 0) >= (await boardCaps(run, now)).open) {
         return res
           .status(429)
-          .json({ error: say('map_session.board_month_full'), code: 'month_full' });
+          .json({ error: say('map_session.board_month_reached'), code: 'month_full' });
       }
       // The alliances' order and the live owners, read once (the checks never read the Gist)
-      const { order, live, copy, pingChannel = '', tagNow = (tag) => tag } = await readMap(season);
+      const map = await readMap(season);
       // Carrying on from the last closed board: its squares, on today's order and live map
       const fromCopy = input.from === 'copy';
-      if (fromCopy && !copy?.changes) {
+      const source = planned(map.copy) ? map.copy : map.closed || map.copy;
+      if (fromCopy && !source?.changes) {
         return res.status(404).json({ error: say('map_session.board_no_copy'), code: 'no_copy' });
       }
-      const changes = {};
-      for (const [square, c] of Object.entries(fromCopy ? copy.changes : {})) {
-        if (!validSquare(season, square) || !c || !validTag(c.to)) continue;
-        // (one that is on the live map by now isn't a change any more)
-        const to = c.to === 'Unclaimed' ? c.to : tagNow(c.to);
-        if (to !== (live[square] || 'Unclaimed')) changes[square] = { ...c, to };
-      }
-      const meta = { season, by: { uid: session.uid, name: session.name }, at: now, order, live };
-      const facts = boardFacts(season, live, changes);
-      const turn = firstTurn(cleanSettings(input.settings), order, facts, now);
-      const log = fromCopy ? [entry('copy', { n: Object.keys(changes).length })] : [];
-      const fields = Object.entries(changes).flatMap(([sq, c]) => [sq, JSON.stringify(c)]);
-      // Two Stewards opening at once: one board (the second wiped the first's early picks)
-      const [opened] = await run([['SET', k.board, JSON.stringify(meta), 'NX', 'EX', KEEP]]);
+      const opened = await openBoard(map, {
+        changes: fromCopy ? carriedOn(source, season, map) : {},
+        settings: input.settings,
+        by: { uid: session.uid, name: session.name },
+        note: fromCopy ? (n) => entry('copy', { n }) : null,
+      });
+      // Two Stewards opening at once: one board
       if (!opened) {
         return res.status(409).json({ error: say('map_session.board_already'), code: 'already' });
       }
-      const r = await run([
-        ['DEL', k.changes, k.log, k.undo],
-        ['SET', k.board, JSON.stringify(meta)],
-        ['SET', k.turn, JSON.stringify(turn)],
-        ['SET', k.copied, '1', 'EX', DAY], // the first copy a day from now
-        ['SET', k.follow, '1', 'EX', FOLLOW_EVERY],
-        ...(fields.length ? [['HSET', k.changes, ...fields]] : []),
-        ...touch,
-        ...(log.length ? [['LPUSH', k.log, ...log]] : []),
-        pingChannel ? ['SET', k.ping, pingChannel] : ['DEL', k.ping],
-      ]);
-      const revAt = 5 + (fields.length ? 1 : 0);
-      track.turns = { before: null, after: turn };
-      return res.status(200).json({
-        rev: Number(r[revAt]),
-        board: boardOf(meta, changes, turn, log.map(parse)),
-      });
+      return res.status(200).json({ rev: opened.rev, board: opened.board });
     }
 
     // Everything else works on the open board: its opening, changes and turn, read together
@@ -1161,14 +1317,15 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
       );
     }
 
-    if (action === 'map-session-end') {
-      // Closed: its last copy goes to the Gist first (a Steward can open a new board from it);
-      // if that fails the board stays open, so nothing is lost
-      // …and closed only if nothing changed while the copy was being saved (2026-12-23: a
-      // pick made in those seconds was answered "done" and was in neither the copy nor the
-      // store). Otherwise the copy is made again, three times at most.
-      let closedRev = null;
-      for (let round = 0; round < 3 && closedRev === null; round++) {
+    /**
+     * Closes the board; its last copy goes to the Gist first (a Steward can open a new board
+     * from it), and if that fails the board stays open, so nothing is lost. Closed only if
+     * nothing changed while the copy was being saved (2026-12-23: a pick made in those seconds
+     * was answered "done" and was in neither the copy nor the store); otherwise the copy is made
+     * again, three times at most. Returns the revision, or null once it has answered why not.
+     */
+    const closeBoard = async () => {
+      for (let round = 0; round < 3; round++) {
         const [revNow] = await run([['GET', k.rev]]);
         const copy = await readAll();
         if (copy) {
@@ -1177,9 +1334,10 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
             await saveCopy(id, copy);
           } catch (err) {
             console.error('Planning board copy:', err.message);
-            return res
+            res
               .status(503)
               .json({ error: say('map_session.board_copy_failed'), code: 'copy_failed' });
+            return null;
           }
         }
         const [done] = await run([
@@ -1198,13 +1356,48 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
             KEEP,
           ],
         ]);
-        if (Number(done) >= 0) closedRev = Number(done);
+        if (Number(done) >= 0) return Number(done);
       }
-      if (closedRev === null) {
+      res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
+      return null;
+    };
+
+    if (action === 'map-session-end') {
+      const closedRev = await closeBoard();
+      if (closedRev === null) return res;
+      return res.status(200).json({ rev: closedRev, board: null });
+    }
+
+    // Season 2's board is always open, so instead of closing it a Steward starts it again: the
+    // board is copied and closed, and a new one opens at once (the mark keeps a check from
+    // opening its own in between)
+    if (action === 'map-session-restart') {
+      const [mark] = await run([['SET', k.opening, '1', 'NX', 'EX', OPENING]]);
+      if (mark !== 'OK') {
         return res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
       }
-      const r = [null, closedRev];
-      return res.status(200).json({ rev: Number(r[1]), board: null });
+      try {
+        // Read before the board is closed: "the last closed board" is the one before this
+        const map = await readMap(season);
+        if (!map.order.length) throw new Error('no alliances in the NAP order');
+        const fromCopy = input.from === 'copy';
+        if (fromCopy && !map.closed?.changes) {
+          return res.status(404).json({ error: say('map_session.board_no_copy'), code: 'no_copy' });
+        }
+        if ((await closeBoard()) === null) return res;
+        const opened = await openBoard(map, {
+          changes: fromCopy ? carriedOn(map.closed, season, map) : {},
+          settings: input.settings,
+          by: { uid: session.uid, name: session.name },
+          note: (n) => (fromCopy ? entry('copy', { n }) : entry('restart')),
+        });
+        if (!opened) {
+          return res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
+        }
+        return res.status(200).json({ rev: opened.rev, board: opened.board });
+      } finally {
+        await run([['DEL', k.opening]]).catch(() => {}); // (it runs out by itself anyway)
+      }
     }
 
     return res.status(400).json({ error: say('map_session.bad') });

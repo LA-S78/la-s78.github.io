@@ -1185,6 +1185,12 @@ map_planner:
   board_leave_help: Torna alla tua mappa. La bacheca rimane aperta.
   board_look_pick: Passa alla Bacheca per scegliere.
   board_take_back: Annulla scelta
+  board_always: Sempre aperta
+  board_restart: Ricomincia
+  board_restart_hint: Svuota la bacheca di {season} per tutti e ne apre subito una nuova, con queste regole. Scegli l'ultima bacheca chiusa per ripristinare quella precedente.
+  board_restart_confirm: Riavviare la bacheca di pianificazione per tutti? Tutto ciò che è stato pianificato verrà eliminato. Ne resta una copia, così uno Steward potrà ripristinarla.
+  board_month_use: 'Questo mese: utilizzato {n}% del limite della bacheca di pianificazione.'
+  board_month_reached: La bacheca di pianificazione ha raggiunto il limite mensile. Si resetta il giorno 1.
   board_log_unpick: "{by} ha annullato la scelta di {square} per {tag}."
   board_log_landed: 'Caselle pianificate ora sulla mappa live: {n}.'
   board_log_lost: "{square} è passata a {owner} sulla mappa live, quindi il piano di {tag} per essa è stato eliminato."
@@ -1231,6 +1237,8 @@ map_planner:
   session_on_hold_line: Messo in pausa dallo Steward.
   session_on_hold_pick: Lo Steward ha messo in pausa le scelte.
   session_log: Cosa è successo ({n})
+  session_log_restart: "{by} ha riavviato la bacheca."
+  session_log_restored: 'La bacheca è stata ripristinata dalla sua copia. Caselle pianificate: {n}.'
   session_log_pick: "{by} ha scelto {square} per {tag}."
   session_log_set: "{by} ha assegnato {square} a {tag}."
   session_log_timeout: Tempo scaduto per {tag}.
@@ -1246,8 +1254,6 @@ map_planner:
   session_at_most: "{tag} ha già il massimo di caselle ({n})."
   session_here_count: "{n} qui"
   session_steward: Steward
-  session_month_use: 'Questo mese: usato il {n}% della quota gratuita per pianificare insieme.'
-  session_month_full: La quota gratuita di questo mese per pianificare insieme è finita. Torna il 1° del mese.
   no_changes: Nessuna modifica nella tua bozza del piano.
   proposal_title: Invia proposta di territori
   proposal_title_s2: Invia proposta per la mappa della Stagione 2
@@ -2205,6 +2211,27 @@ lantern_engage:
   busiest: 'Ore di punta (UTC): {hours}'
   busiest_none: Nessun dato ancora conteggiato.
   days_title: Giocatori per giorno
+  results_title: Eventi
+  results_help: Come è andato ogni tipo di evento nello stesso periodo. Conteggiato costantemente, anche mentre questo registro è in pausa. Vengono conservati solo i numeri, per 31 giorni.
+  results_none: Nessun evento ancora conteggiato. Ciascuno viene conteggiato al termine.
+  col_event: Evento
+  col_runs: Volte
+  col_joined: Giocatori per volta
+  col_share: Di cui circa
+  col_solved: Andato bene
+  results_note: Giocatori per volta indica la media. "Di cui circa" sono i giocatori che hanno partecipato e chiunque abbia alimentato o reclamato un adesivo nei 15 minuti prima della fine dell'evento. Sito web, Attività e Discord mostrano dove i giocatori hanno partecipato per la prima volta, sommati. Dove non c'è nulla da risolvere, come con la stella cadente, un evento è andato bene se qualcuno ha partecipato.
+  kind_gale: Burrasca
+  kind_thief: Ladro d'olio
+  kind_caravan: Carovana
+  kind_damp: Legna umida
+  kind_star: Stella cadente
+  kind_mallow: Marshmallow
+  kind_works: Fuochi d'artificio
+  kind_imps: Battaglia a palle di neve
+  kind_dragon: Drago dormiente
+  kind_cat: Gatto nascosto
+  kind_shadow: Di chi è l'ombra?
+  kind_frozen: Adesivo congelato
   races_title: Gare serrate
   races_help: Adesivi, scintille e alimentazioni caduti che due o più giocatori hanno premuto a breve distanza l'uno dall'altro, nello stesso periodo, in base al luogo da cui hanno agito. Se la sincronizzazione è equa, le gare vinte rimangono vicine alla quota equa. I numeri piccoli oscillano molto. Conteggiato costantemente, anche mentre questo registro è in pausa.
   races_none: Nessuna gara ancora conteggiata.
@@ -2248,6 +2275,134 @@ lantern_engage:
   col_day: Giorno (UTC)
   col_players: Giocatori
   note: 'Il numero di giocatori è una stima di quante persone diverse hanno giocato: non vengono salvati ID o nomi, solo conteggi. Un giocatore che usa due posti conta una volta in "Giocatori" e una volta in ogni posto. I controlli automatici della pagina non vengono contati, solo ciò che fanno i giocatori; album e negozio nella pagina sono sempre visibili, quindi vengono contati solo su Discord.'
+press_timing:
+  title: Tempismo di pressione
+  loading: Caricamento…
+  failed: 'I tempi di pressione non sono stati caricati: {error}'
+  help: Quanto tempo impiega ogni giocatore a premere Ritiro non appena appare un adesivo. Un segnale per guardare meglio, mai una prova. Il gioco non lo usa e solo gli Steward possono vederlo.
+  state_on: Registrazione in corso. Conservati per {days} giorni.
+  state_off: 'In pausa: nessuna registrazione in corso.'
+  pause: Pausa
+  resume: Riprendi
+  range: Periodo
+  range_days: "{n} giorni"
+  reload: Aggiorna
+  none: Nessuna pressione ancora cronometrata.
+  seconds: "{n} s"
+  hours: "{n} h"
+  usual: tempo abituale
+  varies: varia di
+  break: pausa più lunga
+  look: Vale la pena dare un'occhiata
+  too_few: 'Pressioni cronometrate: {n}. Troppo poche per dirlo.'
+  why: Perché risalta
+  details: Dettagli
+  sign_even: 'I tempi variano a malapena: la metà rientra in circa {n} da quello abituale.'
+  sign_fast: 'Il tempo abituale è molto rapido: {n}.'
+  sign_nobreak: 'La pausa più lunga è stata inferiore a una notte di sonno: {n}.'
+  long_session: 'In sessioni lunghe: {early} nella prima ora, {late} dopo tre ore.'
+  fast_count: 'Sotto 0,2 secondi, più rapido di quanto la maggior parte delle persone riesca a reagire: {n} di {all}.'
+  slowest: Il più lento ha impiegato {n}.
+  sign_steady: 'I clic prima che appaia un adesivo sono regolari come quelli di una macchina: variano di {n}.'
+  sign_script: 'Ritiro senza una pressione reale: {n}.'
+  how_title: Come premono (sito web e Attività)
+  how_seen: Il pulsante era solitamente sullo schermo da {n}.
+  how_rapid: 'Clic rapidi prima del ritiro: {n} su {all} ritiri, solitamente ogni {each}.'
+  how_evenly: Il tempo tra quei clic varia di {n}. Una mano di solito varia di 0,010 s o più, un semplice auto-clicker molto meno.
+  how_single: Una pressione alla volta, nessun clic rapido.
+  how_key: 'Premuto con la tastiera: {n}.'
+  how_real: Ogni ritiro proviene da una pressione reale, per quanto il browser possa rilevare. Anche i programmi auto-clicker sembrano reali.
+  how_script: 'Nessuna pressione reale dietro {n} su {all} ritiri: uno script nella pagina o uno strumento di accessibilità.'
+  how_untold: 'Ritiri senza questi dettagli: {n}. Le pagine aperte prima dell''aggiornamento non li inviano, così come uno script che funziona senza la pagina.'
+  how_none: Ancora nessun dettaglio. Le pagine aperte prima dell'aggiornamento non li inviano, così come uno script che funziona senza la pagina.
+  hours_title: Ore di attività (UTC)
+  hours_of_day: 'Ore di attività: {n} su 24'
+  places_title: Tempo abituale per luogo
+  place_page: 'sito web e Attività (pressioni: {n})'
+  place_discord: 'Discord (pressioni: {n})'
+  note: 'Anche le pressioni che hanno perso la gara contano; un adesivo derivante dalla propria attivazione non conta, poiché lo si vede per primi. I tempi di Discord sono meno precisi: Discord non indica quando il pulsante è apparso sullo schermo di qualcuno. Le cifre in alto si riferiscono al luogo utilizzato maggiormente dal giocatore.'
+crash_card:
+  title: Arresti anomali delle pagine
+  loading: Caricamento...
+  failed: 'Impossibile caricare gli arresti anomali delle pagine: {error}'
+  help: 'Cosa si è rotto sugli schermi delle persone, su quale pagina e in quale browser. Mai a chi è successo: non vengono conservati nomi, ID o indirizzi. Visibile solo agli Steward.'
+  state_on: Registrazione attiva. Dati conservati per {days} giorni.
+  state_off: 'In pausa: nulla viene registrato.'
+  pause: Metti in pausa
+  resume: Riprendi
+  range: Periodo
+  range_days: "{n} giorni"
+  reload: Aggiorna
+  none: Nessun arresto anomalo in questo periodo.
+  new: Nuovo
+  times: "{n}×"
+  last: 'Visto l''ultima volta: {when}'
+  each_day: Giorno per giorno
+  where: Dove è successo
+  counted: "{what}: {n}"
+  languages: 'Lingua del sito: {list}'
+  first: 'Visto la prima volta: {when}'
+  browser_on: "{browser} su {device}"
+  browser_inapp: Browser di un'altra app
+  browser_other: Un altro browser
+  device_other: un altro dispositivo
+  for_claude: Per Claude
+  copy: Copia per Claude
+  copied: Copiato
+  fixed: Segna come risolto
+  home: Home
+  note: Lo stesso arresto anomalo conta una sola volta per visita, così una pagina bloccata non può riempire l'elenco. Se uno segnato come risolto si ripresenta, torna come nuovo.
+coins_card:
+  title: Monete
+  loading: Caricamento...
+  failed: 'Impossibile caricare le monete: {error}'
+  help: Da dove provengono le monete e dove vanno, per tutti insieme. Non vengono conservati nomi.
+  range: Periodo
+  range_days: "{n} giorni"
+  reload: Aggiorna
+  none: Ancora nulla da conteggiare in questi giorni.
+  earned: Guadagnate
+  spent: Spese
+  held: In possesso dei giocatori
+  typical: Un giocatore tipico possiede
+  rate: Per ogni 100 monete guadagnate, ne sono state spese {n}.
+  each_day: Giorno per giorno
+  day_hint: Tocca un giorno per visualizzare i suoi numeri.
+  day_told: "{day}: {earned} guadagnate, {spent} spese"
+  earned_from: Guadagnate da
+  spent_on: Spese in
+  times: "{n}×"
+  earned_stoke: Alimentazioni
+  earned_relight: Riaccensioni
+  earned_burn: Bruciare adesivi in eccesso
+  earned_event: Eventi
+  earned_spark: Scintille catturate
+  earned_mile: Traguardi serie
+  earned_refund: Rimborsi per titoli ritirati
+  spent_shape: Forme del fuoco
+  spent_flame: Colori della fiamma
+  spent_hearth: Il Focolare
+  spent_goal: Obiettivo settimanale del mercante
+  spent_alt: Arte alternativa
+  spent_booster: Booster
+  spent_look: Copertine e cornici
+  spent_figure: Personaggi
+  spent_title: Titoli
+  spent_ember: Stili braci
+  spent_shiny: Risultati brillanti
+  spent_event: Carovane ed esca secca
+  spent_reroll: Rilanci
+  event_kindling: Esca secca
+  figure_21: Corvo
+  figure_22: Dottori della peste
+  figure_24: Cucciolo di drago
+  figure_25: Civetta delle nevi
+  ember_petals: Petali
+  ember_stars: Stelle
+  ember_snow: Neve
+  ember_fireflies: Lucciole
+  ember_runes: Rune
+  note: I giorni sono in UTC, dati conservati per {days} giorni. Le monete di una carovana vengono conteggiate una volta acquistata; le monete restituite non contano né come guadagnate né come spese.
 usage_card:
   loading: Caricamento…
   failed: 'Impossibile caricare le statistiche di utilizzo: {error}'
@@ -2315,7 +2470,7 @@ usage_card:
   col_upstash: Comandi Upstash
   line_upstash_help: Inserisci ciò che Upstash mostra ora. La scheda aggiungerà da lì il proprio conteggio e indicherà la differenza. Se il mese di Upstash non inizia il 1º, inserisci il giorno di inizio.
   upstash_form_title: 'Upstash: piano e valore reale'
-  upstash_plan_help: Il piano e l'obiettivo qui modificano solo ciò che mostra questa scheda. Il piano stesso viene modificato in Vercel.
+  upstash_plan_note: 'Il piano stesso si cambia in Vercel. Scegli lo stesso qui: imposta sia il limite mensile della bacheca di pianificazione sia questa scheda. L''obiettivo vale solo per questa scheda.'
   field_upstash_plan: Piano Upstash
   payg_plan: Pagamento a consumo
   about_cost: Circa {cost}
@@ -2462,6 +2617,7 @@ lantern:
   drop_heading: Adesivo {rarity}!
   drop_heading_shiny: Adesivo {rarity} Brillante!
   drop_claim: Tocca per reclamare
+  press_sent: Premuto!
   drop_announce: Un adesivo è caduto dal faro. Il primo a reclamarlo lo terrà.
   shiny_word: Brillante
   new_word: Nuovo
@@ -2501,6 +2657,15 @@ lantern:
   board_week: Settimana
   board_month: Mese
   board_all: Sempre
+  board_last: Settimana scorsa
+  board_total_stickers: 'Adesivi reclamati da tutti: {n}'
+  board_total_shiny: 'Adesivi Brillanti reclamati da tutti: {n}'
+  board_total_stokes: 'Alimentazioni fatte da tutti: {n}'
+  board_total_stolen: 'Adesivi sottratti da tutti: {n}'
+  find_player: Trova un giocatore
+  find_none: Nessun giocatore con quel nome.
+  find_more: "{n} altri. Digita più caratteri del nome per trovarli."
+  find_failed: Impossibile caricare i giocatori. Riprova.
   board_you: Tu
   board_empty: Ancora nessuno.
   board_failed: Impossibile caricare la classifica. Tocca Classifica per riprovare.
@@ -2508,6 +2673,14 @@ lantern:
   board_about_shiny: Adesivi Brillanti reclamati o catturati nei round di scintille.
   board_about_stokes: Alimentazioni e riaccensioni.
   board_about_stolen: Adesivi reclamati quando qualcun altro ha premuto Reclama entro il minuto successivo.
+  board_see_album: "{name}: apri il suo album"
+  other_failed: Impossibile aprire l'album. Riprova.
+  other_level: Livello {n} · {title}
+  other_pick: Quali adesivi mostrare
+  other_all: Tutti {n}
+  other_fresh: Nuovi per te {n}
+  other_none: Ancora nessun adesivo.
+  other_none_fresh: Hai ogni adesivo in questo album.
   board_utc: Giorni, settimane (da lunedì) e mesi seguono l'UTC.
   page_rarity: Pagina {n} · {rarities}
   guests_title: "[{tag}] Adesivi ospiti"
@@ -2594,6 +2767,8 @@ lantern:
   pool_mallow: Marshmallow
   pool_dragon: Drago addormentato
   pool_cat: Gatto nascosto
+  pool_shadow: Di chi è l'ombra?
+  pool_frozen: Adesivo congelato
   rider_label: Chi è Kek?
   rider_note: Kek può cavalcare il drago. Scegli il giocatore una volta sola; se cambia nome non importa.
   rider_none: Nessuno
@@ -2629,6 +2804,16 @@ lantern:
   shape_here: Solo sullo schermo.
   shape_live_on: Tutti lo vedranno dalla tua prossima alimentazione.
   shape_loading: Caricamento immagine…
+  wip_title: Bacheca WIP
+  wip_note: Appendi un cartello su un fuoco non ancora finito. Tutti vedranno il cartello ovunque quel fuoco apparirebbe, qui e su Discord.
+  wip_none: Nessun cartello affisso.
+  wip_plain: Semplice
+  wip_mixes: Quali mix copre
+  wip_signs: Cartello
+  wip_hang: Affiggi il cartello
+  wip_down: Rimuovi
+  wip_hung: 'Il cartello è affisso: {name}.'
+  wip_gone: 'Il cartello è rimosso: {name}.'
   shape_bad: L'immagine non è stata caricata, quindi non è cambiato nulla.
   test_title: Pannello test
   test_note: 'Solo per Stewards sul sito di test: cambia il gioco di test per tutti. Mai sul sito live.'
@@ -2641,6 +2826,17 @@ lantern:
   test_rarity_unlinked: 'Non ancora trovato nel gioco (rinominato o non in queste alleanze?): {names}'
   notice_close: Chiudi
   info_toggle: Info
+  practise: Allenati con gli eventi
+  practice_title: Fuoco di allenamento
+  practice_note: Solo tu e giocatori fittizi. Nulla conta.
+  practice_leave: Esci
+  practice_choose: Scegli cosa allenare
+  practice_another: Provane un altro
+  practice_wait: "✨ Osserva il fuoco: un adesivo cadrà da un momento all'altro. Premilo appena lo vedi!"
+  practice_back: Torna indietro
+  practice_real_event: 'Ora al fuoco reale: {event}'
+  practice_real_drop: Un adesivo è caduto al fuoco reale!
+  practice_real_round: Un round di scintille è iniziato al fuoco reale!
   live_on: 'Aggiornamenti live: attivi.'
   live_connecting: 'Aggiornamenti live: connessione…'
   live_off: 'Aggiornamenti live: disattivi ({why}). La pagina controlla ogni 30 secondi.'
@@ -2823,6 +3019,20 @@ lantern:
   cat_right: 'Hanno indovinato: {names}. +{coins} monete ciascuno.'
   cat_nobody: Stavolta non ha indovinato nessuno.
   feed_guess: "{name} ha cercato il gatto"
+  feed_shadow: "{name} ha provato a indovinare di chi è l'ombra"
+  shadow_title: Di chi è quest'ombra?
+  shadow_text: Un solo tentativo a testa! La risposta arriva {when}.
+  shadow_mine: Hai fatto la tua scelta. La risposta arriva {when}.
+  shadow_was: È {name}!
+  shadow_right: 'Hai indovinato: +{coins} monete.'
+  shadow_wrong: Non questa volta.
+  shadow_over: L'ombra era di {name}!
+  frozen_title: Un adesivo è congelato nel ghiaccio!
+  frozen_text: 'Alimenta il fuoco per scioglierlo: l''alimentazione di ogni nuovo giocatore scioglie di più. Si perde {when}.'
+  frozen_mine: Hai dato una mano! L'alimentazione di ogni nuovo giocatore scioglie di più. Si perde {when}.
+  frozen_pct: "{pct}% sciolto"
+  frozen_free: 'Il ghiaccio si è sciolto! +{coins} monete ciascuno: {names}.'
+  frozen_left: Il ghiaccio non si è sciolto in tempo. L'adesivo è andato perduto.
   feed_handful: "{name} ha preso una manciata d'oro"
   imps_title: Battaglia a palle di neve!
   imps_text: Colpisci i folletti del gelo prima che lancino palle di neve sul fuoco {when}.
@@ -2847,6 +3057,8 @@ lantern:
   test_works: Fuochi d'artificio ora
   test_dragon: Drago addormentato ora
   test_cat: Gatto nascosto ora
+  test_shadow: "«Di chi è l'ombra?» ora"
+  test_frozen: Adesivo congelato ora
   test_imps: Battaglia a palle di neve ora
   test_torches: Lanterne di segnalazione ora
   test_chest: Scrigno sigillato ora

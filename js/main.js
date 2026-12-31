@@ -47,21 +47,25 @@
     const at = new URL(location.href);
     if (at.searchParams.get('app') === 'android') {
       sessionStorage.setItem('android-app', '1');
+      // A version that takes the theme by a link too (js/android-app.js)
+      if (at.searchParams.get('links')) sessionStorage.setItem('android-links', '1');
       at.searchParams.delete('app');
+      at.searchParams.delete('links');
       history.replaceState(history.state, '', at);
     }
     window.inAndroidApp = sessionStorage.getItem('android-app') === '1';
   } catch {
     // no session storage: the site as in a browser
   }
-  if (window.inAndroidApp)
+  if (window.inAndroidApp) {
+    const app = (use) =>
+      import('/js/android-app.js').then(use).catch((err) => console.warn('Android app:', err));
+    app((a) => a.watch());
     window.addEventListener('message', (e) => {
-      const [port] = e.ports; // the app's, after each page loads
-      if (port)
-        import('/js/android-app.js')
-          .then((app) => app.connect(port))
-          .catch((err) => console.warn('Android app:', err));
+      const [port] = e.ports; // the app's, after the first page loads
+      if (port) app((a) => a.connect(port));
     });
+  }
 
   // --- AUTHENTICATION CONFIGURATION ---
   const AUTH_CONFIG = {

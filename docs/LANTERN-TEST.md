@@ -108,6 +108,16 @@ There are two places to test:
       Kek?** in the Steward card and start another: your button is **Ride the dragon**, it flies off
       over the fire, and everyone can take one safe handful of 8. In Discord: one button, the picture
       follows, and Kek's press is the ride.
+- [ ] **Frozen sticker:** test panel **Frozen sticker now**: a block of ice with a blurred sticker in
+      it stands left of the fire, dripping, and the characters there step away. Stoke: it cracks and
+      steams, 20% is gone (5% for a later stoke of yours) and the sticker is clearer. At 100% it bursts,
+      then one helper is told they have the sticker. Discord: no new button, a bar in the message, the
+      ice in the picture.
+- [ ] **Whose shadow?:** test panel **Whose shadow? now**: a black outline stands in a warm light left
+      of the fire, with four names. One guess each (+10 XP), and nobody's guess shows. After 2 minutes
+      it lights up as the sticker, the right name turns green, and right guesses get 10 coins (and,
+      in a real one, a share of the sticker pool: 10% a player who guessed, 60% each at most). In
+      Discord: four buttons, the shadow in the picture, then the sticker.
 - [ ] **Hiding cat:** test panel **Hiding cat now**: a barrel, a sack, a crate and a basket stand in
       front of the fire, and a tail pops up behind one every few seconds, most behind the same one.
       One guess, by its button or the thing itself: 10 XP. After 3 minutes (or **End the event**) the
@@ -118,6 +128,11 @@ There are two places to test:
       private and ends "Just practice", and pretend players (🎭) finish it a few seconds later. Your
       coins, XP and stickers, and the real fire, are as before. A player who isn't a Steward can type
       `/fire-demo` there to bring it down (the older post goes), but can't start it anywhere else.
+- [ ] **Practice fire (the page):** **Practise events**, beside Info. Pick each of the fourteen and
+      press its buttons: it looks and answers as the real one, and the pretend players (🎭) finish it a
+      few seconds later. The oil, the tabs and Stoke are away (Stoke comes back for the frozen
+      sticker). Start a real event meanwhile: a bar says so, and **Go back** takes you to it. After
+      **Leave**, your coins, XP, stickers and the real fire are as before.
 - [ ] **Marshmallow:** test panel **Marshmallow now**: it's held over the fire, pale for
       30 seconds, then browns smoothly at its own speed (golden by 1:10 to 1:50, brown by 2:10 to
       3:50; Discord's picture in steps, a few seconds after each), and catches fire at a secret moment, 1:25

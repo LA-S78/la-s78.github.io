@@ -1275,7 +1275,7 @@
   text-align: center;
   color: var(--text-main);
 }
-.ln-event:is([data-kind='imps'], [data-kind='dragon'], [data-kind='cat']) .ln-event-said {
+.ln-event:is([data-kind='imps'], [data-kind='dragon'], [data-kind='cat'], [data-kind='shadow']) .ln-event-said {
   display: block;
 }
 /* This player's snowballs, those thrown only a ring */
@@ -1361,6 +1361,92 @@
 }
 .ln-info-btn[aria-expanded='true'] .ln-info-arrow {
   transform: rotate(90deg);
+}
+/* The practice fire (js/lantern.js): its bar over the scene, the list of what to practise, and a
+   bar when something starts at the real fire. What's the real fire's alone is out of the way. */
+.ln-prac-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 10px;
+  padding: 9px 12px;
+  border: 1px solid #6fb7d8;
+  border-radius: 12px;
+  background: #10344a;
+  color: #eaf7ff;
+  text-align: start;
+  scroll-margin-top: 12px;
+}
+.ln-prac-bar[hidden],
+.ln-prac-box[hidden] {
+  display: none;
+}
+.ln-prac-bar strong,
+.ln-prac-bar strong + span {
+  display: block;
+}
+.ln-prac-bar strong + span {
+  font-size: 0.8rem;
+  opacity: 0.88;
+}
+.ln-prac-bar .btn {
+  flex: none;
+  min-height: 40px;
+  margin: 0 0 0 auto;
+  padding: 6px 14px;
+}
+.ln-prac-bar.is-real {
+  border-color: #f0812a;
+  background: #6b2a12;
+  color: #fff;
+  font-size: 0.88rem;
+}
+.ln-prac-box {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 45%, transparent);
+  border-radius: 12px;
+  text-align: start;
+}
+.ln-prac-box > p {
+  margin: 0 0 9px;
+  font-weight: 700;
+}
+.ln-prac-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(130px, 24%), 1fr));
+  gap: 7px;
+}
+.ln-prac-grid .btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  text-align: start;
+}
+.ln-prac-grid .btn[aria-pressed='true'] {
+  outline: 2px solid var(--ln-brass);
+}
+.ln-app.is-practice
+  :is(
+    .ln-ribbon,
+    .ln-state-row,
+    .ln-fuel,
+    .ln-daily,
+    .ln-info-btn,
+    .ln-alerts-menu,
+    .ln-hint,
+    .ln-tabs,
+    .ln-tabs-toast,
+    .ln-panels
+  ),
+.ln-app.is-practice:not(.is-melting) .ln-stoke {
+  display: none;
 }
 .ln-alerts-btn[hidden] {
   display: none;
@@ -1809,6 +1895,130 @@
   flex: 1 1 100%;
   margin: 0;
 }
+/* The WIP board (Stewards; js/lantern.js drawWip) */
+.ln-wip {
+  margin-top: 14px;
+  border: 1px solid color-mix(in srgb, var(--stew) 45%, transparent);
+  border-radius: 10px;
+}
+.ln-wip[hidden] {
+  display: none;
+}
+.ln-wip > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 0.92rem;
+  list-style: none;
+  cursor: pointer;
+}
+.ln-wip > summary .ui-ic {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+.ln-wip:not([open]) > summary .ui-ic {
+  transform: rotate(-90deg);
+}
+.ln-wip-body {
+  display: grid;
+  gap: 10px;
+  padding: 0 10px 10px;
+}
+.ln-wip .ln-stew-note {
+  margin: 0;
+}
+.ln-wip img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 330 / 391;
+  object-fit: contain;
+}
+.ln-wip-up {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-wip-up li {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--stew) 45%, transparent);
+  border-radius: 10px;
+}
+.ln-wip-up .is-none {
+  display: block;
+  border-style: dashed;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.ln-wip-up b,
+.ln-wip-up small {
+  display: block;
+}
+.ln-wip-up small {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.ln-wip-pick,
+.ln-wip-mixes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ln-wip-pick .site-select {
+  min-width: 0;
+}
+.ln-wip-mixes label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 0.85rem;
+}
+.ln-wip-mixes input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-color);
+}
+.ln-wip-signs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ln-wip-sign {
+  width: 5.25rem;
+  padding: 5px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+}
+.ln-wip-sign[aria-pressed='true'] {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color);
+}
+.ln-wip-show {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) 24px minmax(0, 8rem);
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.ln-wip-show .ui-ic {
+  width: 18px;
+  height: 18px;
+  transform: rotate(-90deg);
+}
 /* The event switches (Stewards; js/lantern.js drawPool) */
 .ln-pool {
   display: grid;
@@ -2181,6 +2391,64 @@
   outline: 2px solid var(--accent-color);
   outline-offset: 2px;
 }
+/* Finding a player by name; what is found takes the leaderboard's place */
+.ln-find {
+  position: relative;
+  margin-top: 10px;
+}
+.ln-find .ui-ic {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 12px;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.ln-find input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  padding-inline-start: 38px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 30%, var(--border-color));
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 16px; /* (smaller, and iPhones zoom in) */
+}
+.ln-find input:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.ln-find input::-webkit-search-cancel-button {
+  filter: grayscale(1) brightness(1.6);
+  cursor: pointer;
+}
+#ln-found {
+  min-height: 120px;
+  margin-top: 10px;
+}
+#ln-found .ln-board-row.is-open {
+  grid-template-columns: minmax(0, 1fr) 14px;
+  padding-inline-start: 12px;
+}
+.ln-board-week {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 12px 2px 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.ln-board-week[hidden] {
+  display: none;
+}
+.ln-board-week strong {
+  color: var(--text-main);
+}
 #ln-board {
   min-height: 120px;
   margin-top: 10px;
@@ -2280,6 +2548,126 @@
   padding: 28px 0;
   text-align: center;
   color: var(--text-muted);
+}
+/* A player's name opens their album (all of the row can be pressed) */
+.ln-board-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.ln-board-row.is-open {
+  grid-template-columns: 34px minmax(0, 1fr) auto 14px;
+}
+.ln-board-row.is-open > .ln-board-who {
+  position: static;
+}
+.ln-board-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 9px;
+}
+.ln-board-open:hover::after {
+  background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+}
+.ln-board-open:focus-visible {
+  outline: none;
+}
+.ln-board-open:focus-visible::after {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -2px;
+}
+.ln-board-row > .ui-ic {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  transform: rotate(-90deg);
+}
+/* Another player's album (js/lantern.js openAlbum): their card and their book, in the frame,
+   cover and flame THEY wear. A game page of its own (.ln-app) beside the player's, so the rules
+   for frames and books serve both and neither takes the other's look. */
+.ln-other {
+  display: none;
+  flex-direction: column;
+  width: min(96vw, 820px);
+  max-width: none;
+  max-height: 92vh;
+  max-height: 92dvh;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 60%, #000);
+  border-radius: 16px;
+  background: var(--surface-card);
+  color: var(--text-main);
+  text-align: start;
+}
+/* (over the site's own pop-ups, whose parts are centred) */
+dialog.ln-other[open] {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+.ln-other-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 12px 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ln-other .ln-me {
+  margin-top: 12px;
+}
+.ln-other .ln-banner {
+  height: 78px;
+}
+.ln-other h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ln-other .ln-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.ln-other-pick {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0;
+}
+.ln-other .ln-other-pick button {
+  flex: 1;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid var(--ln-brass);
+  border-radius: 10px;
+  background: none;
+  color: var(--text-main);
+  font-size: 0.86rem;
+}
+.ln-other .ln-other-pick button[aria-pressed='true'] {
+  background: #d9a441;
+  color: #1c1208;
+  font-weight: 700;
+}
+.ln-other .ln-slot.is-owned .ln-slot-btn,
+.ln-other .ln-slot.is-owned .ln-slot-btn:hover {
+  background: none;
+  cursor: default;
+}
+.ln-other-none {
+  margin: 24px 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+.ln-other-foot {
+  margin: 0;
+  padding: 10px;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
 }
 @media (max-width: 560px) {
   .ln-board-pick button {
@@ -3130,6 +3518,219 @@
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), transparent);
 }
+/* Whose shadow? (.ln-shade is a character's own shadow): before a warm light by the fire, then the sticker itself; the names, two by two */
+.ln-whose {
+  position: absolute;
+  left: -9%;
+  bottom: 4%;
+  z-index: 2;
+  width: 42%;
+  pointer-events: none;
+}
+.ln-whose[hidden] {
+  display: none;
+}
+.ln-whose i {
+  position: absolute;
+  inset: -24%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 196, 110, 0.95),
+    rgba(255, 150, 60, 0.55) 52%,
+    transparent
+  );
+  animation: ln-whose-glow 1.7s ease-in-out infinite alternate;
+}
+.ln-whose img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+  animation: ln-whose-sway 1.3s ease-in-out infinite alternate;
+}
+.ln-whose img:nth-of-type(2) {
+  position: absolute;
+  inset: 0;
+}
+.ln-whose img:not([src]) {
+  visibility: hidden;
+}
+.ln-whose.is-lit i {
+  opacity: 0.35;
+  animation: ln-whose-flare 1s ease-out;
+}
+.ln-whose.is-lit img {
+  filter: drop-shadow(0 0 7px rgba(255, 214, 140, 0.9));
+  animation: ln-whose-pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.ln-whose.is-lit img:nth-of-type(1) {
+  filter: none;
+}
+@keyframes ln-whose-glow {
+  from {
+    opacity: 0.62;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
+}
+@keyframes ln-whose-sway {
+  from {
+    transform: skewX(-1.6deg) scaleY(0.985);
+  }
+  to {
+    transform: skewX(1.8deg) scaleY(1.02);
+  }
+}
+@keyframes ln-whose-pop {
+  from {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.1);
+  }
+}
+@keyframes ln-whose-flare {
+  from {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-whose i,
+  .ln-whose img,
+  .ln-whose.is-lit i,
+  .ln-whose.is-lit img {
+    animation: none;
+  }
+}
+/* The frozen sticker (an event, 2026-12-31; js/lantern.js drawIce): the sticker behind, its ice on a
+   canvas that reaches past it for the drips and chips. The places: INSIDE, ICE_ROOM (js/lantern-ice.js) */
+.ln-ice {
+  position: absolute;
+  left: -8%;
+  bottom: 3%;
+  z-index: 2;
+  width: 40%;
+  aspect-ratio: 300 / 340;
+  pointer-events: none;
+}
+.ln-ice[hidden] {
+  display: none;
+}
+.ln-ice canvas {
+  position: absolute;
+  left: -35%;
+  /* (0.35 of its width, as a part of its height) */
+  top: -30.88%;
+  width: 170%;
+  height: 161.76%;
+}
+.ln-ice img {
+  position: absolute;
+  left: 20%;
+  bottom: 13%;
+  width: 54%;
+  height: 56%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.ln-ice i {
+  position: absolute;
+  inset: 0 -14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 226, 150, 0.85),
+    rgba(255, 180, 80, 0.35) 55%,
+    transparent
+  );
+  opacity: 0;
+}
+.ln-ice.is-free i {
+  opacity: 0.8;
+  animation: ln-ice-glow 1.4s ease-in-out infinite alternate;
+}
+.ln-ice.is-free img {
+  z-index: 1;
+  filter: drop-shadow(0 0 7px rgba(255, 214, 140, 0.9));
+  transform: scale(1.18);
+  transform-origin: 50% 100%;
+  animation: ln-ice-free 0.9s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+@keyframes ln-ice-free {
+  from {
+    transform: scale(1);
+  }
+  45% {
+    transform: translateY(-16%) scale(1.3) rotate(-4deg);
+  }
+}
+@keyframes ln-ice-glow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+/* How much of the ice is gone */
+.ln-event-acts .ln-melt {
+  position: relative;
+  flex: 1 1 100%;
+  overflow: hidden;
+  height: 28px;
+  border: 1px solid #6fb7d8;
+  border-radius: 999px;
+  background: #10344a;
+}
+.ln-melt i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, #2f86b4, #1f6f9c);
+  transition: width 1.2s ease-out;
+}
+.ln-melt b {
+  position: relative;
+  display: block;
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 26px;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-ice.is-free i,
+  .ln-ice.is-free img {
+    animation: none;
+  }
+  .ln-melt i {
+    transition: none;
+  }
+}
+.ln-event[data-kind='shadow'] .ln-event-acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.ln-event-acts .ln-who {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ln-event-acts .ln-who.is-mine {
+  outline: 2px solid #e0a43a;
+}
+.ln-event-acts .ln-who.is-right {
+  border-color: #7ad08a;
+  background: #2f7a3d;
+  color: #fff;
+  opacity: 1;
+}
 /* In a scene, the gale fills it and the thief stands on its floor, left of the brazier */
 .ln-app.has-scene .ln-gale {
   inset: 0;
@@ -3143,6 +3744,16 @@
   bottom: 13%;
   /* (a little smaller than at first, to the townsfolk's size: owner, 2026-12-23) */
   width: 24%;
+}
+.ln-app.has-scene .ln-whose {
+  left: 3%;
+  bottom: 11%;
+  width: 31%;
+}
+.ln-app.has-scene .ln-ice {
+  left: 5%;
+  bottom: 11%;
+  width: 30%;
 }
 .ln-app.has-scene .ln-caravan {
   left: 4.5%;
@@ -3431,9 +4042,9 @@
   font-weight: 700;
 }
 /* An event's thief or trader stands on the left: the townsfolk there step away */
-.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]))
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]), .ln-whose:not([hidden]), .ln-ice:not([hidden]))
   .ln-villager[data-side='l'],
-.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]))
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]), .ln-whose:not([hidden]), .ln-ice:not([hidden]))
   .ln-villager-name[data-side='l'] {
   display: none;
 }
@@ -4917,7 +5528,7 @@
   pointer-events: none;
   background: url('/images/lantern/looks/frame-fire.webp') center / contain no-repeat;
 }
-.ln-app[data-ln-frame='fire'] .ln-avatar #ln-initial {
+.ln-app[data-ln-frame='fire'] .ln-avatar > span {
   position: relative;
 }
 /* The Burning Tome: the album is as tall as its stickers, so the book is three pictures
@@ -4926,7 +5537,9 @@
    without a line, whatever the count). Every size is a share of the book's width (as padding
    and margins in % are): the top and bottom 805 px tall, their parchment from 206 down and to
    524 down, so the pages start and end inside it; the pages from x 300 to 2207, the spine
-   between them 17% of that. On a phone, where the pages stack, a one-page book (1940 wide). */
+   between them 17% of that. On a phone, where the pages stack, a one-page book (1940 wide). The
+   middle's repeats run on under the top and the bottom (its clip is the border box): ending where
+   they begin, a rounded pixel left a dark line across the book at some widths. */
 .ln-app[data-ln-cover='fire'] .ln-cover {
   box-sizing: border-box;
   /* At least the top and the bottom */
@@ -4939,7 +5552,7 @@
     url('/images/lantern/looks/cover-fire-bot.webp') center bottom / 100% auto no-repeat
       border-box,
     url('/images/lantern/looks/cover-fire-mid.webp') center top / 100% auto no-repeat round
-      content-box content-box;
+      content-box border-box;
 }
 .ln-app[data-ln-cover='fire'] .ln-spread {
   margin: -23.25% 14.3% -20.35% 11.65%;
@@ -4967,7 +5580,7 @@
       url('/images/lantern/looks/cover-fire-page-bot.webp') center bottom / 100% auto no-repeat
         border-box,
       url('/images/lantern/looks/cover-fire-page-mid.webp') center top / 100% auto no-repeat
-        round content-box content-box;
+        round content-box border-box;
   }
   .ln-app[data-ln-cover='fire'] .ln-spread {
     margin: -30.9% 15.5% -27%;
@@ -5019,7 +5632,7 @@
   background:
     var(--ln-look-top) center top / 100% auto no-repeat border-box,
     var(--ln-look-bot) center bottom / 100% auto no-repeat border-box,
-    var(--ln-look-mid) center top / 100% auto no-repeat round content-box content-box;
+    var(--ln-look-mid) center top / 100% auto no-repeat round content-box border-box;
 }
 .ln-app[data-ln-cover='phoenix'] .ln-spread,
 .ln-app[data-ln-cover='frostfire'] .ln-spread,
@@ -5070,7 +5683,7 @@
     background:
       var(--ln-look-page-top) center top / 100% auto no-repeat border-box,
       var(--ln-look-page-bot) center bottom / 100% auto no-repeat border-box,
-      var(--ln-look-page-mid) center top / 100% auto no-repeat round content-box content-box;
+      var(--ln-look-page-mid) center top / 100% auto no-repeat round content-box border-box;
   }
   .ln-app[data-ln-cover='phoenix'] .ln-spread,
   .ln-app[data-ln-cover='frostfire'] .ln-spread,
@@ -6481,6 +7094,63 @@
     rgba(var(--ln-fire), 0.3) var(--ln-over, 0%),
     rgba(5, 5, 9, 0.72) var(--ln-over, 0%)
   );
+}
+
+/* Pressed, and being answered (js/lantern.js showSent): lit and pushed in, not greyed as in the
+   wait, with a light running round its edge until the answer is here */
+@property --ln-turn {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes ln-turn {
+  to {
+    --ln-turn: 360deg;
+  }
+}
+#ln-app .is-sent:is(.ln-stoke, .ln-drop) {
+  transform: scale(0.96);
+  cursor: progress;
+}
+#ln-app .ln-stoke.is-sent:disabled {
+  opacity: 1;
+  box-shadow:
+    0 0 0 3px rgba(var(--ln-fire), 0.55),
+    0 0 26px rgba(var(--ln-fire), 0.7);
+}
+#ln-app .ln-stoke.is-sent .ln-fx-wait {
+  display: none;
+}
+#ln-app .is-sent:has(> .ln-drop-sub) {
+  animation: none;
+  background: color-mix(in srgb, var(--accent-color) 30%, #0b0f16);
+}
+#ln-app .is-sent > .ln-drop-sub {
+  color: var(--text-main);
+  font-weight: 600;
+}
+#ln-app .is-sent:is(.ln-stoke, .ln-drop)::after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 3px;
+  background: conic-gradient(from var(--ln-turn), transparent 55%, #fff 95%, transparent);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: ln-turn 0.7s linear infinite;
+  pointer-events: none;
+}
+.ln-lantern.is-sent .ln-lamp {
+  filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #fff3b0) brightness(1.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  #ln-app .is-sent:is(.ln-stoke, .ln-drop)::after {
+    animation: none;
+    background: #fff;
+  }
 }
 
 /* The oil */

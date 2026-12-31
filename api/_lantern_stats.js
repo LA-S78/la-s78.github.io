@@ -11,8 +11,10 @@
 // fewer per count, for the free store's monthly limit). Weeks and months that began before
 // DAYS_FROM still have their own set, which each count went into as well. Days,
 // weeks (from Monday) and months follow UTC.
-// All time comes from the players' records (stickers and Shiny held, stokes and relights),
-// except stickers snatched, which have their own all-time set: they weren't counted before.
+// All time: stokes come from the players' records (stokes and relights); the others have an
+// all-time set of their own. Stickers and Shiny were the copies held until 2026-12-31, so burns
+// and merges put All time below the month (owner: "Count every sticker ever found"); their sets
+// are started once from what was already counted (START).
 //
 // - stickers: stickers found (a claimed drop, or a Shiny caught in a spark round)
 // - shiny: Shiny stickers found (the same, Shiny ones)
@@ -25,6 +27,8 @@ import { STICKERS } from './_lantern_stickers.js';
 
 export const STATS = ['stickers', 'shiny', 'stokes', 'stolen'];
 export const RANGES = ['day', 'week', 'month', 'all'];
+/** The page's: also the week that ended last Sunday (Discord has it as Monday's card). */
+export const PAGE_RANGES = [...RANGES, 'last'];
 export const TOP = 10;
 /** A late Claim counts as a snatch this long after the claim. */
 export const SNATCH_MS = 60 * 1000;
@@ -68,6 +72,12 @@ export function daysOf(range, now = Date.now()) {
   return out;
 }
 
+/** The seven days of the week that ended last Sunday (UTC), Monday first. */
+export function lastWeekDays(now = Date.now()) {
+  const monday = Date.parse(`${periods(now).week}T00:00:00Z`);
+  return Array.from({ length: 7 }, (_, i) => ymd(new Date(monday - (7 - i) * DAY_MS)));
+}
+
 const key = (prefix, stat, range, period) =>
   range === 'all' ? `${prefix}top:${stat}:all` : `${prefix}top:${stat}:${range}:${period}`;
 
@@ -78,7 +88,7 @@ export const forgetExpiries = () => expiresSet.clear();
 
 /**
  * Store commands adding `n` to a player's `stat` for today, this week and this month (and, for
- * snatches, all time). Sent with the action's own commands, so it costs no extra trip.
+ * all but stokes, all time). Sent with the action's own commands, so it costs no extra trip.
  */
 export function countCmds(prefix, uid, stat, n = 1, now = Date.now()) {
   if (!STATS.includes(stat) || !/^\d{1,25}$/.test(String(uid)) || !n) return [];
@@ -96,7 +106,7 @@ export function countCmds(prefix, uid, stat, n = 1, now = Date.now()) {
       expiresSet.set(k, now);
     }
   }
-  if (stat === 'stolen') cmds.push(['ZINCRBY', key(prefix, stat, 'all'), n, String(uid)]);
+  if (stat !== 'stokes') cmds.push(['ZINCRBY', key(prefix, stat, 'all'), n, String(uid)]);
   return cmds;
 }
 
@@ -117,7 +127,8 @@ export async function countSnatch(prefix, { uid, lastClaim, now = Date.now(), en
   return true;
 }
 
-const scanPlayers = async (prefix, env) => {
+/** The keys of everyone's record. */
+export const scanPlayers = async (prefix, env) => {
   const found = [];
   let cursor = '0';
   do {
@@ -130,16 +141,39 @@ const scanPlayers = async (prefix, env) => {
   return found;
 };
 
-/** All time from the players' records: [{ uid, n }] (stickers, shiny, stokes). */
-async function fromPlayers(prefix, stat, env) {
+/** Everyone who has played, for the page's search: [{ uid, name, title, xp }], by name. */
+export async function everyone(prefix, { now = Date.now(), env = process.env } = {}) {
+  const seen = memoOn(env) ? allSeen.get(`${prefix}everyone`) : null;
+  if (seen && now - seen.at < ALL_MS) return seen.all;
+  const found = [...new Set(await scanPlayers(prefix, env))];
+  const rows = found.length
+    ? await store(
+        found.map((k) => ['HMGET', k, 'name', 'title', 'xp']),
+        { env },
+      )
+    : [];
+  const all = found
+    .map((k, i) => {
+      const [name, title, xp] = rows[i] || [];
+      return {
+        uid: k.slice(`${prefix}p:`.length),
+        name: name || '',
+        title: title || '',
+        xp: Number(xp) || 0,
+      };
+    })
+    .filter((p) => p.name && /^\d{1,25}$/.test(p.uid))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.uid.localeCompare(b.uid));
+  if (memoOn(env)) allSeen.set(`${prefix}everyone`, { at: now, all });
+  return all;
+}
+
+/** Stokes of all time, from the players' records: [{ uid, n }]. */
+async function stokesEver(prefix, env) {
   const found = await scanPlayers(prefix, env);
   if (!found.length) return [];
-  const fields =
-    stat === 'stokes'
-      ? ['stokes', 'relights']
-      : STICKERS.map((s) => `${stat === 'shiny' ? 's' : 'c'}:${s.id}`);
   const rows = await store(
-    found.map((k) => ['HMGET', k, ...fields]),
+    found.map((k) => ['HMGET', k, 'stokes', 'relights']),
     { env },
   );
   return found.map((k, i) => ({
@@ -147,6 +181,53 @@ async function fromPlayers(prefix, stat, env) {
     n: (rows[i] || []).reduce((sum, v) => sum + (Number(v) || 0), 0),
   }));
 }
+
+/**
+ * Starts an all-time set of stickers or Shiny found, once: for each player the most of the
+ * copies they hold, what was counted since the leaderboards began (December's set and the days
+ * after it) and what the set has already. In one script, so a find meanwhile is counted once.
+ * It only reads the players' records. KEYS: the mark that it's done, the set, December's set;
+ * then ARGV[1] days' sets, then the players. ARGV: that number, the length of `<prefix>p:`, the
+ * fields that hold the copies.
+ */
+const START = `
+if redis.call('EXISTS', KEYS[1]) == 1 then return 0 end
+local days = tonumber(ARGV[1])
+local fields = {}
+for i = 3, #ARGV do fields[#fields + 1] = ARGV[i] end
+for i = 4 + days, #KEYS do
+  local uid = string.sub(KEYS[i], tonumber(ARGV[2]) + 1)
+  local held = 0
+  for _, v in ipairs(redis.call('HMGET', KEYS[i], unpack(fields))) do
+    held = held + (tonumber(v or '0') or 0)
+  end
+  local counted = 0
+  for j = 3, 3 + days do
+    counted = counted + tonumber(redis.call('ZSCORE', KEYS[j], uid) or '0')
+  end
+  local n = math.max(held, counted, tonumber(redis.call('ZSCORE', KEYS[2], uid) or '0'))
+  if n > 0 then redis.call('ZADD', KEYS[2], n, uid) end
+end
+redis.call('SET', KEYS[1], '1')
+return 1`;
+async function startAllTime(prefix, stat, now, env) {
+  const players = [...new Set(await scanPlayers(prefix, env))];
+  const days = [];
+  const first = Date.parse(`${DAYS_FROM.month}-01T00:00:00Z`);
+  for (let t = Math.max(first, now - KEEP_S.day * 1000); t <= now; t += DAY_MS)
+    days.push(key(prefix, stat, 'day', ymd(new Date(t))));
+  const today = key(prefix, stat, 'day', periods(now).day);
+  if (now >= first && !days.includes(today)) days.push(today);
+  const keys = [startedKey(prefix, stat), key(prefix, stat, 'all'), DEC(prefix, stat)];
+  const fields = STICKERS.map((s) => `${stat === 'shiny' ? 's' : 'c'}:${s.id}`);
+  const all = [...keys, ...days, ...players];
+  await store([['EVAL', START, all.length, ...all, days.length, `${prefix}p:`.length, ...fields]], {
+    env,
+  });
+}
+// (named as the set, so a wipe of the stickers takes both)
+const startedKey = (prefix, stat) => `${prefix}top:${stat}:started`;
+const DEC = (prefix, stat) => key(prefix, stat, 'month', '2026-12');
 
 // All time reads every player, so the page's looks share one reading for a minute (per server;
 // on Vercel only, as the store's own memory)
@@ -157,23 +238,29 @@ const allSeen = new Map(); // `<prefix><stat>` -> { at, all }
  * A leaderboard: { rows: [{ uid, name, title, xp, n, place }] } with the top ten (ties share
  * a place), names, chosen titles ('' = their level's) and XP from the players' records. With
  * `uid` (the page): also `mine`, that player's own row when they're outside the ten, or null.
+ * Last week's also has its `week`: { from, to (its Monday and Sunday), total (everyone's) }.
  */
 export async function leaderboard(
   prefix,
   { stat, range, uid = '', now = Date.now(), env = process.env } = {},
 ) {
-  if (!STATS.includes(stat) || !RANGES.includes(range)) throw new Error('Unknown leaderboard');
+  if (!STATS.includes(stat) || !PAGE_RANGES.includes(range)) throw new Error('Unknown leaderboard');
   let all;
-  if (range === 'all' && stat !== 'stolen') {
+  if (range === 'all' && stat === 'stokes') {
     const seen = uid && memoOn(env) ? allSeen.get(prefix + stat) : null;
-    all = seen && now - seen.at < ALL_MS ? seen.all : await fromPlayers(prefix, stat, env);
+    all = seen && now - seen.at < ALL_MS ? seen.all : await stokesEver(prefix, env);
     if (all !== seen?.all && memoOn(env)) allSeen.set(prefix + stat, { at: now, all });
   } else {
+    if (range === 'all' && stat !== 'stolen') {
+      const [started] = await store([['EXISTS', startedKey(prefix, stat)]], { env });
+      if (!started) await startAllTime(prefix, stat, now, env);
+    }
     const period = periods(now)[range];
     const last = uid ? -1 : TOP * 3; // (their own place needs the whole board)
     let cmd = ['ZREVRANGE', key(prefix, stat, range, period), 0, last, 'WITHSCORES'];
-    if (fromDays(range, period)) {
-      const days = daysOf(range, now).map((d) => key(prefix, stat, 'day', d));
+    if (range === 'last' || fromDays(range, period)) {
+      const its = range === 'last' ? lastWeekDays(now) : daysOf(range, now);
+      const days = its.map((d) => key(prefix, stat, 'day', d));
       cmd = ['ZUNION', days.length, ...days, 'WITHSCORES'];
     }
     const [flat] = await store([cmd], { env });
@@ -197,7 +284,11 @@ export async function leaderboard(
     const place = ranked.findIndex((x) => x.n === r.n) + 1;
     return { ...r, name: name || '?', title: title || '', xp: Number(xp) || 0, place };
   });
-  return { rows: rows.slice(0, top.length), mine: own ? rows.at(-1) : null };
+  const board = { rows: rows.slice(0, top.length), mine: own ? rows.at(-1) : null };
+  if (range !== 'last') return board;
+  const days = lastWeekDays(now);
+  const total = ranked.reduce((sum, r) => sum + r.n, 0);
+  return { ...board, week: { from: days[0], to: days[6], total } };
 }
 
 /**
@@ -207,8 +298,7 @@ export async function leaderboard(
  * `more` counts the rest). Null when nothing was counted that week.
  */
 export async function lastWeek(prefix, { now = Date.now(), most = 5, env = process.env } = {}) {
-  const monday = Date.parse(`${periods(now).week}T00:00:00Z`);
-  const days = Array.from({ length: 7 }, (_, i) => ymd(new Date(monday - (7 - i) * DAY_MS)));
+  const days = lastWeekDays(now);
   const flat = await store(
     STATS.map((stat) => {
       const from = days.map((d) => key(prefix, stat, 'day', d));

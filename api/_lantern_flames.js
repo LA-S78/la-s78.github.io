@@ -33,6 +33,7 @@
 // the colour). Before black was a switch it was worn as a colour: `flame` 'black' with no
 // `dark` reads as gold with black on. The beacon keeps the last stoker's look in `last.flame`.
 
+import { noteSpent } from './_lantern_coins.js';
 import { store } from './_map_session.js';
 import { lanternPrefix } from './_lantern.js';
 import { BUY_COSMETIC, weekOf } from './_lantern_shop.js';
@@ -385,6 +386,7 @@ export async function chooseShape({ uid, id, player, now = Date.now(), env = pro
     { env },
   );
   if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: SHAPE_COST };
+  if (Number(done) === 1) await noteSpent('shape', SHAPE_COST, { item: want, env });
   return { result: 'ok', id: want, bought: Number(done) === 1, coins: Number(coins) || 0 };
 }
 
@@ -414,6 +416,66 @@ export async function setTrial({ uid, value, player, now = Date.now(), env = pro
   await store([['HSET', `${lanternPrefix(env)}p:${uid}`, 'trial', want]], { env });
   return { result: 'ok', trial: want };
 }
+
+/**
+ * The WIP board (owner, 2026-12-31): signs a Steward hangs over a look that isn't finished, so
+ * everyone sees the sign wherever that fire would show. Only over a shape that isn't out yet
+ * (shapesToCome): one over a shape the trader has had stops counting by itself. Each has its
+ * still pictures in the picture store (lantern/signs/v1/<id>/, laid out as a shape's look); a
+ * new sign: its pictures there, a line here. A changed picture is a new sign, as browsers keep
+ * them for a year. The beacon keeps those up as `signs`: { '<shape>/<look>': { sign, at } }, so
+ * showing them costs no request; `last.shape` stays what was stoked in.
+ */
+const SIGNS = { 'bad-smut': { name: 'Bad Smut!' } };
+
+/** A sign's picture value ('sign/bad-smut') read as shapeLook reads a shape's, or null. */
+function signLook(value) {
+  const [kind, id] = String(value || '').split('/');
+  if (kind !== 'sign' || !Object.hasOwn(SIGNS, id)) return null;
+  // (its Discord pictures are lit in white: the scene drawn behind an event's fireworks too)
+  return { shape: `sign/${id}`, folder: `signs/v1/${id}`, flame: 'white' };
+}
+/** What stands in the brazier, a fire shape or a sign: where its pictures are, or null. */
+export const pictureLook = (value) => signLook(value) || shapeLook(value);
+
+/** The signs up now, by the look each covers: { '<shape>/<look>': { sign, at } }. */
+export function signsUp(beacon, now = Date.now()) {
+  return Object.fromEntries(
+    Object.entries(beacon?.signs || {}).filter(
+      ([look, s]) => trialOf(look, now) && signLook(`sign/${s?.sign}`),
+    ),
+  );
+}
+/** The last stoker's shape as everyone sees it: a sign's value if one covers it ('' : none). */
+export function shapeShown(beacon, now = Date.now()) {
+  const shape = shapeLook(beacon?.last?.shape)?.shape;
+  if (!shape) return '';
+  const up = signsUp(beacon, now)[shape];
+  return up ? `sign/${up.sign}` : shape;
+}
+/** The board for a Steward's page: every sign, and those up. */
+export const signBoard = (beacon, now = Date.now()) => ({
+  signs: Object.entries(SIGNS).map(([id, s]) => ({ id, name: s.name })),
+  up: Object.entries(signsUp(beacon, now)).map(([look, s]) => ({ look, ...s })),
+});
+/**
+ * The beacon with a sign hung over these looks, or with theirs taken down (`sign` ''); null when
+ * there's no such sign or a look isn't one it may cover.
+ */
+export function withSigns(beacon, { looks, sign = '', now = Date.now() }) {
+  const list = Array.isArray(looks) ? [...new Set(looks.map(String))] : [];
+  if (!list.length || list.length > SIGN_LOOKS || !list.every((look) => trialOf(look, now)))
+    return null;
+  if (sign && !signLook(`sign/${sign}`)) return null;
+  const signs = signsUp(beacon, now);
+  for (const look of list) {
+    if (sign) signs[look] = { sign, at: now };
+    else delete signs[look];
+  }
+  return { ...beacon, signs };
+}
+// (a colour's four: plain, Black, Starfire and both)
+const SIGN_LOOKS = 4;
 
 /** A shape's look: '<colour>[-starfire][-black]' ('' : gold). Starfire always takes the colour. */
 export const mixOf = (colour, { star = false, dark = false } = {}) =>
@@ -582,6 +644,7 @@ export async function chooseFlame({
     )
   ).slice(-2);
   if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: f.cost };
+  if (Number(done) === 1) await noteSpent('flame', f.cost, { item: want, env });
   if (theirs.length && want !== DARK && want !== STAR) await store(theirs, { env });
   return {
     result: 'ok',

@@ -52,6 +52,14 @@
 //     that one gets nothing, and it's over. The owner's idea for one player, Kek: their press
 //     is a ride (readRider, a Steward's setting). The dragon flies off with them, and everyone may
 //     take one safe handful of what it leaves (DRAGON_HANDFUL). The oil is left alone.
+//   - 👤 Whose shadow? (owner, 2026-12-31): for SHADOW_MS a sticker's shadow stands by the fire, with
+//     four names (api/_lantern_shade.js). One guess each (REWARD.shadow), nobody sees the others';
+//     then it lights up, and right guesses get the cat's coins and a share of a sticker pool that
+//     every guess adds to (shadowChance). The oil is left alone.
+//   - 🧊 The frozen sticker (owner, 2026-12-31): a sticker in a block of ice by the fire, for
+//     FROZEN_MS. No button of its own: a stoke melts it (meltIce, called by stoke), a player's first
+//     by MELT_FIRST %, each later one by MELT_AGAIN. Melted, one of those who stoked gets that very
+//     sticker, each as likely as the next, and all of them FROZEN_PAY. Not in time: nothing lost.
 //   - 🐈 The hiding cat (owner, 2026-12-29): for CAT_MS a cat hides behind one of four things, and
 //     its tail pops up now here, now there, but most behind the one it likes (catPeeks). One guess
 //     each (REWARD.cat). Then it comes out, and those who guessed right get CAT_BONUS and a chance
@@ -103,9 +111,12 @@ import {
 import { newStreak } from './_lantern_miles.js';
 import { STICKERS } from './_lantern_stickers.js';
 import { countCmds } from './_lantern_stats.js';
+import { joined } from './_lantern_results.js';
+import { noteEarned, noteSpent } from './_lantern_coins.js';
 import { store } from './_map_session.js';
 import { alertEvent } from './_lantern_alerts.js';
 import { isRider, readRider } from './_lantern_rider.js';
+import { pickShadow, shadeCode } from './_lantern_shade.js';
 import { PEEK_EVERY, PEEK_FIRST, PEEK_FOR, PLACES } from '../js/lantern-cat.js';
 
 const MIN = 60 * 1000;
@@ -194,8 +205,8 @@ export function worksCount(ev) {
   return { counts, faves: most ? counts.flatMap((n, c) => (n === most ? [c] : [])) : [] };
 }
 /** Events whose rewards come at their end (settleEvents), told and recapped only then. */
-export const PAID_AFTER = ['works', 'imps', 'cat'];
-/** When such an event ends (the fireworks go up, the last imps throw, the cat comes out), or 0 if none is on. */
+export const PAID_AFTER = ['works', 'imps', 'cat', 'shadow'];
+/** When such an event ends (the fireworks go up, the last imps throw, the cat comes out, the shadow is told), or 0 if none is on. */
 export const settlesAt = (b, now) =>
   PAID_AFTER.includes(b?.event?.kind) && !b.event.end && now < b.event.until ? b.event.until : 0;
 /**
@@ -244,6 +255,27 @@ export const CAT_MS = 3 * MIN;
 export const CAT_PLACES = PLACES.map((p) => p.id);
 export const CAT_BONUS = { coins: 10, sticker: 0.1 };
 const CAT_SHOW_MS = 2 * MIN;
+/** Whose shadow: how long it stands there (a right guess gets the cat's coins: CAT_BONUS). */
+export const SHADOW_MS = 2 * MIN;
+/**
+ * Its stickers (owner, 2026-12-31), in %: a pool each player who guesses adds SHADOW_ADDS to, up to
+ * 100, shared among the right guesses, SHADOW_MOST each at most. So the harder it was, the better a
+ * right guess's chance.
+ */
+export const SHADOW_ADDS = 10;
+export const SHADOW_MOST = 60;
+/** A right guess's chance of a sticker (0–1), of `guessed` players who guessed and `right` right. */
+export const shadowChance = (guessed, right) =>
+  right > 0 ? Math.min(SHADOW_MOST, Math.min(100, guessed * SHADOW_ADDS) / right) / 100 : 0;
+/**
+ * The frozen sticker: how long it stands there, what a player's first stoke melts and each later
+ * one (%), and what everyone who melted it gets once it's free. Five players free it with a stoke
+ * each; two have to keep at it.
+ */
+export const FROZEN_MS = 20 * MIN;
+export const MELT_FIRST = 20;
+export const MELT_AGAIN = 5;
+export const FROZEN_PAY = { coins: 10 };
 /**
  * Where its tail pops up each time, a digit each: of every five, three where it is (`home`) and two
  * elsewhere, mixed. So the first one seen is right more often than not, and a few of them tell.
@@ -269,13 +301,19 @@ export const catSeen = (ev, now) => {
   const n = Math.floor((now - ev.at - PEEK_FIRST) / PEEK_EVERY);
   return Number(ev.peeks[Math.min(ev.peeks.length - 1, Math.max(0, n))]);
 };
-/** Those paid at the end of the fireworks (the favourite's pickers) or of the cat's hiding (right guesses). */
+/** The events with one guess each at a secret place (`home`): the cat's, and whose shadow it is. */
+const GUESSED = ['cat', 'shadow'];
+/** Those paid at the end of the fireworks (the favourite's pickers) or of a guess (the right ones). */
 const wonBy = (ev) => {
-  if (ev.kind === 'cat') return ev.by.filter((x) => x.s === ev.home);
+  if (GUESSED.includes(ev.kind)) return ev.by.filter((x) => x.s === ev.home);
   const { faves } = worksCount(ev);
   return ev.by.filter((x) => faves.includes(x.c));
 };
-const bonusOf = (ev) => (ev.kind === 'cat' ? CAT_BONUS : WORKS_BONUS);
+const bonusOf = (ev) => {
+  if (ev.kind === 'shadow')
+    return { ...CAT_BONUS, sticker: shadowChance(ev.by.length, wonBy(ev).length) };
+  return GUESSED.includes(ev.kind) ? CAT_BONUS : WORKS_BONUS;
+};
 /** The stage it's at (0 pale, 1 golden, 2 brown), burnt or not. */
 export const mallowStage = (ev, now) =>
   Math.max(0, ev.turns.filter((ms) => now >= ev.at + ms).length - 1);
@@ -316,6 +354,8 @@ export const REWARD = {
   rocket: { xp: 10, coins: 5 },
   hoard: { xp: 10, coins: 0 },
   cat: { xp: 10, coins: 0 },
+  shadow: { xp: 10, coins: 0 },
+  frozen: { xp: 10, coins: 0 }, // (a player's first stoke at it; FROZEN_PAY once it's melted)
   snowball: { xp: 10, coins: 0 }, // (the first one; the rest comes at the end)
 };
 /**
@@ -341,6 +381,8 @@ export const EVENT_KINDS = [
   'imps',
   'dragon',
   'cat',
+  'shadow',
+  'frozen',
   'torches',
   'chest',
 ];
@@ -356,7 +398,18 @@ export const EVENT_KINDS = [
 export const EVENT_GROUPS = [
   {
     id: 'everyday',
-    kinds: ['gale', 'thief', 'caravan', 'damp', 'star', 'mallow', 'dragon', 'cat'],
+    kinds: [
+      'gale',
+      'thief',
+      'caravan',
+      'damp',
+      'star',
+      'mallow',
+      'dragon',
+      'cat',
+      'shadow',
+      'frozen',
+    ],
   },
   { id: 'winter', scenes: ['christmas', 'newyear'], kinds: ['imps'] },
   { id: 'newyear', scenes: ['newyear'], kinds: ['works'] },
@@ -573,6 +626,76 @@ export function applyGuess(b, { uid, name, spot, now }) {
 }
 
 /**
+ * A guess at whose shadow it is (pure): { beacon, result: 'guessed', pick: the name, xp, coins }, or
+ * { result: 'none' | 'already' } with no beacon. `spot`: the name's place among the four.
+ */
+export function applyShadow(b, { uid, name, spot, now }) {
+  if (!eventOn(b, now) || b.event.kind !== 'shadow') return { result: 'none' };
+  const ev = b.event;
+  const s = /^\d$/.test(String(spot)) ? Number(spot) : -1;
+  if (!ev.four[s]) return { result: 'none' };
+  if (ev.by.some((x) => x.uid === uid)) return { result: 'already' };
+  const by = [...ev.by, { uid, name: String(name).slice(0, 60), s }];
+  return {
+    beacon: { ...b, event: { ...ev, by } },
+    result: 'guessed',
+    pick: ev.four[s].name,
+    ...REWARD.shadow,
+  };
+}
+
+/**
+ * A stoke at the frozen sticker (pure): { beacon, result: 'melted' | 'freed', first, melt, xp,
+ * coins } (freed: the ice is gone, and one of those who stoked has the sticker, in the event's
+ * `gifts`), or { result: 'none' } with no beacon. `rand`: who.
+ */
+export function applyMelt(b, { uid, name, now, rand = Math.random }) {
+  if (!eventOn(b, now) || b.event.kind !== 'frozen') return { result: 'none' };
+  const ev = b.event;
+  const first = !ev.by.some((x) => x.uid === uid);
+  const by = first
+    ? [...ev.by, { uid, name: String(name).slice(0, 60), n: 1 }]
+    : ev.by.map((x) => (x.uid === uid ? { ...x, n: x.n + 1 } : x));
+  const melt = Math.min(100, ev.melt + (first ? MELT_FIRST : MELT_AGAIN));
+  const freed = melt >= 100;
+  const who = freed && by[Math.min(by.length - 1, Math.floor(rand() * by.length))];
+  const { sticker, rarity } = ev;
+  const gifts = freed ? { gifts: [{ uid: who.uid, name: who.name, sticker, rarity }] } : {};
+  return {
+    beacon: { ...b, event: { ...ev, by, melt, ...(freed ? { end: now } : {}), ...gifts } },
+    result: freed ? 'freed' : 'melted',
+    first,
+    melt,
+    xp: first ? REWARD.frozen.xp : 0,
+    coins: freed ? FROZEN_PAY.coins : 0,
+  };
+}
+
+/** A stoke's beacon, about to be saved, with what it melts: applyMelt's, or null (no ice). */
+export function meltIce(b, { uid, name, via, now, rand }) {
+  const out = applyMelt(b, { uid, name, now, rand });
+  return out.beacon ? joined(out, uid, via) : null;
+}
+
+/**
+ * What a saved stoke melted, paid (`out`: meltIce's): the stoker's own, and once the ice is gone
+ * everyone's coins and the sticker. Returns it without the beacon, with giveGifts' answer.
+ */
+export async function payMelt(out, { uid, now, env }) {
+  const { beacon, ...rest } = out;
+  const { by } = beacon.event;
+  const cmds = [
+    ...(out.xp ? [['HINCRBY', playerKey(uid, env), 'xp', out.xp]] : []),
+    ...(out.coins ? by.map((x) => ['HINCRBY', playerKey(x.uid, env), 'coins', out.coins]) : []),
+  ];
+  if (cmds.length) await store(cmds, { env });
+  if (!out.coins) return rest;
+  const more = { item: 'frozen', times: by.length, now, env };
+  await noteEarned('event', by.length * out.coins, more);
+  return { ...rest, ...(await giveGifts(beacon.event, uid, env, now)) };
+}
+
+/**
  * Gold taken from under the dragon (pure): { beacon, result: 'took', coins, xp, gift } (gift: as
  * a wish's), { beacon, result: 'woke' } (nothing for them, and it's over), { beacon, result:
  * 'rode' } (`rider`: this player is Kek; the dragon is gone, and the gold is everyone's), or
@@ -688,13 +811,13 @@ export const dampOn = (b, now) => b?.event?.kind === 'damp' && eventOn(b, now);
 
 /**
  * A caravan that left unpaid with coins still to give back, fireworks whose favourite's pickers
- * are still to be paid, or a cat's hiding or a snowball fight still to be told and paid (waiting at a cold fire
+ * are still to be paid, or a guess (GUESSED) or a snowball fight still to be told and paid (waiting at a cold fire
  * too, so nothing takes their place).
  */
 export const unsettled = (b, now) => {
   const ev = b?.event;
   if (ev?.kind === 'works') return Boolean(ev.by.length && !ev.settled && !eventOn(b, now));
-  if (['imps', 'cat'].includes(ev?.kind)) return !ev.settled && !eventOn(b, now);
+  if (['imps', ...GUESSED].includes(ev?.kind)) return !ev.settled && !eventOn(b, now);
   return Boolean(
     ev?.kind === 'caravan' && !ev.end && !ev.refunded && ev.paid?.length && !eventOn(b, now),
   );
@@ -743,8 +866,8 @@ export function relitEvent(ev, b, now) {
 }
 
 /** A new event of this kind on the beacon (pure). `rand`: the thief's barrel, the torches'
- * start, when the marshmallow burns. */
-export function startEvent(b, kind, { now, rand = Math.random }) {
+ * start, when the marshmallow burns, the sticker in the ice. `stickers`: with today's rarities. */
+export function startEvent(b, kind, { now, rand = Math.random, stickers = STICKERS }) {
   const base = { kind, at: now };
   if (kind === 'chest') {
     const code = Array.from({ length: CHEST_DIALS }, () =>
@@ -775,6 +898,18 @@ export function startEvent(b, kind, { now, rand = Math.random }) {
   if (kind === 'cat') {
     const home = Math.floor(rand() * CAT_PLACES.length);
     return { ...base, until: now + CAT_MS, home, peeks: catPeeks(home, rand), by: [] };
+  }
+  if (kind === 'shadow') {
+    const { four, home } = pickShadow({ rand });
+    return { ...base, until: now + SHADOW_MS, four, home, code: shadeCode(four[home].id), by: [] };
+  }
+  if (kind === 'frozen') {
+    // (one with a picture, to be seen in there)
+    const { id, rarity } = rollSticker(
+      rand,
+      stickers.filter((s) => s.image !== false),
+    );
+    return { ...base, until: now + FROZEN_MS, sticker: id, rarity, melt: 0, by: [] };
   }
   if (kind === 'imps') {
     const each = (v) => IMPS_COLOURS.map(() => v);
@@ -865,7 +1000,7 @@ function withRescue(b, { kept, went, sid }, now) {
  * a list per group (`groupsFor`, api/_lantern_pool.js): each group is as likely as the next, then
  * each event in it (owner, 2026-12-29: "evenly split the dice roll between active categories").
  */
-export function rollEvent(b, { now, rand = Math.random, groups = [STARTS_ON] }) {
+export function rollEvent(b, { now, rand = Math.random, groups = [STARTS_ON], stickers }) {
   if (eventOn(b, now) || unsettled(b, now)) return null;
   const due = rescueDue(b, now);
   if (due) return withRescue(b, due, now);
@@ -875,7 +1010,7 @@ export function rollEvent(b, { now, rand = Math.random, groups = [STARTS_ON] }) 
   if (!groups.length || !(rand() < EVENT_CHANCE)) return null;
   const pick = (list) => list[Math.min(list.length - 1, Math.floor(rand() * list.length))];
   const kind = pick(groups.length > 1 ? pick(groups) : groups[0]);
-  return { ...b, event: startEvent(b, kind, { now, rand }) };
+  return { ...b, event: startEvent(b, kind, { now, rand, stickers }) };
 }
 
 /**
@@ -1221,6 +1356,35 @@ export function eventView(b, uid, now) {
       names: on ? [] : right.map((x) => x.name),
       out: !on && now - endedAt(ev) < CAT_SHOW_MS,
     });
+  } else if (ev.kind === 'shadow') {
+    const got = uid ? ev.by.find((x) => x.uid === uid) : null;
+    const right = wonBy(ev);
+    Object.assign(view, {
+      result: on ? null : right.length ? 'solved' : 'failed',
+      have: ev.by.length,
+      choices: ev.four.map((x) => x.name),
+      // The outline's picture, whose name tells nothing (api/_lantern_shade.js)
+      code: ev.code,
+      // The name this player guessed, counted from 1 (0: not yet)
+      mine: got ? got.s + 1 : 0,
+      bonus: CAT_BONUS.coins,
+      // Once its time is up: whose it was, and who guessed right
+      home: on ? null : ev.home,
+      sticker: on ? null : ev.four[ev.home].id,
+      names: on ? [] : right.map((x) => x.name),
+      out: !on && now - endedAt(ev) < CAT_SHOW_MS,
+    });
+  } else if (ev.kind === 'frozen') {
+    Object.assign(view, {
+      have: ev.by.length,
+      // How much of the ice is gone (%), and the sticker in it: seen better and better
+      melt: ev.melt,
+      sticker: ev.sticker,
+      names: ev.by.map((x) => x.name),
+      mine: Boolean(uid) && ev.by.some((x) => x.uid === uid),
+      coins: FROZEN_PAY.coins,
+      out: Boolean(ev.end) && now - ev.end < CAT_SHOW_MS,
+    });
   } else if (ev.kind === 'imps') {
     const need = impsNeed(ev.by.length);
     const sent = ev.gone.filter(Boolean).length;
@@ -1325,8 +1489,8 @@ export function eventView(b, uid, now) {
   return view;
 }
 
-/** Rewards to a player's record: XP, coins and their name. Returns their totals. */
-async function reward(uid, name, { xp, coins }, env) {
+/** Rewards to a player's record: XP, coins (from an event of this `kind`) and their name. Returns their totals. */
+async function reward(uid, name, { xp, coins }, env, kind) {
   const k = playerKey(uid, env);
   const [xpTotal, coinsTotal] = await store(
     [
@@ -1336,6 +1500,7 @@ async function reward(uid, name, { xp, coins }, env) {
     ],
     { env },
   );
+  await noteEarned('event', coins, { item: kind, env });
   return { xp, coins, xpTotal: Number(xpTotal), coinsTotal: Number(coinsTotal) };
 }
 
@@ -1420,20 +1585,24 @@ export async function wish({
   name,
   avatar = '',
   tab = '',
+  via = '',
   now = Date.now(),
   env = process.env,
   rand,
 }) {
   const stickers = await currentStickers({ env });
-  const out = await changeBeacon((b) => applyWish(b, { uid, name, now, rand, stickers }), {
-    env,
-    now,
-    act: actOf('wish', { name, avatar, uid, tab }),
-  });
+  const out = await changeBeacon(
+    (b) => joined(applyWish(b, { uid, name, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: actOf('wish', { name, avatar, uid, tab }),
+    },
+  );
   if (!out?.beacon) return out || { result: 'none' };
   return {
     result: out.result,
-    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env, out.beacon.event.kind)),
     // (theirs only: the event holds everyone's so far)
     ...(await giveGifts({ gifts: out.gift ? [out.gift] : [] }, uid, env, now)),
   };
@@ -1448,21 +1617,25 @@ export async function grab({
   name,
   avatar = '',
   tab = '',
+  via = '',
   now = Date.now(),
   env = process.env,
   rand,
 }) {
   const stickers = await currentStickers({ env });
-  const out = await changeBeacon((b) => applyGrab(b, { uid, name, now, rand, stickers }), {
-    env,
-    now,
-    act: actOf('grab', { name, avatar, uid, tab }),
-  });
+  const out = await changeBeacon(
+    (b) => joined(applyGrab(b, { uid, name, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: actOf('grab', { name, avatar, uid, tab }),
+    },
+  );
   if (!out?.beacon) return out || { result: 'none' };
   return {
     result: out.result,
     stage: out.stage,
-    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env, out.beacon.event.kind)),
     ...(await giveGifts({ gifts: out.gift ? [out.gift] : [] }, uid, env, now)),
   };
 }
@@ -1476,20 +1649,24 @@ export async function rocket({
   name,
   avatar = '',
   tab = '',
+  via = '',
   spot,
   now = Date.now(),
   env = process.env,
 }) {
-  const out = await changeBeacon((b) => applyRocket(b, { uid, name, spot, now }), {
-    env,
-    now,
-    act: actOf('rocket', { name, avatar, uid, tab }),
-  });
+  const out = await changeBeacon(
+    (b) => joined(applyRocket(b, { uid, name, spot, now }), uid, via),
+    {
+      env,
+      now,
+      act: actOf('rocket', { name, avatar, uid, tab }),
+    },
+  );
   if (!out?.beacon) return out || { result: 'none' };
   return {
     result: out.result,
     colour: out.colour,
-    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env, out.beacon.event.kind)),
   };
 }
 
@@ -1502,11 +1679,12 @@ export async function guess({
   name,
   avatar = '',
   tab = '',
+  via = '',
   spot,
   now = Date.now(),
   env = process.env,
 }) {
-  const out = await changeBeacon((b) => applyGuess(b, { uid, name, spot, now }), {
+  const out = await changeBeacon((b) => joined(applyGuess(b, { uid, name, spot, now }), uid, via), {
     env,
     now,
     act: actOf('guess', { name, avatar, uid, tab }),
@@ -1515,7 +1693,30 @@ export async function guess({
   return {
     result: out.result,
     place: out.place,
-    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env, out.beacon.event.kind)),
+  };
+}
+
+/** A player's guess at whose shadow it is (applyShadow): as `guess`, with `pick` for the place. */
+export async function shadow({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  via = '',
+  spot,
+  now = Date.now(),
+  env = process.env,
+}) {
+  const out = await changeBeacon(
+    (b) => joined(applyShadow(b, { uid, name, spot, now }), uid, via),
+    { env, now, act: actOf('shadow', { name, avatar, uid, tab }) },
+  );
+  if (!out?.beacon) return out || { result: 'none' };
+  return {
+    result: out.result,
+    pick: out.pick,
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env, out.beacon.event.kind)),
   };
 }
 
@@ -1528,6 +1729,7 @@ export async function hoard({
   name,
   avatar = '',
   tab = '',
+  via = '',
   now = Date.now(),
   env = process.env,
   rand,
@@ -1538,7 +1740,12 @@ export async function hoard({
     readRider({ env }).catch(() => ''),
   ]);
   const out = await changeBeacon(
-    (b) => applyHoard(b, { uid, name, rider: isRider(rider, uid), now, rand, stickers }),
+    (b) =>
+      joined(
+        applyHoard(b, { uid, name, rider: isRider(rider, uid), now, rand, stickers }),
+        uid,
+        via,
+      ),
     {
       env,
       now,
@@ -1550,7 +1757,7 @@ export async function hoard({
   if (result === 'woke' || result === 'rode') return { result };
   return {
     result,
-    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env)),
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env, out.beacon.event.kind)),
     ...(await giveGifts({ gifts: out.gift ? [out.gift] : [] }, uid, env, now)),
   };
 }
@@ -1565,6 +1772,7 @@ export async function snowball({
   name,
   avatar = '',
   tab = '',
+  via = '',
   spot,
   now = Date.now(),
   env = process.env,
@@ -1572,16 +1780,17 @@ export async function snowball({
 }) {
   const stickers = await currentStickers({ env });
   const out = await changeBeacon(
-    (b) => applySnowball(b, { uid, name, spot, now, rand, stickers }),
+    (b) => joined(applySnowball(b, { uid, name, spot, now, rand, stickers }), uid, via),
     { env, now, act: actOf('snowball', { name, avatar, uid, tab }) },
   );
   if (!out?.beacon) return out || { result: 'none' };
   const { beacon, first, ...rest } = out;
   const got = { xp: first ? REWARD.snowball.xp : 0, coins: 0 };
-  if (out.result !== 'cleared') return { ...rest, ...(await reward(uid, name, got, env)) };
+  if (out.result !== 'cleared')
+    return { ...rest, ...(await reward(uid, name, got, env, beacon.event.kind)) };
   got.xp += out.sent * IMPS_PAY.xp;
   got.coins += out.sent * IMPS_PAY.coins;
-  const mine = await reward(uid, name, got, env);
+  const mine = await reward(uid, name, got, env, beacon.event.kind);
   return { ...rest, ...mine, ...(await payImps(beacon.event, { now, env, but: uid })) };
 }
 
@@ -1591,21 +1800,25 @@ export async function shield({
   name,
   avatar = '',
   tab = '',
+  via = '',
   now = Date.now(),
   env = process.env,
   rand,
 }) {
   const stickers = await currentStickers({ env });
-  const out = await changeBeacon((b) => applyShield(b, { uid, name, now, rand, stickers }), {
-    env,
-    now,
-    act: (o) => actOf(o.result === 'calmed' ? 'calmed' : 'shield', { name, avatar, uid, tab }),
-  });
+  const out = await changeBeacon(
+    (b) => joined(applyShield(b, { uid, name, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: (o) => actOf(o.result === 'calmed' ? 'calmed' : 'shield', { name, avatar, uid, tab }),
+    },
+  );
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
   return {
     ...rest,
-    ...(await reward(uid, name, REWARD.shield, env)),
+    ...(await reward(uid, name, REWARD.shield, env, beacon.event.kind)),
     ...(rest.result === 'calmed' ? await giveGifts(beacon.event, uid, env, now) : {}),
   };
 }
@@ -1616,23 +1829,27 @@ export async function search({
   name,
   avatar = '',
   tab = '',
+  via = '',
   spot,
   now = Date.now(),
   env = process.env,
   rand,
 }) {
   const stickers = await currentStickers({ env });
-  const out = await changeBeacon((b) => applySearch(b, { uid, name, spot, now, rand, stickers }), {
-    env,
-    now,
-    act: (o) => actOf(o.result === 'caught' ? 'caught' : 'search', { name, avatar, uid, tab }),
-  });
+  const out = await changeBeacon(
+    (b) => joined(applySearch(b, { uid, name, spot, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: (o) => actOf(o.result === 'caught' ? 'caught' : 'search', { name, avatar, uid, tab }),
+    },
+  );
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
   return rest.result === 'caught'
     ? {
         ...rest,
-        ...(await reward(uid, name, REWARD.catch, env)),
+        ...(await reward(uid, name, REWARD.catch, env, beacon.event.kind)),
         ...(await giveGifts(beacon.event, uid, env, now)),
       }
     : rest;
@@ -1644,23 +1861,27 @@ export async function torch({
   name,
   avatar = '',
   tab = '',
+  via = '',
   spot,
   now = Date.now(),
   env = process.env,
   rand,
 }) {
   const stickers = await currentStickers({ env });
-  const out = await changeBeacon((b) => applyTorch(b, { uid, name, spot, now, rand, stickers }), {
-    env,
-    now,
-    act: (o) => actOf(o.result === 'lit' ? 'torchlit' : 'torch', { name, avatar, uid, tab }),
-  });
+  const out = await changeBeacon(
+    (b) => joined(applyTorch(b, { uid, name, spot, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: (o) => actOf(o.result === 'lit' ? 'torchlit' : 'torch', { name, avatar, uid, tab }),
+    },
+  );
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
   if (rest.trial) return rest; // (a Steward's trial: nothing earned)
   return {
     ...rest,
-    ...(await reward(uid, name, REWARD.torch, env)),
+    ...(await reward(uid, name, REWARD.torch, env, beacon.event.kind)),
     ...(rest.result === 'lit' ? await giveGifts(beacon.event, uid, env, now) : {}),
   };
 }
@@ -1674,6 +1895,7 @@ export async function chest({
   name,
   avatar = '',
   tab = '',
+  via = '',
   guess,
   spot,
   now = Date.now(),
@@ -1682,7 +1904,8 @@ export async function chest({
 }) {
   const stickers = await currentStickers({ env });
   const out = await changeBeacon(
-    (b) => applyChest(b, { uid, name, guess: guess ?? spot, now, rand, stickers }),
+    (b) =>
+      joined(applyChest(b, { uid, name, guess: guess ?? spot, now, rand, stickers }), uid, via),
     {
       env,
       now,
@@ -1692,7 +1915,7 @@ export async function chest({
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
   if (rest.trial) return rest;
-  const earned = await reward(uid, name, REWARD.chest, env);
+  const earned = await reward(uid, name, REWARD.chest, env, beacon.event.kind);
   if (rest.result !== 'opened') return { ...rest, ...earned };
   // The chest's coins, to each who tried (the opener too)
   const who = [...new Set(beacon.event.tries.map((x) => x.uid))];
@@ -1700,6 +1923,7 @@ export async function chest({
     who.map((id) => ['HINCRBY', playerKey(id, env), 'coins', CHEST_COINS]),
     { env },
   );
+  await noteEarned('event', who.length * CHEST_COINS, { item: 'chest', times: who.length, env });
   return {
     ...rest,
     ...earned,
@@ -1714,21 +1938,25 @@ export async function dry({
   name,
   avatar = '',
   tab = '',
+  via = '',
   now = Date.now(),
   env = process.env,
   rand,
 }) {
   const stickers = await currentStickers({ env });
-  const out = await changeBeacon((b) => applyDry(b, { uid, name, now, rand, stickers }), {
-    env,
-    now,
-    act: (o) => actOf(o.result === 'dried' ? 'dried' : 'dry', { name, avatar, uid, tab }),
-  });
+  const out = await changeBeacon(
+    (b) => joined(applyDry(b, { uid, name, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: (o) => actOf(o.result === 'dried' ? 'dried' : 'dry', { name, avatar, uid, tab }),
+    },
+  );
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
   return {
     ...rest,
-    ...(await reward(uid, name, REWARD.dry, env)),
+    ...(await reward(uid, name, REWARD.dry, env, beacon.event.kind)),
     ...(rest.result === 'dried' ? await giveGifts(beacon.event, uid, env, now) : {}),
   };
 }
@@ -1743,6 +1971,7 @@ export async function kindling({
   name,
   avatar = '',
   tab = '',
+  via = '',
   now = Date.now(),
   env = process.env,
   rand,
@@ -1750,11 +1979,14 @@ export async function kindling({
   const paid = await pay(uid, KINDLING_COST, env);
   if (!paid.paid) return { result: 'poor', coins: paid.coins, cost: KINDLING_COST };
   const stickers = await currentStickers({ env });
-  const out = await changeBeacon((b) => applyKindling(b, { uid, name, now, rand, stickers }), {
-    env,
-    now,
-    act: actOf('kindling', { name, avatar, uid, tab }),
-  }).catch(async (err) => {
+  const out = await changeBeacon(
+    (b) => joined(applyKindling(b, { uid, name, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: actOf('kindling', { name, avatar, uid, tab }),
+    },
+  ).catch(async (err) => {
     await payBack(uid, KINDLING_COST, env);
     throw err;
   });
@@ -1762,10 +1994,11 @@ export async function kindling({
     await payBack(uid, KINDLING_COST, env);
     return { result: 'none' };
   }
+  await noteSpent('event', KINDLING_COST, { item: 'kindling', now, env });
   return {
     result: 'dried',
     cost: KINDLING_COST,
-    ...(await reward(uid, name, REWARD.kindling, env)),
+    ...(await reward(uid, name, REWARD.kindling, env, out.beacon.event.kind)),
     ...(await giveGifts(out.beacon.event, uid, env, now)),
   };
 }
@@ -1781,6 +2014,7 @@ export async function chipIn({
   name,
   avatar = '',
   tab = '',
+  via = '',
   now = Date.now(),
   env = process.env,
   rand,
@@ -1797,7 +2031,7 @@ export async function chipIn({
       (b) => {
         const o = applyChip(b, { uid, name, n: paid.n, now, rand, stickers });
         // (no beacon: nothing saved, `back` still told)
-        return o.beacon ? o : { ...o, beacon: null };
+        return o.beacon ? joined(o, uid, via) : { ...o, beacon: null };
       },
       {
         env,
@@ -1812,9 +2046,15 @@ export async function chipIn({
   await payBack(uid, out?.back ?? paid.n, env);
   if (!out?.beacon) return { result: 'none' };
   const { beacon, back: _back, ...rest } = out;
+  // (counted once it's bought: one that leaves gives the coins back)
+  if (rest.result === 'bought') {
+    const { paid: chips } = beacon.event;
+    const all = chips.reduce((t, x) => t + x.n, 0);
+    await noteSpent('event', all, { item: 'caravan', times: chips.length, now, env });
+  }
   return {
     ...rest,
-    ...(await reward(uid, name, REWARD.chip, env)),
+    ...(await reward(uid, name, REWARD.chip, env, beacon.event.kind)),
     ...(rest.result === 'bought' ? await giveGifts(beacon.event, uid, env, now) : {}),
   };
 }
@@ -1845,10 +2085,12 @@ return left`;
  */
 export function flownWorks(b, now, { rand = Math.random, stickers = STICKERS } = {}) {
   const ev = b?.event;
-  if (!['works', 'cat'].includes(ev?.kind) || now < ev.until || !unsettled(b, now)) return null;
+  if (!['works', ...GUESSED].includes(ev?.kind) || now < ev.until || !unsettled(b, now))
+    return null;
   const gifts = [];
+  const { sticker: chance } = bonusOf(ev);
   for (const who of wonBy(ev)) {
-    if (!(rand() < bonusOf(ev).sticker)) continue;
+    if (!(rand() < chance)) continue;
     const s = rollSticker(rand, stickers);
     gifts.push({ uid: who.uid, name: who.name, sticker: s.id, rarity: s.rarity });
   }
@@ -1858,11 +2100,15 @@ export function flownWorks(b, now, { rand = Math.random, stickers = STICKERS } =
 /** The favourite's pickers, or the right guesses, paid, the event marked settled already. How many were (at least 1: told even so). */
 async function payWorks(ev, { now, env }) {
   const won = wonBy(ev);
-  if (won.length)
+  if (won.length) {
+    const { coins } = bonusOf(ev);
     await store(
-      won.map((x) => ['HINCRBY', playerKey(x.uid, env), 'coins', bonusOf(ev).coins]),
+      won.map((x) => ['HINCRBY', playerKey(x.uid, env), 'coins', coins]),
       { env },
     );
+    const more = { item: ev.kind, times: won.length, now, env };
+    await noteEarned('event', won.length * coins, more);
+  }
   await giveGifts(ev, null, env, now);
   return Math.max(1, won.length);
 }
@@ -1874,7 +2120,7 @@ async function payWorks(ev, { now, env }) {
 async function payImps(ev, { now, env, but = null }) {
   const sent = ev.gone.filter(Boolean).length;
   const others = sent ? ev.by.filter((x) => x.uid !== but) : [];
-  if (others.length)
+  if (others.length) {
     await store(
       others.flatMap((x) => [
         ['HINCRBY', playerKey(x.uid, env), 'coins', sent * IMPS_PAY.coins],
@@ -1882,6 +2128,9 @@ async function payImps(ev, { now, env, but = null }) {
       ]),
       { env },
     );
+    const more = { item: ev.kind, times: others.length, now, env };
+    await noteEarned('event', others.length * sent * IMPS_PAY.coins, more);
+  }
   return giveGifts(ev, but, env, now);
 }
 
@@ -1898,8 +2147,8 @@ export async function settleEvents({ now = Date.now(), env = process.env, rand }
     (b) => {
       if (!unsettled(b, now)) return null;
       // (a fire gone cold may be relit before the fight's time is up: it goes on then)
-      if (['imps', 'cat'].includes(b.event.kind) && now < b.event.until) return null;
-      const beacon = ['works', 'cat'].includes(b.event.kind)
+      if (['imps', ...GUESSED].includes(b.event.kind) && now < b.event.until) return null;
+      const beacon = ['works', ...GUESSED].includes(b.event.kind)
         ? flownWorks(b, now, { rand, stickers })
         : b.event.kind === 'imps'
           ? overImps(b, now, { rand, stickers })
@@ -1909,7 +2158,7 @@ export async function settleEvents({ now = Date.now(), env = process.env, rand }
     { env, now },
   );
   if (!out?.beacon) return 0;
-  if (['works', 'cat'].includes(out.beacon.event.kind))
+  if (['works', ...GUESSED].includes(out.beacon.event.kind))
     return payWorks(out.beacon.event, { now, env });
   if (out.beacon.event.kind === 'imps') {
     await payImps(out.beacon.event, { now, env });
@@ -1934,7 +2183,7 @@ export async function settleEvents({ now = Date.now(), env = process.env, rand }
 }
 
 /** The beacon with a new event of this kind, its oil measured now (pure; a cold one as it was). */
-function withEvent(b, kind, now, rand) {
+function withEvent(b, kind, now, rand, stickers) {
   // A caravan at a cold beacon is the rescue caravan, whatever level the fire had; at a lit
   // one that a plain relight just lost too
   if (kind === 'caravan') {
@@ -1949,7 +2198,7 @@ function withEvent(b, kind, now, rand) {
   }
   // The oil measured now, so the new drain counts from here (a cold one left as it went)
   const lit = fuelAt(b, now) > 0 ? { ...b, fuel: fuelAt(b, now), at: now } : coldAs(b);
-  return { ...lit, event: startEvent(lit, kind, { now, rand }) };
+  return { ...lit, event: startEvent(lit, kind, { now, rand, stickers }) };
 }
 
 /**
@@ -1961,6 +2210,7 @@ export async function testEvent(
   { env = process.env, now = Date.now(), rand = Math.random } = {},
 ) {
   if (lanternPrefix(env) === 'ln:live:') throw new Error('Not on the live site');
+  const stickers = kind === 'frozen' ? await currentStickers({ env }) : undefined;
   const out = await changeBeacon(
     (b) => {
       if (kind === 'end') {
@@ -1973,7 +2223,7 @@ export async function testEvent(
       // "ensure events don't collide") nor a caravan's coins still to give back
       if (kind !== 'caravan' && fuelAt(b, now) <= 0) return null;
       if (eventOn(b, now) || unsettled(b, now)) return null;
-      return { beacon: asTrial(withEvent(b, kind, now, rand), kind) };
+      return { beacon: asTrial(withEvent(b, kind, now, rand, stickers), kind) };
     },
     { env, now },
   );
@@ -1996,6 +2246,7 @@ export async function stewardEvent(
   if (kind !== 'end' && !EVENT_KINDS.includes(kind)) throw new Error(`Unknown event: ${kind}`);
   if (EVENT_HOLD.includes(kind)) return { result: 'hold' };
   let why = null;
+  const stickers = kind === 'frozen' ? await currentStickers({ env }) : undefined;
   const out = await changeBeacon(
     (b) => {
       if (kind === 'end') {
@@ -2004,7 +2255,7 @@ export async function stewardEvent(
       }
       if (eventOn(b, now) || unsettled(b, now)) return (why = 'busy'), null;
       if (kind !== 'caravan' && fuelAt(b, now) <= 0) return (why = 'cold'), null;
-      return { beacon: asTrial(withEvent(b, kind, now, rand), kind) };
+      return { beacon: asTrial(withEvent(b, kind, now, rand, stickers), kind) };
     },
     { env, now },
   );
