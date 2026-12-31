@@ -1715,6 +1715,25 @@ export const DROP_REVEAL_MAX_MS = 2000;
 const DROP_HIDE_MS = DROP_REVEAL_MARGIN_MS + 300;
 /** After a page's claim that took nothing, how long before that player's next is looked at. */
 export const CLAIM_MISS_MS = 1000;
+/**
+ * A script that sent claims without waiting for a sticker beat a quick person to 11 of 12
+ * (2026-12-31, tried locally): one that landed in the hold counted from the hold's end. A page
+ * offers Claim only while a sticker shows, so a person misses about once a sticker; each further
+ * miss since the same last claim doubles the wait, up to this, and a claim sent during the wait
+ * is one more miss, so sending them without a break never gets a look.
+ */
+export const CLAIM_MISS_MAX_MS = 30 * 1000;
+const CLAIM_MISSES_KEEP_MS = 10 * 60 * 1000;
+/** The last part of a hold, when a page may just have been told: a claim then waits for its end. */
+const HOLD_GRACE_MS = 300;
+// KEYS: the wait, the misses since the last claim; ARGV: the first wait, the longest, how long
+// the misses are kept
+const CLAIM_MISS_SCRIPT = `
+local n = redis.call('INCR', KEYS[2])
+redis.call('PEXPIRE', KEYS[2], ARGV[3])
+local ms = math.min(tonumber(ARGV[1]) * 2 ^ math.min(n - 1, 10), tonumber(ARGV[2]))
+redis.call('SET', KEYS[1], '1', 'PX', string.format('%d', ms))
+return n`;
 const markHeld = (drop, now, uid = '') => ({ ...drop, hold: { uid, until: now + DROP_HIDE_MS } });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function revealDrop({ env = process.env, edit = null } = {}) {
@@ -2219,8 +2238,13 @@ export async function claim({
   const k = keys(env, uid);
   // A page's claim (2026-12-23: the hold was only kept by what a page is shown, so a request
   // sent by hand could take a sticker before any page or Discord showed it): not until the
-  // sticker's hold is over, and not within a second of a miss
+  // sticker's hold is over, and not straight after a miss (CLAIM_MISS_MAX_MS)
   const missed = `${lanternPrefix(env)}cm:${uid}`;
+  const miss = (last) => {
+    const since = `${missed}:${last?.dropAt || last?.at || 0}`;
+    const waits = [CLAIM_MISS_MS, CLAIM_MISS_MAX_MS, CLAIM_MISSES_KEEP_MS];
+    return store([['EVAL', CLAIM_MISS_SCRIPT, 2, missed, since, ...waits]], { env });
+  };
   let won = 0; // the sticker (when it fell) whose race they have won
   for (let until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
     // (their chosen one of the townsfolk, for the scene's list)
@@ -2229,11 +2253,16 @@ export async function claim({
       { env },
     );
     if (page) {
-      if (quick) return { gone: true, lastClaim: null, early: true };
+      const hold = parse(raw)?.drop?.hold;
+      const held = hold && now < hold.until && hold.uid !== uid;
+      // (pressed before any page can have shown it: a guess, so a miss)
+      if (quick || (held && at < hold.until - HOLD_GRACE_MS)) {
+        await miss(parse(raw)?.lastClaim);
+        return { gone: true, lastClaim: null, early: true };
+      }
       // Still held: the claim waits its turn rather than being refused, since the pages may
       // be told a moment before the hold's end and a quick honest press mustn't lose by it
-      const hold = parse(raw)?.drop?.hold;
-      if (hold && now < hold.until && hold.uid !== uid) {
+      if (held) {
         const ms = Math.min(hold.until - now, DROP_REVEAL_MAX_MS);
         await wait(ms);
         now += ms;
@@ -2258,8 +2287,8 @@ export async function claim({
     }
     const out = lost ? null : applyClaim(parse(raw), { now, name, uid, fig });
     if (!out) {
-      if (page) await store([['SET', missed, '1', 'PX', CLAIM_MISS_MS]], { env });
       const lastClaim = lost || parse(raw)?.lastClaim || null;
+      if (page) await miss(lastClaim);
       // Pressed just after someone else's claim: a snatch on the leaderboard
       await countSnatch(lanternPrefix(env), { uid, lastClaim, now, env }).catch((err) =>
         console.warn('Lantern: snatch not counted:', err.message),
