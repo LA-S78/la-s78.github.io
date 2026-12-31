@@ -2211,6 +2211,25 @@ lantern_engage:
   busiest: 'Ore di punta (UTC): {hours}'
   busiest_none: Nessun dato ancora conteggiato.
   days_title: Giocatori per giorno
+  results_title: Eventi
+  results_help: Come è andato ogni tipo di evento nello stesso periodo. Conteggiato costantemente, anche mentre questo registro è in pausa. Vengono conservati solo i numeri, per 31 giorni.
+  results_none: Nessun evento ancora conteggiato. Ciascuno viene conteggiato al termine.
+  col_event: Evento
+  col_runs: Volte
+  col_joined: Giocatori per volta
+  col_share: Di cui circa
+  col_solved: Andato bene
+  results_note: Giocatori per volta indica la media. "Di cui circa" sono i giocatori che hanno partecipato e chiunque abbia alimentato o reclamato un adesivo nei 15 minuti prima della fine dell'evento. Sito web, Attività e Discord mostrano dove i giocatori hanno partecipato per la prima volta, sommati. Dove non c'è nulla da risolvere, come con la stella cadente, un evento è andato bene se qualcuno ha partecipato.
+  kind_gale: Burrasca
+  kind_thief: Ladro d'olio
+  kind_caravan: Carovana
+  kind_damp: Legna umida
+  kind_star: Stella cadente
+  kind_mallow: Marshmallow
+  kind_works: Fuochi d'artificio
+  kind_imps: Battaglia a palle di neve
+  kind_dragon: Drago dormiente
+  kind_cat: Gatto nascosto
   races_title: Gare serrate
   races_help: Adesivi, scintille e alimentazioni caduti che due o più giocatori hanno premuto a breve distanza l'uno dall'altro, nello stesso periodo, in base al luogo da cui hanno agito. Se la sincronizzazione è equa, le gare vinte rimangono vicine alla quota equa. I numeri piccoli oscillano molto. Conteggiato costantemente, anche mentre questo registro è in pausa.
   races_none: Nessuna gara ancora conteggiata.

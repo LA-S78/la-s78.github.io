@@ -232,6 +232,7 @@ import {
 import { RANGES, STATS, leaderboard } from './_lantern_stats.js';
 import { pagePressAt } from './_press_stamp.js';
 import { pageWhere, readRaces } from './_lantern_races.js';
+import { readResults } from './_lantern_results.js';
 import { engagement, readDropLog, setTracking, track, viaOf } from './_lantern_engage.js';
 import { noteClaim, noteStoke, readTiming, setRecording } from './_lantern_timing.js';
 import { listWloRoles, mayPlayWith, readAccess, saveAccess, MAX_ROLES } from './_lantern_access.js';
@@ -627,11 +628,12 @@ export async function lanternPage(req, res, { session, steward }) {
         await setTracking(lanternPrefix(), req.query.set === 'on');
       // &hold=on|off: the sticker-timing balance (revealDrop), to compare with and without
       if (['on', 'off'].includes(req.query?.hold)) await saveDropHold(req.query.hold === 'on');
-      const [out, dropHold, drops, races] = await Promise.all([
+      const [out, dropHold, drops, races, events] = await Promise.all([
         engagement({ prefix: lanternPrefix(), days: req.query?.days }),
         readDropHold(),
         readDropLog(lanternPrefix()), // the drop timing log (owner, 2026-12-20)
         readRaces(lanternPrefix(), { days: req.query?.days }), // how close races go
+        readResults(lanternPrefix(), { days: req.query?.days }), // how each event went
       ]);
       // push: whether live updates (Ably) are on, so a missing key doesn't go unnoticed
       return res.status(200).json({
@@ -642,6 +644,7 @@ export async function lanternPage(req, res, { session, steward }) {
         dropHold,
         drops,
         races,
+        events,
         // Phone alerts (api/_lantern_alerts.js): on with the keys, and how many devices
         devicePush: await deviceStatus(lanternPrefix()),
       });
@@ -721,20 +724,20 @@ export async function lanternPage(req, res, { session, steward }) {
       return answer({ result, notice: stokeNotice(out, { time: pageTime, brief: true }) }, true);
     }
     const helpers = {
-      'lantern-shield': () => shield({ uid, name, avatar, tab }),
-      'lantern-search': () => search({ uid, name, avatar, tab, spot: req.body?.spot }),
-      'lantern-torch': () => torch({ uid, name, avatar, tab, spot: req.body?.spot }),
-      'lantern-chest': () => chest({ uid, name, avatar, tab, guess: req.body?.guess }),
-      'lantern-chip': () => chipIn({ uid, name, avatar, tab }),
+      'lantern-shield': () => shield({ uid, name, avatar, tab, via }),
+      'lantern-search': () => search({ uid, name, avatar, tab, via, spot: req.body?.spot }),
+      'lantern-torch': () => torch({ uid, name, avatar, tab, via, spot: req.body?.spot }),
+      'lantern-chest': () => chest({ uid, name, avatar, tab, via, guess: req.body?.guess }),
+      'lantern-chip': () => chipIn({ uid, name, avatar, tab, via }),
       'lantern-skip': () => skipCaravan({ uid, name }),
-      'lantern-dry': () => dry({ uid, name, avatar, tab }),
-      'lantern-kindling': () => kindling({ uid, name, avatar, tab }),
-      'lantern-wish': () => wish({ uid, name, avatar, tab }),
-      'lantern-grab': () => grab({ uid, name, avatar, tab }),
-      'lantern-rocket': () => rocket({ uid, name, avatar, tab, spot: req.body?.spot }),
-      'lantern-cat': () => guess({ uid, name, avatar, tab, spot: req.body?.spot }),
-      'lantern-hoard': () => hoard({ uid, name, avatar, tab }),
-      'lantern-snowball': () => snowball({ uid, name, avatar, tab, spot: req.body?.spot }),
+      'lantern-dry': () => dry({ uid, name, avatar, tab, via }),
+      'lantern-kindling': () => kindling({ uid, name, avatar, tab, via }),
+      'lantern-wish': () => wish({ uid, name, avatar, tab, via }),
+      'lantern-grab': () => grab({ uid, name, avatar, tab, via }),
+      'lantern-rocket': () => rocket({ uid, name, avatar, tab, via, spot: req.body?.spot }),
+      'lantern-cat': () => guess({ uid, name, avatar, tab, via, spot: req.body?.spot }),
+      'lantern-hoard': () => hoard({ uid, name, avatar, tab, via }),
+      'lantern-snowball': () => snowball({ uid, name, avatar, tab, via, spot: req.body?.spot }),
     };
     if (helpers[action]) {
       const out = await helpers[action]();

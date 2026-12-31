@@ -734,7 +734,10 @@ limit, not the real count.
 players did over the last 7 or 30 days, split by the website, the Activity and Discord: how
 many different players, page opens, stokes, stickers claimed and claims pressed too late, the
 average time from a sticker falling to its claim, sparks caught, rerolls, the shop and so on,
-the busiest hours (UTC) and the players each day. Player counts are estimates and no IDs or
+the busiest hours (UTC) and the players each day. Its **Events** table (counted even while the tracker
+is paused) shows, for each kind of event, how often it ran, how many players joined on average, what
+share of those about that was, how often it went well and where they joined
+(`api/_lantern_results.js`). Player counts are estimates and no IDs or
 names are kept; each day's figures are dropped after 31 days. To stop it, ask Claude to remove
 `api/_lantern_engage.js` and its card. Its **Sticker timing** switch (on unless turned off)
 holds a sticker that just fell back from the website until a quarter of a second after Discord accepts

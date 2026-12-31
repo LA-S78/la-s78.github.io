@@ -2211,6 +2211,25 @@ lantern_engage:
   busiest: 'En yoğun saatler (UTC): {hours}'
   busiest_none: Henüz bir veri sayılmadı.
   days_title: Günlük oyuncu sayısı
+  results_title: Etkinlikler
+  results_help: Her bir etkinlik türünün aynı dönemde nasıl geçtiği. Bu sayaç duraklatılmış olsa bile her zaman sayılır. Sadece sayılar 31 gün boyunca saklanır.
+  results_none: Henüz etkinlik kaydedilmedi. Her biri bittiğinde sayılır.
+  col_event: Etkinlik
+  col_runs: Sayı
+  col_joined: Etkinlik başı oyuncu
+  col_share: Yaklaşık katılım
+  col_solved: Başarıyla tamamlandı
+  results_note: Etkinlik başı oyuncu sayısı ortalamadır. Yaklaşık katılım, etkinliğe katılan oyuncuları ve etkinlik bitiminden önceki 15 dakika içinde körükleme yapan veya çıkartma alan herkesi kapsar. Web sitesi, Etkinlik ve Discord, oyuncuların ilk katıldıkları yerleri toplayarak gösterir. Kayan yıldızda olduğu gibi çözülecek bir şeyin olmadığı durumlarda, birinin katılması etkinliğin başarılı sayılması için yeterlidir.
+  kind_gale: Fırtına
+  kind_thief: Yağ hırsızı
+  kind_caravan: Kervan
+  kind_damp: Nemli odun
+  kind_star: Kayan yıldız
+  kind_mallow: Marşmelov
+  kind_works: Havai fişek
+  kind_imps: Kartopu savaşı
+  kind_dragon: Uyuyan ejderha
+  kind_cat: Saklanan kedi
   races_title: Yakın yarışlar
   races_help: İki veya daha fazla oyuncunun, aynı dönem içerisinde ve bulundukları konuma göre, birbirine çok yakın anlarda bastığı düşen çıkartmalar, kıvılcımlar ve körüklemeler. Zamanlama adilse, kazanılan yarışlar adil paya yakın kalır. Küçük sayılar çok dalgalanır. Bu sayaç duraklatılmış olsa bile her zaman sayılır.
   races_none: Henüz yarış kaydedilmedi.
