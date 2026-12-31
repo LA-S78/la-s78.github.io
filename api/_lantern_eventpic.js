@@ -33,6 +33,7 @@ import {
   standing,
   trailAt,
 } from '../js/lantern-fireworks.js';
+import { CODE, shadeAlone, shadeFigure, shadeOf } from './_lantern_shade.js';
 import { PLACES, TAIL, catBox, tailFoot } from '../js/lantern-cat.js';
 import { DRAGON, DRAGON_NEAR, RIDER, RIDER_STILL } from '../js/lantern-dragon.js';
 import { DEEP, IMPS, IMP_H, IMP_W, boxOf } from '../js/lantern-snow.js';
@@ -118,6 +119,10 @@ const FIGURES = {
   chest: { file: 'chest-sealed.webp', scene: 0.2, left: 0.12, classic: 0.46, room: 0.4 },
   chestopen: { file: 'chest-open.webp', scene: 0.223, left: 0.108, classic: 0.51, room: 0.4 },
 };
+/** Whose shadow (api/_lantern_shade.js): the shadow, or once told the sticker, before its light. */
+const SHADE = { scene: 0.36, left: 0.05, classic: 0.7, room: 0.54 };
+const isShade = (art) => /^(shade|found)-/.test(String(art));
+const figureOf = (art) => (isShade(art) ? SHADE : FIGURES[art]);
 /** In a scene a figure's feet are this far up the picture: on the open floor, behind the
  *  crates and gifts at the front (scene-front.webp, _scripts/lantern_scene_props.py). As the
  *  page's (.ln-thief, .ln-caravan in 77-lantern.css). */
@@ -171,7 +176,7 @@ const FIRES = ['fire', ...FLAME_IDS.filter(Boolean)];
 // phoenix_v1_white-black (or a sign's over one: signs_v1_bad-smut)
 const SHAPED = '[a-z]+_v\\d+_[a-z-]+';
 const NAME = new RegExp(
-  `^${VERSION}\\.(${THEMES.join('|')})\\.(${FIRES.join('|')}|${SHAPED})\\.(${STATES.join('|')})\\.(${ARTS.join('|')}|fly${FLY}|imps(?=0*1)[01]{5})\\.webp$`,
+  `^${VERSION}\\.(${THEMES.join('|')})\\.(${FIRES.join('|')}|${SHAPED})\\.(${STATES.join('|')})\\.(${ARTS.join('|')}|fly${FLY}|imps(?=0*1)[01]{5}|shade-${CODE}|found-[a-z0-9]{2,24})\\.webp$`,
 );
 const ART = '/images/lantern/events/';
 const LIVE = 'https://la-s78.app';
@@ -466,7 +471,7 @@ export async function drawEventPicture(
   const rounds = Math.max(1, Math.round((count * delay) / (damp ? 3000 : 1500)));
 
   // The canvas: the base, with room on the left for a figure when it's the brazier alone
-  const fig = FIGURES[art];
+  const fig = figureOf(art);
   // (the imps stand on both sides, and nearer than a figure: room all round but above)
   const room = classic && (fig || imps) ? Math.round(w * (imps ? IMPS_ROOM.side : fig.room)) : 0;
   const cw = w + room * (imps ? 2 : 1);
@@ -1108,9 +1113,22 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
     const { serveMergePic } = await import('./_lantern_mergepic.js');
     return serveMergePic(String(file), { site, fetchImpl });
   }
+  // A shadow alone, for the page. Kept nowhere: no two events share an address
+  if (String(file).startsWith('shade.')) {
+    const pic = await shadeAlone(String(file), (path) => fetchPicture(site, path, fetchImpl));
+    return pic ? kept(pic) : { status: 404, json: { error: 'Not found' } };
+  }
   const want = parseName(file);
+  const shade = want && isShade(want.art);
+  const who = !shade
+    ? null
+    : want.art.startsWith('shade-')
+      ? shadeOf(want.art.slice(6))?.id
+      : want.art.slice(6);
+  if (shade && !who) return { status: 404, json: { error: 'Not found' } };
   if (!want) return { status: 404, json: { error: 'Not found' } };
-  const token = blobToken();
+  // (a shadow's is one event's alone, so it isn't kept in the store)
+  const token = shade ? '' : blobToken();
   const key = `lantern-pics/${file}`;
   if (token) {
     try {
@@ -1128,39 +1146,41 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
   const stored = (path) =>
     fetchStored(path, { fetchImpl }).then((b) => b || fetchPicture(site, path, fetchImpl));
   const works = isWorks(want.art);
-  const files = works
-    ? WORKS_IDS.map((id) => `rocket-${id}.webp`)
-    : want.art === 'damp'
-      ? ['logs.webp', 'steam.webp']
-      : isMallow(want.art)
-        ? want.art === 'mallow3'
-          ? ['mallow-3.webp', 'mallow-hot.webp', `mallow-fire/${want.flame || 'fire'}.webp`]
-          : [`mallow-${want.art.slice(-1)}.webp`, 'mallow-light.webp']
-        : isSignal(want.art)
-          ? ['lantern-lit.webp', 'lantern-dark.webp']
-          : isDragon(want.art)
-            ? want.art === 'dragon4'
-              ? ['hoard.webp', 'dragon-kek.webp']
-              : [`dragon-${want.art.slice(-1)}.webp`]
-            : isCat(want.art)
-              ? [
-                  ...PLACES.map((_, i) => `hide-${i}.webp`),
-                  Number(want.art.slice(-1)) > 3 ? 'cat.webp' : 'cat-tail.webp',
-                ]
-              : isImps(want.art)
-                ? ['imps.webp']
-                : [
-                    want.art === 'gale'
-                      ? 'gale.webp'
-                      : want.art === 'star'
-                        ? 'star.webp'
-                        : FIGURES[want.art].file,
-                  ];
+  const files = shade
+    ? []
+    : works
+      ? WORKS_IDS.map((id) => `rocket-${id}.webp`)
+      : want.art === 'damp'
+        ? ['logs.webp', 'steam.webp']
+        : isMallow(want.art)
+          ? want.art === 'mallow3'
+            ? ['mallow-3.webp', 'mallow-hot.webp', `mallow-fire/${want.flame || 'fire'}.webp`]
+            : [`mallow-${want.art.slice(-1)}.webp`, 'mallow-light.webp']
+          : isSignal(want.art)
+            ? ['lantern-lit.webp', 'lantern-dark.webp']
+            : isDragon(want.art)
+              ? want.art === 'dragon4'
+                ? ['hoard.webp', 'dragon-kek.webp']
+                : [`dragon-${want.art.slice(-1)}.webp`]
+              : isCat(want.art)
+                ? [
+                    ...PLACES.map((_, i) => `hide-${i}.webp`),
+                    Number(want.art.slice(-1)) > 3 ? 'cat.webp' : 'cat-tail.webp',
+                  ]
+                : isImps(want.art)
+                  ? ['imps.webp']
+                  : [
+                      want.art === 'gale'
+                        ? 'gale.webp'
+                        : want.art === 'star'
+                          ? 'star.webp'
+                          : FIGURES[want.art].file,
+                    ];
   const [base, front, ...arts] = await Promise.all([
     // (a fire shape's only from there: without it no picture is made, and Discord's message
     // keeps the shape without the event)
     want.shape ? fetchShape(want.theme, want.state, want.shape, { fetchImpl }) : stored(basePath),
-    !classic && (works || isImps(want.art) || FIGURES[want.art])
+    !classic && (works || isImps(want.art) || figureOf(want.art))
       ? fetchPicture(site, frontPicture(want.theme), fetchImpl)
       : null,
     ...files.map((f) => fetchPicture(site, `${ART}${f}`, fetchImpl)),
@@ -1178,21 +1198,26 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
           want.theme === 'newyear' ? fetchPicture(site, `${ART}works-hush.webp`, fetchImpl) : null,
         ])
       : [];
-  const overlay = !arts.every(Boolean)
-    ? null
-    : works
-      ? { rockets: arts, front, scene: scene[0], light: scene[1], hush: scene[2] }
-      : want.art === 'damp'
-        ? { logs: arts[0], steam: arts[1] }
-        : isSignal(want.art)
-          ? { lit: arts[0], dark: arts[1] }
-          : isDragon(want.art)
-            ? arts
-            : isCat(want.art)
+  const pic = shade
+    ? await fetchPicture(site, `/images/lantern/stickers/${who}.webp`, fetchImpl)
+    : null;
+  const overlay = shade
+    ? pic && (await shadeFigure(pic, { lit: want.art.startsWith('found-') }))
+    : !arts.every(Boolean)
+      ? null
+      : works
+        ? { rockets: arts, front, scene: scene[0], light: scene[1], hush: scene[2] }
+        : want.art === 'damp'
+          ? { logs: arts[0], steam: arts[1] }
+          : isSignal(want.art)
+            ? { lit: arts[0], dark: arts[1] }
+            : isDragon(want.art)
               ? arts
-              : isMallow(want.art)
-                ? { food: arts[0], light: arts[1], fire: arts[2] }
-                : arts[0];
+              : isCat(want.art)
+                ? arts
+                : isMallow(want.art)
+                  ? { food: arts[0], light: arts[1], fire: arts[2] }
+                  : arts[0];
   if (!base) return { status: 502, json: { error: 'Picture unavailable' } };
   let out;
   try {

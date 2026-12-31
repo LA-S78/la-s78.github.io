@@ -115,6 +115,7 @@ const LIVE_TESTS = [
   'imps',
   'dragon',
   'cat',
+  'shadow',
   'torches',
   'chest',
   'end',
@@ -1612,6 +1613,7 @@ const eventTitle = (ev) =>
           imps: 'imps_title',
           dragon: 'dragon_title',
           cat: 'cat_title',
+          shadow: 'shadow_title',
           torches: 'torches_title',
           chest: 'chest_title',
         }[ev.kind] || 'thief_title',
@@ -1640,10 +1642,14 @@ function drawEvent() {
   // (the fireworks' stays while they're in the sky, the imps' until their last
   // snowball lands, the cat's until it's out: its outcome takes its place)
   const open = Boolean(
-    ev?.on || worksUp(ev) || (ev?.kind === 'imps' && impsBusy(ev)) || catLeaping(ev),
+    ev?.on ||
+      worksUp(ev) ||
+      (ev?.kind === 'imps' && impsBusy(ev)) ||
+      catLeaping(ev) ||
+      shadeTold(ev),
   );
   box.hidden = !open;
-  if (!['imps', 'dragon', 'cat'].includes(ev?.kind) || !open) {
+  if (!['imps', 'dragon', 'cat', 'shadow'].includes(ev?.kind) || !open) {
     $('ln-event-said').textContent = '';
     for (const el of [$('ln-event-title'), $('ln-event-text'), box]) el.style.minHeight = '';
   }
@@ -1767,6 +1773,24 @@ function drawEvent() {
         const cls = `${ev.mine === i + 1 ? ' is-mine' : ''}${ev.home === i ? ' is-home' : ''}`;
         const name = esc(t(`cat_${id}`));
         return `<button type="button" class="btn ln-ev-btn ln-hide${cls}" data-ev="cat" data-spot="${i}" aria-label="${name}" title="${name}" aria-pressed="${ev.mine === i + 1}"${ev.mine || over ? ' disabled' : ''}><img src="${EVENT_ART}hide-${i}.webp" alt="" width="300" height="${[390, 350, 303, 333][i]}"></button>`;
+      })
+      .join('');
+    holdBox(box, ev);
+  } else if (ev.kind === 'shadow') {
+    // A button a name; once it's told, the right one lit
+    const name = ev.on ? '' : ev.choices[ev.home];
+    const right = ev.mine === ev.home + 1;
+    $('ln-event-title').textContent = ev.on ? eventTitle(ev) : t('shadow_was', { name });
+    $('ln-event-text').textContent = ev.on
+      ? t(ev.mine ? 'shadow_mine' : 'shadow_text', { when: until })
+      : ev.mine
+        ? t(right ? 'shadow_right' : 'shadow_wrong', { coins: ev.bonus })
+        : '';
+    acts.innerHTML = ev.choices
+      .map((who, i) => {
+        const cls = `${ev.mine === i + 1 ? ' is-mine' : ''}${!ev.on && ev.home === i ? ' is-right' : ''}`;
+        const off = ev.mine || !ev.on || serverNow() >= ev.until;
+        return `<button type="button" class="btn ln-ev-btn ln-who${cls}" data-ev="shadow" data-spot="${i}" aria-pressed="${ev.mine === i + 1}"${off ? ' disabled' : ''}>${esc(who)}</button>`;
       })
       .join('');
     holdBox(box, ev);
@@ -1904,19 +1928,24 @@ function eventOutcome(ev) {
                   ? dragonOutcome(ev)
                   : ev.kind === 'cat'
                     ? catOutcome(ev, names)
-                    : ev.kind === 'torches'
-                      ? solved
-                        ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', { oil: ev.oil, names })
-                        : t('torches_dark')
-                      : ev.kind === 'chest'
-                        ? chestOutcome(ev, solved, names)
-                        : ev.kind === 'gale'
-                          ? solved
-                            ? t('gale_calmed', { names })
-                            : t('gale_passed')
-                          : ev.caught
-                            ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-                            : t('thief_escaped');
+                    : ev.kind === 'shadow'
+                      ? shadeOutcome(ev, names)
+                      : ev.kind === 'torches'
+                        ? solved
+                          ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', {
+                              oil: ev.oil,
+                              names,
+                            })
+                          : t('torches_dark')
+                        : ev.kind === 'chest'
+                          ? chestOutcome(ev, solved, names)
+                          : ev.kind === 'gale'
+                            ? solved
+                              ? t('gale_calmed', { names })
+                              : t('gale_passed')
+                            : ev.caught
+                              ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+                              : t('thief_escaped');
   // (a wish's or a grab's own sticker was told with it: again here, it would read as a second one)
   const gifts = (ev.gifts || [])
     .filter((g) => !(OWN_GIFTS.includes(ev.kind) && g.mine))
@@ -1963,6 +1992,8 @@ function tellEnded(ev) {
   if (ev?.kind === 'imps' && !ev.on && impsBusy(ev)) return;
   // (nor where the cat was before it's out)
   if (catLeaping(ev)) return;
+  // (the shadow's box tells first whose it was)
+  if (shadeTold(ev)) return;
   if (!ev || ev.on || state.toldEnd === ev.at || stored(TOLD_END_KEY) === String(ev.at)) return;
   toldEnd(ev.at);
   if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
@@ -1985,6 +2016,10 @@ const icon = (name, w, h) =>
 /** Where the cat was, and who guessed right. */
 const catOutcome = (ev, names) =>
   `${t(`cat_was_${ev.places[ev.home]}`)} ${names ? t('cat_right', { names, coins: ev.bonus }) : t('cat_nobody')}`;
+
+/** Whose the shadow was, and who guessed right. */
+const shadeOutcome = (ev, names) =>
+  `${t('shadow_over', { name: ev.choices[ev.home] })} ${names ? t('cat_right', { names, coins: ev.bonus }) : t('cat_nobody')}`;
 
 /** How the dragon's visit ended, and who has gold from it. */
 function dragonOutcome(ev) {
@@ -2886,6 +2921,41 @@ function pressCat(e) {
   if (btn && !btn.disabled) helpEvent(btn);
 }
 
+// Whose shadow? (api/_lantern_events.js 'shadow'; api/_lantern_shade.js): the event this page saw
+// running, and the next look at the clock (its time up; its answer told; the sticker gone again)
+const shade = { ran: 0, timer: 0 };
+const SHADE_TELL_MS = 6000; // the box shows whose it was, before the outcome's card
+const SHADE_OUT_MS = 14000; // the sticker stands there lit
+const shadeAge = (ev) => serverNow() - ev.ended;
+const shadeTold = (ev) =>
+  ev?.kind === 'shadow' && !ev.on && shade.ran === ev.at && shadeAge(ev) < SHADE_TELL_MS;
+
+/** The shadow by the fire (its address tells nothing), then the sticker it was. */
+function drawShade(ev) {
+  const box = $('ln-shade');
+  const mine = ev?.kind === 'shadow';
+  if (mine && ev.on) shade.ran = ev.at;
+  const lit = mine && !ev.on && shadeAge(ev) < SHADE_OUT_MS;
+  box.hidden = !(lit || (mine && ev.on && ev.code));
+  clearTimeout(shade.timer);
+  if (box.hidden && !(mine && ev.on)) return;
+  box.classList.toggle('is-lit', lit);
+  const [dark, whole] = box.querySelectorAll('img');
+  const show = (img, src) => img.getAttribute('src') !== src && (img.src = src);
+  if (ev.code) show(dark, `/lantern-pic/shade.${ev.code}.webp`);
+  if (lit) show(whole, `/images/lantern/stickers/${encodeURIComponent(ev.sticker)}.webp`);
+  else whole.removeAttribute('src');
+  // Its time up: the server says whose it was
+  const next = ev.on
+    ? ev.until + 300 - serverNow()
+    : (shadeTold(ev) ? SHADE_TELL_MS : SHADE_OUT_MS) - shadeAge(ev) + 50;
+  if (next > 0)
+    shade.timer = setTimeout(() => {
+      drawEvent();
+      if (ev.on) check();
+    }, next);
+}
+
 /** How the sealed chest ended: opened (by whom, what each got) or still sealed; its code told. */
 function chestOutcome(ev, solved, names) {
   const code = (ev.code || []).map((d) => CHEST_SYMS[d]).join(' ');
@@ -2942,6 +3012,7 @@ function drawEventArt(ev) {
   drawImps(ev);
   drawDragon(ev);
   drawCat(ev);
+  drawShade(ev);
   // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
   const caravan = $('ln-caravan');
   const stop =
@@ -3001,7 +3072,7 @@ async function helpEvent(btn) {
     if (kind === 'snowball') snow.mine = Number(btn.dataset.spot);
     const { ok, json } = await api(
       'POST',
-      ['search', 'torch', 'rocket', 'snowball', 'cat'].includes(kind)
+      ['search', 'torch', 'rocket', 'snowball', 'cat', 'shadow'].includes(kind)
         ? { action: `lantern-${kind}`, spot: Number(btn.dataset.spot) }
         : kind === 'chest'
           ? { action: 'lantern-chest', guess: chestPicked.picks.join('') }
@@ -3040,7 +3111,11 @@ async function helpEvent(btn) {
     }
     // A snowball's or a handful's result goes in the event's own line: as a card it came and went
     // between one line and two, and the page moved with it (owner, 2026-12-29). A sticker keeps its card
-    if (['snowball', 'hoard', 'cat'].includes(kind) && state.data.beacon.event?.on && !r.gift?.mine)
+    if (
+      ['snowball', 'hoard', 'cat', 'shadow'].includes(kind) &&
+      state.data.beacon.event?.on &&
+      !r.gift?.mine
+    )
       return eventSaid(r, json.notice);
     if (r.gift?.mine) state.toldGift = state.data.beacon.event?.at;
     if (!state.data.beacon.event?.on) toldEnd(state.data.beacon.event?.at);
@@ -5494,6 +5569,7 @@ const FEED_KINDS = [
   'rode',
   'handful',
   'guess',
+  'shadow',
   'chip',
   'bought',
   'burn',

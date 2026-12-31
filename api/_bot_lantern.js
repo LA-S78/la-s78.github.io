@@ -85,6 +85,7 @@ import {
   stewardEvent,
   search,
   settleEvents,
+  shadow,
   shield,
   skipCaravan,
   wish,
@@ -438,7 +439,9 @@ async function artReady(b, now, site, theme, env = process.env) {
   const waitUntil = getWaitUntil();
   // (nowhere to make it behind the answer: shown as before)
   if (!waitUntil) return void madePics.add(path);
-  const key = `${lanternPrefix(env)}pics`;
+  // (a shadow's pictures are its event's alone: remembered for an hour, not for good)
+  const brief = ev.kind === 'shadow';
+  const key = `${lanternPrefix(env)}pics${brief ? ':brief' : ''}`;
   const all = ev.kind === 'imps' ? eventPath(b, theme, state, IMPS_ALL) : path;
   const [known, whole] = await store(
     [path, ...(all === path ? [] : [all])].map((p) => ['SISMEMBER', key, p]),
@@ -456,7 +459,7 @@ async function artReady(b, now, site, theme, env = process.env) {
         // (the plain fire sent in its place, when it couldn't be drawn, isn't the picture)
         if (!res.ok || !/immutable/.test(res.headers.get('cache-control') || '')) return;
         madePics.add(path);
-        await store([['SADD', key, path]], { env });
+        await store([['SADD', key, path], ...(brief ? [['EXPIRE', key, 3600]] : [])], { env });
         await refreshPost(site, env);
       } catch (err) {
         console.warn('Lantern: the event picture was not made:', err.message);
@@ -481,6 +484,9 @@ export function eventArt(ev) {
     return ev.on ? (ev.rode ? 'dragon4' : `dragon${ev.stage}`) : ev.awake ? 'dragon3' : null;
   // Its tail where it was last seen; then the cat itself, out from behind its place
   if (ev.kind === 'cat') return ev.on ? `cat${ev.seen}` : ev.out ? `cat${4 + ev.home}` : null;
+  // The shadow, by a code that doesn't tell whose it is; then the sticker itself
+  if (ev.kind === 'shadow')
+    return ev.on ? ev.code && `shade-${ev.code}` : ev.out ? `found-${ev.sticker}` : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
@@ -617,6 +623,15 @@ function eventText(ev) {
     if (ev.on) return say('bot_lantern.cat_on', { when: ts(ev.until) });
     return [
       say(`bot_lantern.cat_was_${ev.places[ev.home]}`),
+      ev.names.length
+        ? say('bot_lantern.cat_right', { coins: ev.bonus, names: ev.names.map(plain).join(', ') })
+        : say('bot_lantern.cat_nobody'),
+    ].join(' ');
+  }
+  if (ev.kind === 'shadow') {
+    if (ev.on) return say('bot_lantern.shadow_on', { when: ts(ev.until) });
+    return [
+      say('bot_lantern.shadow_was', { name: plain(ev.choices[ev.home]) }),
       ev.names.length
         ? say('bot_lantern.cat_right', { coins: ev.bonus, names: ev.names.map(plain).join(', ') })
         : say('bot_lantern.cat_nobody'),
@@ -843,6 +858,17 @@ export function eventRow(ev) {
         custom_id: `lantern:cat:${i}`,
         emoji: { name: CAT_MARKS[i] },
         label: say(`bot_lantern.cat_${id}`),
+      })),
+    };
+  }
+  if (ev.kind === 'shadow') {
+    return {
+      type: 1,
+      components: ev.choices.map((label, i) => ({
+        type: 2,
+        style: 2,
+        custom_id: `lantern:shadow:${i}`,
+        label,
       })),
     };
   }
@@ -1373,13 +1399,17 @@ const shownAs = (b, now, theme) => {
         ? '-flying'
         : ev?.awake
           ? '-awake'
-          : ev?.kind === 'cat'
-            ? ev.on
-              ? ev.seen // (redrawn by the next check once its tail has moved)
-              : ev.out
-                ? '-out'
-                : ''
-            : '';
+          : ev?.kind === 'shadow'
+            ? ev.out
+              ? '-out'
+              : ''
+            : ev?.kind === 'cat'
+              ? ev.on
+                ? ev.seen // (redrawn by the next check once its tail has moved)
+                : ev.out
+                  ? '-out'
+                  : ''
+              : '';
   const told = ev ? `:${ev.kind}${ev.on ? '' : '-over'}${step}` : '';
   return `${readiness(b, now)}:${theme}${b.drop ? ':drop' : ''}${told}`;
 };
@@ -1869,6 +1899,7 @@ const HELP = {
   snowball,
   hoard,
   cat: guess,
+  shadow,
 };
 const HELPED = [
   'shielded',
