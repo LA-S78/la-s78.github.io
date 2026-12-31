@@ -43,6 +43,8 @@
 //   POST { action: 'lantern-hoard' }     🐉 gold taken from the sleeping dragon (Kek: a ride)
 //   POST { action: 'lantern-cat', spot }  🐈 a guess at where the cat hides (0-3)
 //   POST { action: 'lantern-shadow', spot }  👤 a guess at whose shadow it is (0-3)
+//   POST { action: 'lantern-practice', what, note, … }  🎓 a step of the page's practice fire: worked
+//                                        out from what's sent, nothing read or kept (api/_lantern_practice.js)
 //   POST { action: 'lantern-rider', name, n }   Stewards: which player rides it (GET ?lantern=rider lists them)
 //   POST { action: 'lantern-kindling' }  🔥 dry kindling bought for the damp wood
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
@@ -213,6 +215,7 @@ const shopView = (given, goal, me, now) => ({
   },
 });
 import { getWaitUntil } from './_after_response.js';
+import { practiceOnPage } from './_lantern_practice.js';
 import {
   boardTitle,
   bumpPost,
@@ -781,6 +784,19 @@ export async function lanternPage(req, res, { session, steward }) {
       return answer({}, Boolean(req.query?.place), { settle });
     }
     const action = String(req.body?.action || '');
+    if (action === 'lantern-practice') {
+      // Nothing of the game is touched, nor counted: the page sent all there is to know. A note
+      // it made up itself can only break its own practice
+      let step = null;
+      try {
+        step = practiceOnPage(req.body, { name });
+      } catch (err) {
+        console.warn('Practice on the page:', err.message);
+      }
+      return step
+        ? res.status(200).json(step)
+        : res.status(400).json({ error: say('api_lantern.unknown') });
+    }
     // Their Discord picture, for the pages' live feed (only their own is passed on: ownAvatar)
     const avatar = String(req.body?.avatar || '').slice(0, 300);
     const tab = String(req.body?.tab || '').slice(0, 16);

@@ -33,6 +33,11 @@ strings: [lantern]
         <div class="ln-ribbon" id="ln-ribbon"></div>
       </header>
 
+      <!-- The practice fire (js/lantern.js, "The practice fire"): what this is, and the way out -->
+      <div class="ln-prac-bar" id="ln-prac-bar" role="group" aria-labelledby="ln-prac-title" hidden>
+        <div><strong id="ln-prac-title"><span aria-hidden="true">🎓</span> {{ "lantern.practice_title" | t }}</strong><span>{{ "lantern.practice_note" | t }}</span></div>
+        <button type="button" class="btn btn-secondary" id="ln-prac-leave">{{ "lantern.practice_leave" | t }}</button>
+      </div>
       <div class="ln-stage">
         <!-- Who's been at the fire lately: townsfolk on a scene's floor (js/lantern.js drawCrowd) -->
         <div class="ln-crowd" id="ln-crowd" aria-hidden="true"></div>
@@ -153,7 +158,18 @@ strings: [lantern]
         <p class="ln-event-said" id="ln-event-said" role="status"></p>
       </div>
 
+      <!-- While practising: what's on at the real fire, then what there is to practise -->
+      <div class="ln-prac-bar is-real" id="ln-prac-real" hidden>
+        <div><span aria-hidden="true">🔥</span> <span id="ln-prac-real-text"></span></div>
+        <button type="button" class="btn btn-primary" id="ln-prac-back">{{ "lantern.practice_back" | t }}</button>
+      </div>
+      <div class="ln-prac-box" id="ln-prac-box" role="group" aria-labelledby="ln-prac-pick" hidden>
+        <p id="ln-prac-pick"></p>
+        <div class="ln-prac-grid" id="ln-prac-grid"></div>
+      </div>
+
       <button type="button" class="ln-info-btn" id="ln-info" aria-expanded="false" aria-controls="ln-hint">{{ "lantern.info_toggle" | t }}<span class="ln-info-arrow" aria-hidden="true">›</span></button>
+      <button type="button" class="ln-info-btn" id="ln-practise"><span aria-hidden="true">🎓</span>{{ "lantern.practise" | t }}<span class="ln-info-arrow" aria-hidden="true">›</span></button>
       <!-- In the background (js/lantern.js, alertAway): a notification when an event or a round starts -->
       <button type="button" class="ln-info-btn ln-alerts-btn" id="ln-alerts" aria-expanded="false" aria-controls="ln-alerts-menu" hidden><span class="ln-alerts-bell" aria-hidden="true">🔔</span><span id="ln-alerts-text"></span><span class="ln-info-arrow" aria-hidden="true">›</span></button>
       <div class="ln-alerts-menu" id="ln-alerts-menu" role="group" aria-labelledby="ln-alerts-text" hidden>
