@@ -32,6 +32,9 @@ import { LIVE_FILE, listedTarget, liveAfter, saveApprovedIds } from './_blacklis
 import { DONE_FILE, withoutDone } from './_daily_done.js';
 import { applyStandings, legacyChanges } from './_standings_proposal.js';
 
+/** The planning board keeps up with the live map and the NAP order (never throws). */
+const tellBoard = async () => (await import('./_map_session.js')).followLiveMap();
+
 const jsonResult = (status, json) => ({ status, json });
 
 /**
@@ -134,6 +137,8 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
           };
         });
 
+        await tellBoard();
+
         // Pre-warm Edge CDN for all 3 perspectives (capped to 1.8s timeout), of the map the
         // changes were on (/map asks for its season: api/_bot_map.js)
         const season = Object.keys(changes).some((id) => SEASON2_SQUARE.test(id)) ? 2 : 1;
@@ -212,6 +217,7 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
             error: `The standings changed after this proposal was drafted: [${a}] and [${b}] would both hold rank #${rank}. Reject it and ask for a new one.`,
           });
         }
+        await tellBoard();
 
         return jsonResult(200, {
           success: true,

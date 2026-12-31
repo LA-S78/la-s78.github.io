@@ -33,8 +33,9 @@
 // (`ms:live:`, `ms:dev:`), set here, never by the page.
 //
 // Keys, per board (<id>: s1 or s2, the season's map; kept 30 days after the last change or copy):
-//   b:<id>   the board: { season, by, at, order, live } (JSON): the alliances in NAP
-//            rank order and the live map's owners, as they were when it opened
+//   b:<id>   the board: { season, by, at, order, live, followed } (JSON): the alliances in
+//            NAP rank order and the live map's owners, kept up with the live map
+//            (followLiveMap, api/_board_follow.js; followed: when its owners last changed)
 //   t:<id>   whose turn it is (JSON, api/_map_session_turns.js); a pick or a turn change
 //            saves it only if nobody changed it meanwhile (TURN_SCRIPT), so two picks at
 //            once can't both win
@@ -47,6 +48,7 @@
 //            null), before (the turn before a pick), after (turnKey after it) } (JSON)
 //   r:<id>   the revision, raised by every change
 //   h:<id>   who's here, one field per person: { name, avatar, tag, steward, seen }
+//   f:<id>   compared with the live map lately (an hour; followLiveMap)
 //   k:<id>   copied to the Gist today (a day; an hour after a failed copy)
 //   u:<YYYY-MM>  this month's use, so boards stop before the free plan's limit
 //
@@ -62,6 +64,9 @@ import { say } from './_messages.js';
 import { gistJson, readGist, updateGist } from './_gist.js';
 import { getWaitUntil } from './_after_response.js';
 import { cleanChannel, pingTurn } from './_board_pings.js';
+import { followMap } from './_board_follow.js';
+import { readRegister } from './_alliance_register.js';
+import { currentTagFor } from './_rename.js';
 import { boardChannel, boardToken, publishBoard, pushClientId, pushConfig } from './_board_push.js';
 import {
   advance,
@@ -83,6 +88,10 @@ import {
 } from './_map_session_turns.js';
 
 const DAY = 24 * 3600;
+/** How often a board in use is compared with the live map (changes the site makes itself tell it
+ *  at once; this catches the rest, and a change read back too early: FOLLOW_AGAIN). */
+const FOLLOW_EVERY = 3600;
+const FOLLOW_AGAIN = 60;
 /** How long a board's keys are kept after its last change or daily copy. */
 const KEEP = 30 * DAY;
 const HERE_FRESH_MS = 150 * 1000; // not heard from for longer: gone (pages say so every 2 min)
@@ -325,6 +334,29 @@ local rev = redis.call('INCR', KEYS[1])
 redis.call('EXPIRE', KEYS[1], ARGV[2])
 return rev`;
 
+// The board brought up to date with the live map (followLiveMap), only if its revision is still
+// the one read. KEYS: rev, board, turn, changes, log, undo list. ARGV: rev as read, board, turn
+// ('' none), ttl, log lines ('' none), '1' to empty the undo list, how many squares are no longer
+// changes, how many undo entries go; then those squares, those entries, and square, change pairs.
+const FOLLOW_SCRIPT = `
+if tostring(redis.call('GET', KEYS[1]) or '') ~= ARGV[1] then return -1 end
+if redis.call('EXISTS', KEYS[2]) == 0 then return -1 end
+redis.call('SET', KEYS[2], ARGV[2], 'EX', ARGV[4])
+if ARGV[3] ~= '' then redis.call('SET', KEYS[3], ARGV[3], 'EX', ARGV[4]) end
+local at = 9
+for i = 1, tonumber(ARGV[7]) do redis.call('HDEL', KEYS[4], ARGV[at]); at = at + 1 end
+for i = 1, tonumber(ARGV[8]) do redis.call('LREM', KEYS[6], 0, ARGV[at]); at = at + 1 end
+while ARGV[at] do redis.call('HSET', KEYS[4], ARGV[at], ARGV[at + 1]); at = at + 2 end
+if ARGV[6] == '1' then redis.call('DEL', KEYS[6]) end
+if ARGV[5] ~= '' then
+  for line in string.gmatch(ARGV[5], '[^\\n]+') do redis.call('LPUSH', KEYS[5], line) end
+  redis.call('LTRIM', KEYS[5], 0, 49)
+  redis.call('EXPIRE', KEYS[5], ARGV[4])
+end
+local rev = redis.call('INCR', KEYS[1])
+redis.call('EXPIRE', KEYS[1], ARGV[4])
+return rev`;
+
 // Undo (Stewards): takes back the newest entry of x: if it's still the one read (UNDO_SCRIPT
 // refuses otherwise, so two undos at once take back one change each), puts the square back
 // as it was and, after a pick, the turn too when it's still where the pick left it.
@@ -371,7 +403,149 @@ export async function readMapForSession(season) {
   const copy = file.boards?.[`s${season}`] || null;
   // The planning channel for turn pings (step 6c), copied to the store when a board opens
   const pingChannel = cleanChannel(file.pings?.channel);
-  return { order, live, copy, pingChannel };
+  // A tag from before a rename, as it is now
+  const register = readRegister(gist);
+  return { order, live, copy, pingChannel, tagNow: (tag) => currentTagFor(register, tag) };
+}
+
+/** A board's keys in the store (the deployment's own, by board). */
+function boardKeys(env, id, now) {
+  const p = keyPrefix(env);
+  return {
+    board: `${p}b:${id}`,
+    changes: `${p}c:${id}`,
+    rev: `${p}r:${id}`,
+    turn: `${p}t:${id}`,
+    log: `${p}l:${id}`,
+    undo: `${p}x:${id}`,
+    here: `${p}h:${id}`,
+    copied: `${p}k:${id}`,
+    follow: `${p}f:${id}`,
+    ping: `${p}ping`, // the planning channel for turn pings (api/_board_pings.js)
+    use: `${p}u:${month(new Date(now))}`,
+  };
+}
+
+/** The board as a page's check would get it, sent to everyone listening (step 6b). */
+async function pushBoard(id, { env, now, deps = {} }) {
+  const cfg = pushConfig(env);
+  if (!cfg) return;
+  const k = boardKeys(env, id, now);
+  const r = await store(
+    [
+      ['GET', k.rev],
+      ['GET', k.board],
+      ['HGETALL', k.changes],
+      ['GET', k.turn],
+      ['LRANGE', k.log, 0, 19],
+      ['LLEN', k.undo],
+    ],
+    { env },
+  );
+  const board = boardOf(
+    parse(r[1]),
+    hashOf(r[2]),
+    parse(r[3]),
+    (r[4] || []).map(parse).filter(Boolean),
+    Number(r[5]) || 0,
+  );
+  const message = { rev: Number(r[0]) || 0, board };
+  await (deps.publish || publishBoard)(cfg, boardChannel(env, id), message);
+}
+
+/** A turn that has just started: its alliance pinged, if a planning channel is chosen. */
+async function pingBoardTurn(season, after, turn, { env, now, deps = {} }) {
+  const [channel] = await store([['GET', boardKeys(env, `s${season}`, now).ping]], { env });
+  if (!channel) return;
+  await pingTurn(
+    { channel, tag: turn.tag, season, turn, round: after.round, mode: after.mode },
+    { env, ...(deps.pings || {}) },
+  );
+}
+
+/** One open board brought up to date with the live map (api/_board_follow.js); true if it was. */
+async function followBoard(season, { env, now, deps, again }) {
+  const id = `s${season}`;
+  const k = boardKeys(env, id, now);
+  const readMap = deps.readMap || readMapForSession;
+  const map = await readMap(season);
+  // A pick may land meanwhile: then the board is read again
+  for (let round = 0; round < 5; round++) {
+    const [rev, metaRaw, changesRaw, turnRaw, undoRaw] = await store(
+      [
+        ['GET', k.rev],
+        ['GET', k.board],
+        ['HGETALL', k.changes],
+        ['GET', k.turn],
+        ['LRANGE', k.undo, 0, 19],
+        ['SET', k.follow, '1', 'EX', again ? FOLLOW_AGAIN : FOLLOW_EVERY],
+      ],
+      { env },
+    );
+    const meta = parse(metaRaw);
+    if (!meta) return false;
+    const before = parse(turnRaw);
+    const next = followMap({ meta, changes: hashOf(changesRaw), turn: before }, map, now);
+    if (!next) return false;
+    const undo = (undoRaw || []).filter((e) => next.stale.includes(parse(e)?.square));
+    const [saved] = await store(
+      [
+        [
+          'EVAL',
+          FOLLOW_SCRIPT,
+          6,
+          k.rev,
+          k.board,
+          k.turn,
+          k.changes,
+          k.log,
+          k.undo,
+          String(rev ?? ''),
+          JSON.stringify(next.meta),
+          next.turn ? JSON.stringify(next.turn) : '',
+          KEEP,
+          next.log.map((e) => JSON.stringify(e)).join('\n'),
+          next.noUndo ? '1' : '',
+          next.gone.length,
+          undo.length,
+          ...next.gone,
+          ...undo,
+          ...Object.entries(next.renamed).flatMap(([s, c]) => [s, JSON.stringify(c)]),
+        ],
+      ],
+      { env },
+    );
+    if (Number(saved) < 0) continue;
+    const jobs = [pushBoard(id, { env, now, deps })];
+    const turn = turnToPing(before, next.turn);
+    if (turn) jobs.push(pingBoardTurn(season, next.turn, turn, { env, now, deps }));
+    await Promise.all(
+      jobs.map((j) => j.catch((err) => console.error('Planning board:', err.message))),
+    );
+    return true;
+  }
+  throw new Error('kept changing while following the live map');
+}
+
+/**
+ * The open boards brought up to date after the site changed the live map, the NAP ranks or a tag
+ * (an accepted proposal, /rank, a rename). Never fails its caller: what was saved is saved, and
+ * a board in use is compared again within the hour anyway.
+ */
+export async function followLiveMap(deps = {}) {
+  const env = deps.env || process.env;
+  const now = deps.now || Date.now();
+  if (!storeConfig(env)) return;
+  try {
+    const open = await store(
+      [1, 2].map((s) => ['EXISTS', boardKeys(env, `s${s}`, now).board]),
+      { env },
+    );
+    for (const season of [1, 2])
+      if (Number(open[season - 1])) await followBoard(season, { env, now, deps, again: true });
+  } catch (err) {
+    console.error('Planning board, live map:', err.message);
+  }
 }
 
 /** Saves a board's copy in the Gist (map-boards.json, by board), leaving the others as they are. */
@@ -443,50 +617,13 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     return res.status(403).json({ error: say('map_session.board_officers'), code: 'officers' });
   }
   const id = `s${season}`;
-  const p = keyPrefix(env);
-  const k = {
-    board: `${p}b:${id}`,
-    changes: `${p}c:${id}`,
-    rev: `${p}r:${id}`,
-    turn: `${p}t:${id}`,
-    log: `${p}l:${id}`,
-    undo: `${p}x:${id}`,
-    here: `${p}h:${id}`,
-    copied: `${p}k:${id}`,
-    ping: `${p}ping`, // the planning channel for turn pings (api/_board_pings.js)
-    use: `${p}u:${month(new Date(now))}`,
-  };
+  const k = boardKeys(env, id, now);
   const run = (cmds) => store(cmds, { env });
   const cfg = pushConfig(env);
   const channel = boardChannel(env, id);
-  // After a change: the board as a page's check would get it, sent to everyone listening
-  // A turn that has just started: its alliance pinged, if a planning channel is chosen
-  track.ping = async (after, turn) => {
-    const [channel] = await run([['GET', k.ping]]);
-    if (!channel) return;
-    await pingTurn(
-      { channel, tag: turn.tag, season, turn, round: after.round, mode: after.mode },
-      { env, ...(deps.pings || {}) },
-    );
-  };
-  track.push = async () => {
-    const r = await run([
-      ['GET', k.rev],
-      ['GET', k.board],
-      ['HGETALL', k.changes],
-      ['GET', k.turn],
-      ['LRANGE', k.log, 0, 19],
-      ['LLEN', k.undo],
-    ]);
-    const board = boardOf(
-      parse(r[1]),
-      hashOf(r[2]),
-      parse(r[3]),
-      (r[4] || []).map(parse).filter(Boolean),
-      Number(r[5]) || 0,
-    );
-    await (deps.publish || publishBoard)(cfg, channel, { rev: Number(r[0]) || 0, board });
-  };
+  // After the answer: the board to everyone listening, and a turn that has just started pinged
+  track.push = () => pushBoard(id, { env, now, deps });
+  track.ping = (after, turn) => pingBoardTurn(season, after, turn, { env, now, deps });
   // A page's token for the board's channel (step 6b): listen and presence only
   if (isGet && input['map-session'] === 'token') {
     if (!cfg) return res.status(503).json({ code: 'no_push' });
@@ -566,10 +703,11 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
   };
 
   try {
-    // One command: the revision, whose turn, and whether today's copy is made
-    let [revRaw, turnRaw, copied] = await run([['MGET', k.rev, k.turn, k.copied]]).then(
-      (r) => r[0],
-    );
+    // One command: the revision, whose turn, whether today's copy is made, and whether it was
+    // compared with the live map in the last hour
+    let [revRaw, turnRaw, copied, compared] = await run([
+      ['MGET', k.rev, k.turn, k.copied, k.follow],
+    ]).then((r) => r[0]);
     let rev = Number(revRaw) || 0;
 
     // Turns whose time ran out since the board was last touched move on now (owner: nobody
@@ -609,6 +747,20 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
         const waitUntil = deps.waitUntil !== undefined ? deps.waitUntil : getWaitUntil();
         if (waitUntil) waitUntil(dailyCopy());
         else await dailyCopy();
+      }
+    }
+
+    // Once an hour while someone uses it: brought up to date with the live map (changes made
+    // outside the site, or read back too early)
+    if (turnRaw && !compared) {
+      const [claimed] = await run([['SET', k.follow, '1', 'NX', 'EX', FOLLOW_AGAIN]]);
+      if (claimed === 'OK') {
+        const job = followBoard(season, { env, now, deps }).catch((err) =>
+          console.error('Planning board, live map:', err.message),
+        );
+        const waitUntil = deps.waitUntil !== undefined ? deps.waitUntil : getWaitUntil();
+        if (waitUntil) waitUntil(job);
+        else await job;
       }
     }
 
@@ -710,7 +862,7 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
           .json({ error: say('map_session.board_month_full'), code: 'month_full' });
       }
       // The alliances' order and the live owners, read once (the checks never read the Gist)
-      const { order, live, copy, pingChannel = '' } = await readMap(season);
+      const { order, live, copy, pingChannel = '', tagNow = (tag) => tag } = await readMap(season);
       // Carrying on from the last closed board: its squares, on today's order and live map
       const fromCopy = input.from === 'copy';
       if (fromCopy && !copy?.changes) {
@@ -718,7 +870,10 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
       }
       const changes = {};
       for (const [square, c] of Object.entries(fromCopy ? copy.changes : {})) {
-        if (validSquare(season, square) && c && validTag(c.to)) changes[square] = c;
+        if (!validSquare(season, square) || !c || !validTag(c.to)) continue;
+        // (one that is on the live map by now isn't a change any more)
+        const to = c.to === 'Unclaimed' ? c.to : tagNow(c.to);
+        if (to !== (live[square] || 'Unclaimed')) changes[square] = { ...c, to };
       }
       const meta = { season, by: { uid: session.uid, name: session.name }, at: now, order, live };
       const facts = boardFacts(season, live, changes);
@@ -735,12 +890,13 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
         ['SET', k.board, JSON.stringify(meta)],
         ['SET', k.turn, JSON.stringify(turn)],
         ['SET', k.copied, '1', 'EX', DAY], // the first copy a day from now
+        ['SET', k.follow, '1', 'EX', FOLLOW_EVERY],
         ...(fields.length ? [['HSET', k.changes, ...fields]] : []),
         ...touch,
         ...(log.length ? [['LPUSH', k.log, ...log]] : []),
         pingChannel ? ['SET', k.ping, pingChannel] : ['DEL', k.ping],
       ]);
-      const revAt = 4 + (fields.length ? 1 : 0);
+      const revAt = 5 + (fields.length ? 1 : 0);
       track.turns = { before: null, after: turn };
       return res.status(200).json({
         rev: Number(r[revAt]),
