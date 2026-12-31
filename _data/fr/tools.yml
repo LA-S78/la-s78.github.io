@@ -2228,6 +2228,7 @@ lantern_engage:
   kind_mallow: Guimauve
   kind_works: Feux d'artifice
   kind_imps: Bataille de boules de neige
+  kind_cracker: Pétards
   kind_dragon: Dragon endormi
   kind_cat: Chat caché
   kind_shadow: À qui est cette ombre ?
@@ -2775,6 +2776,7 @@ lantern:
   pool_winter: Hiver
   pool_winter_note: Dans les scènes de Noël et du Nouvel An
   pool_imps: Bataille de boules de neige
+  pool_cracker: Crackers
   pool_newyear: Nouvel An
   pool_newyear_note: Dans la scène du Nouvel An
   pool_works: Feux d'artifice
@@ -3032,6 +3034,26 @@ lantern:
   frozen_pct: "{pct}% fondu"
   frozen_free: 'La glace a fondu ! +{coins} pièces chacun : {names}.'
   frozen_left: La glace n'a pas fondu à temps. L'autocollant est perdu.
+  cracker_title: Crackers !
+  cracker_free: Il en faut deux ! Tenez-en un, et quelqu'un d'autre tirera l'autre bout. Ils disparaissent {when}.
+  cracker_waits: "{name} en tient un. Tirez l'autre bout ! Ils disparaissent {when}."
+  cracker_holding: Vous en tenez un. Si personne ne le tire, un villageois le fera {when}.
+  cracker_done: Vous avez tiré le vôtre. {name} en tient un pour quelqu'un d'autre.
+  cracker_done_free: Vous avez tiré le vôtre. Quelqu'un d'autre peut en tenir un.
+  cracker_hold_btn: En tenir un
+  cracker_pull_btn: Tirer avec {name}
+  cracker_count: 'Crackers tirés : {n}'
+  cracker_bang: BANG !
+  cracker_villager: Un villageois a tiré le dernier avec {name}.
+  cracker_big: BANG ! La plus grosse moitié, et une couronne
+  cracker_small: BANG ! La plus petite moitié
+  cracker_over: 'Crackers tirés : {n}.'
+  cracker_bigs: 'Les plus grosses moitiés : {names}. +{coins} pièces chacun.'
+  cracker_nobody: Personne n'a tiré de cracker cette fois.
+  cracker_yours_big: 'Un villageois a tiré le vôtre avec vous, et la plus grosse moitié était la vôtre : +{coins} pièces.'
+  cracker_yours_small: 'Un villageois a tiré le vôtre avec vous. Votre moitié : +{coins} pièces.'
+  feed_cracker: "{name} tient un cracker"
+  feed_cracked: "{name} a tiré un cracker"
   feed_handful: "{name} a pris une poignée d'or"
   imps_title: Bataille de boules de neige !
   imps_text: Frappez les diablotins du givre avant qu'ils ne lancent des boules de neige sur le feu {when}.
@@ -3059,6 +3081,7 @@ lantern:
   test_shadow: "« À qui est l'ombre ? » maintenant"
   test_frozen: Autocollant gelé maintenant
   test_imps: Bataille de boules de neige maintenant
+  test_cracker: Crackers maintenant
   test_torches: Lanternes de signalisation maintenant
   test_chest: Coffre scellé maintenant
   test_wipe: Effacer le jeu de test

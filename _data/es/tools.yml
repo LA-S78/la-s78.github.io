@@ -2228,6 +2228,7 @@ lantern_engage:
   kind_mallow: Malvavisco
   kind_works: Fuegos artificiales
   kind_imps: Pelea de bolas de nieve
+  kind_cracker: Galletas
   kind_dragon: Dragón durmiente
   kind_cat: Gato escondido
   kind_shadow: "¿De quién es la sombra?"
@@ -2775,6 +2776,7 @@ lantern:
   pool_winter: Invierno
   pool_winter_note: En las escenas de Navidad y Año Nuevo
   pool_imps: Batalla de bolas de nieve
+  pool_cracker: Crakers
   pool_newyear: Año Nuevo
   pool_newyear_note: En la escena de Año Nuevo
   pool_works: Fuegos artificiales
@@ -3032,6 +3034,26 @@ lantern:
   frozen_pct: "{pct}% derretido"
   frozen_free: "¡El hielo se ha derretido! +{coins} monedas para cada uno: {names}."
   frozen_left: El hielo no se derritió a tiempo. La pegatina se perdió.
+  cracker_title: "¡Crakers!"
+  cracker_free: "¡Se necesitan dos! Sostén uno y alguien más tirará del otro extremo. Se irán {when}."
+  cracker_waits: "{name} está sosteniendo uno. ¡Tira del otro extremo! Se irán {when}."
+  cracker_holding: Estás sosteniendo uno. Si nadie tira de él, un aldeano lo hará {when}.
+  cracker_done: Has tirado del tuyo. {name} está sosteniendo uno para alguien más.
+  cracker_done_free: Has tirado del tuyo. Alguien más puede sostener uno.
+  cracker_hold_btn: Sostener uno
+  cracker_pull_btn: Tirar con {name}
+  cracker_count: 'Crakers tirados: {n}'
+  cracker_bang: "¡BANG!"
+  cracker_villager: Un aldeano tiró del último con {name}.
+  cracker_big: "¡BANG! La mitad más grande y una corona"
+  cracker_small: "¡BANG! La mitad más pequeña"
+  cracker_over: 'Crakers tirados: {n}.'
+  cracker_bigs: 'Las mitades más grandes: {names}. +{coins} monedas cada uno.'
+  cracker_nobody: Nadie tiró de un craker esta vez.
+  cracker_yours_big: 'Un aldeano tiró del tuyo contigo y la mitad más grande fue tuya: +{coins} monedas.'
+  cracker_yours_small: 'Un aldeano tiró del tuyo contigo. Tu mitad: +{coins} monedas.'
+  feed_cracker: "{name} está sosteniendo un craker"
+  feed_cracked: "{name} tiró de un craker"
   feed_handful: "{name} tomó un puñado de oro"
   imps_title: "¡Batalla de bolas de nieve!"
   imps_text: Golpea a los duendes de escarcha antes de que lancen bolas de nieve al fuego {when}.
@@ -3059,6 +3081,7 @@ lantern:
   test_shadow: "¿De quién es la sombra? ahora"
   test_frozen: Pegatina congelada ahora
   test_imps: Batalla de bolas de nieve ahora
+  test_cracker: Crakers ahora
   test_torches: Linternas de señal ahora
   test_chest: Cofre sellado ahora
   test_wipe: Limpiar el juego de prueba

@@ -146,6 +146,7 @@ api_lantern:
   push_dragon: Un dragón duerme junto al fuego. ¡Toma algo de oro antes de que despierte!
   push_shadow: Una sombra se encuentra junto al fuego. ¿De quién será?
   push_frozen: "¡Una pegatina está congelada en hielo! Aviva el fuego para derretirlo."
+  push_cracker: "¡Galletas junto al fuego! Se necesitan dos para romper una."
   push_cat: Un gato se esconde junto al fuego. ¿Puedes encontrarlo?
   push_imps: "¡Duendes de escarcha! Golpéalos antes de que lancen bolas de nieve al fuego."
   push_low: "🔥 El fuego casi se apaga: queda aproximadamente {n} min de aceite. ¡Avívalo!"
@@ -555,6 +556,17 @@ bot_lantern:
   frozen_on: "🧊 **¡Hay una pegatina congelada en el hielo!** Aviva el fuego para derretirlo: el avivado de cada nuevo jugador derrite la mayor parte. Se pierde {when}."
   frozen_free: "🧊 ¡El hielo se ha derretido! 🪙 +{coins} para cada uno: {names}."
   frozen_left: "🧊 El hielo no se derritió a tiempo. La pegatina se perdió."
+  cracker_on: "🎉 **¡Crakers!** Se necesitan dos personas para tirar de uno, una vez cada uno. La mitad más grande tiene más monedas, una corona de papel y quizás una pegatina. Desaparecen {when}."
+  cracker_waits: "**{name} está ofreciendo uno.** ¡Tira del otro extremo!"
+  cracker_free: Ofrece uno, y alguien más tirará del otro extremo.
+  cracker_last: "💥 ¡BANG! {a} y {b} tiraron de uno, y {name} se quedó con la mitad más grande."
+  cracker_over: "🎉 Crackers tirados: {n}."
+  cracker_bigs: "Las mitades más grandes: {names}. 🪙 +{coins} cada uno."
+  cracker_nobody: "🎉 Nadie tiró de un cracker esta vez."
+  cracker_hold_btn: Ofrecer uno
+  cracker_pull_btn: Tirar con {name}
+  cracker_already: "🎉 Ya has tirado del tuyo. ¡Los demás son para otra persona!"
+  cracker_holding: "🎉 Estás ofreciendo uno. ¡Alguien más tiene que tirar del otro extremo!"
   cat_already: "🐈 Ya has elegido. ¡Ahora espera a que salga el gato!"
   imps_on: "❄️ **¡Pelea de bolas de nieve!** Golpea a los duendes de escarcha antes de que lancen bolas de nieve al fuego {when}. Tienes {balls} bolas de nieve."
   imps_all: "❄️ ¡Todos los duendes de escarcha fueron enviados lejos! 🪙 +{coins} para cada uno para {names}."
@@ -964,6 +976,9 @@ bot_lantern:
   n_wish_sticker: "🌠 Tu deseo se hizo realidad: ¡una pegatina! · +{xp} XP"
   n_hoard: "🐉 No se despertó: 🪙 +{coins} · +{xp} XP"
   n_hoard_sticker: "🐉 No se despertó, ¡y había una pegatina entre el oro! 🪙 +{coins} · +{xp} XP"
+  n_cracker_held: "🎉 Estás ofreciendo un cracker. Cuando alguien tire del otro extremo, ¡ambos recibirán algo!"
+  n_cracker_big: "💥 ¡BANG! Obtuviste la mitad más grande y una corona de papel: 🪙 +{coins} · +{xp} XP"
+  n_cracker_small: "💥 ¡BANG! Obtuviste la mitad más pequeña: 🪙 +{coins} · +{xp} XP"
   n_shadow: "👤 Has elegido {pick}. ¡La respuesta llega cuando se acabe el tiempo! +{xp} XP"
   n_melt_first: "🧊 ¡El hielo está derretido al {pct}%! +{xp} XP"
   n_melt: "🧊 ¡El hielo está derretido al {pct}%!"
@@ -1269,6 +1284,7 @@ bot_practice:
   kind_shadow: "¿De quién es la sombra?"
   kind_frozen: Pegatina congelada
   kind_imps: Batalla de bolas de nieve
+  kind_cracker: Galletas
   kind_works: Fuegos artificiales
   kind_sticker: Pegatina caída
   kind_sparks: Ronda de chispas

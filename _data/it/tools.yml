@@ -2228,6 +2228,7 @@ lantern_engage:
   kind_mallow: Marshmallow
   kind_works: Fuochi d'artificio
   kind_imps: Battaglia a palle di neve
+  kind_cracker: Cracker
   kind_dragon: Drago dormiente
   kind_cat: Gatto nascosto
   kind_shadow: Di chi è l'ombra?
@@ -2775,6 +2776,7 @@ lantern:
   pool_winter: Inverno
   pool_winter_note: Nelle scene di Natale e Capodanno
   pool_imps: Battaglia a palle di neve
+  pool_cracker: Crackers
   pool_newyear: Capodanno
   pool_newyear_note: Nella scena di Capodanno
   pool_works: Fuochi d'artificio
@@ -3032,6 +3034,26 @@ lantern:
   frozen_pct: "{pct}% sciolto"
   frozen_free: 'Il ghiaccio si è sciolto! +{coins} monete ciascuno: {names}.'
   frozen_left: Il ghiaccio non si è sciolto in tempo. L'adesivo è andato perduto.
+  cracker_title: Crackers!
+  cracker_free: Servono due persone! Tienine uno, e qualcun altro tirerà l'altra estremità. Svaniscono {when}.
+  cracker_waits: "{name} ne sta tenendo uno. Tira l'altra estremità! Svaniscono {when}."
+  cracker_holding: Ne stai tenendo uno. Se nessuno lo tira, un villico lo farà {when}.
+  cracker_done: Hai tirato il tuo. {name} ne sta tenendo uno per qualcun altro.
+  cracker_done_free: Hai tirato il tuo. Qualcun altro può tenerne uno.
+  cracker_hold_btn: Tienine uno
+  cracker_pull_btn: Tira con {name}
+  cracker_count: 'Crackers tirati: {n}'
+  cracker_bang: BANG!
+  cracker_villager: Un villico ha tirato l'ultimo con {name}.
+  cracker_big: BANG! La metà più grande e una corona
+  cracker_small: BANG! La metà più piccola
+  cracker_over: 'Crackers tirati: {n}.'
+  cracker_bigs: 'Le metà più grandi: {names}. +{coins} monete ciascuno.'
+  cracker_nobody: Nessuno ha tirato un cracker questa volta.
+  cracker_yours_big: 'Un villico ha tirato il tuo con te, e la metà più grande era la tua: +{coins} monete.'
+  cracker_yours_small: 'Un villico ha tirato il tuo con te. La tua metà: +{coins} monete.'
+  feed_cracker: "{name} sta tenendo un cracker"
+  feed_cracked: "{name} ha tirato un cracker"
   feed_handful: "{name} ha preso una manciata d'oro"
   imps_title: Battaglia a palle di neve!
   imps_text: Colpisci i folletti del gelo prima che lancino palle di neve sul fuoco {when}.
@@ -3059,6 +3081,7 @@ lantern:
   test_shadow: "«Di chi è l'ombra?» ora"
   test_frozen: Adesivo congelato ora
   test_imps: Battaglia a palle di neve ora
+  test_cracker: Crackers ora
   test_torches: Lanterne di segnalazione ora
   test_chest: Scrigno sigillato ora
   test_wipe: Azzera il gioco di test

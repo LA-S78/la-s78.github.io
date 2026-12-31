@@ -2249,6 +2249,7 @@ lantern_engage:
   kind_mallow: Маршмеллоу
   kind_works: Фейерверк
   kind_imps: Снежки
+  kind_cracker: Крекеры
   kind_dragon: Спящий дракон
   kind_cat: Прячущийся кот
   kind_shadow: Чья тень?
@@ -2797,6 +2798,7 @@ lantern:
   pool_winter: Зима
   pool_winter_note: В сценах «Рождество» и «Новый год»
   pool_imps: Игра в снежки
+  pool_cracker: Хлопушки
   pool_newyear: Новый год
   pool_newyear_note: В сцене «Новый год»
   pool_works: Фейерверки
@@ -3057,6 +3059,26 @@ lantern:
   frozen_pct: 'Растоплено: {pct}%'
   frozen_free: 'Лед растаял! +{coins} монет каждому: {names}.'
   frozen_left: Лед не успел растаять вовремя. Наклейка утеряна.
+  cracker_title: Хлопушки!
+  cracker_free: Нужны двое! Предложите свою, и кто-то другой потянет за второй конец. Они исчезнут {when}.
+  cracker_waits: "{name} держит хлопушку. Потяните за другой конец! Они исчезнут {when}."
+  cracker_holding: Вы держите хлопушку. Если никто не потянет, ее заберет житель деревни {when}.
+  cracker_done: Вы потянули свою. {name} держит хлопушку для кого-то еще.
+  cracker_done_free: Вы потянули свою. Кто-то другой может предложить свою.
+  cracker_hold_btn: Предложить хлопушку
+  cracker_pull_btn: Потянуть с {name}
+  cracker_count: 'Хлопушек взорвано: {n}'
+  cracker_bang: БАБАХ!
+  cracker_villager: Житель деревни потянул последнюю вместе с {name}.
+  cracker_big: БАБАХ! Большая половинка и корона
+  cracker_small: БАБАХ! Меньшая половинка
+  cracker_over: 'Хлопушек взорвано: {n}.'
+  cracker_bigs: 'Большие половинки: {names}. +{coins} монет каждому.'
+  cracker_nobody: В этот раз никто не взорвал хлопушку.
+  cracker_yours_big: 'Житель деревни потянул вашу хлопушку, и вам досталась большая половинка: +{coins} монет.'
+  cracker_yours_small: 'Житель деревни потянул вашу хлопушку. Ваша половинка: +{coins} монет.'
+  feed_cracker: "{name} держит хлопушку"
+  feed_cracked: "{name} взорвал(а) хлопушку"
   feed_handful: "{name} взял(а) горсть золота"
   imps_title: Игра в снежки!
   imps_text: Поразите морозных бесов, прежде чем они закидают огонь снежками {when}.
@@ -3084,6 +3106,7 @@ lantern:
   test_shadow: "«Чья тень?» сейчас"
   test_frozen: Замороженная наклейка сейчас
   test_imps: Игра в снежки сейчас
+  test_cracker: Хлопушки сейчас
   test_torches: Сигнальные фонари сейчас
   test_chest: Запечатанный сундук сейчас
   test_wipe: Сбросить тестовую игру
