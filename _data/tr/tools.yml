@@ -2708,6 +2708,20 @@ lantern:
   filter_none: Burada gösterilecek çıkartma yok. Albümün başka bir bölümünü seçin veya Sahip olunanlar filtresini kapatın.
   heroes_note: 'Last Asylum''un kendi kahramanları: aynı ateşten düşerler ve albümünüze sayılırlar.'
   extras_note: 'Oyuncu değiller, sadece saklamaya değer şeyler: aynı ateşten düşerler ve albümünüze sayılırlar.'
+  album_sides: Çıkartmalar veya damgalar
+  side_stickers: Çıkartmalar
+  side_stamps: Damgalar
+  stamps_dot: "{name}: yeni bir damga"
+  stamps_note: Damgasını kazanmak için o gün ateşi körükleyin. Kaçırılan bir damga bir daha gelmez, ancak her yılın kendi damgası vardır.
+  stamp_name: "{name} {year}"
+  stamp_missed: Kaçırıldı
+  stamp_today: 'Bugün: ateşi körükle'
+  stamp_ahead: henüz değil
+  stamp_new: "📮 **Yeni damga: {name}** · Albümünüzde, Damgalar bölümünde"
+  stamp_for: "{date} tarihinde ateşi körüklediğiniz için"
+  stamp_never: Bu damga bir daha asla verilmeyecek.
+  stamp_players_one: "{n} oyuncuda var."
+  stamp_players_other: "{n} oyuncuda var."
   achieve_title: Başarılar
   achieve_level: Seviye {level}
   achieve_need_relights: "{n} yeniden yakma"

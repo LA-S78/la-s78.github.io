@@ -2708,6 +2708,20 @@ lantern:
   filter_none: Aucun autocollant à afficher ici. Choisissez une autre partie de l'album ou désactivez « Possédé ».
   heroes_note: 'Les héros de Last Asylum : ils tombent du même feu et comptent pour votre album.'
   extras_note: 'Pas des joueurs, juste des objets à garder : ils tombent du même feu et comptent pour votre album.'
+  album_sides: Autocollants ou timbres
+  side_stickers: Autocollants
+  side_stamps: Timbres
+  stamps_dot: "{name} : un nouveau timbre"
+  stamps_note: Alimentez le feu le jour J pour gagner son timbre. Un timbre manqué ne revient jamais, mais chaque année a les siens.
+  stamp_name: "{name} {year}"
+  stamp_missed: Manqué
+  stamp_today: 'Aujourd''hui : alimentez le feu'
+  stamp_ahead: pas encore
+  stamp_new: "📮 **Nouveau timbre : {name}** · Il se trouve dans votre album, sous Timbres"
+  stamp_for: Pour avoir alimenté le feu le {date}
+  stamp_never: Ce timbre ne sera plus jamais distribué.
+  stamp_players_one: "{n} joueur l'a."
+  stamp_players_other: "{n} joueurs l'ont."
   achieve_title: Succès
   achieve_level: Niveau {level}
   achieve_need_relights: "{n} rallumages"

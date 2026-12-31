@@ -2708,6 +2708,20 @@ lantern:
   filter_none: No hay pegatinas para mostrar aquí. Elige otra parte del álbum o desactiva En propiedad.
   heroes_note: 'Héroes propios de Last Asylum: caen del mismo fuego y cuentan para tu álbum.'
   extras_note: 'No son jugadores, solo cosas que vale la pena guardar: caen del mismo fuego y cuentan para tu álbum.'
+  album_sides: Pegatinas o sellos
+  side_stickers: Pegatinas
+  side_stamps: Sellos
+  stamps_dot: "{name}: un sello nuevo"
+  stamps_note: Aviva el fuego ese día para ganar su sello. El que se pierde nunca vuelve, pero cada año tiene el suyo.
+  stamp_name: "{name} {year}"
+  stamp_missed: Perdido
+  stamp_today: 'Hoy: aviva el fuego'
+  stamp_ahead: todavía no
+  stamp_new: "📮 **Sello nuevo: {name}** · Está en tu álbum, en Sellos"
+  stamp_for: Por avivar el fuego el {date}
+  stamp_never: Este sello nunca se volverá a dar.
+  stamp_players_one: "{n} jugador lo tiene."
+  stamp_players_other: "{n} jugadores lo tienen."
   achieve_title: Logros
   achieve_level: Nivel {level}
   achieve_need_relights: "{n} reencendidos"

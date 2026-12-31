@@ -623,6 +623,13 @@ bot_lantern:
   album_era: "⏳ **Çağ {n}**"
   album_fire: "🔥 **Ateş oyunu**"
   album_achievements: "🏆 **Başarılar**"
+  stamps_line: "📮 Damgalar: {names}"
+  stamp_first: İlk Körükleme
+  stamp_spring: Baharın İlk Günü
+  stamp_midsummer: Yaz Ortası
+  stamp_halloween: Cadılar Bayramı
+  stamp_birthday: Fener'in Doğum Günü
+  stamp_christmas: Noel
   album_achieve_locked: "🔒 Seviye {level}"
   book_jump: Şuraya git…
   book_spread: "{total} üzerinden {n}. sayfa"

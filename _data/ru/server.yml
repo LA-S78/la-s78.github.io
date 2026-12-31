@@ -627,6 +627,13 @@ bot_lantern:
   album_era: "⏳ **Эра {n}**"
   album_fire: "🔥 **Игра с огнем**"
   album_achievements: "🏆 **Достижения**"
+  stamps_line: "📮 Печати: {names}"
+  stamp_first: Первая подпитка
+  stamp_spring: Первый день весны
+  stamp_midsummer: Середина лета
+  stamp_halloween: Хэллоуин
+  stamp_birthday: День рождения фонаря
+  stamp_christmas: Рождество
   album_achieve_locked: "🔒 Уровень {level}"
   book_jump: Перейти к…
   book_spread: Разворот {n} из {total}

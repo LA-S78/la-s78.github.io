@@ -2708,6 +2708,20 @@ lantern:
   filter_none: Nessun adesivo da mostrare. Scegli un'altra parte dell'album o disattiva Posseduti.
   heroes_note: 'Eroi di Last Asylum: cadono dallo stesso fuoco e contano per il tuo album.'
   extras_note: 'Non giocatori, solo cose che vale la pena tenere: cadono dallo stesso fuoco e contano per il tuo album.'
+  album_sides: Adesivi o francobolli
+  side_stickers: Adesivi
+  side_stamps: Francobolli
+  stamps_dot: "{name}: un nuovo francobollo"
+  stamps_note: Alimenta il fuoco nel giorno giusto per guadagnare il suo francobollo. Uno mancato non torna più, ma ogni anno ha il suo.
+  stamp_name: "{name} {year}"
+  stamp_missed: Perso
+  stamp_today: 'Oggi: alimenta il fuoco'
+  stamp_ahead: non ancora
+  stamp_new: "📮 **Nuovo francobollo: {name}** · È nel tuo album, sotto Francobolli"
+  stamp_for: Per aver alimentato il fuoco il {date}
+  stamp_never: Questo francobollo non verrà mai più dato.
+  stamp_players_one: "{n} giocatore lo possiede."
+  stamp_players_other: "{n} giocatori lo possiedono."
   achieve_title: Obiettivi
   achieve_level: Livello {level}
   achieve_need_relights: "{n} riaccensioni"

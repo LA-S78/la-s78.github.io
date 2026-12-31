@@ -623,6 +623,13 @@ bot_lantern:
   album_era: "⏳ **Era {n}**"
   album_fire: "🔥 **Juego de fuego**"
   album_achievements: "🏆 **Logros**"
+  stamps_line: "📮 Sellos: {names}"
+  stamp_first: Primer avivado
+  stamp_spring: Primer día de primavera
+  stamp_midsummer: Pleno verano
+  stamp_halloween: Halloween
+  stamp_birthday: Cumpleaños de la Linterna
+  stamp_christmas: Navidad
   album_achieve_locked: "🔒 Nivel {level}"
   book_jump: Ir a…
   book_spread: Extensión {n} de {total}

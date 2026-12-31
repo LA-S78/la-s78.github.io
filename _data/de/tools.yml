@@ -2708,6 +2708,20 @@ lantern:
   filter_none: Keine Sticker zum Anzeigen hier. Wähle einen anderen Teil des Albums oder schalte 'Besessen' aus.
   heroes_note: 'Die eigenen Helden aus Last Asylum: sie fallen vom selben Feuer und zählen für dein Album.'
   extras_note: 'Keine Spieler, einfach Dinge, die man behalten sollte: sie fallen vom selben Feuer und zählen für dein Album.'
+  album_sides: Sticker oder Briefmarken
+  side_stickers: Sticker
+  side_stamps: Briefmarken
+  stamps_dot: "{name}: eine neue Briefmarke"
+  stamps_note: Schüre das Feuer an diesem Tag, um die Briefmarke zu erhalten. Eine verpasste kommt nie zurück, aber jedes Jahr hat seine eigene.
+  stamp_name: "{name} {year}"
+  stamp_missed: Verpasst
+  stamp_today: 'Heute: Feuer schüren'
+  stamp_ahead: noch nicht
+  stamp_new: "📮 **Neue Briefmarke: {name}** · Sie ist in deinem Album unter Briefmarken"
+  stamp_for: Für das Schüren des Feuers am {date}
+  stamp_never: Diese Briefmarke wird nie wieder vergeben.
+  stamp_players_one: "{n} Spieler hat sie."
+  stamp_players_other: "{n} Spieler haben sie."
   achieve_title: Erfolge
   achieve_level: Stufe {level}
   achieve_need_relights: "{n} Neuentzündungen"
