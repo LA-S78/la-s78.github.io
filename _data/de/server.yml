@@ -1119,12 +1119,6 @@ bot_rewards:
   reset_denied: "⛔ **Zugriff verweigert:** Nur Königreichs-Stewards können Nominierungen löschen."
   nothing_to_clear: "🔒 Gerade ist kein Belohnungszeitraum offen, es gibt also nichts zu löschen."
   cleared_title: "🔄 Nominierungen gelöscht — {week}"
-  cleared_text: |-
-    **{name}** hat die Listen aller Allianzen für diese Woche gelöscht.
-
-    • Anführer können mit `/nominate` neue Listen schicken.
-    • Die Belohnungen schließen: {closes}.
-    • Erinnere den König daran, in der Konsole die **Checkliste zurückzusetzen**.
   none_eligible: "⚠️ Nach dem aktuellen Belohnungsplan bekommt gerade keine Allianz Truhen."
   tag_buyout: " 🛡️ [Kriegsabfindung]"
   tag_funds: " ⚖️ [Zahlt Kriegsabfindung]"

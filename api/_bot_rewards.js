@@ -393,7 +393,7 @@ export async function handleRewardsCommand(ctx) {
             {
               title: say('bot_rewards.cleared_title', { week: weekName(period.week) }),
               color: 0xb8975a,
-              description: say('bot_rewards.cleared_text', {
+              description: say('bot_rewards.cleared_note', {
                 name: username,
                 closes: `<t:${unix(period.closesAt)}:F>`,
               }),

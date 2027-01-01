@@ -1145,7 +1145,7 @@ bot_rewards:
   reset_denied: "⛔ **Access Denied:** Only designated Kingdom Stewards can clear nominations."
   nothing_to_clear: "🔒 No reward period is open, so there is nothing to clear."
   cleared_title: "🔄 Nominations Cleared — {week}"
-  cleared_text: "All alliances' lists for this week were cleared by **{name}**.\n\n• Leaders can send new lists with `/nominate`.\n• Rewards close {closes}.\n• Remind the King to hit **Reset Checklist** on the console."
+  cleared_note: "All alliances' lists for this week were cleared by **{name}**.\n\n• Leaders can send new lists with `/nominate`.\n• Rewards close {closes}.\n• The King's checklist has started afresh."
   none_eligible: "⚠️ No alliances are currently eligible under the active rewards plan."
   tag_buyout: " 🛡️ [Buyout]"
   tag_funds: " ⚖️ [Funds buyout]"
