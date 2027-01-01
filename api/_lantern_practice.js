@@ -117,6 +117,14 @@ export const PRACTICE = [
 const kindOf = (id) => PRACTICE.find((x) => x.id === id);
 const sceneOf = (id) => kindOf(id)?.scene || 'courtyard';
 
+/**
+ * The stickers a practice shows or gives (owner, 2027-01-01): a few of the game's own heroes, so that
+ * playing it over and over doesn't show every sticker there is, or teach the real shadows. Each has a
+ * clear outline (PLAIN, api/_lantern_shade.js).
+ */
+const DEMO_IDS = ['coffeekafa', 'durant', 'william', 'robin', 'claire', 'celia', 'stellar', 'ash'];
+export const DEMO = STICKERS.filter((s) => DEMO_IDS.includes(s.id));
+
 /** The pretend players: no Discord ID, so none is ever taken for a real one. */
 const PRETEND = ['Pip', 'Juno', 'Bram', 'Wren'].map((n) => ({
   uid: `pretend:${n}`,
@@ -173,7 +181,7 @@ export function startPractice(kind, { uid, now, rand = Math.random }) {
     return { ...s, seed: Math.floor(rand() * 2 ** 31), start: 0, caught: {}, people: {} };
   let b = { ...newBeacon(), fuel: 70, at: now, litSince: now };
   if (kind === 'sticker') return { ...s, b, falls: now + within(FALL_MS, rand) };
-  const event = startEvent(b, kind, { now, rand });
+  const event = startEvent(b, kind, { now, rand, stickers: DEMO, shadows: DEMO });
   b = { ...b, event: { ...event, until: Math.min(event.until, now + LONGEST_MS) } };
   if (kind === 'mallow') {
     const golden = within(MALLOW.golden, rand);
@@ -184,9 +192,10 @@ export function startPractice(kind, { uid, now, rand = Math.random }) {
   // The dragon: up to three have been before, so each time it's as awake as another
   if (kind === 'dragon')
     for (const who of PRETEND.slice(0, Math.floor(rand() * 4)))
-      b = applyHoard(b, { ...who, now, rand: () => 0.99 }).beacon || b;
+      b = applyHoard(b, { ...who, now, rand: () => 0.99, stickers: DEMO }).beacon || b;
   // The crackers: every other time one of them holds one out already
-  if (kind === 'cracker' && rand() < 0.5) b = applyCracker(b, { ...PRETEND[0], now }).beacon;
+  if (kind === 'cracker' && rand() < 0.5)
+    b = applyCracker(b, { ...PRETEND[0], now, stickers: DEMO }).beacon;
   // The gift swap: two of theirs are in the pile
   if (kind === 'swap')
     PRETEND.slice(0, 2).forEach((p, i) => {
@@ -243,7 +252,7 @@ export function pressPractice(s, action, { uid, name, spot, now, rand = Math.ran
     spot,
     now,
     rand,
-    stickers: STICKERS,
+    stickers: DEMO,
     n: CARAVAN_CHIP,
   });
   if (!beacon) return { out };
@@ -273,7 +282,8 @@ export function finish(s, now, rand = Math.random) {
   let b = s.b;
   // Each in turn, as long as the event is on (`act`: what one does)
   const all = (act, who = PRETEND) => {
-    for (const p of who) if (eventOn(b, now)) b = act({ ...p, now, rand })?.beacon || b;
+    for (const p of who)
+      if (eventOn(b, now)) b = act({ ...p, now, rand, stickers: DEMO })?.beacon || b;
   };
   const end = () => {
     if (eventOn(b, now)) b = { ...b, event: { ...b.event, until: now } };
@@ -298,7 +308,7 @@ export function finish(s, now, rand = Math.random) {
   if (s.kind === 'works') {
     all((p) => applyRocket(b, { ...p, spot: Math.floor(rand() * WORKS_COLOURS.length) }));
     end();
-    b = flownWorks(b, now, { rand }) || b;
+    b = flownWorks(b, now, { rand, stickers: DEMO }) || b;
   }
   if (['cat', 'shadow'].includes(s.kind)) {
     // (four places, and four names)
@@ -308,14 +318,14 @@ export function finish(s, now, rand = Math.random) {
       PRETEND.slice(0, 2),
     );
     end();
-    b = flownWorks(b, now, { rand }) || b;
+    b = flownWorks(b, now, { rand, stickers: DEMO }) || b;
   }
   if (s.kind === 'imps') {
     for (let i = 0; i < 3; i++)
       all((p) => applySnowball(b, { ...p, spot: b.event.gone.findIndex((g) => !g) }));
     if (eventOn(b, now)) {
       end();
-      b = overImps(b, now, { rand });
+      b = overImps(b, now, { rand, stickers: DEMO });
     }
     if (b.event.gone.length !== IMPS_COLOURS.length) return null;
   }
@@ -327,17 +337,17 @@ export function finish(s, now, rand = Math.random) {
     all((p) => applyCracker(b, p), free.slice(0, holder ? 1 : 2));
     if (theirs && !b.event.holder) return { ...s, b, touched: now, n: s.n + 1 };
     end();
-    b = overCrackers(b, now, { rand });
+    b = overCrackers(b, now, { rand, stickers: DEMO });
   }
   if (s.kind === 'swap') {
     all((p) => applySwap(b, { ...p, spot: Math.floor(rand() * SWAP_WRAPS.length) }));
     end();
-    b = overSwap(b, now, { rand });
+    b = overSwap(b, now, { rand, stickers: DEMO });
   }
   if (s.kind === 'dragon' && !b.event.rode) {
     // Now and then one of them rides it off, as Kek does: then its gold is there to be taken
     if (rand() < 0.25) {
-      b = applyHoard(b, { ...PRETEND[3], rider: true, now, rand }).beacon || b;
+      b = applyHoard(b, { ...PRETEND[3], rider: true, now, rand, stickers: DEMO }).beacon || b;
       return { ...s, b, touched: now, n: s.n + 1 };
     }
     all((p) => applyHoard(b, p));
@@ -349,7 +359,7 @@ export function finish(s, now, rand = Math.random) {
 /** The sticker falls (`fallen`), or is claimed by this player: the note after it, or null. */
 export const fallen = (s, now, rand = Math.random) =>
   s?.kind === 'sticker' && !s.drop
-    ? { ...s, drop: rollSticker(rand, STICKERS).id, touched: now, n: s.n + 1 }
+    ? { ...s, drop: rollSticker(rand, DEMO).id, touched: now, n: s.n + 1 }
     : null;
 export const claimed = (s, { uid, name, now }) =>
   s?.kind === 'sticker' && s.drop && !s.claimed

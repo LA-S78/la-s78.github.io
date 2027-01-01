@@ -993,7 +993,11 @@ export function relitEvent(ev, b, now) {
 
 /** A new event of this kind on the beacon (pure). `rand`: the thief's barrel, the torches'
  * start, when the marshmallow burns, the sticker in the ice. `stickers`: with today's rarities. */
-export function startEvent(b, kind, { now, rand = Math.random, stickers = STICKERS }) {
+export function startEvent(
+  b,
+  kind,
+  { now, rand = Math.random, stickers = STICKERS, shadows = STICKERS },
+) {
   const base = { kind, at: now };
   if (kind === 'chest') {
     const code = Array.from({ length: CHEST_DIALS }, () =>
@@ -1026,7 +1030,7 @@ export function startEvent(b, kind, { now, rand = Math.random, stickers = STICKE
     return { ...base, until: now + CAT_MS, home, peeks: catPeeks(home, rand), by: [] };
   }
   if (kind === 'shadow') {
-    const { four, home } = pickShadow({ rand });
+    const { four, home } = pickShadow({ rand, stickers: shadows });
     return { ...base, until: now + SHADOW_MS, four, home, code: shadeCode(four[home].id), by: [] };
   }
   if (kind === 'frozen') {
