@@ -7749,7 +7749,10 @@ button.ln-stamp-art:focus-visible {
    that sat loose on the pane gets a box, and the gaps between boxes are all the same. */
 @media (max-width: 640px) {
   #ln-app.content-pane {
-    margin: 8px -6px 0;
+    /* (as wide as the screen allows, the same space each side) */
+    width: auto;
+    max-width: none;
+    margin: 8px -4px 0;
     padding: 0;
     border: 0;
     border-radius: 0;
@@ -7760,10 +7763,15 @@ button.ln-stamp-art:focus-visible {
   }
   #ln-app {
     --ln-box: color-mix(in srgb, var(--card-bg-solid, var(--surface-card)) 95%, transparent);
-    --ln-gap: 8px;
+    --ln-gap: 12px;
   }
+  /* No shadows round the boxes: in gaps this narrow they ran into each other and read as a
+     dark, see-through band joining the boxes (owner, 2027-01-01) */
   #ln-app .ln-frame {
     padding: 10px 10px 12px;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 232, 185, 0.06),
+      inset 0 0 38px rgba(0, 0, 0, 0.45);
   }
   #ln-app .ln-frame::before {
     inset: 4px;
@@ -7792,7 +7800,6 @@ button.ln-stamp-art:focus-visible {
   #ln-app .ln-shop {
     margin-top: var(--ln-gap);
     background: var(--ln-box);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   }
   /* The album's title, count and switches were loose on the pane: a box of their own, the
      book under it */
@@ -7804,7 +7811,6 @@ button.ln-stamp-art:focus-visible {
     border-radius: 12px;
     border: 1px solid color-mix(in srgb, var(--ln-brass) 35%, var(--border-color));
     background: var(--ln-box);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     margin-bottom: var(--ln-gap);
   }
   #ln-app .ln-support {
