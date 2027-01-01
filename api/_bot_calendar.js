@@ -44,6 +44,9 @@ export async function handleCalendarCommand(ctx) {
     alliances,
     botToken,
   });
+  // An alliance's events are for its signed-in members (api/_calendar_access.js): the link
+  // carries no key, so the page asks for sign-in (owner, 2027-01-01: "always ask for sign in,
+  // for now")
   const calendarUrl = (tag) =>
     `${siteOrigin(resolvedHost)}/calendar.html${tag ? `?alliance=${encodeURIComponent(tag)}` : ''}`;
   const button = (label, url) => ({

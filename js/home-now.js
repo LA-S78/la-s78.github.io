@@ -147,7 +147,9 @@ async function load(url) {
     draw();
   };
   try {
-    const fresh = fetch(url);
+    // An alliance's events are sent only to its signed-in members (api/_calendar_access.js)
+    const pass = url.includes('?alliance=') ? localStorage.getItem('auth-session') : null;
+    const fresh = fetch(url, pass ? { headers: { Authorization: `Bearer ${pass}` } } : {});
     if (shown?.url === url) draw();
     else
       savedAt = await showSavedWhileLoading(url, fresh, el, async (saved) =>
