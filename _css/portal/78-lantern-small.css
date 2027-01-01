@@ -1,0 +1,162 @@
+/* Keep the Lantern Lit in Discord's small views (owner, 2027-01-01; js/lantern-small.js): the
+   fire filling the view, the oil along its foot, and Stoke where Discord lets it be pressed
+   (html[data-small='press']). */
+
+/* Everything beside the game's box goes, and what it stands in adds no room of its own (nor a
+   filter or transform, which would hold the fixed box inside it) */
+html[data-small],
+html[data-small] body {
+  overflow: hidden !important;
+}
+html[data-small] .ln-small-path {
+  display: block !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: #0d0b0a !important;
+  filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transform: none !important;
+  animation: none !important;
+  contain: none !important;
+}
+html[data-small] .ln-small-path::before,
+html[data-small] .ln-small-path::after,
+html[data-small] .ln-small-path > :not(.ln-small-path, #ln-app) {
+  display: none !important;
+}
+
+html[data-small] #ln-app {
+  /* The scene is 4 by 3: as large as covers the view */
+  --ln-small-h: max(75vw, 100vh);
+  --ln-small-top: calc((100vh - var(--ln-small-h)) * 0.68);
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #0d0b0a;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transform: none;
+}
+html[data-small] #ln-app :is(#ln-body:not([hidden]), .ln-frame, .ln-fuel, .ln-fuel-meta) {
+  display: contents;
+}
+html[data-small] #ln-body > :not(.ln-frame),
+html[data-small] .ln-frame::before,
+html[data-small] .ln-frame > :not(.ln-stage, .ln-fuel, .ln-stoke, .ln-toast[data-tone='bad']),
+html[data-small] .ln-burn,
+html[data-small] .ln-names,
+html[data-small] .ln-feed,
+html[data-small] .ln-others,
+html[data-small] .ln-round,
+html[data-small] .ln-drop-sub,
+html[data-small='look'] #ln-app .ln-stoke {
+  display: none !important;
+}
+
+html[data-small] #ln-app .ln-stage {
+  position: absolute;
+  top: var(--ln-small-top);
+  left: 50%;
+  width: calc(var(--ln-small-h) * 4 / 3);
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  transform: translateX(-50%);
+  /* Looked at only: the fire is a button too, and a press meant to move the window would stoke */
+  pointer-events: none;
+}
+html[data-small] #ln-app .ln-stage::before {
+  border-radius: 0;
+}
+/* No scene: the brazier by itself, whole */
+html[data-small] #ln-app:not(.has-scene) {
+  --ln-small-top: 0px;
+}
+html[data-small] #ln-app:not(.has-scene) .ln-stage {
+  width: min(100vw, 84.4vh);
+}
+/* A waiting sticker: a sign, pressed in the full view */
+html[data-small] #ln-app .ln-drop {
+  /* (from the view's top, not the scene's, which starts above it) */
+  top: calc(6px - var(--ln-small-top));
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  flex-direction: row;
+  max-width: none;
+  padding: 4px 10px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: none;
+}
+html[data-small] .ln-drop .ui-ic {
+  width: 16px;
+  height: 16px;
+}
+
+/* A shade under the oil and its number */
+html[data-small] #ln-app::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 64px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  pointer-events: none;
+}
+html[data-small] .ln-oil {
+  position: absolute;
+  bottom: 22px;
+  left: 10px;
+  z-index: 6;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  color: #ffe9c2;
+  text-shadow: 0 1px 3px #000;
+}
+html[data-small] #ln-app .ln-track {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  left: 10px;
+  z-index: 6;
+  height: 10px;
+  margin: 0;
+}
+html[data-small] #ln-app .ln-stoke {
+  position: absolute;
+  right: 10px;
+  bottom: 26px;
+  z-index: 7;
+  width: auto;
+  max-width: 62vw;
+  min-height: 36px;
+  margin: 0;
+  padding: 5px 14px;
+  font-size: 0.85rem;
+  line-height: 1.15;
+}
+/* A stoke that failed says so; every other notice waits for the full view */
+html[data-small] #ln-app .ln-toast[data-tone='bad']:not(:empty) {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  left: 6px;
+  z-index: 8;
+  max-height: 60vh;
+  margin: 0;
+  overflow: auto;
+  background: #1a1210;
+  font-size: 0.8rem;
+}
