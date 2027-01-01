@@ -16,7 +16,6 @@ alliance_page:
     text: "Akademie von "
   nap_ranks:
     title: "NAP-Ränge"
-    text: "Die aktuelle Top-4-Allianz-Hierarchie innerhalb des NAP:"
   nap_territory:
     title: "NAP-Gebiet"
   blacklist:

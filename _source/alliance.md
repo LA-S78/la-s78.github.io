@@ -52,7 +52,7 @@ nav_id: "nap-ranks"
 
   <div class="content-pane-inner">
     <h2>{{ p_ranks.title | default: "NAP Standings & Hierarchy" }}</h2>
-    <p>{{ p_ranks.text | default: "Official NAP rankings and protected academy designations." }}</p>
+    <p>{{ p_ranks.intro | default: "Official NAP rankings and protected academy designations." }}</p>
 
     <!-- Standings Hierarchy List (Rendered dynamically via js/alliance.js) -->
     <div id="alliance-hierarchy-list" class="alliance-hierarchy-list">

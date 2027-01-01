@@ -16,7 +16,6 @@ alliance_page:
     text: "Akademisi: "
   nap_ranks:
     title: "NAP Sıralaması"
-    text: "NAP içindeki mevcut İlk 4 ittifak hiyerarşisi:"
   nap_territory:
     title: "NAP Bölgesi"
   blacklist:

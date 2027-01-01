@@ -1414,7 +1414,7 @@
 }
 .ln-prac-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(max(130px, 24%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(min(130px, 50% - 4px), 24%), 1fr));
   gap: 7px;
 }
 .ln-prac-grid .btn {
@@ -1428,6 +1428,17 @@
   font-size: 0.88rem;
   line-height: 1.2;
   text-align: start;
+}
+/* Two a row on a small phone: a long word gets the room, or is hyphenated */
+@media (max-width: 420px) {
+  .ln-prac-grid .btn {
+    gap: 5px;
+    padding: 6px;
+    font-size: 0.8rem;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
 }
 .ln-prac-grid .btn[aria-pressed='true'] {
   outline: 2px solid var(--ln-brass);
