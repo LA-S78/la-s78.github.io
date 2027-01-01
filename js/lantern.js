@@ -1512,7 +1512,12 @@ function drawCrowd() {
       ? `${perchScene}-${crowdPerches.get(name)}` // (a perch's own, so a change of scene moves them)
       : String(crowdSpots.get(name));
     const was = drawn().find((el) => el.dataset.name === name);
-    if (was && Number(was.dataset.fig) === fig && was.dataset.spot === spot) continue;
+    // (whose they are, as the game knows it: for the name's label, sceneName)
+    const whose = c.al ? `${c.al}|${c.rk || 0}` : '';
+    if (was && Number(was.dataset.fig) === fig && was.dataset.spot === spot) {
+      was.dataset.whose = whose;
+      continue;
+    }
     was?.remove();
     const [x, y] = perch
       ? [perch.at[0] / PERCH_W, perch.at[1] / PERCH_H]
@@ -1521,6 +1526,7 @@ function drawCrowd() {
     const el = document.createElement('div');
     el.className = `ln-villager${mine ? ' is-mine' : ''}`;
     el.dataset.name = name;
+    el.dataset.whose = whose;
     el.dataset.fig = String(fig);
     el.dataset.spot = spot;
     el.dataset.side = left ? 'l' : 'r';
@@ -1554,7 +1560,7 @@ function drawCrowd() {
     ...drawn().map((el) => {
       const label = document.createElement('span');
       label.className = `ln-villager-name${el.classList.contains('is-mine') ? ' is-mine' : ''}`;
-      const shown = sceneName(el.dataset.name);
+      const shown = sceneName(el.dataset.name, el.dataset.whose);
       const badge = shown.rank === 5 ? 'crown' : shown.rank === 4 ? 'shield' : '';
       if (badge) {
         const mark = document.createElement('i');
@@ -4381,7 +4387,7 @@ const plainTag = (s) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .trim();
-function sceneName(name) {
+function sceneName(name, whose = '') {
   const whole = String(name || '').trim();
   const own = plainTag(state.data?.set?.alliance);
   let s = whole;
@@ -4404,6 +4410,23 @@ function sceneName(name) {
   const rank = /\s*[-–|]\s*R([1-5])$/i.exec(s);
   if (rank) s = s.slice(0, rank.index);
   if (!s) return { text: whole, color: '', rank: 0, far: false };
+  // The game itself knows best (their sign-in's alliance and rank, "PHNX|4": api/_lantern.js
+  // whoNote): that, whatever the name says; a tag in the name is only dropped
+  const [al, rk] = String(whose || '').split('|');
+  if (al) {
+    const k =
+      Object.keys(ALLIANCE_COLORS).find((x) => plainTag(x) === plainTag(al)) ||
+      Object.keys(ALLIANCE_COLORS).find(
+        (x) => plainTag(x).toLowerCase() === plainTag(al).toLowerCase(),
+      );
+    if (k && far) s = s.slice(tag[0].length).replace(/\s*[-–|]\s*R[1-5]$/i, '') || s;
+    return {
+      text: s,
+      color: k ? ALLIANCE_COLORS[k] : FAR_COLOR,
+      rank: Number(rk) === 5 ? 5 : Number(rk) === 4 ? 4 : 0,
+      far: !k,
+    };
+  }
   // What the name doesn't say, the album may: a player with a sticker of that name has an
   // alliance and a rank there (the name's own tag and rank come first)
   const known = stickerPlayers().get(s.toLowerCase());
