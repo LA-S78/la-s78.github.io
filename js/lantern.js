@@ -32,6 +32,7 @@
 // - In the background: for 10 minutes after the tab is hidden, an event or a round starting
 //   flashes the tab's title (and shows a notification, for players who turned "Alert me" on).
 
+import { ALLIANCE_COLORS } from './alliance-defaults.js';
 import { COLS, ROWS, STEP_MS, sparks as roundSparks } from './lantern-sparks.js';
 import {
   ROCKET_H,
@@ -156,7 +157,8 @@ const STAMPS_KEY = 'lantern-stamps'; // { who, ids: [stamp] }: the earned stamps
 const TAB_KEY = 'lantern-tab';
 const STEWARD_KEY = 'lantern-steward'; // '1': the Stewards' card is open
 // The tabs under the game (owner, 2026-12-18), in order; the album first
-const TABS = ['album', 'me', 'ranking', 'shop', 'style', 'fire'];
+// (the Fire tab's streak and facts are under the profile card since 2027-01-01)
+const TABS = ['album', 'me', 'ranking', 'shop', 'style'];
 // The Shop's tab holds the Shop and the Wandering Trader, one at a time (owner, 2026-12-27)
 const SHOP_KEY = 'lantern-shop';
 // Themes (owner, 2026-12-15): each has its own four brazier pictures and, but for Classic, a
@@ -979,6 +981,7 @@ function drawAlbum() {
   const narrowed = state.dupes || state.owned || !!state.cat;
   drawCats();
   $('ln-owned').setAttribute('aria-pressed', String(state.owned));
+  drawFilterBtn();
   const spareCount = d.stickers.filter(spareOf).length;
   $('ln-dupes').setAttribute('aria-pressed', String(state.dupes));
   $('ln-dupes-n').textContent = spareCount ? String(spareCount) : '';
@@ -1515,7 +1518,12 @@ function drawCrowd() {
       ? `${perchScene}-${crowdPerches.get(name)}` // (a perch's own, so a change of scene moves them)
       : String(crowdSpots.get(name));
     const was = drawn().find((el) => el.dataset.name === name);
-    if (was && Number(was.dataset.fig) === fig && was.dataset.spot === spot) continue;
+    // (whose they are, as the game knows it: for the name's label, sceneName)
+    const whose = c.al ? `${c.al}|${c.rk || 0}` : '';
+    if (was && Number(was.dataset.fig) === fig && was.dataset.spot === spot) {
+      was.dataset.whose = whose;
+      continue;
+    }
     was?.remove();
     const [x, y] = perch
       ? [perch.at[0] / PERCH_W, perch.at[1] / PERCH_H]
@@ -1524,6 +1532,7 @@ function drawCrowd() {
     const el = document.createElement('div');
     el.className = `ln-villager${mine ? ' is-mine' : ''}`;
     el.dataset.name = name;
+    el.dataset.whose = whose;
     el.dataset.fig = String(fig);
     el.dataset.spot = spot;
     el.dataset.side = left ? 'l' : 'r';
@@ -1557,7 +1566,20 @@ function drawCrowd() {
     ...drawn().map((el) => {
       const label = document.createElement('span');
       label.className = `ln-villager-name${el.classList.contains('is-mine') ? ' is-mine' : ''}`;
-      label.textContent = el.dataset.name;
+      const shown = sceneName(el.dataset.name, el.dataset.whose);
+      const badge = shown.rank === 5 ? 'crown' : shown.rank === 4 ? 'shield' : '';
+      if (badge) {
+        const mark = document.createElement('i');
+        mark.className = `ln-name-rank is-r${shown.rank}`;
+        mark.innerHTML = ic(badge);
+        label.append(mark);
+      }
+      label.append(shown.text);
+      label.title = el.dataset.name; // (the whole name, tag and rank, for a pointer or a long press)
+      if (shown.color) {
+        label.classList.add('has-colour');
+        label.style.setProperty('--ln-al', shown.color);
+      }
       label.dataset.side = el.dataset.side;
       label.dataset.left = String(parseFloat(el.style.left));
       label.style.left = el.style.left;
@@ -4357,6 +4379,168 @@ async function giveGoal(btn) {
 const titleName = (x) => x?.name || x?.id || '';
 
 /** The shop's Titles: level, earned and bought, with what each takes and a button to wear. */
+/**
+ * A name as the scene's label shows it (owner, 2027-01-01: the labels ran into each other and
+ * were cut, so the tag and the rank are shown, not spelt out). "[PHNX] Seventy - R4" reads
+ * "Seventy" in PHNX's colour with a shield; R5 has a crown, lower ranks nothing. The colours
+ * are the site's own for the NAP alliances (_data/alliances.yml), this fire's alliance too.
+ * A guest from afar (a tag the site doesn't know) keeps the tag and has a colour of their own.
+ * Only here: the leaderboards, messages and bubbles keep the whole name.
+ */
+const FAR_COLOR = '#b9a7e6';
+const plainTag = (s) =>
+  String(s || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+function sceneName(name, whose = '') {
+  const whole = String(name || '').trim();
+  const own = plainTag(state.data?.set?.alliance);
+  let s = whole;
+  let color = '';
+  let far = false;
+  const tag = /^\[([^\]]{1,8})\]\s*/.exec(s);
+  if (tag) {
+    const letters = plainTag(tag[1]);
+    // (letter case tells RâvN from RÂVN, so only this fire's own tag may be typed in any case)
+    const known =
+      Object.keys(ALLIANCE_COLORS).find((k) => plainTag(k) === letters) ||
+      (own && letters.toLowerCase() === own.toLowerCase()
+        ? Object.keys(ALLIANCE_COLORS).find((k) => plainTag(k) === own)
+        : '');
+    if (known) color = ALLIANCE_COLORS[known];
+    else if (own && letters.toLowerCase() === own.toLowerCase()) color = '';
+    else far = true;
+    if (!far) s = s.slice(tag[0].length);
+  }
+  const rank = /\s*[-–|]\s*R([1-5])$/i.exec(s);
+  if (rank) s = s.slice(0, rank.index);
+  if (!s) return { text: whole, color: '', rank: 0, far: false };
+  // The game itself knows best (their sign-in's alliance and rank, "PHNX|4": api/_lantern.js
+  // whoNote): that, whatever the name says; a tag in the name is only dropped
+  const [al, rk] = String(whose || '').split('|');
+  if (al) {
+    const k =
+      Object.keys(ALLIANCE_COLORS).find((x) => plainTag(x) === plainTag(al)) ||
+      Object.keys(ALLIANCE_COLORS).find(
+        (x) => plainTag(x).toLowerCase() === plainTag(al).toLowerCase(),
+      );
+    if (k && far) s = s.slice(tag[0].length).replace(/\s*[-–|]\s*R[1-5]$/i, '') || s;
+    return {
+      text: s,
+      color: k ? ALLIANCE_COLORS[k] : FAR_COLOR,
+      rank: Number(rk) === 5 ? 5 : Number(rk) === 4 ? 4 : 0,
+      far: !k,
+    };
+  }
+  // What the name doesn't say, the album may: a player with a sticker of that name has an
+  // alliance and a rank there (the name's own tag and rank come first)
+  const known = stickerPlayers().get(s.toLowerCase());
+  if (known && !tag) {
+    far = known.far;
+    color = known.color;
+  }
+  return {
+    text: s,
+    color: far ? FAR_COLOR : color,
+    rank: rank ? Number(rank[1]) : known?.rank || 0,
+    far,
+  };
+}
+// The album's players by name: { color, far, rank } (made again only when the album changes)
+let stickerPlayersOf = null;
+let stickerPlayersMap = new Map();
+function stickerPlayers() {
+  const list = state.data?.stickers;
+  if (list === stickerPlayersOf) return stickerPlayersMap;
+  stickerPlayersOf = list;
+  stickerPlayersMap = new Map();
+  const colorOf = (al) => {
+    const k = Object.keys(ALLIANCE_COLORS).find((x) => plainTag(x) === plainTag(al));
+    return k ? ALLIANCE_COLORS[k] : '';
+  };
+  const twice = new Set();
+  for (const s of list || []) {
+    const rank = /^R([1-5])$/.exec(String(s.rank || ''));
+    if (!rank) continue; // (not a player: a hero, a fire, odds and ends)
+    const al = s.guest || state.data?.set?.alliance || '';
+    const color = al === 'afar' ? '' : colorOf(al);
+    const key = String(s.name || '')
+      .trim()
+      .toLowerCase();
+    // (two players of one name in different alliances: the album can't say which this is)
+    const was = stickerPlayersMap.get(key);
+    if (was && (was.color !== color || was.rank !== Number(rank[1]))) twice.add(key);
+    stickerPlayersMap.set(key, { color, far: !color, rank: Number(rank[1]) });
+  }
+  for (const key of twice) stickerPlayersMap.delete(key);
+  return stickerPlayersMap;
+}
+
+// The Style tab's parts fold up (owner, 2027-01-01): the tab was six screens long on a phone.
+// One part is open at a time; each heading says what is on now ("Ember styles · Stars"); this
+// device remembers the open one ('none' = all shut; the flame colours the first time).
+const STYLE_OPEN_KEY = 'lantern-style-open';
+const styleParts = () => [...document.querySelectorAll('#ln-panel-style .ln-shop-part')];
+const stylePartId = (part) =>
+  [...part.classList].find((c) => c !== 'ln-shop-part' && /^ln-.+-part$/.test(c)) || '';
+function setupStyleFolds() {
+  for (const part of styleParts()) {
+    const h = part.querySelector(':scope > h3');
+    if (!h || h.querySelector('.ln-style-fold')) continue;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ln-style-fold';
+    btn.append(...h.childNodes);
+    const now = document.createElement('span');
+    now.className = 'ln-style-now';
+    btn.append(now);
+    btn.insertAdjacentHTML('beforeend', ic('chevron'));
+    h.append(btn);
+    btn.addEventListener('click', () => {
+      const id = stylePartId(part);
+      state.styleOpen = state.styleOpen === id ? '' : id;
+      try {
+        localStorage.setItem(STYLE_OPEN_KEY, state.styleOpen || 'none');
+      } catch {
+        // (private windows: the choice lasts this visit)
+      }
+      holdTabs(drawStyleFolds);
+    });
+  }
+  const kept = stored(STYLE_OPEN_KEY);
+  state.styleOpen = kept === 'none' ? '' : kept || 'ln-flames-part';
+  // What is on now follows the part's own drawing
+  new MutationObserver(drawStyleFolds).observe($('ln-panel-style'), {
+    childList: true,
+    subtree: true,
+    characterData: true,
+  });
+  drawStyleFolds();
+}
+function drawStyleFolds() {
+  const parts = styleParts();
+  // The one remembered isn't there (not on offer to this player): the first that is
+  const open =
+    state.styleOpen && !parts.some((p) => !p.hidden && stylePartId(p) === state.styleOpen)
+      ? stylePartId(parts.find((p) => !p.hidden) || parts[0])
+      : state.styleOpen;
+  for (const part of parts) {
+    const btn = part.querySelector('.ln-style-fold');
+    if (!btn) continue;
+    const shut = stylePartId(part) !== open;
+    if (part.classList.contains('is-shut') !== shut) part.classList.toggle('is-shut', shut);
+    if (btn.getAttribute('aria-expanded') !== String(!shut))
+      btn.setAttribute('aria-expanded', String(!shut));
+    const on =
+      part.querySelector('.ln-tt-row.is-worn strong') ||
+      part.querySelector('.ln-pick .ln-pick-text strong');
+    const text = on ? on.textContent.trim() : '';
+    const now = btn.querySelector('.ln-style-now');
+    if (now.textContent !== text) now.textContent = text;
+  }
+}
+
 function drawTitles() {
   const d = state.data;
   const titles = d.titles;
@@ -4516,9 +4700,9 @@ function drawMiles() {
     ? t('mile_when', { when: relative(m.next.at) })
     : t('mile_cold');
   // A dot on the tab too, so it's found from the others (owner, 2026-12-31)
-  const tab = $('ln-tab-fire');
+  const tab = $('ln-tab-me');
   if (tab.classList.toggle('has-dot', Boolean(m.ready)))
-    tab.setAttribute('aria-label', t('mile_dot', { tab: t('tab_fire') }));
+    tab.setAttribute('aria-label', t('mile_dot', { tab: t('tab_me') }));
   else tab.removeAttribute('aria-label');
   const btn = $('ln-miles-claim');
   btn.hidden = !m.ready;
@@ -6014,6 +6198,24 @@ function setTab(id, { focus = false } = {}) {
   holdTabs(drawTabs);
   if (id === 'ranking') loadBoard();
   if (focus) $(`ln-tab-${state.tab}`).focus();
+}
+
+/** The phone's Filter button: says what is switched on, so a narrowed album is no surprise. */
+function drawFilterBtn() {
+  const btn = $('ln-filter-btn');
+  const sel = $('ln-cat');
+  const on = [
+    state.dupes ? t('dupes_toggle') : '',
+    state.owned ? t('owned_toggle') : '',
+    state.cat ? sel.selectedOptions?.[0]?.textContent || '' : '',
+  ].filter(Boolean);
+  // (how many are on: their names don't fit beside the sort buttons on a phone)
+  $('ln-filter-now').textContent = on.length ? String(on.length) : t('filter_all');
+  // (the word itself is hidden on the narrowest phones: the whole of it for screen readers)
+  btn.setAttribute('aria-label', `${t('filter_btn')}: ${on.join(', ') || t('filter_all')}`);
+  btn.classList.toggle('is-on', on.length > 0);
+  btn.setAttribute('aria-expanded', String(Boolean(state.filterOpen)));
+  $('ln-filter-more').classList.toggle('is-open', Boolean(state.filterOpen));
 }
 
 /** By rank or by rarity: the choice is kept on this device. */
@@ -8393,7 +8595,9 @@ function start() {
   state.sort = stored(SORT_KEY) === 'rarity' ? 'rarity' : 'type';
   // (a device left on the Trader while it had a tab of its own opens on it still)
   const onTrader = stored(TAB_KEY) === 'trader';
-  state.tab = onTrader ? 'shop' : TABS.includes(stored(TAB_KEY)) ? stored(TAB_KEY) : 'album';
+  // (a device that last had the Fire tab open: its things are on Profile now)
+  const lastTab = stored(TAB_KEY) === 'fire' ? 'me' : stored(TAB_KEY);
+  state.tab = onTrader ? 'shop' : TABS.includes(lastTab) ? lastTab : 'album';
   state.shop = (stored(SHOP_KEY) || (onTrader && 'trader')) === 'trader' ? 'trader' : 'shop';
   drawTabs();
   const tabs = document.querySelector('.ln-tabs');
@@ -8456,6 +8660,13 @@ function start() {
     const btn = e.target.closest('[data-stamp]');
     if (btn) inspectStamp(btn.dataset.stamp);
   });
+  // Phones: Duplicates, Owned and the part menu open from one Filter button (owner,
+  // 2027-01-01); on wider screens they are in the row as before (77-lantern.css)
+  $('ln-filter-btn').addEventListener('click', () => {
+    state.filterOpen = !state.filterOpen;
+    holdTabs(drawFilterBtn);
+  });
+  setupStyleFolds();
   $('ln-dupes').addEventListener('click', () => setDupes(!state.dupes));
   $('ln-owned').addEventListener('click', () => {
     state.owned = !state.owned;

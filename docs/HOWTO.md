@@ -564,7 +564,7 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    game's channel (Stewards anywhere), like the album.
    When the fire has burned for 1, 2, 3 and 5 days, then every further 5, the bot posts a card
    there with a **Claim** button, for whoever stoked it 5 times since the last one. It pings
-   nobody. My album, Profile and the website's Fire tab have the button too.
+   nobody. My album, Profile and the website's Profile tab (once "Fire") have the button too.
    Every Monday, soon after 08:00 UTC, the bot posts last week's top three in the game's channel.
    (The game's command was `/lantern` until 16 December 2026; Discord replaced it with `/fire`.)
 4. **The game's Steward tools are off** (since 21 December 2026, while the game is being
@@ -575,7 +575,7 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    then redeploy. Delete it (and redeploy) to turn them off again. With them on, the live
    site's Test panel shows only rounds, events and wipes; the test site's shows everything.
    To start again (after live tests, or when the numbers change), a Steward uses the **Test
-   panel** in the Fire tab of `/lantern.html` (the four wipes there): **the beacon** (back to cold at
+   panel** in the Profile tab of `/lantern.html` (the Stewards' card at its foot; the Fire tab until 2027-01-01) (the four wipes there): **the beacon** (back to cold at
    level 1; players keep everything), **everyone's levels and XP** (stickers stay),
    **everyone's stickers** (levels stay), or **everything**. The message stays where it is.
    None of these can be undone.
@@ -635,7 +635,7 @@ at the front; for a new or changed scene, have Gemini mark its objects and floor
 (`_art/lantern-scene-masks/`, as DECISIONS says) and run `python3 _scripts/lantern_scene_props.py`. Courtyard's two paintings come from `python3 _scripts/lantern_courtyard.py`; after it, or after changing a scene's `SCENES` numbers in `api/_lantern.js` (and the same two in `_css/portal/77-lantern.css`), `node _scripts/lantern_flames.mjs scene=courtyard` remakes that scene's light and Discord pictures in every flame.
 
 To try it out before players do: dev.la-s78.app/lantern.html has its own game and, for
-Stewards, a **Test panel** in the Fire tab, under **Only for testing** (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes), once `LANTERN_STEWARD_TOOLS` is `on` for Preview in Vercel (see above). The
+Stewards, a **Test panel** in the Profile tab (the Stewards' card at its foot), under **Only for testing** (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes), once `LANTERN_STEWARD_TOOLS` is `on` for Preview in Vercel (see above). The
 full checklist: `docs/LANTERN-TEST.md`. Albums are copied to the Gist once a day
 (`lantern-albums.json`); if the store ever loses them, ask Claude to put them back from there.
 
