@@ -106,18 +106,21 @@ html[data-small] .ln-drop .ui-ic {
   height: 16px;
 }
 
+/* A computer's small window has a strip of Discord's own along its top, which pushes the page
+   down: its last 12 pixels are cut off (owner's screenshot, 2027-01-01). So everything at the
+   foot stands 14 pixels higher than it looks here. */
 /* A shade under the oil and its number */
 html[data-small] #ln-app::after {
   content: '';
   position: absolute;
   inset: auto 0 0;
-  height: 64px;
+  height: 80px;
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
   pointer-events: none;
 }
 html[data-small] .ln-oil {
   position: absolute;
-  bottom: 22px;
+  bottom: 36px;
   left: 10px;
   z-index: 6;
   font-size: 0.85rem;
@@ -128,7 +131,7 @@ html[data-small] .ln-oil {
 html[data-small] #ln-app .ln-track {
   position: absolute;
   right: 10px;
-  bottom: 8px;
+  bottom: 22px;
   left: 10px;
   z-index: 6;
   height: 10px;
@@ -137,16 +140,28 @@ html[data-small] #ln-app .ln-track {
 html[data-small] #ln-app .ln-stoke {
   position: absolute;
   right: 10px;
-  bottom: 26px;
+  bottom: 38px;
   z-index: 7;
   width: auto;
-  max-width: 62vw;
-  min-height: 36px;
+  max-width: calc(100vw - 100px);
+  min-height: 34px;
   margin: 0;
-  padding: 5px 14px;
-  font-size: 0.85rem;
+  padding: 4px 12px;
+  font-size: 0.82rem;
   line-height: 1.15;
+  letter-spacing: 0.02em;
 }
+/* Waiting, a clock: the whole sentence covered the fire (it's still what a screen reader says) */
+html[data-small] #ln-stoke-text[data-short]:not([data-short='']) {
+  font-size: 0;
+}
+html[data-small] #ln-stoke-text[data-short]:not([data-short=''])::after {
+  content: attr(data-short);
+  content: attr(data-short) / '';
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* A stoke that failed says so; every other notice waits for the full view */
 html[data-small] #ln-app .ln-toast[data-tone='bad']:not(:empty) {
   position: absolute;
@@ -159,4 +174,61 @@ html[data-small] #ln-app .ln-toast[data-tone='bad']:not(:empty) {
   overflow: auto;
   background: #1a1210;
   font-size: 0.8rem;
+}
+
+/* A phone's pop-up (owner's screenshot, 2027-01-01): Discord draws the page upright, 9 by 16,
+   and shows only the square in its middle. So everything is laid out in that square, and sized
+   by it, as the page isn't told how large it is shown. */
+html.in-discord-mobile[data-small] #ln-app {
+  --ln-sq: min(100vw, 100vh);
+  --ln-sq-x: calc((100vw - var(--ln-sq)) / 2);
+  --ln-sq-y: calc((100vh - var(--ln-sq)) / 2);
+  /* The whole brazier, its foot just above the square's */
+  --ln-small-h: calc(var(--ln-sq) * 1.15);
+  --ln-small-top: calc(var(--ln-sq-y) + var(--ln-sq) - var(--ln-small-h) * 0.98);
+}
+html.in-discord-mobile[data-small] #ln-app:not(.has-scene) {
+  --ln-small-top: var(--ln-sq-y);
+}
+html.in-discord-mobile[data-small] #ln-app:not(.has-scene) .ln-stage {
+  top: var(--ln-small-top);
+  width: calc(var(--ln-sq) * 0.84);
+}
+html.in-discord-mobile[data-small] #ln-app::after {
+  bottom: var(--ln-sq-y);
+  height: calc(var(--ln-sq) * 0.34);
+}
+html.in-discord-mobile[data-small] .ln-oil {
+  bottom: calc(var(--ln-sq-y) + var(--ln-sq) * 0.14);
+  left: calc(var(--ln-sq-x) + var(--ln-sq) * 0.08);
+  font-size: calc(var(--ln-sq) * 0.095);
+}
+html.in-discord-mobile[data-small] #ln-app .ln-track {
+  right: calc(var(--ln-sq-x) + var(--ln-sq) * 0.08);
+  bottom: calc(var(--ln-sq-y) + var(--ln-sq) * 0.07);
+  left: calc(var(--ln-sq-x) + var(--ln-sq) * 0.08);
+  height: calc(var(--ln-sq) * 0.06);
+}
+/* (the flame at the oil's end has a size of its own) */
+html.in-discord-mobile[data-small] #ln-app .ln-tip {
+  display: none;
+}
+html.in-discord-mobile[data-small] #ln-app .ln-fill.ln-fill {
+  max-width: none;
+  border-radius: inherit;
+}
+html.in-discord-mobile[data-small] #ln-app .ln-drop {
+  top: calc(var(--ln-sq-y) - var(--ln-small-top) + var(--ln-sq) * 0.06);
+  width: max-content;
+  max-width: calc(var(--ln-sq) * 0.86);
+  padding: calc(var(--ln-sq) * 0.02) calc(var(--ln-sq) * 0.05);
+  white-space: normal;
+}
+html.in-discord-mobile[data-small] .ln-drop-title {
+  font-size: calc(var(--ln-sq) * 0.075);
+}
+html.in-discord-mobile[data-small] #ln-app .ln-drop .ui-ic {
+  flex: none;
+  width: calc(var(--ln-sq) * 0.1);
+  height: calc(var(--ln-sq) * 0.1);
 }
