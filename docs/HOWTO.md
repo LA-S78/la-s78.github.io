@@ -294,19 +294,19 @@ fail the check. Details and limits: [`tools/visual-diff/README.md`](../tools/vis
 
 ---
 
-## Use an emoji from 2020 or later
+## Use a new emoji
 
-Windows 10 stops at the emojis of 2019 and shows a newer one (like the coin 🪙) as an empty box. The
-site carries its own small font with the newer ones it uses: 🩵 🩷 🪙 🪵 🪶 🫳. To use another:
+The site carries its own small font with every emoji it uses, so a Windows PC shows the same pictures
+as a phone (and not an empty box for the newer ones). When a text uses an emoji that isn't in it yet,
+the build says so under "Checking the emoji font". To add it:
 
-1. Check its version on emojipedia.org. Emoji 12.0 or older needs nothing.
-2. Get the font again with every character in the list plus the new one: open
-   `https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&text=<all of them>` in Chrome, and save
-   the `.woff2` file it names over `images/fonts/new-emoji.woff2` (Noto Color Emoji, SIL Open Font
-   License).
-3. Add its code to both `unicode-range` lines in `_css/style/05-base-variables-themes.css`.
+```bash
+node tools/emoji-font/build.mjs
+```
 
-Discord draws its own emojis, so its messages don't need this.
+It finds the emojis in the sources, downloads the font again and rewrites `images/fonts/emoji.woff2`
+and `_css/style/04-emoji.css`. Commit both. The font is Google's Noto Color Emoji (free, SIL Open Font
+License): `images/fonts/OFL.txt` must stay beside it. Discord draws its own emojis.
 
 ---
 
