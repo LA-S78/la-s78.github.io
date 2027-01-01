@@ -343,6 +343,10 @@
     ['la_map_alliance_base_s2', 'la_map_planner_draft_s2_alliance'].forEach((k) =>
       localStorage.removeItem(k),
     );
+    // The calendar's copies with an alliance's events (js/live-data-notice.js)
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith('la_live_/api/calendar?'))
+      .forEach((k) => localStorage.removeItem(k));
     clearSignIn();
     window.location.reload();
   };

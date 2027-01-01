@@ -27,6 +27,7 @@ import { readAllianceIds } from './_alliance_ids.js';
 import { timingSafeEqual } from 'node:crypto';
 import { setPart, withUsage } from './_usage.js';
 import { phoneAlliance } from './_phone_widgets.js';
+import { mayReadAlliance } from './_calendar_access.js';
 
 /** True when the request carries the reminder schedule's secret (compared in constant time). */
 function fromReminderSchedule(req) {
@@ -432,7 +433,19 @@ async function handler(req, res) {
 
   // 2. Strict Privacy Filtering for Custom Events
   // Letter case counts (RâvN and RÂVN are two alliances); accents don't (sameScope)
-  const requestedAlliance = phoneTag || req.query?.alliance?.trim() || null;
+  // An alliance's own events: only for its members, a Steward, a /calendar link or the
+  // widgets app (api/_calendar_access.js). Anyone else gets the calendar without them.
+  const askedAlliance = req.query?.alliance?.trim() || null;
+  const allowedAlliance =
+    !phoneTag && askedAlliance && (await mayReadAlliance(req, askedAlliance, { gist }))
+      ? askedAlliance
+      : null;
+  const requestedAlliance = phoneTag || allowedAlliance;
+  const allianceLocked = Boolean(!phoneTag && askedAlliance && !allowedAlliance);
+  // Never kept by a shared cache, nor by the page's offline store (sw.js)
+  if (requestedAlliance || req.headers?.authorization) {
+    res.setHeader('Cache-Control', 'private, no-store');
+  }
   const customEvents = calConfig.custom_events || [];
 
   const sanitizedCustomEvents = visibleEvents(customEvents, { alliance: requestedAlliance });
@@ -484,6 +497,7 @@ async function handler(req, res) {
   };
 
   return res.status(200).json({
+    ...(allianceLocked ? { allianceLocked: true } : {}),
     status: currentStatus,
     capitolHolder: capitolHolderTag,
     capitolHolderColor,
