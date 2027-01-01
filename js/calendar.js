@@ -130,8 +130,6 @@ async function initCalendar() {
   const urlParams = new URLSearchParams(window.location.search);
   const allianceParam = urlParams.get('alliance')?.trim() || null;
   const tokenParam = urlParams.get('token');
-  // A link from /calendar in Discord that shows an alliance's events (api/_calendar_access.js)
-  const viewParam = urlParams.get('view');
   const isDevPreview = urlParams.get('preview') === 'true';
 
   let tokenPayload = null;
@@ -294,8 +292,7 @@ async function initCalendar() {
       // An alliance's events are sent only with proof: the sign-in, or the link's token
       const headers = {};
       if (activeAlliance && loginPass) headers.Authorization = `Bearer ${loginPass}`;
-      if (activeAlliance && (viewParam || tokenParam))
-        headers['X-Calendar-Link'] = viewParam || tokenParam;
+      if (activeAlliance && tokenParam) headers['X-Calendar-Link'] = tokenParam;
       const fresh = fetch(url, { headers });
       if (useSaved && liveData)
         savedAt = await liveData.showSavedWhileLoading(url, fresh, elContent, async (saved) =>

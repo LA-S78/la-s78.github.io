@@ -3,28 +3,18 @@
 // 2027-01-01). They were sent to anyone who asked by tag. Now only to:
 // - someone signed in on the site (login pass in the Authorization header) whose alliance
 //   it is, whatever their rank, or a Steward;
-// - a link made by /calendar in Discord for that alliance, in a private reply (its token
-//   comes back in the X-Calendar-Link header; 24 hours), or an older manage link;
+// - an older manage link from /calendar in Discord for that alliance (its token comes back
+//   in the X-Calendar-Link header). Today's /calendar links carry none: the page asks for
+//   sign-in (owner, 2027-01-01: "always ask for sign in, for now");
 // - the Android widgets app, whose own token names its alliance (api/_phone_widgets.js;
 //   checked in api/calendar.js before this).
 // Everyone else gets the calendar without them, and `allianceLocked: true` so the page can
 // say why.
-import { createToken, verifyToken, verifySessionToken } from './_tokens.js';
+import { verifyToken, verifySessionToken } from './_tokens.js';
 import { freshSession } from './_session_fresh.js';
 import { currentSession } from './_alliance_register.js';
 import { isSteward } from './_stewards.js';
 import { sameScope } from './_alliances.js';
-
-export const VIEW_LINK_MS = 24 * 3600 * 1000;
-const LINK_ACTIONS = ['view_events', 'manage_events'];
-
-/** The token for a /calendar link that shows `tag`'s events (private replies only). */
-export function viewLinkToken(tag, secret, now = Date.now()) {
-  return createToken(
-    { action: 'view_events', scope: String(tag), exp: now + VIEW_LINK_MS },
-    secret,
-  );
-}
 
 /**
  * May this request read `tag`'s events?
@@ -39,7 +29,7 @@ export async function mayReadAlliance(req, tag, options = {}) {
   const link = req.headers?.['x-calendar-link'];
   if (link) {
     const payload = verifyToken(String(link), secret);
-    if (payload && LINK_ACTIONS.includes(payload.action) && sameScope(payload.scope, tag)) {
+    if (payload && payload.action === 'manage_events' && sameScope(payload.scope, tag)) {
       return true;
     }
   }
