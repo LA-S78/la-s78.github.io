@@ -3539,7 +3539,8 @@ dialog.ln-other[open] {
   width: 42%;
   pointer-events: none;
 }
-.ln-whose[hidden] {
+.ln-whose[hidden],
+.ln-app.is-round .ln-whose {
   display: none;
 }
 .ln-whose i {
@@ -3631,7 +3632,8 @@ dialog.ln-other[open] {
   aspect-ratio: 300 / 340;
   pointer-events: none;
 }
-.ln-ice[hidden] {
+.ln-ice[hidden],
+.ln-app.is-round .ln-ice {
   display: none;
 }
 .ln-ice canvas {

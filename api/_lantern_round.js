@@ -33,7 +33,7 @@
 //
 // Store keys (ln:<live|dev|local>:…):
 //   spark              JSON { id, seed, start, steps, channel, message, site, theme }: the latest
-//   spark-lock         set while a round runs (the message isn't redrawn meanwhile)
+//   spark-lock         set while a round runs (the message isn't redrawn and no event starts meanwhile)
 //   spark-gap          set for ROUND_GAP_MS after a round starts from a stoke
 //   spark-saved        set when a stoke wins a round during an event: the first stoke with no
 //                      event on starts it (a day at most)
@@ -447,6 +447,11 @@ export async function startRound({
   if (lock !== 'OK') {
     if (!force) await store([['DEL', k.gap]], { env }).catch(() => {});
     return null; // one is running
+  }
+  // An event that began since the look above (none can from here on: the lock stops it)
+  if (!force && eventOn((await readBeacon({ env })).beacon, now)) {
+    await store([['SET', k.saved, String(now), 'EX', DAY_S]], { env });
+    return noRound();
   }
   if (inMessage && move) {
     // (the lock is held, so nothing else redraws the message meanwhile)

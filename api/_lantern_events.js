@@ -118,6 +118,7 @@ import {
   readBeacon,
   playerKey,
   lanternPrefix,
+  readForCheck,
   rollSticker,
   currentStickers,
   stickerXp,
@@ -2536,7 +2537,8 @@ export async function testEvent(
  * A Steward's /fire choice (owner, 2026-12-18), on any site: an event of this kind now, with no
  * dice and no EVENT_GAP, or `end`: the running one ends now, as if its time ran out (a caravan's
  * coins then go back at the next 5-minute check). Never over a running event nor a caravan's
- * coins still to give back. Returns { result: 'started' | 'ended' | 'busy' | 'cold' | 'none' }.
+ * coins still to give back, nor during a spark round (owner, 2027-01-01). Returns
+ * { result: 'started' | 'ended' | 'busy' | 'round' | 'cold' | 'none' }.
  */
 export async function stewardEvent(
   kind,
@@ -2544,6 +2546,7 @@ export async function stewardEvent(
 ) {
   if (kind !== 'end' && !EVENT_KINDS.includes(kind)) throw new Error(`Unknown event: ${kind}`);
   if (EVENT_HOLD.includes(kind)) return { result: 'hold' };
+  if (kind !== 'end' && (await readForCheck({ env, now })).round) return { result: 'round' };
   let why = null;
   const stickers = kind === 'frozen' ? await currentStickers({ env }) : undefined;
   const out = await changeBeacon(
