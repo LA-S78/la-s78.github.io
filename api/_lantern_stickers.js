@@ -332,4 +332,10 @@ export const STICKERS = [
   { id: 'gravelblight', name: 'Gravel Blight', era: 2, rarity: 'rare', image: true, tool: true },
   { id: 'berryblight', name: 'Berry Blight', era: 2, rarity: 'rare', image: true, tool: true },
   { id: 'wanderingbigboy', name: 'Wandering Big Boy', era: 1, rarity: 'rare', image: true, tool: true },
+  // Added 2027-01-01 from Steward Tools' New stickers
+  { id: 'survivalbattle', name: 'Survival Battle', era: 1, rarity: 'rare', image: true, tool: true },
+  { id: 'morbustheplaguedoctor', name: 'Morbus the Plague Doctor', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'monnanecciatheplaguedoct', name: 'Monna Neccia the Plague Doctor', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'talonthehungryraven', name: 'Talon the Hungry Raven', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'vulcanthecoinguardian', name: 'Vulcan the Coin Guardian', fire: true, rarity: 'epic', image: true, tool: true },
 ];
