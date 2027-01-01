@@ -373,14 +373,16 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       el.hidden = !chart;
       arrange();
       if (!chart) return;
-      const last = days[days.length - 1];
+      // No new number from the tracker on the latest day: the last one, with its date
+      const old = growthData.old?.[tag] || '';
+      const last = old || days[days.length - 1];
       const weekAgo = days.filter((d) => d <= new Date(Date.parse(`${last}T12:00:00Z`) - 7 * 86400000).toISOString().slice(0, 10)).pop();
       const change = (a, b) => (Number.isFinite(a) && Number.isFinite(b) ? a - b : null);
-      const week = change(power[last], weekAgo ? power[weekAgo] : null);
+      const week = old ? null : change(power[last], weekAgo ? power[weekAgo] : null);
       const memberLine = days.map((d) => members[d] ?? null).filter(Number.isFinite);
       el.innerHTML = `
         <h3 class="dash-card-title" id="dash-growth-title">${ic('line_chart')}${escapeHtml(t('stats.growth_title'))}</h3>
-        <p class="dash-growth-now"><strong>${escapeHtml(might(power[last]))}</strong> ${escapeHtml(t('stats.col_might'))}${Number.isFinite(week) ? ` · <span class="${week >= 0 ? 'name-ok' : 'name-warn'}">${week >= 0 ? '+' : '−'}${escapeHtml(might(Math.abs(week)))}</span> ${escapeHtml(t('stats.col_week'))}` : ''}${memberLine.length ? ` · ${escapeHtml(t('stats.growth_members', { n: memberLine[memberLine.length - 1] }))}` : ''}</p>
+        <p class="dash-growth-now"><strong>${escapeHtml(might(power[last]))}</strong> ${escapeHtml(t('stats.col_might'))}${old ? ` (${escapeHtml(new Date(`${old}T12:00:00Z`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }))})` : ''}${Number.isFinite(week) ? ` · <span class="${week >= 0 ? 'name-ok' : 'name-warn'}">${week >= 0 ? '+' : '−'}${escapeHtml(might(Math.abs(week)))}</span> ${escapeHtml(t('stats.col_week'))}` : ''}${memberLine.length ? ` · ${escapeHtml(t('stats.growth_members', { n: memberLine[memberLine.length - 1] }))}` : ''}</p>
         ${chart}
         <p class="tracker-credit">${ic('users')}${escapeHtml(t('stats.growth_more'))} <a href="/${document.documentElement.lang || 'en'}/alliance.html#nap-stats">${escapeHtml(t('stats.growth_link'))}</a></p>`;
       applyFolds();
@@ -891,6 +893,14 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         data.members = body.members;
         renderRoster();
         renderCaravan();
+        // The tracker's saved copy instead of live numbers: said where Refresh was pressed
+        if (body.roster?.notLive) {
+          const at = Date.parse(body.roster.takenAt);
+          const time = Number.isFinite(at)
+            ? new Date(at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+            : '';
+          siteNote($('dash-roster').querySelector('.dash-cv-top'), t(time ? 'roster.not_live' : 'roster.not_live_undated', { time }), { place: 'after', tone: 'warn' });
+        }
       } catch (err) {
         renderRoster();
         // Under the roster card's top line, where Refresh was pressed

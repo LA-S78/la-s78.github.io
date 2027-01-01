@@ -522,6 +522,14 @@ async function refreshRoster(res, { gist, tag, alliances, session }) {
   const live = await askAlliance(tag, { fresh: true, timeoutMs: 6000, use: 'alliance' });
   if (!live) return res.status(502).json({ error: say('api_dashboard.refresh_failed') });
   if (!inSandbox()) await keepRosters([live]);
+  // The tracker's saved copy, not the game's numbers (its live lookups need its Pro plan): the
+  // leader is told, and it isn't counted as one of the day's refreshes (owner, 2027-01-01)
+  if (!inSandbox() && !live.live) {
+    const roster = rosterBody(live, allianceFrame(gist, tag));
+    roster.refresh = before;
+    roster.notLive = true;
+    return res.status(200).json({ roster, members: live.members.map((m) => m.name) });
+  }
   let settings = null;
   try {
     await updateGist(
