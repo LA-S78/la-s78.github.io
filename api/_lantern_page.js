@@ -29,6 +29,7 @@
 //   POST { action: 'lantern-claim', press }   a claim, as Discord's Claim button (press: how it was
 //                                        pressed, for the Stewards' press timing card)
 //   POST { action: 'lantern-mile', mile }   a streak milestone's reward claimed (api/_lantern_miles.js)
+//   POST { action: 'lantern-stamps', stamps }   the page has told them of these new stamps
 //   POST { action: 'lantern-shield' }    🛡️ against a gale (api/_lantern_events.js)
 //   POST { action: 'lantern-search', spot }   a barrel searched for the oil thief (0–4)
 //   POST { action: 'lantern-torch', spot }    a signal torch pressed (0–4)
@@ -278,7 +279,7 @@ import {
   signBoard,
   withSigns,
 } from './_lantern_flames.js';
-import { readDay, stampBook, stampCounts } from './_lantern_stamps.js';
+import { readDay, stampBook, stampCounts, takeStamps } from './_lantern_stamps.js';
 import { poolView, readPool, savePool } from './_lantern_pool.js';
 import { chooseEmber, emberList, setEmberMatch } from './_lantern_embers.js';
 import { LOOK_KINDS, chooseLook, lookList, lookOffers } from './_lantern_looks.js';
@@ -441,7 +442,7 @@ async function view(
     // The streak's milestones, and where they stand (api/_lantern_miles.js)
     miles: milesView(beacon, me, now),
     // The stamp book (api/_lantern_stamps.js), each stamp named in the player's language
-    stamps: stampBook(me.stamps, now).map((y) => ({
+    stamps: stampBook(me.stamps, now, viewer ? null : me.stampsTold).map((y) => ({
       ...y,
       stamps: y.stamps.map((s) => ({ ...s, name: say(`bot_lantern.stamp_${s.kind}`) })),
     })),
@@ -833,6 +834,11 @@ export async function lanternPage(req, res, { session, steward }) {
       }
       await count('stoke');
       await noteStoke(lanternPrefix(), { uid });
+      // (this answer tells them of the stamps it earned)
+      if (out.stamps)
+        await takeStamps(uid, out.stamps).catch((err) =>
+          console.error('Lantern: a stamp not noted as told:', err.message),
+        );
       await refreshDiscord(req, {
         sparks: true,
         winners: out.melt,
@@ -925,6 +931,10 @@ export async function lanternPage(req, res, { session, steward }) {
       // (`early` told to the page, so it says nothing: there are no words for it)
       if (out.early) return answer({ result: { ...result, early: true } });
       return answer({ result, notice }, !out.gone);
+    }
+    if (action === 'lantern-stamps') {
+      // The page has told them of stamps they were given while away (api/_lantern_stamps.js)
+      return res.status(200).json({ told: await takeStamps(uid, req.body?.stamps) });
     }
     if (action === 'lantern-mile') {
       // A streak milestone's reward (api/_lantern_miles.js); `mile`: the one the button showed

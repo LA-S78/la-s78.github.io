@@ -5779,7 +5779,8 @@ function today() {
 }
 const stampList = () => (realData()?.stamps || []).flatMap((y) => y.stamps);
 const stampName = (s) => t('stamp_name', { name: s.name, year: s.date.slice(0, 4) });
-const stampSrc = (s) => `/images/lantern/stamps/${encodeURIComponent(s.id)}.webp`;
+/** Its picture: the postmark ends at the stamp's own edge (owner, 2027-01-01). */
+const stampSrc = (s) => `/images/lantern/stamps/${encodeURIComponent(s.id)}-cut.webp`;
 /** A stamp's date, in words ("1 January", with its year if `year`). */
 const stampDate = (s, year = false) =>
   new Intl.DateTimeFormat(lang() === 'en' ? 'en-GB' : lang(), {
@@ -5810,6 +5811,33 @@ function seeStamps() {
   } catch {
     // (private windows: the dot comes back)
   }
+}
+
+/**
+ * A stamp they were given while away (for an earlier stoke, or one in Discord): told as a stoke's,
+ * once, here or in Discord, whichever comes first (owner, 2026-12-31). Not in the background or
+ * over the practice fire: then at a later check.
+ */
+const stampsTold = new Set();
+function tellStamps() {
+  if (document.hidden || state.busy || prac.real) return;
+  const due = stampList().filter((s) => s.fresh && s.at && !stampsTold.has(s.id));
+  if (!due.length) return;
+  for (const s of due) stampsTold.add(s.id);
+  api('POST', { action: 'lantern-stamps', stamps: due.map((s) => s.id) }).catch(() => {});
+  // (looked at in the album already: nothing new to them)
+  const unseen = newStamps().map((s) => s.id);
+  const show = due.filter((s) => unseen.includes(s.id));
+  if (!show.length) return;
+  tell(
+    show.map((s) => {
+      const [head, ...rest] = t('stamp_new', { name: stampName(s) }).split(' · ');
+      return [head, t('stamp_for', { date: stampDate(s, true) }), ...rest].join(' · ');
+    }),
+    'ok',
+    'ln-toast',
+    show.map((s) => ({ stamp: s.id })),
+  );
 }
 
 /** The Album tab's two sides, with a dot on the tab and on Stamps for a stamp not yet seen. */
@@ -5847,7 +5875,7 @@ function drawStamps() {
     if (s.at)
       return `<li class="ln-stamp is-held"><button type="button" class="ln-stamp-art" data-stamp="${esc(s.id)}" aria-label="${esc(name)}">${
         s.pic
-          ? `<img src="${stampSrc(s)}" alt="" width="850" height="780" loading="lazy" decoding="async">`
+          ? `<img src="${stampSrc(s)}" alt="" width="880" height="868" loading="lazy" decoding="async">`
           : `<i></i><em>${esc(name)}</em>`
       }</button>${under}</li>`;
     const away = Math.round((Date.parse(s.date) - Date.parse(day)) / 86400000);
@@ -6174,7 +6202,7 @@ function notice(toast, lines, tone = '', pics = []) {
       const s = stampList().find((x) => x.id === stamp);
       if (s?.pic && stampRows[n] != null)
         picFor[stampRows[n]].push(
-          `<img class="ln-toast-pic is-stamp" src="${stampSrc(s)}" alt="" width="85" height="78">`,
+          `<img class="ln-toast-pic is-stamp" src="${stampSrc(s)}" alt="" width="80" height="79">`,
         );
     });
   for (const img of imgs) {
@@ -6629,6 +6657,7 @@ function take(json) {
   state.failed = 0;
   $('ln-status').hidden = true;
   draw();
+  tellStamps();
   if (json.round) showRound(json.round);
   if (json.push) startPush();
   if (!device.synced && 'devicePush' in json) syncDevice();
