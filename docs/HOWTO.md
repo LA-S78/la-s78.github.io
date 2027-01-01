@@ -294,6 +294,22 @@ fail the check. Details and limits: [`tools/visual-diff/README.md`](../tools/vis
 
 ---
 
+## Use an emoji from 2020 or later
+
+Windows 10 stops at the emojis of 2019 and shows a newer one (like the coin 🪙) as an empty box. The
+site carries its own small font with the newer ones it uses: 🩵 🩷 🪙 🪵 🪶 🫳. To use another:
+
+1. Check its version on emojipedia.org. Emoji 12.0 or older needs nothing.
+2. Get the font again with every character in the list plus the new one: open
+   `https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&text=<all of them>` in Chrome, and save
+   the `.woff2` file it names over `images/fonts/new-emoji.woff2` (Noto Color Emoji, SIL Open Font
+   License).
+3. Add its code to both `unicode-range` lines in `_css/style/05-base-variables-themes.css`.
+
+Discord draws its own emojis, so its messages don't need this.
+
+---
+
 ## Add or change an alliance
 
 | What                                  | Where                                          |
