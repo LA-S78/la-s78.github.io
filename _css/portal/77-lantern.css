@@ -8025,11 +8025,32 @@ button.ln-stamp-art:focus-visible {
     width: 1000px;
     max-width: 1000px;
   }
-  #ln-app .ln-frame,
+  /* The game's frame runs the pane's width too (owner, 2027-01-01: players found the narrow
+     frame odd "with so much empty space either side", and the narrow tab bar over the wide
+     switches "very strangely spaced"): the scene on the left, and the oil, the Stoke button
+     and all that goes with them beside it, so nothing is pushed further down the page. */
+  #ln-app .ln-frame {
+    display: flow-root;
+  }
+  #ln-app .ln-frame > .ln-stage {
+    float: left;
+    width: 56%;
+    margin: 0;
+  }
+  #ln-app .ln-frame > :not(.ln-head, .ln-stage, .ln-info-btn) {
+    width: auto;
+    max-width: none;
+    margin-left: calc(56% + 22px);
+  }
+  #ln-app .ln-frame > .ln-stoke {
+    display: flex;
+    width: calc(44% - 22px);
+  }
+  #ln-app .ln-frame > .ln-state-row {
+    margin-top: 76px;
+  }
   #ln-app .ln-tabs {
-    max-width: 640px;
-    margin-left: auto;
-    margin-right: auto;
+    margin-bottom: 12px;
   }
   #ln-app .ln-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
