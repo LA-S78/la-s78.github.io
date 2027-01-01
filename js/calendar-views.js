@@ -771,11 +771,16 @@
         const label = t(
           ['calendar.last_week', 'calendar.this_week', 'calendar.next_week'][state.week + 1],
         );
+        // "Aujourd'hui" and the like are wider than a phone's day box: those languages
+        // keep the weekday, and the box's colour marks today
+        const todayWord = t('calendar.day_today');
+        const dayName = (d0) =>
+          d0 === today0 && todayWord.length <= 6 ? todayWord : dateText(d0, { weekday: 'short' });
         const strip = days
           .map((d0) => {
             const c = dayCell(d0, 'wk-day');
             return `<button type="button" class="${c.classes}" data-day="${d0}" aria-label="${esc(c.label)}">
-              <span class="wk-name">${esc(d0 === today0 ? t('calendar.day_today') : dateText(d0, { weekday: 'short' }))}</span>
+              <span class="wk-name">${esc(dayName(d0))}</span>
               <span class="wk-num">${gt(d0).getUTCDate()}</span><span class="cal-dots">${dots(c.list)}</span>
               <span class="wk-count">${c.list.length || ''}</span></button>`;
           })

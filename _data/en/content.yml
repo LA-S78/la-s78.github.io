@@ -16,7 +16,7 @@ alliance_page:
     text: "Academy of "
   nap_ranks:
     title: "NAP Ranks"
-    text: "The current Top 4 alliance hierarchy within the NAP:"
+    intro: "The alliances in the NAP, in order of rank:"
   nap_territory:
     title: "NAP Territory"
   blacklist:
