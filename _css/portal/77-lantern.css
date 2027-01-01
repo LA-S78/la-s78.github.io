@@ -2474,6 +2474,7 @@
 }
 .ln-board-row {
   position: relative;
+  background: rgba(255, 255, 255, 0.025);
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr) auto;
   align-items: center;
@@ -2487,14 +2488,23 @@
 .ln-board-row + .ln-board-row {
   margin-top: 3px;
 }
-/* Their share of the first one's count */
+/* Their share of the first one's count: a thin line under the row (owner, 2027-01-01: as a
+   fill behind the names it stopped in the middle of some) */
 .ln-board-row::before {
   content: '';
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: auto auto 0 0;
   width: var(--share);
-  border-radius: 9px;
-  background: linear-gradient(90deg, rgba(240, 150, 50, 0.2), rgba(240, 150, 50, 0.07));
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(240, 150, 50, 0.85), rgba(240, 150, 50, 0.35));
+}
+/* A long name stays on one line */
+.ln-board-who > strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .ln-board-row > * {
   position: relative;
@@ -7730,5 +7740,78 @@ button.ln-stamp-art:focus-visible {
   }
   .ln-tip {
     display: none;
+  }
+}
+
+/* Phones: the game's boxes stand on the street by themselves (owner, 2027-01-01: "B looks
+   better, if it is carefully designed - ensuring nothing feels too transparent, or too
+   lost/disconnected"). The site's glassy pane goes, so each box is nearly solid, everything
+   that sat loose on the pane gets a box, and the gaps between boxes are all the same. */
+@media (max-width: 640px) {
+  #ln-app.content-pane {
+    margin: 8px -6px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  #ln-app {
+    --ln-box: color-mix(in srgb, var(--card-bg-solid, var(--surface-card)) 95%, transparent);
+    --ln-gap: 8px;
+  }
+  #ln-app .ln-frame {
+    padding: 10px 10px 12px;
+  }
+  #ln-app .ln-frame::before {
+    inset: 4px;
+  }
+  #ln-app #ln-title {
+    font-size: 1.05rem !important;
+    letter-spacing: 0.14em;
+  }
+  /* The plaque hangs over the scene's top edge */
+  #ln-app .ln-head {
+    position: relative;
+    z-index: 6;
+  }
+  #ln-app .ln-ribbon {
+    margin-top: 3px;
+    padding: 2px 12px;
+    font-size: 0.66rem;
+  }
+  #ln-app .ln-stage {
+    width: 100%;
+    margin-top: -11px;
+  }
+  #ln-app .ln-tabs,
+  #ln-app .ln-sides,
+  #ln-app .ln-me,
+  #ln-app .ln-shop {
+    margin-top: var(--ln-gap);
+    background: var(--ln-box);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  /* The album's title, count and switches were loose on the pane: a box of their own, the
+     book under it */
+  #ln-app .ln-journal {
+    margin-top: var(--ln-gap);
+  }
+  #ln-app .ln-journal-top {
+    padding: 10px 12px 12px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--ln-brass) 35%, var(--border-color));
+    background: var(--ln-box);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    margin-bottom: var(--ln-gap);
+  }
+  #ln-app .ln-support {
+    margin: var(--ln-gap) 0 0;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--ln-brass) 22%, var(--border-color));
+    background: var(--ln-box);
   }
 }

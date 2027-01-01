@@ -2748,7 +2748,6 @@ lantern:
   tab_shop: "Shop"
   tab_trader: "Trader"
   tab_style: "Style"
-  tab_fire: "Fire"
   tab_ranking: "Ranking"
   board_title: "Leaderboards"
   board_stat_label: "What to rank"

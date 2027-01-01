@@ -156,7 +156,8 @@ const STAMPS_KEY = 'lantern-stamps'; // { who, ids: [stamp] }: the earned stamps
 const TAB_KEY = 'lantern-tab';
 const STEWARD_KEY = 'lantern-steward'; // '1': the Stewards' card is open
 // The tabs under the game (owner, 2026-12-18), in order; the album first
-const TABS = ['album', 'me', 'ranking', 'shop', 'style', 'fire'];
+// (the Fire tab's streak and facts are under the profile card since 2027-01-01)
+const TABS = ['album', 'me', 'ranking', 'shop', 'style'];
 // The Shop's tab holds the Shop and the Wandering Trader, one at a time (owner, 2026-12-27)
 const SHOP_KEY = 'lantern-shop';
 // Themes (owner, 2026-12-15): each has its own four brazier pictures and, but for Classic, a
@@ -4510,9 +4511,9 @@ function drawMiles() {
     ? t('mile_when', { when: relative(m.next.at) })
     : t('mile_cold');
   // A dot on the tab too, so it's found from the others (owner, 2026-12-31)
-  const tab = $('ln-tab-fire');
+  const tab = $('ln-tab-me');
   if (tab.classList.toggle('has-dot', Boolean(m.ready)))
-    tab.setAttribute('aria-label', t('mile_dot', { tab: t('tab_fire') }));
+    tab.setAttribute('aria-label', t('mile_dot', { tab: t('tab_me') }));
   else tab.removeAttribute('aria-label');
   const btn = $('ln-miles-claim');
   btn.hidden = !m.ready;
@@ -8387,7 +8388,9 @@ function start() {
   state.sort = stored(SORT_KEY) === 'rarity' ? 'rarity' : 'type';
   // (a device left on the Trader while it had a tab of its own opens on it still)
   const onTrader = stored(TAB_KEY) === 'trader';
-  state.tab = onTrader ? 'shop' : TABS.includes(stored(TAB_KEY)) ? stored(TAB_KEY) : 'album';
+  // (a device that last had the Fire tab open: its things are on Profile now)
+  const lastTab = stored(TAB_KEY) === 'fire' ? 'me' : stored(TAB_KEY);
+  state.tab = onTrader ? 'shop' : TABS.includes(lastTab) ? lastTab : 'album';
   state.shop = (stored(SHOP_KEY) || (onTrader && 'trader')) === 'trader' ? 'trader' : 'shop';
   drawTabs();
   const tabs = document.querySelector('.ln-tabs');
