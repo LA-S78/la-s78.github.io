@@ -2474,6 +2474,7 @@
 }
 .ln-board-row {
   position: relative;
+  background: rgba(255, 255, 255, 0.025);
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr) auto;
   align-items: center;
@@ -2487,14 +2488,23 @@
 .ln-board-row + .ln-board-row {
   margin-top: 3px;
 }
-/* Their share of the first one's count */
+/* Their share of the first one's count: a thin line under the row (owner, 2027-01-01: as a
+   fill behind the names it stopped in the middle of some) */
 .ln-board-row::before {
   content: '';
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: auto auto 0 0;
   width: var(--share);
-  border-radius: 9px;
-  background: linear-gradient(90deg, rgba(240, 150, 50, 0.2), rgba(240, 150, 50, 0.07));
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(240, 150, 50, 0.85), rgba(240, 150, 50, 0.35));
+}
+/* A long name stays on one line */
+.ln-board-who > strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .ln-board-row > * {
   position: relative;
@@ -4386,6 +4396,36 @@ dialog.ln-other[open] {
   text-shadow:
     0 0 2px rgba(0, 0, 0, 0.95),
     0 1px 2px rgba(0, 0, 0, 0.9);
+}
+/* Whose they are: the alliance's colour down the side and in the letters (lightened, the
+   plain colours are too dark to read at this size); R5 a crown, R4 a shield (owner, 2027-01-01) */
+.ln-villager-name.has-colour {
+  border-left: 3px solid var(--ln-al);
+  color: color-mix(in srgb, var(--ln-al) 42%, #fff);
+}
+.ln-name-rank {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 2px;
+  vertical-align: -0.1em;
+  color: #f2c94c;
+}
+.ln-name-rank.is-r4 {
+  color: #cfd6e4;
+}
+.ln-name-rank svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.9));
+}
+.ln-villager-name.is-mine .ln-name-rank {
+  color: #1c1305;
+}
+.ln-villager-name.is-mine .ln-name-rank svg {
+  filter: none;
 }
 .ln-villager-name.is-mine {
   color: #1c1305;
@@ -7730,5 +7770,268 @@ button.ln-stamp-art:focus-visible {
   }
   .ln-tip {
     display: none;
+  }
+}
+
+/* The Style tab's parts fold up (owner, 2027-01-01; js/lantern.js setupStyleFolds): the heading
+   is the button, with what is on now at its end */
+#ln-panel-style .ln-shop-part > h3 {
+  margin: 0;
+}
+.ln-style-fold {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.ln-style-fold .ln-style-now {
+  margin-inline-start: auto;
+  min-width: 0;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-body, inherit);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+.ln-style-fold > .ui-ic:last-child {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+.ln-style-fold[aria-expanded='true'] > .ui-ic:last-child {
+  transform: rotate(180deg);
+}
+#ln-panel-style .ln-shop-part.is-shut > :not(h3) {
+  display: none !important;
+}
+#ln-panel-style .ln-shop-part:not(.is-shut) > h3 {
+  margin-bottom: 8px;
+}
+#ln-panel-style .ln-shop-part.is-shut {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* The album's switches: in the row on wide screens; on phones behind one Filter button that
+   says what is on (owner, 2027-01-01; js/lantern.js drawFilterBtn) */
+.ln-filter-btn {
+  display: none;
+}
+.ln-filter-more {
+  display: contents;
+}
+@media (max-width: 640px) {
+  .ln-filters {
+    flex-wrap: wrap;
+  }
+  .ln-filters .ln-sort {
+    flex: none;
+  }
+  .ln-filters .ln-sort-btn {
+    padding-inline: 11px;
+    white-space: nowrap;
+  }
+  .ln-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 4px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .ln-filter-btn > .ui-ic {
+    flex: none;
+  }
+  .ln-filter-btn > b {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+  .ln-filter-btn > b::before {
+    content: '· ';
+    color: var(--text-muted);
+  }
+  .ln-filter-btn.is-on {
+    border-color: var(--ln-brass);
+  }
+  .ln-filter-btn.is-on > b {
+    min-width: 1.5em;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--ln-brass);
+    color: #1c1208;
+    text-align: center;
+  }
+  .ln-filter-btn.is-on > b::before {
+    content: none;
+  }
+  .ln-filter-btn[aria-expanded='true'] {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .ln-filter-more {
+    display: none;
+  }
+  /* Opened: no box inside the box, a fine line above; the two switches share the width and
+     the part menu runs the whole of it (owner, 2027-01-01: it "looks odd visually") */
+  .ln-filter-more.is-open {
+    display: grid;
+    flex: 1 1 100%;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid color-mix(in srgb, var(--border-color) 55%, transparent);
+  }
+  .ln-filter-more .ln-dupes-btn {
+    justify-content: center;
+    min-width: 0;
+  }
+  .ln-filter-more .ln-cat-pick {
+    display: flex;
+    grid-column: 1 / -1;
+  }
+  .ln-filter-more .ln-cat-pick .site-select,
+  .ln-filter-more .ln-cat-pick select {
+    flex: 1 1 auto;
+    width: auto;
+  }
+}
+
+/* The narrowest phones: the Filter button is its icon and what is on */
+@media (max-width: 360px) {
+  .ln-filter-btn > span {
+    display: none;
+  }
+  .ln-filter-btn {
+    justify-content: center;
+    padding-inline: 8px;
+  }
+  .ln-filters .ln-sort-btn {
+    padding-inline: 9px;
+  }
+}
+
+/* Phones: the game's boxes stand on the street by themselves (owner, 2027-01-01: "B looks
+   better, if it is carefully designed - ensuring nothing feels too transparent, or too
+   lost/disconnected"). The site's glassy pane goes, so each box is nearly solid, everything
+   that sat loose on the pane gets a box, and the gaps between boxes are all the same. */
+@media (max-width: 640px) {
+  #ln-app.content-pane {
+    /* (as wide as the screen allows, the same space each side) */
+    width: auto;
+    max-width: none;
+    margin: 8px -4px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  #ln-app {
+    --ln-box: color-mix(in srgb, var(--card-bg-solid, var(--surface-card)) 95%, transparent);
+    --ln-gap: 12px;
+  }
+  /* No shadows round the boxes: in gaps this narrow they ran into each other and read as a
+     dark, see-through band joining the boxes (owner, 2027-01-01) */
+  #ln-app .ln-frame {
+    padding: 10px 10px 12px;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 232, 185, 0.06),
+      inset 0 0 38px rgba(0, 0, 0, 0.45);
+  }
+  #ln-app .ln-frame::before {
+    inset: 4px;
+  }
+  #ln-app #ln-title {
+    font-size: 1.05rem !important;
+    letter-spacing: 0.14em;
+  }
+  /* The plaque hangs over the scene's top edge */
+  #ln-app .ln-head {
+    position: relative;
+    z-index: 6;
+  }
+  #ln-app .ln-ribbon {
+    margin-top: 3px;
+    padding: 2px 12px;
+    font-size: 0.66rem;
+  }
+  #ln-app .ln-stage {
+    width: 100%;
+    margin-top: -11px;
+  }
+  #ln-app .ln-tabs,
+  #ln-app .ln-sides,
+  #ln-app .ln-me,
+  #ln-app .ln-shop {
+    margin-top: var(--ln-gap);
+    background: var(--ln-box);
+  }
+  /* The album's title, count and switches were loose on the pane: a box of their own, the
+     book under it */
+  #ln-app .ln-journal {
+    margin-top: var(--ln-gap);
+  }
+  #ln-app .ln-journal-top {
+    padding: 10px 12px 12px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--ln-brass) 35%, var(--border-color));
+    background: var(--ln-box);
+    margin-bottom: var(--ln-gap);
+  }
+  #ln-app .ln-support {
+    margin: var(--ln-gap) 0 0;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--ln-brass) 22%, var(--border-color));
+    background: var(--ln-box);
+  }
+}
+
+/* Computers: the game's pane is wider (owner, 2027-01-01; the third batch), so the album shows
+   five stickers a row and the leaderboards, shop and Style tab have room. The scene and the tab
+   bar keep their size in the middle (a wider scene would push everything else off the screen). */
+@media (min-width: 1100px) {
+  #ln-app.content-pane {
+    width: 1000px;
+    max-width: 1000px;
+  }
+  #ln-app .ln-frame,
+  #ln-app .ln-tabs {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #ln-app .ln-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
