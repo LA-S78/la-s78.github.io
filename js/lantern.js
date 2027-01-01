@@ -1698,13 +1698,13 @@ function drawEvent() {
   // snowball lands, the cat's until it's out: its outcome takes its place)
   const open = Boolean(
     ev?.on ||
-      worksUp(ev) ||
-      (ev?.kind === 'imps' && impsBusy(ev)) ||
-      catLeaping(ev) ||
-      shadeTold(ev) ||
-      iceBreaking(ev) ||
-      crackBusy(ev) ||
-      swapOpening(ev),
+    worksUp(ev) ||
+    (ev?.kind === 'imps' && impsBusy(ev)) ||
+    catLeaping(ev) ||
+    shadeTold(ev) ||
+    iceBreaking(ev) ||
+    crackBusy(ev) ||
+    swapOpening(ev),
   );
   box.hidden = !open;
   if (
@@ -8833,6 +8833,11 @@ function start() {
     document.addEventListener(type, present, { passive: true });
   setInterval(() => !document.hidden && tick(), 1000);
   runEmbers();
+  // Discord's small window and pop-up: only the fire, the oil and Stoke (js/lantern-small.js)
+  if (document.documentElement.classList.contains('in-discord'))
+    import('/js/lantern-small.js')
+      .then((small) => small.start())
+      .catch((err) => console.warn('Small view:', err));
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

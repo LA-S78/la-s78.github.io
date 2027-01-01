@@ -358,6 +358,7 @@ export function applyStoke(
     ember = null,
     rewardAt = 0,
     fig = 0,
+    who = '',
   },
 ) {
   const b = { ...newBeacon(), ...(b0 || {}) };
@@ -410,7 +411,7 @@ export function applyStoke(
           ? { ember: emberOf(ember.style), ...(ember.match ? { match: 1 } : {}) }
           : {}),
       },
-      crowd: crowdWith(b.crowd, { uid, name, fig }, now),
+      crowd: crowdWith(b.crowd, { uid, name, fig, who }, now),
       drop,
       // The Oil Reserve burns from now on at the Hearth's level
       reserve: hearth.reserve || 0,
@@ -474,7 +475,37 @@ export const villagerPick = (v) => {
   const n = Number(v);
   return Number.isInteger(n) && n >= 1 && n <= VILLAGERS ? n : 0;
 };
-const crowdWith = (crowd, { uid, name, fig }, now) =>
+/**
+ * Whose a player is, for the scene's name labels (owner, 2027-01-01: the labels show the
+ * alliance as a colour and R4 or R5 as a mark, "the website should already know"): the
+ * alliance's tag and 4 or 5 for an R4 or R5, from a login pass ({ alliance, role }), as the
+ * note kept on the player ("PHNX|4", field `who`). '' for someone in no alliance. The website
+ * and the Activity write it at a stoke or a claim when it has changed; Discord's presses,
+ * which carry no pass, read it. Only the tag and the rank ever reach a page.
+ */
+export const whoNote = (session) => {
+  const tag = String(session?.alliance || '')
+    .replace(/[|\s]/g, '')
+    .slice(0, 12);
+  if (!tag || tag === 'Independent') return '';
+  const role = String(session?.role || '');
+  return `${tag}|${role === 'R5' ? 5 : role === 'R4' ? 4 : 0}`;
+};
+const whoOf = (note) => {
+  const [al, rk] = String(note || '').split('|');
+  if (!al) return {};
+  return { al: al.slice(0, 12), ...([4, 5].includes(Number(rk)) ? { rk: Number(rk) } : {}) };
+};
+/** What a press knows of them (`who`, from a pass), else the note kept (`kept`). */
+const whoNow = (who, kept) => (typeof who === 'string' ? who : String(kept || ''));
+/** The note written when a pass says something new (nothing else writes it). */
+const keepWho = (k, who, kept, env) =>
+  typeof who === 'string' && who !== String(kept || '')
+    ? store([who ? ['HSET', k.player, 'who', who] : ['HDEL', k.player, 'who']], { env }).catch(
+        (err) => console.warn('Lantern: whose they are was not kept:', err.message),
+      )
+    : null;
+const crowdWith = (crowd, { uid, name, fig, who = '' }, now) =>
   uid
     ? [
         ...(Array.isArray(crowd) ? crowd : []).filter(
@@ -486,6 +517,7 @@ const crowdWith = (crowd, { uid, name, fig }, now) =>
           at: now,
           // The one they chose (the Style tab), else the one that follows from their ID
           ...(villagerPick(fig) ? { fig: villagerPick(fig) } : {}),
+          ...whoOf(who),
         },
       ].slice(-CROWD_STORED)
     : crowd || [];
@@ -549,7 +581,7 @@ export function applyWildDrop(b0, { now, rand = Math.random, stickers = STICKERS
 }
 
 /** A claim (pure): the beacon without its drop, or null when there's none to claim. */
-export function applyClaim(b0, { now, name, uid = null, fig = 0 }) {
+export function applyClaim(b0, { now, name, uid = null, fig = 0, who = '' }) {
   const b = { ...newBeacon(), ...(b0 || {}) };
   if (!b.drop) return null;
   const drop = b.drop;
@@ -561,7 +593,7 @@ export function applyClaim(b0, { now, name, uid = null, fig = 0 }) {
       fuel,
       at: now,
       drop: null,
-      crowd: crowdWith(b.crowd, { uid, name, fig }, now),
+      crowd: crowdWith(b.crowd, { uid, name, fig, who }, now),
       // (uid: for the leaderboard's snatches; the page and Discord show the name only)
       lastClaim: {
         name,
@@ -1620,6 +1652,9 @@ function crowdView(b, uid, now) {
       name: c.name,
       fig: figOf(c),
       at: c.at,
+      // Their alliance's tag and 4 or 5 for an R4 or R5, when the game knows (whoNote)
+      ...(c.al ? { al: c.al } : {}),
+      ...(c.rk ? { rk: c.rk } : {}),
       ...(uid && c.uid === uid ? { mine: true } : {}),
     })),
   };
@@ -2053,6 +2088,7 @@ export async function stoke({
   where = '??',
   via = '',
   day = '',
+  who = null, // whose they are, from a login pass (whoNote); null: as the note kept says
   rand = Math.random,
   env = process.env,
 }) {
@@ -2087,6 +2123,7 @@ export async function stoke({
           'shapes',
           'shapeOwn',
           'mile',
+          'who',
         ],
         ['GET', k.dropHold],
       ],
@@ -2133,6 +2170,7 @@ export async function stoke({
       ember: wornEmber({ ember: mine?.[10], embers: mine?.[11], emberMatch: mine?.[12] }),
       rewardAt: mine?.[3],
       fig: mine?.[8],
+      who: whoNow(who, mine?.[20]),
     });
     // A sticker that fell: told once Discord has it (revealDrop, by the caller, when `held`),
     // unless a Steward turned that off (Steward Tools' engagement card)
@@ -2148,6 +2186,7 @@ export async function stoke({
       { env },
     );
     if (Number(saved) !== 1) continue; // someone else stoked or claimed meanwhile
+    await keepWho(k, who, mine?.[20], env);
     out.held = held;
     await announceBeacon(out.beacon, {
       env,
@@ -2380,6 +2419,7 @@ export async function claim({
   at = now, // when they pressed (api/_press_stamp.js), which the race goes by
   where = '??', // from where (api/_lantern_races.js)
   privately = false, // the Claim button in the stoker's private answer
+  who = null, // whose they are, from a login pass (whoNote); null: as the note kept says
   env = process.env,
 }) {
   const k = keys(env, uid);
@@ -2395,8 +2435,12 @@ export async function claim({
   let won = 0; // the sticker (when it fell) whose race they have won
   for (let until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
     // (their chosen one of the townsfolk, for the scene's list)
-    const [raw, fig, quick] = await store(
-      [['GET', k.beacon], ['HGET', k.player, 'villager'], ...(page ? [['GET', missed]] : [])],
+    const [raw, [fig, keptWho] = [], quick] = await store(
+      [
+        ['GET', k.beacon],
+        ['HMGET', k.player, 'villager', 'who'],
+        ...(page ? [['GET', missed]] : []),
+      ],
       { env },
     );
     // Hidden by a spark round, unless they pressed before it began. No page shows the button
@@ -2444,7 +2488,9 @@ export async function claim({
       }
       lost = race.lastClaim;
     }
-    const out = lost ? null : applyClaim(parse(raw), { now, name, uid, fig });
+    const out = lost
+      ? null
+      : applyClaim(parse(raw), { now, name, uid, fig, who: whoNow(who, keptWho) });
     if (!out) {
       const lastClaim = lost || parse(raw)?.lastClaim || null;
       if (page) await miss(lastClaim);
@@ -2474,6 +2520,7 @@ export async function claim({
     );
     if (Number(saved?.[0]) !== 1) continue;
     const [, count, shinyBefore] = saved;
+    await keepWho(k, who, keptWho, env);
     await announceBeacon(out.beacon, {
       env,
       now,

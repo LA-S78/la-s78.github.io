@@ -160,6 +160,11 @@ There are two places to test:
 - [ ] In the Discord Activity (live): the **Keep the Lantern Lit** tile is there for you, and
       not for someone from another alliance.
 - [ ] Turn on "reduce motion" on the phone: no embers, nothing floating.
+- [ ] In the Discord Activity on a computer, open the Lantern and make the Activity small: the
+      fire, the oil and a **Stoke** button fill the window, and Stoke works. No button: Discord
+      refused to let the window be pressed.
+- [ ] The same on a phone (the pop-up after minimising): the fire and the oil only. Open it
+      again: the game is as you left it.
 
 ## 3. With a few WLO players (live, then wipe)
 
