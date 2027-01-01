@@ -310,6 +310,11 @@ end
 step 'Checking the stored flame pictures'
 abort 'The stored flame pictures are out of date.' unless system('node', '_scripts/store_flames.mjs')
 
+# A new emoji in a text needs adding to the site's own font, or Windows draws it differently (or
+# as an empty box). Only a warning: it never holds up a publish
+step 'Checking the emoji font'
+system('node', 'tools/emoji-font/build.mjs', '--check') || warn('Warning: the emoji check did not run.')
+
 step 'Staging serverless functions and Vercel config'
 FileUtils.cp_r('api', SITE)
 Dir['package*.json'].each { |f| FileUtils.cp(f, SITE) }
