@@ -285,6 +285,9 @@ async function liveData(request) {
       !request.headers.get('Authorization') &&
       !/no-store|private/.test(response.headers.get('Cache-Control') || '') &&
       !key.searchParams.has('q');
+    // (a copy kept before that rule, or before an alliance's events needed sign-in, goes)
+    if (response.ok && !open && key.pathname === '/api/calendar' && key.searchParams.has('alliance'))
+      await cache.delete(key.href);
     if (response.ok && open) {
       const headers = new Headers(response.headers);
       headers.set('X-Offline-Copy', new Date().toISOString());

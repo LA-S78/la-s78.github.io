@@ -601,6 +601,8 @@ register:
 calendar:
   loading: "Loading Kingdom schedule..."
   load_failed: "Failed to load calendar: {error}"
+  alliance_locked: "[{tag}]'s own events are for its members: sign in with Discord (top right) to see them. The Kingdom's events are below."
+  alliance_locked_other: "[{tag}]'s own events are for its members only. The Kingdom's events are below."
   phase: "Phase"
   schedule_title: "Kingdom War Schedule"
   loading_cycle: "Loading cycle details..."

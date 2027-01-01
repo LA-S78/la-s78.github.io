@@ -130,6 +130,8 @@ async function initCalendar() {
   const urlParams = new URLSearchParams(window.location.search);
   const allianceParam = urlParams.get('alliance')?.trim() || null;
   const tokenParam = urlParams.get('token');
+  // A link from /calendar in Discord that shows an alliance's events (api/_calendar_access.js)
+  const viewParam = urlParams.get('view');
   const isDevPreview = urlParams.get('preview') === 'true';
 
   let tokenPayload = null;
@@ -185,8 +187,18 @@ async function initCalendar() {
     return fetch('/api/manage-event', { method: 'POST', headers, body: JSON.stringify(body) });
   }
 
+  // Whose events to ask for: the scope being managed, the alliance in the address, or a
+  // signed-in member's own alliance (owner, 2027-01-01: every member sees them, not only
+  // R4 and R5)
+  const memberAlliance =
+    loginPass &&
+    ['member', 'R4', 'R5'].includes(localStorage.getItem('auth-role')) &&
+    signedInAlliance &&
+    signedInAlliance !== 'Independent'
+      ? signedInAlliance
+      : null;
   const activeAlliance =
-    !isGlobalAdmin && sessionScope ? sessionScope.trim() : allianceParam || null;
+    !isGlobalAdmin && sessionScope ? sessionScope.trim() : allianceParam || memberAlliance;
 
   // The alliance whose R4/R5 choose server-wide events' reminders for it: a leader signed in
   // (their alliance), or a /calendar link for an alliance
@@ -255,13 +267,36 @@ async function initCalendar() {
     );
     renderEvents(data.status);
   };
+  /** Says why an alliance's events are missing: they are for its signed-in members. */
+  function showLocked(locked) {
+    let el = document.getElementById('cal-locked-note');
+    if (!locked || !activeAlliance) {
+      el?.remove();
+      return;
+    }
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'cal-locked-note';
+      el.className = 'cal-status-banner cal-locked-note';
+      el.setAttribute('role', 'status');
+      elContent.parentNode.insertBefore(el, elContent);
+    }
+    el.textContent = t(loginPass ? 'calendar.alliance_locked_other' : 'calendar.alliance_locked', {
+      tag: activeAlliance,
+    });
+  }
   async function loadCalendar({ useSaved = true } = {}) {
     const query = activeAlliance ? `?alliance=${encodeURIComponent(activeAlliance)}` : '';
     const url = `/api/calendar${query}`;
     liveData ||= await import('/js/live-data-notice.js').catch(() => null);
     let savedAt = null;
     try {
-      const fresh = fetch(url);
+      // An alliance's events are sent only with proof: the sign-in, or the link's token
+      const headers = {};
+      if (activeAlliance && loginPass) headers.Authorization = `Bearer ${loginPass}`;
+      if (activeAlliance && (viewParam || tokenParam))
+        headers['X-Calendar-Link'] = viewParam || tokenParam;
+      const fresh = fetch(url, { headers });
       if (useSaved && liveData)
         savedAt = await liveData.showSavedWhileLoading(url, fresh, elContent, async (saved) =>
           apply(await saved.json()),
@@ -273,6 +308,7 @@ async function initCalendar() {
       // Kept for next time, unless this is already the offline copy (sw.js)
       if (!offlineAt) liveData?.rememberLiveData(url, data);
       apply(data);
+      showLocked(Boolean(data.allianceLocked));
       liveData?.markUpdating(elContent, false);
       liveData?.showLiveDataNotice(elContent, { savedAt: offlineAt });
     } catch (err) {

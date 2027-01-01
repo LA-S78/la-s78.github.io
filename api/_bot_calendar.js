@@ -5,6 +5,7 @@
 // "manage" options are gone; a server whose commands haven't been synced yet still sends
 // them, and gets a pointer to the website.
 
+import { viewLinkToken } from './_calendar_access.js';
 import { InteractionResponseType } from 'discord-interactions';
 import { getGistData, sendEphemeralMessage, weekName } from './_bot_common.js';
 import { createHash } from 'node:crypto';
@@ -44,8 +45,17 @@ export async function handleCalendarCommand(ctx) {
     alliances,
     botToken,
   });
-  const calendarUrl = (tag) =>
-    `${siteOrigin(resolvedHost)}/calendar.html${tag ? `?alliance=${encodeURIComponent(tag)}` : ''}`;
+  // An alliance's events are for its members only (api/_calendar_access.js): the link in a
+  // private reply carries a 24-hour token that shows them without signing in. A public
+  // reply's link has none (anyone in the channel could press it): the page asks for sign-in.
+  const calendarUrl = (tag, priv = !isPublic) =>
+    `${siteOrigin(resolvedHost)}/calendar.html${
+      tag
+        ? `?alliance=${encodeURIComponent(tag)}${
+            priv && botToken ? `&view=${viewLinkToken(tag, botToken)}` : ''
+          }`
+        : ''
+    }`;
   const button = (label, url) => ({
     type: 1,
     components: [{ type: 2, style: 5, label, url }],
@@ -62,7 +72,7 @@ export async function handleCalendarCommand(ctx) {
       type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
       data: {
         content: say('bot_calendar.manage_moved'),
-        components: [button(say('bot_calendar.manage_button'), calendarUrl(detectedTag))],
+        components: [button(say('bot_calendar.manage_button'), calendarUrl(detectedTag, true))],
         flags: 64,
       },
     });

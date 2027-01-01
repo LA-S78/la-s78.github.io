@@ -20,6 +20,12 @@
   color: var(--text-main);
 }
 
+/* An alliance's events are for its signed-in members (js/calendar.js, showLocked) */
+.cal-status-banner.cal-locked-note {
+  padding: 0.85rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
 .cal-status-banner.error {
   background: color-mix(in srgb, var(--danger-deep) 35%, transparent);
   border-color: var(--status-danger);
