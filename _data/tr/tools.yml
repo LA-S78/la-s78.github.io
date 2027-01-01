@@ -2711,6 +2711,8 @@ lantern:
   cat_eras: Her iki çağ
   cat_count: "{have}/{all}"
   owned_toggle: Sahip olunanlar
+  filter_btn: Filtrele
+  filter_all: Tümü
   filter_none: Burada gösterilecek çıkartma yok. Albümün başka bir bölümünü seçin veya Sahip olunanlar filtresini kapatın.
   heroes_note: 'Last Asylum''un kendi kahramanları: aynı ateşten düşerler ve albümünüze sayılırlar.'
   extras_note: 'Oyuncu değiller, sadece saklamaya değer şeyler: aynı ateşten düşerler ve albümünüze sayılırlar.'

@@ -2711,6 +2711,8 @@ lantern:
   cat_eras: Les deux ères
   cat_count: "{have}/{all}"
   owned_toggle: Possédé
+  filter_btn: Filtrer
+  filter_all: Tous
   filter_none: Aucun autocollant à afficher ici. Choisissez une autre partie de l'album ou désactivez « Possédé ».
   heroes_note: 'Les héros de Last Asylum : ils tombent du même feu et comptent pour votre album.'
   extras_note: 'Pas des joueurs, juste des objets à garder : ils tombent du même feu et comptent pour votre album.'
