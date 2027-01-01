@@ -4444,7 +4444,10 @@ export async function handleLanternCommand(ctx) {
       const { result } = await stewardEvent(kind);
       if (result === 'started') await afterAnswer(() => bumpPost(site));
       else if (result === 'ended') await afterAnswer(() => refreshPost(site));
-      return sendEphemeralMessage(res, say(`bot_lantern.event_${result}`));
+      return sendEphemeralMessage(
+        res,
+        say(result === 'round' ? 'bot_lantern.round_busy' : `bot_lantern.event_${result}`),
+      );
     }
     if (action.startsWith('wipe')) {
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.wipe_denied'));
@@ -4748,7 +4751,7 @@ async function pictureShown({ channel, message, site, env }) {
  * An event has begun (owner, 2026-12-18: "the Discord command should probably be moved to be
  * the most recent message, otherwise it can trigger without anyone realising"): the game's
  * message moves down to be the channel's newest, so the channel shows something new. Only
- * edited when it's the newest already, or while a spark round has it (the round restores it).
+ * edited when it's the newest already, or while a spark round has it (a Steward's: the round restores it).
  * Returns whether it moved.
  */
 export async function bumpPost(site, env = process.env) {

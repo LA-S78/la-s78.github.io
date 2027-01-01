@@ -595,6 +595,12 @@ if (cur or '') ~= ARGV[1] then return 0 end
 redis.call('SET', KEYS[1], ARGV[2])
 return 1`;
 
+// As SAVE_SCRIPT, for a beacon with an event just begun: not while a spark round runs (KEYS[2], its
+// lock). Asked in the script, so a round starting at the same moment either stops the event here
+// or finds it saved (startRound looks after taking its lock). -1: refused.
+const EVENT_SAVE_SCRIPT = `
+if redis.call('EXISTS', KEYS[2]) == 1 then return -1 end${SAVE_SCRIPT}`;
+
 // A claim: the beacon saved as SAVE_SCRIPT does and, in the same script, the sticker put in the
 // claimer's album (KEYS[2]; ARGV[3] its id, ARGV[4] '1' if Shiny). 2026-12-24: the sticker went
 // in by a second request, so a failure between the two took the drop from everyone and gave it
@@ -655,6 +661,7 @@ const keys = (env, uid = '') => {
     theme: `${p}theme`,
     rarity: `${p}rarity`,
     hearth: `${p}hearth`,
+    round: `${p}spark-lock`, // there while a spark round runs (api/_lantern_round.js)
     dropHold: `${p}drop-hold`, // '0': the sticker-timing balance off (revealDrop); on otherwise
   };
 };
@@ -2244,16 +2251,22 @@ export async function wildDrop({
     stickers: all,
     hearth: hearthNow(flatHash(hearth), now),
   });
-  // `also`: more for the same check, in the same save (an event starting: api/_lantern_events.js)
-  const b = (also && also(fell || before, { now, rand, stickers: all })) || fell;
-  if (!b) return null;
   const held = Boolean(fell?.drop) && holdOff !== '0'; // revealDrop, by the caller
-  if (held && b.drop) b.drop = markHeld(b.drop, now);
-  if (fell?.drop && veiled(b, now)) b.drop = { ...b.drop, veiled: true };
-  const [saved] = await store([['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(b)]], {
-    env,
-  });
-  if (Number(saved) !== 1) return null;
+  if (held) fell.drop = markHeld(fell.drop, now);
+  if (fell?.drop && veiled(fell, now)) fell.drop = { ...fell.drop, veiled: true };
+  const save = async (next, script, ...more) => {
+    const args = [1 + more.length, k.beacon, ...more, raw || '', JSON.stringify(next)];
+    return Number((await store([['EVAL', script, ...args]], { env }))[0]);
+  };
+  // `also`: more for the same check, in the same save (an event starting: api/_lantern_events.js).
+  // Not during a spark round (owner, 2027-01-01): a later check brings it, and the sticker falls alone
+  let b = also && also(fell || before, { now, rand, stickers: all });
+  let saved = b ? await save(b, EVENT_SAVE_SCRIPT, k.round) : -1;
+  if (saved === -1 && fell) {
+    b = fell;
+    saved = await save(b, SAVE_SCRIPT);
+  }
+  if (saved !== 1) return null;
   await announceBeacon(b, { env, now, hold: held });
   const event = b.event && b.event !== before.event ? b.event : null;
   if (event) await alertEvent(lanternPrefix(env), event, { env, now }); // phone alerts
@@ -2585,7 +2598,7 @@ export async function readForCheck({ env = process.env, now = Date.now() } = {})
       ['GET', k.beacon],
       ['GET', k.shown],
       ['GET', k.theme],
-      ['GET', `${lanternPrefix(env)}spark-lock`],
+      ['GET', k.round],
     ],
     { env },
   );

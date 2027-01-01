@@ -1214,6 +1214,8 @@ export async function lanternPage(req, res, { session, steward }) {
       if (isEvent && test === 'live') {
         // The live site: as Discord's Steward event (no dice; the message moves down)
         const { result } = await stewardEvent(what);
+        if (result === 'round')
+          return res.status(409).json({ error: say('bot_lantern.round_busy') });
         const site = siteOf(req);
         const waitUntil = getWaitUntil();
         const after = result === 'started' ? bumpPost(site) : refreshPost(site);
