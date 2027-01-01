@@ -2734,6 +2734,7 @@ lantern:
   side_stamps: Марки
   stamps_dot: "{name}: нова марка"
   stamps_note: Підкидайте вогонь у цей день, щоб отримати марку. Пропущена марка не повертається, але кожен рік має власні.
+  stamps_all: Усі роки
   stamp_name: "{name} {year}"
   stamp_missed: Пропущено
   stamp_today: 'Сьогодні: підкиньте вогонь'

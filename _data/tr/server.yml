@@ -623,6 +623,15 @@ bot_lantern:
   album_era: "⏳ **Çağ {n}**"
   album_fire: "🔥 **Ateş oyunu**"
   album_achievements: "🏆 **Başarılar**"
+  btn_stamps: Damgalar
+  btn_stickers: Çıkartmalar
+  stamps_summary: "{year} için **{have}/{total}** damga toplandı"
+  stamps_next: 'Sıradaki: **{name}**, {date}'
+  stamps_today: 'Bugün: **{name}**. Kazanmak için ateşi körükle!'
+  stamps_how: Damgasını kazanmak için gününde ateşi körükle
+  stamp_missed: Kaçırıldı
+  stamp_now: Bugün
+  shop_where: "🛒 Mağaza web sitesindedir veya `/fire` kullanabilirsin"
   stamp_given: "**Yeni bir damgan var!** Bugün ateşi körüklediğin için verildi ve bir daha asla verilmeyecek. Damgaların web sitesinde, oyunun albüm kısmında yer alır."
   stamp_first: İlk Körükleme
   stamp_spring: Baharın İlk Günü

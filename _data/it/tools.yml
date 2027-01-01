@@ -2713,6 +2713,7 @@ lantern:
   side_stamps: Francobolli
   stamps_dot: "{name}: un nuovo francobollo"
   stamps_note: Alimenta il fuoco nel giorno giusto per guadagnare il suo francobollo. Uno mancato non torna più, ma ogni anno ha il suo.
+  stamps_all: Tutti gli anni
   stamp_name: "{name} {year}"
   stamp_missed: Perso
   stamp_today: 'Oggi: alimenta il fuoco'

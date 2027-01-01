@@ -623,6 +623,15 @@ bot_lantern:
   album_era: "⏳ **Ära {n}**"
   album_fire: "🔥 **Feuerspiel**"
   album_achievements: "🏆 **Erfolge**"
+  btn_stamps: Stempel
+  btn_stickers: Sticker
+  stamps_summary: 'Gesammelt: **{have}/{total}** Stempel für {year}'
+  stamps_next: 'Nächster: **{name}**, {date}'
+  stamps_today: 'Heute: **{name}**. Schüre das Feuer, um ihn zu erhalten!'
+  stamps_how: Schüre das Feuer an diesem Tag, um seinen Stempel zu erhalten
+  stamp_missed: Verpasst
+  stamp_now: Heute
+  shop_where: "🛒 Der Shop befindet sich auf der Website oder nutze `/fire`"
   stamp_given: "**Du hast einen neuen Stempel erhalten!** Er wird für das Schüren des Feuers an diesem Tag vergeben und nie wieder erhältlich sein. Deine Stempel findest du auf der Website, im Album des Spiels."
   stamp_first: Erstes Schüren
   stamp_spring: Erster Frühlingstag

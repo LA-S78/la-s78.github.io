@@ -2713,6 +2713,7 @@ lantern:
   side_stamps: Damgalar
   stamps_dot: "{name}: yeni bir damga"
   stamps_note: Damgasını kazanmak için o gün ateşi körükleyin. Kaçırılan bir damga bir daha gelmez, ancak her yılın kendi damgası vardır.
+  stamps_all: Tüm yıllar
   stamp_name: "{name} {year}"
   stamp_missed: Kaçırıldı
   stamp_today: 'Bugün: ateşi körükle'

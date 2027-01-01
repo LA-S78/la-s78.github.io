@@ -2713,6 +2713,7 @@ lantern:
   side_stamps: Sellos
   stamps_dot: "{name}: un sello nuevo"
   stamps_note: Aviva el fuego ese día para ganar su sello. El que se pierde nunca vuelve, pero cada año tiene el suyo.
+  stamps_all: Todos los años
   stamp_name: "{name} {year}"
   stamp_missed: Perdido
   stamp_today: 'Hoy: aviva el fuego'

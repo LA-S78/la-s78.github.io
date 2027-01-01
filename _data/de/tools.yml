@@ -2713,6 +2713,7 @@ lantern:
   side_stamps: Briefmarken
   stamps_dot: "{name}: eine neue Briefmarke"
   stamps_note: Schüre das Feuer an diesem Tag, um die Briefmarke zu erhalten. Eine verpasste kommt nie zurück, aber jedes Jahr hat seine eigene.
+  stamps_all: Alle Jahre
   stamp_name: "{name} {year}"
   stamp_missed: Verpasst
   stamp_today: 'Heute: Feuer schüren'

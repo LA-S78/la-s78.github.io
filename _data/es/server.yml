@@ -623,6 +623,15 @@ bot_lantern:
   album_era: "⏳ **Era {n}**"
   album_fire: "🔥 **Juego de fuego**"
   album_achievements: "🏆 **Logros**"
+  btn_stamps: Sellos
+  btn_stickers: Pegatinas
+  stamps_summary: Sellos recolectados **{have}/{total}** para {year}
+  stamps_next: 'Siguiente: **{name}**, {date}'
+  stamps_today: 'Hoy: **{name}**. ¡Aviva el fuego para conseguirlo!'
+  stamps_how: Aviva el fuego ese día para ganar su sello
+  stamp_missed: Perdido
+  stamp_now: Hoy
+  shop_where: "🛒 La tienda está en el sitio web, o usa `/fire`"
   stamp_given: "**¡Tienes un nuevo sello!** Es por avivar el fuego en ese día, y nunca volverá a otorgarse. Tus sellos están en el sitio web, en el álbum del juego."
   stamp_first: Primer avivado
   stamp_spring: Primer día de primavera

@@ -623,6 +623,15 @@ bot_lantern:
   album_era: "⏳ **Ère {n}**"
   album_fire: "🔥 **Jeu du feu**"
   album_achievements: "🏆 **Réalisations**"
+  btn_stamps: Timbres
+  btn_stickers: Autocollants
+  stamps_summary: 'Timbres collectés : **{have}/{total}** pour {year}'
+  stamps_next: 'Suivant : **{name}**, {date}'
+  stamps_today: 'Aujourd''hui : **{name}**. Alimentez le feu pour le gagner !'
+  stamps_how: Alimentez le feu le jour J pour gagner son timbre
+  stamp_missed: Manqué
+  stamp_now: Aujourd'hui
+  shop_where: "🛒 La boutique est sur le site web, ou utilisez `/fire`"
   stamp_given: "**Vous avez un nouveau timbre !** Il est destiné à ceux qui ont alimenté le feu ce jour-là, et il ne sera plus jamais distribué. Vos timbres se trouvent sur le site web, dans l'album du jeu."
   stamp_first: Première alimentation
   stamp_spring: Premier jour du printemps

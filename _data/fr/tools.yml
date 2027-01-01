@@ -2713,6 +2713,7 @@ lantern:
   side_stamps: Timbres
   stamps_dot: "{name} : un nouveau timbre"
   stamps_note: Alimentez le feu le jour J pour gagner son timbre. Un timbre manqué ne revient jamais, mais chaque année a les siens.
+  stamps_all: Toutes les années
   stamp_name: "{name} {year}"
   stamp_missed: Manqué
   stamp_today: 'Aujourd''hui : alimentez le feu'
