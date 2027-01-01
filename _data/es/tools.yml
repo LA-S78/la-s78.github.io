@@ -149,6 +149,8 @@ roster:
   refresh_help: 'Trae los números actuales del juego. Los líderes de tu alianza comparten las actualizaciones: quedan {n} de {max} hoy, una cada 10 minutos.'
   refresh_wait: 'Actualizado hace un momento: la siguiente, en {n} min.'
   refresh_none: No quedan actualizaciones hoy. Vuelve a haber tras el reinicio diario (00:00 GT).
+  not_live: El tracker envió su copia guardada de las {time}, no números en vivo. Esta actualización no se contó.
+  not_live_undated: El tracker envió su copia guardada, no números en vivo. Esta actualización no se contó.
   daily_as_of: Investigación y ayuda desde el reinicio de hoy (00:00 GT), datos de las {time}
   daily_old: 'Investigación y ayuda de antes del reinicio de hoy: última lectura {time}'
   daily_unknown: 'Investigación y ayuda: hora de lectura desconocida'
@@ -1040,6 +1042,7 @@ map_planner:
   nap_refresh: Actualizar
   nap_refresh_left: Quedan {left} de {max} actualizaciones hoy (una petición al tracker por alianza)
   nap_refresh_wait: 'Actualizado hace un momento: otra vez en {minutes} min'
+  nap_not_live: El tracker envió sus copias guardadas, no números en vivo, para {tags}.
   server_loading: Cargando el mapa del servidor {server}…
   server_loading_unknown: Cargando el mapa de su servidor…
   server_title: Servidor {server}
@@ -1436,6 +1439,7 @@ stats:
   failed: Las estadísticas no se pueden cargar ahora mismo.
   collecting: Las estadísticas se registran una vez al día, justo antes del reinicio diario (00:00 GT). Los gráficos se completan día a día.
   since: Registro diario desde el {date}.
+  old_since: No hay números nuevos del tracker desde el {date} para {tags}. Se muestra su último Poder conocido.
   one_day: 'Solo hay un día registrado hasta ahora: el gráfico empieza cuando haya dos.'
   col_alliance: Alianza
   col_might: Poder
@@ -1550,6 +1554,7 @@ steward:
   quota_failed: No se pudo contactar con el tracker.
   quota_as_of: A fecha de {when}
   quota_none: El sitio aún no ha pedido nada al tracker hoy.
+  pro_needed: 'Las búsquedas en vivo están desactivadas: el tracker indica que esta clave necesita su plan Pro (último aviso: {when}). Las actualizaciones y las cifras diarias obtienen sus copias guardadas.'
   quota_resets: Se reinicia en {time}
   usage_title: En qué se usaron
   usage_automation: Automatización

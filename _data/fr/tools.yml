@@ -149,6 +149,8 @@ roster:
   refresh_help: 'Récupère les chiffres actuels du jeu. Les dirigeants de votre alliance se partagent les actualisations : {n} sur {max} restantes aujourd''hui, une toutes les 10 minutes.'
   refresh_wait: 'Actualisé à l''instant : prochaine actualisation dans {n} min.'
   refresh_none: Plus aucune actualisation aujourd'hui. Il y en aura de nouvelles après la réinitialisation quotidienne (00:00 GT).
+  not_live: Le tracker a envoyé sa copie enregistrée de {time}, et non les chiffres en direct. Cette actualisation n'a pas été comptabilisée.
+  not_live_undated: Le tracker a envoyé sa copie enregistrée, et non les chiffres en direct. Cette actualisation n'a pas été comptabilisée.
   daily_as_of: Recherche et aide depuis la réinitialisation d'aujourd'hui (00:00 GT), relevées à {time}
   daily_old: 'Recherche et aide d''avant la réinitialisation d''aujourd''hui : dernier relevé {time}'
   daily_unknown: 'Recherche et aide : heure du relevé inconnue'
@@ -1040,6 +1042,7 @@ map_planner:
   nap_refresh: Actualiser
   nap_refresh_left: Encore {left} actualisations sur {max} aujourd'hui (une requête au tracker par alliance)
   nap_refresh_wait: 'Actualisé à l''instant : à nouveau dans {minutes} min'
+  nap_not_live: Le tracker a envoyé ses copies enregistrées, et non les chiffres en direct, pour {tags}.
   server_loading: Chargement de la carte du serveur {server}…
   server_loading_unknown: Chargement de la carte de son serveur…
   server_title: Serveur {server}
@@ -1436,6 +1439,7 @@ stats:
   failed: Les stats ne peuvent pas être chargées pour le moment.
   collecting: Les stats sont relevées une fois par jour, juste avant la réinitialisation quotidienne (00:00 GT). Les graphiques se remplissent jour après jour.
   since: Relevées chaque jour depuis le {date}.
+  old_since: Aucun nouveau chiffre du tracker depuis le {date} pour {tags}. Leur dernière Puissance connue est affichée.
   one_day: 'Un seul jour relevé pour l''instant : le graphique commence à partir de deux.'
   col_alliance: Alliance
   col_might: Puissance
@@ -1550,6 +1554,7 @@ steward:
   quota_failed: Le tracker n'a pas pu être contacté.
   quota_as_of: À la date du {when}
   quota_none: Le site n'a encore rien demandé au tracker aujourd'hui.
+  pro_needed: 'Les recherches en direct sont désactivées : le tracker indique que cette clé nécessite son plan Pro (dernier signalement le {when}). Les actualisations et les chiffres quotidiens utilisent ses copies enregistrées.'
   quota_resets: Réinitialisation dans {time}
   usage_title: À quoi elles ont servi
   usage_automation: Automatisation
