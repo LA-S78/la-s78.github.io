@@ -49,12 +49,14 @@ html[data-small] #ln-app {
   backdrop-filter: none;
   transform: none;
 }
-html[data-small] #ln-app :is(#ln-body:not([hidden]), .ln-frame, .ln-fuel, .ln-fuel-meta) {
+html[data-small] #ln-app :is(#ln-body:not([hidden]), .ln-frame, .ln-side, .ln-fuel, .ln-fuel-meta) {
   display: contents;
 }
 html[data-small] #ln-body > :not(.ln-frame),
 html[data-small] .ln-frame::before,
-html[data-small] .ln-frame > :not(.ln-stage, .ln-fuel, .ln-stoke, .ln-toast[data-tone='bad']),
+/* (.ln-side: the box of all that is under the scene, 77-lantern.css) */
+html[data-small] .ln-frame > :not(.ln-stage, .ln-side),
+html[data-small] .ln-side > :not(.ln-fuel, .ln-stoke, .ln-toast[data-tone='bad']),
 html[data-small] .ln-burn,
 html[data-small] .ln-names,
 html[data-small] .ln-feed,

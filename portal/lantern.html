@@ -28,6 +28,8 @@ strings: [lantern]
 
   <div id="ln-body" hidden>
     <section class="ln-frame" aria-labelledby="ln-title">
+      <div class="ln-scene-edge" aria-hidden="true"></div>
+      <div class="ln-side-edge" aria-hidden="true"></div>
       <header class="ln-head">
         <h2 class="ln-title" id="ln-title">{{ "lantern.page_title" | t }}</h2>
         <div class="ln-ribbon" id="ln-ribbon"></div>
@@ -123,6 +125,9 @@ strings: [lantern]
           <div class="ln-round-time" aria-hidden="true"><div class="ln-round-time-fill" id="ln-round-time-fill"></div></div>
         </div>
       </div>
+      <!-- Everything under the scene. On a computer it stands beside the scene, in a panel of its own
+           with the title (owner, 2027-01-01); elsewhere this box changes nothing (77-lantern.css) -->
+      <div class="ln-side">
       <div class="ln-round-info" id="ln-round-info" hidden>
         <p class="ln-round-title">{{ "lantern.round_title" | t }}</p>
         <p class="ln-round-help">{{ "lantern.round_help" | t }}</p>
@@ -194,6 +199,7 @@ strings: [lantern]
       <!-- Whether the live updates (Ably) are connected, and why not (js/lantern.js, drawLive) -->
       <p class="ln-hint ln-live" id="ln-live" hidden></p>
       <p class="ln-sr" id="ln-announce" aria-live="assertive"></p>
+      </div>
     </section>
 
     <!-- Tabs (owner, 2026-12-18): the game above, then one part at a time below it, so the
