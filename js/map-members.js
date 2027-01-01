@@ -700,6 +700,12 @@ function start() {
       if (mode === 'nap') {
         lastNap = body;
         napStatus(body);
+        // A Refresh answered with the tracker's saved copies, not the game's numbers
+        if (refresh && body.notLive?.length)
+          status.insertAdjacentHTML(
+            'afterbegin',
+            `<span class="map-members-none">${esc(tm('nap_not_live', { tags: body.notLive.map((t) => `[${t}]`).join(' ') }))}</span> `,
+          );
       } else {
         const t = when(state.takenAt);
         status.innerHTML = `${esc(tm('members_count', { n: state.members.length, tag: state.tag }))}${t ? ` · ${esc(tm('members_as_of', { time: t }))}` : ''} · ${tracker}`;

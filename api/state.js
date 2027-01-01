@@ -290,6 +290,8 @@ async function handler(req, res) {
           days: summary?.days || [],
           alliances: summary?.alliances || {},
           members: summary?.members || {},
+          // Whose latest number is from an earlier day: { TAG: day } (api/_old_might.js)
+          old: summary?.old || {},
           nap,
           updatedAt: summary?.updatedAt || null,
         });

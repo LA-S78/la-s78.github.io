@@ -32,6 +32,7 @@ import { gistJson, isTestDeployment } from './_gist.js';
 import { getCycleState, DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { foldName, trackerConfigured } from './_tracker.js';
 import { measureAlliances } from './_alliance_ids.js';
+import { lastKnown, measureNew, numbersBefore, withoutRepeats } from './_old_might.js';
 import { ASCENSION_FILE, napTags } from './_ascension.js';
 import {
   afterRead,
@@ -335,10 +336,14 @@ export function withPublicIds(top) {
   return { ...top, players, lists: swap(top.lists), achievements: swap(top.achievements) };
 }
 
-/** The growth summary, as the Stats tab reads it (null when nothing is saved yet). */
+/**
+ * The growth summary, as the Stats tab reads it (null when nothing is saved yet), without the
+ * days that only repeat the one before; `old`: whose number is from an earlier day, and which
+ * (api/_old_might.js).
+ */
 export async function readStatsSummary() {
   if (!blobToken()) return null;
-  return readJson(SUMMARY());
+  return withoutRepeats(await readJson(SUMMARY()));
 }
 
 /**
@@ -408,10 +413,19 @@ const daysBefore = (day, n) =>
  * works out the Top players lists. A gain counts only players seen on both days (the latest
  * day on or before 7 / 30 days ago, up to 3 days earlier); a player keeps their ID when they
  * move alliance, and shows their current name and alliance.
+ * `carried`: alliances with no new numbers today, as they were last ({ TAG: a day's entry }).
+ * Their players stay in the lists with that Might, but nothing is recorded for the day, and
+ * they're in no list or record of gains. `oldDays`: { TAG: [days] } kept before old numbers were
+ * told apart: this week's gains don't start from one.
  */
-export function topPlayers(series, today, day) {
+export function topPlayers(series, today, day, { carried = {}, oldDays = {} } = {}) {
   const players = [];
-  for (const [tag, a] of Object.entries(today.alliances)) {
+  const now = new Set(
+    Object.values(today.alliances).flatMap((a) => a.players.map(([u]) => `${u}`)),
+  );
+  const shown = { ...carried, ...today.alliances };
+  for (const [tag, a] of Object.entries(shown)) {
+    const old = !today.alliances[tag];
     // The alliance's hive: the middle of where its members are (half are on each side,
     // both ways); a member more than HIVE_TILES from it is away
     const xs = a.players.map((m) => m[5]).filter(Number.isFinite);
@@ -419,6 +433,8 @@ export function topPlayers(series, today, day) {
     const hive = xs.length ? { x: median(xs), y: median(ys) } : null;
     for (const [uid, name, power, kills, level, x, y, avatar, frame] of a.players) {
       if (!uid || !Number.isFinite(power)) continue;
+      // (moved to an alliance with new numbers: shown there)
+      if (old && now.has(String(uid))) continue;
       const away =
         hive && Number.isFinite(x) && Number.isFinite(y)
           ? Math.max(Math.abs(x - hive.x), Math.abs(y - hive.y)) > HIVE_TILES
@@ -431,6 +447,7 @@ export function topPlayers(series, today, day) {
         kills: Number.isFinite(kills) ? kills : null,
         level: Number.isFinite(level) ? level : null,
         away,
+        old,
         avatar: avatar || null,
         frame: frame || null,
       });
@@ -447,6 +464,7 @@ export function topPlayers(series, today, day) {
     series[key][uid] = { ...(series[key][uid] || {}), [day]: value };
   };
   for (const p of players) {
+    if (p.old) continue;
     record('p', p.uid, millions(p.power));
     record('k', p.uid, p.kills);
     record('l', p.uid, p.level);
@@ -478,10 +496,12 @@ export function topPlayers(series, today, day) {
   // "This month" is the last 30 days.
   const weekBase = lastWeekEnd(day);
   const monthBase = daysBefore(day, 30);
+  // Nobody gains in an alliance with no new numbers, and a week isn't measured from an old one
+  const gone = (p, base) => p.old || (base === weekBase && oldDays[p.tag]?.includes(base));
   const gains = (list, base) =>
     list
       .map((p) => {
-        const then = at(p.uid, base);
+        const then = gone(p, base) ? null : at(p.uid, base);
         return then === null ? null : { ...p, change: Math.round(p.power - then) };
       })
       .filter(Boolean)
@@ -503,7 +523,7 @@ export function topPlayers(series, today, day) {
   });
   const lists = { all: listsFor(players, TOP_SIZES) };
   const small = { strongest: TOP_PER_ALLIANCE, week: TOP_PER_ALLIANCE, month: TOP_PER_ALLIANCE };
-  for (const tag of Object.keys(today.alliances)) {
+  for (const tag of Object.keys(shown)) {
     lists[tag] = listsFor(
       players.filter((p) => p.tag === tag),
       small,
@@ -514,16 +534,16 @@ export function topPlayers(series, today, day) {
   const ACHIEVEMENTS = {
     strongest: (p) => p.power,
     gain_week: (p) => {
-      const then = at(p.uid, weekBase);
+      const then = gone(p, weekBase) ? null : at(p.uid, weekBase);
       return then === null ? null : Math.round(p.power - then);
     },
     kills: (p) => p.kills,
     kills_week: (p) => {
-      const then = valueAt('k', p.uid, weekBase);
+      const then = gone(p, weekBase) ? null : valueAt('k', p.uid, weekBase);
       return then === null || p.kills === null ? null : p.kills - then;
     },
     climb_month: (p) => {
-      const then = valueAt('l', p.uid, monthBase);
+      const then = p.old ? null : valueAt('l', p.uid, monthBase);
       return then === null || p.level === null ? null : p.level - then;
     },
     away: (p) => {
@@ -548,7 +568,7 @@ export function topPlayers(series, today, day) {
     return out;
   };
   const achievements = { all: podium(players) };
-  for (const tag of Object.keys(today.alliances)) {
+  for (const tag of Object.keys(shown)) {
     achievements[tag] = podium(players.filter((p) => p.tag === tag));
   }
 
@@ -719,7 +739,14 @@ export async function refreshNapPositions({ gist, store = blobStore, fetchImpl }
   const file = Object.keys(found).length
     ? await savePositions(found, store)
     : await store.read(POSITIONS());
-  return { ...napPositionsView(file, tags, await readSkinMap(store)), failed, asked: todo.length };
+  // Answers that are the tracker's saved copy (api/_old_might.js)
+  const notLive = Object.keys(found).filter((tag) => !found[tag].live);
+  return {
+    ...napPositionsView(file, tags, await readSkinMap(store)),
+    failed,
+    asked: todo.length,
+    notLive,
+  };
 }
 
 /**
@@ -756,17 +783,28 @@ export async function checkStatsSnapshot({
   };
   // Not asked again: alliances done today, and ones the tracker just said it doesn't have
   const todo = tags.filter((t) => !today.alliances[t]);
-  const report = { due: true, day: due.day, measured: [], failed: [] };
+  const report = { due: true, day: due.day, measured: [], failed: [], old: [] };
   if (!todo.length) return { ...report, note: 'already taken' };
 
   // A live game lookup (the tracker's own copy can be hours old). On Top 4 race days the
   // race has just asked for the same alliances: that answer is reused (freshWithinMs).
   // (By tag, or by the game's number for an alliance renamed in the game: api/_alliance_ids.js)
-  const found = await measureAlliances(
+  // An earlier day's numbers sent again aren't today's: left out, as one that didn't answer
+  const summary = (await store.read(SUMMARY())) || { days: [], alliances: {} };
+  const known = lastKnown(summary, due.day);
+  const { found, old } = await measureNew(
     todo,
     { fresh: true, timeoutMs: 6000, freshWithinMs: 10 * 60000, use: 'automation' },
-    { store, fetchImpl },
+    {
+      store,
+      fetchImpl,
+      before: (tag) => numbersBefore(summary, tag, due.day),
+      // The day's number is one the game sent on that day (GT)
+      notBefore: Date.parse(`${due.day}T00:00:00Z`) - GT_OFFSET_MS,
+      now,
+    },
   );
+  report.old = old;
   const answered = {};
   todo.forEach((tag, i) => {
     if (found[i]) {
@@ -796,7 +834,6 @@ export async function checkStatsSnapshot({
     console.warn('NAP positions not saved:', err.message);
   }
 
-  const summary = (await store.read(SUMMARY())) || { days: [], alliances: {} };
   // The first time: earlier points from the Top 4 race's snapshots, so the chart has a start
   if (!summary.days.length) seedFromRace(summary, gist);
   if (!summary.days.includes(due.day)) summary.days.push(due.day);
@@ -813,15 +850,37 @@ export async function checkStatsSnapshot({
   for (const series of [...Object.values(summary.alliances), ...Object.values(summary.members)]) {
     for (const d of Object.keys(series)) if (!keep.has(d)) delete series[d];
   }
+  // From this day on an old number is told by its age, not by being the same as before
+  summary.aged = summary.aged || due.day;
   summary.updatedAt = new Date(now).toISOString();
   await store.write(SUMMARY(), summary);
 
   // Each player's Might over the last month, and the Top players lists from it
   const series = (await store.read(PLAYER_SERIES())) || { days: [], p: {} };
-  const top = topPlayers(series, today, due.day);
+  // Alliances with no new numbers stay in the lists and the lookup as they were last
+  const carried = {};
+  const files = new Map();
+  for (const tag of tags) {
+    const from = !today.alliances[tag] && known[tag]?.day;
+    if (!from) continue;
+    if (!files.has(from)) files.set(from, await store.read(dayFile(from)));
+    const entry = files.get(from)?.alliances?.[tag];
+    if (entry) carried[tag] = entry;
+  }
+  const real = withoutRepeats(summary).alliances;
+  const oldDays = Object.fromEntries(
+    Object.entries(summary.alliances).map(([tag, s]) => [
+      tag,
+      Object.keys(s).filter((d) => !(d in real[tag])),
+    ]),
+  );
+  const top = topPlayers(series, today, due.day, { carried, oldDays });
   await store.write(PLAYER_SERIES(), series);
   await store.write(TOP(), top);
-  await store.write(PLAYER_INDEX(), playerIndex(today, due.day));
+  await store.write(
+    PLAYER_INDEX(),
+    playerIndex({ alliances: { ...carried, ...today.alliances } }, due.day),
+  );
   report.saved = true;
   return report;
 }
