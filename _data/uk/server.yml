@@ -627,7 +627,6 @@ bot_lantern:
   album_era: "⏳ **Ера {n}**"
   album_fire: "🔥 **Вогняна гра**"
   album_achievements: "🏆 **Досягнення**"
-  stamps_line: "📮 Штампи: {names}"
   stamp_given: "**Ви отримали новий штамп!** Він видається за підкидання вогню у цей день і більше ніколи не видаватиметься. Ваші штампи знаходяться на сайті, в ігровому альбомі."
   stamp_first: Перше підкидання
   stamp_spring: Перший день весни
@@ -638,8 +637,6 @@ bot_lantern:
   album_achieve_locked: "🔒 Рівень {level}"
   book_jump: Перейти до…
   book_spread: Сторінка {n} з {total}
-  btn_book_prev: Назад
-  btn_book_next: Далі
   btn_profile: Профіль
   btn_album_short: Альбом
   btn_share: Поділитися
@@ -758,7 +755,6 @@ bot_lantern:
   hearth_reserve: Запас олії
   hearth_lucky: Щасливе вугілля
   boost_applied: "⚡ XP ×{mult} від вашого підсилювача, до {when}"
-  btn_shop: Магазин
   shop_you: "У вас **{coins} 🪙** · надано до Вогнища: {given} 🪙"
   shop_title_hearth: "🔥 Вогнище"
   shop_hearth_help: 'Монети кожного гравця сприяють покращенню маяка: зробіть внесок, і весь альянс отримає вигоду.'

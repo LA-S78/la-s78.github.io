@@ -2805,6 +2805,7 @@ lantern:
   side_stamps: "Stamps"
   stamps_dot: "{name}: a new stamp"
   stamps_note: "Stoke the fire on the day to earn its stamp. A missed one never comes back, but every year has its own."
+  stamps_all: "All years"
   stamp_name: "{name} {year}"
   stamp_missed: "Missed"
   stamp_today: "Today: stoke the fire"

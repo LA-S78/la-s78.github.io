@@ -623,7 +623,6 @@ bot_lantern:
   album_era: "⏳ **Era {n}**"
   album_fire: "🔥 **Juego de fuego**"
   album_achievements: "🏆 **Logros**"
-  stamps_line: "📮 Sellos: {names}"
   stamp_given: "**¡Tienes un nuevo sello!** Es por avivar el fuego en ese día, y nunca volverá a otorgarse. Tus sellos están en el sitio web, en el álbum del juego."
   stamp_first: Primer avivado
   stamp_spring: Primer día de primavera
@@ -634,8 +633,6 @@ bot_lantern:
   album_achieve_locked: "🔒 Nivel {level}"
   book_jump: Ir a…
   book_spread: Extensión {n} de {total}
-  btn_book_prev: Atrás
-  btn_book_next: Siguiente
   btn_profile: Perfil
   btn_album_short: Álbum
   btn_share: Compartir
@@ -754,7 +751,6 @@ bot_lantern:
   hearth_reserve: Reserva de aceite
   hearth_lucky: Brasas de la suerte
   boost_applied: "⚡ XP ×{mult} de tu potenciador, hasta {when}"
-  btn_shop: Tienda
   shop_you: "Tienes **{coins} 🪙** · entregadas al Hogar: {given} 🪙"
   shop_title_hearth: "🔥 El Hogar"
   shop_hearth_help: 'Las monedas de todos construyen las mejoras de la baliza: da algunas, y toda la alianza gana.'

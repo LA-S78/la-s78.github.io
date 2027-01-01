@@ -4568,7 +4568,10 @@ dialog.ln-other[open] {
   margin: 0 0 12px;
 }
 .ln-journal[hidden],
-.ln-stamps[hidden] {
+.ln-year-pick {
+  margin-bottom: 10px;
+}
+.ln-year-pick[hidden] {
   display: none;
 }
 .ln-side-btn.has-dot > span::after {

@@ -623,7 +623,6 @@ bot_lantern:
   album_era: "⏳ **Çağ {n}**"
   album_fire: "🔥 **Ateş oyunu**"
   album_achievements: "🏆 **Başarılar**"
-  stamps_line: "📮 Damgalar: {names}"
   stamp_given: "**Yeni bir damgan var!** Bugün ateşi körüklediğin için verildi ve bir daha asla verilmeyecek. Damgaların web sitesinde, oyunun albüm kısmında yer alır."
   stamp_first: İlk Körükleme
   stamp_spring: Baharın İlk Günü
@@ -634,8 +633,6 @@ bot_lantern:
   album_achieve_locked: "🔒 Seviye {level}"
   book_jump: Şuraya git…
   book_spread: "{total} üzerinden {n}. sayfa"
-  btn_book_prev: Geri
-  btn_book_next: İleri
   btn_profile: Profil
   btn_album_short: Albüm
   btn_share: Paylaş
@@ -754,7 +751,6 @@ bot_lantern:
   hearth_reserve: Yağ Rezervi
   hearth_lucky: Şanslı Közler
   boost_applied: "⚡ Güçlendiricin ile XP ×{mult}, {when} tarihine kadar"
-  btn_shop: Mağaza
   shop_you: "Sende **{coins} 🪙** var · Ocağa verilen: {given} 🪙"
   shop_title_hearth: "🔥 Ocak"
   shop_hearth_help: 'Herkesin jetonları fenerin yükseltmelerini inşa eder: biraz ver, tüm ittifak kazansın.'

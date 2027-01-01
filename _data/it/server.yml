@@ -623,7 +623,6 @@ bot_lantern:
   album_era: "⏳ **Era {n}**"
   album_fire: "🔥 **Gioco del fuoco**"
   album_achievements: "🏆 **Obiettivi**"
-  stamps_line: "📮 Timbri: {names}"
   stamp_given: "**Hai un nuovo timbro!** È per aver alimentato il fuoco durante il giorno, e non verrà mai più dato. I tuoi timbri sono sul sito web, nell'album del gioco."
   stamp_first: Prima alimentazione
   stamp_spring: Primo giorno di primavera
@@ -634,8 +633,6 @@ bot_lantern:
   album_achieve_locked: "🔒 Livello {level}"
   book_jump: Vai a…
   book_spread: Pagina {n} di {total}
-  btn_book_prev: Indietro
-  btn_book_next: Avanti
   btn_profile: Profilo
   btn_album_short: Album
   btn_share: Condividi
@@ -754,7 +751,6 @@ bot_lantern:
   hearth_reserve: Riserva d'olio
   hearth_lucky: Braci fortunate
   boost_applied: "⚡ XP ×{mult} dal tuo booster, fino a {when}"
-  btn_shop: Negozio
   shop_you: "Hai **{coins} 🪙** · donati al Focolare: {given} 🪙"
   shop_title_hearth: "🔥 Il Focolare"
   shop_hearth_help: 'Le monete di tutti costruiscono i potenziamenti del faro: donane un po'' e tutta l''alleanza ne guadagna.'

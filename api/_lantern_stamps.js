@@ -221,10 +221,3 @@ export function stampOf(id) {
   if (!KINDS.some((k) => k.kind === kind)) return null;
   return { id, kind, year, pic: PICTURES.has(id) ? `/images/lantern/stamps/${id}-cut.webp` : '' };
 }
-
-/** A player's stamps for the private and shared albums, newest first: [{ id, kind, year }]. */
-export const heldStamps = (mine) =>
-  Object.keys(mine || {})
-    .map((id) => ({ id, at: mine[id], kind: id.replace(/-\d+$/, ''), year: id.match(/\d+$/)?.[0] }))
-    .filter(({ kind, year }) => year && KINDS.some((k) => k.kind === kind))
-    .sort((a, b) => b.at - a.at);

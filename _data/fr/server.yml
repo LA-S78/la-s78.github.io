@@ -623,7 +623,6 @@ bot_lantern:
   album_era: "⏳ **Ère {n}**"
   album_fire: "🔥 **Jeu du feu**"
   album_achievements: "🏆 **Réalisations**"
-  stamps_line: "📮 Timbres : {names}"
   stamp_given: "**Vous avez un nouveau timbre !** Il est destiné à ceux qui ont alimenté le feu ce jour-là, et il ne sera plus jamais distribué. Vos timbres se trouvent sur le site web, dans l'album du jeu."
   stamp_first: Première alimentation
   stamp_spring: Premier jour du printemps
@@ -634,8 +633,6 @@ bot_lantern:
   album_achieve_locked: "🔒 Niveau {level}"
   book_jump: Aller à…
   book_spread: Page {n} sur {total}
-  btn_book_prev: Retour
-  btn_book_next: Suivant
   btn_profile: Profil
   btn_album_short: Album
   btn_share: Partager
@@ -754,7 +751,6 @@ bot_lantern:
   hearth_reserve: Réserve d'huile
   hearth_lucky: Braises chanceuses
   boost_applied: "⚡ XP ×{mult} grâce à votre booster, jusqu'au {when}"
-  btn_shop: Boutique
   shop_you: "Vous avez **{coins} 🪙** · donnés au Foyer : {given} 🪙"
   shop_title_hearth: "🔥 Le Foyer"
   shop_hearth_help: 'Les pièces de tout le monde servent à améliorer la balise : faites un don, et toute l''alliance en bénéficie.'
