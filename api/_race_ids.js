@@ -28,6 +28,7 @@ function convert(state, fn) {
           ? {
               ...day,
               power: Object.fromEntries(Object.entries(day.power).map(([k, v]) => [fn(k), v])),
+              ...(Array.isArray(day.old) ? { old: day.old.map(fn) } : {}),
             }
           : day;
     }

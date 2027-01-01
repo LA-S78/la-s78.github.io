@@ -82,12 +82,14 @@ const FILE = 'steward-tools.json';
 /** The game day (GT, UTC-2): the allowance starts again at the 00:00 GT reset. */
 const gameDay = (ms = Date.now()) => new Date(ms - 2 * 3600000).toISOString().slice(0, 10);
 
-/** Today's tracker usage (UTC day): { day, by: { use: n }, last: { used, limit, at } | null }. */
+/** Today's tracker usage (UTC day): { day, by: { use: n }, last: { used, limit, at } | null,
+ *  pro: when the tracker last said the key needs its Pro plan for live numbers | null }. */
 export function trackerUsage(gist) {
   const day = usageDay();
   const saved = gistJson(gist, USAGE_FILE, {}).days?.[day] || {};
   const by = { ...(saved.by || {}) };
   let last = saved.last || null;
+  let pro = saved.pro || null;
   // This server's own requests not saved yet
   const here = unsavedUsage();
   if (here.day === day) {
@@ -95,8 +97,9 @@ export function trackerUsage(gist) {
     if (here.last && usageDay(Date.parse(here.last.at)) === day) {
       if (!last || here.last.used >= last.used) last = here.last;
     }
+    if (here.pro && !(pro > here.pro)) pro = here.pro;
   }
-  return { day, by, last };
+  return { day, by, last, pro };
 }
 
 export const POSITIONS_PER_DAY = 8;
@@ -116,7 +119,8 @@ export function positionsRefreshState(gist, now = Date.now()) {
   };
 }
 
-async function napPositions(req, res, { gist, session }) {
+/** (exported, and `store`, for tests) */
+export async function napPositions(req, res, { gist, session, store }) {
   const before = positionsRefreshState(gist);
   if (!req.query.refresh) {
     return res.status(200).json({
@@ -153,7 +157,26 @@ async function napPositions(req, res, { gist, session }) {
     console.warn('Positions refresh not counted:', err.message);
   }
   try {
-    const out = applyAllianceFrames(await refreshNapPositions({ gist }), allianceFrames(gist));
+    const out = applyAllianceFrames(
+      await refreshNapPositions({ gist, ...(store ? { store } : {}) }),
+      allianceFrames(gist),
+    );
+    // The tracker's saved copies, not the game's numbers (its live lookups need its Pro plan):
+    // the Steward is told, and a refresh that brought nothing live isn't counted (owner,
+    // 2027-01-01). The wait between two stays.
+    if (out.notLive?.length && out.notLive.length >= out.asked - out.failed.length) {
+      try {
+        await updateGist((fresh) => {
+          const d = gistJson(fresh, FILE, {});
+          if (d.positions?.day !== gameDay() || !(d.positions.count > 0)) return null;
+          d.positions = { ...d.positions, count: d.positions.count - 1 };
+          refresh = positionsRefreshState({ files: { [FILE]: { content: JSON.stringify(d) } } });
+          return { files: { [FILE]: d }, description: 'NAP positions: a refresh not counted' };
+        });
+      } catch (err) {
+        console.warn('Positions refresh still counted:', err.message);
+      }
+    }
     return res.status(200).json({ ...out, refresh });
   } catch (err) {
     return res.status(502).json({ error: err.message, refresh });
