@@ -16,10 +16,10 @@ import STORE from './_flame_store_data.js';
 import { afarLast, guestGroup, isGuest } from './_lantern_stickers.js';
 
 export const PER_SPREAD = 8;
-const WIDTH = 1200; // the PNG; the drawing is in the book picture's own units (894 × 579)
-const BOOK = { w: 894, h: 579 };
+export const WIDTH = 1200; // the PNG; the drawing is in the book picture's own units (894 × 579)
+export const BOOK = { w: 894, h: 579 };
 // Each page's writing area, inside the margins and clear of the spine
-const PAGES = [
+export const PAGES = [
   { x: 84, y: 40, w: 326 },
   { x: 480, y: 40, w: 326 },
 ];
@@ -45,7 +45,7 @@ const COVER_PAGES = {
 };
 COVER_PAGES.phoenix = COVER_PAGES['/images/lantern/looks/cover-fire.webp'];
 /** How a page's content is moved and shrunk to fit a cover's parchment (null: as it is). */
-function pageFit(cover, i) {
+export function pageFit(cover, i) {
   // The same in every flame colour (images/lantern/looks/<colour>/)
   const area =
     COVER_PAGES[
@@ -71,14 +71,14 @@ const PILL = {
 const PILL_EARNED = ['#fde68a', '#78350f'];
 const RANK_ORDER = ['R5', 'R4', 'R3', 'R2', 'R1'];
 
-const esc = (s) =>
+export const esc = (s) =>
   String(s ?? '').replace(
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
 
 /** Shortened to about `width` units at `size` (bold Inter: about 0.6 em a letter). */
-const fit = (text, size, width) => {
+export const fit = (text, size, width) => {
   const s = String(text ?? '');
   const max = Math.max(4, Math.floor(width / (size * 0.6)));
   return s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s;
@@ -138,7 +138,7 @@ const pictures = new Map();
 /** Whether a path is one of the game's pictures a server may fetch (and so can draw). */
 export const isPicture = (path) => PICTURE.test(String(path));
 const PICTURE =
-  /^\/images\/lantern\/((stickers\/(alt\/|shiny\/)?[a-z0-9-]+|achievements\/[a-z0-9_]+|book|banner|looks\/([a-z]+(-[a-z]+){0,2}\/)?(frame|cover)-[a-z0-9-]+)\.webp|prep\/[a-z]+\/[a-z0-9_-]+\.png)$/;
+  /^\/images\/lantern\/((stickers\/(alt\/|shiny\/)?[a-z0-9-]+|achievements\/[a-z0-9_]+|stamps\/[a-z0-9-]+|book|banner|looks\/([a-z]+(-[a-z]+){0,2}\/)?(frame|cover)-[a-z0-9-]+)\.webp|prep\/[a-z]+\/[a-z0-9_-]+\.png)$/;
 
 // The fire shapes' frames and books are in the picture store (api/_lantern_looks.js
 // shapeLookPicture), a book at the spread's own size (1200 x 777)
@@ -242,8 +242,8 @@ export async function picture(site, path, width) {
 // The book and the stickers are laid on as pictures with sharp, each prepared once per server
 // at the spread's own pixel size (a sticker in colour with its shadow, or as its silhouette);
 // resvg draws only the words and shapes on a clear layer. Finished spreads are kept too.
-const SCALE = WIDTH / BOOK.w;
-const HEIGHT = Math.round(BOOK.h * SCALE);
+export const SCALE = WIDTH / BOOK.w;
+export const HEIGHT = Math.round(BOOK.h * SCALE);
 const BOX = Math.round(ART * SCALE);
 const SHADOW = { dy: Math.round(3 * SCALE), sigma: 3 * SCALE };
 const PAD = Math.ceil(3 * SHADOW.sigma) + SHADOW.dy;
@@ -275,7 +275,7 @@ function tinted({ data, info }, colour, opacity) {
 }
 
 /** The open book at the spread's size, as raw pixels (null without its picture). */
-const bookBase = (site, cover = '') =>
+export const bookBase = (site, cover = '') =>
   once(`${site}|book|${cover}`, async () => {
     const ready = shapeOfLook(cover) ? null : await pictureBytes(site, prepBook(cover));
     if (ready) return sharp(ready).ensureAlpha().raw().toBuffer({ resolveWithObject: true });

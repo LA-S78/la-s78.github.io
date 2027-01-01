@@ -627,7 +627,6 @@ bot_lantern:
   album_era: "⏳ **Эра {n}**"
   album_fire: "🔥 **Игра с огнем**"
   album_achievements: "🏆 **Достижения**"
-  stamps_line: "📮 Печати: {names}"
   stamp_given: "**У вас новая печать!** Она дается за подпитку огня в этот день и больше никогда не будет выдана. Ваши печати находятся на сайте, в альбоме игры."
   stamp_first: Первая подпитка
   stamp_spring: Первый день весны
@@ -638,8 +637,6 @@ bot_lantern:
   album_achieve_locked: "🔒 Уровень {level}"
   book_jump: Перейти к…
   book_spread: Разворот {n} из {total}
-  btn_book_prev: Назад
-  btn_book_next: Далее
   btn_profile: Профиль
   btn_album_short: Альбом
   btn_share: Поделиться
@@ -758,7 +755,6 @@ bot_lantern:
   hearth_reserve: Запас масла
   hearth_lucky: Удачные угли
   boost_applied: "⚡ XP ×{mult} от вашего бустера, до {when}"
-  btn_shop: Магазин
   shop_you: "У вас **{coins} 🪙** · передано Очагу: {given} 🪙"
   shop_title_hearth: "🔥 Очаг"
   shop_hearth_help: 'Ваши монеты улучшают маяк: сделайте взнос, и весь альянс выиграет.'

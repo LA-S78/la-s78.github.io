@@ -325,6 +325,7 @@ const state = {
   unseen: new Set(),
   marked: new Set(),
   tab: 'album',
+  stampYear: '', // the stamp book's year shown ('' all)
   book: 'stickers', // the Album tab's side: 'stickers' or 'stamps'
   stampCounts: null, // how many players have each stamp (sent with the page's first look and stokes)
   board: { stat: 'stickers', range: 'week' }, // the leaderboard on show
@@ -5847,7 +5848,7 @@ function drawBookSide() {
   for (const btn of $('ln-book-sides').children)
     btn.setAttribute('aria-pressed', String((btn.dataset.book === 'stamps') === stamps));
   $('ln-journal').hidden = stamps;
-  $('ln-stamps').hidden = !stamps;
+  $('ln-stamps-side').hidden = !stamps;
   const fresh = Boolean(state.data) && newStamps().length > 0;
   for (const [btn, name] of [
     [$('ln-side-stamps'), 'side_stamps'],
@@ -5863,6 +5864,26 @@ function drawBookSide() {
 function setBook(side) {
   state.book = side;
   holdTabs(drawTabs);
+}
+
+/** "Show": all the years or one, once there are two to choose from (owner, 2027-01-01). */
+function drawStampYears() {
+  const years = state.data.stamps || [];
+  if (!years.some((y) => String(y.year) === state.stampYear)) state.stampYear = '';
+  const sel = $('ln-stamp-year');
+  sel.closest('label').hidden = years.length < 2;
+  const options = [
+    `<option value="">${esc(t('stamps_all'))}</option>`,
+    ...years.map(({ year, stamps }) => {
+      const n = { have: stamps.filter((s) => s.at).length, all: stamps.length };
+      return `<option value="${year}">${year} · ${esc(t('guests_count', n))}</option>`;
+    }),
+  ].join('');
+  if (sel.dataset.options !== options) {
+    sel.dataset.options = options;
+    sel.innerHTML = options;
+  }
+  if (sel.value !== state.stampYear) sel.value = state.stampYear;
 }
 
 /** The stamp book: a page a year, a stamp or its empty space for each of the year's days. */
@@ -5890,9 +5911,11 @@ function drawStamps() {
     const kind = away < 0 ? 'is-missed' : away ? 'is-ahead' : 'is-today';
     return `<li class="ln-stamp ${kind}"><div class="ln-stamp-art"><i></i><em>${word ? esc(word) : `<span class="ln-sr">${esc(t('stamp_ahead'))}</span>`}</em></div>${under}</li>`;
   };
+  drawStampYears();
   $('ln-stamps').innerHTML =
     `<p class="ln-guest-note">${esc(t('stamps_note'))}</p>` +
     (state.data.stamps || [])
+      .filter(({ year }) => !state.stampYear || String(year) === state.stampYear)
       .map(({ year, stamps }) => {
         const have = stamps.filter((s) => s.at).length;
         return `<div class="ln-page-meta" role="heading" aria-level="3"><span>${year}</span><span class="ln-fold-n">${esc(t('guests_count', { have, all: stamps.length }))}</span></div><ul class="ln-stamp-grid">${stamps.map(slot).join('')}</ul>`;
@@ -8431,6 +8454,10 @@ function start() {
   $('ln-owned').addEventListener('click', () => {
     state.owned = !state.owned;
     if (state.data) drawAlbum();
+  });
+  $('ln-stamp-year').addEventListener('change', (e) => {
+    state.stampYear = e.target.value;
+    drawStamps();
   });
   $('ln-cat').addEventListener('change', (e) => {
     state.cat = e.target.value;

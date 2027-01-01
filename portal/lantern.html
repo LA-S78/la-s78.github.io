@@ -214,7 +214,11 @@ strings: [lantern]
           <button type="button" class="ln-side-btn" data-book="stickers" aria-pressed="true">{% include ui-icon.html name="image" %}<span>{{ "lantern.side_stickers" | t }}</span></button>
           <button type="button" class="ln-side-btn" data-book="stamps" id="ln-side-stamps" aria-pressed="false">{% include ui-icon.html name="calendar" %}<span>{{ "lantern.side_stamps" | t }}</span></button>
         </div>
-        <section class="ln-stamps" id="ln-stamps" aria-labelledby="ln-side-stamps" hidden></section>
+        <div id="ln-stamps-side" hidden>
+          <!-- (shown once there are two years to choose from) -->
+          <label class="ln-cat-pick ln-year-pick" hidden><span>{{ "lantern.cats_label" | t }}</span><select id="ln-stamp-year" data-site-select></select></label>
+          <section class="ln-stamps" id="ln-stamps" aria-labelledby="ln-side-stamps"></section>
+        </div>
         <section class="ln-journal" id="ln-journal" aria-labelledby="ln-journal-title">
           <div class="ln-journal-head">
             <h2 id="ln-journal-title"></h2>

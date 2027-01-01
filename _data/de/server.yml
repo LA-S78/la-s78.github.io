@@ -623,7 +623,6 @@ bot_lantern:
   album_era: "⏳ **Ära {n}**"
   album_fire: "🔥 **Feuerspiel**"
   album_achievements: "🏆 **Erfolge**"
-  stamps_line: "📮 Stempel: {names}"
   stamp_given: "**Du hast einen neuen Stempel erhalten!** Er wird für das Schüren des Feuers an diesem Tag vergeben und nie wieder erhältlich sein. Deine Stempel findest du auf der Website, im Album des Spiels."
   stamp_first: Erstes Schüren
   stamp_spring: Erster Frühlingstag
@@ -634,8 +633,6 @@ bot_lantern:
   album_achieve_locked: "🔒 Level {level}"
   book_jump: Gehe zu…
   book_spread: Seite {n} von {total}
-  btn_book_prev: Zurück
-  btn_book_next: Weiter
   btn_profile: Profil
   btn_album_short: Album
   btn_share: Teilen
@@ -754,7 +751,6 @@ bot_lantern:
   hearth_reserve: Ölreserve
   hearth_lucky: Glücksglut
   boost_applied: "⚡ XP ×{mult} durch Booster, bis {when}"
-  btn_shop: Shop
   shop_you: "Du hast **{coins} 🪙** · gegeben zum Herd: {given} 🪙"
   shop_title_hearth: "🔥 Der Herd"
   shop_hearth_help: 'Die Münzen aller verbessern das Leuchtfeuer: Gib etwas dazu, und die gesamte Allianz profitiert.'

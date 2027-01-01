@@ -154,8 +154,9 @@ import {
 import {
   giveBackStamps,
   givePast,
-  heldStamps,
+  stampBook,
   stampOf,
+  stampWindow,
   takeStamps,
   untoldStamps,
 } from './_lantern_stamps.js';
@@ -1836,6 +1837,8 @@ const BUTTON_EVENTS = {
   jump: 'album',
   profile: 'album',
   view: 'album',
+  stamps: 'album',
+  stampyear: 'album',
   refresh: 'refresh',
   rerollpick: 'reroll',
   burnok: 'burn',
@@ -1853,7 +1856,8 @@ const BUTTON_EVENTS = {
 };
 
 // --- Buttons: lantern:stoke | lantern:claim | lantern:album | lantern:book:<spread> |
-// lantern:jump:<spread> (its choice a section) | lantern:profile[:turn] | lantern:share:book:<spread> | lantern:share:profile |
+// lantern:jump:<spread> (its choice a section) | lantern:profile[:turn] | lantern:share:book:<spread> | lantern:share:profile | lantern:share:stamps:<year> |
+// lantern:stamps | lantern:stampyear:<shown> (its choice a year) |
 // lantern:view:<owner>:book|jump:<spread> ---
 
 export async function handleLanternButton(ctx) {
@@ -1941,10 +1945,20 @@ export async function handleLanternButton(ctx) {
       // Their picture, for whoever turns the shared copy to the card
       await saveAvatar(uid, avatarUrl(interaction)).catch(() => {});
       if (what === 'profile') return await showProfile(ctx, { uid, name, site }, { share: true });
+      if (what === 'stamps')
+        return await showStamps(ctx, { uid, name, site }, { year: at, share: true });
       const spread = Number.parseInt(at, 10) || 0;
       return await showAlbum(ctx, { uid, name, site }, { spread, share: true });
     }
     if (action === 'view') return await doView(ctx, { site, customId: custom_id });
+    if (action === 'stamps') {
+      // 📮 in the album: the same private message, turned to the stamp book
+      return await showStamps(ctx, { uid, name, site }, { turn: true });
+    }
+    if (action === 'stampyear') {
+      const year = interaction.data?.values?.[0];
+      return await showStamps(ctx, { uid, name, site }, { year, turn: true });
+    }
     if (action === 'stats') return await doStats(ctx);
     if (action === 'book') {
       // ◀ ▶ in the album: the same private message, turned to another spread
@@ -2802,14 +2816,6 @@ const multText = (mult) => String(mult);
 const boostLine = (boost) =>
   say('bot_lantern.boost_applied', { mult: multText(boost.mult), when: ts(boost.until, 'f') });
 
-const shopButton = () => ({
-  type: 2,
-  style: 2,
-  custom_id: 'lantern:shop',
-  emoji: { name: '🛒' },
-  label: say('bot_lantern.btn_shop'),
-});
-
 const progress = (into, need) => {
   const full = need ? Math.round((into / need) * 10) : 10;
   return '▰'.repeat(full) + '▱'.repeat(10 - full);
@@ -3621,15 +3627,6 @@ function dailyWord(p, now = Date.now()) {
   return say(`bot_lantern.daily_${state}`, { when: ts(at) });
 }
 
-/** A player's stamps by name, newest first (api/_lantern_stamps.js); nothing before the first. */
-function stampLines(p) {
-  const held = heldStamps(p.stamps);
-  if (!held.length) return [];
-  const names = held.slice(0, 6).map((s) => `**${say(`bot_lantern.stamp_${s.kind}`)} ${s.year}**`);
-  const more = held.length > names.length ? ` +${held.length - names.length}` : '';
-  return [say('bot_lantern.stamps_line', { names: `${names.join(', ')}${more}` })];
-}
-
 /** The album's heading: level, XP, stickers held and Shiny. */
 function albumEmbed(p, name, have, shiny, { open = false } = {}) {
   return {
@@ -3650,7 +3647,8 @@ function albumEmbed(p, name, have, shiny, { open = false } = {}) {
       }),
       // (a player's coins stay theirs: not on a shared album)
       ...(open ? [] : [say('bot_lantern.album_coins', { coins: p.coins }), dailyWord(p)]),
-      ...stampLines(p),
+      // (the shop's button left the album: owner, 2027-01-01)
+      ...(open ? [] : [say('bot_lantern.shop_where')]),
       ...(have ? [] : ['', say('bot_lantern.album_empty')]),
     ].join('\n'),
   };
@@ -3758,15 +3756,22 @@ const shareButton = (target) => ({
 });
 
 /**
- * "Jump to" under the book, then ◀ ▶: the spread before and after (greyed at the ends); then
- * Profile, and on a row of its own (a row holds five), Share for the spread shown.
+ * Under the book (owner, 2027-01-01: "already has too many buttons"): "Jump to", then ◀ ▶ (greyed
+ * at the ends), Stamps and Profile, then Spares (with any) and Share for the spread shown. The
+ * shop has no button: it is at /fire and on the website.
  */
 function bookButtons(spread, total, opts = {}) {
-  if (opts.owner) return [...jumpRow(spread, opts), ...bookRow(spread, total, opts)];
   return [
     ...jumpRow(spread, opts),
-    ...bookRow(spread, total, opts),
-    { type: 1, components: [shareButton(`book:${spread}`)] },
+    bookRow(spread, total, opts),
+    ...(opts.owner
+      ? []
+      : [
+          {
+            type: 1,
+            components: [...(opts.reroll ? [rerollButton()] : []), shareButton(`book:${spread}`)],
+          },
+        ]),
   ];
 }
 
@@ -3800,49 +3805,37 @@ function jumpRow(spread, { sections = [], owner = null } = {}) {
 }
 
 /**
- * The book's row. `owner`: a shared album (or a look at someone's): ◀ ▶ and Profile turn
- * that player's album (lantern:view:<owner>:…), with no Reroll, Shop or Share.
+ * The book's row. `owner`: a shared album (or a look at someone's), whose buttons anyone presses
+ * to turn that player's (lantern:view:<owner>:…; owner, 2026-12-16: "add back the buttons to the
+ * publicly shared albums/profiles to switch between both pages").
  */
-function bookRow(spread, total, { reroll: canReroll = false, owner = null } = {}) {
+function bookRow(spread, total, { owner = null } = {}) {
   const pre = owner ? `lantern:view:${owner}:` : 'lantern:';
-  const profile = {
+  const turn = (to, name) => ({
     type: 2,
     style: 2,
-    custom_id: owner ? `${pre}profile` : 'lantern:profile:turn',
-    emoji: { name: '👤' },
-    label: say('bot_lantern.btn_profile'),
+    custom_id: `${pre}book:${to}`,
+    emoji: { name },
+    disabled: to < 0 || to >= total,
+  });
+  return {
+    type: 1,
+    components: [
+      ...(total > 1 ? [turn(spread - 1, '◀️'), turn(spread + 1, '▶️')] : []),
+      pageButton(`${pre}stamps`, '📮', 'btn_stamps'),
+      profileButton(owner),
+    ],
   };
-  // A shared album: ◀ ▶ and Profile, which anyone presses (owner, 2026-12-16: "add back
-  // the buttons to the publicly shared albums/profiles to switch between both pages")
-  const extra = owner ? [] : [...(canReroll ? [rerollButton()] : []), shopButton()];
-  const mine = [profile];
-  if (total <= 1) return [{ type: 1, components: [...mine, ...extra] }];
-  return [
-    {
-      type: 1,
-      components: [
-        {
-          type: 2,
-          style: 2,
-          custom_id: `${pre}book:${spread - 1}`,
-          emoji: { name: '◀️' },
-          label: say('bot_lantern.btn_book_prev'),
-          disabled: spread <= 0,
-        },
-        {
-          type: 2,
-          style: 2,
-          custom_id: `${pre}book:${spread + 1}`,
-          emoji: { name: '▶️' },
-          label: say('bot_lantern.btn_book_next'),
-          disabled: spread >= total - 1,
-        },
-        ...mine,
-        ...extra,
-      ],
-    },
-  ];
 }
+const pageButton = (id, emoji, label) => ({
+  type: 2,
+  style: 2,
+  custom_id: id,
+  emoji: { name: emoji },
+  label: say(`bot_lantern.${label}`),
+});
+const profileButton = (owner) =>
+  pageButton(owner ? `lantern:view:${owner}:profile` : 'lantern:profile:turn', '👤', 'btn_profile');
 
 /**
  * A picture answer (the album and the profile card, step R2). Drawing takes a moment, so
@@ -4092,6 +4085,136 @@ async function showAlbum(
 }
 
 /**
+ * 📮 The stamp book (owner, 2027-01-01): a year's stamps in the album's own book, reached by the
+ * album's Stamps button. `year`: the one picked from the menu, which is there once there are two;
+ * else the first of the book (this year's). Shared and looked at as the album is.
+ */
+async function showStamps(
+  ctx,
+  { uid, name, site },
+  { year = '', turn = false, share = false, view = false } = {},
+) {
+  if (forAll(ctx, { share, view }) && language() !== 'en')
+    return inLocale('en', () => showStamps(ctx, { uid, name, site }, { year, turn, share, view }));
+  const now = Date.now();
+  const p = await readPlayer(uid);
+  const years = stampBook(p.stamps, now);
+  const shown = years.find((y) => String(y.year) === String(year)) || years[0];
+  const open = share || view;
+  if (!open) followStamps(ctx, { uid, site });
+  // ("20 March", as on the page)
+  const locale = language() === 'en' ? 'en-GB' : language();
+  const days = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', day: 'numeric', month: 'long' });
+  const date = (s) => days.format(Date.parse(`${s.date}T00:00:00Z`));
+  const stamps = shown.stamps.map((s) => ({
+    id: s.id,
+    name: say(`bot_lantern.stamp_${s.kind}`),
+    when: date(s),
+    held: Boolean(s.at),
+    pic: stampOf(s.id)?.pic,
+    today: !s.at && now >= stampWindow(s.date).from && now < s.to,
+    missed: !s.at && now >= s.to,
+  }));
+  for (const s of stamps)
+    s.word = s.missed
+      ? say('bot_lantern.stamp_missed')
+      : s.today
+        ? say('bot_lantern.stamp_now')
+        : '';
+  const count = { have: stamps.filter((s) => s.held).length, total: stamps.length };
+  const next = stamps.find((s) => !s.held && !s.missed);
+  const embed = {
+    title: say('bot_lantern.album_title', {
+      name,
+      tag: LANTERN_SET.alliance,
+      set: LANTERN_SET.name,
+    }),
+    color: GOLD,
+    description: [
+      say('bot_lantern.stamps_summary', { ...count, year: shown.year }),
+      // (theirs alone: what to do next is no news to who looks at it)
+      !open &&
+        next &&
+        say(`bot_lantern.${next.today ? 'stamps_today' : 'stamps_next'}`, {
+          name: next.name,
+          date: next.when,
+        }),
+    ]
+      .filter(Boolean)
+      .join('\n'),
+    footer: { text: say('bot_lantern.stamps_how') },
+  };
+  const owner = open ? uid : null;
+  const pre = owner ? `lantern:view:${owner}:` : 'lantern:';
+  const components = [
+    ...(years.length > 1
+      ? [
+          {
+            type: 1,
+            components: [
+              {
+                type: 3,
+                // (the year shown, so Discord draws a fresh menu each time: as "Jump to")
+                custom_id: `${pre}stampyear:${shown.year}`,
+                options: years.slice(0, 25).map((y) => ({
+                  label: `${y.year} · ${y.stamps.filter((s) => s.at).length}/${y.stamps.length}`,
+                  value: String(y.year),
+                  emoji: { name: '📮' },
+                  default: y === shown,
+                })),
+              },
+            ],
+          },
+        ]
+      : []),
+    {
+      type: 1,
+      components: [
+        pageButton(`${pre}book:0`, '📖', 'btn_stickers'),
+        profileButton(owner),
+        ...(open ? [] : [shareButton(`stamps:${shown.year}`)]),
+      ],
+    },
+  ];
+  return pictureAnswer(ctx, {
+    turn,
+    share,
+    what: 'stamps',
+    text: () => ({
+      embeds: [
+        {
+          ...embed,
+          description: [
+            embed.description,
+            '',
+            ...stamps.map((s) => `${s.held ? '📮' : '▫️'} ${s.name} · ${s.when}`),
+          ].join('\n'),
+        },
+      ],
+      components,
+      attachments: [],
+    }),
+    draw: async () => {
+      const { stampImage } = await import('./_lantern_stamp_page.js');
+      return {
+        filename: 'stamps.webp',
+        webp: await stampImage({
+          stamps,
+          title: `${say('bot_lantern.btn_stamps')} · ${shown.year}`,
+          subtitle: `${name} · ${count.have}/${count.total}`,
+          site,
+          cover: wornPicture(p, 'cover'),
+        }),
+        payload: {
+          embeds: [{ ...embed, image: { url: 'attachment://stamps.webp' } }],
+          components,
+        },
+      };
+    },
+  });
+}
+
+/**
  * A Discord picture: the server one (`member.avatar`), else their own (`user.avatar`), else
  * Discord's default for that ID.
  */
@@ -4149,7 +4272,7 @@ async function showProfile(
     { type: 1, components: open ? [album] : [album, shareButton('profile')] },
     ...(mile ? [mile.row] : []),
   ];
-  const own = () => [dailyWord(p), ...stampLines(p), mile?.line].filter(Boolean);
+  const own = () => [dailyWord(p), mile?.line].filter(Boolean);
   return pictureAnswer(ctx, {
     turn,
     share,
@@ -4216,11 +4339,15 @@ async function doView(ctx, { site, customId }) {
   const [, , owner, what, at] = customId.split(':');
   if (!/^\d{1,25}$/.test(owner || ''))
     return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
-  if (!['book', 'jump', 'profile'].includes(what))
+  if (!['book', 'jump', 'profile', 'stamps', 'stampyear'].includes(what))
     return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
   const name = (await readPlayer(owner)).name || '?';
   if (what === 'profile')
     return showProfile(ctx, { uid: owner, name, site }, { turn: true, view: true });
+  if (what === 'stamps' || what === 'stampyear') {
+    const year = ctx.interaction?.data?.values?.[0];
+    return showStamps(ctx, { uid: owner, name, site }, { year, turn: true, view: true });
+  }
   if (what === 'jump') {
     const section = String(ctx.interaction?.data?.values?.[0] || 'set');
     return showAlbum(ctx, { uid: owner, name, site }, { section, turn: true, view: true });
