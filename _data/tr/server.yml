@@ -1119,6 +1119,12 @@ bot_rewards:
   reset_denied: "⛔ **Erişim reddedildi:** Adayları yalnızca Krallık Görevlileri temizleyebilir."
   nothing_to_clear: "🔒 Açık bir ödül dönemi yok, bu yüzden temizlenecek bir şey de yok."
   cleared_title: "🔄 Adaylar temizlendi — {week}"
+  cleared_note: |-
+    Tüm ittifakların bu haftaki listeleri **{name}** tarafından temizlendi.
+
+    • Liderler `/nominate` komutuyla yeni listeler gönderebilir.
+    • Ödüllerin kapanışı: {closes}.
+    • Kralın kontrol listesi yeniden başlatıldı.
   none_eligible: "⚠️ Geçerli ödül planına göre şu an hiçbir ittifak sandık almıyor."
   tag_buyout: " 🛡️ [Satın alma]"
   tag_funds: " ⚖️ [Satın almayı karşılıyor]"
