@@ -4,8 +4,8 @@
 // - Discord says when the Activity is made small (ACTIVITY_LAYOUT_MODE_UPDATE). Then only the
 //   fire, the oil and Stoke are shown, filling the view (_css/portal/78-lantern-small.css).
 // - A computer's small window can be pressed only when the app asks for it (setConfig); Discord's
-//   docs: not on phones. Where Discord hasn't said yes there is no Stoke button, as it would do
-//   nothing. So there it is a view to look at, and opening the Activity plays as always.
+//   docs: not on phones. Until Discord says yes, or the mouse reaches the page, there is no Stoke
+//   button, as it would do nothing. So there it is a view to look at, and opening the Activity plays as always.
 // - html[data-small] is 'look' or 'press'.
 
 import { connect } from '/js/activity-frame.js';
@@ -45,22 +45,45 @@ function draw() {
   }
 }
 
-/** Asks Discord to let the small window be pressed (computers only). */
+const onPhone = () => root.classList.contains('in-discord-mobile');
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+/**
+ * Asks Discord to let the small window be pressed (computers only), a few times: it has been
+ * seen to say yes one time and not the next (owner's screenshots, 2027-01-01).
+ */
 async function askPressable(sdk) {
-  if (pressable || asking || sdk.platform === 'mobile') return;
+  if (asking || onPhone()) return;
   asking = true;
-  try {
-    const said = await sdk.commands.setConfig({ use_interactive_pip: true });
-    pressable = said?.use_interactive_pip === true;
-  } catch (err) {
-    console.warn('Small window:', err?.message || err); // a view to look at
+  for (const pause of [0, 2000, 5000, 15000]) {
+    await wait(pause);
+    if (pressable) break;
+    try {
+      // (no answer at all counts as a no)
+      const said = await Promise.race([
+        sdk.commands.setConfig({ use_interactive_pip: true }),
+        wait(5000),
+      ]);
+      pressable ||= said?.use_interactive_pip === true;
+    } catch (err) {
+      console.warn('Small window:', err?.message || err); // a view to look at
+    }
   }
   asking = false;
   draw();
 }
 
+/** The mouse reaching the page in the small window: it can be pressed, whatever Discord said. */
+function felt(e) {
+  if (pressable || !e.isTrusted || onPhone() || !root.hasAttribute('data-small')) return;
+  pressable = true;
+  draw();
+}
+
 export async function start() {
   TINY.addEventListener('change', draw);
+  for (const type of ['pointermove', 'pointerdown'])
+    document.addEventListener(type, felt, { passive: true });
   draw();
   const sdk = await connect();
   if (!sdk) return;
@@ -69,7 +92,7 @@ export async function start() {
     if (!(now >= FOCUSED)) return; // (-1: a mode this SDK doesn't know)
     mode = now;
     draw();
-    // Refused at the start: asked again now that there is a small window
+    // Refused before: asked again now that there is a small window
     if (now === PIP) askPressable(sdk);
   });
 }
