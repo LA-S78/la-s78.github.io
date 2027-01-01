@@ -23,6 +23,7 @@ module PrecacheList
     '/js/ably.js',           # Ably (live updates): only loaded with a planning board or the Lantern open
     '/js/activity.js',       # the Discord Activity's menu (as above)
     '/js/activity-frame.js', # the Activity's link to Discord (as above)
+    '/js/lantern-small.js', # the Lantern in Discord's small window (as above)
     '/images/compendium-desk.webp', # only on /reset, which empties the saved copy anyway
     '/images/chart-bg-',     # the architecture page's chart backgrounds (internal page)
     '/images/screenshot-',   # only the browser's "Install app" screen uses them (site.webmanifest)
