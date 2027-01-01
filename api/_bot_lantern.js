@@ -2058,6 +2058,8 @@ async function doStoke(ctx, { uid, name, site }) {
     await rememberHelper(uid, { lang: language(), app, token });
   }
   const edit = refreshPost(site);
+  // (where their private answer's own Claim button is, to take it away once someone claims)
+  if (out.dropped) await rememberDropReply(ctx, out.beacon);
   const shown = out.dropped
     ? followDrop({ edit, drop: out.beacon?.drop, from: 'discord', held: out.held, uid })
     : null;
@@ -2238,6 +2240,58 @@ export async function tellWinners(out, { site, presser, env = process.env } = {}
   );
 }
 
+const isClaim = (c) => c.custom_id === 'lantern:claim';
+const hasClaim = (message) =>
+  (message?.components || []).flatMap((row) => row.components || []).some(isClaim);
+/** A message's buttons without ✨ Claim. */
+const withoutClaim = (rows) =>
+  (rows || [])
+    .map((row) => ({ ...row, components: (row.components || []).filter((c) => !isClaim(c)) }))
+    .filter((row) => row.components.length);
+
+/**
+ * The stoker's private answer has a Claim button of its own, which stayed there after anyone
+ * claimed the sticker (2027-01-01: 26 of 30 late presses were on a message newer than the
+ * game's). So where that answer is gets kept with the sticker: the press's token, which Discord
+ * lets change it for 15 minutes, and its buttons without Claim. Never throws.
+ */
+const DROP_REPLY_S = 15 * 60;
+const dropReplyKey = (dropAt, env) => `${lanternPrefix(env)}drop-reply:${dropAt}`;
+async function rememberDropReply(ctx, beacon, env = process.env) {
+  const { application_id: app, token } = ctx.interaction || {};
+  if (!app || !token || !beacon?.drop?.at) return;
+  const kept = JSON.stringify({ app, token, components: withoutClaim(buttons(beacon)) });
+  await store([['SET', dropReplyKey(beacon.drop.at, env), kept, 'EX', DROP_REPLY_S]], {
+    env,
+  }).catch(() => null);
+}
+
+/** The sticker that fell at `dropAt` is claimed: its stoker's private answer loses ✨. Never throws. */
+export async function clearDropReply(dropAt, env = process.env) {
+  if (!dropAt) return;
+  try {
+    const [raw] = await store([['GETDEL', dropReplyKey(dropAt, env)]], { env });
+    if (!raw) return; // it fell some other way, or too long ago to change
+    const { app, token, components } = JSON.parse(raw);
+    const edit = () =>
+      fetch(`${API}/webhooks/${app}/${token}/messages/@original`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ components }),
+        signal: AbortSignal.timeout(4000),
+      });
+    let res = await edit();
+    if (res.status === 404 || res.status === 429) {
+      // (claimed before Discord had the answer itself, or told to wait: once more)
+      await new Promise((done) => setTimeout(done, 1500));
+      res = await edit();
+    }
+    if (!res.ok) console.warn('Lantern: a private Claim button not removed:', res.status);
+  } catch (err) {
+    console.warn('Lantern: a private Claim button not removed:', err.name);
+  }
+}
+
 /**
  * A Claim pressed well after the sticker went, in the log: whether Discord's own copy of the
  * message (sent with the press) still had the button, or only the player's app did, and
@@ -2248,12 +2302,11 @@ const LATE_CLAIM_MS = 3000; // (sooner is the ordinary race for a sticker)
 async function noteLateClaim(message, channel, lastClaim) {
   const late = Date.now() - (lastClaim?.at || Date.now());
   if (late < LATE_CLAIM_MS) return;
-  const kept = (message.components || [])
-    .flatMap((row) => row.components || [])
-    .some((c) => c.custom_id === 'lantern:claim');
+  const kept = hasClaim(message);
   const post = await readPost({ fresh: true }).catch(() => null);
   let which = 'the current message';
-  if (!post?.message) which = 'no current message known';
+  if (message.flags & 64) which = "the stoker's private answer";
+  else if (!post?.message) which = 'no current message known';
   else if (String(post.message) !== String(message.id)) {
     // (Discord's IDs count up with time)
     const older = BigInt(message.id) < BigInt(post.message);
@@ -2299,10 +2352,18 @@ async function doClaim(ctx, { uid, name, site }) {
         await redrawStale(site, message.id);
       });
     }
+    // Pressed in the stoker's private answer: that answer itself changes, so its button goes
+    const content = [message?.content, text].filter(Boolean).join('\n');
+    if (message?.flags & 64 && hasClaim(message) && content.length <= 2000) {
+      return ctx.res.status(200).json({
+        type: InteractionResponseType.UPDATE_MESSAGE,
+        data: { content, components: withoutClaim(message.components) },
+      });
+    }
     return sendEphemeralMessage(ctx.res, text);
   }
   const { sticker, shiny, spare } = out;
-  await afterAnswer(() => refreshPost(site));
+  await afterAnswer(() => Promise.all([refreshPost(site), clearDropReply(out.dropAt)]));
   followStamps(ctx, { uid, site });
   return privately(ctx.res, {
     embeds: [stickerCard({ site, sticker, shiny, text })],

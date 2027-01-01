@@ -230,6 +230,7 @@ import {
   roundOver,
   sparksAfterStoke,
   tellWinners,
+  clearDropReply,
 } from './_bot_lantern.js';
 import {
   catchSpark,
@@ -491,7 +492,7 @@ const siteOf = (req) =>
  */
 async function refreshDiscord(
   req,
-  { sparks = false, winners = null, presser = '', drop = null } = {},
+  { sparks = false, winners = null, presser = '', drop = null, claimed = 0 } = {},
 ) {
   const site = siteOf(req);
   const waitUntil = getWaitUntil();
@@ -499,6 +500,8 @@ async function refreshDiscord(
   // A sticker that fell: told to the other open pages once Discord has the message
   // (drop: { drop, from, held }; its timing logged too, followDrop)
   const shown = drop?.drop ? followDrop({ edit, ...drop }) : null;
+  // (claimed: when the sticker just claimed fell; its stoker's private Claim button goes too)
+  const cleared = claimed ? clearDropReply(claimed) : null;
   if (waitUntil) {
     waitUntil(
       Promise.all([
@@ -509,9 +512,10 @@ async function refreshDiscord(
           if (winners) await tellWinners(winners, { site, presser });
         })(),
         shown,
+        cleared,
       ]),
     );
-  } else await Promise.all([edit, shown]);
+  } else await Promise.all([edit, shown, cleared]);
 }
 
 /** A leaderboard's top ten and the player's own place: names and titles only, never IDs. */
@@ -923,7 +927,7 @@ export async function lanternPage(req, res, { session, steward }) {
           : count('claim', { ms: out.after, dropAt: out.dropAt }));
       const dropAt = out.gone ? out.lastClaim?.dropAt : out.dropAt;
       await noteClaim(lanternPrefix(), { uid, via, at, dropAt, press: req.body?.press });
-      if (!out.gone) await refreshDiscord(req);
+      if (!out.gone) await refreshDiscord(req, { claimed: out.dropAt });
       const notice = claimNotice(out, { time: pageTime, brief: true });
       const result = out.gone
         ? { gone: true, lastClaim: out.lastClaim }
