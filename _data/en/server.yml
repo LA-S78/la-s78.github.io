@@ -654,7 +654,7 @@ bot_lantern:
   stamps_how: "Stoke the fire on the day to earn its stamp"
   stamp_missed: "Missed"
   stamp_now: "Today"
-  shop_where: "🛒 The shop is on the website, or use `/fire` and pick 🛒 The shop"
+  shop_where: "🛒 The shop is on the website, or use `/fire`"
   stamp_given: "**You have a new stamp!** It's for stoking the fire on the day, and it will never be given again. Your stamps are on the website, in the game's album."
   stamp_first: "First Stoke"
   stamp_spring: "First Day of Spring"
