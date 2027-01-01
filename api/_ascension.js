@@ -7,17 +7,19 @@
 // (POST /api/calendar, cron-job.org), and /api/calendar sends the results to the pages.
 //
 // Might comes from the Last Asylum Tracker (api/_tracker.js) as a live game lookup: the
-// tracker's own copy can be days old. Stored in the Gist as ascension.json:
-//   { runs: { '<week 1 Monday, GT date>': { days: { 3: { at, power: { TAG: n|null } }, 4, 5 },
-//     posted, posting } } }
-// (posted: when the results reached Discord; posting: a check's claim on sending them, so two
-// checks never both post. A failed send drops the claim and the next check tries again.)
+// tracker's own copy can be days old, and an answer that repeats an earlier day's number isn't
+// counted (api/_old_might.js). Stored in the Gist as ascension.json:
+//   { runs: { '<week 1 Monday, GT date>': { days: { 3: { at, power: { TAG: n|null }, old: [TAG] },
+//     4, 5 }, posted, posting } } }
+// (old: alliances left out that day, as the tracker sent an earlier day's number; posted: when the
+// results reached Discord; posting: a check's claim on sending them, so two checks never both
+// post. A failed send drops the claim and the next check tries again.)
 
 import { leadershipChannel, sendMessage } from './_discord_send.js';
 import { gistJson, updateGist, isTestDeployment } from './_gist.js';
 import { getCycleState, DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { trackerConfigured } from './_tracker.js';
-import { measureAlliances } from './_alliance_ids.js';
+import { measureNew, numbersBefore } from './_old_might.js';
 import { ascensionButtons } from './_bot_ascension.js';
 import { readRegister } from './_alliance_register.js';
 import { currentTagFor } from './_rename.js';
@@ -127,8 +129,17 @@ export function latestRace(gist) {
   return { id, taken, finished: Boolean(taken[5]), rows: standings(run, []) };
 }
 
-/** The results message for NAP leadership, after Day 5's snapshot. */
-function resultsMessage(runId, rows, testNote) {
+/** A run's alliances left without a day because the tracker sent an earlier day's number (pure). */
+export const oldInRace = (run) => [
+  ...new Set(
+    Object.values(run?.days || {}).flatMap((d) =>
+      (d?.old || []).filter((tag) => !Number.isFinite(d.power?.[tag])),
+    ),
+  ),
+];
+
+/** The results message for NAP leadership, after Day 5's snapshot (`old`: oldInRace's). */
+function resultsMessage(runId, rows, testNote, old = []) {
   const fmt = (n) => (n === null ? '—' : `${(n / 1e9).toFixed(2)}B`);
   const lines = rows.map((r) =>
     r.complete
@@ -143,6 +154,9 @@ function resultsMessage(runId, rows, testNote) {
         description:
           `Might totals of Alliance Duel Days 3–5 (week of ${runId}), measured 10 minutes before reset.\n\n` +
           `${lines.join('\n')}\n\n` +
+          (old.length
+            ? `⚠️ The tracker sent old numbers for ${old.map((tag) => `[${tag}]`).join(' ')}, so they're missing a day. This order can't be applied: keep the current one, or set ranks with /rank.\n\n`
+            : '') +
           'Applying re-ranks the whole NAP list by these totals (academies included); the Top 4 ' +
           'take their Capitol seats from the **next** cycle. A Steward applies or keeps the current order below.',
         color: 0xd4af37,
@@ -167,7 +181,7 @@ const RETRY_MS = 6 * 3600000;
  * so the next check tries again. (They were marked posted before the send, so one Discord
  * error or timeout lost the results and their Apply button for good; review, 2026-12-23.)
  */
-async function sendResults(runId, post, now) {
+async function sendResults(runId, { rows, old }, now) {
   const test = isTestDeployment();
   const live = !test && process.env.REMINDERS_LIVE === 'true';
   const channelId = test ? process.env.TEST_CHANNEL_ID : leadershipChannel();
@@ -179,7 +193,7 @@ async function sendResults(runId, post, now) {
       // (The test site's messages go to the test channel, pinging nobody: _discord_send.js)
       const res = await sendMessage(
         channelId,
-        resultsMessage(runId, post, test ? '🧪 Test: would go to NAP leadership' : null),
+        resultsMessage(runId, rows, test ? '🧪 Test: would go to NAP leadership' : null, old),
         { token },
       );
       failed = !res.ok;
@@ -225,7 +239,7 @@ async function retryResults(gist, now) {
     if (!waiting(run)) return {};
     run.posting = new Date(now).toISOString();
     const tags = napTags(gistJson(fresh, 'map-state.json', { alliances: {} }).alliances || {});
-    post = standings(run, tags);
+    post = { rows: standings(run, tags), old: oldInRace(run) };
     return {
       files: { [ASCENSION_FILE]: data },
       description: 'Top 4 race: sending the results again',
@@ -251,18 +265,33 @@ export async function checkAscension({ gist, now = Date.now(), dryRun = false } 
   const stored = gistJson(gist, ASCENSION_FILE, { runs: {} });
   const done = stored.runs?.[due.runId]?.days?.[due.day]?.power || {};
   const todo = tags.filter((t) => !Number.isFinite(done[t]));
-  const report = { due: true, run: due.runId, day: due.day, measured: {}, failed: [] };
+  const report = { due: true, run: due.runId, day: due.day, measured: {}, failed: [], old: [] };
 
   if (todo.length) {
     // By tag, or by the game's number for an alliance renamed in the game (it's still measured
     // under the site's tag; api/_alliance_ids.js)
-    const results = await measureAlliances(todo, {
-      fresh: true,
-      timeoutMs: 6000,
-      use: 'automation',
-    });
+    // Compared with the Stats tab's earlier days and this race's (its own only, if those can't
+    // be read)
+    const summary = await import('./_stats.js')
+      .then((stats) => stats.readStatsSummary())
+      .catch(() => null);
+    const today = new Date(now + GT_OFFSET_MS).toISOString().slice(0, 10);
+    const race = Object.entries(stored.runs?.[due.runId]?.days || {})
+      .filter(([d]) => Number(d) < due.day)
+      .map(([, d]) => d.power || {});
+    const { found, old } = await measureNew(
+      todo,
+      { fresh: true, timeoutMs: 6000, use: 'automation' },
+      {
+        before: (tag) => [
+          ...numbersBefore(summary, tag, today),
+          ...race.map((power) => power[tag]),
+        ],
+      },
+    );
+    report.old = old;
     todo.forEach((tag, i) => {
-      if (results[i]) report.measured[tag] = results[i].power;
+      if (found[i]) report.measured[tag] = found[i].power;
       else report.failed.push(tag);
     });
   }
@@ -278,12 +307,17 @@ export async function checkAscension({ gist, now = Date.now(), dryRun = false } 
     const day = (run.days[due.day] = run.days[due.day] || { at: null, power: {} });
     for (const tag of tags) if (!(tag in day.power)) day.power[tag] = null;
     for (const [tag, power] of Object.entries(report.measured)) day.power[tag] = power;
+    const old = [...new Set([...(day.old || []), ...report.old])].filter(
+      (tag) => !Number.isFinite(day.power[tag]),
+    );
+    if (old.length) day.old = old;
+    else delete day.old;
     day.at = day.at || new Date(now).toISOString();
     const missing = tags.filter((t) => !Number.isFinite(day.power[t]));
     post = null; // (this function can run again on a save conflict)
     if (due.day === 5 && !run.posted && !claimed(run, now) && (!missing.length || lastChance)) {
       run.posting = new Date(now).toISOString();
-      post = standings(run, tags);
+      post = { rows: standings(run, tags), old: oldInRace(run) };
     }
     // Only the latest runs are kept
     for (const old of Object.keys(data.runs).sort().slice(0, -KEEP_RUNS)) delete data.runs[old];

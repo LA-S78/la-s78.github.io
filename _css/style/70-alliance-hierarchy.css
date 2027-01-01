@@ -856,6 +856,19 @@ main .ladder-badge,
   color: var(--status-danger-text);
 }
 
+.stats-old {
+  margin: 0.3rem 0 0.6rem;
+  padding: 0.45rem 0.7rem;
+  border-left: 3px solid var(--accent-color);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.stats-from {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
 .stats-credit {
   display: flex;
   align-items: center;

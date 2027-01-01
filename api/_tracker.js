@@ -64,6 +64,12 @@ export function forgetMissing(tag) {
   if (cache.get(key)?.missing) cache.delete(key);
 }
 
+/** Forgets the live answer kept for a tag, so the next live look-up asks again (api/_old_might.js). */
+export function forgetLive(tag) {
+  const key = String(tag || '').trim();
+  if (cache.get(key)?.live) cache.get(key).live = false;
+}
+
 /** Was this tag looked up in the last hour and not found? (so its gap is expected) */
 export function knownMissing(tag) {
   const hit = cache.get(String(tag || '').trim());

@@ -71,6 +71,22 @@ function growthChart(data, days, hidden) {
   });
 }
 
+/** Whose numbers are from an earlier day (the tracker has sent nothing new), a line per date. */
+function oldNote(data, tag = '') {
+  const byDay = new Map();
+  for (const a of data.nap || []) {
+    const day = data.old?.[a.tag];
+    if (day && (!tag || a.tag === tag)) byDay.set(day, [...(byDay.get(day) || []), `[${a.tag}]`]);
+  }
+  return [...byDay]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(
+      ([day, tags]) =>
+        `<p class="stats-note stats-old">${esc(t('old_since', { date: dateLabel(day), tags: tags.join(' ') }))}</p>`,
+    )
+    .join('');
+}
+
 function growthView(box, data, range, hidden) {
   const all = data.days || [];
   if (!all.length) {
@@ -93,7 +109,9 @@ function growthView(box, data, range, hidden) {
   const rows = legend
     .map((a) => {
       const s = data.alliances[a.tag];
-      const now = valueOn(s, all, last, 0);
+      // No new number on the latest day: its last one, with its date, and no change
+      const old = data.old?.[a.tag] || '';
+      const now = old ? s[old] : valueOn(s, all, last, 0);
       const week =
         all.includes(dayBefore(7)) || all.some((d) => d <= dayBefore(7))
           ? valueOn(s, all, all.filter((d) => d <= dayBefore(7)).pop(), 3)
@@ -104,14 +122,16 @@ function growthView(box, data, range, hidden) {
       return {
         a,
         now,
-        week: Number.isFinite(now) && Number.isFinite(week) ? now - week : null,
-        month: Number.isFinite(now) && Number.isFinite(month) ? now - month : null,
+        old,
+        week: !old && Number.isFinite(now) && Number.isFinite(week) ? now - week : null,
+        month: !old && Number.isFinite(now) && Number.isFinite(month) ? now - month : null,
       };
     })
     .sort((p, q) => (q.now ?? -1) - (p.now ?? -1));
   const cls = (n) => (Number.isFinite(n) ? (n >= 0 ? ' is-up' : ' is-down') : '');
   box.innerHTML = `
     <p class="stats-note">${esc(t('since', { date: dateLabel(all[0]) }))}${all.length < 2 ? ` ${esc(t('one_day'))}` : ''}</p>
+    ${oldNote(data)}
     ${growthChart(data, days, hidden)}
     <div class="stats-legend" role="group" aria-label="${esc(t('show_hide'))}">
       ${legend.map((a) => `<button type="button" class="stats-chip${hidden.has(a.tag) ? ' is-off' : ''}" data-stats-tag="${esc(a.tag)}" aria-pressed="${!hidden.has(a.tag)}"><span class="stats-swatch" style="background:${esc(a.color)}"></span>[${esc(a.tag)}]</button>`).join('')}
@@ -121,7 +141,7 @@ function growthView(box, data, range, hidden) {
       <tbody>${rows
         .map(
           (r) =>
-            `<tr><td><span class="stats-swatch" style="background:${esc(r.a.color)}"></span>[${esc(r.a.tag)}]</td><td>${esc(might(r.now))}</td><td class="stats-change${cls(r.week)}">${esc(change(r.week))}</td><td class="stats-change${cls(r.month)}">${esc(change(r.month))}</td></tr>`,
+            `<tr><td><span class="stats-swatch" style="background:${esc(r.a.color)}"></span>[${esc(r.a.tag)}]</td><td>${esc(might(r.now))}${r.old ? `<small class="stats-from">${esc(dateLabel(r.old))}</small>` : ''}</td><td class="stats-change${cls(r.week)}">${esc(change(r.week))}</td><td class="stats-change${cls(r.month)}">${esc(change(r.month))}</td></tr>`,
         )
         .join('')}</tbody>
     </table>`;
@@ -157,7 +177,8 @@ function face(p, size = 'sm') {
 /** Rows shown before "Show more" (the tab stays compact). */
 const FIRST_ROWS = 25;
 
-function playersView(box, top, nap, list, tag, expanded) {
+function playersView(box, top, data, list, tag, expanded) {
+  const nap = data.nap || [];
   const lists = [
     ['strongest', t('list_strongest')],
     ['week', t('list_week')],
@@ -194,6 +215,7 @@ function playersView(box, top, nap, list, tag, expanded) {
       </label>
     </div>
     ${top.day ? `<p class="stats-note">${esc(t('players_as_of', { date: dateLabel(top.day) }))}${list === 'week' ? ` ${esc(t('week_note'))}` : ''}</p>` : ''}
+    ${oldNote(data, tag)}
     ${
       rows.length
         ? `<ol class="stats-players">${rows
@@ -237,7 +259,8 @@ const RECORDS = [
   ['away', 'map', (v) => plural('value_days', v)],
 ];
 
-function achievementsView(box, top, nap, tag) {
+function achievementsView(box, top, data, tag) {
+  const nap = data.nap || [];
   const ic = (name, tone) => (window.uiIcon ? window.uiIcon(name, tone) : '');
   const all = top.achievements || {};
   const tags = nap.filter((a) => all[a.tag]);
@@ -253,6 +276,7 @@ function achievementsView(box, top, nap, tag) {
       </label>
     </div>
     ${top.day ? `<p class="stats-note">${esc(t('players_as_of', { date: dateLabel(top.day) }))} ${esc(t('week_note'))}</p>` : ''}
+    ${oldNote(data, tag)}
     <div class="stats-records">${RECORDS.map(([key, icon, show]) => {
       const rows = (board[key] || [])
         .map(([uid, v]) => (top.players?.[uid] ? { ...top.players[uid], v } : null))
@@ -408,9 +432,9 @@ async function start() {
     }
     if (state.view === 'lookup') return lookupView(box, state, draw);
     if (state.view === 'achievements')
-      return achievementsView(box, state.top, state.data.nap || [], state.tag);
+      return achievementsView(box, state.top, state.data, state.tag);
     if (state.view === 'players')
-      playersView(box, state.top, state.data.nap || [], state.list, state.tag, state.more);
+      playersView(box, state.top, state.data, state.list, state.tag, state.more);
   };
   const press = (sel, attr, value) =>
     app.querySelectorAll(sel).forEach((b) => {
