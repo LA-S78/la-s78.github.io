@@ -231,12 +231,18 @@ strings: [lantern]
               <button type="button" class="ln-sort-btn" data-sort="type" aria-pressed="true">{% include ui-icon.html name="crown" %}{{ "lantern.sort_type" | t }}</button>
               <button type="button" class="ln-sort-btn" data-sort="rarity" aria-pressed="false">{% include ui-icon.html name="gem" %}{{ "lantern.sort_rarity" | t }}</button>
             </div>
+            <!-- Phones: the switches below open from this one button, which says what is on
+                 (owner, 2027-01-01; js/lantern.js drawFilterBtn). Wider screens: hidden, and the
+                 switches stay in the row -->
+            <button type="button" class="ln-filter-btn" id="ln-filter-btn" aria-expanded="false" aria-controls="ln-filter-more">{% include ui-icon.html name="filter" %}<span>{{ "lantern.filter_btn" | t }}</span><b id="ln-filter-now"></b></button>
+            <div class="ln-filter-more" id="ln-filter-more">
             <!-- Only the stickers with a spare copy to burn (rerolls are on hold) (owner, 2026-12-18) -->
             <button type="button" class="ln-dupes-btn" id="ln-dupes" aria-pressed="false">{% include ui-icon.html name="swap" %}{{ "lantern.dupes_toggle" | t }}<span class="ln-dupes-n" id="ln-dupes-n"></span></button>
             <!-- One part of the album at a time (the site's dropdown), and only what's owned
                  (owner, 2026-12-26): the two work together, and with Duplicates -->
             <button type="button" class="ln-dupes-btn" id="ln-owned" aria-pressed="false">{% include ui-icon.html name="check" %}{{ "lantern.owned_toggle" | t }}</button>
             <label class="ln-cat-pick"><span>{{ "lantern.cats_label" | t }}</span><select id="ln-cat" data-site-select></select></label>
+            </div>
           </div>
           <p class="ln-dupes-none" id="ln-dupes-none" hidden>{{ "lantern.dupes_none" | t }}</p>
           <p class="ln-dupes-none" id="ln-filter-none" hidden>{{ "lantern.filter_none" | t }}</p>

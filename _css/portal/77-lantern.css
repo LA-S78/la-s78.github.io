@@ -7743,6 +7743,158 @@ button.ln-stamp-art:focus-visible {
   }
 }
 
+/* The Style tab's parts fold up (owner, 2027-01-01; js/lantern.js setupStyleFolds): the heading
+   is the button, with what is on now at its end */
+#ln-panel-style .ln-shop-part > h3 {
+  margin: 0;
+}
+.ln-style-fold {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.ln-style-fold .ln-style-now {
+  margin-inline-start: auto;
+  min-width: 0;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-body, inherit);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+.ln-style-fold > .ui-ic:last-child {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+.ln-style-fold[aria-expanded='true'] > .ui-ic:last-child {
+  transform: rotate(180deg);
+}
+#ln-panel-style .ln-shop-part.is-shut > :not(h3) {
+  display: none !important;
+}
+#ln-panel-style .ln-shop-part:not(.is-shut) > h3 {
+  margin-bottom: 8px;
+}
+#ln-panel-style .ln-shop-part.is-shut {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* The album's switches: in the row on wide screens; on phones behind one Filter button that
+   says what is on (owner, 2027-01-01; js/lantern.js drawFilterBtn) */
+.ln-filter-btn {
+  display: none;
+}
+.ln-filter-more {
+  display: contents;
+}
+@media (max-width: 640px) {
+  .ln-filters {
+    flex-wrap: wrap;
+  }
+  .ln-filters .ln-sort {
+    flex: none;
+  }
+  .ln-filters .ln-sort-btn {
+    padding-inline: 11px;
+    white-space: nowrap;
+  }
+  .ln-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 4px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .ln-filter-btn > .ui-ic {
+    flex: none;
+  }
+  .ln-filter-btn > b {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+  .ln-filter-btn > b::before {
+    content: '· ';
+    color: var(--text-muted);
+  }
+  .ln-filter-btn.is-on {
+    border-color: var(--ln-brass);
+  }
+  .ln-filter-btn.is-on > b {
+    min-width: 1.5em;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--ln-brass);
+    color: #1c1208;
+    text-align: center;
+  }
+  .ln-filter-btn.is-on > b::before {
+    content: none;
+  }
+  .ln-filter-btn[aria-expanded='true'] {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .ln-filter-more {
+    display: none;
+  }
+  .ln-filter-more.is-open {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* The narrowest phones: the Filter button is its icon and what is on */
+@media (max-width: 360px) {
+  .ln-filter-btn > span {
+    display: none;
+  }
+  .ln-filter-btn {
+    justify-content: center;
+    padding-inline: 8px;
+  }
+  .ln-filters .ln-sort-btn {
+    padding-inline: 9px;
+  }
+}
+
 /* Phones: the game's boxes stand on the street by themselves (owner, 2027-01-01: "B looks
    better, if it is carefully designed - ensuring nothing feels too transparent, or too
    lost/disconnected"). The site's glassy pane goes, so each box is nearly solid, everything

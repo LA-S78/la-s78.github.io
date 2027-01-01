@@ -974,6 +974,7 @@ function drawAlbum() {
   const narrowed = state.dupes || state.owned || !!state.cat;
   drawCats();
   $('ln-owned').setAttribute('aria-pressed', String(state.owned));
+  drawFilterBtn();
   const spareCount = d.stickers.filter(spareOf).length;
   $('ln-dupes').setAttribute('aria-pressed', String(state.dupes));
   $('ln-dupes-n').textContent = spareCount ? String(spareCount) : '';
@@ -1552,7 +1553,7 @@ function drawCrowd() {
     ...drawn().map((el) => {
       const label = document.createElement('span');
       label.className = `ln-villager-name${el.classList.contains('is-mine') ? ' is-mine' : ''}`;
-      label.textContent = el.dataset.name;
+      label.textContent = sceneName(el.dataset.name);
       label.dataset.side = el.dataset.side;
       label.dataset.left = String(parseFloat(el.style.left));
       label.style.left = el.style.left;
@@ -4352,6 +4353,85 @@ async function giveGoal(btn) {
 const titleName = (x) => x?.name || x?.id || '';
 
 /** The shop's Titles: level, earned and bought, with what each takes and a button to wear. */
+/**
+ * A name as the scene's label shows it (owner, 2027-01-01: the labels ran into each other and
+ * were cut): without this fire's own alliance tag in front ("[WLO] JJosh" at [WLO]'s fire; a
+ * guest's tag stays, it is the only sign of one) and without a rank at the end ("- R5").
+ * Only here: the leaderboards, messages and bubbles keep the whole name.
+ */
+function sceneName(name) {
+  const own = String(state.data?.set?.alliance || '').trim();
+  let s = String(name || '').trim();
+  const tag = /^\[([^\]]{1,8})\]\s*/.exec(s);
+  if (tag && own && tag[1].trim().toLowerCase() === own.toLowerCase()) s = s.slice(tag[0].length);
+  s = s.replace(/\s*[-–|]\s*R[1-5]$/i, '');
+  return s || String(name || '');
+}
+
+// The Style tab's parts fold up (owner, 2027-01-01): the tab was six screens long on a phone.
+// One part is open at a time; each heading says what is on now ("Ember styles · Stars"); this
+// device remembers the open one ('none' = all shut; the flame colours the first time).
+const STYLE_OPEN_KEY = 'lantern-style-open';
+const styleParts = () => [...document.querySelectorAll('#ln-panel-style .ln-shop-part')];
+const stylePartId = (part) =>
+  [...part.classList].find((c) => c !== 'ln-shop-part' && /^ln-.+-part$/.test(c)) || '';
+function setupStyleFolds() {
+  for (const part of styleParts()) {
+    const h = part.querySelector(':scope > h3');
+    if (!h || h.querySelector('.ln-style-fold')) continue;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ln-style-fold';
+    btn.append(...h.childNodes);
+    const now = document.createElement('span');
+    now.className = 'ln-style-now';
+    btn.append(now);
+    btn.insertAdjacentHTML('beforeend', ic('chevron'));
+    h.append(btn);
+    btn.addEventListener('click', () => {
+      const id = stylePartId(part);
+      state.styleOpen = state.styleOpen === id ? '' : id;
+      try {
+        localStorage.setItem(STYLE_OPEN_KEY, state.styleOpen || 'none');
+      } catch {
+        // (private windows: the choice lasts this visit)
+      }
+      holdTabs(drawStyleFolds);
+    });
+  }
+  const kept = stored(STYLE_OPEN_KEY);
+  state.styleOpen = kept === 'none' ? '' : kept || 'ln-flames-part';
+  // What is on now follows the part's own drawing
+  new MutationObserver(drawStyleFolds).observe($('ln-panel-style'), {
+    childList: true,
+    subtree: true,
+    characterData: true,
+  });
+  drawStyleFolds();
+}
+function drawStyleFolds() {
+  const parts = styleParts();
+  // The one remembered isn't there (not on offer to this player): the first that is
+  const open =
+    state.styleOpen && !parts.some((p) => !p.hidden && stylePartId(p) === state.styleOpen)
+      ? stylePartId(parts.find((p) => !p.hidden) || parts[0])
+      : state.styleOpen;
+  for (const part of parts) {
+    const btn = part.querySelector('.ln-style-fold');
+    if (!btn) continue;
+    const shut = stylePartId(part) !== open;
+    if (part.classList.contains('is-shut') !== shut) part.classList.toggle('is-shut', shut);
+    if (btn.getAttribute('aria-expanded') !== String(!shut))
+      btn.setAttribute('aria-expanded', String(!shut));
+    const on =
+      part.querySelector('.ln-tt-row.is-worn strong') ||
+      part.querySelector('.ln-pick .ln-pick-text strong');
+    const text = on ? on.textContent.trim() : '';
+    const now = btn.querySelector('.ln-style-now');
+    if (now.textContent !== text) now.textContent = text;
+  }
+}
+
 function drawTitles() {
   const d = state.data;
   const titles = d.titles;
@@ -6009,6 +6089,24 @@ function setTab(id, { focus = false } = {}) {
   holdTabs(drawTabs);
   if (id === 'ranking') loadBoard();
   if (focus) $(`ln-tab-${state.tab}`).focus();
+}
+
+/** The phone's Filter button: says what is switched on, so a narrowed album is no surprise. */
+function drawFilterBtn() {
+  const btn = $('ln-filter-btn');
+  const sel = $('ln-cat');
+  const on = [
+    state.dupes ? t('dupes_toggle') : '',
+    state.owned ? t('owned_toggle') : '',
+    state.cat ? sel.selectedOptions?.[0]?.textContent || '' : '',
+  ].filter(Boolean);
+  // (how many are on: their names don't fit beside the sort buttons on a phone)
+  $('ln-filter-now').textContent = on.length ? String(on.length) : t('filter_all');
+  // (the word itself is hidden on the narrowest phones: the whole of it for screen readers)
+  btn.setAttribute('aria-label', `${t('filter_btn')}: ${on.join(', ') || t('filter_all')}`);
+  btn.classList.toggle('is-on', on.length > 0);
+  btn.setAttribute('aria-expanded', String(Boolean(state.filterOpen)));
+  $('ln-filter-more').classList.toggle('is-open', Boolean(state.filterOpen));
 }
 
 /** By rank or by rarity: the choice is kept on this device. */
@@ -8453,6 +8551,13 @@ function start() {
     const btn = e.target.closest('[data-stamp]');
     if (btn) inspectStamp(btn.dataset.stamp);
   });
+  // Phones: Duplicates, Owned and the part menu open from one Filter button (owner,
+  // 2027-01-01); on wider screens they are in the row as before (77-lantern.css)
+  $('ln-filter-btn').addEventListener('click', () => {
+    state.filterOpen = !state.filterOpen;
+    holdTabs(drawFilterBtn);
+  });
+  setupStyleFolds();
   $('ln-dupes').addEventListener('click', () => setDupes(!state.dupes));
   $('ln-owned').addEventListener('click', () => {
     state.owned = !state.owned;

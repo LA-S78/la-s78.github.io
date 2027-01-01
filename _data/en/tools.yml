@@ -2803,6 +2803,8 @@ lantern:
   cat_eras: "Both eras"
   cat_count: "{have}/{all}"
   owned_toggle: "Owned"
+  filter_btn: "Filter"
+  filter_all: "All"
   filter_none: "No stickers to show here. Choose another part of the album, or switch Owned off."
   heroes_note: "Last Asylum's own heroes: they drop from the same fire and count towards your album."
   extras_note: "Not players, just things worth keeping: they drop from the same fire and count towards your album."
