@@ -567,6 +567,8 @@ register:
 calendar:
   loading: Kalender des Königreichs wird geladen…
   load_failed: 'Laden des Kalenders fehlgeschlagen: {error}'
+  alliance_locked: 'Die eigenen Events von [{tag}] sind nur für Mitglieder sichtbar: Melde dich über Discord (oben rechts) an, um sie zu sehen. Die Events des Königreichs findest du unten.'
+  alliance_locked_other: Die eigenen Events von [{tag}] sind nur für Mitglieder sichtbar. Die Events des Königreichs findest du unten.
   phase: Phase
   schedule_title: Zeitplan des Königreichskriegs
   loading_cycle: Zyklusdetails werden geladen…

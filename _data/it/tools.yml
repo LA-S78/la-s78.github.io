@@ -567,6 +567,8 @@ register:
 calendar:
   loading: Caricamento del calendario del Regno…
   load_failed: 'Impossibile caricare il calendario: {error}'
+  alliance_locked: 'Gli eventi di [{tag}] sono riservati ai membri: accedi con Discord (in alto a destra) per vederli. Gli eventi del Regno sono qui sotto.'
+  alliance_locked_other: Gli eventi di [{tag}] sono riservati esclusivamente ai suoi membri. Gli eventi del Regno sono qui sotto.
   phase: Fase
   schedule_title: Calendario della Guerra tra Regni
   loading_cycle: Caricamento dei dettagli del ciclo…
