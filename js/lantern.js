@@ -521,6 +521,12 @@ function tick() {
                 n: b.event?.on && b.event.kind === 'damp' ? b.stokeFuel / 2 : b.stokeFuel,
               })
             : t('relight_now', { n: b.relightFuel });
+  // (Discord's small window has room for a clock only: _css/portal/78-lantern-small.css)
+  const secs =
+    until && state.sent !== 'stoke' ? Math.max(0, Math.ceil((until - exactNow()) / 1000)) : 0;
+  $('ln-stoke-text').dataset.short = secs
+    ? `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`
+    : '';
   drawDaily(lit);
   drawMiles();
   if (b.last)
