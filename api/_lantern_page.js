@@ -150,6 +150,7 @@ import {
   unlockAlt,
   showAlt,
   stoke,
+  whoNote,
   followDrop,
   readDropHold,
   saveDropHold,
@@ -831,6 +832,7 @@ export async function lanternPage(req, res, { session, steward }) {
         where: pageWhere(req),
         via,
         day: readDay(req.body?.day),
+        who: whoNote(session),
       });
       if (out.wait) {
         const notice = waitNotice(out, { time: pageTime });
@@ -919,6 +921,7 @@ export async function lanternPage(req, res, { session, steward }) {
         page: true,
         at,
         where: pageWhere(req),
+        who: whoNote(session),
       });
       // (`early`: before the sticker was shown, or straight after a miss; not a late press)
       if (!out.early && !out.veiled)
