@@ -624,6 +624,7 @@ bot_lantern:
   album_fire: "🔥 **Ateş oyunu**"
   album_achievements: "🏆 **Başarılar**"
   stamps_line: "📮 Damgalar: {names}"
+  stamp_given: "**Yeni bir damgan var!** Bugün ateşi körüklediğin için verildi ve bir daha asla verilmeyecek. Damgaların web sitesinde, oyunun albüm kısmında yer alır."
   stamp_first: İlk Körükleme
   stamp_spring: Baharın İlk Günü
   stamp_midsummer: Yaz Ortası

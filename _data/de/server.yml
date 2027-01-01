@@ -624,6 +624,7 @@ bot_lantern:
   album_fire: "🔥 **Feuerspiel**"
   album_achievements: "🏆 **Erfolge**"
   stamps_line: "📮 Stempel: {names}"
+  stamp_given: "**Du hast einen neuen Stempel erhalten!** Er wird für das Schüren des Feuers an diesem Tag vergeben und nie wieder erhältlich sein. Deine Stempel findest du auf der Website, im Album des Spiels."
   stamp_first: Erstes Schüren
   stamp_spring: Erster Frühlingstag
   stamp_midsummer: Mittsommer

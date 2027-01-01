@@ -624,6 +624,7 @@ bot_lantern:
   album_fire: "🔥 **Gioco del fuoco**"
   album_achievements: "🏆 **Obiettivi**"
   stamps_line: "📮 Timbri: {names}"
+  stamp_given: "**Hai un nuovo timbro!** È per aver alimentato il fuoco durante il giorno, e non verrà mai più dato. I tuoi timbri sono sul sito web, nell'album del gioco."
   stamp_first: Prima alimentazione
   stamp_spring: Primo giorno di primavera
   stamp_midsummer: Mezza estate
