@@ -1119,12 +1119,6 @@ bot_rewards:
   reset_denied: "⛔ **Accès refusé :** Seuls les Intendants du Royaume peuvent effacer les nominations."
   nothing_to_clear: "🔒 Aucune période de récompenses n'est ouverte, il n'y a donc rien à effacer."
   cleared_title: "🔄 Nominations effacées — {week}"
-  cleared_text: |-
-    **{name}** a effacé les listes de toutes les alliances pour cette semaine.
-
-    • Les dirigeants peuvent envoyer de nouvelles listes avec `/nominate`.
-    • Fermeture des récompenses : {closes}.
-    • Rappelez au Roi de **réinitialiser la liste de contrôle** dans la console.
   none_eligible: "⚠️ Avec le plan de récompenses actuel, aucune alliance n'a droit à des coffres."
   tag_buyout: " 🛡️ [Rachat]"
   tag_funds: " ⚖️ [Finance un rachat]"

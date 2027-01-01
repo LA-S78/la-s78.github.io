@@ -1119,12 +1119,6 @@ bot_rewards:
   reset_denied: "⛔ **Accesso negato:** Solo gli Steward del Regno possono cancellare le nomine."
   nothing_to_clear: "🔒 Non è aperto nessun periodo di ricompense, quindi non c'è nulla da cancellare."
   cleared_title: "🔄 Nomine cancellate — {week}"
-  cleared_text: |-
-    **{name}** ha cancellato le liste di tutte le alleanze di questa settimana.
-
-    • I leader possono inviare nuove liste con `/nominate`.
-    • Le ricompense chiudono: {closes}.
-    • Ricorda al Re di **azzerare la lista di controllo** nella console.
   none_eligible: "⚠️ Con il piano ricompense attuale, al momento nessuna alleanza riceve forzieri."
   tag_buyout: " 🛡️ [Riscatto]"
   tag_funds: " ⚖️ [Finanzia un riscatto]"
