@@ -567,6 +567,8 @@ register:
 calendar:
   loading: Chargement du calendrier du Royaume…
   load_failed: 'Échec du chargement du calendrier : {error}'
+  alliance_locked: 'Les événements propres à [{tag}] sont réservés à ses membres : connectez-vous avec Discord (en haut à droite) pour les voir. Les événements du Royaume sont ci-dessous.'
+  alliance_locked_other: Les événements propres à [{tag}] sont réservés à ses membres uniquement. Les événements du Royaume sont ci-dessous.
   phase: Phase
   schedule_title: Calendrier de la Guerre des Royaumes
   loading_cycle: Chargement des détails du cycle…

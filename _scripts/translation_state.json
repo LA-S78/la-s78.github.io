@@ -1576,6 +1576,8 @@
     "tools/calendar": {
       "loading": "1bbe7ebc",
       "load_failed": "e7d02ec4",
+      "alliance_locked": "278c851a",
+      "alliance_locked_other": "c32990ac",
       "phase": "f8d98446",
       "schedule_title": "4e13f042",
       "loading_cycle": "c01caefd",

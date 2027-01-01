@@ -567,6 +567,8 @@ register:
 calendar:
   loading: Krallık takvimi yükleniyor…
   load_failed: 'Takvim yüklenemedi: {error}'
+  alliance_locked: "[{tag}]'in kendi etkinlikleri yalnızca üyeleri içindir: bunları görmek için Discord ile giriş yapın (sağ üst). Krallık etkinlikleri aşağıdadır."
+  alliance_locked_other: "[{tag}]'in kendi etkinlikleri yalnızca üyeleri içindir. Krallık etkinlikleri aşağıdadır."
   phase: Aşama
   schedule_title: Krallık Savaşı Programı
   loading_cycle: Döngü ayrıntıları yükleniyor…
