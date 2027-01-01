@@ -1119,6 +1119,12 @@ bot_rewards:
   reset_denied: "⛔ **Acceso denegado:** Solo los Administradores del Reino pueden borrar las nominaciones."
   nothing_to_clear: "🔒 No hay ningún periodo de recompensas abierto, así que no hay nada que borrar."
   cleared_title: "🔄 Nominaciones borradas — {week}"
+  cleared_note: |-
+    Las listas de todas las alianzas para esta semana fueron borradas por **{name}**.
+
+    • Los líderes pueden enviar nuevas listas con `/nominate`.
+    • Las recompensas se cierran {closes}.
+    • La lista de control del Rey ha comenzado de nuevo.
   none_eligible: "⚠️ Con el plan de recompensas actual, ninguna alianza recibe cofres ahora mismo."
   tag_buyout: " 🛡️ [Compensación]"
   tag_funds: " ⚖️ [Paga compensación]"
