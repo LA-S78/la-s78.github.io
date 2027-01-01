@@ -128,6 +128,9 @@ function slim(d) {
       .filter((m) => m.name),
     ageSeconds: Number(d.age_seconds) || 0,
     live: d.cached === false,
+    // The tracker's own mark (since 24 December 2026): live lookups are for its Pro plan, and
+    // this key got its stored copy instead
+    proRequired: d.pro_required === true,
     at: Date.now(),
   };
 }
@@ -147,14 +150,25 @@ const FLUSH_MS = 5 * 60000;
 const KEEP_USAGE_DAYS = 7;
 /** The tracker's day: its 1,000 requests start again at 00:00 UTC. */
 export const usageDay = (ms = Date.now()) => new Date(ms).toISOString().slice(0, 10);
-const usage = { day: usageDay(), counts: {}, last: null, savedLast: null, flushedAt: Date.now() };
+const usage = {
+  day: usageDay(),
+  counts: {},
+  last: null,
+  savedLast: null,
+  flushedAt: Date.now(),
+  // When the tracker last said this key needs its Pro plan for live numbers
+  pro: null,
+  savedPro: null,
+};
 
-function noteRequest(use, quota) {
+function noteRequest(use, quota, proRequired = false) {
   const today = usageDay();
   if (usage.day !== today) {
     usage.day = today;
     usage.counts = {};
+    usage.pro = null;
   }
+  if (proRequired) usage.pro = new Date().toISOString();
   usage.counts[use] = (usage.counts[use] || 0) + 1;
   if (quota && Number.isFinite(Number(quota.used))) {
     usage.last = {
@@ -177,14 +191,19 @@ function noteRequest(use, quota) {
 
 /** This server's counts not saved yet, and its latest usage: { day, counts, last }. */
 export function unsavedUsage() {
-  return { day: usage.day, counts: { ...usage.counts }, last: usage.last };
+  return { day: usage.day, counts: { ...usage.counts }, last: usage.last, pro: usage.pro };
 }
 
 /** Adds this server's counts to the Gist's (and its latest usage), then starts again. */
 export async function flushTrackerUsage() {
   const pending = unsavedUsage();
   // Nothing new since the last save: no Gist write
-  if (!Object.keys(pending.counts).length && pending.last === usage.savedLast) return;
+  if (
+    !Object.keys(pending.counts).length &&
+    pending.last === usage.savedLast &&
+    pending.pro === usage.savedPro
+  )
+    return;
   const { updateGist, gistJson } = await import('./_gist.js');
   await updateGist((gist) => {
     const d = gistJson(gist, USAGE_FILE, { days: {} });
@@ -192,10 +211,12 @@ export async function flushTrackerUsage() {
     const day = (d.days[pending.day] = d.days[pending.day] || { by: {}, last: null });
     for (const [use, n] of Object.entries(pending.counts)) day.by[use] = (day.by[use] || 0) + n;
     if (pending.last && (!day.last || pending.last.used >= day.last.used)) day.last = pending.last;
+    if (pending.pro && !(day.pro > pending.pro)) day.pro = pending.pro;
     for (const old of Object.keys(d.days).sort().slice(0, -KEEP_USAGE_DAYS)) delete d.days[old];
     return { files: { [USAGE_FILE]: d }, description: 'Tracker usage' };
   });
   usage.savedLast = pending.last;
+  usage.savedPro = pending.pro;
   // Only what was saved is taken off (requests made meanwhile stay counted here)
   if (usage.day === pending.day) {
     for (const [use, n] of Object.entries(pending.counts)) {
@@ -222,7 +243,7 @@ async function trackerGet(path, { key, use = 'other', timeoutMs = 4000, fetchImp
   } catch {
     data = null;
   }
-  noteRequest(use, data && data.quota);
+  noteRequest(use, data && data.quota, Boolean(data && data.pro_required === true));
   return { ok: res.ok, status: res.status, data };
 }
 

@@ -893,6 +893,14 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         data.members = body.members;
         renderRoster();
         renderCaravan();
+        // The tracker's saved copy instead of live numbers: said where Refresh was pressed
+        if (body.roster?.notLive) {
+          const at = Date.parse(body.roster.takenAt);
+          const time = Number.isFinite(at)
+            ? new Date(at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+            : '';
+          siteNote($('dash-roster').querySelector('.dash-cv-top'), t(time ? 'roster.not_live' : 'roster.not_live_undated', { time }), { place: 'after', tone: 'warn' });
+        }
       } catch (err) {
         renderRoster();
         // Under the roster card's top line, where Refresh was pressed

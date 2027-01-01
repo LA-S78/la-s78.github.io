@@ -29,6 +29,9 @@ export const DUEL_DAYS = [3, 4, 5]; // Wednesday, Thursday, Friday
 /** Snapshots are taken between 12 and 2 minutes before reset: the 5-minute check lands twice. */
 const WINDOW = { from: 12, to: 2 };
 const KEEP_RUNS = 4;
+/** The oldest copy of the tracker's that a race day is measured from (as the tracker's own
+ *  "older than 60 minutes"). */
+const RACE_COPY_MS = 60 * 60000;
 const DAY_MS = 86400000;
 const GT_OFFSET_MS = -2 * 3600000;
 
@@ -287,6 +290,9 @@ export async function checkAscension({ gist, now = Date.now(), dryRun = false } 
           ...numbersBefore(summary, tag, today),
           ...race.map((power) => power[tag]),
         ],
+        // Ranks are decided on it: only what the game sent within the hour
+        notBefore: now - RACE_COPY_MS,
+        now,
       },
     );
     report.old = old;

@@ -739,7 +739,14 @@ export async function refreshNapPositions({ gist, store = blobStore, fetchImpl }
   const file = Object.keys(found).length
     ? await savePositions(found, store)
     : await store.read(POSITIONS());
-  return { ...napPositionsView(file, tags, await readSkinMap(store)), failed, asked: todo.length };
+  // Answers that are the tracker's saved copy (api/_old_might.js)
+  const notLive = Object.keys(found).filter((tag) => !found[tag].live);
+  return {
+    ...napPositionsView(file, tags, await readSkinMap(store)),
+    failed,
+    asked: todo.length,
+    notLive,
+  };
 }
 
 /**
@@ -788,7 +795,14 @@ export async function checkStatsSnapshot({
   const { found, old } = await measureNew(
     todo,
     { fresh: true, timeoutMs: 6000, freshWithinMs: 10 * 60000, use: 'automation' },
-    { store, fetchImpl, before: (tag) => numbersBefore(summary, tag, due.day) },
+    {
+      store,
+      fetchImpl,
+      before: (tag) => numbersBefore(summary, tag, due.day),
+      // The day's number is one the game sent on that day (GT)
+      notBefore: Date.parse(`${due.day}T00:00:00Z`) - GT_OFFSET_MS,
+      now,
+    },
   );
   report.old = old;
   const answered = {};
@@ -836,6 +850,8 @@ export async function checkStatsSnapshot({
   for (const series of [...Object.values(summary.alliances), ...Object.values(summary.members)]) {
     for (const d of Object.keys(series)) if (!keep.has(d)) delete series[d];
   }
+  // From this day on an old number is told by its age, not by being the same as before
+  summary.aged = summary.aged || due.day;
   summary.updatedAt = new Date(now).toISOString();
   await store.write(SUMMARY(), summary);
 

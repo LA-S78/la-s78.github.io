@@ -39,7 +39,7 @@ Each endpoint's own header comment lists what it hosts too.
 | Capitol rotation and reward cycle | `/api/state`, `/api/calendar`, `/api/nominate` | `_rotation_schedule.js` (the rotation wheel), `_reward_period.js`, `_reward_quota.js` (quotas), `_rewards_ids.js` |
 | Nominations and the King's console | `/api/nominate`, `/nominate` in Discord | `_nominations.js`, `_nomination_assign.js`, `_bot_rewards.js` |
 | Top 4 race | `/api/calendar` timed job, buttons in Discord | `_ascension.js`, `_race_ids.js`, `_bot_ascension.js`, `_old_might.js` |
-| Stats tab | `/api/state?scope=stats…`, timed job | `_stats.js`, `_stats_ids.js`, `_tracker.js`, `_old_might.js` (an earlier day's numbers sent again aren't kept) |
+| Stats tab | `/api/state?scope=stats…`, timed job | `_stats.js`, `_stats_ids.js`, `_tracker.js`, `_old_might.js` (the tracker's old saved copies aren't kept as a day's numbers) |
 | Alliance Dashboard | `/api/dashboard` | `_dashboard.js`, `_dashboard_ids.js`, `_chart_labels.js`, `_google_source.js`, `_sheet_list.js` |
 | Caravan Rotor | `/api/dashboard`, `/api/state?scope=caravan-export`, `/caravan` | `_dashboard.js`, `_caravan_export.js`, `_bot_caravan.js` |
 | Steward tools page | `/api/dashboard?steward=…` | `_steward_tools.js` (which cards each Steward keeps folded: `_steward_folds.js`) |
