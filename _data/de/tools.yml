@@ -2711,6 +2711,8 @@ lantern:
   cat_eras: Beide Ären
   cat_count: "{have}/{all}"
   owned_toggle: Besessen
+  filter_btn: Filter
+  filter_all: Alle
   filter_none: Keine Sticker zum Anzeigen hier. Wähle einen anderen Teil des Albums oder schalte 'Besessen' aus.
   heroes_note: 'Die eigenen Helden aus Last Asylum: sie fallen vom selben Feuer und zählen für dein Album.'
   extras_note: 'Keine Spieler, einfach Dinge, die man behalten sollte: sie fallen vom selben Feuer und zählen für dein Album.'

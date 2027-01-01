@@ -2711,6 +2711,8 @@ lantern:
   cat_eras: Ambas eras
   cat_count: "{have}/{all}"
   owned_toggle: En propiedad
+  filter_btn: Filtrar
+  filter_all: Todos
   filter_none: No hay pegatinas para mostrar aquí. Elige otra parte del álbum o desactiva En propiedad.
   heroes_note: 'Héroes propios de Last Asylum: caen del mismo fuego y cuentan para tu álbum.'
   extras_note: 'No son jugadores, solo cosas que vale la pena guardar: caen del mismo fuego y cuentan para tu álbum.'
