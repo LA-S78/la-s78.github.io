@@ -783,7 +783,7 @@ catch them, for XP and a small chance of a Shiny; each gets a private summary at
 Once the beacon is back, the round's catches ("📜 🏮 Last spark round: …", with any stickers
 found) are posted as a message of their own under it, which stays in the channel. An event's
 outcome is posted the same way when it ends; the game's message shows only running events. Stewards can start one from the page's Test panel.
-Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood, a shooting star, a marshmallow, the New Year fireworks, a snowball fight, a sleeping dragon, a hiding cat) or
+Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood, a shooting star, a marshmallow, the New Year fireworks, a snowball fight, crackers, a gift swap, a sleeping dragon, a hiding cat) or
 end the running one, from the page's Test panel.
 
 **The practice fire (for new players).** In a thread or channel on WLO's server, a Steward types
@@ -868,6 +868,19 @@ drop and count like the rest, but have their own pages in the album (an ember-ed
 the journal on the page, their own spreads at the end of the Discord book). To add one, give
 Claude the picture, the name and their alliance's tag; their rarity and rank are read from that
 alliance's list on the tracker (one more tracker request a day for each guest alliance).
+
+## Add a stamp's picture (Keep the Lantern Lit)
+
+The stamp book's days and rules are in `api/_lantern_stamps.js`. A stamp is given on its day
+whether or not its picture is ready, and shows as a plain brown stamp with its name until it is.
+
+1. Cut the stamp out on a transparent picture of 880 × 868, the stamp filling it. A postmark ends at
+   the stamp's own edge: nothing hangs over, as it would vanish on dark backgrounds.
+2. Save it as `images/lantern/stamps/<kind>-<year>-cut.webp`, such as `spring-2027-cut.webp`. The
+   kinds are in `KINDS`: first, spring, midsummer, halloween, birthday, christmas.
+3. Add its name (`spring-2027`) to `PICTURES` in `api/_lantern_stamps.js`.
+
+A picture belongs to one year, as its postmark carries the date.
 
 ## Choose who may play Keep the Lantern Lit on the website
 

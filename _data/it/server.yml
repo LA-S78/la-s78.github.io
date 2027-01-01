@@ -146,6 +146,8 @@ api_lantern:
   push_dragon: Un drago dorme accanto al fuoco. Prendi un po' d'oro prima che si svegli!
   push_shadow: Un'ombra si staglia accanto al fuoco. Di chi è?
   push_frozen: Un adesivo è congelato nel ghiaccio! Alimenta il fuoco per scioglierlo.
+  push_cracker: Cracker accanto al fuoco! Servono due persone per tirarlo.
+  push_swap: Uno scambio di regali accanto al fuoco! Mettine uno e prendi quello di qualcun altro.
   push_cat: Un gatto si nasconde accanto al fuoco. Riesci a trovarlo?
   push_imps: Folletti del gelo! Colpiscili prima che lancino palle di neve sul fuoco.
   push_low: "🔥 Il fuoco sta per spegnersi: circa {n} min di olio rimasti. Alimentalo!"
@@ -555,7 +557,30 @@ bot_lantern:
   frozen_on: "🧊 **Un adesivo è congelato nel ghiaccio!** Alimenta il fuoco per scioglierlo: l'alimentazione di ogni nuovo giocatore ne scioglie la maggior parte. Andrà perso {when}."
   frozen_free: "🧊 Il ghiaccio si è sciolto! 🪙 +{coins} a testa: {names}."
   frozen_left: "🧊 Il ghiaccio non si è sciolto in tempo. L'adesivo è andato perduto."
+  cracker_on: "🎉 **Cracker!** Ne servono due per tirarne uno, una volta a testa. La metà più grande ha più monete e una corona di carta, e forse un adesivo. Scompaiono {when}."
+  cracker_waits: "**{name} ne sta tenendo uno. Tira l'altra estremità!"
+  cracker_free: Tienine uno, e qualcun altro tirerà l'altra estremità.
+  cracker_last: "💥 BANG! {a} e {b} ne hanno tirato uno, e {name} ha ottenuto la metà più grande."
+  cracker_over: "🎉 Cracker tirati: {n}."
+  cracker_bigs: "Le metà più grandi: {names}. 🪙 +{coins} ciascuna."
+  cracker_nobody: "🎉 Nessuno ha tirato un cracker stavolta."
+  cracker_hold_btn: Tienine uno
+  cracker_pull_btn: Tira con {name}
+  cracker_already: "🎉 Hai già tirato il tuo. Gli altri sono per qualcun altro!"
+  cracker_holding: "🎉 Ne stai tenendo uno. Qualcun altro deve tirare l'altra estremità!"
   cat_already: "🐈 Hai fatto la tua scelta. Ora aspetta che il gatto esca!"
+  swap_on: "🎁 **Scambio di regali!** Metti un regalo nel mucchio per {cost} monete e ottieni quello di qualcun altro, con almeno lo stesso valore all'interno. Scegli la confezione. Vengono aperti {when}."
+  swap_pile: 'Regali nel mucchio: {n}.'
+  swap_red: Rosso
+  swap_green: Verde
+  swap_blue: Blu
+  swap_brown: Marrone
+  swap_already: "🎁 Il tuo regalo è nel mucchio. Ora aspetta che vengano aperti!"
+  swap_over: "🎁 Regali scambiati: {n}."
+  swap_got: "{name} ha ricevuto 🪙 {coins} da {from}"
+  swap_merchant: "{name} ha ricevuto 🪙 {coins} dal mercante della carovana"
+  swap_more: e altri {n}
+  swap_nobody: "🎁 Nessuno ha messo un regalo nel mucchio stavolta."
   imps_on: "❄️ **Battaglia a palle di neve!** Colpisci i folletti del gelo prima che lancino palle di neve sul fuoco {when}. Hai {balls} palle di neve."
   imps_all: "❄️ Tutti i folletti del gelo sono stati scacciati! 🪙 +{coins} ciascuno per {names}."
   imps_some: "❄️ Folletti del gelo scacciati: {sent} su {all}. 🪙 +{coins} ciascuno per {names}."
@@ -598,6 +623,13 @@ bot_lantern:
   album_era: "⏳ **Era {n}**"
   album_fire: "🔥 **Gioco del fuoco**"
   album_achievements: "🏆 **Obiettivi**"
+  stamps_line: "📮 Timbri: {names}"
+  stamp_first: Prima alimentazione
+  stamp_spring: Primo giorno di primavera
+  stamp_midsummer: Mezza estate
+  stamp_halloween: Halloween
+  stamp_birthday: Compleanno della lanterna
+  stamp_christmas: Natale
   album_achieve_locked: "🔒 Livello {level}"
   book_jump: Vai a…
   book_spread: Pagina {n} di {total}
@@ -964,6 +996,13 @@ bot_lantern:
   n_wish_sticker: "🌠 Il tuo desiderio si è avverato: un adesivo! · +{xp} XP"
   n_hoard: "🐉 Non si è svegliato: 🪙 +{coins} · +{xp} XP"
   n_hoard_sticker: "🐉 Non si è svegliato, e tra l'oro c'era un adesivo! 🪙 +{coins} · +{xp} XP"
+  n_cracker_held: "🎉 Stai tenendo un cracker. Quando qualcuno tirerà l'altra estremità, riceverete entrambi qualcosa!"
+  n_cracker_big: "💥 BANG! Hai ottenuto la metà più grande e una corona di carta: 🪙 +{coins} · +{xp} XP"
+  n_cracker_small: "💥 BANG! Hai ottenuto la metà più piccola: 🪙 +{coins} · +{xp} XP"
+  n_swap_red: "🎁 Il tuo regalo rosso è nel mucchio (🪙 -{cost}). Riceverai quello di qualcun altro quando verranno aperti! +{xp} XP"
+  n_swap_green: "🎁 Il tuo regalo verde è nel mucchio (🪙 -{cost}). Riceverai quello di qualcun altro quando verranno aperti! +{xp} XP"
+  n_swap_blue: "🎁 Il tuo regalo blu è nel mucchio (🪙 -{cost}). Riceverai quello di qualcun altro quando verranno aperti! +{xp} XP"
+  n_swap_brown: "🎁 Il tuo regalo marrone è nel mucchio (🪙 -{cost}). Riceverai quello di qualcun altro quando verranno aperti! +{xp} XP"
   n_shadow: "👤 Hai scelto {pick}. La risposta arriva allo scadere del tempo! +{xp} XP"
   n_melt_first: "🧊 Il ghiaccio è sciolto al {pct}%! +{xp} XP"
   n_melt: "🧊 Il ghiaccio è sciolto al {pct}%!"
@@ -1269,6 +1308,8 @@ bot_practice:
   kind_shadow: Di chi è l'ombra?
   kind_frozen: Adesivo congelato
   kind_imps: Battaglia a palle di neve
+  kind_cracker: Cracker
+  kind_swap: Scambio di doni
   kind_works: Fuochi d'artificio
   kind_sticker: Adesivo caduto
   kind_sparks: Round di scintille

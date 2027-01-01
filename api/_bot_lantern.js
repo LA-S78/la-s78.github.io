@@ -67,6 +67,8 @@ import {
   wornPicture,
 } from './_lantern_looks.js';
 import {
+  cracker,
+  swap,
   KINDLING_COST,
   THIEF_DRAIN,
   chipIn,
@@ -102,7 +104,14 @@ import {
 import { groupsFor, readPool } from './_lantern_pool.js';
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
-import { IMPS_ALL, eventPicture, flyArt, impsArt, signalArt } from './_lantern_eventpic.js';
+import {
+  IMPS_ALL,
+  eventPicture,
+  flyArt,
+  impsArt,
+  pileArt,
+  signalArt,
+} from './_lantern_eventpic.js';
 import { storedFlame, storedShape } from './_lantern_store.js';
 import { announceBurn, announceMerge, plain } from './_lantern_announce.js';
 import {
@@ -142,6 +151,14 @@ import {
   prizeOf,
   readMileCard,
 } from './_lantern_miles.js';
+import {
+  giveBackStamps,
+  givePast,
+  heldStamps,
+  stampOf,
+  takeStamps,
+  untoldStamps,
+} from './_lantern_stamps.js';
 import { noteResult } from './_lantern_results.js';
 import { catchSpark, lastRound, roundRunning, runRound, startRound } from './_lantern_round.js';
 import {
@@ -381,6 +398,9 @@ function buttons(b, now = Date.now()) {
   return [{ type: 1, components: row }];
 }
 
+// The gift swap's wrappings, as SWAP_WRAPS (api/_lantern_events.js), and how many gifts are told of
+const SWAP_MARKS = ['🟥', '🟩', '🟦', '🟫'];
+const SWAP_LINES = 12;
 // The marshmallow's stages: pale, golden, brown
 const MALLOW_MARKS = ['⚪', '🟡', '🟤'];
 // The fireworks' colours, as WORKS_COLOURS (api/_lantern_events.js)
@@ -498,6 +518,10 @@ export function eventArt(ev) {
     return ev.on ? ev.code && `shade-${ev.code}` : ev.out ? `found-${ev.sticker}` : null;
   // The block of ice as melted as it is, the sticker in it; then the sticker, free
   if (ev.kind === 'frozen') return ev.on ? iceArts(ev)[0] : ev.out ? `found-${ev.sticker}` : null;
+  // One cracker lies before the fire while there are any (no picture of who holds it, nor of a crown)
+  if (ev.kind === 'cracker') return ev.on ? 'cracker' : null;
+  // The pile, bigger as more join (always the same few pictures, whatever wrappings are in it)
+  if (ev.kind === 'swap') return ev.on ? pileArt(ev.have) : null;
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
@@ -510,7 +534,8 @@ export function eventArt(ev) {
 /** An event's line on the message, with the stickers helpers found once it's solved. */
 export function eventLine(ev) {
   const gifts = (ev.gifts || []).map((g) => giftLine({ ...g, name: plain(g.name), mine: false }));
-  return [eventText(ev), ...gifts].filter(Boolean).join(' ');
+  // (the gift swap tells who has whose in lines of their own)
+  return [eventText(ev), ...gifts].filter(Boolean).join(ev.kind === 'swap' ? '\n' : ' ');
 }
 
 /** An event's text: running (what to do, until when) or how it ended. */
@@ -657,6 +682,64 @@ function eventText(ev) {
       ].join('\n');
     if (ev.result === 'solved') return say('bot_lantern.frozen_free', { coins: ev.coins, names });
     return say('bot_lantern.frozen_left');
+  }
+  if (ev.kind === 'cracker') {
+    if (!ev.on)
+      return ev.pulled
+        ? [
+            say('bot_lantern.cracker_over', { n: ev.pulled }),
+            ev.names.length
+              ? say('bot_lantern.cracker_bigs', {
+                  names: ev.names.map(plain).join(', '),
+                  coins: ev.coins,
+                })
+              : '',
+          ]
+            .filter(Boolean)
+            .join(' ')
+        : say('bot_lantern.cracker_nobody');
+    const { last } = ev;
+    return [
+      say('bot_lantern.cracker_on', { when: ts(ev.until) }),
+      ev.holder
+        ? say('bot_lantern.cracker_waits', { name: plain(ev.holder) })
+        : say('bot_lantern.cracker_free'),
+      last
+        ? say('bot_lantern.cracker_last', {
+            a: plain(last.names[0]),
+            b: plain(last.names[1]),
+            name: plain(last.names[last.big]),
+          })
+        : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
+  if (ev.kind === 'swap') {
+    if (ev.on)
+      return [
+        say('bot_lantern.swap_on', { cost: ev.cost, when: ts(ev.until) }),
+        ev.have ? say('bot_lantern.swap_pile', { n: ev.have }) : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+    if (!ev.have) return say('bot_lantern.swap_nobody');
+    // Who has whose, a line each (the message has room for so many)
+    const lines = ev.opened.slice(0, SWAP_LINES).map((x) =>
+      say(x.from ? 'bot_lantern.swap_got' : 'bot_lantern.swap_merchant', {
+        name: plain(x.name),
+        from: plain(x.from || ''),
+        coins: x.coins,
+      }),
+    );
+    const more = ev.opened.length - lines.length;
+    return [
+      say('bot_lantern.swap_over', { n: ev.have }),
+      ...lines,
+      more > 0 ? say('bot_lantern.swap_more', { n: more }) : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
   }
   if (ev.kind === 'chest') {
     if (ev.on) {
@@ -868,6 +951,35 @@ export function eventRow(ev) {
           label: say('bot_lantern.dragon_btn', { n: ev.pay }),
         },
       ],
+    };
+  }
+  if (ev.kind === 'cracker') {
+    return {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 1,
+          custom_id: 'lantern:cracker',
+          emoji: { name: '🎉' },
+          label: ev.holder
+            ? say('bot_lantern.cracker_pull_btn', { name: ev.holder }).slice(0, 80)
+            : say('bot_lantern.cracker_hold_btn'),
+        },
+      ],
+    };
+  }
+  if (ev.kind === 'swap') {
+    // A button a wrapping
+    return {
+      type: 1,
+      components: ev.wraps.map((id, i) => ({
+        type: 2,
+        style: 2,
+        custom_id: `lantern:swap:${i}`,
+        emoji: { name: SWAP_MARKS[i] },
+        label: say(`bot_lantern.swap_${id}`),
+      })),
     };
   }
   if (ev.kind === 'cat') {
@@ -1322,6 +1434,15 @@ const mileButton = (id) => ({
   label: say('bot_lantern.mile_btn'),
 });
 
+/** Something to race for is on, or about to pay: nothing may move the message's buttons. */
+const upForGrabs = async (beacon, now, env = process.env) =>
+  Boolean(
+    beacon.drop ||
+      eventView(beacon, null, now)?.on ||
+      unsettled(beacon, now) ||
+      (await roundRunning({ env })),
+  );
+
 /**
  * A milestone just reached: its card posted once, by whichever check comes first. A new message
  * moves the game's own up, so it waits while players may be pressing there (a sticker, an event
@@ -1338,11 +1459,7 @@ async function postMile(channel, beacon, now, env = process.env) {
   const mine = lanternPrefix(env) + tag;
   if (mileTold === mine) return;
   try {
-    const busy =
-      beacon.drop ||
-      eventView(beacon, null, now)?.on ||
-      unsettled(beacon, now) ||
-      (await roundRunning({ env }));
+    const busy = await upForGrabs(beacon, now, env);
     if (busy && now - m.at < MILE_WAIT_MS) return;
     if (await firstRecap(tag, { env })) {
       const card = await readMileCard({ env });
@@ -1468,6 +1585,10 @@ export async function checkLanternPost({
   // Today's copy of the albums in the Gist and today's rarities: here, not on every button and
   // page check (owner, 2026-12-17: two store commands each, for a once-a-day job)
   if (!dryRun) await dailyCopy({ env });
+  if (!dryRun)
+    await givePast({ env }).catch((err) =>
+      console.error('Lantern: the first stamps were not given:', err.message),
+    );
   // A caravan that left unpaid gives its coins back, and the fireworks' favourite pays, before the roll (which waits for that)
   const settled = dryRun
     ? 0
@@ -1629,6 +1750,50 @@ function followStoke({ beacon, site, env, now }) {
   );
 }
 
+/**
+ * 📮 A stamp they have and weren't told of (given for an earlier stoke, or earned in Discord): a
+ * private message of its own with its picture, as a sticker's card, after a press of theirs
+ * (owner, 2026-12-31: "a private Discord reply, with the attached stamp, like with sticker
+ * claims"). Never in the stoke's own answer, and only while nothing is up for grabs, as it could
+ * move a Claim button; else it waits for a later press, or the page. Never fails the press.
+ */
+const STAMP_AFTER_MS = 1500; // (Discord takes more only once it has the press's own answer)
+async function tellStamps(ctx, { uid, site, env = process.env }) {
+  const { application_id: app, token } = ctx.interaction || {};
+  if (!app || !token) return;
+  let taken = [];
+  try {
+    const ids = (await untoldStamps(uid, { env })).filter(stampOf);
+    if (!ids.length) return;
+    await new Promise((done) => setTimeout(done, STAMP_AFTER_MS));
+    const { beacon } = await readBeacon({ env });
+    if (await upForGrabs(beacon, Date.now(), env)) return;
+    taken = await takeStamps(uid, ids, { env });
+    if (!taken.length) return;
+    const embeds = taken.map(stampOf).map((s) => ({
+      title: `📮 ${say(`bot_lantern.stamp_${s.kind}`)} ${s.year}`,
+      color: GOLD,
+      description: say('bot_lantern.stamp_given'),
+      ...(s.pic ? { image: { url: `${site}${s.pic}` } } : {}),
+    }));
+    const r = await fetch(`${API}/webhooks/${app}/${token}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ embeds, flags: 64, allowed_mentions: { parse: [] } }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!r.ok) throw new Error(`Discord responded with ${r.status}`);
+  } catch (err) {
+    console.warn('Lantern: a player not told of a stamp:', err.message);
+    if (taken.length) await giveBackStamps(uid, taken, { env }).catch(() => null);
+  }
+}
+/** The same, behind an answer nobody races in (the album, the profile, the shop). */
+function followStamps(ctx, who) {
+  const waitUntil = getWaitUntil();
+  if (waitUntil) waitUntil(tellStamps(ctx, who));
+}
+
 /** Runs the message's update after the answer where Vercel allows it, else before. */
 async function afterAnswer(job) {
   const waitUntil = getWaitUntil();
@@ -1726,7 +1891,10 @@ export async function handleLanternButton(ctx) {
       const [, , id, kind] = custom_id.split(':');
       return await doBurn(ctx, { uid, name, id, shiny: kind === 's', site });
     }
-    if (action === 'shop') return privately(ctx.res, await shopView(uid));
+    if (action === 'shop') {
+      followStamps(ctx, { uid, site });
+      return privately(ctx.res, await shopView(uid));
+    }
     if (action === 'shopgive') return await doGive(ctx, { uid, name, site });
     if (action === 'shopbuy') return await doBuy(ctx, { uid });
     if (action === 'shoptitle') return await doTitle(ctx, { uid });
@@ -1886,6 +2054,7 @@ async function doStoke(ctx, { uid, name, site }) {
           await edit;
           await tellWinners(out.melt, { site, presser: uid });
           await sparksAfterStoke(site);
+          await tellStamps(ctx, { uid, site });
         })(),
         shown,
       ]),
@@ -1931,6 +2100,8 @@ const HELP = {
   rocket,
   snowball,
   hoard,
+  cracker,
+  swap,
   cat: guess,
   shadow,
 };
@@ -1956,6 +2127,9 @@ const HELPED = [
   'woke',
   'rode',
   'handful',
+  'held',
+  'pulled',
+  'wrapped',
 ];
 // (sending a caravan away redraws the message, but is no help: not counted, nothing won)
 const SKIPPED = ['skipped', 'sent'];
@@ -2115,6 +2289,7 @@ async function doClaim(ctx, { uid, name, site }) {
   }
   const { sticker, shiny, spare } = out;
   await afterAnswer(() => refreshPost(site));
+  followStamps(ctx, { uid, site });
   return privately(ctx.res, {
     embeds: [stickerCard({ site, sticker, shiny, text })],
     // A spare of its kind can be traded at once (step S3; a duplicate of the other kind can't)
@@ -3446,6 +3621,15 @@ function dailyWord(p, now = Date.now()) {
   return say(`bot_lantern.daily_${state}`, { when: ts(at) });
 }
 
+/** A player's stamps by name, newest first (api/_lantern_stamps.js); nothing before the first. */
+function stampLines(p) {
+  const held = heldStamps(p.stamps);
+  if (!held.length) return [];
+  const names = held.slice(0, 6).map((s) => `**${say(`bot_lantern.stamp_${s.kind}`)} ${s.year}**`);
+  const more = held.length > names.length ? ` +${held.length - names.length}` : '';
+  return [say('bot_lantern.stamps_line', { names: `${names.join(', ')}${more}` })];
+}
+
 /** The album's heading: level, XP, stickers held and Shiny. */
 function albumEmbed(p, name, have, shiny, { open = false } = {}) {
   return {
@@ -3466,6 +3650,7 @@ function albumEmbed(p, name, have, shiny, { open = false } = {}) {
       }),
       // (a player's coins stay theirs: not on a shared album)
       ...(open ? [] : [say('bot_lantern.album_coins', { coins: p.coins }), dailyWord(p)]),
+      ...stampLines(p),
       ...(have ? [] : ['', say('bot_lantern.album_empty')]),
     ].join('\n'),
   };
@@ -3840,6 +4025,7 @@ async function showAlbum(
   // Shared, or a look at someone's: their ◀ ▶ / Profile only (no coins, no shop)
   const open = share || view || pub;
   const mile = open ? null : await mileWaiting(p);
+  if (!open) followStamps(ctx, { uid, site });
   const embed = albumEmbed(p, name, have, shiny, { open });
   if (mile) embed.description += `\n${mile.line}`;
   const mileRow = mile ? [mile.row] : [];
@@ -3958,11 +4144,12 @@ async function showProfile(
     label: say('bot_lantern.btn_album_short'),
   };
   const mile = open ? null : await mileWaiting(p);
+  if (!open) followStamps(ctx, { uid, site });
   const buttonsRow = [
     { type: 1, components: open ? [album] : [album, shareButton('profile')] },
     ...(mile ? [mile.row] : []),
   ];
-  const own = () => [dailyWord(p), mile?.line].filter(Boolean);
+  const own = () => [dailyWord(p), ...stampLines(p), mile?.line].filter(Boolean);
   return pictureAnswer(ctx, {
     turn,
     share,

@@ -2228,6 +2228,8 @@ lantern_engage:
   kind_mallow: Malvavisco
   kind_works: Fuegos artificiales
   kind_imps: Pelea de bolas de nieve
+  kind_cracker: Galletas
+  kind_swap: Intercambio de regalos
   kind_dragon: Dragón durmiente
   kind_cat: Gato escondido
   kind_shadow: "¿De quién es la sombra?"
@@ -2390,7 +2392,7 @@ coins_card:
   spent_title: Títulos
   spent_ember: Estilos de brasa
   spent_shiny: Logros brillantes
-  spent_event: Caravanas y leña seca
+  spent_events: Caravanas, leña seca y regalos
   spent_reroll: Relanzamientos
   event_kindling: Leña seca
   figure_21: Cuervo
@@ -2706,6 +2708,20 @@ lantern:
   filter_none: No hay pegatinas para mostrar aquí. Elige otra parte del álbum o desactiva En propiedad.
   heroes_note: 'Héroes propios de Last Asylum: caen del mismo fuego y cuentan para tu álbum.'
   extras_note: 'No son jugadores, solo cosas que vale la pena guardar: caen del mismo fuego y cuentan para tu álbum.'
+  album_sides: Pegatinas o sellos
+  side_stickers: Pegatinas
+  side_stamps: Sellos
+  stamps_dot: "{name}: un sello nuevo"
+  stamps_note: Aviva el fuego ese día para ganar su sello. El que se pierde nunca vuelve, pero cada año tiene el suyo.
+  stamp_name: "{name} {year}"
+  stamp_missed: Perdido
+  stamp_today: 'Hoy: aviva el fuego'
+  stamp_ahead: todavía no
+  stamp_new: "📮 **Sello nuevo: {name}** · Está en tu álbum, en Sellos"
+  stamp_for: Por avivar el fuego el {date}
+  stamp_never: Este sello nunca se volverá a dar.
+  stamp_players_one: "{n} jugador lo tiene."
+  stamp_players_other: "{n} jugadores lo tienen."
   achieve_title: Logros
   achieve_level: Nivel {level}
   achieve_need_relights: "{n} reencendidos"
@@ -2776,6 +2792,8 @@ lantern:
   pool_winter: Invierno
   pool_winter_note: En las escenas de Navidad y Año Nuevo
   pool_imps: Batalla de bolas de nieve
+  pool_cracker: Crakers
+  pool_swap: Intercambio de regalos
   pool_newyear: Año Nuevo
   pool_newyear_note: En la escena de Año Nuevo
   pool_works: Fuegos artificiales
@@ -3033,6 +3051,44 @@ lantern:
   frozen_pct: "{pct}% derretido"
   frozen_free: "¡El hielo se ha derretido! +{coins} monedas para cada uno: {names}."
   frozen_left: El hielo no se derritió a tiempo. La pegatina se perdió.
+  cracker_title: "¡Crakers!"
+  cracker_free: "¡Se necesitan dos! Sostén uno y alguien más tirará del otro extremo. Se irán {when}."
+  cracker_waits: "{name} está sosteniendo uno. ¡Tira del otro extremo! Se irán {when}."
+  cracker_holding: Estás sosteniendo uno. Si nadie tira de él, un aldeano lo hará {when}.
+  cracker_done: Has tirado del tuyo. {name} está sosteniendo uno para alguien más.
+  cracker_done_free: Has tirado del tuyo. Alguien más puede sostener uno.
+  cracker_hold_btn: Sostener uno
+  cracker_pull_btn: Tirar con {name}
+  cracker_count: 'Crakers tirados: {n}'
+  cracker_bang: "¡BANG!"
+  cracker_villager: Un aldeano tiró del último con {name}.
+  cracker_big: "¡BANG! La mitad más grande y una corona"
+  cracker_small: "¡BANG! La mitad más pequeña"
+  cracker_over: 'Crakers tirados: {n}.'
+  cracker_bigs: 'Las mitades más grandes: {names}. +{coins} monedas cada uno.'
+  cracker_nobody: Nadie tiró de un craker esta vez.
+  cracker_yours_big: 'Un aldeano tiró del tuyo contigo y la mitad más grande fue tuya: +{coins} monedas.'
+  cracker_yours_small: 'Un aldeano tiró del tuyo contigo. Tu mitad: +{coins} monedas.'
+  feed_cracker: "{name} está sosteniendo un craker"
+  feed_cracked: "{name} tiró de un craker"
+  swap_title: "¡Intercambio de regalos!"
+  swap_text: Pon un regalo en la pila por {cost} monedas y recibe el de alguien más, con al menos la misma cantidad dentro. Elige tu envoltorio. Se abrirán {when}.
+  swap_mine: Tu regalo está en la pila. Recibirás el de alguien más {when}.
+  swap_red: Rojo
+  swap_green: Verde
+  swap_blue: Azul
+  swap_brown: Marrón
+  swap_count: 'Regalos en la pila: {n}'
+  swap_open: "¡Los regalos están abiertos!"
+  swap_from: Tu regalo fue de {name}.
+  swap_from_merchant: Tu regalo fue del comerciante de la caravana.
+  swap_tag: De {name}
+  swap_tag_merchant: Del comerciante
+  swap_over: 'Regalos intercambiados: {n}.'
+  swap_yours: 'El tuyo fue de {name}: +{coins} monedas.'
+  swap_yours_merchant: 'El tuyo fue del comerciante de la caravana: +{coins} monedas.'
+  swap_nobody: Esta vez nadie puso un regalo en la pila.
+  feed_swap: "{name} puso un regalo en la pila"
   feed_handful: "{name} tomó un puñado de oro"
   imps_title: "¡Batalla de bolas de nieve!"
   imps_text: Golpea a los duendes de escarcha antes de que lancen bolas de nieve al fuego {when}.
@@ -3060,6 +3116,8 @@ lantern:
   test_shadow: "¿De quién es la sombra? ahora"
   test_frozen: Pegatina congelada ahora
   test_imps: Batalla de bolas de nieve ahora
+  test_cracker: Crakers ahora
+  test_swap: Intercambio de regalos ahora
   test_torches: Linternas de señal ahora
   test_chest: Cofre sellado ahora
   test_wipe: Limpiar el juego de prueba

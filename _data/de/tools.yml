@@ -2228,6 +2228,8 @@ lantern_engage:
   kind_mallow: Marshmallow
   kind_works: Feuerwerk
   kind_imps: Schneeballschlacht
+  kind_cracker: Kracher
+  kind_swap: Geschenketausch
   kind_dragon: Schlafender Drache
   kind_cat: Versteckte Katze
   kind_shadow: Wessen Schatten?
@@ -2390,7 +2392,7 @@ coins_card:
   spent_title: Titel
   spent_ember: Glut-Stile
   spent_shiny: Glänzende Erfolge
-  spent_event: Karawanen und trockenes Reisig
+  spent_events: Karawanen, trockenes Reisig und Geschenke
   spent_reroll: Neuwürfeln
   event_kindling: Trockenes Reisig
   figure_21: Rabe
@@ -2706,6 +2708,20 @@ lantern:
   filter_none: Keine Sticker zum Anzeigen hier. Wähle einen anderen Teil des Albums oder schalte 'Besessen' aus.
   heroes_note: 'Die eigenen Helden aus Last Asylum: sie fallen vom selben Feuer und zählen für dein Album.'
   extras_note: 'Keine Spieler, einfach Dinge, die man behalten sollte: sie fallen vom selben Feuer und zählen für dein Album.'
+  album_sides: Sticker oder Briefmarken
+  side_stickers: Sticker
+  side_stamps: Briefmarken
+  stamps_dot: "{name}: eine neue Briefmarke"
+  stamps_note: Schüre das Feuer an diesem Tag, um die Briefmarke zu erhalten. Eine verpasste kommt nie zurück, aber jedes Jahr hat seine eigene.
+  stamp_name: "{name} {year}"
+  stamp_missed: Verpasst
+  stamp_today: 'Heute: Feuer schüren'
+  stamp_ahead: noch nicht
+  stamp_new: "📮 **Neue Briefmarke: {name}** · Sie ist in deinem Album unter Briefmarken"
+  stamp_for: Für das Schüren des Feuers am {date}
+  stamp_never: Diese Briefmarke wird nie wieder vergeben.
+  stamp_players_one: "{n} Spieler hat sie."
+  stamp_players_other: "{n} Spieler haben sie."
   achieve_title: Erfolge
   achieve_level: Stufe {level}
   achieve_need_relights: "{n} Neuentzündungen"
@@ -2776,6 +2792,8 @@ lantern:
   pool_winter: Winter
   pool_winter_note: In der Weihnachts- und Neujahrsszene
   pool_imps: Schneeballschlacht
+  pool_cracker: Knallbonbons
+  pool_swap: Geschenke-Tausch
   pool_newyear: Neujahr
   pool_newyear_note: In der Neujahrsszene
   pool_works: Feuerwerk
@@ -3033,6 +3051,44 @@ lantern:
   frozen_pct: "{pct}% geschmolzen"
   frozen_free: 'Das Eis ist geschmolzen! Je +{coins} Münzen: {names}.'
   frozen_left: Das Eis ist nicht rechtzeitig geschmolzen. Der Sticker ist verloren.
+  cracker_title: Knallbonbons!
+  cracker_free: Dazu braucht es zwei! Halte eines bereit und jemand anderes zieht am anderen Ende. Sie sind weg {when}.
+  cracker_waits: "{name} hält eines bereit. Zieh am anderen Ende! Sie sind weg {when}."
+  cracker_holding: Du hältst eines bereit. Wenn niemand daran zieht, wird es ein Dorfbewohner {when} tun.
+  cracker_done: Du hast deines gezogen. {name} hält eines für jemand anderen bereit.
+  cracker_done_free: Du hast deines gezogen. Jemand anderes kann eines bereithalten.
+  cracker_hold_btn: Eines bereithalten
+  cracker_pull_btn: Zieh mit {name}
+  cracker_count: 'Knallbonbons gezogen: {n}'
+  cracker_bang: KNALL!
+  cracker_villager: Ein Dorfbewohner hat das letzte mit {name} gezogen.
+  cracker_big: KNALL! Die größere Hälfte und eine Krone
+  cracker_small: KNALL! Die kleinere Hälfte
+  cracker_over: 'Knallbonbons gezogen: {n}.'
+  cracker_bigs: 'Die größeren Hälften: {names}. Je +{coins} Münzen.'
+  cracker_nobody: Diesmal hat niemand ein Knallbonbon gezogen.
+  cracker_yours_big: 'Ein Dorfbewohner hat deines mit dir gezogen und die größere Hälfte war deine: +{coins} Münzen.'
+  cracker_yours_small: 'Ein Dorfbewohner hat deines mit dir gezogen. Deine Hälfte: +{coins} Münzen.'
+  feed_cracker: "{name} hält ein Knallbonbon bereit"
+  feed_cracked: "{name} hat ein Knallbonbon gezogen"
+  swap_title: Geschenke-Tausch!
+  swap_text: Lege ein Geschenk für {cost} Münzen auf den Stapel und erhalte ein anderes, das mindestens genauso viel wert ist. Wähle deine Verpackung. Sie werden {when} geöffnet.
+  swap_mine: Dein Geschenk liegt auf dem Stapel. Du erhältst ein anderes {when}.
+  swap_red: Rot
+  swap_green: Grün
+  swap_blue: Blau
+  swap_brown: Braun
+  swap_count: 'Geschenke auf dem Stapel: {n}'
+  swap_open: Die Geschenke sind geöffnet!
+  swap_from: Dein Geschenk war von {name}.
+  swap_from_merchant: Dein Geschenk war vom Karawanen-Händler.
+  swap_tag: Von {name}
+  swap_tag_merchant: Vom Händler
+  swap_over: 'Geschenke getauscht: {n}.'
+  swap_yours: 'Deins war von {name}: +{coins} Münzen.'
+  swap_yours_merchant: 'Deins war vom Karawanen-Händler: +{coins} Münzen.'
+  swap_nobody: Niemand hat diesmal ein Geschenk auf den Stapel gelegt.
+  feed_swap: "{name} hat ein Geschenk auf den Stapel gelegt"
   feed_handful: "{name} hat eine Handvoll Gold genommen"
   imps_title: Schneeballschlacht!
   imps_text: Triff die Frostkobolde, bevor sie das Feuer {when} mit Schneebällen bewerfen.
@@ -3060,6 +3116,8 @@ lantern:
   test_shadow: Wessen Schatten? jetzt
   test_frozen: Eingefrorenen Sticker jetzt
   test_imps: Schneeballschlacht jetzt
+  test_cracker: Knallbonbons jetzt
+  test_swap: Geschenke-Tausch jetzt
   test_torches: Signallaternen jetzt
   test_chest: Versiegelte Truhe jetzt
   test_wipe: Test-Spiel löschen

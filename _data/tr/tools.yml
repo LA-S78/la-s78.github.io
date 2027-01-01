@@ -2228,6 +2228,8 @@ lantern_engage:
   kind_mallow: Marşmelov
   kind_works: Havai fişek
   kind_imps: Kartopu savaşı
+  kind_cracker: Çatapatlar
+  kind_swap: Hediye takası
   kind_dragon: Uyuyan ejderha
   kind_cat: Saklanan kedi
   kind_shadow: Kimin gölgesi?
@@ -2390,7 +2392,7 @@ coins_card:
   spent_title: Unvanlar
   spent_ember: Köz stilleri
   spent_shiny: Parlak başarımlar
-  spent_event: Kervanlar ve kuru çıra
+  spent_events: Kervanlar, kuru çıra ve hediyeler
   spent_reroll: Yeniden zar atma
   event_kindling: Kuru çıra
   figure_21: Kuzgun
@@ -2706,6 +2708,20 @@ lantern:
   filter_none: Burada gösterilecek çıkartma yok. Albümün başka bir bölümünü seçin veya Sahip olunanlar filtresini kapatın.
   heroes_note: 'Last Asylum''un kendi kahramanları: aynı ateşten düşerler ve albümünüze sayılırlar.'
   extras_note: 'Oyuncu değiller, sadece saklamaya değer şeyler: aynı ateşten düşerler ve albümünüze sayılırlar.'
+  album_sides: Çıkartmalar veya damgalar
+  side_stickers: Çıkartmalar
+  side_stamps: Damgalar
+  stamps_dot: "{name}: yeni bir damga"
+  stamps_note: Damgasını kazanmak için o gün ateşi körükleyin. Kaçırılan bir damga bir daha gelmez, ancak her yılın kendi damgası vardır.
+  stamp_name: "{name} {year}"
+  stamp_missed: Kaçırıldı
+  stamp_today: 'Bugün: ateşi körükle'
+  stamp_ahead: henüz değil
+  stamp_new: "📮 **Yeni damga: {name}** · Albümünüzde, Damgalar bölümünde"
+  stamp_for: "{date} tarihinde ateşi körüklediğiniz için"
+  stamp_never: Bu damga bir daha asla verilmeyecek.
+  stamp_players_one: "{n} oyuncuda var."
+  stamp_players_other: "{n} oyuncuda var."
   achieve_title: Başarılar
   achieve_level: Seviye {level}
   achieve_need_relights: "{n} yeniden yakma"
@@ -2776,6 +2792,8 @@ lantern:
   pool_winter: Kış
   pool_winter_note: Noel ve Yeni Yıl sahnelerinde
   pool_imps: Kartopu savaşı
+  pool_cracker: Çatapatlar
+  pool_swap: Hediye takası
   pool_newyear: Yeni Yıl
   pool_newyear_note: Yeni Yıl sahnesinde
   pool_works: Havai Fişekler
@@ -3033,6 +3051,44 @@ lantern:
   frozen_pct: "%{pct} eridi"
   frozen_free: Buz eridi! {names} için kişi başı +{coins} jeton.
   frozen_left: Buz vaktinde erimedi. Çıkartma kayboldu.
+  cracker_title: Çatapatlar!
+  cracker_free: İki kişi gerekir! Birini uzatın, diğeri öbür ucunu çeksin. {when} kaybolacaklar.
+  cracker_waits: "{name} bir tane uzatıyor. Diğer ucunu çekin! {when} kaybolacaklar."
+  cracker_holding: Bir tane uzatıyorsunuz. Kimse çekmezse, bir köylü {when} çekecek.
+  cracker_done: Sizinkini çektiniz. {name} başkası için bir tane uzatıyor.
+  cracker_done_free: Sizinkini çektiniz. Başkası bir tane uzatabilir.
+  cracker_hold_btn: Bir tane uzat
+  cracker_pull_btn: "{name} ile birlikte çek"
+  cracker_count: 'Çekilen çatapat: {n}'
+  cracker_bang: GÜM!
+  cracker_villager: Bir köylü sonuncuyu {name} ile çekti.
+  cracker_big: GÜM! Büyük parça ve bir taç
+  cracker_small: GÜM! Küçük parça
+  cracker_over: 'Çekilen çatapat: {n}.'
+  cracker_bigs: 'Büyük parçayı alanlar: {names}. Kişi başı +{coins} jeton.'
+  cracker_nobody: Bu sefer kimse çatapat çekmedi.
+  cracker_yours_big: 'Bir köylü sizinkiyle çekti ve büyük parça sizde kaldı: +{coins} jeton.'
+  cracker_yours_small: 'Bir köylü sizinkiyle çekti. Sizin parçanız: +{coins} jeton.'
+  feed_cracker: "{name} bir çatapat uzatıyor"
+  feed_cracked: "{name} bir çatapat çekti"
+  swap_title: Hediye takası!
+  swap_text: "{cost} jeton karşılığında yığına bir hediye koyun ve en az o değerde başka birininkini alın. Ambalajınızı seçin. Hediyeler {when} açılacak."
+  swap_mine: Hediyeniz yığında. Başkasınınkini {when} alacaksınız.
+  swap_red: Kırmızı
+  swap_green: Yeşil
+  swap_blue: Mavi
+  swap_brown: Kahverengi
+  swap_count: 'Yığındaki hediyeler: {n}'
+  swap_open: Hediyeler açıldı!
+  swap_from: Hediyeniz {name}'den geldi.
+  swap_from_merchant: Hediyeniz kervan tüccarından geldi.
+  swap_tag: "{name}'den"
+  swap_tag_merchant: Tüccardan
+  swap_over: 'Takas edilen hediye: {n}.'
+  swap_yours: 'Sizinki {name}''den geldi: +{coins} jeton.'
+  swap_yours_merchant: 'Sizinki kervan tüccarından geldi: +{coins} jeton.'
+  swap_nobody: Bu sefer yığına kimse hediye koymadı.
+  feed_swap: "{name} yığına bir hediye koydu"
   feed_handful: "{name} bir avuç altın aldı"
   imps_title: Kartopu savaşı!
   imps_text: Don cüceleri {when} ateşi kartopuna tutmadan önce onları vurun.
@@ -3060,6 +3116,8 @@ lantern:
   test_shadow: Şimdi "Kimin gölgesi?"
   test_frozen: Şimdi donmuş çıkartma
   test_imps: Şimdi kartopu savaşı
+  test_cracker: Şimdi çatapatlar
+  test_swap: Şimdi hediye takası
   test_torches: Şimdi sinyal fenerleri
   test_chest: Şimdi mühürlü sandık
   test_wipe: Test oyununu sil

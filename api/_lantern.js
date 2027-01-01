@@ -58,6 +58,7 @@
 //              can't both win
 //   rarity     JSON { at, rarity: { sticker: rarity }, might: { sticker: might } }: today's
 //   p:<uid>    a player's hash: xp, name, c:<sticker> (how many), s:<sticker> (how many Shiny),
+//              st:<stamp> (when it was earned), stt:<stamp> (told of it: api/_lantern_stamps.js),
 //              stokes, relights (how many of each, since 2026-12-14: the profile card), coins
 //   post       JSON { channel, message }: the game's message in Discord
 //   rarity-job set while the rarities are being worked out (an hour at most)
@@ -942,6 +943,16 @@ export function playerOf(h) {
     // Their stokes towards the streak's milestones, and those claimed (api/_lantern_miles.js)
     mile: h.mile || '',
     mileGot: h.mileGot || '',
+    // The stamps they've earned, and when (api/_lantern_stamps.js)
+    stamps: Object.fromEntries(
+      Object.entries(h)
+        .filter(([f, v]) => f.startsWith('st:') && Number(v))
+        .map(([f, v]) => [f.slice(3), Number(v)]),
+    ),
+    // Those they've been told of
+    stampsTold: Object.keys(h)
+      .filter((f) => f.startsWith('stt:'))
+      .map((f) => f.slice(4)),
     // Earned-title achievements they've been told of (noteAchievements), and those still to tell
     ach: String(h.ach || '')
       .split(',')
@@ -1998,7 +2009,8 @@ async function stokeTurn(beacon, { uid, name, now, at, where, env }) {
  * cooldown runs, or they stoked last), else the stoke's outcome (applyStoke) with the
  * player's XP after it ({ xpTotal }) and the daily bonus's sticker if it was today's first
  * rewarded stoke ({ daily }). `steward`: they are one now, so a fire shape they are trying
- * counts (`trial`, api/_lantern_flames.js).
+ * counts (`trial`, api/_lantern_flames.js). `day`: the date where the player is, if their page
+ * said; the stamps the stoke earned are in `stamps` (api/_lantern_stamps.js).
  */
 export async function stoke({
   uid,
@@ -2010,6 +2022,7 @@ export async function stoke({
   at = now,
   where = '??',
   via = '',
+  day = '',
   rand = Math.random,
   env = process.env,
 }) {
@@ -2151,6 +2164,8 @@ export async function stoke({
       { env },
     );
     await noteEarned(out.relit ? 'relight' : 'stoke', coins, { now, env });
+    const { earnStamps } = await import('./_lantern_stamps.js');
+    const stamps = await earnStamps(uid, { now, day, env });
     // Earned-title achievements: this stoke's count past one, the daily sticker a new kind or a
     // Shiny, or some waiting from a gift or spark round
     const { reachesAchievement } = await import('./_lantern_titles.js');
@@ -2171,6 +2186,7 @@ export async function stoke({
       coinsTotal: Number(coinsTotal),
       next: out.beacon.next,
       daily,
+      ...(stamps.length ? { stamps } : {}),
     };
   }
   throw new Error('The beacon was too busy: try again.');
@@ -2757,6 +2773,8 @@ export async function readAll({ env = process.env, now = Date.now() } = {}) {
       else if (f === 'name') row.name = v;
       else if (f.startsWith('c:')) row.c[f.slice(2)] = Number(v) || 0;
       else if (f.startsWith('s:')) row.s[f.slice(2)] = Number(v) || 0;
+      // (stamps can't be earned again, so they're in the copy: api/_lantern_stamps.js)
+      else if (f.startsWith('st:')) (row.st ??= {})[f.slice(3)] = Number(v) || 0;
     }
     players[uid] = row;
   });
@@ -2849,6 +2867,8 @@ export const LIVE_TESTS = [
   'cat',
   'shadow',
   'frozen',
+  'cracker',
+  'swap',
   'torches',
   'chest',
   'end',

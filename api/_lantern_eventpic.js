@@ -102,6 +102,11 @@ export const ARTS = [
   'mallow2',
   'mallow3',
   'works',
+  'cracker',
+  'pile1',
+  'pile3',
+  'pile6',
+  'pile10',
   'dragon0',
   'dragon1',
   'dragon2',
@@ -120,6 +125,67 @@ const FIGURES = {
   chest: { file: 'chest-sealed.webp', scene: 0.2, left: 0.12, classic: 0.46, room: 0.4 },
   chestopen: { file: 'chest-open.webp', scene: 0.223, left: 0.108, classic: 0.51, room: 0.4 },
 };
+/** The cracker on the ground before the fire: its width, and how far up its middle is (of the picture). */
+const CRACKER = {
+  scene: { w: 0.62, up: 0.14, room: 0 },
+  classic: { w: 0.98, up: 0.08, room: 0.1 },
+};
+/** The gift swap's pile, in its place: its width, and how far up its middle is (of the picture). */
+const PILE = {
+  scene: { w: 0.52, up: 0.22, room: 0 },
+  classic: { w: 0.8, up: 0.2, room: 0.16 },
+};
+const PILE_SIZES = [1, 3, 6, 10];
+/** The pile's picture for so many gifts: the biggest it has reached, or null with none in it. */
+export const pileArt = (n) => {
+  const size = PILE_SIZES.findLast((x) => n >= x);
+  return size ? `pile${size}` : null;
+};
+const isPile = (art) => /^pile\d+$/.test(String(art));
+// Where each gift stands, the bottom row first (its middle, in gifts' widths from the pile's; its
+// row), and its wrapping. As js/lantern.js PILE
+const PILE_AT = [
+  [0, 0, 0],
+  [-1, 0, 3],
+  [1, 0, 2],
+  [-0.5, 1, 1],
+  [0.5, 1, 0],
+  [0, 2, 2],
+  [-2, 0, 1],
+  [2, 0, 0],
+  [-1.5, 1, 2],
+  [1.5, 1, 3],
+];
+/** The pile's gifts drawn on one see-through picture, always as wide and high as the biggest. */
+async function pileFigure(strip, count) {
+  await loadSharp();
+  const { width, height } = await sharp(strip).metadata();
+  const w = width / 4;
+  const step = [Math.round(w * 0.86), Math.round(height * 0.6)];
+  const [cw, ch] = [step[0] * 4 + w, step[1] * 2 + height];
+  const kinds = await Promise.all(
+    [0, 1, 2, 3].map((i) =>
+      sharp(strip)
+        .extract({ left: i * w, top: 0, width: w, height })
+        .png()
+        .toBuffer(),
+    ),
+  );
+  // (the bottom row first, its ends before its middle; the ones on top stand on them)
+  const layers = PILE_AT.slice(0, count)
+    .sort((a, b) => a[1] - b[1] || Math.abs(b[0]) - Math.abs(a[0]))
+    .map(([x, row, k]) => ({
+      input: kinds[k],
+      left: Math.round(cw / 2 + x * step[0] - w / 2),
+      top: ch - height - row * step[1],
+    }));
+  return sharp({
+    create: { width: cw, height: ch, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
+  })
+    .composite(layers)
+    .png()
+    .toBuffer();
+}
 /** Whose shadow (api/_lantern_shade.js): the shadow, or once told the sticker, before its light. */
 const SHADE = { scene: 0.36, left: 0.05, classic: 0.7, room: 0.54 };
 const isShade = (art) => /^(shade|found)-/.test(String(art));
@@ -469,6 +535,10 @@ export async function drawEventPicture(
   const dragon = isDragon(art);
   const cat = isCat(art);
   const imps = isImps(art) || dragon || cat; // (laid out alike)
+  const crack =
+    art === 'cracker' || isPile(art)
+      ? (isPile(art) ? PILE : CRACKER)[classic ? 'classic' : 'scene']
+      : null;
   const loops = damp && skip === 1 ? 2 : 1;
   const count = n * loops;
   // (in a shape's longer loop the wind or steam goes round more than once, to keep its speed)
@@ -485,7 +555,8 @@ export async function drawEventPicture(
   const ch =
     h +
     up +
-    (classic && imps ? Math.round(h * (dragon || cat ? DRAGON_ROOM : IMPS_ROOM.below)) : 0);
+    (classic && imps ? Math.round(h * (dragon || cat ? DRAGON_ROOM : IMPS_ROOM.below)) : 0) +
+    (crack ? Math.round(h * crack.room) : 0);
   const thiefW = fig ? Math.round(w * (classic ? fig.classic : fig.scene)) : 0;
   const thiefPng = fig ? await sharp(overlay).resize({ width: thiefW }).png().toBuffer() : null;
   const thiefH = fig ? (await sharp(thiefPng).metadata()).height : 0;
@@ -581,6 +652,18 @@ export async function drawEventPicture(
     star = { input, left, top };
   }
 
+  // The crackers (or the gift swap's pile): one whole, on the ground before the fire (on Classic, a little below it), still
+  let lying = null;
+  if (crack) {
+    const input = await sharp(overlay)
+      .resize({ width: Math.round(w * crack.w) })
+      .png()
+      .toBuffer();
+    const size = await sharp(input).metadata();
+    const top = Math.min(ch - size.height, Math.round(ch - h * crack.up - size.height / 2));
+    lying = { input, left: Math.round((cw - size.width) / 2), top };
+  }
+
   // The marshmallow, still, in the fire's light; burnt, its top burns in a flame of its own
   const toast = [];
   let blaze = [];
@@ -665,6 +748,8 @@ export async function drawEventPicture(
         layers.push(blaze[Math.floor((i * blaze.length * turns) / count) % blaze.length]);
     } else if (star) {
       layers.push(star);
+    } else if (lying) {
+      layers.push(lying);
     } else if (hung) {
       layers.push(...hung);
     } else if (line) {
@@ -1181,7 +1266,11 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
                           ? 'gale.webp'
                           : want.art === 'star'
                             ? 'star.webp'
-                            : FIGURES[want.art].file,
+                            : want.art === 'cracker'
+                              ? 'cracker.webp'
+                              : isPile(want.art)
+                                ? 'gifts.webp'
+                                : FIGURES[want.art].file,
                       ];
   const [base, front, ...arts] = await Promise.all([
     // (a fire shape's only from there: without it no picture is made, and Discord's message
@@ -1226,7 +1315,9 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
                   ? arts
                   : isMallow(want.art)
                     ? { food: arts[0], light: arts[1], fire: arts[2] }
-                    : arts[0];
+                    : isPile(want.art)
+                      ? await pileFigure(arts[0], Number(want.art.slice(4)))
+                      : arts[0];
   if (!base) return { status: 502, json: { error: 'Picture unavailable' } };
   let out;
   try {

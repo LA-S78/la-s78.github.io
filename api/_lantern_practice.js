@@ -50,9 +50,12 @@ import {
   IMPS_PAY,
   KINDLING_COST,
   REWARD,
+  SWAP_COST,
+  SWAP_WRAPS,
   THIEF_SPOTS,
   WORKS_COLOURS,
   applyChip,
+  applyCracker,
   applyDry,
   applyGrab,
   applyGuess,
@@ -65,12 +68,15 @@ import {
   applyShield,
   applySkip,
   applySnowball,
+  applySwap,
   applyWish,
   eventOn,
   eventView,
   flownWorks,
   mallowChanges,
+  overCrackers,
   overImps,
+  overSwap,
   startEvent,
 } from './_lantern_events.js';
 import { plain } from './_lantern_announce.js';
@@ -102,6 +108,8 @@ export const PRACTICE = [
   { id: 'shadow', icon: '👤' },
   { id: 'frozen', icon: '🧊' },
   { id: 'imps', icon: '❄️', scene: 'christmas' },
+  { id: 'cracker', icon: '🎉', scene: 'christmas' },
+  { id: 'swap', icon: '🎁', scene: 'christmas' },
   { id: 'works', icon: '🎆', scene: 'newyear' },
   { id: 'sticker', icon: '✨' },
   { id: 'sparks', icon: '🏮' },
@@ -131,6 +139,8 @@ export const QUIET_MS = {
   frozen: 5 * SEC,
   imps: 5 * SEC,
   works: 6 * SEC,
+  cracker: 6 * SEC,
+  swap: 6 * SEC,
 };
 /** The marshmallow's shorter clock: golden, then brown, then it burns (a secret, as the game's). */
 export const MALLOW = { golden: [6 * SEC, 10 * SEC], brown: [6 * SEC, 9 * SEC], burns: 9 * SEC };
@@ -175,6 +185,13 @@ export function startPractice(kind, { uid, now, rand = Math.random }) {
   if (kind === 'dragon')
     for (const who of PRETEND.slice(0, Math.floor(rand() * 4)))
       b = applyHoard(b, { ...who, now, rand: () => 0.99 }).beacon || b;
+  // The crackers: every other time one of them holds one out already
+  if (kind === 'cracker' && rand() < 0.5) b = applyCracker(b, { ...PRETEND[0], now }).beacon;
+  // The gift swap: two of theirs are in the pile
+  if (kind === 'swap')
+    PRETEND.slice(0, 2).forEach((p, i) => {
+      b = applySwap(b, { ...p, spot: i ? 3 : 0, now }).beacon;
+    });
   return { ...s, b };
 }
 
@@ -201,6 +218,8 @@ const PRESS = {
   cat: { rule: applyGuess },
   shadow: { rule: applyShadow },
   melt: { rule: applyMelt },
+  cracker: { rule: applyCracker },
+  swap: { rule: applySwap, pays: () => REWARD.swap, cost: () => SWAP_COST },
   snowball: {
     rule: applySnowball,
     pays: (o) => ({
@@ -299,6 +318,21 @@ export function finish(s, now, rand = Math.random) {
       b = overImps(b, now, { rand });
     }
     if (b.event.gone.length !== IMPS_COLOURS.length) return null;
+  }
+  if (s.kind === 'cracker') {
+    // A real player's is pulled by one of them, and it goes on; then one more of their own is
+    const { by, holder } = b.event;
+    const free = PRETEND.filter((p) => !by.some((x) => x.uid === p.uid));
+    const theirs = holder && !PRETEND.some((p) => p.uid === holder.uid);
+    all((p) => applyCracker(b, p), free.slice(0, holder ? 1 : 2));
+    if (theirs && !b.event.holder) return { ...s, b, touched: now, n: s.n + 1 };
+    end();
+    b = overCrackers(b, now, { rand });
+  }
+  if (s.kind === 'swap') {
+    all((p) => applySwap(b, { ...p, spot: Math.floor(rand() * SWAP_WRAPS.length) }));
+    end();
+    b = overSwap(b, now, { rand });
   }
   if (s.kind === 'dragon' && !b.event.rode) {
     // Now and then one of them rides it off, as Kek does: then its gold is there to be taken
@@ -643,6 +677,8 @@ async function followPress(id, s, how) {
     how.env,
   );
   if (out.changed) await redraw(id, out.s, how);
+  // (a cracker of theirs pulled: the pretend players have one more to pull)
+  if (out.changed && s.kind === 'cracker') await followPress(id, out.s, how);
 }
 
 /** A practice spark round: a picture a step, then what each caught, told privately. */

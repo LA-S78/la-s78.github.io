@@ -146,6 +146,8 @@ api_lantern:
   push_dragon: Un dragon dort près du feu. Prenez un peu d'or avant qu'il ne se réveille !
   push_shadow: Une ombre se tient près du feu. À qui est-elle ?
   push_frozen: Un autocollant est pris dans la glace ! Alimentez le feu pour le faire fondre.
+  push_cracker: Des crackers près du feu ! Il faut être deux pour en tirer un.
+  push_swap: Un échange de cadeaux près du feu ! Déposez-en un et recevez celui de quelqu'un d'autre.
   push_cat: Un chat se cache près du feu. Saurez-vous le trouver ?
   push_imps: Des diablotins de givre ! Frappez-les avant qu'ils ne recouvrent le feu de neige.
   push_low: "🔥 Le feu est presque éteint : il reste environ {n} min d'huile. Alimentez-le !"
@@ -555,7 +557,30 @@ bot_lantern:
   frozen_on: "🧊 **Un autocollant est gelé dans la glace !** Alimentez le feu pour le faire fondre : chaque nouvelle alimentation d'un joueur le fait fondre davantage. Il est perdu {when}."
   frozen_free: "🧊 La glace a fondu ! 🪙 +{coins} chacun : {names}."
   frozen_left: "🧊 La glace n'a pas fondu à temps. L'autocollant est perdu."
+  cracker_on: "🎉 **Crackers !** Il en faut deux pour en tirer un, une fois chacun. La plus grosse moitié contient plus de pièces et une couronne en papier, et peut-être un autocollant. Ils disparaissent {when}."
+  cracker_waits: "**{name} en tient un.** Tirez l'autre bout !"
+  cracker_free: Tenez-en un, et quelqu'un d'autre tirera l'autre bout.
+  cracker_last: "💥 BANG ! {a} et {b} en ont tiré un, et {name} a obtenu la plus grosse moitié."
+  cracker_over: "🎉 Crackers tirés : {n}."
+  cracker_bigs: "Les plus grosses moitiés : {names}. 🪙 +{coins} chacun."
+  cracker_nobody: "🎉 Personne n'a tiré de cracker cette fois-ci."
+  cracker_hold_btn: En tenir un
+  cracker_pull_btn: Tirer avec {name}
+  cracker_already: "🎉 Vous avez tiré le vôtre. Les autres sont pour quelqu'un d'autre !"
+  cracker_holding: "🎉 Vous en tenez un. Quelqu'un d'autre doit tirer l'autre bout !"
   cat_already: "🐈 Vous avez fait votre choix. Attendez maintenant que le chat sorte !"
+  swap_on: "🎁 **Échange de cadeaux !** Mettez un cadeau dans la pile pour {cost} pièces et obtenez celui de quelqu'un d'autre, avec au moins autant de valeur à l'intérieur. Choisissez votre emballage. Ils sont ouverts {when}."
+  swap_pile: 'Cadeaux dans la pile : {n}.'
+  swap_red: Rouge
+  swap_green: Vert
+  swap_blue: Bleu
+  swap_brown: Marron
+  swap_already: "🎁 Votre cadeau est dans la pile. Attendez maintenant qu'ils soient ouverts !"
+  swap_over: "🎁 Cadeaux échangés : {n}."
+  swap_got: "{name} a obtenu 🪙 {coins} de {from}"
+  swap_merchant: "{name} a obtenu 🪙 {coins} du marchand de la caravane"
+  swap_more: et {n} de plus
+  swap_nobody: "🎁 Personne n'a mis de cadeau dans la pile cette fois-ci."
   imps_on: "❄️ **Bataille de boules de neige !** Touchez les diablotins de givre avant qu'ils ne lancent des boules de neige sur le feu {when}. Vous avez {balls} boules de neige."
   imps_all: "❄️ Tous les diablotins de givre ont été renvoyés ! 🪙 +{coins} chacun pour {names}."
   imps_some: "❄️ Diablotins de givre renvoyés : {sent} sur {all}. 🪙 +{coins} chacun pour {names}."
@@ -598,6 +623,13 @@ bot_lantern:
   album_era: "⏳ **Ère {n}**"
   album_fire: "🔥 **Jeu du feu**"
   album_achievements: "🏆 **Réalisations**"
+  stamps_line: "📮 Timbres : {names}"
+  stamp_first: Première alimentation
+  stamp_spring: Premier jour du printemps
+  stamp_midsummer: Été
+  stamp_halloween: Halloween
+  stamp_birthday: L'anniversaire de la lanterne
+  stamp_christmas: Noël
   album_achieve_locked: "🔒 Niveau {level}"
   book_jump: Aller à…
   book_spread: Page {n} sur {total}
@@ -964,6 +996,13 @@ bot_lantern:
   n_wish_sticker: "🌠 Votre vœu a été exaucé : un autocollant ! · +{xp} XP"
   n_hoard: "🐉 Il ne s'est pas réveillé : 🪙 +{coins} · +{xp} XP"
   n_hoard_sticker: "🐉 Il ne s'est pas réveillé, et il y avait un autocollant dans l'or ! 🪙 +{coins} · +{xp} XP"
+  n_cracker_held: "🎉 Vous tenez un cracker. Lorsque quelqu'un tirera l'autre bout, vous recevrez tous les deux quelque chose !"
+  n_cracker_big: "💥 BANG ! Vous avez obtenu la plus grosse moitié et une couronne en papier : 🪙 +{coins} · +{xp} XP"
+  n_cracker_small: "💥 BANG ! Vous avez obtenu la plus petite moitié : 🪙 +{coins} · +{xp} XP"
+  n_swap_red: "🎁 Votre cadeau rouge est dans la pile (🪙 -{cost}). Vous obtiendrez celui de quelqu'un d'autre lorsqu'ils seront ouverts ! +{xp} XP"
+  n_swap_green: "🎁 Votre cadeau vert est dans la pile (🪙 -{cost}). Vous obtiendrez celui de quelqu'un d'autre lorsqu'ils seront ouverts ! +{xp} XP"
+  n_swap_blue: "🎁 Votre cadeau bleu est dans la pile (🪙 -{cost}). Vous obtiendrez celui de quelqu'un d'autre lorsqu'ils seront ouverts ! +{xp} XP"
+  n_swap_brown: "🎁 Votre cadeau marron est dans la pile (🪙 -{cost}). Vous obtiendrez celui de quelqu'un d'autre lorsqu'ils seront ouverts ! +{xp} XP"
   n_shadow: "👤 Vous avez choisi {pick}. La réponse arrive quand le temps est écoulé ! +{xp} XP"
   n_melt_first: "🧊 La glace est fondue à {pct}% ! +{xp} XP"
   n_melt: "🧊 La glace est fondue à {pct}% !"
@@ -1269,6 +1308,8 @@ bot_practice:
   kind_shadow: À qui l'ombre ?
   kind_frozen: Autocollant gelé
   kind_imps: Bataille de boules de neige
+  kind_cracker: Feux de joie
+  kind_swap: Échange de cadeaux
   kind_works: Feux d'artifice
   kind_sticker: Autocollant tombé
   kind_sparks: Round d'étincelles

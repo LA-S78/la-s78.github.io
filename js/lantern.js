@@ -128,6 +128,8 @@ const LIVE_TESTS = [
   'cat',
   'shadow',
   'frozen',
+  'cracker',
+  'swap',
   'torches',
   'chest',
   'end',
@@ -150,6 +152,7 @@ const TYPE_ORDER = { R5: 0, R4: 1, R3: 2, R2: 3, R1: 4 };
 const SORT_KEY = 'lantern-sort';
 const FOLD_KEY = 'lantern-open';
 const SEEN_KEY = 'lantern-seen'; // { who, ids: { <sticker>: 1, or 2 with its Shiny } }
+const STAMPS_KEY = 'lantern-stamps'; // { who, ids: [stamp] }: the earned stamps seen here
 const TAB_KEY = 'lantern-tab';
 const STEWARD_KEY = 'lantern-steward'; // '1': the Stewards' card is open
 // The tabs under the game (owner, 2026-12-18), in order; the album first
@@ -322,6 +325,8 @@ const state = {
   unseen: new Set(),
   marked: new Set(),
   tab: 'album',
+  book: 'stickers', // the Album tab's side: 'stickers' or 'stamps'
+  stampCounts: null, // how many players have each stamp (sent with the page's first look and stokes)
   board: { stat: 'stickers', range: 'week' }, // the leaderboard on show
   shop: 'shop', // the Shop tab's side: 'shop' or 'trader'
   // The spark round on show: { id, seed, start, steps, caught: Set, scores, list (its sparks),
@@ -353,7 +358,7 @@ async function api(method, body, { place = false, what = '1' } = {}) {
     // Their Discord picture with what others see in the live feed (stokes, claims, help with an
     // event; the server passes on only their own)
     const shown =
-      /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab|rocket|snowball|hoard|cat|burn|merge|mile)$/.test(
+      /^lantern-(stoke|claim|shield|search|chip|dry|kindling|wish|grab|rocket|snowball|hoard|cat|cracker|swap|burn|merge|mile)$/.test(
         body?.action || '',
       );
     init.body = JSON.stringify({
@@ -686,6 +691,7 @@ function draw() {
   drawProfile();
   drawShop();
   drawAlbum();
+  drawStamps();
   $('ln-test').hidden = !d.test;
   // On the live site its buttons are real: they stand with what affects everyone, and say so
   const live = d.test === 'live';
@@ -1554,6 +1560,8 @@ function drawCrowd() {
     }),
   );
   spreadNames();
+  drawHats();
+  drawHeld();
   const more = all.length - want.size;
   box.dataset.more = more > 0 ? `+${more}` : '';
 }
@@ -1636,6 +1644,8 @@ const eventTitle = (ev) =>
           cat: 'cat_title',
           shadow: 'shadow_title',
           frozen: 'frozen_title',
+          cracker: 'cracker_title',
+          swap: 'swap_title',
           torches: 'torches_title',
           chest: 'chest_title',
         }[ev.kind] || 'thief_title',
@@ -1669,10 +1679,15 @@ function drawEvent() {
       (ev?.kind === 'imps' && impsBusy(ev)) ||
       catLeaping(ev) ||
       shadeTold(ev) ||
-      iceBreaking(ev),
+      iceBreaking(ev) ||
+      crackBusy(ev) ||
+      swapOpening(ev),
   );
   box.hidden = !open;
-  if (!['imps', 'dragon', 'cat', 'shadow', 'frozen'].includes(ev?.kind) || !open) {
+  if (
+    !['imps', 'dragon', 'cat', 'shadow', 'frozen', 'cracker', 'swap'].includes(ev?.kind) ||
+    !open
+  ) {
     $('ln-event-said').textContent = '';
     for (const el of [$('ln-event-title'), $('ln-event-text'), box]) el.style.minHeight = '';
   }
@@ -1826,6 +1841,53 @@ function drawEvent() {
     acts.querySelector('.ln-melt i').style.width = `${ev.melt}%`;
     acts.querySelector('.ln-melt b').textContent = t('frozen_pct', { pct: ev.melt });
     holdBox(box, ev);
+  } else if (ev.kind === 'cracker') {
+    // One button: an end held out, or the other end of whoever's is held out; none once theirs is
+    const mine = crackMine(ev);
+    const name = ev.holder;
+    $('ln-event-title').textContent = ev.on ? eventTitle(ev) : t('cracker_bang');
+    $('ln-event-text').textContent = !ev.on
+      ? ev.last && !ev.last.names[1]
+        ? t('cracker_villager', { name: ev.last.names[0] })
+        : ''
+      : mine === 1
+        ? t('cracker_holding', { when: until })
+        : mine
+          ? t(name ? 'cracker_done' : 'cracker_done_free', { name })
+          : t(name ? 'cracker_waits' : 'cracker_free', { name, when: until });
+    acts.innerHTML =
+      (mine || !ev.on
+        ? ''
+        : btn(
+            'cracker',
+            'btn-primary',
+            `🎉 ${esc(name ? t('cracker_pull_btn', { name }) : t('cracker_hold_btn'))}`,
+          )) +
+      `<span class="ln-crk-count">${ev.pulled ? esc(t('cracker_count', { n: ev.pulled })) : ''}</span>`;
+    holdBox(box, ev);
+  } else if (ev.kind === 'swap') {
+    // A button a wrapping, until this player's gift is in; opened, whose they have and what's in it
+    const { got } = ev;
+    $('ln-event-title').textContent = ev.on ? eventTitle(ev) : t('swap_open');
+    $('ln-event-text').textContent = ev.on
+      ? t(ev.mine ? 'swap_mine' : 'swap_text', { cost: ev.cost, when: until })
+      : got
+        ? got.from
+          ? t('swap_from', { name: got.from })
+          : t('swap_from_merchant')
+        : t('swap_over', { n: ev.have });
+    if (!ev.on) $('ln-event-said').textContent = got ? `+${got.coins} 🪙` : '';
+    acts.innerHTML =
+      (ev.on && !ev.mine
+        ? ev.wraps
+            .map(
+              (id, i) =>
+                `<button type="button" class="btn ln-ev-btn ln-swp-btn" data-ev="swap" data-spot="${i}"><i style="${wrapAt(i)}"></i>${esc(t(`swap_${id}`))}</button>`,
+            )
+            .join('')
+        : '') +
+      `<span class="ln-crk-count">${ev.on && ev.have ? esc(t('swap_count', { n: ev.have })) : ''}</span>`;
+    holdBox(box, ev);
   } else if (ev.kind === 'dragon') {
     // One button: what the next handful brings, or what this player has; Kek's is the ride
     const titles = ['dragon_title', 'dragon_title_1', 'dragon_title_2'];
@@ -1966,25 +2028,32 @@ function eventOutcome(ev) {
                         ? solved
                           ? t('frozen_free', { coins: ev.coins, names })
                           : t('frozen_left')
-                        : ev.kind === 'torches'
-                          ? solved
-                            ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', {
-                                oil: ev.oil,
-                                names,
-                              })
-                            : t('torches_dark')
-                          : ev.kind === 'chest'
-                            ? chestOutcome(ev, solved, names)
-                            : ev.kind === 'gale'
+                        : ev.kind === 'cracker'
+                          ? crackOutcome(ev, names)
+                          : ev.kind === 'swap'
+                            ? swapOutcome(ev)
+                            : ev.kind === 'torches'
                               ? solved
-                                ? t('gale_calmed', { names })
-                                : t('gale_passed')
-                              : ev.caught
-                                ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-                                : t('thief_escaped');
+                                ? t(ev.trial ? 'torches_lit_trial' : 'torches_lit', {
+                                    oil: ev.oil,
+                                    names,
+                                  })
+                                : t('torches_dark')
+                              : ev.kind === 'chest'
+                                ? chestOutcome(ev, solved, names)
+                                : ev.kind === 'gale'
+                                  ? solved
+                                    ? t('gale_calmed', { names })
+                                    : t('gale_passed')
+                                  : ev.caught
+                                    ? t('thief_caught', {
+                                        name: ev.caught.name,
+                                        n: ev.caught.stolen,
+                                      })
+                                    : t('thief_escaped');
   // (a wish's or a grab's own sticker was told with it: again here, it would read as a second one)
   const gifts = (ev.gifts || [])
-    .filter((g) => !(OWN_GIFTS.includes(ev.kind) && g.mine))
+    .filter((g) => !(g.mine && (OWN_GIFTS.includes(ev.kind) || crackTold(ev))))
     .map((g) => {
       const s = state.data.stickers.find((x) => x.id === g.sticker);
       return t(g.mine ? 'event_gift_mine' : 'event_gift', {
@@ -2033,10 +2102,15 @@ function tellEnded(ev) {
   if (shadeTold(ev)) return;
   // (nor who has the sticker before the ice has burst)
   if (iceBreaking(ev)) return;
+  // (nor how the crackers went before the last one's bang is over)
+  if (crackBusy(ev)) return;
+  // (the gift swap's box tells first whose gift they have)
+  if (swapOpening(ev)) return;
   if (!ev || ev.on || state.toldEnd === ev.at || stored(TOLD_END_KEY) === String(ev.at)) return;
   toldEnd(ev.at);
   if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
-  const g = OWN_GIFTS.includes(ev.kind) ? null : (ev.gifts || []).find((x) => x.mine);
+  const g =
+    OWN_GIFTS.includes(ev.kind) || crackTold(ev) ? null : (ev.gifts || []).find((x) => x.mine);
   if (g && state.toldGift !== ev.at) markNew(g.sticker);
   tell(
     eventOutcome(ev),
@@ -3090,6 +3164,306 @@ function paintIced(box, still) {
   });
 }
 
+// The crackers (api/_lantern_events.js 'cracker'): the event this page watches, how many it has seen
+// pulled, this player's part (0 to 2: eventView's `mine`), and when the last one went bang
+const crack = { at: 0, seen: 0, mine: 0, bang: 0, raf: 0, timer: 0, hats: 0 };
+const BANG_MS = 3000; // the two halves apart, with whose was the bigger
+const HAT_MS = 700; // (from the bang until its crown is on)
+const HATS_OUT_MS = 12000; // the crowns stay on this long after the end
+const HAT_COLOURS = 6; // (cracker-crowns.webp: each one's back over its front)
+/** This player's part: by name too, as an end taken in Discord comes as everyone's news. */
+const crackMine = (ev) => ev.mine || (ev.holder && ev.holder === state.data.me?.name ? 1 : 0);
+/** Whether a cracker's bang is still to come or not over yet (its outcome waits for it). */
+const crackBusy = (ev) =>
+  ev?.kind === 'cracker' &&
+  crack.at === ev.at &&
+  (ev.pulled > crack.seen || Date.now() - crack.bang < BANG_MS);
+/** Whether this player's own sticker from their cracker has been told already. */
+const crackTold = (ev) => ev?.kind === 'cracker' && state.toldGift === ev.at;
+
+/** The cracker before the fire: whole, whose end it is, and the bang when it's pulled. */
+function drawCrackers(ev) {
+  const box = $('ln-crk');
+  const on = ev?.kind === 'cracker';
+  if (on && crack.at !== ev.at)
+    Object.assign(crack, { at: ev.at, seen: ev.pulled, mine: crackMine(ev), bang: 0 });
+  if (on && ev.pulled > crack.seen) {
+    Object.assign(crack, { seen: ev.pulled, bang: Date.now() });
+    if (crack.mine === 1 && ev.got) tellPulled(ev);
+    if (!calm() && !document.hidden && !crack.raf) crack.raf = requestAnimationFrame(crackFrame);
+  }
+  if (on) crack.mine = crackMine(ev);
+  const bang = crackBusy(ev);
+  const shown = on && (ev.on || bang);
+  clearTimeout(crack.timer);
+  drawHats(ev);
+  if (box.hidden !== !shown) box.hidden = !shown;
+  if (!shown) return;
+  const img = box.querySelector('img');
+  if (!img.getAttribute('src')) {
+    img.src = `${EVENT_ART}cracker.webp`;
+    // (the halves are ready before the first bang)
+    new Image().src = `${EVENT_ART}cracker-halves.webp`;
+    new Image().src = `${EVENT_ART}cracker-crowns.webp`;
+  }
+  box.classList.toggle('is-bang', bang);
+  box.classList.toggle('is-held', !bang && Boolean(ev.holder));
+  box.classList.toggle('is-open', !bang && !crackMine(ev));
+  const [left, right] = box.querySelectorAll('b');
+  const names = bang ? ev.last.names : [ev.holder, ''];
+  [left, right].forEach((el, i) => {
+    const name = names[i] ?? '';
+    el.textContent = bang && name && ev.last.big === i ? `👑 ${name}` : name;
+    el.hidden = !name;
+  });
+  // The bang over: the next one; its time up: the server says how it ended
+  const next = bang ? BANG_MS - (Date.now() - crack.bang) + 30 : ev.until + 300 - serverNow();
+  if (next > 0)
+    crack.timer = setTimeout(() => {
+      drawEvent();
+      if (!bang && ev.on) check();
+    }, next);
+}
+
+/** The cracker this player held out was pulled by someone else: what they got from it. */
+function tellPulled(ev) {
+  const { got } = ev;
+  eventSaid({ result: 'pulled', ...got });
+  if (!got.sticker || got.villager) return; // (the end's own outcome tells that one)
+  state.toldGift = ev.at;
+  const s = state.data.stickers.find((x) => x.id === got.sticker);
+  const words = { sticker: s?.name || got.sticker, rarity: rarityName(s?.rarity) };
+  tell([t('event_gift_mine', words)], 'ok', 'ln-toast', [{ id: got.sticker }]);
+  markNew(got.sticker);
+}
+
+/** How the crackers went, and this player's own if a villager pulled it at the end. */
+function crackOutcome(ev, names) {
+  if (!ev.pulled) return t('cracker_nobody');
+  const own = ev.got?.villager;
+  return [
+    t('cracker_over', { n: ev.pulled }),
+    names && t('cracker_bigs', { names, coins: ev.coins }),
+    own && t(ev.got.big ? 'cracker_yours_big' : 'cracker_yours_small', { coins: ev.got.coins }),
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
+// Where a crown sits on each figure (images/lantern/villagers/<n>.webp): its middle across the picture,
+// its foot down it, and its width (of the picture's height)
+const HATS = [
+  [0.57, 0.06, 0.165],
+  [0.5, 0.07, 0.18],
+  [0.49, 0.08, 0.2],
+  [0.48, 0.11, 0.29],
+  [0.5, 0.12, 0.16],
+  [0.42, 0.075, 0.157],
+  [0.475, 0.075, 0.18],
+  [0.42, 0.06, 0.162],
+  [0.515, 0.115, 0.19],
+  [0.545, 0.08, 0.19],
+  [0.51, 0.085, 0.19],
+  [0.54, 0.055, 0.162],
+  [0.545, 0.06, 0.157],
+  [0.455, 0.05, 0.157],
+  [0.5, 0.075, 0.168],
+  [0.53, 0.125, 0.28],
+  [0.255, 0.07, 0.3],
+  [0.26, 0.08, 0.29],
+  [0.235, 0.145, 0.224],
+  [0.265, 0.14, 0.224],
+  [0.71, 0.09, 0.224],
+  [0.55, 0.07, 0.157],
+  [0.62, 0.07, 0.157],
+  [0.66, 0.145, 0.19],
+  [0.69, 0.09, 0.29],
+];
+const HAT_SHAPE = 48 / 80; // (its height for its width)
+/** The paper crowns on the characters of those who got a bigger half, a colour each in turn. */
+function drawHats(ev = state.data?.beacon.event) {
+  clearTimeout(crack.hats);
+  const mine = ev?.kind === 'cracker';
+  const left = mine && !ev.on ? ev.ended + HATS_OUT_MS - serverNow() : 0;
+  const on = mine && (ev.on || crackBusy(ev) || left > 0);
+  // (the newest goes on just after its bang)
+  const wait = on && crack.bang ? HAT_MS - (Date.now() - crack.bang) : 0;
+  const crowns = !on ? [] : wait > 0 ? ev.crowns.slice(0, -1) : ev.crowns;
+  if (wait > 0 || left > 0)
+    crack.hats = setTimeout(drawHats, Math.max(wait, wait > 0 ? 0 : left) + 30);
+  for (const el of [...$('ln-crowd').children, ...$('ln-perched').children]) {
+    const n = crowns.indexOf(el.dataset.name);
+    const was = el.querySelector('.ln-crk-hat');
+    if ((was ? Number(was.dataset.n) : -1) === n) continue;
+    for (const x of el.querySelectorAll('.ln-crk-hat')) x.remove();
+    const at = HATS[Number(el.dataset.fig) - 1];
+    if (n < 0 || !at) continue;
+    const x = el.dataset.side === 'l' ? at[0] : 1 - at[0]; // (turned on the right, to face the fire)
+    // Its back goes behind the head, its front before it
+    for (const back of [true, false]) {
+      const hat = document.createElement('i');
+      hat.className = `ln-crk-hat${back ? ' is-back' : ''}`;
+      hat.dataset.n = String(n);
+      hat.style.cssText = `left:${x * 100}%;bottom:${(1 - at[1]) * 100}%;height:${at[2] * HAT_SHAPE * 100}%;background-position:${((n % HAT_COLOURS) / (HAT_COLOURS - 1)) * 100}% ${back ? 0 : 100}%`;
+      el.append(hat);
+    }
+  }
+}
+
+// The confetti: where each piece flies, worked out once (its way out, size, colour and spin)
+const CONFETTI = Array.from({ length: 80 }, (_, i) => {
+  const a = -Math.PI / 2 + (((i * 0.618) % 1) - 0.5) * 4.4;
+  const far = 0.16 + ((i * 0.377) % 1) * 0.36;
+  const colour = ['#ffd75e', '#e0483c', '#3f9b57', '#4d8fd6', '#fff3d0', '#b069d8'][i % 6];
+  return { x: Math.cos(a) * far, y: Math.sin(a) * far, w: 5 + (i % 4), h: 3 + (i % 3), colour, i };
+});
+function crackFrame() {
+  crack.raf = 0;
+  const canvas = $('ln-crk').querySelector('canvas');
+  const s = (Date.now() - crack.bang) / 1000;
+  const wide = canvas.clientWidth;
+  if (!wide || s > BANG_MS / 1000 || document.hidden) {
+    canvas.width = canvas.height = 0;
+    return;
+  }
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const [w, h] = [Math.round(wide * dpr), Math.round(canvas.clientHeight * dpr)];
+  if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, { width: w, height: h });
+  const g = canvas.getContext('2d');
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.clearRect(0, 0, w, h);
+  // Out fast, then down slowly, turning over
+  const out = 1 - Math.exp(-s * 5.5);
+  g.globalAlpha = Math.max(0, Math.min(1, (BANG_MS / 1000 - s) / 0.9));
+  const k = w / 420;
+  for (const p of CONFETTI) {
+    const sway = Math.sin(s * 3 + p.i) * 0.012 * Math.min(1, s * 2);
+    const x = (0.5 + p.x * out + sway) * w;
+    const y = 0.62 * h + (p.y * out + 0.13 * Math.max(0, s - 0.25) ** 1.3) * w;
+    g.setTransform(k, 0, 0, k, x, y);
+    g.rotate(p.i + s * (2 + (p.i % 5)));
+    g.scale(1, Math.cos(s * (5 + (p.i % 4)) + p.i));
+    g.fillStyle = p.colour;
+    g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+  }
+  crack.raf = requestAnimationFrame(crackFrame);
+}
+/** A press on the cracker is a press on its button. */
+function pressCracker(e) {
+  const box = $('ln-crk');
+  if (box.hidden || state.data?.beacon.event?.kind !== 'cracker') return;
+  if (e.target.closest('button, a, input')?.matches(':not(.ln-brazier)')) return;
+  const at = box.getBoundingClientRect();
+  if (e.clientX < at.left - 8 || e.clientX > at.right + 8) return;
+  if (e.clientY < at.top - 6 || e.clientY > at.bottom + 6) return;
+  const btn = $('ln-event-acts').querySelector('[data-ev="cracker"]');
+  if (!btn || btn.disabled) return;
+  e.preventDefault();
+  e.stopPropagation();
+  helpEvent(btn);
+}
+
+// The gift swap (api/_lantern_events.js 'swap'): the event this page saw running, when it saw the gifts
+// opened, how many it has drawn in the pile, and the next look at the clock
+const swaps = { at: 0, ran: 0, open: 0, drawn: 0, timer: 0 };
+const SWAP_SHOW_MS = 7000; // this player's gift, opened, before the outcome's card
+const SWAP_HELD_MS = 14000; // the characters have theirs beside them
+const WRAPS = 4; // (gifts.webp and gifts-open.webp: one of each, side by side)
+const wrapAt = (w) => `background-position:${(w / (WRAPS - 1)) * 100}% 0`;
+// Where each gift stands in the pile: across from its middle (in gifts), and its row. As PILE_AT
+// in api/_lantern_eventpic.js
+const PILE = [
+  [0, 0],
+  [-1, 0],
+  [1, 0],
+  [-0.5, 1],
+  [0.5, 1],
+  [0, 2],
+  [-2, 0],
+  [2, 0],
+  [-1.5, 1],
+  [1.5, 1],
+];
+const swapOpening = (ev) =>
+  ev?.kind === 'swap' &&
+  !ev.on &&
+  ev.have > 0 &&
+  swaps.ran === ev.at &&
+  (!swaps.open || Date.now() - swaps.open < SWAP_SHOW_MS);
+
+/** The pile before the fire, a gift dropped on it as each comes; then this player's own, opened. */
+function drawSwap(ev) {
+  const box = $('ln-swp');
+  const on = ev?.kind === 'swap';
+  if (on && swaps.at !== ev.at) Object.assign(swaps, { at: ev.at, open: 0, drawn: -1 });
+  if (on && ev.on) swaps.ran = ev.at;
+  if (on && !ev.on && !swaps.open) swaps.open = swaps.ran === ev.at ? Date.now() : ev.ended;
+  const opening = swapOpening(ev);
+  clearTimeout(swaps.timer);
+  drawHeld(ev);
+  const mine = box.querySelector('.ln-swp-mine');
+  const pile = box.querySelector('.ln-swp-pile');
+  box.hidden = !(on && (ev.on || (opening && ev.got)));
+  if (!on) return;
+  pile.hidden = !ev.on;
+  if (ev.on) {
+    // (kept as they are: only the new ones drop)
+    const n = Math.min(ev.pile.length, PILE.length);
+    if (swaps.drawn < 0) pile.innerHTML = '';
+    for (let i = pile.children.length; i < n; i++) {
+      const [x, row] = PILE[i];
+      const gift = document.createElement('i');
+      gift.className = `ln-swp-gift${swaps.drawn < 0 ? '' : ' is-new'}`;
+      gift.style.cssText = `--x:${x};--row:${row};z-index:${row * 4 + 3 - Math.round(Math.abs(x))};${wrapAt(ev.pile[i])}`;
+      pile.append(gift);
+    }
+    swaps.drawn = n;
+    new Image().src = `${EVENT_ART}gifts-open.webp`; // (ready before they're opened)
+  }
+  if (mine.hidden !== !(opening && ev.got)) mine.hidden = !(opening && ev.got);
+  if (!mine.hidden) {
+    mine.querySelector('.ln-swp-shut').style.cssText = wrapAt(ev.got.w);
+    mine.querySelector('.ln-swp-open').style.cssText = wrapAt(ev.got.w);
+    mine.querySelector('b').textContent = ev.got.from
+      ? t('swap_tag', { name: ev.got.from })
+      : t('swap_tag_merchant');
+  }
+  // Its time up: the server says who has whose
+  const age = Date.now() - swaps.open;
+  const next = ev.on
+    ? ev.until + 300 - serverNow()
+    : (opening ? SWAP_SHOW_MS : SWAP_HELD_MS) - age + 30;
+  if (next > 0)
+    swaps.timer = setTimeout(() => {
+      drawEvent();
+      if (ev.on) check();
+    }, next);
+}
+
+/** The gift each one got, beside their character for a while. */
+function drawHeld(ev = state.data?.beacon.event) {
+  const on = ev?.kind === 'swap' && !ev.on && swaps.open && Date.now() - swaps.open < SWAP_HELD_MS;
+  for (const el of [...$('ln-crowd').children, ...$('ln-perched').children]) {
+    const got = on && ev.opened.find((x) => x.name === el.dataset.name);
+    const was = el.querySelector('.ln-swp-held');
+    if (!got) was?.remove();
+    if (!got || was) continue;
+    const gift = document.createElement('i');
+    gift.className = 'ln-swp-held';
+    gift.style.cssText = wrapAt(got.w);
+    el.append(gift);
+  }
+}
+
+/** How the gift swap went, with whose gift this player has. */
+function swapOutcome(ev) {
+  if (!ev.have) return t('swap_nobody');
+  const { got } = ev;
+  const yours =
+    got && t(got.from ? 'swap_yours' : 'swap_yours_merchant', { name: got.from, coins: got.coins });
+  return [t('swap_over', { n: ev.have }), yours].filter(Boolean).join(' ');
+}
+
 /** How the sealed chest ended: opened (by whom, what each got) or still sealed; its code told. */
 function chestOutcome(ev, solved, names) {
   const code = (ev.code || []).map((d) => CHEST_SYMS[d]).join(' ');
@@ -3148,6 +3522,8 @@ function drawEventArt(ev) {
   drawCat(ev);
   drawShade(ev);
   drawIce(ev);
+  drawCrackers(ev);
+  drawSwap(ev);
   // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
   const caravan = $('ln-caravan');
   const stop =
@@ -3182,6 +3558,16 @@ function drawEventArt(ev) {
  * or why it didn't count.
  */
 function eventSaid(r, lines) {
+  if (r.result === 'pulled')
+    return void ($('ln-event-said').textContent = [
+      t(r.big ? 'cracker_big' : 'cracker_small'),
+      `+${r.coins} 🪙`,
+      `+${r.xp} XP`,
+    ].join(' · '));
+  // (that they hold one out, the event's own words say)
+  if (r.result === 'held') return void ($('ln-event-said').textContent = '');
+  if (r.result === 'wrapped')
+    return void ($('ln-event-said').textContent = `-${r.cost} 🪙 · +${r.xp} XP`);
   if (r.result === 'guessed') return void ($('ln-event-said').textContent = `+${r.xp} XP`);
   const did = { snowed: 'imps_hit', routed: 'imps_sent', took: 'dragon_ok' }[r.result];
   const got = [r.coins ? `+${r.coins} 🪙` : '', r.xp ? `+${r.xp} XP` : ''];
@@ -3208,7 +3594,7 @@ async function helpEvent(btn) {
     const send = prac.real ? practisePress : api;
     const { ok, json, left } = await send(
       'POST',
-      ['search', 'torch', 'rocket', 'snowball', 'cat', 'shadow'].includes(kind)
+      ['search', 'torch', 'rocket', 'snowball', 'cat', 'shadow', 'swap'].includes(kind)
         ? { action: `lantern-${kind}`, spot: Number(btn.dataset.spot) }
         : kind === 'chest'
           ? { action: 'lantern-chest', guess: chestPicked.picks.join('') }
@@ -3237,6 +3623,9 @@ async function helpEvent(btn) {
       'took',
       'rode',
       'handful',
+      'held',
+      'pulled',
+      'wrapped',
       'guessed',
       'skipped',
       'opened',
@@ -3249,7 +3638,7 @@ async function helpEvent(btn) {
     // A snowball's or a handful's result goes in the event's own line: as a card it came and went
     // between one line and two, and the page moved with it (owner, 2026-12-29). A sticker keeps its card
     if (
-      ['snowball', 'hoard', 'cat', 'shadow'].includes(kind) &&
+      ['snowball', 'hoard', 'cat', 'shadow', 'cracker', 'swap'].includes(kind) &&
       state.data.beacon.event?.on &&
       !r.gift?.mine
     )
@@ -5128,6 +5517,7 @@ function drawTabs() {
   }
   // The Shop's two sides; no trader this week: the Shop alone, without the switch
   const noTrader = $('ln-trader').hidden;
+  drawBookSide();
   $('ln-sides').hidden = noTrader;
   const side = noTrader ? 'shop' : state.shop;
   for (const btn of $('ln-sides').querySelectorAll('[data-side]')) {
@@ -5377,6 +5767,181 @@ function drawOther() {
   });
 }
 
+// --- The stamp book (owner, 2026-12-31): a stamp for a stoke on its day, never given again. The
+// server says which there are and which are held (api/_lantern_stamps.js); what day it is, is the
+// player's own clock's. ---
+
+/** The date where the player is, 'YYYY-MM-DD' (sent with a stoke: a stamp's day must agree). */
+function today() {
+  const d = new Date(serverNow());
+  const two = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
+const stampList = () => (realData()?.stamps || []).flatMap((y) => y.stamps);
+const stampName = (s) => t('stamp_name', { name: s.name, year: s.date.slice(0, 4) });
+/** Its picture: the postmark ends at the stamp's own edge (owner, 2027-01-01). */
+const stampSrc = (s) => `/images/lantern/stamps/${encodeURIComponent(s.id)}-cut.webp`;
+/** A stamp's date, in words ("1 January", with its year if `year`). */
+const stampDate = (s, year = false) =>
+  new Intl.DateTimeFormat(lang() === 'en' ? 'en-GB' : lang(), {
+    timeZone: 'UTC',
+    day: 'numeric',
+    month: 'long',
+    ...(year ? { year: 'numeric' } : {}),
+  }).format(Date.parse(`${s.date}T00:00:00Z`));
+
+/** The earned stamps not yet looked at on this device. */
+function newStamps() {
+  let seen = [];
+  try {
+    const kept = JSON.parse(stored(STAMPS_KEY) || 'null');
+    if (kept?.who === stored('auth-username') && Array.isArray(kept.ids)) seen = kept.ids;
+  } catch {
+    // (begun again)
+  }
+  return stampList().filter((s) => s.at && !seen.includes(s.id));
+}
+function seeStamps() {
+  if (!newStamps().length) return;
+  const ids = stampList()
+    .filter((s) => s.at)
+    .map((s) => s.id);
+  try {
+    localStorage.setItem(STAMPS_KEY, JSON.stringify({ who: stored('auth-username'), ids }));
+  } catch {
+    // (private windows: the dot comes back)
+  }
+}
+
+/**
+ * A stamp they were given while away (for an earlier stoke, or one in Discord): told as a stoke's,
+ * once, here or in Discord, whichever comes first (owner, 2026-12-31). Not in the background or
+ * over the practice fire: then at a later check.
+ */
+const stampsTold = new Set();
+function tellStamps() {
+  if (document.hidden || state.busy || prac.real) return;
+  const due = stampList().filter((s) => s.fresh && s.at && !stampsTold.has(s.id));
+  if (!due.length) return;
+  for (const s of due) stampsTold.add(s.id);
+  api('POST', { action: 'lantern-stamps', stamps: due.map((s) => s.id) }).catch(() => {});
+  // (looked at in the album already: nothing new to them)
+  const unseen = newStamps().map((s) => s.id);
+  const show = due.filter((s) => unseen.includes(s.id));
+  if (!show.length) return;
+  tell(
+    show.map((s) => {
+      const [head, ...rest] = t('stamp_new', { name: stampName(s) }).split(' · ');
+      return [head, t('stamp_for', { date: stampDate(s, true) }), ...rest].join(' · ');
+    }),
+    'ok',
+    'ln-toast',
+    show.map((s) => ({ stamp: s.id })),
+  );
+}
+
+/** The Album tab's two sides, with a dot on the tab and on Stamps for a stamp not yet seen. */
+function drawBookSide() {
+  const stamps = state.book === 'stamps';
+  if (stamps && state.tab === 'album' && !document.hidden) seeStamps();
+  for (const btn of $('ln-book-sides').children)
+    btn.setAttribute('aria-pressed', String((btn.dataset.book === 'stamps') === stamps));
+  $('ln-journal').hidden = stamps;
+  $('ln-stamps').hidden = !stamps;
+  const fresh = Boolean(state.data) && newStamps().length > 0;
+  for (const [btn, name] of [
+    [$('ln-side-stamps'), 'side_stamps'],
+    [$('ln-tab-album'), 'tab_album'],
+  ]) {
+    if (btn.classList.toggle('has-dot', fresh))
+      btn.setAttribute('aria-label', t('stamps_dot', { name: t(name) }));
+    else btn.removeAttribute('aria-label');
+  }
+}
+
+/** Stickers or stamps: for this visit (the album opens on the stickers). */
+function setBook(side) {
+  state.book = side;
+  holdTabs(drawTabs);
+}
+
+/** The stamp book: a page a year, a stamp or its empty space for each of the year's days. */
+function drawStamps() {
+  const day = today();
+  const days = new Intl.RelativeTimeFormat(lang(), { numeric: 'auto' });
+  const slot = (s) => {
+    const name = stampName(s);
+    const under = `<b>${esc(s.name)}</b><span>${esc(stampDate(s))}</span>`;
+    if (s.at)
+      return `<li class="ln-stamp is-held"><button type="button" class="ln-stamp-art" data-stamp="${esc(s.id)}" aria-label="${esc(name)}">${
+        s.pic
+          ? `<img src="${stampSrc(s)}" alt="" width="880" height="868" loading="lazy" decoding="async">`
+          : `<i></i><em>${esc(name)}</em>`
+      }</button>${under}</li>`;
+    const away = Math.round((Date.parse(s.date) - Date.parse(day)) / 86400000);
+    const word =
+      away < 0
+        ? t('stamp_missed')
+        : !away
+          ? t('stamp_today')
+          : away <= 30
+            ? days.format(away, 'day')
+            : '';
+    const kind = away < 0 ? 'is-missed' : away ? 'is-ahead' : 'is-today';
+    return `<li class="ln-stamp ${kind}"><div class="ln-stamp-art"><i></i><em>${word ? esc(word) : `<span class="ln-sr">${esc(t('stamp_ahead'))}</span>`}</em></div>${under}</li>`;
+  };
+  $('ln-stamps').innerHTML =
+    `<p class="ln-guest-note">${esc(t('stamps_note'))}</p>` +
+    (state.data.stamps || [])
+      .map(({ year, stamps }) => {
+        const have = stamps.filter((s) => s.at).length;
+        return `<div class="ln-page-meta" role="heading" aria-level="3"><span>${year}</span><span class="ln-fold-n">${esc(t('guests_count', { have, all: stamps.length }))}</span></div><ul class="ln-stamp-grid">${stamps.map(slot).join('')}</ul>`;
+      })
+      .join('');
+  $('ln-book-sides').hidden = !(state.data.stamps || []).length;
+}
+
+/** An earned stamp in the viewer, as a sticker: what it was for, how many have it, and to keep. */
+function inspectStamp(id) {
+  const s = stampList().find((x) => x.id === id);
+  if (!s?.at) return;
+  viewing = `stamp:${id}`;
+  const dlg = $('ln-inspect');
+  const name = stampName(s);
+  dlg.classList.remove('is-shiny');
+  $('ln-inspect-art').innerHTML = s.pic
+    ? `<img src="${stampSrc(s)}" alt="">`
+    : `<div class="ln-stamp is-held"><div class="ln-stamp-art"><i></i></div></div>`;
+  $('ln-inspect-name').textContent = name;
+  const n = state.stampCounts?.[id];
+  $('ln-inspect-meta').textContent = [
+    `${t('stamp_for', { date: stampDate(s, true) })}.`,
+    t('stamp_never'),
+    n ? tn('stamp_players', n) : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+  for (const part of ['ln-reroll', 'ln-alt']) {
+    $(part).hidden = true;
+    $(part).innerHTML = '';
+  }
+  const box = $('ln-dl');
+  box.hidden = !s.pic;
+  const inDiscord = document.documentElement.classList.contains('in-discord');
+  box.innerHTML = s.pic
+    ? `<a class="btn ln-dl-btn" href="${inDiscord ? 'https://la-s78.app' : ''}${stampSrc(s)}" download="${esc(name)}.webp"${inDiscord ? ' target="_blank" rel="noopener"' : ''}>${ic('download')}${esc(t('download'))}</a>`
+    : '';
+  say([], '', 'ln-inspect-toast');
+  if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
+}
+
+/** 📮 the stamps a stoke earned, named. */
+const stampLines = (ids) =>
+  (ids || []).map((id) => {
+    const s = stampList().find((x) => x.id === id);
+    return s ? t('stamp_new', { name: stampName(s) }) : '';
+  });
+
 /** The Shop or the Trader: the choice is kept on this device. */
 function setSide(side) {
   state.shop = side === 'trader' ? 'trader' : 'shop';
@@ -5623,9 +6188,23 @@ function notice(toast, lines, tone = '', pics = []) {
   toast.dataset.tone = tone;
   toast.classList.remove('has-pic');
   if (!list.length) return void (toast.textContent = '');
-  const imgs = pics.map(toastPic).filter(Boolean);
-  const free = list.map((l) => /\*\*/.test(l) && !l.startsWith('🏆'));
+  const imgs = pics
+    .filter((p) => !p?.stamp)
+    .map(toastPic)
+    .filter(Boolean);
+  const free = list.map((l) => /\*\*/.test(l) && !/^(🏆|📮)/u.test(l));
   const picFor = list.map(() => []);
+  // A stamp's picture goes in the row that names it
+  const stampRows = list.map((l, i) => (l.startsWith('📮') ? i : -1)).filter((i) => i >= 0);
+  pics
+    .filter((p) => p?.stamp)
+    .forEach(({ stamp }, n) => {
+      const s = stampList().find((x) => x.id === stamp);
+      if (s?.pic && stampRows[n] != null)
+        picFor[stampRows[n]].push(
+          `<img class="ln-toast-pic is-stamp" src="${stampSrc(s)}" alt="" width="80" height="79">`,
+        );
+    });
   for (const img of imgs) {
     const at = free.indexOf(true);
     if (at >= 0) free[at] = false;
@@ -5638,7 +6217,7 @@ function notice(toast, lines, tone = '', pics = []) {
       .map((x) => `<span class="ln-sep"> · </span><span class="ln-chip">${bold(x)}</span>`)
       .join('');
     const pic = picFor[i].length ? `<span class="ln-card-pics">${picFor[i].join('')}</span>` : '';
-    const find = pic || l.startsWith('🏆') ? ' is-find' : '';
+    const find = pic || /^(🏆|📮)/u.test(l) ? ' is-find' : '';
     return `<div class="ln-card-row${find}" data-line="${esc(l)}">${pic}<div class="ln-card-body"><span class="ln-card-head">${bold(head)}</span>${chips}</div></div>`;
   });
   toast.innerHTML = `<div class="ln-card"><div class="ln-card-rows">${rows.join('')}</div>${close}</div>`;
@@ -5720,6 +6299,7 @@ async function act(action, more = {}) {
   tick();
   try {
     const send = prac.real ? practisePress : api;
+    if (action === 'stoke') more = { ...more, day: today() };
     const { ok, json, left } = await send('POST', { action: `lantern-${action}`, ...more });
     if (left) return;
     if (!ok || !json.beacon) {
@@ -5746,7 +6326,10 @@ async function act(action, more = {}) {
           : null;
     // (a press before the sticker shows, or straight after a miss, says nothing: the server
     // sends no words for it, and "Something went wrong" was shown in their place)
-    if (!r.early) tell(json.notice, r.wait || r.gone ? '' : 'ok', 'ln-toast', found ? [found] : []);
+    const stamps = stampLines(r.stamps).filter(Boolean);
+    const lines = stamps.length ? [...(json.notice || []), ...stamps] : json.notice;
+    const pics = [...(found ? [found] : []), ...(r.stamps || []).map((stamp) => ({ stamp }))];
+    if (!r.early) tell(lines, r.wait || r.gone ? '' : 'ok', 'ln-toast', pics);
     if (found) markNew(found.id);
   } catch {
     say([t('failed')], 'bad');
@@ -6057,6 +6640,7 @@ function practiceRoundOver(rd) {
 // --- Checking the beacon ---
 
 function take(json) {
+  if (json.stampCounts) state.stampCounts = json.stampCounts;
   if (json.practice) return takePractice(json);
   if (prac.real) {
     // Practising: the real fire's news is kept, and told of over the practice
@@ -6073,6 +6657,7 @@ function take(json) {
   state.failed = 0;
   $('ln-status').hidden = true;
   draw();
+  tellStamps();
   if (json.round) showRound(json.round);
   if (json.push) startPush();
   if (!device.synced && 'devicePush' in json) syncDevice();
@@ -6169,10 +6754,14 @@ function ownEvent(was, ev) {
     ...g,
     mine: (was.gifts || []).some((x) => x.mine && x.sticker === g.sticker && x.name === g.name),
   }));
-  const unsure = part && ((was.on && !ev.on) || (ev.gifts || []).length > (was.gifts || []).length);
+  // (and the cracker this player held out: which half is theirs)
+  const pulled = ev.kind === 'cracker' && crackMine(was) === 1 && ev.pulled > was.pulled;
+  const unsure =
+    pulled || (part && ((was.on && !ev.on) || (ev.gifts || []).length > (was.gifts || []).length));
   if (unsure) return { event: was, ask: true };
   const own = {};
   if ('mine' in was) own.mine = was.mine;
+  if ('got' in was) own.got = was.got;
   if ('mySearch' in was) own.mySearch = was.mySearch;
   // How many presses or tries this player has left (the lanterns, the chest): the news says
   // none, as it's nobody's, which took everyone's buttons until a reload (owner, 2026-12-27).
@@ -6214,6 +6803,9 @@ const FEED_KINDS = [
   'handful',
   'guess',
   'shadow',
+  'cracker',
+  'cracked',
+  'swap',
   'chip',
   'bought',
   'burn',
@@ -7742,6 +8334,7 @@ function start() {
   document.querySelector('.ln-frame').addEventListener('click', pressImp, true);
   document.querySelector('.ln-frame').addEventListener('click', pressDragon, true);
   document.querySelector('.ln-frame').addEventListener('click', pressCat, true);
+  document.querySelector('.ln-frame').addEventListener('click', pressCracker, true);
   $('ln-signal').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-ev-btn');
     if (btn) helpEvent(btn);
@@ -7825,6 +8418,14 @@ function start() {
     if (!to) return;
     e.preventDefault();
     setTab(to, { focus: true });
+  });
+  $('ln-book-sides').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-book]');
+    if (btn) setBook(btn.dataset.book);
+  });
+  $('ln-stamps').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-stamp]');
+    if (btn) inspectStamp(btn.dataset.stamp);
   });
   $('ln-dupes').addEventListener('click', () => setDupes(!state.dupes));
   $('ln-owned').addEventListener('click', () => {

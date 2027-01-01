@@ -2249,6 +2249,8 @@ lantern_engage:
   kind_mallow: Маршмелоу
   kind_works: Феєрверки
   kind_imps: Снігова битва
+  kind_cracker: Крекери
+  kind_swap: Обмін подарунками
   kind_dragon: Сплячий дракон
   kind_cat: Кіт, що ховається
   kind_shadow: Чия тінь?
@@ -2411,7 +2413,7 @@ coins_card:
   spent_title: Титули
   spent_ember: Стилі вуглин
   spent_shiny: Блискучі досягнення
-  spent_event: Каравани та сухий хмиз
+  spent_events: Каравани, сухий хмиз і подарунки
   spent_reroll: Перекидання
   event_kindling: Сухий хмиз
   figure_21: Крук
@@ -2727,6 +2729,21 @@ lantern:
   filter_none: Тут немає наклейок. Виберіть іншу частину альбому або вимкніть "Маю".
   heroes_note: 'Герої Last Asylum: вони випадають з того самого вогню та зараховуються до вашого альбому.'
   extras_note: 'Не гравці, просто речі, які варто зберігати: вони випадають з того самого вогню та зараховуються до вашого альбому.'
+  album_sides: Наклейки чи марки
+  side_stickers: Наклейки
+  side_stamps: Марки
+  stamps_dot: "{name}: нова марка"
+  stamps_note: Підкидайте вогонь у цей день, щоб отримати марку. Пропущена марка не повертається, але кожен рік має власні.
+  stamp_name: "{name} {year}"
+  stamp_missed: Пропущено
+  stamp_today: 'Сьогодні: підкиньте вогонь'
+  stamp_ahead: ще не скоро
+  stamp_new: "📮 **Нова марка: {name}** · Вона у вашому альбомі, у розділі Марки"
+  stamp_for: За підкидання вогню {date}
+  stamp_never: Ця марка більше ніколи не видаватиметься.
+  stamp_players_one: "{n} гравець має її."
+  stamp_players_other: "{n} гравців мають її."
+  stamp_players_few: "{n} гравці мають її."
   achieve_title: Досягнення
   achieve_level: Рівень {level}
   achieve_need_relights: "{n} повторних запалень"
@@ -2798,6 +2815,8 @@ lantern:
   pool_winter: Зима
   pool_winter_note: У різдвяній і новорічній сценах
   pool_imps: Гра в сніжки
+  pool_cracker: Крекери
+  pool_swap: Обмін подарунками
   pool_newyear: Новий рік
   pool_newyear_note: У новорічній сцені
   pool_works: Феєрверк
@@ -3058,6 +3077,44 @@ lantern:
   frozen_pct: "{pct}% розтоплено"
   frozen_free: 'Лід розтанув! +{coins} монет кожному: {names}.'
   frozen_left: Лід не розтанув вчасно. Наклейка втрачена.
+  cracker_title: Крекери!
+  cracker_free: Потрібно двоє! Запропонуйте один, і хтось інший потягне за інший кінець. Вони зникнуть {when}.
+  cracker_waits: "{name} пропонує один. Потягніть за інший кінець! Вони зникнуть {when}."
+  cracker_holding: Ви пропонуєте один. Якщо ніхто не потягне, це зробить селянин {when}.
+  cracker_done: Ви потягнули свій. {name} пропонує інший для когось ще.
+  cracker_done_free: Ви потягнули свій. Хтось інший може запропонувати ще один.
+  cracker_hold_btn: Запропонувати
+  cracker_pull_btn: Потягнути з {name}
+  cracker_count: 'Крекерів потягнуто: {n}'
+  cracker_bang: БАХ!
+  cracker_villager: Селянин потягнув останній разом із {name}.
+  cracker_big: БАХ! Велика половина і корона
+  cracker_small: БАХ! Менша половина
+  cracker_over: 'Крекерів потягнуто: {n}.'
+  cracker_bigs: 'Більші половини: {names}. +{coins} монет кожному.'
+  cracker_nobody: Цього разу ніхто не потягнув крекер.
+  cracker_yours_big: 'Селянин потягнув ваш разом із вами, і більша половина була вашою: +{coins} монет.'
+  cracker_yours_small: 'Селянин потягнув ваш разом із вами. Ваша половина: +{coins} монет.'
+  feed_cracker: "{name} пропонує крекер"
+  feed_cracked: "{name} потягнув(ла) крекер"
+  swap_title: Обмін подарунками!
+  swap_text: Покладіть подарунок у купу за {cost} монет і отримайте інший, у якому щонайменше стільки ж. Оберіть упаковку. Їх відкриють {when}.
+  swap_mine: Ваш подарунок у купі. Ви отримаєте чужий {when}.
+  swap_red: Червона
+  swap_green: Зелена
+  swap_blue: Синя
+  swap_brown: Коричнева
+  swap_count: 'Подарунків у купі: {n}'
+  swap_open: Подарунки відкрито!
+  swap_from: Ваш подарунок був від {name}.
+  swap_from_merchant: Ваш подарунок був від торговця з каравану.
+  swap_tag: Від {name}
+  swap_tag_merchant: Від торговця
+  swap_over: 'Подарунками обмінялися: {n}.'
+  swap_yours: 'Ваш був від {name}: +{coins} монет.'
+  swap_yours_merchant: 'Ваш був від торговця з каравану: +{coins} монет.'
+  swap_nobody: Цього разу ніхто не поклав подарунок у купу.
+  feed_swap: "{name} поклав(ла) подарунок у купу"
   feed_handful: "{name} взяв(ла) жменю золота"
   imps_title: Гра в сніжки!
   imps_text: Влучте в морозних бісів, перш ніж вони закидають вогонь сніжками {when}.
@@ -3085,6 +3142,8 @@ lantern:
   test_shadow: Чия тінь? зараз
   test_frozen: Заморожена наклейка зараз
   test_imps: Гра в сніжки зараз
+  test_cracker: Крекери зараз
+  test_swap: Обмін подарунками зараз
   test_torches: Сигнальні ліхтарі зараз
   test_chest: Запечатана скриня зараз
   test_wipe: Скинути тестову гру

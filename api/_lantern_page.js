@@ -29,6 +29,7 @@
 //   POST { action: 'lantern-claim', press }   a claim, as Discord's Claim button (press: how it was
 //                                        pressed, for the Stewards' press timing card)
 //   POST { action: 'lantern-mile', mile }   a streak milestone's reward claimed (api/_lantern_miles.js)
+//   POST { action: 'lantern-stamps', stamps }   the page has told them of these new stamps
 //   POST { action: 'lantern-shield' }    🛡️ against a gale (api/_lantern_events.js)
 //   POST { action: 'lantern-search', spot }   a barrel searched for the oil thief (0–4)
 //   POST { action: 'lantern-torch', spot }    a signal torch pressed (0–4)
@@ -42,6 +43,8 @@
 //   POST { action: 'lantern-snowball', spot }  ❄️ a snowball thrown at a frost imp (0-4)
 //   POST { action: 'lantern-hoard' }     🐉 gold taken from the sleeping dragon (Kek: a ride)
 //   POST { action: 'lantern-cat', spot }  🐈 a guess at where the cat hides (0-3)
+//   POST { action: 'lantern-cracker' }   🎉 a cracker held out, or the one held out pulled
+//   POST { action: 'lantern-swap', spot }  🎁 a gift put in the pile, `spot` its wrapping (0-3)
 //   POST { action: 'lantern-shadow', spot }  👤 a guess at whose shadow it is (0-3)
 //   POST { action: 'lantern-practice', what, note, … }  🎓 a step of the page's practice fire: worked
 //                                        out from what's sent, nothing read or kept (api/_lantern_practice.js)
@@ -91,6 +94,8 @@
 
 import { createHmac } from 'node:crypto';
 import {
+  cracker,
+  swap,
   chipIn,
   dry,
   kindling,
@@ -274,6 +279,7 @@ import {
   signBoard,
   withSigns,
 } from './_lantern_flames.js';
+import { readDay, stampBook, stampCounts, takeStamps } from './_lantern_stamps.js';
 import { poolView, readPool, savePool } from './_lantern_pool.js';
 import { chooseEmber, emberList, setEmberMatch } from './_lantern_embers.js';
 import { LOOK_KINDS, chooseLook, lookList, lookOffers } from './_lantern_looks.js';
@@ -331,7 +337,7 @@ async function view(
 ) {
   // The place in WLO reads every player, so only when asked (the page's first look, and
   // after the player's own stokes and claims), not on its 30-second checks
-  let [{ beacon }, me, stickers, standing, theme, hearth, round, pool] = await Promise.all([
+  let [{ beacon }, me, stickers, standing, theme, hearth, round, pool, counts] = await Promise.all([
     readBeacon(),
     viewer || readPlayer(uid),
     currentStickers(),
@@ -342,6 +348,10 @@ async function view(
     // (a Steward's card alone: without it, the card has no event switches)
     steward
       ? readPool().catch((err) => console.error('Lantern: the event switches:', err.message))
+      : null,
+    // How many have each stamp: as seldom as the place
+    place || viewer
+      ? stampCounts().catch((err) => console.error('Lantern: the stamps:', err.message))
       : null,
   ]);
   // An event whose time is up but not yet paid: now, not at the next check (up to 5 minutes)
@@ -431,6 +441,12 @@ async function view(
     },
     // The streak's milestones, and where they stand (api/_lantern_miles.js)
     miles: milesView(beacon, me, now),
+    // The stamp book (api/_lantern_stamps.js), each stamp named in the player's language
+    stamps: stampBook(me.stamps, now, viewer ? null : me.stampsTold).map((y) => ({
+      ...y,
+      stamps: y.stamps.map((s) => ({ ...s, name: say(`bot_lantern.stamp_${s.kind}`) })),
+    })),
+    ...(counts ? { stampCounts: counts } : {}),
     titles: titlesView(me),
     // The achievements (api/_lantern_titles.js achievementList): one for each level title, held
     // from its level, and the earned titles' (with how far along), named in the player's language
@@ -810,6 +826,7 @@ export async function lanternPage(req, res, { session, steward }) {
         at: pagePressAt(req),
         where: pageWhere(req),
         via,
+        day: readDay(req.body?.day),
       });
       if (out.wait) {
         const notice = waitNotice(out, { time: pageTime });
@@ -817,6 +834,11 @@ export async function lanternPage(req, res, { session, steward }) {
       }
       await count('stoke');
       await noteStoke(lanternPrefix(), { uid });
+      // (this answer tells them of the stamps it earned)
+      if (out.stamps)
+        await takeStamps(uid, out.stamps).catch((err) =>
+          console.error('Lantern: a stamp not noted as told:', err.message),
+        );
       await refreshDiscord(req, {
         sparks: true,
         winners: out.melt,
@@ -843,6 +865,8 @@ export async function lanternPage(req, res, { session, steward }) {
       'lantern-cat': () => guess({ uid, name, avatar, tab, via, spot: req.body?.spot }),
       'lantern-shadow': () => shadow({ uid, name, avatar, tab, via, spot: req.body?.spot }),
       'lantern-hoard': () => hoard({ uid, name, avatar, tab, via }),
+      'lantern-cracker': () => cracker({ uid, name, avatar, tab, via }),
+      'lantern-swap': () => swap({ uid, name, avatar, tab, via, spot: req.body?.spot }),
       'lantern-snowball': () => snowball({ uid, name, avatar, tab, via, spot: req.body?.spot }),
     };
     if (helpers[action]) {
@@ -865,6 +889,9 @@ export async function lanternPage(req, res, { session, steward }) {
         'woke',
         'rode',
         'handful',
+        'held',
+        'pulled',
+        'wrapped',
         'pressed',
         'wrong',
         'opened',
@@ -904,6 +931,10 @@ export async function lanternPage(req, res, { session, steward }) {
       // (`early` told to the page, so it says nothing: there are no words for it)
       if (out.early) return answer({ result: { ...result, early: true } });
       return answer({ result, notice }, !out.gone);
+    }
+    if (action === 'lantern-stamps') {
+      // The page has told them of stamps they were given while away (api/_lantern_stamps.js)
+      return res.status(200).json({ told: await takeStamps(uid, req.body?.stamps) });
     }
     if (action === 'lantern-mile') {
       // A streak milestone's reward (api/_lantern_miles.js); `mile`: the one the button showed
@@ -1174,6 +1205,8 @@ export async function lanternPage(req, res, { session, steward }) {
         'cat',
         'shadow',
         'frozen',
+        'cracker',
+        'swap',
         'torches',
         'chest',
         'end',

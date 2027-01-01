@@ -64,6 +64,16 @@
 //     its tail pops up now here, now there, but most behind the one it likes (catPeeks). One guess
 //     each (REWARD.cat). Then it comes out, and those who guessed right get CAT_BONUS and a chance
 //     of a sticker (settleEvents, once). The oil is left alone.
+//   - 🎉 Crackers (owner, 2026-12-31; Christmas' and New Year's scenes): for CRACKER_MS one player holds
+//     a cracker out and the next one pulls its other end: which of the two gets the bigger half is
+//     chance (CRACKER_PAY; it has a paper crown in it, worn by the fire until the event ends). One
+//     waits at a time, and each player pulls one. Whoever is still waiting at the end pulls theirs
+//     with a villager (settleEvents, once). The oil is left alone.
+//   - 🎁 The gift swap (owner, 2026-12-31; the same scenes): for SWAP_MS each player may put one gift in the
+//     pile, for SWAP_COST coins, in a wrapping they choose. At the end (or as the fire goes out) the gifts are
+//     opened: everyone has someone else's, with SWAP_COINS in it, so never less than they paid, and
+//     once SWAP_STICKER_AT have joined one gift has a sticker too. Someone alone swaps with the
+//     caravan's merchant (settleEvents, once). The oil is left alone.
 // Failing costs only the oil lost meanwhile. One event at a time, none for EVENT_GAP after the
 // last, and none on a cold beacon but the caravan.
 //
@@ -80,6 +90,11 @@
 //          what the fire lost), (the dragon's by: { uid, name, n }: n coins taken; woke: { uid, name };
 //          rode: { name, at }; safe: [{ uid, name }], who took a handful since), (the cat's by: { uid, name, s }: s the
 //          place guessed; home: where it is; peeks: a place for each time its tail pops up; settled),
+//          (the crackers' by: { uid, name }, everyone who has held an end; holder: { uid, name }, who holds
+//          one out now, or null; pulls: [{ at, a, b, big, gift }]: who held it, who pulled it (null: the
+//          villager), which of them has the bigger half (0 or 1), the sticker in it; settled),
+//          (the gift swap's by: { uid, name, w }: w the wrapping of the gift they put in; swaps: once it's
+//          over, [{ to, from, w, coins }]: who opened whose (from null: the merchant's); settled),
 //          paid: [{ uid, name, n }] (the caravan's coins), refunded
 //          (its coins given back), kindling: { name } (who bought the damp wood dry);
 //          a caravan's skip: [{ uid, name }], skipped (sent away); a rescue caravan's: rescue: true,
@@ -205,8 +220,8 @@ export function worksCount(ev) {
   return { counts, faves: most ? counts.flatMap((n, c) => (n === most ? [c] : [])) : [] };
 }
 /** Events whose rewards come at their end (settleEvents), told and recapped only then. */
-export const PAID_AFTER = ['works', 'imps', 'cat', 'shadow'];
-/** When such an event ends (the fireworks go up, the last imps throw, the cat comes out, the shadow is told), or 0 if none is on. */
+export const PAID_AFTER = ['works', 'imps', 'cat', 'shadow', 'cracker', 'swap'];
+/** When such an event ends (the fireworks go up, the last imps throw, the cat comes out, the shadow is told, the last cracker is pulled, the gifts are opened), or 0 if none is on. */
 export const settlesAt = (b, now) =>
   PAID_AFTER.includes(b?.event?.kind) && !b.event.end && now < b.event.until ? b.event.until : 0;
 /**
@@ -324,6 +339,16 @@ export const mallowChanges = (b, now) =>
         (at) => at > now && at <= b.event.until,
       )
     : [];
+/** The crackers: how long they're there, and what the bigger and the smaller half hold. */
+export const CRACKER_MS = 3 * MIN;
+export const CRACKER_PAY = { big: { coins: 12, sticker: 0.1 }, small: { coins: 5 } };
+/** The gift swap: how long the pile is there, a gift's price, and the wrappings (gifts.webp's order). */
+export const SWAP_MS = 5 * MIN;
+export const SWAP_COST = 5;
+export const SWAP_WRAPS = ['red', 'green', 'blue', 'brown'];
+/** What a gift holds (from, to: never less than it cost), and how many must join for a sticker in one. */
+export const SWAP_COINS = [5, 15];
+export const SWAP_STICKER_AT = 4;
 export const DAMP_MS = 20 * MIN;
 export const DAMP_NEED = 3;
 export const KINDLING_COST = 20;
@@ -356,6 +381,8 @@ export const REWARD = {
   cat: { xp: 10, coins: 0 },
   shadow: { xp: 10, coins: 0 },
   frozen: { xp: 10, coins: 0 }, // (a player's first stoke at it; FROZEN_PAY once it's melted)
+  cracker: { xp: 10, coins: 0 }, // (each of the two, as it's pulled, with their half: CRACKER_PAY)
+  swap: { xp: 10, coins: 0 }, // (as a gift is put in; its coins come at the end)
   snowball: { xp: 10, coins: 0 }, // (the first one; the rest comes at the end)
 };
 /**
@@ -383,6 +410,8 @@ export const EVENT_KINDS = [
   'cat',
   'shadow',
   'frozen',
+  'cracker',
+  'swap',
   'torches',
   'chest',
 ];
@@ -411,7 +440,7 @@ export const EVENT_GROUPS = [
       'frozen',
     ],
   },
-  { id: 'winter', scenes: ['christmas', 'newyear'], kinds: ['imps'] },
+  { id: 'winter', scenes: ['christmas', 'newyear'], kinds: ['imps', 'cracker', 'swap'] },
   { id: 'newyear', scenes: ['newyear'], kinds: ['works'] },
 ];
 export const EVENT_POOL = EVENT_GROUPS.flatMap((g) => g.kinds);
@@ -671,6 +700,100 @@ export function applyMelt(b, { uid, name, now, rand = Math.random }) {
   };
 }
 
+/**
+ * A cracker pulled by its holder (`a`) and `b` (null: the villager, at the end) (pure): the event
+ * after it. `rand`: whose half is the bigger, whether it has a sticker in it, then which.
+ */
+function pulled(ev, b, { now, rand, stickers }) {
+  const a = ev.holder;
+  const big = rand() < 0.5 ? 0 : 1;
+  const won = [a, b][big];
+  const s = won && rand() < CRACKER_PAY.big.sticker ? rollSticker(rand, stickers) : null;
+  const gift = s ? { ...won, sticker: s.id, rarity: s.rarity } : null;
+  return {
+    ...ev,
+    holder: null,
+    pulls: [...ev.pulls, { at: now, a, b, big, ...(gift ? { gift } : {}) }],
+    ...(gift ? { gifts: [...giftsIn(ev), gift] } : {}),
+  };
+}
+
+/**
+ * A cracker's end taken (pure): { beacon, result: 'held' } (this player holds one out now), or
+ * { beacon, result: 'pulled', big, xp, coins, gift } (they pulled the one held out: their half, and
+ * the sticker in it if it was theirs), or { result: 'none' | 'holding' | 'already' } with no beacon.
+ */
+export function applyCracker(b, { uid, name, now, rand = Math.random, stickers = STICKERS }) {
+  if (!eventOn(b, now) || b.event.kind !== 'cracker') return { result: 'none' };
+  const ev = b.event;
+  if (ev.holder?.uid === uid) return { result: 'holding' };
+  if (ev.by.some((x) => x.uid === uid)) return { result: 'already' };
+  const who = { uid, name: String(name).slice(0, 60) };
+  const by = [...ev.by, who];
+  if (!ev.holder) return { beacon: { ...b, event: { ...ev, by, holder: who } }, result: 'held' };
+  const event = pulled({ ...ev, by }, who, { now, rand, stickers });
+  const last = event.pulls.at(-1);
+  const big = last.big === 1;
+  return {
+    beacon: { ...b, event },
+    result: 'pulled',
+    big,
+    xp: REWARD.cracker.xp,
+    coins: CRACKER_PAY[big ? 'big' : 'small'].coins,
+    gift: (big && last.gift) || null,
+  };
+}
+
+/** The crackers over (pure): marked settled, whoever still held one out having pulled it with a villager. */
+export function overCrackers(b, now, { rand = Math.random, stickers = STICKERS } = {}) {
+  const ev = b.event;
+  const event = ev.holder ? pulled(ev, null, { now, rand, stickers }) : ev;
+  return { ...b, event: { ...event, settled: true } };
+}
+
+/**
+ * A gift put in the pile, `spot` its wrapping (pure): { beacon, result: 'wrapped', wrap, xp, coins },
+ * or { result: 'none' | 'already' } with no beacon. Its price is `swap`'s to take.
+ */
+export function applySwap(b, { uid, name, spot, now }) {
+  const w = Number(spot);
+  if (!eventOn(b, now) || b.event.kind !== 'swap' || !SWAP_WRAPS[w]) return { result: 'none' };
+  const ev = b.event;
+  if (ev.by.some((x) => x.uid === uid)) return { result: 'already' };
+  const by = [...ev.by, { uid, name: String(name).slice(0, 60), w }];
+  return { beacon: { ...b, event: { ...ev, by } }, result: 'wrapped', wrap: w, ...REWARD.swap };
+}
+
+/**
+ * The gifts opened (pure): the event settled, with who has whose. They stand in a circle in a random
+ * order and each has the next one's gift, so nobody has their own; someone alone, the merchant's.
+ */
+export function overSwap(b, now, { rand = Math.random, stickers = STICKERS } = {}) {
+  const ev = b.event;
+  const pick = (n) => Math.min(n - 1, Math.floor(rand() * n));
+  const ring = [...ev.by];
+  for (let i = ring.length - 1; i > 0; i--) {
+    const j = pick(i + 1);
+    [ring[i], ring[j]] = [ring[j], ring[i]];
+  }
+  const who = ({ uid, name }) => ({ uid, name });
+  const [least, most] = SWAP_COINS;
+  const swaps = ring.map((x, i) => {
+    const from = ring.length > 1 ? ring[(i + 1) % ring.length] : null;
+    return {
+      to: who(x),
+      from: from && who(from),
+      w: from ? from.w : pick(SWAP_WRAPS.length),
+      coins: least + pick(most - least + 1),
+    };
+  });
+  const s = ring.length >= SWAP_STICKER_AT ? rollSticker(rand, stickers) : null;
+  const gifts = s ? [{ ...swaps[pick(swaps.length)].to, sticker: s.id, rarity: s.rarity }] : [];
+  // (before its time, as the fire went out: over now, so a relight doesn't bring it back)
+  const early = now < ev.until ? { end: now } : {};
+  return { ...b, event: { ...ev, ...early, swaps, gifts, settled: true } };
+}
+
 /** A stoke's beacon, about to be saved, with what it melts: applyMelt's, or null (no ice). */
 export function meltIce(b, { uid, name, via, now, rand }) {
   const out = applyMelt(b, { uid, name, now, rand });
@@ -817,7 +940,10 @@ export const dampOn = (b, now) => b?.event?.kind === 'damp' && eventOn(b, now);
 export const unsettled = (b, now) => {
   const ev = b?.event;
   if (ev?.kind === 'works') return Boolean(ev.by.length && !ev.settled && !eventOn(b, now));
-  if (['imps', ...GUESSED].includes(ev?.kind)) return !ev.settled && !eventOn(b, now);
+  // (gifts put in are opened as soon as the fire is out: they were paid for)
+  if (ev?.kind === 'swap')
+    return !ev.settled && !eventOn(b, now) && (ev.by.length > 0 || now >= ev.until);
+  if (['imps', 'cracker', ...GUESSED].includes(ev?.kind)) return !ev.settled && !eventOn(b, now);
   return Boolean(
     ev?.kind === 'caravan' && !ev.end && !ev.refunded && ev.paid?.length && !eventOn(b, now),
   );
@@ -911,6 +1037,9 @@ export function startEvent(b, kind, { now, rand = Math.random, stickers = STICKE
     );
     return { ...base, until: now + FROZEN_MS, sticker: id, rarity, melt: 0, by: [] };
   }
+  if (kind === 'cracker')
+    return { ...base, until: now + CRACKER_MS, by: [], holder: null, pulls: [] };
+  if (kind === 'swap') return { ...base, until: now + SWAP_MS, by: [] };
   if (kind === 'imps') {
     const each = (v) => IMPS_COLOURS.map(() => v);
     return { ...base, until: now + IMPS_MS, by: [], hits: each(0), gone: each(false) };
@@ -1385,6 +1514,60 @@ export function eventView(b, uid, now) {
       coins: FROZEN_PAY.coins,
       out: Boolean(ev.end) && now - ev.end < CAT_SHOW_MS,
     });
+  } else if (ev.kind === 'cracker') {
+    const last = ev.pulls.at(-1);
+    const crowned = ev.pulls.map((p) => [p.a, p.b][p.big]?.name || null);
+    const own = uid && ev.pulls.find((p) => p.a.uid === uid || p.b?.uid === uid);
+    const big = own && [own.a, own.b][own.big]?.uid === uid;
+    Object.assign(view, {
+      // Nothing to solve: it went well if any was pulled
+      result: on ? null : last ? 'solved' : 'failed',
+      have: ev.by.length,
+      // Who holds one out now (their name), how many have been pulled, and the last: who held it,
+      // who pulled it (null: the villager) and which of them has the bigger half
+      holder: ev.holder?.name || null,
+      pulled: ev.pulls.length,
+      last: last ? { names: [last.a.name, last.b?.name || null], big: last.big } : null,
+      // Who wears a crown, by cracker (null: the villager has it)
+      crowns: crowned,
+      names: on ? [] : crowned.filter(Boolean),
+      coins: CRACKER_PAY.big.coins,
+      // This player: 0 not yet, 1 holding one out, 2 theirs is pulled, and what they got
+      mine: !uid ? 0 : ev.holder?.uid === uid ? 1 : own ? 2 : 0,
+      got: own
+        ? {
+            big,
+            coins: CRACKER_PAY[big ? 'big' : 'small'].coins,
+            xp: REWARD.cracker.xp,
+            villager: !own.b,
+            sticker: (big && own.gift?.sticker) || null,
+          }
+        : null,
+      // (each finder is told at once; everyone else once it's over)
+      gifts: on ? [] : view.gifts,
+    });
+  } else if (ev.kind === 'swap') {
+    const swaps = ev.swaps || [];
+    const own = uid && swaps.find((x) => x.to.uid === uid);
+    Object.assign(view, {
+      // Nothing to solve: it went well if anyone put a gift in
+      result: on ? null : ev.by.length ? 'solved' : 'failed',
+      have: ev.by.length,
+      cost: SWAP_COST,
+      wraps: SWAP_WRAPS,
+      // The gifts in the pile, in the order they were put there (each a wrapping's place)
+      pile: ev.by.map((x) => x.w),
+      // The wrapping this player chose, counted from 1 (0: none yet)
+      mine: uid ? (ev.by.find((x) => x.uid === uid)?.w ?? -1) + 1 : 0,
+      // Once they're open: who has whose (from null: the merchant's), and this player's own
+      opened: swaps.map((x) => ({
+        name: x.to.name,
+        from: x.from?.name || null,
+        w: x.w,
+        coins: x.coins,
+      })),
+      got: own ? { from: own.from?.name || null, w: own.w, coins: own.coins } : null,
+    });
   } else if (ev.kind === 'imps') {
     const need = impsNeed(ev.by.length);
     const sent = ev.gone.filter(Boolean).length;
@@ -1760,6 +1943,105 @@ export async function hoard({
     ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env, out.beacon.event.kind)),
     ...(await giveGifts({ gifts: out.gift ? [out.gift] : [] }, uid, env, now)),
   };
+}
+
+/** The two who pulled the last cracker paid, and its sticker given, but for `but`'s XP and coins. */
+async function payCracker(ev, { now, env, but = null }) {
+  const { a, b, big, gift } = ev.pulls.at(-1);
+  for (const [i, who] of [a, b].entries()) {
+    if (!who || who.uid === but) continue;
+    const { coins } = CRACKER_PAY[i === big ? 'big' : 'small'];
+    await reward(who.uid, who.name, { xp: REWARD.cracker.xp, coins }, env, ev.kind);
+  }
+  return giveGifts({ gifts: gift ? [gift] : [] }, but, env, now);
+}
+
+/**
+ * A player's end of a cracker (applyCracker): { result: 'none' | 'holding' | 'already' | 'held' } or
+ * { result: 'pulled', big, ...the reward, gift } (whoever held it is paid with it).
+ */
+export async function cracker({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  via = '',
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
+  const stickers = await currentStickers({ env });
+  const out = await changeBeacon(
+    (b) => joined(applyCracker(b, { uid, name, now, rand, stickers }), uid, via),
+    {
+      env,
+      now,
+      act: (o) => actOf(o.result === 'held' ? 'cracker' : 'cracked', { name, avatar, uid, tab }),
+    },
+  );
+  if (!out?.beacon) return out || { result: 'none' };
+  const { event } = out.beacon;
+  if (out.result === 'held') return { result: 'held' };
+  return {
+    result: out.result,
+    big: out.big,
+    ...(await reward(uid, name, { xp: out.xp, coins: out.coins }, env, event.kind)),
+    ...(await payCracker(event, { now, env, but: uid })),
+  };
+}
+
+/**
+ * A player's gift for the pile (applySwap), paid for first: { result: 'poor', coins, cost } |
+ * { result: 'none' | 'already' } | { result: 'wrapped', wrap, cost, ...the reward }.
+ */
+export async function swap({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  via = '',
+  spot,
+  now = Date.now(),
+  env = process.env,
+}) {
+  // (looked at before anything is paid: a second press costs nothing, even for a moment)
+  const { beacon: seen } = await readBeacon({ env });
+  const first = applySwap(seen, { uid, name, spot, now });
+  if (!first.beacon) return first;
+  const paid = await pay(uid, SWAP_COST, env);
+  if (!paid.paid) return { result: 'poor', coins: paid.coins, cost: SWAP_COST };
+  const out = await changeBeacon((b) => joined(applySwap(b, { uid, name, spot, now }), uid, via), {
+    env,
+    now,
+    act: actOf('swap', { name, avatar, uid, tab }),
+  }).catch(async (err) => {
+    await payBack(uid, SWAP_COST, env);
+    throw err;
+  });
+  if (!out?.beacon) {
+    await payBack(uid, SWAP_COST, env);
+    return out || { result: 'none' };
+  }
+  await noteSpent('event', SWAP_COST, { item: 'swap', now, env });
+  return {
+    result: out.result,
+    wrap: out.wrap,
+    cost: SWAP_COST,
+    ...(await reward(uid, name, REWARD.swap, env, out.beacon.event.kind)),
+  };
+}
+
+/** Every opened gift's coins paid, and the sticker given, the event marked settled already. */
+async function paySwap(ev, { now, env }) {
+  if (ev.swaps.length) {
+    await store(
+      ev.swaps.map((x) => ['HINCRBY', playerKey(x.to.uid, env), 'coins', x.coins]),
+      { env },
+    );
+    const all = ev.swaps.reduce((t, x) => t + x.coins, 0);
+    await noteEarned('event', all, { item: ev.kind, times: ev.swaps.length, now, env });
+  }
+  await giveGifts(ev, null, env, now);
 }
 
 /**
@@ -2147,13 +2429,18 @@ export async function settleEvents({ now = Date.now(), env = process.env, rand }
     (b) => {
       if (!unsettled(b, now)) return null;
       // (a fire gone cold may be relit before the fight's time is up: it goes on then)
-      if (['imps', ...GUESSED].includes(b.event.kind) && now < b.event.until) return null;
+      if (['imps', 'cracker', ...GUESSED].includes(b.event.kind) && now < b.event.until)
+        return null;
       const beacon = ['works', ...GUESSED].includes(b.event.kind)
         ? flownWorks(b, now, { rand, stickers })
         : b.event.kind === 'imps'
           ? overImps(b, now, { rand, stickers })
-          : { ...b, event: { ...b.event, refunded: true } };
-      return beacon && { beacon };
+          : b.event.kind === 'cracker'
+            ? overCrackers(b, now, { rand, stickers })
+            : b.event.kind === 'swap'
+              ? overSwap(b, now, { rand, stickers })
+              : { ...b, event: { ...b.event, refunded: true } };
+      return beacon && { beacon, waited: Boolean(b.event.holder) };
     },
     { env, now },
   );
@@ -2163,6 +2450,14 @@ export async function settleEvents({ now = Date.now(), env = process.env, rand }
   if (out.beacon.event.kind === 'imps') {
     await payImps(out.beacon.event, { now, env });
     return 1; // (told even when nobody threw: the fire lost oil)
+  }
+  if (out.beacon.event.kind === 'cracker') {
+    if (out.waited) await payCracker(out.beacon.event, { now, env });
+    return 1; // (told even when nobody was waiting)
+  }
+  if (out.beacon.event.kind === 'swap') {
+    await paySwap(out.beacon.event, { now, env });
+    return 1; // (told even when nobody joined)
   }
   const owed = new Map();
   const chips = new Map();
