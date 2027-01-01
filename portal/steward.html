@@ -685,6 +685,8 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       $('st-quota').innerHTML = last
         ? `${quotaText(last)}<p class="st-small">${esc(t('steward.quota_as_of', { when: when(last.at) }))} · ${esc(t('steward.quota_resets', { time: untilReset() }))}</p>`
         : `<p class="sub-text">${esc(t('steward.quota_none'))}</p>`;
+      // The tracker said the key needs its Pro plan for live numbers (api/_tracker.js)
+      if (u.pro) $('st-quota').insertAdjacentHTML('beforeend', `<p class="st-pro-needed">${esc(t('steward.pro_needed', { when: when(u.pro) }))}</p>`);
       const rows = USES.filter((k) => u.by?.[k]).map((k) => [k, u.by[k]]);
       const noted = rows.reduce((sum, [, n]) => sum + n, 0);
       const gap = last ? last.used - noted : 0;

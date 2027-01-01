@@ -222,6 +222,15 @@
   border-radius: 6px;
 }
 
+/* The tracker said the key needs its Pro plan for live numbers */
+.st-pro-needed {
+  margin: 0.5rem 0 0;
+  padding: 0.45rem 0.7rem;
+  border-left: 3px solid var(--accent-color);
+  background: var(--overlay-5);
+  font-size: 0.85rem;
+}
+
 .st-small {
   display: flex;
   flex-wrap: wrap;

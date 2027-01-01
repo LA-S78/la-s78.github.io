@@ -15,7 +15,7 @@ import { isSteward } from './_stewards.js';
 import { say } from './_messages.js';
 import { resolveActorName, resolveUserId, sendEphemeralMessage } from './_bot_common.js';
 import { getWaitUntil } from './_after_response.js';
-import { ASCENSION_FILE, napTags, standings } from './_ascension.js';
+import { ASCENSION_FILE, napTags, oldInRace, standings } from './_ascension.js';
 
 /** The results post's buttons; run id = the race week's Monday (GT). */
 export function ascensionButtons(runId) {
@@ -90,6 +90,14 @@ async function decide(runId, apply, by) {
     const files = {};
     let changes = [];
     if (apply) {
+      // An alliance left without a day by the tracker's old numbers would fall behind everyone
+      // measured, for no fault of its own (owner, 2027-01-01: see docs/DECISIONS.md)
+      const old = oldInRace(run);
+      if (old.length) {
+        const reason = `the tracker sent old numbers for ${old.map((t) => `[${t}]`).join(' ')}`;
+        outcome = { error: say('bot_ascension.cannot_apply', { reason }) };
+        return {};
+      }
       const plan = planRanks(state.alliances || {}, standings(run, napTags(state.alliances || {})));
       if (plan.error) {
         outcome = { error: say('bot_ascension.cannot_apply', { reason: plan.error }) };
