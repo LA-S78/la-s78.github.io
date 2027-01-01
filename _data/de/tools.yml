@@ -149,6 +149,8 @@ roster:
   refresh_help: 'Aktuelle Zahlen aus dem Spiel holen. Die Führung deiner Allianz teilt sich die Aktualisierungen: heute noch {n} von {max}, eine alle 10 Minuten.'
   refresh_wait: 'Gerade erst aktualisiert: wieder möglich in {n} Min.'
   refresh_none: Heute sind keine Aktualisierungen mehr übrig. Neue gibt es nach dem täglichen Reset (00:00 GT).
+  not_live: Der Tracker hat seine gespeicherte Kopie von {time} gesendet, keine Live-Zahlen. Diese Aktualisierung wurde nicht gezählt.
+  not_live_undated: Der Tracker hat seine gespeicherte Kopie gesendet, keine Live-Zahlen. Diese Aktualisierung wurde nicht gezählt.
   daily_as_of: Forschung und Hilfe seit dem heutigen Reset (00:00 GT), Stand {time}
   daily_old: 'Forschung und Hilfe von vor dem heutigen Reset: zuletzt gelesen {time}'
   daily_unknown: 'Forschung und Hilfe: Zeitpunkt unbekannt'
@@ -1040,6 +1042,7 @@ map_planner:
   nap_refresh: Aktualisieren
   nap_refresh_left: Heute noch {left} von {max} Aktualisierungen übrig (eine Tracker-Anfrage pro Allianz)
   nap_refresh_wait: 'Gerade erst aktualisiert: wieder möglich in {minutes} Min.'
+  nap_not_live: Der Tracker hat für {tags} seine gespeicherten Kopien gesendet, keine Live-Zahlen.
   server_loading: Karte von Server {server} wird geladen…
   server_loading_unknown: Karte des anderen Servers wird geladen…
   server_title: Server {server}
@@ -1436,6 +1439,7 @@ stats:
   failed: Die Statistiken können gerade nicht geladen werden.
   collecting: Die Statistiken werden einmal am Tag erfasst, kurz vor dem täglichen Reset (00:00 GT). Die Diagramme füllen sich Tag für Tag.
   since: Täglich erfasst seit dem {date}.
+  old_since: Seit dem {date} liegen für {tags} keine neuen Zahlen vom Tracker vor. Ihre zuletzt bekannte Macht wird angezeigt.
   one_day: 'Bisher ist erst ein Tag erfasst: Das Diagramm beginnt ab zwei Tagen.'
   col_alliance: Allianz
   col_might: Macht
@@ -1550,6 +1554,7 @@ steward:
   quota_failed: Der Tracker konnte nicht erreicht werden.
   quota_as_of: Stand {when}
   quota_none: Die Seite hat heute noch nichts beim Tracker abgefragt.
+  pro_needed: 'Live-Abfragen sind deaktiviert: Der Tracker meldet, dass dieser Schlüssel den Pro-Plan erfordert (letzte Meldung: {when}). Aktualisierungen und die täglichen Zahlen greifen auf seine gespeicherten Kopien zurück.'
   quota_resets: Beginnt neu in {time}
   usage_title: Wofür sie verbraucht wurden
   usage_automation: Automatisierung

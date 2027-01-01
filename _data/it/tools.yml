@@ -149,6 +149,8 @@ roster:
   refresh_help: 'Prende i numeri attuali dal gioco. I leader della tua alleanza condividono gli aggiornamenti: ne restano {n} su {max} oggi, uno ogni 10 minuti.'
   refresh_wait: 'Aggiornato poco fa: prossimo tra {n} min.'
   refresh_none: Nessun aggiornamento rimasto oggi. Ripartono dopo il reset giornaliero (00:00 GT).
+  not_live: Il tracker ha inviato la sua copia salvata delle {time}, non i numeri in tempo reale. Questo aggiornamento non è stato conteggiato.
+  not_live_undated: Il tracker ha inviato la sua copia salvata, non i numeri in tempo reale. Questo aggiornamento non è stato conteggiato.
   daily_as_of: Ricerca e aiuto dal reset di oggi (00:00 GT), dati delle {time}
   daily_old: 'Ricerca e aiuto di prima del reset di oggi: ultima lettura {time}'
   daily_unknown: 'Ricerca e aiuto: orario di lettura sconosciuto'
@@ -1040,6 +1042,7 @@ map_planner:
   nap_refresh: Aggiorna
   nap_refresh_left: Restano {left} aggiornamenti su {max} oggi (una richiesta al tracker per alleanza)
   nap_refresh_wait: 'Aggiornato un attimo fa: di nuovo tra {minutes} min'
+  nap_not_live: Il tracker ha inviato le sue copie salvate, non i numeri in tempo reale, per {tags}.
   server_loading: Caricamento della mappa del server {server}…
   server_loading_unknown: Caricamento della mappa del suo server…
   server_title: Server {server}
@@ -1436,6 +1439,7 @@ stats:
   failed: Impossibile caricare le statistiche al momento.
   collecting: Le statistiche vengono rilevate una volta al giorno, poco prima del reset giornaliero (00:00 GT). I grafici si riempiono giorno dopo giorno.
   since: Rilevate ogni giorno dal {date}.
+  old_since: Nessun nuovo numero dal tracker dal {date} per {tags}. Viene mostrata la loro ultima Potenza nota.
   one_day: 'Finora è stato rilevato un solo giorno: il grafico parte quando ce ne sono due.'
   col_alliance: Alleanza
   col_might: Potenza
@@ -1550,6 +1554,7 @@ steward:
   quota_failed: Impossibile contattare il tracker.
   quota_as_of: 'Aggiornato: {when}'
   quota_none: Il sito non ha ancora chiesto nulla al tracker oggi.
+  pro_needed: 'Le ricerche in tempo reale sono disattivate: il tracker indica che questa chiave necessita del piano Pro (ultima segnalazione {when}). Gli aggiornamenti e i numeri giornalieri ricevono le sue copie salvate.'
   quota_resets: Ricomincia tra {time}
   usage_title: Cosa le ha usate
   usage_automation: Automazione
