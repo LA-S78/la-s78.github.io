@@ -149,6 +149,8 @@ roster:
   refresh_help: 'Oyundaki güncel sayıları getirir. Yenileme hakları ittifakınızın liderleri arasında ortaktır: bugün {n}/{max} hak kaldı, 10 dakikada bir kullanılabilir.'
   refresh_wait: 'Az önce yenilendi: sonraki yenileme {n} dk sonra.'
   refresh_none: Bugün yenileme hakkı kalmadı. Haklar günlük sıfırlamada (00:00 GT) yenilenir.
+  not_live: Takipçi, canlı verileri değil, {time} tarihli kayıtlı kopyasını gönderdi. Bu yenileme sayılmadı.
+  not_live_undated: Takipçi, canlı verileri değil, kayıtlı kopyasını gönderdi. Bu yenileme sayılmadı.
   daily_as_of: Bugünkü sıfırlamadan (00:00 GT) bu yana araştırma ve yardım, saat {time} itibarıyla
   daily_old: 'Bugünkü sıfırlamadan önceki araştırma ve yardım: son veri {time}'
   daily_unknown: 'Araştırma ve yardım: verinin saati bilinmiyor'
@@ -1040,6 +1042,7 @@ map_planner:
   nap_refresh: Yenile
   nap_refresh_left: Bugün {max} yenilemeden {left} tanesi kaldı (ittifak başına bir takipçi isteği)
   nap_refresh_wait: 'Az önce yenilendi: {minutes} dk sonra tekrar'
+  nap_not_live: Takipçi, {tags} için canlı verileri değil, kayıtlı kopyalarını gönderdi.
   server_loading: "{server} sunucusunun haritası yükleniyor…"
   server_loading_unknown: Oyuncunun sunucusunun haritası yükleniyor…
   server_title: "{server} Sunucusu"
@@ -1436,6 +1439,7 @@ stats:
   failed: İstatistikler şu anda yüklenemiyor.
   collecting: İstatistikler günde bir kez, günlük sıfırlamadan (00:00 GT) hemen önce kaydedilir. Grafikler gün gün dolar.
   since: "{date} tarihinden beri her gün kaydediliyor."
+  old_since: "{tags} için {date} tarihinden beri takipçiden yeni bir sayı gelmedi. Son bilinen Güç değerleri gösteriliyor."
   one_day: 'Şimdiye kadar sadece bir gün kaydedildi: grafik iki gün olunca başlar.'
   col_alliance: İttifak
   col_might: Güç
@@ -1550,6 +1554,7 @@ steward:
   quota_failed: Takipçiye ulaşılamadı.
   quota_as_of: 'Son bilgi: {when}'
   quota_none: Site bugün takipçiye henüz bir şey sormadı.
+  pro_needed: 'Canlı sorgulamalar kapalı: takipçi, bu anahtarın Pro planına ihtiyaç duyduğunu belirtiyor (son uyarı: {when}). Yenilemeler ve günlük sayılar kayıtlı kopyalarını alır.'
   quota_resets: 'Sıfırlanmasına kalan süre: {time}'
   usage_title: Neler için kullanıldı
   usage_automation: Otomasyon
