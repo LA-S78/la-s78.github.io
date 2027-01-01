@@ -4397,6 +4397,36 @@ dialog.ln-other[open] {
     0 0 2px rgba(0, 0, 0, 0.95),
     0 1px 2px rgba(0, 0, 0, 0.9);
 }
+/* Whose they are: the alliance's colour down the side and in the letters (lightened, the
+   plain colours are too dark to read at this size); R5 a crown, R4 a shield (owner, 2027-01-01) */
+.ln-villager-name.has-colour {
+  border-left: 3px solid var(--ln-al);
+  color: color-mix(in srgb, var(--ln-al) 42%, #fff);
+}
+.ln-name-rank {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 2px;
+  vertical-align: -0.1em;
+  color: #f2c94c;
+}
+.ln-name-rank.is-r4 {
+  color: #cfd6e4;
+}
+.ln-name-rank svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.9));
+}
+.ln-villager-name.is-mine .ln-name-rank {
+  color: #1c1305;
+}
+.ln-villager-name.is-mine .ln-name-rank svg {
+  filter: none;
+}
 .ln-villager-name.is-mine {
   color: #1c1305;
   background: color-mix(in srgb, color-mix(in srgb, var(--ln-brass) 88%, #fff) 68%, transparent);
@@ -7868,16 +7898,29 @@ button.ln-stamp-art:focus-visible {
   .ln-filter-more {
     display: none;
   }
+  /* Opened: no box inside the box, a fine line above; the two switches share the width and
+     the part menu runs the whole of it (owner, 2027-01-01: it "looks odd visually") */
   .ln-filter-more.is-open {
-    display: flex;
+    display: grid;
     flex: 1 1 100%;
-    flex-wrap: wrap;
-    align-items: center;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
-    padding: 10px;
-    border: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
-    border-radius: 12px;
-    background: rgba(0, 0, 0, 0.2);
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid color-mix(in srgb, var(--border-color) 55%, transparent);
+  }
+  .ln-filter-more .ln-dupes-btn {
+    justify-content: center;
+    min-width: 0;
+  }
+  .ln-filter-more .ln-cat-pick {
+    display: flex;
+    grid-column: 1 / -1;
+  }
+  .ln-filter-more .ln-cat-pick .site-select,
+  .ln-filter-more .ln-cat-pick select {
+    flex: 1 1 auto;
+    width: auto;
   }
 }
 

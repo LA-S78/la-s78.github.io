@@ -32,6 +32,7 @@
 // - In the background: for 10 minutes after the tab is hidden, an event or a round starting
 //   flashes the tab's title (and shows a notification, for players who turned "Alert me" on).
 
+import { ALLIANCE_COLORS } from './alliance-defaults.js';
 import { COLS, ROWS, STEP_MS, sparks as roundSparks } from './lantern-sparks.js';
 import {
   ROCKET_H,
@@ -1553,7 +1554,20 @@ function drawCrowd() {
     ...drawn().map((el) => {
       const label = document.createElement('span');
       label.className = `ln-villager-name${el.classList.contains('is-mine') ? ' is-mine' : ''}`;
-      label.textContent = sceneName(el.dataset.name);
+      const shown = sceneName(el.dataset.name);
+      const badge = shown.rank === 5 ? 'crown' : shown.rank === 4 ? 'shield' : '';
+      if (badge) {
+        const mark = document.createElement('i');
+        mark.className = `ln-name-rank is-r${shown.rank}`;
+        mark.innerHTML = ic(badge);
+        label.append(mark);
+      }
+      label.append(shown.text);
+      label.title = el.dataset.name; // (the whole name, tag and rank, for a pointer or a long press)
+      if (shown.color) {
+        label.classList.add('has-colour');
+        label.style.setProperty('--ln-al', shown.color);
+      }
       label.dataset.side = el.dataset.side;
       label.dataset.left = String(parseFloat(el.style.left));
       label.style.left = el.style.left;
@@ -4355,17 +4369,83 @@ const titleName = (x) => x?.name || x?.id || '';
 /** The shop's Titles: level, earned and bought, with what each takes and a button to wear. */
 /**
  * A name as the scene's label shows it (owner, 2027-01-01: the labels ran into each other and
- * were cut): without this fire's own alliance tag in front ("[WLO] JJosh" at [WLO]'s fire; a
- * guest's tag stays, it is the only sign of one) and without a rank at the end ("- R5").
+ * were cut, so the tag and the rank are shown, not spelt out). "[PHNX] Seventy - R4" reads
+ * "Seventy" in PHNX's colour with a shield; R5 has a crown, lower ranks nothing. The colours
+ * are the site's own for the NAP alliances (_data/alliances.yml), this fire's alliance too.
+ * A guest from afar (a tag the site doesn't know) keeps the tag and has a colour of their own.
  * Only here: the leaderboards, messages and bubbles keep the whole name.
  */
+const FAR_COLOR = '#b9a7e6';
+const plainTag = (s) =>
+  String(s || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
 function sceneName(name) {
-  const own = String(state.data?.set?.alliance || '').trim();
-  let s = String(name || '').trim();
+  const whole = String(name || '').trim();
+  const own = plainTag(state.data?.set?.alliance);
+  let s = whole;
+  let color = '';
+  let far = false;
   const tag = /^\[([^\]]{1,8})\]\s*/.exec(s);
-  if (tag && own && tag[1].trim().toLowerCase() === own.toLowerCase()) s = s.slice(tag[0].length);
-  s = s.replace(/\s*[-–|]\s*R[1-5]$/i, '');
-  return s || String(name || '');
+  if (tag) {
+    const letters = plainTag(tag[1]);
+    // (letter case tells RâvN from RÂVN, so only this fire's own tag may be typed in any case)
+    const known =
+      Object.keys(ALLIANCE_COLORS).find((k) => plainTag(k) === letters) ||
+      (own && letters.toLowerCase() === own.toLowerCase()
+        ? Object.keys(ALLIANCE_COLORS).find((k) => plainTag(k) === own)
+        : '');
+    if (known) color = ALLIANCE_COLORS[known];
+    else if (own && letters.toLowerCase() === own.toLowerCase()) color = '';
+    else far = true;
+    if (!far) s = s.slice(tag[0].length);
+  }
+  const rank = /\s*[-–|]\s*R([1-5])$/i.exec(s);
+  if (rank) s = s.slice(0, rank.index);
+  if (!s) return { text: whole, color: '', rank: 0, far: false };
+  // What the name doesn't say, the album may: a player with a sticker of that name has an
+  // alliance and a rank there (the name's own tag and rank come first)
+  const known = stickerPlayers().get(s.toLowerCase());
+  if (known && !tag) {
+    far = known.far;
+    color = known.color;
+  }
+  return {
+    text: s,
+    color: far ? FAR_COLOR : color,
+    rank: rank ? Number(rank[1]) : known?.rank || 0,
+    far,
+  };
+}
+// The album's players by name: { color, far, rank } (made again only when the album changes)
+let stickerPlayersOf = null;
+let stickerPlayersMap = new Map();
+function stickerPlayers() {
+  const list = state.data?.stickers;
+  if (list === stickerPlayersOf) return stickerPlayersMap;
+  stickerPlayersOf = list;
+  stickerPlayersMap = new Map();
+  const colorOf = (al) => {
+    const k = Object.keys(ALLIANCE_COLORS).find((x) => plainTag(x) === plainTag(al));
+    return k ? ALLIANCE_COLORS[k] : '';
+  };
+  const twice = new Set();
+  for (const s of list || []) {
+    const rank = /^R([1-5])$/.exec(String(s.rank || ''));
+    if (!rank) continue; // (not a player: a hero, a fire, odds and ends)
+    const al = s.guest || state.data?.set?.alliance || '';
+    const color = al === 'afar' ? '' : colorOf(al);
+    const key = String(s.name || '')
+      .trim()
+      .toLowerCase();
+    // (two players of one name in different alliances: the album can't say which this is)
+    const was = stickerPlayersMap.get(key);
+    if (was && (was.color !== color || was.rank !== Number(rank[1]))) twice.add(key);
+    stickerPlayersMap.set(key, { color, far: !color, rank: Number(rank[1]) });
+  }
+  for (const key of twice) stickerPlayersMap.delete(key);
+  return stickerPlayersMap;
 }
 
 // The Style tab's parts fold up (owner, 2027-01-01): the tab was six screens long on a phone.
