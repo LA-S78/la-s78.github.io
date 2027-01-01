@@ -38,7 +38,7 @@ export const KINDS = [
   { kind: 'birthday', on: '12-14' },
   { kind: 'christmas', on: '12-25' },
 ];
-/** Those with a picture: images/lantern/stamps/<id>-edge.webp. */
+/** Those with a picture: images/lantern/stamps/<id>-cut.webp. */
 const PICTURES = new Set(['first-2027']);
 
 /** A year's stamps: [{ id, kind, year, date: 'YYYY-MM-DD' }]. */
@@ -219,7 +219,7 @@ export function stampBook(mine, now, told = null) {
 export function stampOf(id) {
   const [, kind, year] = /^([a-z]+)-(\d{4})$/.exec(id) || [];
   if (!KINDS.some((k) => k.kind === kind)) return null;
-  return { id, kind, year, pic: PICTURES.has(id) ? `/images/lantern/stamps/${id}-edge.webp` : '' };
+  return { id, kind, year, pic: PICTURES.has(id) ? `/images/lantern/stamps/${id}-cut.webp` : '' };
 }
 
 /** A player's stamps for the private and shared albums, newest first: [{ id, kind, year }]. */

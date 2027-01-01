@@ -4628,7 +4628,7 @@ dialog.ln-other[open] {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 850 / 780;
+  aspect-ratio: 880 / 868;
   padding: 0;
   border: 0;
   background: none;
@@ -4642,13 +4642,9 @@ button.ln-stamp-art:focus-visible {
   outline: 2px solid #8a6939;
   outline-offset: 2px;
 }
-/* (its white edge reaches past the space, so the stamp itself fills the outline of an empty one) */
 .ln-stamp-art img {
-  position: absolute;
-  top: -0.7%;
-  left: -1.5%;
-  width: 103.4%;
-  max-width: none;
+  display: block;
+  width: 100%;
   height: auto;
   filter: drop-shadow(0 2px 3px rgba(34, 17, 0, 0.5));
 }
@@ -4657,8 +4653,8 @@ button.ln-stamp-art:focus-visible {
   position: absolute;
   inset: 0;
   background: rgba(107, 74, 36, 0.2);
-  -webkit-mask: url('/images/lantern/stamps/blank.webp') center / 100% 100% no-repeat;
-  mask: url('/images/lantern/stamps/blank.webp') center / 100% 100% no-repeat;
+  -webkit-mask: url('/images/lantern/stamps/blank-cut.webp') center / 100% 100% no-repeat;
+  mask: url('/images/lantern/stamps/blank-cut.webp') center / 100% 100% no-repeat;
 }
 .ln-stamp.is-ahead .ln-stamp-art i {
   background: rgba(107, 74, 36, 0.12);
@@ -4675,7 +4671,7 @@ button.ln-stamp-art:focus-visible {
 }
 .ln-stamp-art i + em {
   position: absolute;
-  inset: 11% 9% 11% 18%;
+  inset: 10%;
   display: grid;
   place-items: center;
   padding: 4px;

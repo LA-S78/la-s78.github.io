@@ -5779,8 +5779,8 @@ function today() {
 }
 const stampList = () => (realData()?.stamps || []).flatMap((y) => y.stamps);
 const stampName = (s) => t('stamp_name', { name: s.name, year: s.date.slice(0, 4) });
-/** Its picture, with a sticker's white edge (owner, 2026-12-31). */
-const stampSrc = (s) => `/images/lantern/stamps/${encodeURIComponent(s.id)}-edge.webp`;
+/** Its picture: the postmark ends at the stamp's own edge (owner, 2027-01-01). */
+const stampSrc = (s) => `/images/lantern/stamps/${encodeURIComponent(s.id)}-cut.webp`;
 /** A stamp's date, in words ("1 January", with its year if `year`). */
 const stampDate = (s, year = false) =>
   new Intl.DateTimeFormat(lang() === 'en' ? 'en-GB' : lang(), {
@@ -5875,7 +5875,7 @@ function drawStamps() {
     if (s.at)
       return `<li class="ln-stamp is-held"><button type="button" class="ln-stamp-art" data-stamp="${esc(s.id)}" aria-label="${esc(name)}">${
         s.pic
-          ? `<img src="${stampSrc(s)}" alt="" width="879" height="798" loading="lazy" decoding="async">`
+          ? `<img src="${stampSrc(s)}" alt="" width="880" height="868" loading="lazy" decoding="async">`
           : `<i></i><em>${esc(name)}</em>`
       }</button>${under}</li>`;
     const away = Math.round((Date.parse(s.date) - Date.parse(day)) / 86400000);
@@ -6202,7 +6202,7 @@ function notice(toast, lines, tone = '', pics = []) {
       const s = stampList().find((x) => x.id === stamp);
       if (s?.pic && stampRows[n] != null)
         picFor[stampRows[n]].push(
-          `<img class="ln-toast-pic is-stamp" src="${stampSrc(s)}" alt="" width="88" height="80">`,
+          `<img class="ln-toast-pic is-stamp" src="${stampSrc(s)}" alt="" width="80" height="79">`,
         );
     });
   for (const img of imgs) {
