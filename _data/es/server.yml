@@ -624,6 +624,7 @@ bot_lantern:
   album_fire: "🔥 **Juego de fuego**"
   album_achievements: "🏆 **Logros**"
   stamps_line: "📮 Sellos: {names}"
+  stamp_given: "**¡Tienes un nuevo sello!** Es por avivar el fuego en ese día, y nunca volverá a otorgarse. Tus sellos están en el sitio web, en el álbum del juego."
   stamp_first: Primer avivado
   stamp_spring: Primer día de primavera
   stamp_midsummer: Pleno verano
