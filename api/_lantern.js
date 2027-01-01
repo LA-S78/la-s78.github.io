@@ -1525,20 +1525,37 @@ export async function showAlt({ uid, sticker: id, shown, env = process.env }) {
 
 /**
  * Where a player stands in WLO by XP (the profile card): { place, of }. Ties share a place;
- * players with no XP aren't counted. One scan of the players and one read each (WLO is ~100);
- * on Vercel the others' XP is kept for XP_PLACE_MS by each server (owner, 2026-12-17: the free
- * store's monthly commands), the player's own read fresh every time.
+ * players with no XP aren't counted. One scan of the players and one read each (WLO is ~100),
+ * which was most of what opening the page or stoking cost; so on Vercel the others' XP is kept
+ * in the store for every server (owner, 2027-01-01), at most XP_LIST_MS old, and by each
+ * server for XP_PLACE_MS (owner, 2026-12-17). The player's own is read fresh every time.
+ * The list names players by ID, so it stays in the store: only { place, of } leaves here.
  */
+const XP_LIST_MS = 10 * 60 * 1000;
 const XP_PLACE_MS = 2 * 60 * 1000;
-const xpSeen = new Map(); // prefix -> { at, xp: { key: xp } }
+const xpListKey = (p) => `${p}xp-list`; // { at, xp: { uid: xp } } (JSON)
+const xpSeen = new Map(); // prefix -> { read, at, xp: { uid: xp } }
 export async function xpPlace(uid, { env = process.env, now = Date.now() } = {}) {
   const p = lanternPrefix(env);
   const me = `${p}p:${uid}`;
-  const seen = memoOn(env) ? xpSeen.get(p) : null;
-  if (seen && now - seen.at < XP_PLACE_MS) {
-    const [raw] = await store([['HGET', me, 'xp']], { env });
-    const xp = { ...seen.xp, [me]: Number(raw) || 0 };
-    return placeAmong(Object.values(xp), xp[me]);
+  const shared = memoOn(env);
+  const fresh = (list) => Boolean(list?.xp) && now - list.at < XP_LIST_MS;
+  if (shared) {
+    let seen = xpSeen.get(p);
+    const known = fresh(seen) && now - seen.read < XP_PLACE_MS;
+    const [raw, kept] = await store(
+      [['HGET', me, 'xp'], ...(known ? [] : [['GET', xpListKey(p)]])],
+      { env },
+    );
+    if (!known) {
+      const list = parse(kept);
+      seen = fresh(list) ? { read: now, at: list.at, xp: list.xp } : null;
+      if (seen) xpSeen.set(p, seen);
+    }
+    if (seen) {
+      const xp = { ...seen.xp, [uid]: Number(raw) || 0 };
+      return placeAmong(Object.values(xp), xp[uid]);
+    }
   }
   const found = [];
   let cursor = '0';
@@ -1557,8 +1574,14 @@ export async function xpPlace(uid, { env = process.env, now = Date.now() } = {})
         )
       ).map((v) => Number(v) || 0)
     : [];
-  if (memoOn(env))
-    xpSeen.set(p, { at: now, xp: Object.fromEntries(found.map((k, i) => [k, xps[i]])) });
+  if (shared) {
+    const xp = Object.fromEntries(found.map((k, i) => [k.slice(`${p}p:`.length), xps[i]]));
+    xpSeen.set(p, { read: now, at: now, xp });
+    // (not kept: the next one reads everyone again)
+    await store([['SET', xpListKey(p), JSON.stringify({ at: now, xp }), 'PX', XP_LIST_MS]], {
+      env,
+    }).catch((err) => console.warn('Lantern: the XP list was not kept:', err.message));
+  }
   return placeAmong(xps, xps[found.indexOf(me)] || 0);
 }
 const placeAmong = (xps, mine) => {
@@ -2736,6 +2759,11 @@ export async function wipe({ env = process.env, part = 'all' } = {}) {
       if (doomed.length) await store([['DEL', ...doomed]], { env });
     }
   } while (cursor !== '0');
+  // The list of everyone's XP, last, so none made during the wipe stays (xpPlace)
+  if (part !== 'stickers') {
+    xpSeen.delete(p);
+    await store([['DEL', xpListKey(p)]], { env });
+  }
   return players;
 }
 
